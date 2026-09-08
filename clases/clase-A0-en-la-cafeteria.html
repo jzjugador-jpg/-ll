@@ -1,0 +1,639 @@
+<!--META
+titulo: En la cafetería
+tema: pedir en un café, primeras frases
+objetivo: Pide de comer y de beber en un bar y pregunta el precio, sin cambiar al inglés.
+nivel: A0
+edad: adulto
+duracion: 50
+personaje: ninguno
+serie: ninguna
+mecanicas: roleplay, tarjetas
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>En la cafetería · Español A0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Public+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cobalt:#0F3FA8;
+  --cobalt-deep:#092459;
+  --cobalt-soft:#E3EBFA;
+  --tile:#F6F8FD;
+  --white:#FFFFFF;
+  --sun:#FFC300;
+  --tomato:#E23D28;
+  --olive:#4F8C3A;
+  --line:#C9D6EF;
+  --grey:#5C6B8A;
+  --display:"Familjen Grotesk",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,sans-serif;
+  --mono:"Space Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--tile);color:var(--cobalt-deep);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:none}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:3px;border-radius:4px}
+
+/* azulejo band */
+.azulejo{height:10px;background:
+  repeating-linear-gradient(45deg,var(--cobalt) 0 10px,transparent 10px 20px),
+  repeating-linear-gradient(-45deg,var(--cobalt) 0 10px,var(--sun) 10px 20px);
+  opacity:.9}
+
+.app{display:flex;flex-direction:column;height:100vh;max-width:1500px;margin:0 auto;background:var(--white);
+  box-shadow:0 0 0 1px var(--line)}
+header.bar{display:flex;align-items:center;gap:20px;padding:12px 26px;border-bottom:2px solid var(--cobalt);flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.02em;line-height:1.05}
+.brand span{display:block;font-family:var(--mono);font-size:10.5px;font-weight:400;color:var(--cobalt);letter-spacing:.14em;text-transform:uppercase}
+
+/* timer */
+.timer{display:flex;align-items:center;gap:12px;margin-left:auto;flex-wrap:wrap}
+.clock{font-family:var(--mono);font-weight:700;font-size:38px;padding:2px 16px;border-radius:8px;
+  background:var(--cobalt-soft);border:2px solid var(--cobalt);min-width:148px;text-align:center;font-variant-numeric:tabular-nums;color:var(--cobalt-deep)}
+.clock.run{background:var(--cobalt);color:#fff}
+.clock.low{background:var(--tomato);color:#fff;border-color:var(--tomato)}
+.clock.done{background:var(--sun);border-color:var(--sun);color:var(--cobalt-deep)}
+.tbtn{padding:9px 15px;border-radius:8px;background:var(--white);border:2px solid var(--cobalt);font-size:14px;font-weight:700;color:var(--cobalt)}
+.tbtn:hover{background:var(--cobalt-soft)}
+.tbtn.go{background:var(--sun);border-color:var(--sun);color:var(--cobalt-deep)}
+.presets{display:flex;gap:5px}
+.presets button{font-family:var(--mono);font-size:12px;padding:8px;border-radius:6px;border:1px solid var(--line);color:var(--grey)}
+.presets button:hover{border-color:var(--cobalt);color:var(--cobalt)}
+
+.main{display:flex;flex:1;min-height:0}
+nav.rail{width:212px;flex-shrink:0;border-right:1px solid var(--line);padding:16px 10px;overflow-y:auto;background:var(--tile)}
+.rail-t{font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--grey);text-transform:uppercase;padding:0 10px 10px}
+.step{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;padding:10px;border-radius:8px;color:var(--grey);font-size:14.5px;font-weight:500;line-height:1.25}
+.step:hover{background:var(--cobalt-soft);color:var(--cobalt-deep)}
+.step .n{font-family:var(--mono);font-size:11px}
+.step .mins{margin-left:auto;font-family:var(--mono);font-size:11px;opacity:.7}
+.step[aria-current="true"]{background:var(--cobalt);color:#fff}
+.step[aria-current="true"] .n,.step[aria-current="true"] .mins{color:var(--sun)}
+
+.stage{flex:1;overflow-y:auto;padding:32px 42px 110px;min-width:0}
+.slide{display:none;animation:in .3s ease both}
+.slide.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--tomato);margin-bottom:10px}
+h1{font-family:var(--display);font-size:clamp(30px,4.4vw,54px);font-weight:700;letter-spacing:-.03em;line-height:1.03;margin:0 0 14px}
+h2{font-family:var(--display);font-size:21px;font-weight:600;margin:28px 0 12px}
+.lede{font-size:18px;color:var(--grey);max-width:56ch;margin:0 0 22px}
+.en{color:var(--grey);font-size:15px}
+
+/* cover */
+.cover{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:56vh}
+.cover h1{font-size:clamp(38px,6vw,72px)}
+.board{background:var(--cobalt);color:#fff;border-radius:16px;padding:26px 28px;font-family:var(--display)}
+.board .bt{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--sun);text-transform:uppercase;margin-bottom:14px}
+.board .li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.3);font-size:20px}
+.board .li:last-child{border:none}
+.board .li span:last-child{color:var(--sun)}
+
+.goal{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);font-size:16px}
+.goal b{font-family:var(--mono);font-size:12px;color:var(--tomato);padding-top:3px}
+
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--white);border:2px solid var(--line);border-radius:14px;padding:18px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--tomato)}
+
+/* speak cards */
+.say{text-align:left;width:100%;background:var(--white);border:2px solid var(--line);border-radius:14px;padding:18px;transition:.15s}
+.say:hover{border-color:var(--cobalt);background:var(--cobalt-soft);transform:translateY(-2px)}
+.say .es{font-family:var(--display);font-size:clamp(21px,2.4vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.say .ph{font-family:var(--mono);font-size:12.5px;color:var(--tomato);margin-top:7px}
+.say .tr{font-size:15px;color:var(--grey);margin-top:4px}
+.say .emo{font-size:30px;line-height:1;margin-bottom:8px;display:block}
+.au{font-family:var(--mono);font-size:10px;color:var(--grey);margin-top:10px;letter-spacing:.1em}
+
+/* gender pills */
+.gen{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;letter-spacing:.06em}
+.un{background:var(--cobalt);color:#fff}
+.una{background:var(--tomato);color:#fff}
+
+/* slot machine */
+.slot{background:var(--cobalt-deep);border-radius:18px;padding:28px;color:#fff}
+.slot-out{font-family:var(--display);font-weight:700;font-size:clamp(26px,4vw,46px);letter-spacing:-.03em;line-height:1.15;
+  background:#fff;color:var(--cobalt-deep);border-radius:12px;padding:22px 24px;min-height:1.6em;text-align:center}
+.slot-ph{font-family:var(--mono);font-size:13px;color:var(--sun);text-align:center;margin-top:12px;min-height:1.4em}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.reel{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:14px;text-align:center}
+.reel .rl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--sun);text-transform:uppercase}
+.reel .rv{font-family:var(--display);font-size:22px;font-weight:600;margin:8px 0;min-height:1.3em}
+.reel button{font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.4)}
+.reel button:hover{background:#fff;color:var(--cobalt-deep)}
+
+/* dialogue */
+.dlg{display:grid;gap:10px;max-width:920px}
+.turn{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start;padding:14px 16px;border-radius:12px;background:var(--tile);border:1px solid var(--line)}
+.turn.you{background:var(--cobalt-soft);border-color:var(--cobalt)}
+.who{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tomato);padding-top:6px}
+.turn.you .who{color:var(--cobalt)}
+.line{font-family:var(--display);font-size:clamp(19px,2.2vw,26px);font-weight:600;letter-spacing:-.01em}
+.turn .tr{font-size:14.5px;color:var(--grey);margin-top:3px}
+.spk{font-size:19px;padding:4px 8px;border-radius:8px;border:1px solid var(--line)}
+.spk:hover{background:var(--sun)}
+
+/* price */
+.price{font-family:var(--display);font-weight:700;font-size:clamp(46px,8vw,96px);letter-spacing:-.04em;text-align:center;line-height:1}
+.price-w{font-family:var(--display);font-size:clamp(20px,3vw,32px);text-align:center;color:var(--cobalt);margin-top:10px;min-height:1.4em}
+
+/* roll card */
+.roll{background:var(--white);border:2px solid var(--cobalt);border-radius:18px;padding:26px}
+.roll h3{font-family:var(--display);font-size:26px;font-weight:700;margin:6px 0 12px}
+.roll .row{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:16px}
+.roll .row b{font-family:var(--mono);font-size:11px;color:var(--tomato);min-width:78px;padding-top:3px;text-transform:uppercase;letter-spacing:.08em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{font-family:var(--display);font-size:16px;font-weight:600;padding:7px 13px;border-radius:99px;background:var(--cobalt-soft);border:1px solid var(--cobalt);color:var(--cobalt-deep)}
+
+.big-btn{background:var(--sun);color:var(--cobalt-deep);font-family:var(--display);font-weight:700;font-size:17px;padding:14px 24px;border-radius:10px}
+.big-btn:hover{filter:brightness(1.06)}
+.ghost{background:var(--white);border:2px solid var(--cobalt);color:var(--cobalt);font-weight:700;font-size:15px;padding:12px 20px;border-radius:10px}
+.ghost:hover{background:var(--cobalt-soft)}
+
+/* game */
+.q{font-family:var(--display);font-size:clamp(24px,3.4vw,38px);font-weight:700;letter-spacing:-.02em;margin:6px 0}
+.opt{display:block;width:100%;text-align:left;padding:15px 18px;border-radius:12px;background:var(--white);border:2px solid var(--line);
+  font-family:var(--display);font-size:20px;font-weight:600;margin-bottom:10px}
+.opt:hover{border-color:var(--cobalt);background:var(--cobalt-soft)}
+.opt.right{background:#E4F3DD;border-color:var(--olive)}
+.opt.wrong{background:#FCE3E0;border-color:var(--tomato)}
+.fb{font-size:16px;color:var(--grey);min-height:50px;padding:6px 2px}
+.score{font-family:var(--mono);font-size:14px;color:var(--tomato)}
+
+footer.nav{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;padding:11px 26px;border-top:2px solid var(--cobalt);background:rgba(255,255,255,.96);backdrop-filter:blur(6px)}
+.dots{display:flex;gap:7px;margin:0 auto}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dot.on{background:var(--tomato);transform:scale(1.3)}
+.kit-btn{background:var(--cobalt);color:#fff;font-weight:700;font-size:14px;padding:11px 16px;border-radius:10px}
+
+.kit{position:fixed;right:0;top:0;bottom:0;width:380px;max-width:88vw;background:var(--white);border-left:6px solid var(--sun);
+  padding:26px;overflow-y:auto;transform:translateX(102%);transition:transform .3s ease;z-index:40;box-shadow:-14px 0 40px rgba(9,36,89,.14)}
+.kit.open{transform:none}
+.kit h3{font-family:var(--display);font-size:25px;margin:0 0 4px}
+.kit p.sub{color:var(--grey);font-size:14px;margin:0 0 18px}
+.kit ul{padding:0;margin:0}
+.kit li{list-style:none;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.kit li:hover .k-es{color:var(--tomato)}
+.kit .k-es{font-family:var(--display);font-size:20px;font-weight:700}
+.kit .k-ph{font-family:var(--mono);font-size:11.5px;color:var(--tomato)}
+.kit .k-tr{font-size:14px;color:var(--grey);margin-top:2px}
+.kit .close{position:absolute;top:16px;right:20px;font-size:26px;color:var(--grey);line-height:1}
+
+@media (max-width:900px){
+  .cover{grid-template-columns:1fr;gap:22px;min-height:auto}
+  .main{flex-direction:column}
+  nav.rail{width:100%;display:flex;gap:6px;overflow-x:auto;border-right:none;border-bottom:1px solid var(--line);padding:10px}
+  .rail-t{display:none}
+  .step{width:auto;white-space:nowrap}.step .mins{display:none}
+  .stage{padding:20px 16px 80px}
+  .g2,.g3,.g4{grid-template-columns:1fr 1fr}
+  .reels{grid-template-columns:1fr}
+  .turn{grid-template-columns:1fr}
+  .clock{font-size:28px;min-width:112px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="azulejo"></div>
+
+<header class="bar">
+  <div class="brand">En la cafetería<span>Español A0 · 50 min · tu primera conversación</span></div>
+  <div class="timer">
+    <div class="presets">
+      <button data-set="30">30s</button><button data-set="60">1m</button>
+      <button data-set="120">2m</button><button data-set="300">5m</button>
+    </div>
+    <div class="clock" id="clock">00:00</div>
+    <button class="tbtn go" id="toggle">Empezar</button>
+    <button class="tbtn" id="reset">Reiniciar</button>
+  </div>
+</header>
+
+<div class="main">
+  <nav class="rail" id="rail"><div class="rail-t">La clase de hoy</div></nav>
+  <div class="stage" id="stage">
+
+    <!-- 0 · portada -->
+    <section class="slide on" data-title="Bienvenida" data-mins="3" data-time="180">
+      <div class="cover">
+        <div>
+          <div class="eyebrow">Clase 1 · Nivel A0</div>
+          <h1>Hoy pides un café en español.</h1>
+          <p class="lede">Today you will order a coffee, ask the price and pay — in Spanish, out loud, before this class ends. <b>You need seven words.</b> That's all.</p>
+          <button class="big-btn" onclick="go(1)">Empezar / Start</button>
+        </div>
+        <div class="board">
+          <div class="bt">Carta · Menu</div>
+          <div class="li"><span>un café con leche</span><span>1,80 €</span></div>
+          <div class="li"><span>una caña</span><span>2,50 €</span></div>
+          <div class="li"><span>un bocadillo</span><span>4,00 €</span></div>
+          <div class="li"><span>una tortilla</span><span>3,20 €</span></div>
+        </div>
+      </div>
+      <h2>Tus tres objetivos / Your three goals</h2>
+      <div class="goal"><b>01</b><div><b>Pedir:</b> “Un café, por favor.” — Order a drink or food.</div></div>
+      <div class="goal"><b>02</b><div><b>Preguntar el precio:</b> “¿Cuánto es?” — Understand prices from 1 to 20.</div></div>
+      <div class="goal"><b>03</b><div><b>Sobrevivir:</b> say “I don't understand” and “again, please” without English.</div></div>
+      <p class="en" style="margin-top:22px">💡 Haz clic en cualquier frase azul para escucharla / Click any blue phrase to hear it.</p>
+    </section>
+
+    <!-- 1 · saludos -->
+    <section class="slide" data-title="Saludos" data-mins="8" data-time="480">
+      <div class="eyebrow">Paso 1 · The first ten seconds</div>
+      <h1>Hola. Gracias. Adiós.</h1>
+      <p class="lede">Click each card to listen. Then repeat <b>three times</b>, loud. The red line is the pronunciation.</p>
+      <div class="grid g3" id="greet"></div>
+      <h2>Una regla / One rule</h2>
+      <div class="card" style="border-color:var(--cobalt)">
+        <p style="margin:0;font-size:18px">In Spain you say <b class="es">buenos días</b> in the morning, <b>buenas tardes</b> after lunch (≈14:00) and <b>buenas noches</b> after dark. <b>Hola</b> works always, all day, with everybody.</p>
+      </div>
+    </section>
+
+    <!-- 2 · la carta -->
+    <section class="slide" data-title="La carta" data-mins="9" data-time="540">
+      <div class="eyebrow">Paso 2 · The menu</div>
+      <h1>Diez cosas para pedir</h1>
+      <p class="lede">Every noun is <span class="gen un">UN</span> or <span class="gen una">UNA</span>. Don't translate it — learn the two words together, like one word.</p>
+      <div class="grid g4" id="menu"></div>
+      <div class="card" style="margin-top:20px;border-color:var(--tomato)">
+        <div class="tag">Truco / Trick</div>
+        <p style="margin:8px 0 0;font-size:18px">Words ending in <b>-o</b> → usually <span class="gen un">UN</span>. Words ending in <b>-a</b> → usually <span class="gen una">UNA</span>. It's not perfect, but today it works.</p>
+      </div>
+    </section>
+
+    <!-- 3 · máquina de pedidos -->
+    <section class="slide" data-title="Máquina de pedidos" data-mins="9" data-time="540">
+      <div class="eyebrow">Paso 3 · The order machine</div>
+      <h1>Construye tu frase</h1>
+      <p class="lede">Press the three buttons, read the sentence out loud, then press <b>Escuchar</b> to compare. Repeat until it feels easy.</p>
+      <div class="slot">
+        <div class="slot-out" id="sOut">Pulsa los botones ↓</div>
+        <div class="slot-ph" id="sPh"></div>
+        <div class="reels">
+          <div class="reel"><div class="rl">1 · Cortesía</div><div class="rv" id="r0">—</div><button onclick="spin(0)">Cambiar</button></div>
+          <div class="reel"><div class="rl">2 · Qué quieres</div><div class="rv" id="r1">—</div><button onclick="spin(1)">Cambiar</button></div>
+          <div class="reel"><div class="rl">3 · Final</div><div class="rv" id="r2">—</div><button onclick="spin(2)">Cambiar</button></div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+          <button class="big-btn" onclick="spinAll()">🎲 Todo aleatorio</button>
+          <button class="ghost" onclick="speak(document.getElementById('sOut').textContent)">🔊 Escuchar</button>
+          <button class="ghost" onclick="setTimer(60,true)">⏱ Repetir 60s</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · números -->
+    <section class="slide" data-title="Números y precios" data-mins="8" data-time="480">
+      <div class="eyebrow">Paso 4 · Numbers 1–20</div>
+      <h1>¿Cuánto es?</h1>
+      <div class="grid g4" id="nums" style="margin-bottom:26px"></div>
+      <div class="card" style="border-color:var(--cobalt);padding:26px">
+        <div class="tag" style="text-align:center">Escucha el precio y dilo en voz alta</div>
+        <div class="price" id="pNum">—</div>
+        <div class="price-w" id="pWord">Pulsa “Otro precio”</div>
+        <div style="display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap">
+          <button class="big-btn" onclick="newPrice()">Otro precio</button>
+          <button class="ghost" onclick="revealPrice()">Ver la respuesta</button>
+          <button class="ghost" onclick="speak(priceWord)">🔊 Escuchar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · diálogo -->
+    <section class="slide" data-title="El diálogo" data-mins="8" data-time="480">
+      <div class="eyebrow">Paso 5 · The whole conversation</div>
+      <h1>Tú y el camarero</h1>
+      <p class="lede">First we read it together. Then you are <b>TÚ</b> and I am the waiter. Then we change roles. Click 🔊 on any line.</p>
+      <div class="dlg" id="dlg"></div>
+      <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+        <button class="ghost" onclick="setTimer(120,true)">⏱ Role play 2 min</button>
+        <button class="ghost" onclick="toggleHide()" id="hideBtn">🙈 Esconder el inglés</button>
+      </div>
+    </section>
+
+    <!-- 6 · juego -->
+    <section class="slide" data-title="Juego" data-mins="6" data-time="20">
+      <div class="eyebrow">Paso 6 · Game</div>
+      <h1>¿Un o una?</h1>
+      <p class="lede">20 seconds per question. Choose the correct sentence.</p>
+      <div class="card" style="padding:26px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div class="tag" id="gCount">Pregunta 1 de 8</div>
+          <div class="score" id="gScore">Aciertos: 0</div>
+        </div>
+        <p class="q" id="gQ">—</p>
+        <div id="gOpts" style="margin-top:14px"></div>
+        <div class="fb" id="gFb"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="big-btn" id="gNext" onclick="gameNext()">Empezar juego</button>
+          <button class="ghost" onclick="gameReset()">Reiniciar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · reto -->
+    <section class="slide" data-title="Reto final" data-mins="5" data-time="90">
+      <div class="eyebrow">Paso 7 · Final challenge</div>
+      <h1>90 segundos en el bar</h1>
+      <p class="lede">Sin inglés. If you get stuck, open the <b>Kit</b> and use a Spanish phrase. Silence is the only mistake.</p>
+      <div class="roll">
+        <div class="tag" id="cTag">Tarjeta</div>
+        <h3 id="cTitle">Pulsa “Sacar tarjeta”</h3>
+        <div class="row"><b>Situación</b><div id="cSit">—</div></div>
+        <div class="row"><b>Pide</b><div id="cGoal">—</div></div>
+        <div class="chips" id="cChips"></div>
+        <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+          <button class="big-btn" onclick="card()">Sacar tarjeta</button>
+          <button class="ghost" onclick="setTimer(90,true)">⏱ 90 segundos</button>
+          <button class="ghost" onclick="openKit()">🆘 Abrir kit</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · cierre -->
+    <section class="slide" data-title="Cierre" data-mins="3" data-time="180">
+      <div class="eyebrow">Paso 8 · Fin</div>
+      <h1>Cinco frases se van contigo</h1>
+      <div class="grid g3" id="close"></div>
+      <h2>Tarea / Homework</h2>
+      <div class="goal"><b>01</b><div>Say your order out loud 10 times tomorrow morning: <b>“Un café con leche, por favor.”</b></div></div>
+      <div class="goal"><b>02</b><div>Count from 1 to 10 in Spanish while you walk. Every day.</div></div>
+      <div class="goal"><b>03</b><div>Learn 3 new menu words and bring them to the next class.</div></div>
+    </section>
+
+  </div>
+</div>
+
+<footer class="nav">
+  <button class="ghost" onclick="go(idx-1)">← Anterior</button>
+  <div class="dots" id="dots"></div>
+  <button class="kit-btn" onclick="openKit()">🆘 Kit de rescate</button>
+  <button class="ghost" onclick="go(idx+1)">Siguiente →</button>
+</footer>
+</div>
+
+<aside class="kit" id="kit" aria-label="Kit de rescate">
+  <button class="close" onclick="closeKit()" aria-label="Cerrar">×</button>
+  <h3>Kit de rescate</h3>
+  <p class="sub">When you don't understand. Click to listen.</p>
+  <ul id="kitList"></ul>
+</aside>
+
+<script>
+/* ===== AUDIO ===== */
+let voiceES=null;
+function pickVoice(){
+  const v=speechSynthesis.getVoices();
+  voiceES=v.find(x=>x.lang==='es-ES')||v.find(x=>x.lang&&x.lang.startsWith('es'))||null;
+}
+pickVoice();speechSynthesis.onvoiceschanged=pickVoice;
+function speak(t){
+  if(!t)return;
+  try{speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(t.replace(/[¿¡]/g,''));
+    u.lang='es-ES';u.rate=.82;if(voiceES)u.voice=voiceES;
+    speechSynthesis.speak(u);}catch(e){}
+}
+
+/* ===== DATA ===== */
+const GREET=[
+ ["👋","Hola","OH-lah","Hi / Hello"],
+ ["☀️","Buenos días","BWEH-nos DEE-as","Good morning"],
+ ["🌇","Buenas tardes","BWEH-nas TAR-des","Good afternoon"],
+ ["🙏","Por favor","por fah-BOR","Please"],
+ ["💛","Gracias","GRAH-thee-as","Thank you"],
+ ["👋","Adiós","ah-dee-OS","Goodbye"]
+];
+const MENU=[
+ ["☕","un café","oon kah-FEH","a coffee","un"],
+ ["🥛","un café con leche","oon kah-FEH kon LEH-cheh","a white coffee","un"],
+ ["🍵","un té","oon TEH","a tea","un"],
+ ["💧","un agua","oon AH-gwa","a water","un"],
+ ["🍺","una caña","OO-na KAH-nya","a small beer","una"],
+ ["🍷","una copa de vino","OO-na KOH-pa de BEE-no","a glass of wine","una"],
+ ["🍊","un zumo de naranja","oon THOO-mo de na-RAN-ha","an orange juice","un"],
+ ["🥪","un bocadillo","oon bo-ka-DEE-yo","a sandwich","un"],
+ ["🥔","una tortilla","OO-na tor-TEE-ya","a Spanish omelette","una"],
+ ["🥐","un croissant","oon krwah-SAN","a croissant","un"],
+ ["🍰","una tarta","OO-na TAR-ta","a cake","una"],
+ ["🧾","la cuenta","la KWEN-ta","the bill","la"]
+];
+const NUMS=[["1","uno"],["2","dos"],["3","tres"],["4","cuatro"],["5","cinco"],["6","seis"],["7","siete"],["8","ocho"],["9","nueve"],["10","diez"],["11","once"],["12","doce"],["15","quince"],["20","veinte"],["50","cincuenta"],["0","cero"]];
+const REELS=[
+ [["Hola,","OH-lah"],["Buenos días,","BWEH-nos DEE-as"],["Perdón,","per-DON"],["Oiga,","OY-ga"]],
+ [["un café","oon kah-FEH"],["una caña","OO-na KAH-nya"],["un bocadillo","oon bo-ka-DEE-yo"],["una tortilla","OO-na tor-TEE-ya"],["un zumo de naranja","oon THOO-mo de na-RAN-ha"],["la cuenta","la KWEN-ta"]],
+ [["por favor.","por fah-BOR"],["por favor. Gracias.","por fah-BOR. GRAH-thee-as"],["para llevar, por favor.","PA-ra yeh-BAR, por fah-BOR"]]
+];
+const DLG=[
+ ["Camarero","Hola, buenos días. ¿Qué desea?","Hello, good morning. What would you like?",0],
+ ["Tú","Hola. Un café con leche, por favor.","Hello. A white coffee, please.",1],
+ ["Camarero","¿Algo más?","Anything else?",0],
+ ["Tú","Sí, una tortilla también, por favor.","Yes, an omelette too, please.",1],
+ ["Camarero","Muy bien. Ahora mismo.","Very good. Right away.",0],
+ ["Tú","Perdón, ¿cuánto es?","Excuse me, how much is it?",1],
+ ["Camarero","Son cinco euros con veinte.","It's five euros twenty.",0],
+ ["Tú","Aquí tiene. Gracias, adiós.","Here you are. Thank you, goodbye.",1]
+];
+const GAME=[
+ {q:"____ café, por favor.",o:["Un café, por favor.","Una café, por favor."],a:0,f:"café → UN. Termina en -é, pero es masculino. Apréndelo como una sola palabra: “uncafé”."},
+ {q:"____ caña, por favor.",o:["Un caña, por favor.","Una caña, por favor."],a:1,f:"caña → UNA. Termina en -a."},
+ {q:"How do you ask for the bill?",o:["¿Dónde está?","La cuenta, por favor.","Muy bien."],a:1,f:"“La cuenta, por favor.” Tres palabras y ya puedes pagar en toda España."},
+ {q:"____ tortilla y ____ zumo.",o:["un tortilla y una zumo","una tortilla y un zumo"],a:1,f:"tortilla → UNA. zumo → UN. La regla -a / -o funciona aquí."},
+ {q:"You don't understand the waiter. You say:",o:["No entiendo.","No gracias.","Hasta luego."],a:0,f:"“No entiendo” = I don't understand. Nunca digas nada en inglés: di esto."},
+ {q:"It's 8 in the morning. You say:",o:["Buenas noches","Buenos días","Buenas tardes"],a:1,f:"Antes de comer: buenos días."},
+ {q:"“¿Cuánto es?” significa:",o:["Where is it?","How much is it?","What is it?"],a:1,f:"¿Cuánto es? = How much is it? Escúchalo, memorízalo, úsalo."},
+ {q:"The waiter speaks very fast. You say:",o:["Más despacio, por favor.","Más grande, por favor.","Más tarde, por favor."],a:0,f:"despacio = slowly. Esta frase te salva en cualquier país hispanohablante."}
+];
+const CARDS=[
+ {t:"El desayuno",sit:"Son las 8 de la mañana. Entras en un bar en Madrid.",goal:"Un café con leche y un croissant. Después, la cuenta.",ch:["Buenos días","por favor","¿Cuánto es?"]},
+ {t:"La terraza",sit:"Hace calor. Estás en una terraza a las 6 de la tarde.",goal:"Una caña y una tortilla.",ch:["Buenas tardes","una caña","gracias"]},
+ {t:"Para llevar",sit:"Tienes prisa. No hay tiempo para sentarte.",goal:"Un café para llevar y pagar rápido.",ch:["para llevar","Perdón","la cuenta"]},
+ {t:"No entiendo",sit:"El camarero habla muy rápido y no entiendes nada.",goal:"Pedir un té… y pedirle que hable despacio dos veces.",ch:["No entiendo","Más despacio","Otra vez, por favor"]},
+ {t:"Con amigos",sit:"Estás con dos amigos. Pides para los tres.",goal:"Dos cafés y un zumo de naranja.",ch:["dos cafés","y","por favor"]},
+ {t:"El error",sit:"Pediste un té y el camarero trae un café.",goal:"Decirlo con calma y pedir tu té.",ch:["Perdón","yo pedí un té","gracias"]}
+];
+const KIT=[
+ ["No entiendo.","no en-tee-EN-do","I don't understand."],
+ ["Otra vez, por favor.","OH-tra beth, por fah-BOR","Again, please."],
+ ["Más despacio, por favor.","mas des-PA-thee-o","More slowly, please."],
+ ["¿Cómo se dice… en español?","KOH-mo se DEE-the","How do you say… in Spanish?"],
+ ["¿Qué significa…?","keh sig-nee-FEE-ka","What does… mean?"],
+ ["No sé.","no SEH","I don't know."],
+ ["Un momento, por favor.","oon mo-MEN-to","One moment, please."],
+ ["¿Puede repetir?","PWEH-de re-pe-TEER","Can you repeat?"]
+];
+const CLOSE=[["Hola / Buenos días","OH-lah"],["Un café, por favor.","oon kah-FEH por fah-BOR"],["¿Cuánto es?","KWAN-to es"],["No entiendo.","no en-tee-EN-do"],["Gracias, adiós.","GRAH-thee-as, ah-dee-OS"]];
+
+/* ===== NAV ===== */
+const slides=[...document.querySelectorAll('.slide')];
+const rail=document.getElementById('rail'),dots=document.getElementById('dots');
+let idx=0;
+slides.forEach((s,i)=>{
+  const b=document.createElement('button');b.className='step';
+  b.innerHTML=`<span class="n">${String(i).padStart(2,'0')}</span><span>${s.dataset.title}</span><span class="mins">${s.dataset.mins}′</span>`;
+  b.onclick=()=>go(i);rail.appendChild(b);
+  const d=document.createElement('div');d.className='dot';dots.appendChild(d);
+});
+function go(n){
+  if(n<0||n>=slides.length)return;idx=n;
+  slides.forEach((s,i)=>s.classList.toggle('on',i===n));
+  [...rail.querySelectorAll('.step')].forEach((b,i)=>b.setAttribute('aria-current',i===n));
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===n));
+  document.getElementById('stage').scrollTop=0;
+  setTimer(+slides[n].dataset.time,false);
+}
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight')go(idx+1);
+  if(e.key==='ArrowLeft')go(idx-1);
+  if(e.key.toLowerCase()==='t'){e.preventDefault();toggleTimer();}
+  if(e.key==='Escape')closeKit();
+});
+
+/* ===== TIMER ===== */
+const clock=document.getElementById('clock'),tgl=document.getElementById('toggle');
+let left=180,total=180,tick=null,running=false;
+function paint(){
+  const m=Math.floor(left/60),s=left%60;
+  clock.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  clock.className='clock'+(left===0?' done':running?(left<=10?' low':' run'):'');
+}
+function setTimer(sec,start){clearInterval(tick);running=false;total=left=sec||60;tgl.textContent='Empezar';paint();if(start)toggleTimer();}
+function toggleTimer(){
+  if(running){clearInterval(tick);running=false;tgl.textContent='Continuar';paint();return;}
+  if(left===0)left=total;
+  running=true;tgl.textContent='Pausa';paint();
+  tick=setInterval(()=>{left--;paint();if(left<=0){clearInterval(tick);running=false;tgl.textContent='Empezar';beep();paint();}},1000);
+}
+tgl.onclick=toggleTimer;
+document.getElementById('reset').onclick=()=>setTimer(total,false);
+document.querySelectorAll('.presets button').forEach(b=>b.onclick=()=>setTimer(+b.dataset.set,true));
+function beep(){try{
+  const a=new (window.AudioContext||window.webkitAudioContext)();
+  [0,.22,.44].forEach(t=>{const o=a.createOscillator(),g=a.createGain();
+    o.frequency.value=740;o.connect(g);g.connect(a.destination);
+    g.gain.setValueAtTime(.0001,a.currentTime+t);
+    g.gain.exponentialRampToValueAtTime(.25,a.currentTime+t+.02);
+    g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t+.18);
+    o.start(a.currentTime+t);o.stop(a.currentTime+t+.2);});
+}catch(e){}}
+paint();
+
+/* ===== GREETINGS + MENU + NUMBERS ===== */
+document.getElementById('greet').innerHTML=GREET.map(([e,es,ph,tr])=>
+ `<button class="say" data-say="${es}"><span class="emo">${e}</span><div class="es">${es}</div><div class="ph">${ph}</div><div class="tr">${tr}</div><div class="au">🔊 clic para escuchar</div></button>`).join('');
+document.getElementById('menu').innerHTML=MENU.map(([e,es,ph,tr,g])=>
+ `<button class="say" data-say="${es}"><span class="emo">${e}</span><span class="gen ${g==='una'?'una':'un'}">${g.toUpperCase()}</span><div class="es" style="margin-top:8px">${es}</div><div class="ph">${ph}</div><div class="tr">${tr}</div></button>`).join('');
+document.getElementById('nums').innerHTML=NUMS.map(([n,w])=>
+ `<button class="say" data-say="${w}" style="text-align:center"><div class="es" style="font-size:34px">${n}</div><div class="ph" style="font-size:15px">${w}</div></button>`).join('');
+document.getElementById('close').innerHTML=CLOSE.map(([es,ph])=>
+ `<button class="say" data-say="${es}"><div class="es">${es}</div><div class="ph">${ph}</div></button>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});
+
+/* ===== SLOT ===== */
+let pick=[0,0,0];
+function spin(i){pick[i]=(pick[i]+1)%REELS[i].length;draw()}
+function spinAll(){pick=pick.map((_,i)=>Math.floor(Math.random()*REELS[i].length));draw();speak(document.getElementById('sOut').textContent)}
+function draw(){
+  pick.forEach((p,i)=>document.getElementById('r'+i).textContent=REELS[i][p][0]);
+  const t=pick.map((p,i)=>REELS[i][p][0]).join(' ');
+  document.getElementById('sOut').textContent=t;
+  document.getElementById('sPh').textContent=pick.map((p,i)=>REELS[i][p][1]).join(' · ');
+}
+draw();
+
+/* ===== PRICES ===== */
+const UNITS=["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte"];
+let priceWord="",priceShown=false;
+function newPrice(){
+  const e=1+Math.floor(Math.random()*19),c=[0,10,20,50,80,90][Math.floor(Math.random()*6)];
+  document.getElementById('pNum').textContent=`${e},${String(c).padStart(2,'0')} €`;
+  priceWord = c===0 ? `Son ${UNITS[e]} euros.` : `Son ${UNITS[e]} euros con ${cent(c)}.`;
+  document.getElementById('pWord').textContent='¿Cómo se dice? Piensa 5 segundos…';
+  priceShown=false;setTimer(30,false);
+}
+function cent(c){return {10:"diez",20:"veinte",50:"cincuenta",80:"ochenta",90:"noventa"}[c]}
+function revealPrice(){document.getElementById('pWord').textContent=priceWord;speak(priceWord);priceShown=true}
+
+/* ===== DIALOGUE ===== */
+let hidden=false;
+document.getElementById('dlg').innerHTML=DLG.map(([w,es,tr,you])=>
+ `<div class="turn ${you?'you':''}"><div class="who">${w}</div>
+   <div><div class="line">${es} <button class="spk" data-say="${es}">🔊</button></div>
+   <div class="tr">${tr}</div></div></div>`).join('');
+function toggleHide(){
+  hidden=!hidden;
+  document.querySelectorAll('#dlg .tr').forEach(t=>t.style.visibility=hidden?'hidden':'visible');
+  document.getElementById('hideBtn').textContent=hidden?'👀 Mostrar el inglés':'🙈 Esconder el inglés';
+}
+
+/* ===== GAME ===== */
+let gi=-1,gs=0,locked=false;
+function gameNext(){
+  gi++;locked=false;
+  if(gi>=GAME.length){
+    document.getElementById('gQ').textContent=`Final: ${gs} / ${GAME.length}`;
+    document.getElementById('gOpts').innerHTML='';
+    document.getElementById('gFb').textContent=gs>=6?'¡Muy bien! Ya puedes pedir en cualquier bar.':'Bien. Vuelve a “La carta” y repite un/una en voz alta.';
+    document.getElementById('gNext').textContent='Jugar otra vez';
+    document.getElementById('gCount').textContent='Terminado';
+    document.getElementById('gNext').onclick=gameReset;
+    clearInterval(tick);running=false;paint();return;
+  }
+  const g=GAME[gi];
+  document.getElementById('gCount').textContent=`Pregunta ${gi+1} de ${GAME.length}`;
+  document.getElementById('gQ').textContent=g.q;
+  document.getElementById('gFb').textContent='';
+  document.getElementById('gNext').textContent='Siguiente';
+  document.getElementById('gOpts').innerHTML=g.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('');
+  [...document.getElementById('gOpts').children].forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+  setTimer(20,true);
+}
+function answer(i){
+  if(locked)return;locked=true;clearInterval(tick);running=false;paint();
+  const g=GAME[gi],opts=[...document.getElementById('gOpts').children];
+  opts.forEach((b,j)=>{if(j===g.a)b.classList.add('right');else if(j===i)b.classList.add('wrong')});
+  if(i===g.a)gs++;
+  document.getElementById('gScore').textContent=`Aciertos: ${gs}`;
+  document.getElementById('gFb').textContent=(i===g.a?'✔ ':'✕ ')+g.f;
+  speak(g.o[g.a]);
+}
+function gameReset(){gi=-1;gs=0;document.getElementById('gScore').textContent='Aciertos: 0';document.getElementById('gNext').onclick=gameNext;gameNext()}
+
+/* ===== CARDS ===== */
+let used=[];
+function card(){
+  if(used.length===CARDS.length)used=[];
+  let i;do{i=Math.floor(Math.random()*CARDS.length)}while(used.includes(i));
+  used.push(i);const c=CARDS[i];
+  document.getElementById('cTag').textContent=`Tarjeta ${used.length} de ${CARDS.length}`;
+  document.getElementById('cTitle').textContent=c.t;
+  document.getElementById('cSit').textContent=c.sit;
+  document.getElementById('cGoal').textContent=c.goal;
+  document.getElementById('cChips').innerHTML=c.ch.map(x=>`<span class="chip" data-say="${x}">${x}</span>`).join('');
+  setTimer(90,false);
+}
+
+/* ===== KIT ===== */
+document.getElementById('kitList').innerHTML=KIT.map(([es,ph,tr])=>
+ `<li data-say="${es}"><div class="k-es">${es}</div><div class="k-ph">${ph}</div><div class="k-tr">${tr}</div></li>`).join('');
+function openKit(){document.getElementById('kit').classList.add('open')}
+function closeKit(){document.getElementById('kit').classList.remove('open')}
+
+go(0);
+</script>
+</body>
+</html>

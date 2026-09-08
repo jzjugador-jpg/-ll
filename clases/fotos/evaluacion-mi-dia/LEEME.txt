@@ -1,0 +1,22 @@
+FOTOS DE "EVALUACION DE RUTA · MI DIA Y MIS RAZONES"
+====================================================
+
+Mete aqui las imagenes con ESTOS NOMBRES EXACTOS (minusculas, .jpg):
+
+   manana.jpg    colegio.jpg   comida.jpg
+   deporte.jpg   tarde.jpg     noche.jpg
+
+AQUI LAS FOTOS VALEN DOBLE: son el estimulo de la parte hablada, que es
+la mitad de la nota. Si son fotos REALES del alumno (su cocina, su
+mochila, su campo de futbol), habla mas y habla mejor. Pidelas a la
+familia antes de la sesion.
+
+Reglas:
+- Si una foto no esta, sale el emoji. No se rompe nada.
+- Da igual el tamano o la orientacion: se recorta sola y centrada.
+- Recomendado: 800 px de ancho (~80 KB por foto).
+- Otro tutor copia esta carpeta y pone SUS fotos con los mismos nombres.
+
+Tambien puedes probar fotos sin guardarlas: Modo profe -> tarjeta
+"Mis fotos" -> arrastra imagenes ahi. Se asignan en orden a las seis
+tareas y se pierden al cerrar la pagina.

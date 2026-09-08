@@ -1,0 +1,789 @@
+<!--META
+titulo: Un día en mi vida · integración
+tema: integración de presente irregular, reflexivos y por/para
+objetivo: Cuenta su día entero seguido, con conectores, y responde repreguntas usando por y para.
+nivel: A2
+edad: 11-13
+duracion: 50
+ruta: Mi día y mis razones
+ruta_objetivo: contar mi rutina y explicar mis razones
+orden: 4 de 5
+tipo: clase
+requisitos: ha hecho las clases 1, 2 y 3 de la ruta
+salida: habla 90 segundos seguidos sobre su día y sostiene tres repreguntas
+personaje: ninguno
+serie: ninguna
+mecanicas: ordenar el guion, banco de conectores, ensayo por bloques con foto, mazo de repreguntas, la toma buena con cronometro
+tarea_pdf: si
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un día en mi vida — integración (clase de 50 min)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#0B1226;
+  --violeta:#2B2A6E;
+  --cesped:#12B76A;
+  --cesped-osc:#0B7C48;
+  --ambar:#FFA92E;
+  --ambar-osc:#B36F0B;
+  --rojo:#FF5C5C;
+  --azul:#3EA0FF;
+  --rosa:#FF5C8A;
+  --sol:#FFC93C;
+  --nube:#F3F5FF;
+  --tinta:#141737;
+  --gris:#7178AC;
+  --sombra:0 12px 0 rgba(0,0,0,.16);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Nunito',system-ui,sans-serif;
+  background:
+    radial-gradient(900px 460px at 7% -6%, #4A2E10 0%, transparent 58%),
+    radial-gradient(880px 500px at 96% 0%, #14523A 0%, transparent 56%),
+    radial-gradient(700px 420px at 50% 100%, #2B2A6E 0%, transparent 62%),
+    var(--noche);
+  color:var(--nube);min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:'Fredoka',sans-serif;font-weight:600;letter-spacing:-.01em;margin:0}
+.mono{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.1em;font-size:.68rem}
+button{font-family:inherit;cursor:pointer;border:none}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1000px;margin:0 auto;padding:16px 16px 130px}
+
+header.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:8px;z-index:40;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:10px 14px;backdrop-filter:blur(8px)}
+.marca{display:flex;align-items:center;gap:10px;margin-right:auto}
+.marca .em{font-size:1.6rem;line-height:1}
+.marca b{font-family:'Fredoka';font-size:1.02rem;display:block;line-height:1.1}
+.marca span{font-size:.7rem;color:#FFD79B;opacity:.9}
+.chip{display:flex;align-items:center;gap:6px;background:rgba(255,201,60,.15);border:1px solid rgba(255,201,60,.5);color:var(--sol);padding:6px 12px;border-radius:99px;font-weight:900}
+.mini{background:rgba(255,255,255,.12);color:var(--nube);border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:11px;font-weight:700;font-size:.8rem}
+.mini:hover{background:rgba(255,255,255,.22)}
+.mini[aria-pressed="true"]{background:var(--sol);color:var(--tinta);border-color:var(--sol)}
+.mini.claro{background:#fff;color:var(--ambar-osc);border:2px solid rgba(179,111,11,.5);font-weight:900}
+.mini.claro:hover{background:#FFF3D6}
+
+.ruta{display:flex;gap:5px;margin:14px 0 20px;flex-wrap:wrap}
+.ruta button{flex:1 1 78px;min-width:78px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  color:#D8CFF5;border-radius:12px;padding:7px 3px;text-align:center}
+.ruta button b{display:block;font-family:'Fredoka';font-size:.95rem;color:#fff}
+.ruta button small{font-size:.56rem;letter-spacing:.03em;text-transform:uppercase;opacity:.85}
+.ruta button[aria-current="true"]{background:var(--ambar);border-color:var(--ambar);color:var(--tinta)}
+.ruta button[aria-current="true"] b{color:var(--tinta)}
+.ruta button.opc{border-style:dashed;opacity:.75}
+.barra{position:fixed;left:0;top:0;height:4px;background:var(--ambar);width:0;z-index:60;transition:width .4s}
+
+section.paso{display:none}
+section.paso.on{display:block;animation:sube .4s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes sube{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.eyebrow{display:flex;align-items:center;gap:9px;margin-bottom:6px;flex-wrap:wrap}
+.eyebrow .n{font-family:'Space Mono';font-size:.66rem;color:#FFD79B;letter-spacing:.14em}
+.eyebrow .m{background:var(--violeta);color:#fff;border-radius:99px;padding:3px 10px;font-family:'Space Mono';font-size:.64rem;font-weight:700}
+h2{font-size:clamp(1.6rem,4.6vw,2.4rem);line-height:1.05;margin-bottom:6px}
+.orden{font-family:'Fredoka';font-size:clamp(28px,6vw,44px);line-height:1.1;margin:2px 0 12px}
+.intro{color:#D8CFF5;max-width:64ch;margin:0 0 18px;font-size:1rem}
+
+.card{background:var(--nube);color:var(--tinta);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:var(--sombra)}
+.card h3{font-size:1.1rem;color:var(--violeta);margin-bottom:8px}
+.card.dark{background:rgba(255,255,255,.07);color:var(--nube);border:1px solid rgba(255,255,255,.18);box-shadow:none}
+.card.dark h3{color:var(--sol)}
+.profe{display:none;border-left:5px solid var(--sol);background:rgba(255,201,60,.11);color:#FFD873;border-radius:0 12px 12px 0;padding:11px 13px;margin:12px 0;font-size:.9rem;line-height:1.55}
+body.profe-on .profe{display:block}
+.profe b{color:#fff}
+.profe .guion{display:block;background:rgba(0,0,0,.25);border-radius:8px;padding:7px 9px;margin-top:6px;color:#fff;font-style:italic}
+.en{display:none;color:var(--gris);font-size:.86em;font-style:italic}
+body.en-on .en{display:block}
+.card.dark .en{color:#9FA8DA}
+
+/* ── rúbricas: SIEMPRE dentro de tarjeta clara, texto oscuro ── */
+.rubrica{background:#FFF9E8;border:2px solid rgba(179,111,11,.45);border-radius:18px;padding:16px;margin-top:16px;color:var(--tinta)}
+.rub-cab{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.rub-cab b{margin:0;font-family:'Space Mono';font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ambar-osc)}
+.rubrica.tapada .lista-crit{display:none}
+.rubrica.tapada .aviso-tapada{display:block}
+.aviso-tapada{display:none;color:#6B5A2E;font-size:.97rem;font-weight:700;text-align:center;padding:12px 0}
+.crit{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid #E6DCC0;
+  border-radius:14px;padding:12px 14px;margin-bottom:8px;color:var(--tinta);font-size:1.02rem;line-height:1.4}
+.crit:hover{border-color:var(--ambar-osc)}
+.crit .box{flex:none;width:30px;height:30px;border-radius:9px;border:3px solid #CFC3A0;background:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.05rem;color:#fff}
+.crit[aria-pressed="true"]{border-color:#0F9E5C;background:#E9FBF2}
+.crit[aria-pressed="true"] .box{background:#0F9E5C;border-color:#0F9E5C}
+.crit .ct{display:flex;flex-direction:column;gap:3px}
+.crit .ct-t{font-weight:900}
+.crit .ct-e{color:#6B5A2E;font-size:.97rem;font-weight:700}
+.crit[aria-pressed="true"] .ct-t{color:#0B6B3E}
+.crit[aria-pressed="true"] .ct-e{color:#2E7D57}
+
+/* ── FIRMA: el guion del día ── */
+.guionera{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.guionera{grid-template-columns:1fr 1fr}}
+.caja{background:var(--nube);color:var(--tinta);border-radius:20px;padding:16px;box-shadow:var(--sombra)}
+.caja > b{display:block;font-family:'Space Mono';font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);margin-bottom:10px}
+.momentos{display:flex;flex-wrap:wrap;gap:8px}
+.mom{background:#EEF1FF;border:3px solid #D5DCFF;border-radius:14px;padding:10px 14px;font-family:'Fredoka';
+  font-size:clamp(17px,2.7vw,21px);color:var(--tinta);display:inline-flex;align-items:center;gap:8px}
+.mom:hover{border-color:var(--ambar)}
+.mom .e{font-size:1.3em}
+.tira{display:flex;flex-direction:column;gap:8px;min-height:120px}
+.tira .paso-dia{display:flex;align-items:center;gap:10px;background:#FFF6E4;border:3px solid var(--ambar);
+  border-radius:14px;padding:10px 12px;font-size:clamp(17px,2.7vw,21px);font-family:'Fredoka'}
+.tira .paso-dia .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ambar);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.tira .paso-dia .quitar{margin-left:auto;background:none;color:var(--gris);font-size:1.3rem;line-height:1;padding:0 4px}
+.vacio{color:var(--gris);text-align:center;padding:26px 8px;font-size:1rem}
+
+/* ── conectores ── */
+.conex{display:flex;flex-wrap:wrap;gap:10px}
+.conex button{background:var(--violeta);color:#fff;border-radius:14px;padding:12px 18px;font-family:'Fredoka';font-size:clamp(19px,3vw,25px)}
+.conex button[aria-pressed="true"]{background:var(--ambar);color:var(--tinta)}
+.ej-conex{background:var(--nube);color:var(--tinta);border-radius:18px;padding:18px;margin-top:14px;box-shadow:var(--sombra);
+  font-family:'Fredoka';font-size:clamp(20px,3.4vw,28px);min-height:2.6em;display:flex;align-items:center;justify-content:center;text-align:center}
+
+/* ── fotos por bloque ── */
+.bloques{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.bloque{background:var(--nube);color:var(--tinta);border-radius:20px;padding:14px;box-shadow:var(--sombra)}
+.bloque > b{font-family:'Fredoka';font-size:1.25rem;display:block;text-align:center;margin-bottom:8px}
+.foto{width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;position:relative;background:#EEF1FF;
+  display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.foto .emo{font-size:clamp(56px,13vw,88px)}
+.foto .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.6);transform:scale(1.15)}
+.foto img.real{position:relative;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 5px 18px rgba(0,0,0,.35)}
+.lbl-foto{display:block;font-size:.78rem;color:var(--gris);font-weight:700}
+.lbl-foto input[type=file]{font-family:inherit;font-size:.74rem;width:100%;margin-top:4px}
+.lbl-foto input[type=file]::file-selector-button{background:var(--ambar);color:var(--tinta);border:none;border-radius:8px;padding:5px 10px;font-family:inherit;font-weight:700;cursor:pointer;margin-right:7px}
+.pide-bloque{font-size:1rem;line-height:1.5;margin:8px 0 0;color:var(--tinta);font-weight:700}
+
+/* ── mazo de repreguntas ── */
+.mazo{display:flex;flex-direction:column;align-items:center;gap:14px}
+.carta{width:100%;max-width:560px;min-height:190px;background:var(--nube);color:var(--tinta);border-radius:22px;
+  padding:24px;box-shadow:var(--sombra);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.carta .q{font-family:'Fredoka';font-size:clamp(23px,4.6vw,36px);line-height:1.2}
+.carta .obliga{margin-top:12px;background:#FFF6E4;border:2px solid rgba(179,111,11,.4);border-radius:12px;
+  padding:9px 14px;font-weight:900;color:var(--ambar-osc);font-size:1rem}
+.mazo-bts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.mazo-bts button{padding:14px 30px;border-radius:14px;font-family:'Fredoka';font-size:clamp(18px,3vw,24px);color:#fff}
+.mazo-bts .ok{background:#0F9E5C} .mazo-bts .otra{background:#6E6A80}
+
+/* ── la toma buena ── */
+.crono{text-align:center}
+.crono .display{font-family:'Space Mono';font-size:clamp(52px,14vw,96px);font-weight:700;color:var(--ambar);line-height:1}
+.crono .estado{color:#D8CFF5;font-size:1.05rem;margin-top:4px;min-height:1.6em}
+.crono-bts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.crono-bts button{padding:15px 34px;border-radius:15px;font-family:'Fredoka';font-size:clamp(19px,3.2vw,26px);color:#fff}
+.crono-bts .play{background:#0F9E5C} .crono-bts .stop{background:var(--rojo)} .crono-bts .reset{background:#6E6A80}
+
+/* ── cultura ── */
+.fichas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.ficha{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:16px}
+.ficha .bandera{font-size:2.4rem}
+.ficha b{font-family:'Fredoka';font-size:1.15rem;display:block;margin:6px 0 4px}
+.ficha .dato{font-size:1rem;line-height:1.5;color:#E4DCF7}
+.ficha .preg{margin-top:10px;color:var(--sol);font-weight:700;font-size:1rem}
+
+/* ── certificado de clase ── */
+.cert{background:#fff;color:var(--tinta);border-radius:22px;padding:26px;box-shadow:var(--sombra);border:10px solid var(--ambar);outline:4px solid #fff;outline-offset:-16px}
+.cert h3{text-align:center;font-size:1.05rem;color:var(--gris);letter-spacing:.14em;text-transform:uppercase;font-family:'Space Mono'}
+.cert .nom{text-align:center;font-family:'Fredoka';font-size:clamp(30px,7vw,52px);color:var(--ambar-osc);margin:8px 0 4px}
+.cert .lista{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.cert .lista span{border-radius:12px;padding:8px 14px;font-weight:900;color:#fff;font-size:clamp(16px,2.4vw,19px)}
+.cert .deber{background:#FFF6DC;border-radius:14px;padding:14px;margin-top:12px;font-size:1.02rem}
+.pasos-ruta{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.pasos-ruta span{font-family:'Space Mono';font-size:.7rem;padding:6px 10px;border-radius:99px;background:#EEF1FF;color:var(--gris)}
+.pasos-ruta span.hecho{background:var(--cesped);color:#fff}
+
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(11,18,38,.94);border-top:1px solid rgba(255,255,255,.14);padding:10px 16px;display:flex;gap:10px;justify-content:center;backdrop-filter:blur(8px)}
+.nav button{background:var(--ambar);color:var(--tinta);padding:14px 34px;border-radius:14px;font-family:'Fredoka';font-size:clamp(19px,3vw,25px)}
+.nav button.sec{background:rgba(255,255,255,.13);color:var(--nube)}
+.tabla-min{width:100%;border-collapse:collapse;font-size:.95rem}
+.tabla-min td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.14)}
+.tabla-min td:last-child{text-align:right;font-family:'Space Mono';color:var(--sol)}
+@media print{.nav,.ruta,header.top,.barra,.profe{display:none}section.paso{display:none}section.paso.on{display:block}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="barra" id="barra"></div>
+<div class="wrap">
+
+<header class="top">
+  <div class="marca">
+    <span class="em">🎬</span>
+    <span><b>Un día en mi vida</b><span>Integración · clase 4 de 5</span></span>
+  </div>
+  <div class="chip">⭐ <span id="estrellas">0</span></div>
+  <button class="mini" id="btn-en" aria-pressed="false">English</button>
+  <button class="mini" id="btn-profe" aria-pressed="false">Modo profe</button>
+</header>
+
+<nav class="ruta" id="nav-ruta"></nav>
+
+<!-- 1 ─────────────────────────── -->
+<section class="paso on" data-t="Encargo" data-min="5">
+  <div class="eyebrow"><span class="n">ACTIVIDAD 01</span><span class="m">5 MIN</span></div>
+  <h2>Hoy no aprendes nada nuevo</h2>
+  <p class="intro">Hoy juntas las tres clases anteriores en una sola cosa: contar tu día entero, de un tirón, sin parar. La semana que viene es la evaluación, así que esto es el ensayo general.</p>
+
+  <div class="card">
+    <h3>¿Cómo te llamas?</h3>
+    <input id="nombre" placeholder="Escribe tu nombre" style="font-family:Fredoka;font-size:clamp(20px,3.4vw,28px);padding:12px 16px;border-radius:14px;border:4px solid #DDE3FF;width:100%;max-width:420px">
+  </div>
+
+  <div class="card dark">
+    <h3>El encargo de hoy</h3>
+    <p style="font-size:1.08rem;line-height:1.8;margin:0">
+      Al final de la clase vas a hablar <b style="color:var(--ambar)">90 segundos seguidos</b> sobre tu día.<br>
+      Con <b>cinco verbos</b> distintos, <b>dos reflexivos</b>, conectores, y un <b>por</b> y un <b>para</b>.<br>
+      Todo lo de hoy sirve para llegar ahí.
+    </p>
+    <span class="en">Today's goal: 90 seconds of uninterrupted speech about your day.</span>
+  </div>
+
+  <div class="profe">
+    <b>Objetivo:</b> que sepa desde el minuto uno cuál es el producto final. Esta clase se sostiene sobre eso.
+    <span class="guion">"Hoy no te enseño nada nuevo. Hoy montamos lo que ya sabes y lo dices entero de una vez."</span>
+    <b>Criterio:</b> no empieces preguntando por su día. Si lo cuenta ahora, gasta el material y luego repite sin ganas.
+  </div>
+</section>
+
+<!-- 2 ─────────────────────────── -->
+<section class="paso" data-t="Guion" data-min="9">
+  <div class="eyebrow"><span class="n">ACTIVIDAD 02</span><span class="m">9 MIN</span></div>
+  <h2 class="orden">Monta tu día</h2>
+  <p class="intro">Toca los momentos que son de tu día y ponlos en orden. No hace falta usarlos todos.</p>
+
+  <div class="guionera">
+    <div class="caja">
+      <b>Momentos</b>
+      <div class="momentos" id="momentos"></div>
+    </div>
+    <div class="caja">
+      <b>Tu día · <span id="cuenta-tira">0</span> pasos</b>
+      <div class="tira" id="tira"><div class="vacio">Todavía está vacío.<br>Toca un momento de la izquierda.</div></div>
+    </div>
+  </div>
+  <p class="intro" id="msg-guion" style="margin-top:14px">&nbsp;</p>
+
+  <div class="profe">
+    <b>Objetivo:</b> que el contenido sea suyo antes de pedirle que hable. Sin guion propio, a los 20 segundos se queda en blanco.
+    <span class="guion">"Elige solo lo que haces tú de verdad. Si no te duchas por la mañana, no lo pongas."</span>
+    <b>Criterio:</b> mínimo 6 pasos, máximo 10. Si pone tres, pregúntale "¿y entre el colegio y la cena, nada?". Si pone quince, quita: 90 segundos no dan para más de diez.
+    <b>Importante:</b> no corrijas la conjugación aquí. Los momentos ya vienen bien escritos; el trabajo es elegir y ordenar.
+  </div>
+</section>
+
+<!-- 3 ─────────────────────────── -->
+<section class="paso" data-t="Conectores" data-min="5">
+  <div class="eyebrow"><span class="n">ACTIVIDAD 03</span><span class="m">5 MIN</span></div>
+  <h2 class="orden">Pega los pasos</h2>
+  <p class="intro">Una lista no es un relato. Toca cada conector y mira cómo une dos momentos.</p>
+
+  <div class="conex" id="conex"></div>
+  <div class="ej-conex" id="ej-conex"><span>Toca un conector</span></div>
+
+  <div class="profe">
+    <b>Objetivo:</b> los conectores son lo único "nuevo" de hoy, y no son gramática: son pegamento.
+    <span class="guion">"Sin esto suena a lista de la compra. Con esto suena a que cuentas algo."</span>
+    <b>Criterio:</b> que elija <b>tres</b> conectores favoritos y los repita en voz alta. Tres bien usados valen más que ocho reconocidos.
+  </div>
+</section>
+
+<!-- 4 ─────────────────────────── -->
+<section class="paso" data-t="Ensayo" data-min="11">
+  <div class="eyebrow"><span class="n">ACTIVIDAD 04</span><span class="m">11 MIN</span></div>
+  <h2 class="orden">Ensaya por partes</h2>
+  <p class="intro">Tres trozos cortos antes de la toma larga.</p>
+
+  <div class="bloques" id="bloques"></div>
+
+  <div class="rubrica" style="margin-top:16px">
+    <div class="rub-cab">
+      <b>Marca lo que oigas · ensayo</b>
+      <button class="mini claro" id="btn-tapar1">🙈 Ocultar al alumno</button>
+    </div>
+    <div class="lista-crit" id="crits-ensayo"></div>
+    <div class="aviso-tapada">Criterios ocultos. El alumno no los ve.</div>
+  </div>
+
+  <div class="profe">
+    <b>Objetivo:</b> partir el reto en tres. Nadie habla 90 segundos a la primera.
+    <span class="guion">"Solo la mañana. Para cuando llegues al colegio."</span>
+    <b>Criterio:</b> cada bloque, máximo dos intentos. No corrijas mientras habla: apunta y corrige al final del bloque, una sola cosa, la más grave.
+    <b>Fotos:</b> por defecto son genéricas y valen para cualquier alumno. Si <i>tú</i> quieres, puedes cambiarlas por fotos suyas antes de clase: hablar sobre su cocina de verdad produce más frases. Es opcional, la clase funciona igual sin tocarlas.
+  </div>
+</section>
+
+<!-- 5 ─────────────────────────── -->
+<section class="paso" data-t="Repreguntas" data-min="8">
+  <div class="eyebrow"><span class="n">ACTIVIDAD 05</span><span class="m">8 MIN</span></div>
+  <h2 class="orden">Las preguntas del profe</h2>
+  <p class="intro">Ocho cartas. Cada una te obliga a usar algo concreto.</p>
+
+  <div class="mazo">
+    <div class="carta">
+      <div class="q" id="carta-q">Ocho preguntas. Contesta cada una en voz alta.</div>
+      <div class="obliga" id="carta-o">Pulsa «Empezar» para sacar la primera carta</div>
+    </div>
+    <div class="mazo-bts">
+      <button class="otra" id="m-otra" hidden>Otra vez</button>
+      <button class="ok" id="m-ok">▶ Empezar</button>
+    </div>
+    <p class="intro" id="msg-mazo" style="margin:0">Todavía no has empezado</p>
+  </div>
+
+  <div class="profe">
+    <b>Objetivo:</b> esto es exactamente lo que le vas a hacer en la evaluación. Que se acostumbre a que le repregunten.
+    <span class="guion">"Vale, ¿y por qué a esa hora y no a otra?"</span>
+    <b>Criterio:</b> pulsa "Lo dijo" solo si usa lo que pide la carta amarilla. Si contesta bien pero sin usarlo, di "sí, pero dímelo con <i>para</i>" y no pases.
+  </div>
+</section>
+
+<!-- 6 ─────────────────────────── -->
+<section class="paso" data-t="La toma" data-min="9">
+  <div class="eyebrow"><span class="n">ACTIVIDAD 06</span><span class="m">9 MIN</span></div>
+  <h2 class="orden">La toma buena</h2>
+  <p class="intro">Es el momento de la clase para el que has hecho todo lo demás.</p>
+
+  <div class="card">
+    <h3>Qué tienes que hacer</h3>
+    <ol style="font-size:clamp(17px,2.7vw,21px);line-height:1.85;margin:0;padding-left:22px">
+      <li>Pulsa <b>Empezar</b> y cuenta tu día <b>entero</b>, de la mañana a la noche.</li>
+      <li>Sigue el guion que montaste en la actividad 2. Puedes volver a mirarlo.</li>
+      <li>No pares aunque te equivoques. El profe <b>no</b> te va a interrumpir.</li>
+      <li>Aguanta hasta que el reloj llegue a cero: son 90 segundos.</li>
+    </ol>
+    <span class="en">Talk for 90 seconds without stopping. Mistakes are fine — stopping is not.</span>
+  </div>
+
+  <div class="card">
+    <div class="crono">
+      <div class="display" id="display">1:30</div>
+      <div class="estado" id="estado">Cuando estés listo, empieza.</div>
+      <div class="crono-bts">
+        <button class="play" id="c-play">▶ Empezar</button>
+        <button class="stop" id="c-stop">■ Parar</button>
+        <button class="reset" id="c-reset">↺ Otra toma</button>
+      </div>
+    </div>
+
+    <div class="rubrica">
+      <div class="rub-cab">
+        <b>Los cinco de la evaluación</b>
+        <button class="mini claro" id="btn-tapar2">🙈 Ocultar al alumno</button>
+      </div>
+      <div class="lista-crit" id="crits-toma"></div>
+      <div class="aviso-tapada">Criterios ocultos. El alumno no los ve.</div>
+    </div>
+  </div>
+
+  <div class="profe">
+    <b>Objetivo:</b> el producto de la clase, y el ensayo literal de la parte 3 de la evaluación.
+    <span class="guion">"Noventa segundos. No te voy a interrumpir aunque te equivoques. Cuando acabes hablamos."</span>
+    <b>Criterio:</b> cumple lo de no interrumpir, aunque duela. Marca los criterios mientras habla. Si se queda en blanco antes del minuto, para el reloj, mírale el guion de la actividad 02 y haced otra toma: la segunda casi siempre sale.
+    <b>Si consigue 4 de 5:</b> díselo con nombre y apellido. "Eso es lo que te van a pedir la semana que viene y ya lo has hecho."
+  </div>
+</section>
+
+<!-- 7 ─────────────────────────── -->
+<section class="paso" data-t="Cierre" data-min="3">
+  <div class="eyebrow"><span class="n">ACTIVIDAD 07</span><span class="m">3 MIN</span></div>
+  <h2>Pase para la evaluación</h2>
+
+  <div class="cert" id="cert">
+    <h3>Ruta · Mi día y mis razones</h3>
+    <div class="nom" id="cert-nom">—</div>
+    <p style="text-align:center;color:var(--gris);margin:0">ha completado las <b>cuatro clases</b> de la ruta<br>y queda convocado a la <b>evaluación final</b></p>
+    <div class="pasos-ruta">
+      <span class="hecho">1 · Irregulares</span><span class="hecho">2 · Reflexivos</span><span class="hecho">3 · Por y para</span><span class="hecho">4 · Un día en mi vida</span><span style="background:var(--ambar);color:#fff">5 · Evaluación · te toca</span>
+    </div>
+    <div class="lista" id="cert-lista"></div>
+    <div class="deber">
+      <b>Para la evaluación:</b> cuéntale tu día a alguien de tu casa, en español, aunque no lo entienda. Cronométrate: tienes que llegar a <b>90 segundos sin parar</b>. Apunta en qué momento te quedas en blanco.<br><br>
+      <b>En la evaluación te van a pedir:</b> elegir la forma correcta, escribir ocho huecos y <b>hablar sobre seis fotos</b>. La parte de hablar vale la mitad. Si sacas 70 y aguantas la parte hablada, te llevas el <b>certificado de la ruta entera</b>.
+    </div>
+    <p style="text-align:center;margin:14px 0 0;color:var(--gris)">Estrellas: <b id="cert-estrellas">0</b></p>
+  </div>
+  <div style="text-align:center;margin-top:16px">
+    <button class="mini" onclick="window.print()">🖨️ Imprimir</button>
+  </div>
+
+  <div class="profe">
+    <b>Cierre:</b> dile la fecha de la evaluación y qué se lleva si la pasa. El certificado de ruta funciona como objetivo solo si sabe que existe antes.
+    <span class="guion">"La semana que viene es la última. Si sale, te llevas el certificado de la ruta entera."</span>
+  </div>
+</section>
+
+<!-- 8 ─────────────────────────── OPCIONAL -->
+<section class="paso" data-t="Extra" data-min="0" data-opc="1">
+  <div class="eyebrow"><span class="n">EXTRA</span><span class="m">SOLO SI SOBRA TIEMPO · 15 MIN</span></div>
+  <h2>Un día en otro país</h2>
+  <p class="intro">Mismos verbos, otra vida. Compara y habla.</p>
+
+  <div class="fichas" id="fichas"></div>
+
+  <div class="profe">
+    <b>Cuándo abrir esto:</b> si terminas la toma buena con más de 10 minutos por delante.
+    <span class="guion">"Su día empieza tres horas antes que el tuyo. ¿Por qué crees?"</span>
+    <b>Criterio:</b> cada ficha pide una comparación hablada. No expliques la cultura tú: pregunta y que compare.
+  </div>
+</section>
+
+<!-- 9 ─────────────────────────── PROFE -->
+<section class="paso" data-t="Plan" data-min="0" data-opc="1">
+  <div class="eyebrow"><span class="n">PARA EL PROFESOR</span><span class="m">NO COMPARTIR</span></div>
+  <h2>Plan de clase</h2>
+
+  <div class="card dark">
+    <h3>Objetivo único</h3>
+    <p>Producir <b>90 segundos seguidos</b> sobre su día, con cinco verbos, dos reflexivos, conectores y un <i>por</i> y un <i>para</i>. Cero gramática nueva.</p>
+  </div>
+
+  <div class="card dark">
+    <h3>Reparto</h3>
+    <table class="tabla-min">
+      <tr><td>01 · El encargo</td><td>5</td></tr>
+      <tr><td>02 · Monta tu día</td><td>9</td></tr>
+      <tr><td>03 · Conectores</td><td>5</td></tr>
+      <tr><td>04 · Ensayo por partes</td><td>11</td></tr>
+      <tr><td>05 · Repreguntas</td><td>8</td></tr>
+      <tr><td>06 · La toma buena</td><td>9</td></tr>
+      <tr><td>07 · Certificado</td><td>3</td></tr>
+      <tr><td><b>Total</b></td><td><b>50</b></td></tr>
+      <tr><td>Extra cultural (opcional)</td><td>+15</td></tr>
+    </table>
+  </div>
+
+  <div class="card dark">
+    <h3>Por qué esta clase no se salta</h3>
+    <p>Las clases 1, 2 y 3 enseñan tres cosas por separado. Nadie las junta solo. Si vas de la clase 3 a la evaluación, mides tres puntos sueltos, no la capacidad que prometía la ruta.</p>
+    <p>Esta clase es donde ocurre la transferencia, y por eso <b>no lleva contenido nuevo</b>. Si te tienta añadir el pretérito o el gerundio "ya que estamos", no lo hagas: rompe el ensayo.</p>
+  </div>
+
+  <div class="card dark">
+    <h3>Si algo falla</h3>
+    <p>No pasa de 30 segundos → vuelve a la actividad 02 y alarga el guion. El problema es de contenido, no de lengua.</p>
+    <p>Habla mucho pero sin <i>por</i> ni <i>para</i> → repite la actividad 05 entera y salta la toma. Mejor cinco repreguntas buenas que una toma floja.</p>
+    <p>Se bloquea con el cronómetro a la vista → tápalo con la mano y cuenta tú. El reloj es para ti, no para él.</p>
+  </div>
+</section>
+
+</div>
+
+<div class="nav">
+  <button class="sec" id="btn-atras">◀ Atrás</button>
+  <button id="btn-sig">Siguiente ▶</button>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var CARPETA = "fotos/un-dia-en-mi-vida/";
+
+var MOMENTOS = [
+  {e:"⏰", t:"me despierto"}, {e:"🛏️", t:"me levanto"}, {e:"🚿", t:"me ducho"},
+  {e:"👕", t:"me visto"}, {e:"🥣", t:"desayuno"}, {e:"🎒", t:"salgo de casa"},
+  {e:"🏫", t:"empiezo las clases"}, {e:"🍽️", t:"como"}, {e:"⚽", t:"juego al fútbol"},
+  {e:"📚", t:"hago los deberes"}, {e:"🏠", t:"vuelvo a casa"}, {e:"📺", t:"veo la tele"},
+  {e:"🍕", t:"ceno"}, {e:"🦷", t:"me lavo los dientes"}, {e:"🌙", t:"me acuesto"}
+];
+
+var CONEX = [
+  {c:"primero", ej:"<b>Primero</b> me despierto…"},
+  {c:"después", ej:"…y <b>después</b> me ducho."},
+  {c:"luego", ej:"<b>Luego</b> desayuno y salgo."},
+  {c:"mientras", ej:"Desayuno <b>mientras</b> veo el móvil."},
+  {c:"antes de", ej:"<b>Antes de</b> salir, me lavo los dientes."},
+  {c:"al final", ej:"<b>Al final</b> del día me acuesto."}
+];
+
+var BLOQUES = [
+  {k:"manana", emo:"🌅", t:"La mañana", pide:"Desde que te despiertas hasta que llegas al colegio."},
+  {k:"tarde", emo:"🌇", t:"La tarde", pide:"Desde que sales de clase hasta la cena."},
+  {k:"noche", emo:"🌙", t:"La noche", pide:"Desde la cena hasta que te duermes."}
+];
+
+var CRITS_ENSAYO = [
+  {t:"Habla sin parar todo el bloque", ej:"aunque se equivoque, no corta"},
+  {t:"Usa al menos un conector", ej:"primero · después · luego"},
+  {t:"Usa al menos un reflexivo", ej:"me levanto · me visto"}
+];
+
+var CRITS_TOMA = [
+  {t:"Llega a los 90 segundos", ej:"sin quedarse en blanco"},
+  {t:"Cinco verbos distintos o más", ej:"me levanto, desayuno, juego, vuelvo, ceno"},
+  {t:"Dos de ellos reflexivos", ej:"me ducho · me acuesto"},
+  {t:"Usa conectores entre los pasos", ej:"primero · después · al final"},
+  {t:"Un «por» y un «para» en la misma toma", ej:"por la tarde… para descansar"}
+];
+
+var MAZO = [
+  {q:"¿Por qué te levantas a esa hora?", o:"Contesta con «para»"},
+  {q:"¿Qué haces si te despiertas tarde?", o:"Usa un verbo irregular"},
+  {q:"¿Cuánto tiempo pasas en el colegio?", o:"Contesta con «por»"},
+  {q:"¿Qué prefieres, la mañana o la tarde?", o:"Usa «prefiero» y di por qué"},
+  {q:"¿Para qué haces los deberes?", o:"Contesta con «para»"},
+  {q:"¿Con quién juegas y dónde?", o:"Usa «juego» conjugado"},
+  {q:"¿Qué es lo último que haces cada noche?", o:"Usa un reflexivo"},
+  {q:"Cuéntame tu domingo, no tu lunes.", o:"Cinco verbos, sin parar"}
+];
+
+var FICHAS = [
+  {b:"🇪🇸", t:"España", d:"Muchos institutos empiezan a las ocho y media y terminan a las tres. Se come a las tres y se cena a las diez.", p:"¿A qué hora comes tú? ¿Por qué crees que ellos comen tan tarde?"},
+  {b:"🇦🇷", t:"Argentina", d:"Hay colegios de mañana y de tarde. Si te toca el turno tarde, empiezas a la una.", p:"¿Tú qué turno prefieres y para qué?"},
+  {b:"🇲🇽", t:"México", d:"En muchas escuelas el día empieza a las siete de la mañana con honores a la bandera.", p:"¿Tú puedes levantarte a las seis? ¿Qué haces primero?"}
+];
+
+/* ══ estado ══ */
+var estrellas = 0, nombre = "", tira = [], fotos = {};
+function suma(n){ estrellas += n; document.getElementById("estrellas").textContent = estrellas; }
+
+/* ══ navegación ══ */
+var secs = [].slice.call(document.querySelectorAll("section.paso"));
+var nav = document.getElementById("nav-ruta"), actual = 0;
+secs.forEach(function(s,i){
+  var b = document.createElement("button");
+  b.innerHTML = "<b>"+(i+1)+"</b><small>"+s.dataset.t+"</small>";
+  if(s.dataset.opc) b.className = "opc";
+  b.onclick = function(){ ir(i); };
+  nav.appendChild(b);
+});
+function ir(i){
+  actual = Math.max(0, Math.min(secs.length-1, i));
+  secs.forEach(function(s,j){ s.classList.toggle("on", j===actual); });
+  [].slice.call(nav.children).forEach(function(b,j){ b.setAttribute("aria-current", j===actual?"true":"false"); });
+  document.getElementById("barra").style.width = ((actual+1)/secs.length*100)+"%";
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(actual===6) pintaCert();
+}
+document.getElementById("btn-sig").onclick = function(){ ir(actual+1); };
+document.getElementById("btn-atras").onclick = function(){ ir(actual-1); };
+ir(0);
+
+document.getElementById("btn-profe").onclick = function(){
+  var on = document.body.classList.toggle("profe-on");
+  this.setAttribute("aria-pressed", on?"true":"false");
+};
+document.getElementById("btn-en").onclick = function(){
+  var on = document.body.classList.toggle("en-on");
+  this.setAttribute("aria-pressed", on?"true":"false");
+};
+document.getElementById("nombre").addEventListener("input", function(){ nombre = this.value.trim(); });
+
+/* ══ 02 · el guion ══ */
+var cm = document.getElementById("momentos");
+MOMENTOS.forEach(function(m, i){
+  var b = document.createElement("button");
+  b.className = "mom"; b.dataset.i = i;
+  b.innerHTML = '<span class="e">'+m.e+'</span>'+m.t;
+  b.onclick = function(){
+    if(tira.indexOf(i) >= 0) return;
+    tira.push(i); b.style.display = "none"; suma(1); pintaTira();
+  };
+  cm.appendChild(b);
+});
+function pintaTira(){
+  var t = document.getElementById("tira");
+  document.getElementById("cuenta-tira").textContent = tira.length;
+  if(!tira.length){ t.innerHTML = '<div class="vacio">Todavía está vacío.<br>Toca un momento de la izquierda.</div>'; return; }
+  t.innerHTML = "";
+  tira.forEach(function(idx, pos){
+    var m = MOMENTOS[idx];
+    var d = document.createElement("div"); d.className = "paso-dia";
+    d.innerHTML = '<span class="n">'+(pos+1)+'</span><span>'+m.e+' '+m.t+'</span>';
+    var q = document.createElement("button");
+    q.className = "quitar"; q.textContent = "×"; q.setAttribute("aria-label","Quitar");
+    q.onclick = function(){
+      tira.splice(pos,1);
+      [].slice.call(cm.children).forEach(function(b){ if(+b.dataset.i === idx) b.style.display = ""; });
+      pintaTira();
+    };
+    d.appendChild(q);
+    t.appendChild(d);
+  });
+  var msg = document.getElementById("msg-guion");
+  if(tira.length >= 6 && tira.length <= 10) msg.textContent = "Buen tamaño. Ahora léelo entero en voz alta, seguido.";
+  else if(tira.length > 10) msg.textContent = "Demasiados. Noventa segundos no dan para más de diez.";
+  else msg.textContent = "Te faltan momentos. Con menos de seis no llegas al minuto y medio.";
+}
+
+/* ══ 03 · conectores ══ */
+var cc = document.getElementById("conex");
+CONEX.forEach(function(c){
+  var b = document.createElement("button");
+  b.textContent = c.c;
+  b.setAttribute("aria-pressed","false");
+  b.onclick = function(){
+    [].slice.call(cc.children).forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    b.setAttribute("aria-pressed","true");
+    document.getElementById("ej-conex").innerHTML = "<span>" + c.ej + "</span>";
+  };
+  cc.appendChild(b);
+});
+
+/* ══ rúbricas reutilizables ══ */
+function montaCrits(cont, datos, onCambio){
+  var estado = datos.map(function(){ return false; });
+  function pinta(){
+    cont.innerHTML = "";
+    datos.forEach(function(c, i){
+      var b = document.createElement("button");
+      b.className = "crit";
+      b.setAttribute("aria-pressed", estado[i] ? "true" : "false");
+      b.innerHTML = '<span class="box">'+(estado[i] ? "✓" : "")+'</span>'
+        + '<span class="ct"><span class="ct-t">'+c.t+'</span><span class="ct-e">'+c.ej+'</span></span>';
+      b.onclick = function(){
+        estado[i] = !estado[i];
+        if(estado[i]) suma(2);
+        pinta();
+        if(onCambio) onCambio(estado.filter(Boolean).length);
+      };
+      cont.appendChild(b);
+    });
+  }
+  pinta();
+  return function(){ return estado.filter(Boolean).length; };
+}
+montaCrits(document.getElementById("crits-ensayo"), CRITS_ENSAYO);
+var leeToma = montaCrits(document.getElementById("crits-toma"), CRITS_TOMA, function(n){
+  document.getElementById("estado").textContent = n >= 4
+    ? "Cuatro de cinco. Eso es exactamente lo de la semana que viene."
+    : "Criterios conseguidos: " + n + " de 5";
+});
+
+function tapar(btnId, rub){
+  document.getElementById(btnId).onclick = function(){
+    var t = rub.classList.toggle("tapada");
+    this.textContent = t ? "👁️ Ver criterios" : "🙈 Ocultar al alumno";
+  };
+}
+tapar("btn-tapar1", document.getElementById("crits-ensayo").closest(".rubrica"));
+tapar("btn-tapar2", document.getElementById("crits-toma").closest(".rubrica"));
+
+/* ══ 04 · bloques con foto ══ */
+var cb = document.getElementById("bloques");
+BLOQUES.forEach(function(bl){
+  var d = document.createElement("div"); d.className = "bloque";
+  d.innerHTML = '<b>'+bl.t+'</b>'
+    + '<div class="foto" data-k="'+bl.k+'"></div>'
+    + '<label class="lbl-foto">Cambiar la imagen (opcional)<input type="file" accept="image/*"></label>'
+    + '<p class="pide-bloque">'+bl.pide+'</p>';
+  cb.appendChild(d);
+  var caja = d.querySelector(".foto");
+  function pinta(){
+    var src = fotos[bl.k] || (CARPETA + bl.k + ".jpg");
+    caja.innerHTML = '<span class="emo">'+bl.emo+'</span>'
+      + '<img class="fondo" src="'+src+'" alt="" aria-hidden="true" onerror="this.remove()">'
+      + '<img class="real" src="'+src+'" alt="" onerror="this.remove()">';
+  }
+  pinta();
+  d.querySelector("input[type=file]").addEventListener("change", function(){
+    var f = this.files && this.files[0];
+    if(f){ fotos[bl.k] = URL.createObjectURL(f); pinta(); }
+  });
+  caja.addEventListener("dragover", function(e){ e.preventDefault(); caja.style.outline = "4px dashed var(--ambar)"; });
+  caja.addEventListener("dragleave", function(){ caja.style.outline = "none"; });
+  caja.addEventListener("drop", function(e){
+    e.preventDefault(); caja.style.outline = "none";
+    var f = [].slice.call(e.dataTransfer.files).filter(function(x){ return /^image\//.test(x.type); })[0];
+    if(f){ fotos[bl.k] = URL.createObjectURL(f); pinta(); }
+  });
+});
+
+/* ══ 05 · mazo ══ */
+var mI = -1;
+var mOrden = MAZO.slice().sort(function(){ return Math.random()-.5; });
+function pintaCarta(){
+  if(mI >= mOrden.length){
+    document.getElementById("carta-q").textContent = "Mazo terminado";
+    document.getElementById("carta-o").textContent = "Pasa a la toma buena";
+    document.getElementById("msg-mazo").textContent = "8 de 8";
+    return;
+  }
+  document.getElementById("carta-q").textContent = mOrden[mI].q;
+  document.getElementById("carta-o").textContent = mOrden[mI].o;
+  document.getElementById("msg-mazo").textContent = "Carta " + (mI+1) + " de " + mOrden.length;
+}
+document.getElementById("m-ok").onclick = function(){
+  if(mI >= 0 && mI < mOrden.length) suma(2);
+  mI++;
+  document.getElementById("m-otra").hidden = (mI < 0 || mI >= mOrden.length);
+  document.getElementById("m-ok").textContent = (mI >= mOrden.length) ? "Terminado" : "Lo dijo ✓ · siguiente";
+  pintaCarta();
+};
+document.getElementById("m-otra").onclick = function(){
+  if(mI < 0 || mI >= mOrden.length) return;
+  document.getElementById("msg-mazo").textContent = "Carta " + (mI+1) + " · otra vez, con lo que pide la carta";
+};
+
+/* ══ 06 · cronómetro ══ */
+var restante = 90, tic = null;
+function pintaCrono(){
+  var m = Math.floor(restante/60), s = restante % 60;
+  document.getElementById("display").textContent = m + ":" + (s<10 ? "0"+s : s);
+}
+document.getElementById("c-play").onclick = function(){
+  if(tic) return;
+  document.getElementById("estado").textContent = "Grabando. No interrumpas.";
+  tic = setInterval(function(){
+    restante--;
+    if(restante <= 0){
+      restante = 0; clearInterval(tic); tic = null;
+      pintaCrono();
+      document.getElementById("estado").textContent = "¡Noventa segundos! Marca los criterios de abajo.";
+      suma(5);
+      return;
+    }
+    pintaCrono();
+  }, 1000);
+};
+document.getElementById("c-stop").onclick = function(){
+  if(tic){ clearInterval(tic); tic = null; }
+  document.getElementById("estado").textContent = "Parado en " + (90-restante) + " segundos.";
+};
+document.getElementById("c-reset").onclick = function(){
+  if(tic){ clearInterval(tic); tic = null; }
+  restante = 90; pintaCrono();
+  document.getElementById("estado").textContent = "Otra toma. La segunda casi siempre sale mejor.";
+};
+pintaCrono();
+
+/* ══ 08 · fichas ══ */
+var cfi = document.getElementById("fichas");
+FICHAS.forEach(function(f){
+  var d = document.createElement("div"); d.className = "ficha";
+  d.innerHTML = '<div class="bandera">'+f.b+'</div><b>'+f.t+'</b><div class="dato">'+f.d+'</div><div class="preg">'+f.p+'</div>';
+  cfi.appendChild(d);
+});
+
+/* ══ 07 · certificado ══ */
+function pintaCert(){
+  document.getElementById("cert-nom").textContent = nombre || "________";
+  document.getElementById("cert-estrellas").textContent = estrellas;
+  var l = document.getElementById("cert-lista");
+  l.innerHTML = "";
+  var logros = [
+    {t:"guion de " + tira.length + " pasos", c:"var(--ambar)"},
+    {t:"3 bloques ensayados", c:"var(--azul)"},
+    {t:"repreguntas: " + Math.max(0, Math.min(mI, MAZO.length)) + " de 8", c:"var(--rosa)"},
+    {t:"la toma: " + leeToma() + " de 5", c:"var(--cesped)"}
+  ];
+  logros.forEach(function(o){
+    var s = document.createElement("span");
+    s.textContent = o.t; s.style.background = o.c;
+    l.appendChild(s);
+  });
+}
+})();
+</script>
+</body>
+</html>

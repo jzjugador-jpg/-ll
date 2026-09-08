@@ -1,0 +1,689 @@
+<!--META
+titulo: Decir cosas difíciles
+tema: quejarse, pedir ayuda, decir que no
+objetivo: Se queja, pide ayuda y dice que no en español, sin sonar brusco ni traducir del inglés.
+nivel: A2
+edad: adolescente-adulto
+duracion: 60
+personaje: ninguno
+serie: ninguna
+mecanicas: roleplay, semaforo
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decir cosas difíciles · Clase A2+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Karla:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --petrol:#0E262C;
+  --petrol-2:#153842;
+  --petrol-3:#1D4A57;
+  --mint:#7BD3C2;
+  --butter:#FFC145;
+  --rose:#E8697D;
+  --pale:#E6F1EE;
+  --dim:#9DB8BC;
+  --line:rgba(230,241,238,.16);
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Karla",system-ui,sans-serif;
+  --mono:"DM Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:var(--petrol);color:var(--pale);
+  font-family:var(--body);font-size:17px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+body{background-image:radial-gradient(1100px 620px at 12% -15%, rgba(123,211,194,.13), transparent 60%),radial-gradient(900px 500px at 95% 110%, rgba(255,193,69,.10), transparent 60%);}
+button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:none}
+:focus-visible{outline:3px solid var(--butter);outline-offset:3px;border-radius:4px}
+
+/* ---------- shell ---------- */
+.app{display:flex;flex-direction:column;height:100vh;max-width:1500px;margin:0 auto}
+header.bar{
+  display:flex;align-items:center;gap:20px;padding:14px 26px;
+  border-bottom:1px solid var(--line);flex-wrap:wrap
+}
+.brand{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1.1}
+.brand span{display:block;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--mint);letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- timer ---------- */
+.timer{display:flex;align-items:center;gap:14px;margin-left:auto;flex-wrap:wrap}
+.clock{
+  font-family:var(--mono);font-size:40px;font-weight:500;letter-spacing:.02em;
+  padding:2px 16px;border-radius:10px;background:var(--petrol-2);border:1px solid var(--line);
+  min-width:150px;text-align:center;font-variant-numeric:tabular-nums
+}
+.clock.run{border-color:var(--mint);color:var(--mint)}
+.clock.low{border-color:var(--rose);color:var(--rose)}
+.clock.done{background:var(--rose);color:var(--petrol);border-color:var(--rose)}
+.tbtn{padding:9px 15px;border-radius:8px;background:var(--petrol-2);border:1px solid var(--line);font-size:14px;font-weight:700}
+.tbtn:hover{background:var(--petrol-3)}
+.tbtn.go{background:var(--butter);color:#20160A;border-color:var(--butter)}
+.presets{display:flex;gap:6px}
+.presets button{font-family:var(--mono);font-size:12px;padding:8px 9px;border-radius:7px;background:transparent;border:1px solid var(--line);color:var(--dim)}
+.presets button:hover{color:var(--pale);border-color:var(--mint)}
+
+/* ---------- layout ---------- */
+.main{display:flex;flex:1;min-height:0}
+nav.rail{width:214px;flex-shrink:0;border-right:1px solid var(--line);padding:18px 12px;overflow-y:auto}
+.rail-t{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;padding:0 10px 10px}
+.step{display:flex;gap:11px;align-items:baseline;width:100%;text-align:left;padding:10px;border-radius:10px;color:var(--dim);font-size:14.5px;font-weight:500;line-height:1.25}
+.step:hover{background:var(--petrol-2);color:var(--pale)}
+.step .n{font-family:var(--mono);font-size:11px;opacity:.7}
+.step .mins{margin-left:auto;font-family:var(--mono);font-size:11px;opacity:.55}
+.step[aria-current="true"]{background:var(--petrol-3);color:var(--pale);box-shadow:inset 3px 0 0 var(--butter)}
+
+.stage{flex:1;overflow-y:auto;padding:34px 42px 120px;min-width:0}
+.slide{display:none;animation:in .32s ease both}
+.slide.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);margin-bottom:12px}
+h1{font-family:var(--display);font-size:clamp(30px,4.2vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.02;margin:0 0 14px}
+h2{font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:-.01em;margin:30px 0 12px}
+.lede{font-size:19px;color:var(--dim);max-width:58ch;margin:0 0 22px}
+.en{font-family:var(--display)}
+
+/* ---------- cover ---------- */
+.cover{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;min-height:62vh}
+.cover h1{font-size:clamp(38px,6vw,74px)}
+.mark{
+  border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--petrol-2)
+}
+.mark p{margin:0 0 14px;font-size:16px;color:var(--dim)}
+.mark .big{font-family:var(--display);font-size:24px;color:var(--pale);line-height:1.25;margin-bottom:6px}
+.goal{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.goal b{color:var(--butter);font-family:var(--mono);font-size:12px;padding-top:3px}
+
+/* ---------- generic cards ---------- */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--petrol-2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{padding:9px 15px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--dim)}
+.tab:hover{color:var(--pale)}
+.tab[aria-selected="true"]{background:var(--mint);color:#0A2229;border-color:var(--mint)}
+
+/* ---------- vocab flip ---------- */
+.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.flip{perspective:1000px;min-height:132px}
+.flip-in{position:relative;width:100%;height:100%;min-height:132px;transition:transform .5s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+.flip.open .flip-in{transform:rotateX(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.front{background:var(--petrol-2)}
+.front:hover{border-color:var(--mint)}
+.back{background:var(--petrol-3);transform:rotateX(180deg)}
+.phrase{font-family:var(--display);font-size:23px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.hint{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:10px;letter-spacing:.08em}
+.es{font-size:17px;color:var(--butter);font-weight:700;margin-bottom:8px}
+.ex{font-size:16px;color:var(--pale);opacity:.9;font-style:italic}
+
+/* ---------- DIAL (signature) ---------- */
+.dial-wrap{background:var(--petrol-2);border:1px solid var(--line);border-radius:20px;padding:26px 28px 30px}
+.dial-sit{font-size:16px;color:var(--dim);margin-bottom:6px}
+.dial-out{
+  font-family:var(--display);font-weight:600;letter-spacing:-.02em;
+  font-size:clamp(24px,3.4vw,40px);line-height:1.22;min-height:2.5em;
+  padding:22px 24px;border-radius:14px;background:var(--petrol);border-left:7px solid var(--rose);
+  transition:border-color .35s, color .35s
+}
+.dial-meta{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 6px;gap:14px;flex-wrap:wrap}
+.lvl{font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.why{font-size:15px;color:var(--dim)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;
+  background:linear-gradient(90deg,var(--rose),var(--butter),var(--mint));outline:none;margin:6px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;
+  background:var(--pale);border:4px solid var(--petrol);cursor:grab;box-shadow:0 3px 12px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--pale);border:4px solid var(--petrol);cursor:grab}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:4px}
+
+/* ---------- random card ---------- */
+.roll{background:var(--petrol-2);border:1px solid var(--line);border-radius:20px;padding:28px;min-height:290px}
+.roll h3{font-family:var(--display);font-size:27px;font-weight:700;margin:6px 0 14px;letter-spacing:-.02em}
+.roll .row{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.roll .row b{font-family:var(--mono);font-size:11px;color:var(--butter);letter-spacing:.1em;min-width:74px;padding-top:3px;text-transform:uppercase}
+.helpers{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{font-family:var(--display);font-size:15px;font-weight:600;padding:8px 13px;border-radius:99px;background:rgba(123,211,194,.14);border:1px solid rgba(123,211,194,.35);color:var(--mint)}
+.big-btn{background:var(--butter);color:#20160A;font-family:var(--display);font-weight:800;font-size:17px;padding:14px 24px;border-radius:12px;letter-spacing:-.01em}
+.big-btn:hover{filter:brightness(1.08)}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--pale);font-weight:700;font-size:15px;padding:13px 20px;border-radius:12px}
+.ghost:hover{border-color:var(--mint)}
+
+/* ---------- game ---------- */
+.q{font-family:var(--display);font-size:clamp(22px,3vw,34px);font-weight:700;letter-spacing:-.02em;margin:8px 0 4px}
+.opt{display:block;width:100%;text-align:left;padding:16px 18px;border-radius:12px;background:var(--petrol-2);
+  border:1px solid var(--line);font-family:var(--display);font-size:19px;font-weight:500;margin-bottom:10px}
+.opt:hover{border-color:var(--mint);background:var(--petrol-3)}
+.opt.right{background:rgba(123,211,194,.2);border-color:var(--mint)}
+.opt.wrong{background:rgba(232,105,125,.18);border-color:var(--rose);opacity:.75}
+.fb{font-size:16px;color:var(--dim);min-height:52px;padding:6px 2px}
+.score{font-family:var(--mono);font-size:14px;color:var(--butter)}
+
+/* ---------- footer nav ---------- */
+footer.nav{
+  position:sticky;bottom:0;display:flex;align-items:center;gap:14px;
+  padding:12px 26px;border-top:1px solid var(--line);background:rgba(14,38,44,.94);backdrop-filter:blur(8px)
+}
+.dots{display:flex;gap:7px;margin:0 auto}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dot.on{background:var(--butter);transform:scale(1.3)}
+.kit-btn{background:var(--petrol-3);border:1px solid var(--mint);color:var(--mint);font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px}
+
+/* ---------- rescue kit ---------- */
+.kit{position:fixed;right:0;top:0;bottom:0;width:370px;max-width:88vw;background:var(--petrol-2);
+  border-left:1px solid var(--mint);padding:26px;overflow-y:auto;transform:translateX(102%);transition:transform .3s ease;z-index:40}
+.kit.open{transform:none}
+.kit h3{font-family:var(--display);font-size:24px;margin:0 0 4px;letter-spacing:-.02em}
+.kit p.sub{color:var(--dim);font-size:14px;margin:0 0 20px}
+.kit li{list-style:none;margin:0 0 14px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.kit ul{padding:0;margin:0}
+.kit .k-en{font-family:var(--display);font-size:19px;font-weight:600;line-height:1.25}
+.kit .k-es{font-size:14px;color:var(--butter);margin-top:4px}
+.kit .close{position:absolute;top:18px;right:20px;font-size:26px;color:var(--dim);line-height:1}
+
+@media (max-width:900px){
+  .cover{grid-template-columns:1fr;gap:24px;min-height:auto}
+  .main{flex-direction:column}
+  nav.rail{width:100%;display:flex;gap:6px;overflow-x:auto;border-right:none;border-bottom:1px solid var(--line);padding:10px}
+  .rail-t{display:none}
+  .step{width:auto;white-space:nowrap}
+  .step .mins{display:none}
+  .stage{padding:22px 18px 80px}
+  .g2,.g3,.vgrid{grid-template-columns:1fr}
+  .clock{font-size:30px;min-width:118px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header class="bar">
+  <div class="brand">Decir cosas difíciles<span>Inglés A2+ · 60 min</span></div>
+  <div class="timer">
+    <div class="presets">
+      <button data-set="30">30s</button>
+      <button data-set="60">1m</button>
+      <button data-set="120">2m</button>
+      <button data-set="300">5m</button>
+    </div>
+    <div class="clock" id="clock">00:00</div>
+    <button class="tbtn go" id="toggle">Empezar</button>
+    <button class="tbtn" id="reset">Reiniciar</button>
+  </div>
+</header>
+
+<div class="main">
+  <nav class="rail" id="rail"><div class="rail-t">Ruta de la clase</div></nav>
+
+  <div class="stage" id="stage">
+
+    <!-- 0 -->
+    <section class="slide on" data-title="Bienvenida" data-mins="3" data-time="180">
+      <div class="cover">
+        <div>
+          <div class="eyebrow">Clase 01</div>
+          <h1>Ya sabes las palabras.<br>Hoy aprendes el <em style="color:var(--butter);font-style:normal">tono</em>.</h1>
+          <p class="lede">Decir “no”, quejarte, pedir perdón o dar una mala noticia en inglés no es cuestión de vocabulario difícil. Es cuestión de cuatro o cinco palabras pequeñas que cambian todo.</p>
+          <button class="big-btn" onclick="go(1)">Empezar la clase</button>
+        </div>
+        <div class="mark">
+          <p class="big en">“Give me a coffee.”</p>
+          <p style="color:var(--rose);margin-bottom:18px">Correcto en gramática. Suena mal.</p>
+          <p class="big en">“Could I have a coffee, please?”</p>
+          <p style="color:var(--mint)">Mismo nivel. Otra persona.</p>
+        </div>
+      </div>
+      <h2>Lo que vas a poder hacer al final</h2>
+      <div class="goal"><b>01</b><div>Decir que no sin sentirte grosero ni dar mil explicaciones.</div></div>
+      <div class="goal"><b>02</b><div>Quejarte en un restaurante, una tienda o el trabajo con calma.</div></div>
+      <div class="goal"><b>03</b><div>Ganar tiempo en voz alta cuando no encuentras la palabra, en inglés y sin bloquearte.</div></div>
+    </section>
+
+    <!-- 1 -->
+    <section class="slide" data-title="Calentamiento" data-mins="5" data-time="60">
+      <div class="eyebrow">Paso 1 · Hablar sin miedo</div>
+      <h1>60 segundos. Sin parar.</h1>
+      <p class="lede">Pulsa el botón, lee la pregunta y habla un minuto. No importa si hay errores: hoy nadie te corrige la gramática, solo cuenta que no te quedes en silencio.</p>
+      <div class="roll">
+        <div class="tag">Pregunta</div>
+        <h3 class="en" id="warmQ">Pulsa “Otra pregunta” para empezar</h3>
+        <div class="row"><b>En español</b><div id="warmEs">—</div></div>
+        <div class="helpers" id="warmChips"></div>
+        <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
+          <button class="big-btn" onclick="warm()">Otra pregunta</button>
+          <button class="ghost" onclick="setTimer(60,true)">Cronómetro 60s</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide" data-title="Vocabulario" data-mins="12" data-time="720">
+      <div class="eyebrow">Paso 2 · Tu caja de herramientas</div>
+      <h1>24 frases que suavizan todo</h1>
+      <p class="lede">Elige una categoría. Lee la frase en voz alta <b>tres veces</b> antes de darle la vuelta a la tarjeta.</p>
+      <div class="tabs" id="vtabs"></div>
+      <div class="vgrid" id="vgrid"></div>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide" data-title="El dial" data-mins="12" data-time="720">
+      <div class="eyebrow">Paso 3 · El invento del día</div>
+      <h1>El dial de la amabilidad</h1>
+      <p class="lede">La misma idea, cuatro versiones. Mueve el dial y di cada versión en voz alta. Nivel 1 no es incorrecto: es solo peligroso.</p>
+      <div class="tabs" id="dtabs"></div>
+      <div class="dial-wrap">
+        <div class="dial-sit" id="dSit"></div>
+        <div class="dial-out en" id="dOut"></div>
+        <div class="dial-meta">
+          <div class="lvl" id="dLvl"></div>
+          <div class="why" id="dWhy"></div>
+        </div>
+        <input type="range" min="1" max="4" value="1" step="1" id="dial" aria-label="Nivel de amabilidad">
+        <div class="ticks"><span>1 · directo</span><span>2 · neutro</span><span>3 · amable</span><span>4 · muy amable</span></div>
+      </div>
+      <div class="grid g3" style="margin-top:20px">
+        <div class="card"><div class="tag">Ingrediente 1</div><p class="phrase en">Sorry / Excuse me</p><p style="color:var(--dim);font-size:15px;margin:8px 0 0">Abre la puerta. Casi nunca sobra.</p></div>
+        <div class="card"><div class="tag">Ingrediente 2</div><p class="phrase en">a bit / a little</p><p style="color:var(--dim);font-size:15px;margin:8px 0 0">“It's <i>a bit</i> expensive” duele mucho menos que “expensive”.</p></div>
+        <div class="card"><div class="tag">Ingrediente 3</div><p class="phrase en">Could you… ?</p><p style="color:var(--dim);font-size:15px;margin:8px 0 0">Convierte una orden en una pregunta. Magia.</p></div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide" data-title="Situaciones" data-mins="14" data-time="120">
+      <div class="eyebrow">Paso 4 · Role play</div>
+      <h1>Te toca a ti</h1>
+      <p class="lede">Saca una tarjeta, lee tu papel y habla 2 minutos conmigo. Usa mínimo dos frases de la caja de herramientas.</p>
+      <div class="roll">
+        <div class="tag" id="rTag">Tarjeta</div>
+        <h3 class="en" id="rTitle">Pulsa “Sacar tarjeta”</h3>
+        <div class="row"><b>Situación</b><div id="rSit">—</div></div>
+        <div class="row"><b>Tú eres</b><div id="rYou">—</div></div>
+        <div class="row"><b>Objetivo</b><div id="rGoal">—</div></div>
+        <div class="helpers" id="rChips"></div>
+        <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
+          <button class="big-btn" onclick="roll()">Sacar tarjeta</button>
+          <button class="ghost" onclick="setTimer(120,true)">Cronómetro 2 min</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide" data-title="Juego" data-mins="8" data-time="20">
+      <div class="eyebrow">Paso 5 · Juego</div>
+      <h1>¿Suena bien o suena mal?</h1>
+      <p class="lede">Tienes 20 segundos por frase. Elige la versión que dirías a tu jefe, a tu vecino o a un camarero.</p>
+      <div class="card" style="padding:26px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div class="tag" id="gCount">Pregunta 1 de 8</div>
+          <div class="score" id="gScore">Aciertos: 0</div>
+        </div>
+        <p style="color:var(--dim);margin:0 0 2px;font-size:15px">Quieres decir esto, pero suena duro:</p>
+        <p class="q en" id="gQ">—</p>
+        <div id="gOpts" style="margin-top:18px"></div>
+        <div class="fb" id="gFb"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="big-btn" id="gNext" onclick="gameNext()">Empezar juego</button>
+          <button class="ghost" onclick="gameReset()">Reiniciar juego</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="slide" data-title="Reto final" data-mins="6" data-time="90">
+      <div class="eyebrow">Paso 6 · El reto</div>
+      <h1>90 segundos, una conversación difícil</h1>
+      <p class="lede">Solo inglés. Si te bloqueas, no cambias al español: abres el <b>Kit de rescate</b> y usas una frase para ganar tiempo. Bloquearse está permitido; callarse no.</p>
+      <div class="roll">
+        <div class="tag">Tu misión</div>
+        <h3 class="en" id="chQ">Pulsa “Sacar reto”</h3>
+        <div class="row"><b>Recuerda</b><div id="chTip">—</div></div>
+        <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
+          <button class="big-btn" onclick="challenge()">Sacar reto</button>
+          <button class="ghost" onclick="setTimer(90,true)">Cronómetro 90s</button>
+          <button class="ghost" onclick="openKit()">Abrir kit de rescate</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide" data-title="Cierre" data-mins="4" data-time="240">
+      <div class="eyebrow">Paso 7 · Cierre</div>
+      <h1>Tres frases se van contigo</h1>
+      <p class="lede">Escríbelas a mano hoy. Úsalas esta semana, aunque sea hablando solo delante del espejo.</p>
+      <div class="grid g3">
+        <div class="card"><div class="tag">Para decir que no</div><p class="phrase en">I'd love to, but I can't.</p><p class="es" style="margin-top:10px">Me encantaría, pero no puedo.</p></div>
+        <div class="card"><div class="tag">Para quejarte</div><p class="phrase en">Sorry, I think there's a mistake.</p><p class="es" style="margin-top:10px">Perdón, creo que hay un error.</p></div>
+        <div class="card"><div class="tag">Para no bloquearte</div><p class="phrase en">How can I say this…?</p><p class="es" style="margin-top:10px">¿Cómo digo esto…?</p></div>
+      </div>
+      <h2>Tarea para la semana</h2>
+      <div class="goal"><b>01</b><div>Graba 60 segundos en tu móvil diciendo que no a una invitación. Escúchate.</div></div>
+      <div class="goal"><b>02</b><div>Escribe tres mensajes “duros” que dirías en español y tradúcelos al nivel 3 del dial.</div></div>
+      <div class="goal"><b>03</b><div>Usa <span class="en" style="color:var(--butter)">“Would you mind…?”</span> una vez en la vida real. Solo una.</div></div>
+    </section>
+
+  </div>
+</div>
+
+<footer class="nav">
+  <button class="ghost" onclick="go(idx-1)">← Anterior</button>
+  <div class="dots" id="dots"></div>
+  <button class="kit-btn" onclick="openKit()">Kit de rescate</button>
+  <button class="ghost" onclick="go(idx+1)">Siguiente →</button>
+</footer>
+</div>
+
+<aside class="kit" id="kit" aria-label="Kit de rescate">
+  <button class="close" onclick="closeKit()" aria-label="Cerrar">×</button>
+  <h3>Kit de rescate</h3>
+  <p class="sub">Cuando no encuentras la palabra, esto se dice en inglés. Nunca en silencio.</p>
+  <ul id="kitList"></ul>
+</aside>
+
+<script>
+/* ============ DATA ============ */
+const WARM=[
+ ["When was the last time you said no to someone?","¿Cuándo fue la última vez que dijiste que no a alguien?",["Last week…","I said no because…","It was difficult"]],
+ ["Do you complain in restaurants? Why or why not?","¿Te quejas en restaurantes? ¿Por qué sí o por qué no?",["I never complain","I'm a bit shy","It depends"]],
+ ["Tell me about a time you apologised.","Cuéntame una vez que pediste perdón.",["I was wrong","It was my fault","I said sorry"]],
+ ["Is it easier to say difficult things in Spanish or in English? Why?","¿Es más fácil decir cosas difíciles en español o en inglés?",["In Spanish I feel…","In English I need…"]],
+ ["What do you do when you don't know a word in English?","¿Qué haces cuando no sabes una palabra en inglés?",["I stop talking","I use my hands","I say it different"]],
+ ["Who is the most direct person in your family?","¿Quién es la persona más directa de tu familia?",["My brother is very…","She always says…"]]
+];
+
+const VOCAB=[
+ {cat:"Ganar tiempo",items:[
+  ["Let me think for a second.","Déjame pensar un segundo.","<i>Let me think for a second… ok, my answer is no.</i>"],
+  ["How can I say this…?","¿Cómo digo esto…?","<i>How can I say this… it's not easy.</i>"],
+  ["What I mean is…","Lo que quiero decir es…","<i>What I mean is, I need more time.</i>"],
+  ["Sorry, how do you say… in English?","Perdón, ¿cómo se dice… en inglés?","<i>Sorry, how do you say “factura” in English?</i>"]]},
+ {cat:"Empezar",items:[
+  ["Can I talk to you for a minute?","¿Puedo hablar contigo un minuto?","<i>Can I talk to you for a minute? It's important.</i>"],
+  ["There's something I need to tell you.","Hay algo que necesito decirte.","<i>There's something I need to tell you about the project.</i>"],
+  ["Sorry to bother you.","Perdón por molestarte.","<i>Sorry to bother you so late.</i>"],
+  ["I don't want to be rude, but…","No quiero ser grosero, pero…","<i>I don't want to be rude, but I have to go.</i>"]]},
+ {cat:"Suavizar",items:[
+  ["I'm afraid…","Me temo que… / Lo siento, pero…","<i>I'm afraid I can't help you today.</i>"],
+  ["It's a bit / a little…","Es un poco…","<i>It's a bit expensive for me.</i>"],
+  ["Actually, …","La verdad es que… / En realidad…","<i>Actually, I prefer the other one.</i>"],
+  ["I'd rather / I'd prefer…","Preferiría…","<i>I'd rather stay at home tonight.</i>"]]},
+ {cat:"Decir que no",items:[
+  ["I'd love to, but I can't.","Me encantaría, pero no puedo.","<i>I'd love to, but I can't this weekend.</i>"],
+  ["Sorry, I'm not available.","Lo siento, no estoy disponible.","<i>Sorry, I'm not available on Friday.</i>"],
+  ["Can we do it another day?","¿Podemos hacerlo otro día?","<i>Can we do it another day? Maybe Tuesday?</i>"],
+  ["Thanks for asking, but no.","Gracias por preguntar, pero no.","<i>Thanks for asking, but no, not this time.</i>"]]},
+ {cat:"Quejarte",items:[
+  ["Excuse me, there's a problem with…","Perdone, hay un problema con…","<i>Excuse me, there's a problem with my room.</i>"],
+  ["I think there's a mistake.","Creo que hay un error.","<i>I think there's a mistake in the bill.</i>"],
+  ["This isn't what I ordered.","Esto no es lo que pedí.","<i>Sorry, this isn't what I ordered.</i>"],
+  ["Could you check it, please?","¿Podría comprobarlo, por favor?","<i>Could you check it, please? Thank you.</i>"]]},
+ {cat:"Perdón y respuesta",items:[
+  ["I'm really sorry about that.","Lo siento mucho.","<i>I'm really sorry about that. I forgot.</i>"],
+  ["It was my fault.","Fue culpa mía.","<i>It was my fault, not yours.</i>"],
+  ["It won't happen again.","No volverá a pasar.","<i>Sorry, it won't happen again.</i>"],
+  ["Don't worry about it.","No te preocupes.","<i>Don't worry about it, it's fine.</i>"]]}
+];
+
+const DIAL=[
+ {t:"Restaurante",sit:"El camarero te trae un plato que no pediste.",v:[
+  "This is wrong.","This is not my food.","Sorry, I think this isn't what I ordered.",
+  "Excuse me, sorry — I think there's a small mistake. I ordered the chicken. Could you check it, please?"]},
+ {t:"Trabajo",sit:"Tu jefe te pide quedarte hasta tarde otra vez.",v:[
+  "No. I go home.","I can't stay today.","I'm sorry, I can't stay today. I have something at home.",
+  "I'd love to help, but I'm afraid I can't stay tonight. Could I finish it tomorrow morning?"]},
+ {t:"Vecino",sit:"Son las 11 de la noche y la música del vecino está altísima.",v:[
+  "Your music is too loud!","Please, the music is loud.","Sorry to bother you. The music is a bit loud tonight.",
+  "Hi, sorry to bother you so late. The music is a bit loud and I start work early. Would you mind turning it down a little?"]},
+ {t:"Amigos",sit:"Te invitan a una fiesta y no quieres ir.",v:[
+  "No, I don't want.","Sorry, I can't go.","Thanks for inviting me, but I can't go this time.",
+  "Thank you so much for inviting me. I'd love to, but I'm really tired this week. Can we do something next weekend?"]},
+ {t:"Compañero",sit:"Un compañero te manda un informe con errores.",v:[
+  "This is bad. There are errors.","Sorry, there are some errors here.","I like your report, but I think there are a few small mistakes.",
+  "Thanks for sending this, it's really useful. I think there are a couple of small mistakes on page two — could we look at them together?"]},
+ {t:"Dinero",sit:"Un amigo te debe 20 € desde el mes pasado.",v:[
+  "Give me my money.","You need to pay me.","Sorry, do you remember the money from last month?",
+  "Hey, sorry to ask — do you remember the 20 euros from last month? Could you send it when you have time? No rush."]}
+];
+const LVL=[
+ {n:"Nivel 1 · Muy directo",c:"var(--rose)",w:"Gramática correcta, pero suena a orden. Solo con familia muy cercana."},
+ {n:"Nivel 2 · Neutro",c:"#F0906E",w:"Ya no es agresivo, pero está seco. Falta la puerta de entrada."},
+ {n:"Nivel 3 · Amable",c:"var(--butter)",w:"Este es tu nivel objetivo para el día a día. Corto y educado."},
+ {n:"Nivel 4 · Muy amable",c:"var(--mint)",w:"Trabajo, desconocidos, situaciones tensas. Explica y ofrece una solución."}
+];
+
+const ROLES=[
+ {t:"The cold soup",sit:"Estás en un restaurante. La sopa está fría y llevas 25 minutos esperando.",you:"El cliente. Yo soy el camarero, y estoy un poco ocupado.",goal:"Quejarte y conseguir otra sopa sin enfadar a nadie.",chips:["Excuse me…","I think there's a problem","Could you…?"]},
+ {t:"Saturday, again",sit:"Tu jefe te escribe el viernes: necesita que trabajes el sábado.",you:"El empleado. Yo soy tu jefe y insisto dos veces.",goal:"Decir que no, pero ofrecer otra solución.",chips:["I'm afraid…","I'd love to, but…","Could I… instead?"]},
+ {t:"The late friend",sit:"Tu amigo llega tarde por tercera vez este mes.",you:"El amigo que espera. Yo llego con 40 minutos de retraso.",goal:"Decirle cómo te sientes sin pelear.",chips:["Can I talk to you…?","It's a bit…","Next time, could you…?"]},
+ {t:"Wrong size",sit:"Compraste unos zapatos online. Llegaron rotos y sin ticket de compra.",you:"El cliente. Yo soy la tienda y digo que sin ticket no hay cambio.",goal:"Insistir con calma hasta conseguir el cambio.",chips:["There's a problem with…","I understand, but…","What can we do?"]},
+ {t:"The loud neighbour",sit:"Tu vecino hace obras a las 7 de la mañana cada día.",you:"El vecino cansado. Yo soy el vecino de las obras.",goal:"Pedir un cambio de horario, no una pelea.",chips:["Sorry to bother you","Would you mind…?","a bit / a little"]},
+ {t:"I forgot",sit:"Olvidaste el cumpleaños de tu mejor amigo.",you:"El que olvidó. Yo estoy dolido.",goal:"Pedir perdón de verdad y proponer algo.",chips:["I'm really sorry about…","It was my fault","Let me…"]},
+ {t:"Not my style",sit:"Tu suegra te regala una camisa horrible y te pregunta si te gusta.",you:"Tú. Yo soy la suegra, muy ilusionada.",goal:"Ser honesto y amable al mismo tiempo.",chips:["Thank you so much","It's not really my…","Actually…"]},
+ {t:"The doctor",sit:"En la consulta, el médico habla muy rápido y no entiendes nada.",you:"El paciente. Yo hablo rápido a propósito.",goal:"Parar la conversación y pedir que repita, tres veces si hace falta.",chips:["Sorry, could you repeat…?","More slowly, please","What does … mean?"]}
+];
+
+const GAME=[
+ {q:"Repeat!",o:["Repeat again, please.","Sorry, could you repeat that, please?","I don't understand you."],a:1,f:"“Could you…, please?” convierte la orden en petición. Es la fórmula más útil del inglés."},
+ {q:"I want water.",o:["Give me water.","Could I have some water, please?","I need water now."],a:1,f:"“I want” suena a niño. “Could I have…?” funciona en bares, aviones y oficinas."},
+ {q:"You are wrong.",o:["I'm not sure about that.","You are not correct.","That's false."],a:0,f:"“I'm not sure about that” dice lo mismo, pero deja salida a la otra persona."},
+ {q:"Come here now.",o:["Come here now, please.","You come here.","Could you come here for a second?"],a:2,f:"“For a second” hace pequeña la petición. Poner “please” a una orden no la salva."},
+ {q:"Your idea is bad.",o:["I don't like your idea.","I like the idea, but I have one doubt.","Your idea is not good."],a:1,f:"Primero algo positivo, después “but”. Este orden salva reuniones."},
+ {q:"I don't like it.",o:["It's not really my style, sorry.","It's ugly.","I hate it."],a:0,f:"“Not really my style” es honesto sin ser un golpe."},
+ {q:"Answer my email!",o:["Answer my email, please.","Why don't you answer me?","Sorry to bother you — did you have time to see my email?"],a:2,f:"“Did you have time to…?” asume que estaba ocupado, no que te ignoró."},
+ {q:"No. (a una invitación)",o:["No, thank you.","I'd love to, but I can't this time.","No, I'm busy."],a:1,f:"Agradeces, dices que no y cierras. Sin excusas largas."}
+];
+
+const CHAL=[
+ ["Your flight is cancelled. Talk to the airline: you need a hotel tonight.","No pidas perdón por existir. Explica el problema y pide una solución."],
+ ["Tell your boss you need three days off next week. He said no last time.","Empieza con “Can I talk to you for a minute?”"],
+ ["Your friend always arrives late. Tell him how you feel.","Usa “a bit” dos veces. Suaviza, no ataques."],
+ ["You broke your neighbour's window with a ball. Go and tell him.","“It was my fault” + una solución concreta."],
+ ["A colleague takes your food from the office fridge. Say something.","No acuses: “I think there's a mistake with…”"],
+ ["You have to tell your family you are not coming for Christmas.","Da la noticia y ofrece una alternativa."]
+];
+
+const KIT=[
+ ["Sorry, how do you say … in English?","Perdón, ¿cómo se dice… en inglés?"],
+ ["Let me think for a second.","Déjame pensar un segundo."],
+ ["How can I say this…?","¿Cómo digo esto…?"],
+ ["It's like… but not exactly.","Es como… pero no exactamente."],
+ ["Sorry, I don't know the word. It's a thing for…","Perdón, no sé la palabra. Es algo para…"],
+ ["Could you repeat that, more slowly?","¿Puedes repetirlo más despacio?"],
+ ["What I mean is…","Lo que quiero decir es…"],
+ ["Sorry, my English is not perfect, but…","Perdón, mi inglés no es perfecto, pero…"],
+ ["Do you understand me?","¿Me entiendes?"],
+ ["Give me one second, please.","Dame un segundo, por favor."]
+];
+
+/* ============ NAV ============ */
+const slides=[...document.querySelectorAll('.slide')];
+const rail=document.getElementById('rail'),dots=document.getElementById('dots');
+let idx=0;
+slides.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.className='step';
+  b.innerHTML=`<span class="n">${String(i).padStart(2,'0')}</span><span>${s.dataset.title}</span><span class="mins">${s.dataset.mins}′</span>`;
+  b.onclick=()=>go(i);rail.appendChild(b);
+  const d=document.createElement('div');d.className='dot';dots.appendChild(d);
+});
+function go(n){
+  if(n<0||n>=slides.length)return;
+  idx=n;
+  slides.forEach((s,i)=>s.classList.toggle('on',i===n));
+  [...rail.querySelectorAll('.step')].forEach((b,i)=>b.setAttribute('aria-current',i===n));
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===n));
+  document.getElementById('stage').scrollTop=0;
+  setTimer(+slides[n].dataset.time,false);
+}
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight')go(idx+1);
+  if(e.key==='ArrowLeft')go(idx-1);
+  if(e.key.toLowerCase()==='t'){e.preventDefault();toggleTimer();}
+});
+
+/* ============ TIMER ============ */
+const clock=document.getElementById('clock'),tgl=document.getElementById('toggle');
+let left=180,total=180,tick=null,running=false;
+function paint(){
+  const m=Math.floor(left/60),s=left%60;
+  clock.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  clock.className='clock'+(left===0?' done':running?(left<=10?' low':' run'):'');
+}
+function setTimer(sec,start){
+  clearInterval(tick);running=false;total=left=sec||60;tgl.textContent='Empezar';paint();
+  if(start)toggleTimer();
+}
+function toggleTimer(){
+  if(running){clearInterval(tick);running=false;tgl.textContent='Continuar';paint();return;}
+  if(left===0)left=total;
+  running=true;tgl.textContent='Pausa';paint();
+  tick=setInterval(()=>{
+    left--;paint();
+    if(left<=0){clearInterval(tick);running=false;tgl.textContent='Empezar';beep();paint();}
+  },1000);
+}
+tgl.onclick=toggleTimer;
+document.getElementById('reset').onclick=()=>setTimer(total,false);
+document.querySelectorAll('.presets button').forEach(b=>b.onclick=()=>setTimer(+b.dataset.set,true));
+function beep(){
+  try{
+    const a=new (window.AudioContext||window.webkitAudioContext)();
+    [0,.22,.44].forEach(t=>{
+      const o=a.createOscillator(),g=a.createGain();
+      o.frequency.value=784;o.connect(g);g.connect(a.destination);
+      g.gain.setValueAtTime(.0001,a.currentTime+t);
+      g.gain.exponentialRampToValueAtTime(.25,a.currentTime+t+.02);
+      g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t+.18);
+      o.start(a.currentTime+t);o.stop(a.currentTime+t+.2);
+    });
+  }catch(e){}
+}
+paint();
+
+/* ============ WARM-UP ============ */
+let wi=-1;
+function warm(){
+  wi=(wi+1)%WARM.length;const[q,es,ch]=WARM[wi];
+  document.getElementById('warmQ').textContent=q;
+  document.getElementById('warmEs').textContent=es;
+  document.getElementById('warmChips').innerHTML=ch.map(c=>`<span class="chip">${c}</span>`).join('');
+}
+
+/* ============ VOCAB ============ */
+const vt=document.getElementById('vtabs'),vg=document.getElementById('vgrid');
+VOCAB.forEach((c,i)=>{
+  const b=document.createElement('button');b.className='tab';b.textContent=c.cat;
+  b.onclick=()=>showVocab(i);vt.appendChild(b);
+});
+function showVocab(i){
+  [...vt.children].forEach((b,j)=>b.setAttribute('aria-selected',i===j));
+  vg.innerHTML=VOCAB[i].items.map(([en,es,ex])=>`
+   <div class="flip"><div class="flip-in">
+     <div class="face front"><div class="phrase en">${en}</div><div class="hint">Toca para ver el español</div></div>
+     <div class="face back"><div class="es">${es}</div><div class="ex en">${ex}</div></div>
+   </div></div>`).join('');
+  [...vg.children].forEach(f=>f.onclick=()=>f.classList.toggle('open'));
+}
+showVocab(0);
+
+/* ============ DIAL ============ */
+const dt=document.getElementById('dtabs'),dial=document.getElementById('dial');
+let di=0;
+DIAL.forEach((d,i)=>{
+  const b=document.createElement('button');b.className='tab';b.textContent=d.t;
+  b.onclick=()=>{di=i;dial.value=1;drawDial();};dt.appendChild(b);
+});
+function drawDial(){
+  [...dt.children].forEach((b,j)=>b.setAttribute('aria-selected',di===j));
+  const d=DIAL[di],l=+dial.value,L=LVL[l-1];
+  document.getElementById('dSit').textContent=d.sit;
+  const out=document.getElementById('dOut');
+  out.textContent=d.v[l-1];out.style.borderLeftColor=L.c;
+  const lv=document.getElementById('dLvl');lv.textContent=L.n;lv.style.color=L.c;
+  document.getElementById('dWhy').textContent=L.w;
+}
+dial.oninput=drawDial;drawDial();
+
+/* ============ ROLE PLAY ============ */
+let used=[];
+function roll(){
+  if(used.length===ROLES.length)used=[];
+  let i;do{i=Math.floor(Math.random()*ROLES.length)}while(used.includes(i));
+  used.push(i);const r=ROLES[i];
+  document.getElementById('rTag').textContent=`Tarjeta ${used.length} de ${ROLES.length}`;
+  document.getElementById('rTitle').textContent=r.t;
+  document.getElementById('rSit').textContent=r.sit;
+  document.getElementById('rYou').textContent=r.you;
+  document.getElementById('rGoal').textContent=r.goal;
+  document.getElementById('rChips').innerHTML=r.chips.map(c=>`<span class="chip">${c}</span>`).join('');
+  setTimer(120,false);
+}
+
+/* ============ GAME ============ */
+let gi=-1,gs=0,locked=false;
+function gameNext(){
+  gi++;locked=false;
+  if(gi>=GAME.length){
+    document.getElementById('gQ').textContent=`Final: ${gs} de ${GAME.length}`;
+    document.getElementById('gOpts').innerHTML='';
+    document.getElementById('gFb').textContent=gs>=6?'Muy bien. Ya tienes el oído para el tono.':'Bien. Vuelve al dial y repite en voz alta las frases de nivel 3.';
+    document.getElementById('gNext').textContent='Jugar otra vez';
+    document.getElementById('gCount').textContent='Terminado';
+    gi=GAME.length;clearInterval(tick);running=false;
+    document.getElementById('gNext').onclick=gameReset;return;
+  }
+  const g=GAME[gi];
+  document.getElementById('gCount').textContent=`Pregunta ${gi+1} de ${GAME.length}`;
+  document.getElementById('gQ').textContent=g.q;
+  document.getElementById('gFb').textContent='';
+  document.getElementById('gNext').textContent='Siguiente';
+  document.getElementById('gOpts').innerHTML=g.o.map((o,i)=>`<button class="opt en" data-i="${i}">${o}</button>`).join('');
+  [...document.getElementById('gOpts').children].forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+  setTimer(20,true);
+}
+function answer(i){
+  if(locked)return;locked=true;clearInterval(tick);running=false;paint();
+  const g=GAME[gi],opts=[...document.getElementById('gOpts').children];
+  opts.forEach((b,j)=>b.classList.add(j===g.a?'right':(j===i?'wrong':'')));
+  if(i===g.a)gs++;
+  document.getElementById('gScore').textContent=`Aciertos: ${gs}`;
+  document.getElementById('gFb').innerHTML=(i===g.a?'✔ ':'✕ ')+g.f;
+}
+function gameReset(){
+  gi=-1;gs=0;document.getElementById('gScore').textContent='Aciertos: 0';
+  document.getElementById('gNext').onclick=gameNext;gameNext();
+}
+
+/* ============ CHALLENGE ============ */
+let ci=-1;
+function challenge(){
+  ci=(ci+1)%CHAL.length;
+  document.getElementById('chQ').textContent=CHAL[ci][0];
+  document.getElementById('chTip').textContent=CHAL[ci][1];
+  setTimer(90,false);
+}
+
+/* ============ KIT ============ */
+document.getElementById('kitList').innerHTML=KIT.map(([en,es])=>
+ `<li><div class="k-en en">${en}</div><div class="k-es">${es}</div></li>`).join('');
+function openKit(){document.getElementById('kit').classList.add('open')}
+function closeKit(){document.getElementById('kit').classList.remove('open')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeKit()});
+
+go(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!--META
+titulo: Sesión 3 · El correo formal
+tema: registro formal, pretérito e imperfecto
+objetivo: Mantiene el registro formal de principio a fin de un texto, sin resbalar al tuteo.
+nivel: B1
+edad: 16-18
+duracion: 50
+personaje: ninguno
+serie: Akshat IB (3 de 9)
+mecanicas: consola de sesion, guia del profe aparte
+tarea_pdf: no
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 3 — Akshat · La cámara, el decorado y el correo formal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#FBFBF8; --rule:#DDE4EA; --ink:#16202B; --ink-soft:#5D6E7C;
+  --mark:#1B8256; --mark-soft:#E8F3ED;
+  --gain:#B5651D; --gain-soft:#FAEFE3;
+  --no:#B03A2E; --no-soft:#FBEBE9;
+  --cool:#2C5F8A; --cool-soft:#E7EFF6;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Literata",Georgia,serif;
+  --hand:"Caveat",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:clamp(17px,1.15vw,21px);line-height:1.55;overflow:hidden;-webkit-font-smoothing:antialiased}
+
+.rail{position:fixed;left:0;top:0;bottom:0;width:58px;border-right:1px solid var(--rule);
+  background:linear-gradient(to right,transparent 54px,#F3CFD2 54px,#F3CFD2 55px,transparent 55px);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0;z-index:20}
+.rail-num{font-family:var(--display);font-weight:800;font-size:15px}
+.rail-sec{writing-mode:vertical-rl;font-family:var(--display);font-size:11px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.rail-min{font-family:var(--display);font-size:11px;font-weight:600;color:var(--mark)}
+
+.slide{position:fixed;inset:0 0 0 58px;padding:clamp(26px,3.8vh,52px) clamp(36px,5.5vw,100px);
+  display:none;flex-direction:column;justify-content:center;opacity:0;transition:opacity .28s ease}
+.slide.on{display:flex;opacity:1}
+.wrap{width:100%;max-width:1180px;margin:0 auto}
+
+.eyebrow{font-family:var(--display);font-size:12px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--mark);margin-bottom:15px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(37px,5.2vw,72px);line-height:.98;letter-spacing:-.035em}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.3vw,45px);line-height:1.04;
+  letter-spacing:-.03em;margin-bottom:22px}
+h3{font-family:var(--display);font-weight:700;font-size:clamp(16px,1.4vw,20px);margin-bottom:7px}
+.lede{font-size:clamp(17px,1.45vw,24px);color:var(--ink-soft);max-width:50ch;margin-top:18px}
+.note{font-size:.85em;color:var(--ink-soft)}
+strong{font-weight:600}
+.hand{font-family:var(--hand);color:var(--mark);font-size:clamp(20px,1.9vw,29px);line-height:1.12}
+
+.cards{display:grid;gap:15px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:1fr 1fr}
+.card{border:1px solid var(--rule);border-radius:3px;padding:20px 22px;background:#fff}
+.card-mark{border-left:3px solid var(--mark)}
+.card-gain{border-left:3px solid var(--gain);background:var(--gain-soft)}
+.card-no{border-left:3px solid var(--no);background:var(--no-soft)}
+.card-cool{border-left:3px solid var(--cool);background:var(--cool-soft)}
+
+.big{font-family:var(--display);font-weight:800;font-size:clamp(22px,2.3vw,33px);letter-spacing:-.02em}
+
+/* recuperación */
+.recall{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rq{border:1px solid var(--rule);background:#fff;border-radius:3px;padding:24px 26px;min-height:170px;
+  display:flex;flex-direction:column;justify-content:center}
+.rq .num{font-family:var(--display);font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--ink-soft);margin-bottom:12px}
+.rq .ans{opacity:0;transition:opacity .3s}
+.rq.shown .ans{opacity:1}
+.rq .ans .t{font-family:var(--display);font-weight:800;font-size:clamp(19px,1.8vw,27px);line-height:1.15}
+.rq .prompt{font-size:clamp(16px,1.3vw,20px);color:var(--ink-soft)}
+
+/* drill */
+.drill{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.dcard{border:1px solid var(--rule);background:#fff;border-radius:3px;padding:13px 16px;cursor:pointer;
+  font-size:clamp(14px,1.05vw,17px);line-height:1.4;display:flex;justify-content:space-between;
+  gap:12px;align-items:center;text-align:left;font-family:var(--body);color:var(--ink)}
+.dcard:hover{border-color:var(--ink-soft)}
+.dcard:focus-visible{outline:3px solid var(--gain);outline-offset:2px}
+.dcard .v{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.06em;opacity:0;
+  white-space:nowrap;transition:opacity .2s}
+.dcard.done .v{opacity:1}
+.dcard.done.cam{background:var(--gain-soft);border-color:var(--gain)}
+.dcard.done.cam .v{color:var(--gain)}
+.dcard.done.dec{background:var(--cool-soft);border-color:var(--cool)}
+.dcard.done.dec .v{color:var(--cool)}
+
+/* registro */
+.reg{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.reg .col{background:#fff}
+.reg .col:first-child{border-right:1px solid var(--rule)}
+.reg .head{font-family:var(--display);font-weight:800;font-size:clamp(15px,1.3vw,19px);
+  padding:14px 20px;border-bottom:1px solid var(--rule)}
+.reg .col:first-child .head{background:var(--mark-soft);color:var(--mark)}
+.reg .col:last-child .head{background:var(--cool-soft);color:var(--cool)}
+.reg .row{padding:11px 20px;border-bottom:1px solid var(--rule);font-size:clamp(14px,1.05vw,17px)}
+.reg .row:last-child{border-bottom:0}
+
+.frames{display:grid;gap:11px}
+.frame{border:1px solid var(--rule);background:#fff;border-left:3px solid var(--cool);
+  padding:15px 19px;border-radius:3px;font-size:clamp(15px,1.3vw,21px);line-height:1.45}
+.frame b{color:var(--cool);font-weight:600}
+.frame .ex{display:block;font-size:.74em;color:var(--ink-soft);margin-top:6px;font-style:italic}
+
+.check{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}
+.check div{display:flex;gap:11px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--rule)}
+.box{flex:0 0 14px;height:14px;border:1.5px solid var(--cool);border-radius:2px;position:relative;top:2px}
+
+.pad{width:100%;min-height:70px;resize:vertical;font-family:var(--body);font-size:16px;line-height:1.6;
+  color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:3px;padding:12px 15px}
+.pad:focus{outline:2px solid var(--mark);outline-offset:-1px}
+
+.btn{font-family:var(--display);font-size:13px;font-weight:700;letter-spacing:.05em;background:var(--ink);
+  color:var(--paper);border:0;border-radius:2px;padding:11px 22px;cursor:pointer;margin-top:18px}
+.btn:hover{background:var(--mark)}
+.btn:focus-visible{outline:3px solid var(--gain);outline-offset:2px}
+
+.timer{font-family:var(--display);font-weight:800;font-size:clamp(58px,9.5vw,132px);letter-spacing:-.05em;
+  line-height:.9;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--gain)}
+.timer-ctl{display:flex;gap:10px;justify-content:center}
+.timer-ctl .btn{margin-top:16px}
+
+.nav{position:fixed;right:22px;bottom:18px;display:flex;gap:6px;z-index:20}
+.nav button{width:30px;height:30px;border:1px solid var(--rule);background:#fff;color:var(--ink);
+  border-radius:2px;cursor:pointer;font-size:13px;line-height:1}
+.nav button:hover{border-color:var(--mark);color:var(--mark)}
+.nav button:focus-visible{outline:3px solid var(--gain);outline-offset:2px}
+
+@media (max-width:900px){
+  .g3,.g2,.drill,.recall,.reg,.check{grid-template-columns:1fr}
+  .reg .col:first-child{border-right:0;border-bottom:1px solid var(--rule)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="rail">
+  <div class="rail-num" id="rNum">01</div>
+  <div class="rail-sec" id="rSec">Recuperar</div>
+  <div class="rail-min" id="rMin">00'</div>
+</div>
+
+<!-- 1 -->
+<section class="slide" data-sec="Recuperar" data-min="00">
+  <div class="wrap">
+    <div class="eyebrow">Sesión 3 · escritura</div>
+    <h1>Lo mismo,<br>con otra ropa.</h1>
+    <p class="lede">Hoy tu técnica sale del blog y se pone traje. Si funciona ahí, es que de verdad la tienes.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-sec="Recuperar" data-min="00">
+  <div class="wrap">
+    <div class="eyebrow">Sin mirar apuntes · dímelas tú</div>
+    <h2>Las dos preguntas.</h2>
+    <div class="recall">
+      <div class="rq" id="r1" onclick="this.classList.add('shown')">
+        <div class="num">01 · MUESTRO</div>
+        <div class="prompt">¿Cuál era la pregunta para saber si tu ejemplo sirve?</div>
+        <div class="ans" style="margin-top:14px"><div class="t">¿Lo puede grabar una cámara?</div></div>
+      </div>
+      <div class="rq" id="r2" onclick="this.classList.add('shown')">
+        <div class="num">02 · EXPLICO</div>
+        <div class="prompt">¿Y la pregunta para saber si tu final sirve?</div>
+        <div class="ans" style="margin-top:14px"><div class="t">¿Alguien podría no estar de acuerdo?</div></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:18px">Clic en cada tarjeta solo <em>después</em> de que las digas. Si te salieron solas, ya son tuyas.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-sec="Cámara y decorado" data-min="05">
+  <div class="wrap">
+    <div class="eyebrow">Antes de cambiar de texto · un arreglo de gramática</div>
+    <h2>La cámara también<br>decide el tiempo verbal.</h2>
+    <div class="cards g2">
+      <div class="card card-gain">
+        <div class="big" style="color:var(--gain)">PRETÉRITO</div>
+        <p style="margin-top:8px"><strong>Lo que graba la cámara.</strong> Pasó una vez, empezó y terminó.</p>
+        <p class="note" style="margin-top:12px">Palabras que lo delatan:<br><strong>el martes · aquel día · de repente · una vez</strong></p>
+        <p class="note" style="margin-top:10px"><em>La campana sonó. Dejé el plato. Salí corriendo.</em></p>
+      </div>
+      <div class="card card-cool">
+        <div class="big" style="color:var(--cool)">IMPERFECTO</div>
+        <p style="margin-top:8px"><strong>El decorado.</strong> Cómo eran las cosas, lo que pasaba siempre.</p>
+        <p class="note" style="margin-top:12px">Palabras que lo delatan:<br><strong>normalmente · siempre · todos los días · antes</strong></p>
+        <p class="note" style="margin-top:10px"><em>Comíamos a las once y media. Nadie protestaba.</em></p>
+      </div>
+    </div>
+    <p class="lede" style="max-width:64ch">Un buen párrafo necesita los dos: primero montas el decorado, después dejas que la cámara grabe.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-sec="Cámara y decorado" data-min="08">
+  <div class="wrap">
+    <div class="eyebrow">Clic para comprobar · ¿cámara o decorado?</div>
+    <h2 style="margin-bottom:18px">Busca la palabra que lo delata.</h2>
+    <div class="drill" id="drill">
+      <button class="dcard" data-v="cam">El martes la campana <strong>sonó / sonaba</strong> a las once y media.<span class="v">sonó</span></button>
+      <button class="dcard" data-v="dec">Todos los días <strong>comimos / comíamos</strong> a la misma hora.<span class="v">comíamos</span></button>
+      <button class="dcard" data-v="cam">Aquel día <strong>dejé / dejaba</strong> medio plato en la bandeja.<span class="v">dejé</span></button>
+      <button class="dcard" data-v="dec">Mi colegio <strong>fue / era</strong> muy estricto con los horarios.<span class="v">era</span></button>
+      <button class="dcard" data-v="cam">De repente el profesor <strong>entró / entraba</strong> y nos miró.<span class="v">entró</span></button>
+      <button class="dcard" data-v="dec">Normalmente nadie <strong>protestó / protestaba</strong>.<span class="v">protestaba</span></button>
+    </div>
+    <div class="card card-no" style="margin-top:20px">
+      <h3 style="color:var(--no)">Tu frase de la semana pasada</h3>
+      <p><em>«<strong>Normalmente</strong>, mis compañeros y yo <strong>tuvimos</strong> que darnos prisa.»</em> → <strong>teníamos</strong></p>
+      <p class="note" style="margin-top:8px">«Normalmente» es decorado. La cámara no estaba grabando ahí.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-sec="Correo formal" data-min="14">
+  <div class="wrap">
+    <div class="eyebrow">Tipo de texto nuevo · el que más cae en Paper 1</div>
+    <h2>El correo formal es<br>el blog del revés.</h2>
+    <div class="reg">
+      <div class="col">
+        <div class="head">Blog</div>
+        <div class="row">Tuteo — <em>tú, tienes, cuéntame</em></div>
+        <div class="row">«¡Hola a todos!»</div>
+        <div class="row">Preguntas al lector</div>
+        <div class="row">Anécdota personal, emoción</div>
+        <div class="row">«¡Gracias por leer!»</div>
+      </div>
+      <div class="col">
+        <div class="head">Correo formal</div>
+        <div class="row">Usted — <em>usted, tiene, le escribo</em></div>
+        <div class="row">«Estimado señor director:»</div>
+        <div class="row">Fórmulas de cortesía</div>
+        <div class="row">Hecho concreto como prueba</div>
+        <div class="row">«Le saludo atentamente,»</div>
+      </div>
+    </div>
+    <p class="lede" style="max-width:64ch">Cambia el registro entero. Lo que <strong>no</strong> cambia es Afirmo · Muestro · Explico. Esa es la prueba de que lo tienes.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-sec="Correo formal" data-min="19">
+  <div class="wrap">
+    <div class="eyebrow">Muestro · en traje</div>
+    <h2>La cámara sigue grabando.<br>Pero desde más lejos.</h2>
+    <div class="cards g2">
+      <div class="card card-mark">
+        <h3 style="color:var(--mark)">En el blog</h3>
+        <p style="font-size:.95em"><em>«Me quedé con el tenedor en la mano, mirando el plato a medias, mientras los demás ya recogían.»</em></p>
+        <p class="note" style="margin-top:12px">Cerca, con emoción, en primera persona.</p>
+      </div>
+      <div class="card card-cool">
+        <h3 style="color:var(--cool)">En el correo</h3>
+        <p style="font-size:.95em"><em>«El pasado martes dispusimos de veinte minutos exactos para almorzar. Varios alumnos regresamos a clase sin haber terminado.»</em></p>
+        <p class="note" style="margin-top:12px">Mismo martes, mismos veinte minutos. Sin emoción, con datos.</p>
+      </div>
+    </div>
+    <div class="card card-gain" style="margin-top:20px">
+      <h3>La regla</h3>
+      <p>Un correo formal <strong>no</strong> significa vago. Significa concreto sin sentimientos. <em>«El horario no funciona bien»</em> sigue sin grabar nada.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-sec="Correo formal" data-min="23">
+  <div class="wrap">
+    <div class="eyebrow">Explico · en traje</div>
+    <h2>Aquí no cuentas tu cambio.<br>Cuentas su problema.</h2>
+    <p class="lede" style="margin-top:0;margin-bottom:20px">En el blog, el final era un cambio en ti. En el correo, es una consecuencia para <strong>quien lo lee</strong>.</p>
+    <div class="frames">
+      <div class="frame"><b>Esto supone que</b> ___ .
+        <span class="ex">Esto supone que un tercio de los alumnos llega a la tarde sin haber comido bien.</span></div>
+      <div class="frame"><b>La consecuencia directa es que</b> ___ .
+        <span class="ex">La consecuencia directa es que la concentración baja en las dos últimas clases.</span></div>
+      <div class="frame"><b>Por este motivo, le solicito que</b> ___ <span style="color:var(--ink-soft);font-size:.72em">(+ subjuntivo)</span> .
+        <span class="ex">Por este motivo, le solicito que estudie la posibilidad de ampliar la pausa.</span></div>
+      <div class="frame"><b>Si</b> ___ <b>, se conseguiría que</b> ___ .
+        <span class="ex">Si la pausa fuera de treinta minutos, se conseguiría que nadie tuviera que comer de pie.</span></div>
+    </div>
+    <p class="note" style="margin-top:16px">La tercera y la cuarta llevan subjuntivo. Ya lo usaste solo en tu primer blog — solo hay que colocarlo aquí.</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-sec="Correo formal" data-min="27">
+  <div class="wrap">
+    <div class="eyebrow">Criterio C · la lista, como con el blog</div>
+    <h2>Ocho piezas. Ninguna difícil.</h2>
+    <div class="check">
+      <div><span class="box"></span><span>Fecha arriba</span></div>
+      <div><span class="box"></span><span>Destinatario y su cargo</span></div>
+      <div><span class="box"></span><span>«Estimado/a … :» con <strong>dos puntos</strong></span></div>
+      <div><span class="box"></span><span>Motivo claro en la primera frase</span></div>
+      <div><span class="box"></span><span>Usted en todo el texto, sin fallar</span></div>
+      <div><span class="box"></span><span>Petición explícita, no insinuada</span></div>
+      <div><span class="box"></span><span>«Le saludo atentamente,»</span></div>
+      <div><span class="box"></span><span>Nombre completo al final</span></div>
+    </div>
+    <div class="card card-no" style="margin-top:20px">
+      <h3 style="color:var(--no)">El fallo que más caro sale</h3>
+      <p>Empezar de usted y colarse un <em>tú</em> a mitad. El examinador lo ve y te baja Conceptual entero. <strong>Reléelo solo buscando eso.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-sec="Escribes tú" data-min="30">
+  <div class="wrap">
+    <div class="eyebrow">Diez minutos · mismo tema, otra ropa</div>
+    <h2 style="margin-bottom:16px">Correo al director<br>de tu colegio.</h2>
+    <div class="cards g2" style="align-items:start">
+      <div>
+        <div class="card card-cool">
+          <h3>La consigna</h3>
+          <p>Propón <strong>ampliar la pausa del almuerzo</strong>. Dos párrafos bastan.</p>
+          <p style="margin-top:12px"><strong>Obligatorio:</strong></p>
+          <p class="note" style="margin-top:6px">— El martes de los veinte minutos, en registro formal<br>— Una de las cuatro estructuras del final<br>— Usted de principio a fin</p>
+        </div>
+        <p class="note" style="margin-top:12px">El contenido ya lo tienes de la semana pasada. Hoy solo le cambias la ropa.</p>
+      </div>
+      <div style="text-align:center">
+        <div class="timer" id="clock">10:00</div>
+        <div class="timer-ctl">
+          <button class="btn" id="tGo">Empezar</button>
+          <button class="btn" id="tRe" style="background:#fff;color:var(--ink);border:1px solid var(--rule)">Reiniciar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-sec="Te corriges tú" data-min="40">
+  <div class="wrap">
+    <div class="eyebrow">Ahora son tres preguntas · las haces tú</div>
+    <h2>Tu correo.</h2>
+    <textarea class="pad" rows="4" placeholder="Pego aquí tu correo…"></textarea>
+    <div class="cards g3" style="margin-top:14px">
+      <div class="card card-gain">
+        <h3 style="color:var(--gain)">¿La cámara lo graba?</h3>
+        <textarea class="pad" rows="2" style="min-height:0"></textarea>
+      </div>
+      <div class="card card-mark">
+        <h3 style="color:var(--mark)">¿Alguien lo discutiría?</h3>
+        <textarea class="pad" rows="2" style="min-height:0"></textarea>
+      </div>
+      <div class="card card-cool">
+        <h3 style="color:var(--cool)">¿Se me coló algún «tú»?</h3>
+        <textarea class="pad" rows="2" style="min-height:0"></textarea>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">La tercera es nueva y es específica de este tipo de texto. Cada texto que aprendas te añade una pregunta a la lista.</p>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-sec="El oral" data-min="46">
+  <div class="wrap">
+    <div class="eyebrow">Lo que me dijiste que más te preocupaba</div>
+    <h2>Llevas tres clases<br>preparando el oral.</h2>
+    <div class="cards g3">
+      <div class="card card-mark"><h3>Te enseñan una foto</h3><p class="note">Cuatro minutos hablando de ella. Sin notas.</p></div>
+      <div class="card card-gain"><h3>Lo que hunde a la gente</h3><p class="note">Describen lo que ven y a los noventa segundos se quedan sin nada que decir.</p></div>
+      <div class="card card-cool"><h3>Lo que tú ya tienes</h3><p class="note">Afirmo · Muestro · Explico. Un recuerdo tuyo y un cambio en ti llenan tres minutos solos.</p></div>
+    </div>
+    <p class="lede" style="max-width:64ch">Es literalmente la misma estructura, dicha en voz alta. Por eso empezamos por escrito: escribiendo puedes pensar despacio.</p>
+    <div class="hand" style="margin-top:20px">la próxima: una foto y un cronómetro</div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-sec="Cierre" data-min="49">
+  <div class="wrap">
+    <div class="eyebrow">Antes de irte</div>
+    <h2>Lo que ya no se te olvida.</h2>
+    <div class="cards g2">
+      <div class="card card-gain"><h3>Cámara y decorado</h3><p class="note">Pretérito para lo que pasó una vez, imperfecto para cómo eran las cosas. Busca la palabra que lo delata.</p></div>
+      <div class="card card-cool"><h3>La técnica se cambia de ropa</h3><p class="note">Blog, correo, artículo, discurso. Por dentro, siempre Afirmo · Muestro · Explico.</p></div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>Para la próxima</h3>
+      <p>Un párrafo de <em>Mañana</em>, el que te toque en clase. Antes de entregarlo, hazte las tres preguntas. <strong>Y subraya tus pretéritos e imperfectos</strong> — quiero ver si el decorado y la cámara están donde deben.</p>
+    </div>
+  </div>
+</section>
+
+<div class="nav">
+  <button id="prev" aria-label="Anterior">‹</button>
+  <button id="next" aria-label="Siguiente">›</button>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+const rNum=document.getElementById('rNum'),rSec=document.getElementById('rSec'),rMin=document.getElementById('rMin');
+function show(n){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  const s=slides[i];
+  rNum.textContent=String(i+1).padStart(2,'0');
+  rSec.textContent=s.dataset.sec; rMin.textContent=s.dataset.min+"'";
+}
+document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('prev').onclick=()=>show(i-1);
+addEventListener('keydown',e=>{
+  const t=e.target.tagName; if(t==='TEXTAREA'||t==='INPUT')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(i+1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+});
+show(0);
+
+document.getElementById('drill').addEventListener('click',e=>{
+  const c=e.target.closest('.dcard'); if(!c)return;
+  c.classList.add('done',c.dataset.v);
+});
+
+let left=600,tick=null;
+const clock=document.getElementById('clock'),go=document.getElementById('tGo'),re=document.getElementById('tRe');
+function paint(){
+  clock.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+  clock.classList.toggle('low',left<=60);
+}
+go.onclick=()=>{
+  if(tick){clearInterval(tick);tick=null;go.textContent='Continuar';return}
+  go.textContent='Pausar';
+  tick=setInterval(()=>{if(left<=0){clearInterval(tick);tick=null;go.textContent='Empezar';return}left--;paint()},1000);
+};
+re.onclick=()=>{clearInterval(tick);tick=null;left=600;go.textContent='Empezar';paint()};
+paint();
+</script>

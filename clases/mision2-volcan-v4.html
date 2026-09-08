@@ -1,0 +1,613 @@
+<!--META
+titulo: Misión 2 · El Volcán de Chispa
+tema: la familia + grande/pequeño (repaso: colores y números)
+objetivo: Presenta a su familia con una frase por persona y usa grande y pequeño para describirlas.
+nivel: A1
+edad: 6-8
+duracion: 50
+personaje: Chispa
+serie: Misiones de Ryan (2 de 4)
+mecanicas: toca y escucha, grande o pequeño, dos casas, memoria, carrera contra el reloj, hablar con el jefe
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misión 2 · El Volcán de Chispa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  /* --- fotos reales: ocupan lo mismo que el emoji --- */
+  .foto{position:relative; display:inline-grid; place-items:center;
+        width:1.15em; height:1.15em; border-radius:.2em; overflow:hidden; vertical-align:middle;}
+  .foto img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none;}
+  .foto .emo{line-height:1;}
+
+:root{
+  --rojo:#FF3B5C; --amarillo:#FFD60A; --morado:#B14BF4; --naranja:#FF8A00;
+  --verde:#2FD968; --azul:#2E9BFF; --rosa:#FF4FA3; --turquesa:#00D9D0;
+  --tinta:#3A2415; --papel:#FFFFFF;
+  --crema:#FFF8EC; --crema2:#FFE9CC;
+  --sombra:0 8px 0 rgba(58,36,21,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Nunito',sans-serif;color:var(--tinta);overflow:hidden;
+  background:
+    radial-gradient(900px 520px at 5% -8%,#FFE066 0%,transparent 58%),
+    radial-gradient(800px 520px at 100% 0%,#FFB199 0%,transparent 55%),
+    radial-gradient(760px 520px at 50% 112%,#B8E8FF 0%,transparent 58%),
+    radial-gradient(600px 460px at 88% 92%,#FFB3E0 0%,transparent 55%),
+    linear-gradient(180deg,var(--crema) 0%,var(--crema2) 100%)}
+h1,h2,h3,.bl{font-family:'Baloo 2',cursive;font-weight:800}
+
+header{display:flex;align-items:center;gap:10px;padding:12px 18px;flex-wrap:wrap;
+  background:rgba(255,255,255,.8);border-bottom:6px solid var(--naranja)}
+#logo{font-family:'Baloo 2';font-weight:800;font-size:clamp(16px,2.4vw,22px);
+  background:linear-gradient(90deg,var(--rojo),var(--naranja));color:#fff;
+  padding:8px 20px;border-radius:999px;white-space:nowrap}
+#quien{background:#fff;padding:8px 18px;border-radius:999px;font-weight:900;
+  border:4px solid var(--amarillo);font-size:clamp(15px,2vw,19px)}
+#estrellas{font-size:clamp(22px,3.4vw,32px);letter-spacing:2px}
+.bi{background:#fff;border:4px solid var(--naranja);color:var(--tinta);font-family:'Nunito';
+  font-weight:900;font-size:clamp(15px,2vw,18px);padding:10px 16px;border-radius:16px;cursor:pointer}
+.bi:hover{transform:scale(1.06)}
+.bi.on{background:var(--amarillo)}
+.bi:focus-visible{outline:5px solid var(--azul);outline-offset:3px}
+
+main{height:calc(100vh - 84px);overflow:auto;padding:22px 18px 50px}
+.pant{display:none;max-width:1060px;margin:0 auto;text-align:center}
+.pant.on{display:block;animation:ap .4s}
+@keyframes ap{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.globo{display:flex;align-items:center;gap:16px;justify-content:center;margin:6px auto 20px;max-width:720px}
+.chispa{font-size:clamp(56px,12vw,96px);line-height:1;animation:flota 2.6s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.dice{background:#fff;border:6px solid var(--naranja);border-radius:26px;padding:14px 24px;
+  font-family:'Baloo 2';font-size:clamp(18px,3.4vw,28px);font-weight:700;box-shadow:var(--sombra);flex:1}
+
+/* Menú */
+.menu{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));margin-top:12px}
+.tarj{background:#fff;border:6px solid var(--crema2);border-radius:26px;padding:18px;cursor:pointer;
+  display:flex;align-items:center;gap:16px;text-align:left;box-shadow:var(--sombra);transition:transform .15s}
+.tarj:hover{transform:translateY(-6px)}
+.tarj:focus-visible{outline:5px solid var(--azul);outline-offset:3px}
+.tarj.lista{background:#F2FFF2}
+.tarj .ic{font-size:clamp(42px,7vw,60px);line-height:1}
+.tarj .tt{font-family:'Baloo 2';font-size:clamp(19px,2.8vw,25px);font-weight:800;line-height:1.15}
+.tarj .ds{font-size:clamp(14px,2vw,17px);font-weight:700;opacity:.65}
+.tarj .mn{margin-left:auto;font-weight:900;font-size:clamp(15px,2vw,19px);white-space:nowrap;
+  background:var(--crema2);padding:6px 14px;border-radius:999px}
+
+.orden{font-family:'Baloo 2';font-size:clamp(28px,6vw,48px);font-weight:800;margin:4px 0 18px;line-height:1.1}
+.en{display:none;font-size:clamp(14px,2.2vw,19px);font-weight:700;opacity:.5;font-family:'Nunito'}
+body.ver-en .en{display:block}
+
+/* Cartas grandes */
+.rej{display:grid;gap:18px;justify-content:center;margin:18px auto;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));max-width:900px}
+.c{background:#fff;border:8px solid var(--crema2);border-radius:30px;padding:20px 12px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:var(--sombra);
+  font-family:'Baloo 2';font-weight:800;font-size:clamp(19px,3vw,26px);color:var(--tinta);transition:transform .15s}
+.c:hover{transform:translateY(-8px) scale(1.03)}
+.c:focus-visible{outline:6px solid var(--azul);outline-offset:3px}
+.c .em{font-size:clamp(56px,13vw,110px);line-height:1}
+.c.ok{border-color:var(--verde)!important;background:#F0FFF2;animation:brinco .5s}
+.c.mal{opacity:.35}
+@keyframes brinco{0%,100%{transform:none}40%{transform:translateY(-20px) scale(1.09)}}
+
+.b{font-family:'Baloo 2';font-weight:800;font-size:clamp(20px,3.2vw,28px);color:#fff;
+  background:var(--naranja);border:none;border-radius:22px;padding:16px 40px;cursor:pointer;
+  box-shadow:var(--sombra);margin:8px}
+.b:hover{transform:translateY(-4px)}
+.b:active{transform:translateY(4px);box-shadow:none}
+.b:focus-visible{outline:5px solid var(--azul);outline-offset:3px}
+.b.v{background:var(--verde)}.b.r{background:var(--rojo)}
+.b.s{background:#fff;color:var(--tinta);border:5px solid var(--naranja)}
+.fila{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+
+.caja{background:#fff;border:7px solid var(--crema2);border-radius:28px;padding:22px;
+  margin:16px auto;max-width:820px;box-shadow:var(--sombra)}
+.eco{font-family:'Baloo 2';font-weight:800;font-size:clamp(20px,3.6vw,30px)}
+.pill{display:inline-block;background:var(--amarillo);padding:8px 24px;border-radius:999px;
+  font-weight:900;font-size:clamp(16px,2.4vw,21px);margin:4px}
+.barra{height:26px;background:#fff;border:5px solid var(--naranja);border-radius:999px;
+  max-width:480px;margin:14px auto;overflow:hidden}
+.barra div{height:100%;background:linear-gradient(90deg,var(--verde),var(--amarillo),var(--rojo));transition:width .95s linear}
+
+/* Dos casas */
+.casas{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px;margin:0 auto}
+.casa{border:8px dashed var(--crema2);border-radius:28px;padding:16px;min-height:210px;background:#fff}
+.casa h3{font-size:clamp(22px,4vw,34px)}
+.casa.g{border-color:var(--azul)}.casa.p{border-color:var(--rosa)}
+.casa .dentro{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px;font-size:clamp(34px,7vw,54px)}
+
+/* Modo profe */
+.profe{display:none;background:#FFF4C2;border:6px solid var(--amarillo);border-radius:24px;
+  padding:18px 22px;margin:20px auto;max-width:820px;text-align:left;font-size:clamp(15px,2.2vw,18px)}
+body.profe-on .profe{display:block}
+.profe h4{font-family:'Baloo 2';color:#A05A00;margin-bottom:8px;font-size:clamp(19px,2.8vw,24px)}
+.profe .g{background:#fff;border-left:8px solid var(--rojo);padding:10px 16px;border-radius:12px;
+  margin:10px 0;font-style:italic;font-weight:800}
+.profe .cr{background:var(--tinta);color:#FFF4C2;padding:10px 16px;border-radius:12px;margin-top:10px;font-weight:800}
+
+/* Certificado */
+#cert{background:linear-gradient(160deg,#FFFDF5,#FFF0DC);border-radius:28px;padding:34px 26px;max-width:660px;margin:0 auto;
+  border:14px double var(--rojo);position:relative;box-shadow:var(--sombra)}
+#cert .lazo{font-size:clamp(50px,11vw,84px)}
+#cert h2{font-size:clamp(26px,5.4vw,42px);color:var(--rojo)}
+#cert .nom{font-family:'Baloo 2';font-size:clamp(30px,6.5vw,52px);color:var(--morado);margin:6px 0}
+#cert .pal span{display:inline-block;color:#fff;padding:8px 18px;border-radius:999px;
+  margin:5px;font-weight:900;font-size:clamp(15px,2.4vw,19px)}
+.deber{background:var(--tinta);color:var(--crema);border-radius:18px;padding:16px;
+  margin-top:18px;font-weight:800;font-size:clamp(15px,2.4vw,19px)}
+input[type=text]{font-family:'Baloo 2';font-size:clamp(22px,4vw,32px);padding:14px 22px;
+  border:6px solid var(--naranja);border-radius:20px;text-align:center;width:min(340px,92%)}
+@media(max-width:620px){.casas{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div id="logo">🌋 MISIÓN 2</div>
+  <div id="quien">🐣 —</div>
+  <div id="estrellas">☆☆☆☆☆☆☆</div>
+  <div style="flex:1"></div>
+  <button class="bi" id="b-audio">🔊</button>
+  <button class="bi" id="b-en">EN</button>
+  <button class="bi" id="b-profe">👩‍🏫</button>
+  <button class="bi" id="b-menu">🏠</button>
+</header>
+
+<main>
+
+<section class="pant on" id="p-nombre">
+  <div class="globo"><div class="chispa">🐣</div>
+    <div class="dice">¡El huevo se abrió! Soy Chispa. ¿Cómo te llamas?</div></div>
+  <div class="caja">
+    <input type="text" id="in-nombre" placeholder="Tu nombre" value="Ryan">
+    <div class="fila"><button class="b" id="b-nombre">¡Vamos! ➜</button></div>
+  </div>
+</section>
+
+<section class="pant" id="p-menu">
+  <div class="globo"><div class="chispa">🐣</div>
+    <div class="dice">¡Hola! Hoy aprendemos <b>la familia</b>. ¿Qué quieres hacer?</div></div>
+  <div class="menu" id="menu"></div>
+</section>
+
+<!-- 1 -->
+<section class="pant" id="p-1">
+  <div class="orden">Toca y repite<div class="en">Tap and repeat</div></div>
+  <div class="rej" id="rej-1"></div>
+  <div class="caja eco" id="eco-1">👆</div>
+  <div class="profe">
+    <h4>1 · Aprender la familia · 8 min</h4>
+    <div class="g">"Mira: el papá. ¿Puedes decir «papá»?"</div>
+    <p>Toca la carta, deja sonar el audio, y espera a que repita. Seis palabras, sin prisa. Señala también a tu propia familia si tienes una foto a mano.</p>
+    <div class="cr">Si a la cuarta ya se aburre, corta y ve a la actividad 4 (memoria): ahí las repite jugando.</div>
+  </div>
+  <div class="fila"><button class="b s" onclick="alMenu()">🏠 Menú</button></div>
+</section>
+
+<!-- 2 -->
+<section class="pant" id="p-2">
+  <div class="orden" id="orden-2">Toca el grande<div class="en">Tap the big one</div></div>
+  <div class="rej" id="rej-2" style="grid-template-columns:repeat(2,1fr);max-width:600px"></div>
+  <div class="caja eco" id="eco-2">¡Empezamos!</div>
+  <div class="profe">
+    <h4>2 · Grande o pequeño · 7 min</h4>
+    <div class="g">"Toca el GRANDE." · "Ahora toca el PEQUEÑO."</div>
+    <p>Ocho rondas, dos opciones siempre. Haz el gesto cada vez: brazos abiertos para grande, dedos juntos para pequeño. Que lo haga él también.</p>
+    <div class="cr">Si acierta las ocho seguidas, pasa a la 3 sin repetir. Si falla dos, quédate y hazlo un minuto solo con gestos, sin pantalla.</div>
+  </div>
+  <div class="fila"><button class="b s" onclick="alMenu()">🏠 Menú</button></div>
+</section>
+
+<!-- 3 -->
+<section class="pant" id="p-3">
+  <div class="orden">Cada uno a su casa<div class="en">Each one to their house</div></div>
+  <div class="casas">
+    <div class="casa g"><h3>🏠 GRANDES</h3><div class="dentro" id="casa-g"></div></div>
+    <div class="casa p"><h3>🏡 PEQUEÑOS</h3><div class="dentro" id="casa-p"></div></div>
+  </div>
+  <div class="rej" id="banco-3" style="margin-top:18px"></div>
+  <div class="caja eco" id="eco-3">👆</div>
+  <div class="profe">
+    <h4>3 · Dos casas · 7 min</h4>
+    <div class="g">"Los grandes viven aquí. Los pequeños, aquí. ¿Dónde va el papá?"</div>
+    <p>Toca primero la persona y después la casa. Grandes: papá, mamá, abuela. Pequeños: hermano, hermana, bebé.</p>
+    <div class="cr">Si duda con la abuela, no expliques la edad: solo dice "la abuela es grande, es una persona mayor". No abras ese melón hoy.</div>
+  </div>
+  <div class="fila"><button class="b s" onclick="alMenu()">🏠 Menú</button></div>
+</section>
+
+<!-- 4 -->
+<section class="pant" id="p-4">
+  <div class="orden">Encuentra las parejas<div class="en">Find the pairs</div></div>
+  <div class="rej" id="rej-4" style="grid-template-columns:repeat(4,1fr);max-width:680px;gap:14px"></div>
+  <div class="caja eco" id="eco-4">¡Busca! 🃏</div>
+  <div class="profe">
+    <h4>4 · Memoria · 6 min</h4>
+    <div class="g">"Cuando encuentres una pareja, ¡tienes que decir quién es!"</div>
+    <p>Regla de oro: <b>no cuenta la pareja si no dice la palabra en voz alta</b>. Ahí está el aprendizaje, no en el clic.</p>
+    <div class="cr">Si tarda, cuenta hasta ocho antes de ayudar. Equivocarse es parte del juego.</div>
+  </div>
+  <div class="fila"><button class="b s" onclick="alMenu()">🏠 Menú</button></div>
+</section>
+
+<!-- 5 -->
+<section class="pant" id="p-5">
+  <div class="orden">¿Grande o pequeño?<div class="en">Big or small?</div></div>
+  <div class="pill" id="ronda-5">Ronda 1 de 10</div>
+  <div class="barra"><div id="t5" style="width:100%"></div></div>
+  <div class="caja"><div id="fig-5" style="font-size:clamp(80px,20vw,150px);line-height:1">🌋</div></div>
+  <div class="rej" id="rej-5" style="grid-template-columns:repeat(2,1fr);max-width:520px"></div>
+  <div class="caja eco" id="eco-5">¿Listo?</div>
+  <div class="fila"><button class="b v" id="b-5">▶ ¡Empezar!</button><button class="b s" onclick="alMenu()">🏠 Menú</button></div>
+  <div class="profe">
+    <h4>5 · Carrera de la lava · 6 min</h4>
+    <p><b>El único juego con reloj de toda la clase.</b> Diez rondas de 8 segundos. Aquí está la emoción: ponle voz de carrera.</p>
+    <div class="g">"¡Rápido, rápido, que sube la lava! ¿Grande o pequeño?"</div>
+    <div class="cr">Si se pone nervioso o se bloquea, vuelve al menú y llévalo a la 4. El reloj no vale la pena si le quita las ganas.</div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="pant" id="p-6">
+  <div class="orden">¿De qué color es?<div class="en">What colour is it?</div></div>
+  <div class="rej" id="rej-6" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));max-width:800px"></div>
+  <div class="caja eco" id="eco-6">👆</div>
+  <div class="profe">
+    <h4>6 · Repaso de la Misión 1 · 5 min</h4>
+    <div class="g">"¡Estos son de la isla! ¿Te acuerdas? ¿De qué color es?"</div>
+    <p>Colores y números del 1 al 4. Repaso puro, nada nuevo. Sirve para que note cuánto sabe ya.</p>
+    <div class="cr">Si lo recuerda todo, díselo en voz alta: "llevas dos misiones y ya sabes veinte palabras". La confianza es contenido.</div>
+  </div>
+  <div class="fila"><button class="b s" onclick="alMenu()">🏠 Menú</button></div>
+</section>
+
+<!-- 7 -->
+<section class="pant" id="p-7">
+  <div class="orden">Dilo en voz alta<div class="en">Say it out loud</div></div>
+  <div class="caja">
+    <div id="magmor" style="font-size:clamp(80px,20vw,150px);line-height:1">🗿</div>
+    <div class="barra"><div id="vida-7" style="width:100%;background:var(--rojo)"></div></div>
+    <div class="pill" id="golpe-7">Golpe 1 de 4</div>
+    <div class="bl" id="frase-7" style="font-size:clamp(24px,5vw,38px);margin:16px 0">Pulsa empezar</div>
+    <div class="fila">
+      <button class="b v" id="ok-7">✓ ¡Lo dijo!</button>
+      <button class="b s" id="no-7">↺ Otra vez</button>
+    </div>
+  </div>
+  <div class="fila"><button class="b r" id="b-7">Despertar a MAGMOR</button><button class="b s" onclick="alMenu()">🏠 Menú</button></div>
+  <div class="profe">
+    <h4>7 · Hablar con MAGMOR · 6 min</h4>
+    <p><b>Aquí no se gana pulsando: se gana hablando.</b> El botón lo pulsas tú. MAGMOR no oye los clics.</p>
+    <div class="g">"MAGMOR está dormido. Solo despierta con tu VOZ. ¡Dilo fuerte!"</div>
+    <p>Sé generoso: si lo intenta, cuenta. Grita tú también y ponte de pie — la vergüenza se rompe si el profe hace más el ridículo que el alumno.</p>
+    <div class="cr">Si se bloquea, dile tú la frase y que la repita. Cuenta igual. Terminar la misión importa más que la precisión.</div>
+  </div>
+</section>
+
+<!-- 8 · CERTIFICADO -->
+<section class="pant" id="p-8">
+  <div id="cert">
+    <div class="lazo">🏅</div>
+    <h2>CERTIFICADO DEL VOLCÁN</h2>
+    <p style="font-weight:900;font-size:clamp(16px,2.6vw,20px);opacity:.7">Este certificado es para</p>
+    <p class="nom" id="cert-n">—</p>
+    <div id="cert-e" style="font-size:clamp(26px,5vw,40px)"></div>
+    <p class="bl" style="font-size:clamp(18px,3.2vw,26px);margin-top:10px" id="cert-t"></p>
+    <p style="font-weight:900;margin-top:18px;font-size:clamp(15px,2.4vw,19px);opacity:.7">Hoy aprendí:</p>
+    <div class="pal" id="cert-pal"></div>
+    <div class="deber"><b>Para casa:</b> enséñale a Chispa tu familia. Grábate diciendo quién es <i>grande</i> y quién es <i>pequeño</i>. ¡No leas, habla!</div>
+    <p class="bl" style="margin-top:18px;color:var(--naranja);font-size:clamp(17px,3vw,24px)">MISIÓN 3 · EL LABORATORIO 🧪</p>
+  </div>
+  <div class="fila">
+    <button class="b" onclick="window.print()">🖨️ Imprimir</button>
+    <button class="b s" onclick="alMenu()">🏠 Menú</button>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="pant" id="p-9">
+  <h2 style="font-size:clamp(26px,5vw,40px)">Plan de clase · 50 minutos</h2>
+  <div class="caja" style="text-align:left;font-size:clamp(15px,2.3vw,19px)">
+    <p><b>Objetivo único:</b> que reconozca y diga seis miembros de la familia y distinga <b>grande</b> / <b>pequeño</b>.</p>
+    <p style="margin-top:10px"><b>Un solo punto de lengua.</b> Colores y números son repaso de la Misión 1.</p>
+    <ul style="margin:14px 0 0 22px;line-height:2">
+      <li><b>8 min</b> · Aprender la familia — toca y repite</li>
+      <li><b>7 min</b> · Grande o pequeño — con gestos</li>
+      <li><b>7 min</b> · Dos casas — clasificar</li>
+      <li><b>6 min</b> · Memoria — solo cuenta si dice la palabra</li>
+      <li><b>6 min</b> · Carrera de la lava — el único reloj</li>
+      <li><b>5 min</b> · Repaso de la Misión 1</li>
+      <li><b>6 min</b> · MAGMOR — habla en voz alta, tú eres el árbitro</li>
+      <li><b>5 min</b> · Certificado y gancho de la Misión 3</li>
+    </ul>
+    <p style="margin-top:16px"><b>Si vas corto</b>, salta la 6. Si va muy rápido, alarga la 7 pidiendo frases más largas.</p>
+    <p style="margin-top:10px"><b>Continuidad:</b> viene de la Misión 1 (Isla de los Bloques). El huevo era Chispa. Termina anunciando el laboratorio.</p>
+  </div>
+  <div class="fila"><button class="b s" onclick="alMenu()">🏠 Menú</button></div>
+</section>
+
+</main>
+
+<script>
+const S={nombre:'Ryan',estrellas:0,hechas:new Set(),audio:true};
+/* ============================================================
+   TUS FOTOS  ·  no hace falta tocar nada mas
+   Mete imagenes en   fotos/mision2-volcan-v4/   con estos nombres:
+   papa.jpg  mama.jpg  abuela.jpg  hermano.jpg  hermana.jpg  bebe.jpg
+   Aqui las fotos valen doble: si son de SU familia, el nino senala
+   a los suyos mientras juega. Si una no esta, sale el emoji.
+   ============================================================ */
+const CARPETA = "fotos/mision2-volcan-v4/";
+function foto(k, emo){
+  if(!k) return emo;
+  return '<span class="foto"><span class="emo">'+emo+'</span>'+
+         '<img src="'+CARPETA+k+'.jpg" alt="" draggable="false" onerror="this.remove()"></span>';
+}
+
+const FAM=[
+ {k:'papa',    n:'el papá',    e:'👨',grande:true, col:'var(--azul)'},
+ {k:'mama',    n:'la mamá',    e:'👩',grande:true, col:'var(--morado)'},
+ {k:'abuela',  n:'la abuela',  e:'👵',grande:true, col:'var(--verde)'},
+ {k:'hermano', n:'el hermano', e:'👦',grande:false,col:'var(--naranja)'},
+ {k:'hermana', n:'la hermana', e:'👧',grande:false,col:'var(--rosa)'},
+ {k:'bebe',    n:'el bebé',    e:'👶',grande:false,col:'var(--amarillo)'}
+];
+const ACTS=[
+ {id:1,ic:'👨‍👩‍👧‍👦',tt:'Aprender la familia',ds:'Toca, escucha y repite',mn:'8 min'},
+ {id:2,ic:'🤲',tt:'Grande o pequeño',ds:'Toca el que te pido',mn:'7 min'},
+ {id:3,ic:'🏠',tt:'Dos casas',ds:'Cada uno a su casa',mn:'7 min'},
+ {id:4,ic:'🃏',tt:'Juego de memoria',ds:'Encuentra las parejas',mn:'6 min'},
+ {id:5,ic:'⏱️',tt:'Carrera de la lava',ds:'¡Rápido, sube la lava!',mn:'6 min'},
+ {id:6,ic:'🎨',tt:'Repaso de la isla',ds:'Colores y números',mn:'5 min'},
+ {id:7,ic:'🗿',tt:'Hablar con MAGMOR',ds:'Dilo en voz alta',mn:'6 min'},
+ {id:8,ic:'🏅',tt:'Mi certificado',ds:'Al terminar la clase',mn:''},
+ {id:9,ic:'👩‍🏫',tt:'Plan de clase',ds:'Para el profe',mn:'50 min'}
+];
+const COLS=['var(--rojo)','var(--naranja)','var(--amarillo)','var(--verde)','var(--azul)','var(--morado)','var(--rosa)','var(--turquesa)'];
+
+function decir(t){
+  if(!S.audio||!window.speechSynthesis)return;
+  const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=.85;
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+function estrella(){if(S.estrellas<7){S.estrellas++;pintarEstrellas()}}
+function pintarEstrellas(){
+  document.getElementById('estrellas').textContent='★'.repeat(S.estrellas)+'☆'.repeat(7-S.estrellas);
+}
+function ver(id){
+  document.querySelectorAll('.pant').forEach(p=>p.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.querySelector('main').scrollTop=0;
+}
+let actual=0;
+function alMenu(){clearInterval(t5int);if(actual)S.hechas.add(actual);pintarMenu();ver('p-menu')}
+function abrir(id){
+  actual=id;
+  if(id===8){
+    document.getElementById('cert-n').textContent=S.nombre;
+    document.getElementById('cert-e').textContent='★'.repeat(S.estrellas)+'☆'.repeat(7-S.estrellas);
+    document.getElementById('cert-t').textContent=
+      S.estrellas>=6?'¡Misión perfecta!':S.estrellas>=4?'¡Misión cumplida!':'¡Buen trabajo hoy!';
+    const p=document.getElementById('cert-pal');p.innerHTML='';
+    const APR=[...FAM.map(f=>({e:f.e,n:f.n,c:f.col})),
+      {e:'🙌',n:'grande',c:'var(--azul)'},{e:'🤏',n:'pequeño',c:'var(--rosa)'},
+      {e:'🟥',n:'rojo',c:'var(--rojo)'},{e:'🟦',n:'azul',c:'var(--azul)'},
+      {e:'🟩',n:'verde',c:'var(--verde)'},{e:'🟨',n:'amarillo',c:'var(--amarillo)'}];
+    APR.forEach(w=>{
+      const s=document.createElement('span');
+      s.innerHTML=`<span style="font-size:1.5em;vertical-align:middle">${foto(w.k,w.e)}</span> ${w.n}`;
+      s.style.background=w.c;p.appendChild(s);
+    });
+  }
+  ver('p-'+id);
+}
+function pintarMenu(){
+  const m=document.getElementById('menu');m.innerHTML='';
+  ACTS.forEach((a,i)=>{
+    const b=document.createElement('button');
+    b.className='tarj'+(S.hechas.has(a.id)?' lista':'');
+    b.style.borderColor=S.hechas.has(a.id)?'var(--verde)':COLS[i%COLS.length];
+    b.innerHTML=`<span class="ic">${a.ic}</span>
+      <span><span class="tt">${a.tt}</span><br><span class="ds">${a.ds}</span></span>
+      <span class="mn">${a.mn}</span>`;
+    b.onclick=()=>abrir(a.id);
+    m.appendChild(b);
+  });
+}
+
+document.getElementById('b-menu').onclick=alMenu;
+document.getElementById('b-profe').onclick=function(){
+  document.body.classList.toggle('profe-on');this.classList.toggle('on');};
+document.getElementById('b-en').onclick=function(){
+  document.body.classList.toggle('ver-en');this.classList.toggle('on');};
+document.getElementById('b-audio').onclick=function(){
+  S.audio=!S.audio;this.textContent=S.audio?'🔊':'🔇';};
+document.getElementById('b-nombre').onclick=()=>{
+  S.nombre=document.getElementById('in-nombre').value.trim()||'Ryan';
+  document.getElementById('quien').textContent='🐣 '+S.nombre;
+  pintarMenu();ver('p-menu');decir('¡Hola '+S.nombre+'! Yo soy Chispa.');
+};
+
+/* 1 */
+const r1=document.getElementById('rej-1');
+FAM.forEach(f=>{
+  const c=document.createElement('button');c.className='c';c.style.borderColor=f.col;
+  c.innerHTML=`<span class="em">${foto(f.k,f.e)}</span><span>${f.n}</span>`;
+  c.onclick=()=>{
+    decir(f.n);
+    document.getElementById('eco-1').innerHTML=`${foto(f.k,f.e)} <b>${f.n}</b> — ¡repite!`;
+    if(!c.classList.contains('ok')){c.classList.add('ok');
+      if([...r1.children].every(x=>x.classList.contains('ok')))estrella();}
+  };
+  r1.appendChild(c);
+});
+
+/* 2 */
+let i2=0;
+function ronda2(){
+  if(i2>=8){
+    document.getElementById('eco-2').innerHTML='🎉 ¡Muy bien! ¡Terminaste!';
+    document.getElementById('rej-2').innerHTML='';estrella();return;
+  }
+  const pedirGrande=i2%2===0;
+  document.getElementById('orden-2').innerHTML=
+    (pedirGrande?'Toca el grande':'Toca el pequeño')+
+    `<div class="en">${pedirGrande?'Tap the big one':'Tap the small one'}</div>`;
+  const g=FAM.filter(f=>f.grande),p=FAM.filter(f=>!f.grande);
+  const par=[g[Math.floor(Math.random()*3)],p[Math.floor(Math.random()*3)]].sort(()=>Math.random()-.5);
+  const cont=document.getElementById('rej-2');cont.innerHTML='';
+  par.forEach(f=>{
+    const b=document.createElement('button');b.className='c';b.style.borderColor=f.col;
+    b.innerHTML=`<span class="em" style="font-size:${f.grande?'clamp(80px,18vw,140px)':'clamp(46px,10vw,80px)'}">${foto(f.k,f.e)}</span>`;
+    b.onclick=()=>{
+      if(f.grande===pedirGrande){
+        b.classList.add('ok');
+        document.getElementById('eco-2').innerHTML=`✅ ¡Sí! <b>${f.n}</b> es ${pedirGrande?'grande':'pequeño'}.`;
+        decir(f.n+' es '+(pedirGrande?'grande':'pequeño'));
+        i2++;setTimeout(ronda2,1400);
+      }else{b.classList.add('mal');document.getElementById('eco-2').innerHTML='🤔 Mira otra vez.';}
+    };
+    cont.appendChild(b);
+  });
+}
+ronda2();
+
+/* 3 · dos casas */
+let sel3=null,puestos=0;
+function pintar3(){
+  const b=document.getElementById('banco-3');b.innerHTML='';
+  FAM.forEach(f=>{
+    if(f.puesto)return;
+    const c=document.createElement('button');c.className='c';c.style.borderColor=f.col;
+    if(sel3===f)c.style.background='#FFF4C2';
+    c.innerHTML=`<span class="em">${foto(f.k,f.e)}</span><span>${f.n}</span>`;
+    c.onclick=()=>{sel3=f;decir(f.n);document.getElementById('eco-3').innerHTML=`<b>${f.n}</b> — ¿qué casa?`;pintar3()};
+    b.appendChild(c);
+  });
+}
+function meter(esGrande){
+  if(!sel3){document.getElementById('eco-3').innerHTML='👆 Toca primero a una persona.';return}
+  const eco=document.getElementById('eco-3');
+  if(sel3.grande===esGrande){
+    document.getElementById(esGrande?'casa-g':'casa-p').innerHTML+=sel3.e;
+    sel3.puesto=true;puestos++;
+    eco.innerHTML=`✅ ¡Sí! <b>${sel3.n}</b> es ${esGrande?'grande':'pequeño'}.`;
+    decir(sel3.n+' es '+(esGrande?'grande':'pequeño'));
+    sel3=null;pintar3();
+    if(puestos===6){eco.innerHTML='🏠 ¡Todos en su casa! ¡Muy bien!';estrella()}
+  }else eco.innerHTML='🤔 En esa casa no. Prueba la otra.';
+}
+document.querySelector('.casa.g').onclick=()=>meter(true);
+document.querySelector('.casa.p').onclick=()=>meter(false);
+pintar3();
+
+/* 4 · memoria */
+let volt=[],par4=0,bloq=false;
+(function(){
+  const cartas=[...FAM,...FAM].sort(()=>Math.random()-.5);
+  const r=document.getElementById('rej-4');r.innerHTML='';
+  cartas.forEach(f=>{
+    const c=document.createElement('button');c.className='c';c.dataset.n=f.n;
+    c.style.padding='12px 6px';c.innerHTML='<span class="em">❓</span>';
+    c.onclick=()=>{
+      if(bloq||c.classList.contains('ok')||volt.includes(c))return;
+      c.innerHTML=`<span class="em">${foto(f.k,f.e)}</span>`;c.style.borderColor=f.col;volt.push(c);decir(f.n);
+      if(volt.length===2){
+        bloq=true;const[a,b]=volt;
+        if(a.dataset.n===b.dataset.n){
+          a.classList.add('ok');b.classList.add('ok');par4++;
+          document.getElementById('eco-4').innerHTML=`✅ ¡<b>${f.n}</b>! Dilo en voz alta.`;
+          volt=[];bloq=false;
+          if(par4===6){document.getElementById('eco-4').innerHTML='🎉 ¡Todas las parejas!';estrella()}
+        }else{
+          document.getElementById('eco-4').innerHTML='🃏 ¡Otra vez!';
+          setTimeout(()=>{volt.forEach(x=>{x.innerHTML='<span class="em">❓</span>';x.style.borderColor='var(--crema2)'});volt=[];bloq=false},1100);
+        }
+      }
+    };
+    r.appendChild(c);
+  });
+})();
+
+/* 5 · carrera */
+let i5=0,t5int=null,resta=0,act5=false;
+function ronda5(){
+  if(i5>=10){
+    document.getElementById('eco-5').innerHTML='🏆 ¡Ganaste la carrera!';
+    document.getElementById('rej-5').innerHTML='';estrella();return;
+  }
+  const f=FAM[Math.floor(Math.random()*6)];act5=true;
+  document.getElementById('ronda-5').textContent=`Ronda ${i5+1} de 10`;
+  document.getElementById('fig-5').innerHTML=foto(f.k,f.e);
+  const cont=document.getElementById('rej-5');cont.innerHTML='';
+  [['grande','🙌','var(--azul)'],['pequeño','🤏','var(--rosa)']].forEach(([txt,em,col])=>{
+    const b=document.createElement('button');b.className='c';b.style.borderColor=col;
+    b.innerHTML=`<span class="em">${em}</span><span>${txt}</span>`;
+    b.onclick=()=>{
+      if(!act5)return;act5=false;clearInterval(t5int);
+      const ok=(txt==='grande')===f.grande;
+      b.classList.add(ok?'ok':'mal');
+      document.getElementById('eco-5').innerHTML=ok?`✅ ¡Sí! <b>${f.n}</b>`:`🌋 Era <b>${f.grande?'grande':'pequeño'}</b>`;
+      if(ok)decir(f.n+' es '+txt);
+      i5++;setTimeout(ronda5,1200);
+    };
+    cont.appendChild(b);
+  });
+  resta=8;const barra=document.getElementById('t5');barra.style.width='100%';
+  clearInterval(t5int);
+  t5int=setInterval(()=>{
+    resta-=.1;barra.style.width=Math.max(0,resta/8*100)+'%';
+    if(resta<=0){clearInterval(t5int);if(!act5)return;act5=false;
+      document.getElementById('eco-5').innerHTML='🌋 ¡La lava! Otra vez.';setTimeout(ronda5,1300)}
+  },100);
+}
+document.getElementById('b-5').onclick=()=>{i5=0;ronda5()};
+
+/* 6 */
+const REP=[{e:'🟥',t:'rojo',n:1,c:'var(--rojo)'},{e:'🟦',t:'azul',n:2,c:'var(--azul)'},
+{e:'🟩',t:'verde',n:3,c:'var(--verde)'},{e:'🟨',t:'amarillo',n:4,c:'var(--amarillo)'}];
+const r6=document.getElementById('rej-6');
+REP.forEach(r=>{
+  const c=document.createElement('button');c.className='c';c.style.borderColor=r.c;
+  c.innerHTML=`<span class="em">${r.e.repeat(r.n)}</span><span>?</span>`;
+  c.onclick=()=>{
+    c.innerHTML=`<span class="em">${r.e.repeat(r.n)}</span><span>${r.n} · ${r.t}</span>`;
+    c.classList.add('ok');decir(r.n+' '+r.t);
+    document.getElementById('eco-6').innerHTML=`✅ <b>${r.t}</b> — ¡de la isla!`;
+    if([...r6.children].every(x=>x.classList.contains('ok')))estrella();
+  };
+  r6.appendChild(c);
+});
+
+/* 7 */
+const P7=['Di: «el papá es grande»','Di: «el bebé es pequeño»','Di: «la abuela es grande»','¡Di los seis! papá, mamá, abuela, hermano, hermana, bebé'];
+let i7=0;
+function ronda7(){
+  if(i7>=P7.length){
+    document.getElementById('magmor').textContent='💥';
+    document.getElementById('frase-7').innerHTML='🎉 ¡MAGMOR HA CAÍDO!';
+    document.getElementById('vida-7').style.width='0%';estrella();
+    setTimeout(()=>{S.hechas.add(7);abrir(8)},1800);return;
+  }
+  document.getElementById('golpe-7').textContent=`Golpe ${i7+1} de ${P7.length}`;
+  document.getElementById('frase-7').textContent=P7[i7];
+  document.getElementById('vida-7').style.width=(100-i7*25)+'%';
+}
+document.getElementById('b-7').onclick=()=>{i7=0;ronda7()};
+document.getElementById('ok-7').onclick=()=>{i7++;ronda7()};
+document.getElementById('no-7').onclick=()=>{document.getElementById('frase-7').textContent='¡Más fuerte! '+P7[i7]};
+
+pintarEstrellas();pintarMenu();
+</script>
+</body>
+</html>

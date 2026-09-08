@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biblioteca de clases web · español (ELE)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <a class="marca" href="index.html">Biblioteca de clases web</a>
+  <nav>
+    <a href="index.html" aria-current="page">Clases</a>
+    <a href="rutas.html">Rutas</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Clases de español,<br>listas para dar.</h1>
+    <p>Un archivo que se abre en el navegador y se comparte por pantalla. Con Modo profe incluido y el prompt que lo creó. Gratis y para todos.</p>
+    <div class="stats">
+      <div class="stat"><b id="n-clases">0</b><span>clases</span></div>
+      <div class="stat"><b id="n-rutas">0</b><span>rutas</span></div>
+      <div class="stat"><b id="n-horas">0</b><span>horas</span></div>
+      <div class="stat"><b id="n-tareas">0</b><span>tareas PDF</span></div>
+    </div>
+  </div>
+
+  <section class="rutas-tira">
+    <div class="cab">
+      <h2>Rutas de aprendizaje</h2>
+      <a href="rutas.html">Verlas todas &rarr;</a>
+    </div>
+    <p>Una clase suelta resuelve una hora. Una ruta lleva a un alumno hasta un objetivo concreto en varias semanas, y algunas terminan en evaluación y certificado.</p>
+    <div class="rt-lista" id="rt-lista"></div>
+  </section>
+</div>
+
+<div class="barra"><div class="wrap">
+  <input id="buscar" type="text" placeholder="Busca por tema, título, ruta o mecánica…">
+  <div class="filtros">
+    <span class="et">Nivel</span><div class="grupo" id="f-nivel"></div>
+    <span class="et" style="margin-left:8px">Edad</span><div class="grupo" id="f-edad"></div>
+    <span class="et" style="margin-left:8px">Extras</span>
+    <div class="grupo"><button class="f" id="f-tarea">Con tarea PDF</button></div>
+  </div>
+</div></div>
+
+<div class="wrap"><div class="rej" id="rej"></div></div>
+
+<div id="modal" onclick="if(event.target.id==='modal')cerrar()">
+  <div class="mcaja">
+    <h3 id="mtit">—</h3>
+    <p class="sub">El prompt con el que se creó. Rellena lo que está entre corchetes, pégalo en Claude y tendrás tu propia versión.</p>
+    <textarea id="mtexto" readonly></textarea>
+    <div class="mfila">
+      <button class="mb" id="mcopiar">Copiar prompt</button>
+      <button class="mb sec" onclick="cerrar()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  Cada clase trae el prompt con el que se hizo, y algunas una tarea en PDF lista para imprimir. ¿Quieres añadir la tuya o mejorar una? Escríbeme.
+</div></footer>
+
+<script>
+const CLASES = /*DATOS*/;
+const RUTAS  = /*RUTAS*/;
+
+const grupoEdad = e => {
+  const n = parseInt(e);
+  if (isNaN(n)) return 'Adultos';
+  if (n <= 7) return 'Peques (3-7)';
+  if (n <= 13) return 'Niños (8-13)';
+  return 'Adolescentes';
+};
+
+let fNivel = null, fEdad = null, texto = '', soloTarea = false;
+
+function pintar(){
+  const lista = CLASES.filter(c => {
+    if (fNivel && c.nivel !== fNivel) return false;
+    if (fEdad && grupoEdad(c.edad) !== fEdad) return false;
+    if (soloTarea && !c.tarea) return false;
+    if (texto) {
+      const todo = [c.titulo,c.tema,c.objetivo,c.mecanicas,c.serie,c.nivel,c.ruta].join(' ').toLowerCase();
+      if (!todo.includes(texto.toLowerCase())) return false;
+    }
+    return true;
+  });
+
+  const rej = document.getElementById('rej');
+  if (!lista.length){ rej.innerHTML = '<div class="vacio">No hay clases con esos filtros.</div>'; return; }
+
+  rej.innerHTML = lista.map(c => `
+    <div class="card">
+      <div class="cab">
+        <h3>${c.titulo}</h3>
+        <span class="niv">${c.nivel}</span>
+      </div>
+      <div class="tema">${c.tema}</div>
+      ${c.objetivo ? `<div class="obj">${c.objetivo}</div>` : ''}
+      <div class="meta">
+        <span class="tag">${c.duracion} min</span>
+        <span class="tag">${grupoEdad(c.edad)}</span>
+        ${c.serie && c.serie !== 'ninguna' ? `<span class="tag serie">${c.serie}</span>` : ''}
+        ${c.tarea_pdf === 'si' ? '<span class="tag pdf">tarea PDF</span>' : ''}
+      </div>
+      <div class="acciones">
+        <a class="babrir" href="${c.archivo}" target="_blank">Abrir clase</a>
+        <button class="bprompt" onclick="verPrompt(${CLASES.indexOf(c)})">Ver el prompt</button>
+      </div>
+      ${c.tarea ? `<a class="btarea" href="${c.tarea}" download>Descargar la tarea en PDF</a>` : ''}
+    </div>`).join('');
+}
+
+function pintarRutas(){
+  document.getElementById('rt-lista').innerHTML = RUTAS.map(r => `
+    <a class="rt" href="rutas.html#${r.id}">
+      <span class="em">${r.emoji || '•'}</span>
+      <h4>${r.titulo}</h4>
+      <div class="d">${r.para} · ${r.nivel}</div>
+      <div class="d">${r.sesiones_txt}</div>
+      ${r.certifica ? '<span class="med">🏅 Con certificado</span>' : ''}
+    </a>`).join('');
+}
+
+function chips(id, valores, set){
+  const cont = document.getElementById(id);
+  cont.innerHTML = '';
+  ['Todos', ...valores].forEach(v => {
+    const b = document.createElement('button');
+    b.className = 'f' + (v === 'Todos' ? ' on' : '');
+    b.textContent = v;
+    b.onclick = () => {
+      [...cont.children].forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      set(v === 'Todos' ? null : v);
+      pintar();
+    };
+    cont.appendChild(b);
+  });
+}
+
+function verPrompt(i){
+  const c = CLASES[i];
+  document.getElementById('mtit').textContent = c.titulo;
+  document.getElementById('mtexto').value = c.prompt || '';
+  document.getElementById('modal').classList.add('on');
+}
+function cerrar(){ document.getElementById('modal').classList.remove('on'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+document.getElementById('mcopiar').onclick = function(){
+  const t = document.getElementById('mtexto');
+  t.select();
+  try { document.execCommand('copy'); this.textContent = 'Copiado'; }
+  catch(e) { this.textContent = 'Selecciona y copia'; }
+  setTimeout(() => { this.textContent = 'Copiar prompt'; }, 1800);
+};
+
+chips('f-nivel', [...new Set(CLASES.map(c => c.nivel))].sort(), v => fNivel = v);
+chips('f-edad', [...new Set(CLASES.map(c => grupoEdad(c.edad)))], v => fEdad = v);
+document.getElementById('f-tarea').onclick = function(){
+  soloTarea = !soloTarea;
+  this.classList.toggle('on', soloTarea);
+  pintar();
+};
+document.getElementById('buscar').oninput = e => { texto = e.target.value; pintar(); };
+
+document.getElementById('n-clases').textContent = CLASES.length;
+document.getElementById('n-rutas').textContent = RUTAS.length;
+document.getElementById('n-tareas').textContent = CLASES.filter(c => c.tarea).length;
+document.getElementById('n-horas').textContent =
+  Math.round(CLASES.reduce((s,c) => s + (parseInt(c.duracion)||0), 0) / 60);
+
+pintarRutas();
+pintar();
+</script>
+</body>
+</html>

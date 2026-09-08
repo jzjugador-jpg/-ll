@@ -1,0 +1,585 @@
+<!--META
+titulo: El Reloj de la Semana · la hora
+tema: la hora y los días de la semana (¿qué hora es? / ¿a qué hora?)
+objetivo: Dice la hora que marca un reloj y contesta a qué hora hace las cosas de su día.
+nivel: A1
+edad: 9-11
+duracion: 50
+personaje: ninguno
+serie: ninguna
+mecanicas: toca y escucha, memoria, qué palabra falta, carrera contra el reloj, canastas, ganar hablando
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Reloj de la Semana · la hora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --tinta:#F2F4FA; --papel:#161B2B; --carta:#232A3E; --linea:#F2F4FA;
+  --acento:#7CE3B1; --acento2:#FF9BB0; --amarillo:#FFF3C4; --amarilloB:#E0A800;
+  --ok:#1FA97A; --no:#E0523F;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito', system-ui, sans-serif;background:radial-gradient(circle at 12% 12%, #24314F 0%, transparent 44%),radial-gradient(circle at 88% 16%, #34264A 0%, transparent 42%),radial-gradient(circle at 50% 96%, #1D3A44 0%, transparent 46%), #131828;background-attachment:fixed;
+  color:var(--tinta);line-height:1.45;min-height:100vh;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.tit{font-family:'Fredoka', system-ui, sans-serif}
+button{font-family:inherit;cursor:pointer;border:none;color:inherit}
+:focus-visible{outline:4px solid var(--acento);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 70px}
+
+/* barra */
+.top{position:sticky;top:0;z-index:40;background:var(--tinta);color:#fff}
+.top .in{max-width:1080px;margin:0 auto;padding:11px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top .marca{font-family:'Fredoka', system-ui, sans-serif;font-size:clamp(17px,2.6vw,23px);font-weight:700;margin-right:auto}
+.top .estr{background:rgba(255,255,255,.15);border-radius:999px;padding:7px 16px;
+  font-size:clamp(16px,2.4vw,20px);font-weight:800}
+.top button{background:rgba(255,255,255,.15);border-radius:999px;padding:8px 16px;
+  font-size:clamp(14px,2vw,17px);font-weight:700}
+.top button[aria-pressed="true"]{background:var(--acento);color:#111}
+
+/* portada */
+.portada{text-align:center;padding:52px 10px 26px}
+.portada .emo{font-size:clamp(80px,20vw,150px);line-height:1;display:block}
+.portada h1{font-size:clamp(34px,7vw,64px);font-weight:800;margin:8px 0 6px;letter-spacing:-.02em}
+.portada .bocadillo{background:var(--carta);border:6px solid var(--tinta);border-radius:28px;
+  padding:20px 26px;max-width:640px;margin:18px auto;font-size:clamp(19px,3vw,26px);font-weight:700}
+.portada input{font-family:inherit;font-size:clamp(20px,3.2vw,26px);font-weight:700;text-align:center;
+  border:6px solid var(--tinta);border-radius:26px;padding:14px 22px;width:min(430px,92%);background:#fff;color:var(--tinta)}
+.grande{background:var(--acento);color:#111;border-radius:999px;padding:16px 40px;
+  font-size:clamp(20px,3.2vw,28px);font-weight:800;border:6px solid var(--tinta);margin-top:20px;
+  box-shadow:0 6px 0 var(--tinta)}
+.grande:active{transform:translateY(4px);box-shadow:0 2px 0 var(--tinta)}
+.grande.sec{background:var(--carta)}
+
+/* menu */
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:16px;margin-top:26px}
+.mt{border:6px solid var(--tinta);border-radius:28px;padding:20px;text-align:left;
+  box-shadow:0 6px 0 var(--tinta);transition:transform .12s}
+.mt:hover{transform:translateY(-3px)}
+.mt:active{transform:translateY(4px);box-shadow:0 2px 0 var(--tinta)}
+.mt .e{font-size:clamp(44px,9vw,62px);line-height:1;display:block}
+.mt h3{font-size:clamp(21px,3.4vw,27px);font-weight:800;margin:6px 0 3px}
+.mt p{font-size:clamp(15px,2.2vw,18px);font-weight:700;opacity:.78}
+.mt .min{display:inline-block;margin-top:9px;background:rgba(0,0,0,.16);border-radius:999px;
+  padding:4px 13px;font-size:15px;font-weight:800}
+.mt.profe{background:var(--amarillo);border-style:dashed;display:none}
+body.profe-on .mt.profe{display:block}
+
+/* actividad */
+.act{display:none}
+.act.on{display:block;animation:ap .22s ease}
+@keyframes ap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.volver{background:var(--carta);border:5px solid var(--tinta);border-radius:999px;
+  padding:10px 22px;font-size:clamp(16px,2.3vw,20px);font-weight:800;margin:22px 0 6px}
+.orden{font-size:clamp(28px,6vw,48px);font-weight:800;text-align:center;margin:14px 0 6px;letter-spacing:-.02em}
+.sub{text-align:center;font-size:clamp(17px,2.4vw,21px);font-weight:700;opacity:.75;margin-bottom:20px}
+.marcador{text-align:center;font-size:clamp(20px,3vw,26px);font-weight:800;margin-bottom:16px}
+
+/* cartas de vocabulario */
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.carta{border:7px solid var(--tinta);border-radius:28px;padding:16px 10px;text-align:center;
+  box-shadow:0 6px 0 var(--tinta);transition:transform .12s}
+.carta:active{transform:translateY(4px);box-shadow:0 2px 0 var(--tinta)}
+.carta .e{font-size:clamp(56px,13vw,110px);line-height:1;display:block}
+.carta .p{font-size:clamp(19px,3vw,26px);font-weight:800;margin-top:6px}
+.carta .en{font-size:15px;font-weight:700;opacity:.6;display:none}
+body.en-on .carta .en{display:block}
+.carta.hecha{opacity:.45}
+.carta.bien{animation:sacude .4s}
+.carta.mal{animation:tiembla .34s}
+@keyframes sacude{50%{transform:scale(1.09) rotate(-3deg)}}
+@keyframes tiembla{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+
+/* memoria */
+.mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:11px;max-width:760px;margin:0 auto}
+.ficha{aspect-ratio:1;border:7px solid var(--tinta);border-radius:26px;background:var(--carta);
+  display:flex;align-items:center;justify-content:center;font-size:clamp(38px,8vw,64px);font-weight:800;
+  box-shadow:0 6px 0 var(--tinta)}
+.ficha span{display:none}
+.ficha.abierta span,.ficha.lista span{display:block}
+.ficha.abierta::before,.ficha.lista::before{content:""}
+.ficha::before{content:"?";opacity:.35}
+.ficha .txt{font-size:clamp(15px,2.6vw,21px);padding:4px;line-height:1.15}
+.ficha.lista{opacity:.4}
+
+/* canastas */
+.zona{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:20px}
+.cesta{border:7px dashed var(--tinta);border-radius:28px;padding:16px;min-height:150px;text-align:center}
+.cesta .ce{font-size:clamp(42px,8vw,64px);line-height:1}
+.cesta h4{font-size:clamp(18px,2.8vw,24px);font-weight:800;margin-bottom:6px}
+.cesta .caidas{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.cesta .caidas span{font-size:34px}
+.pieza{border:7px solid var(--tinta);border-radius:26px;padding:12px 18px;font-size:clamp(19px,3vw,26px);
+  font-weight:800;box-shadow:0 6px 0 var(--tinta);display:inline-flex;align-items:center;gap:9px}
+.pieza .e{font-size:clamp(40px,7vw,60px)}
+.fila-c{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* botones grandes de respuesta */
+.ops{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:22px}
+.op{background:var(--carta);border:7px solid var(--tinta);border-radius:26px;padding:16px 34px;
+  font-size:clamp(20px,3.2vw,28px);font-weight:800;box-shadow:0 6px 0 var(--tinta)}
+.op:active{transform:translateY(4px);box-shadow:0 2px 0 var(--tinta)}
+.op.bien{background:#B7F0DA}
+.op.mal{background:#FFC9C0}
+.pregunta{border:7px solid var(--tinta);border-radius:30px;background:var(--carta);padding:26px 20px;
+  text-align:center;max-width:760px;margin:0 auto}
+.pregunta .e{font-size:clamp(80px,20vw,150px);line-height:1;display:block}
+.pregunta .t{font-size:clamp(22px,4vw,34px);font-weight:800;margin-top:8px}
+.aviso{text-align:center;font-size:clamp(19px,2.8vw,24px);font-weight:800;margin-top:18px;min-height:34px}
+
+/* reloj */
+.reloj{font-family:'Space Mono', monospace;font-size:clamp(40px,9vw,74px);font-weight:800;text-align:center;
+  letter-spacing:.02em}
+.reloj.poco{color:var(--no)}
+
+/* hablar */
+.mazo{border:7px solid var(--tinta);border-radius:30px;background:var(--carta);padding:28px 22px;
+  text-align:center;max-width:720px;margin:0 auto}
+.mazo .q{font-size:clamp(24px,4.4vw,38px);font-weight:800}
+.mazo .pide{display:inline-block;margin-top:14px;background:var(--amarillo);border:5px solid var(--amarilloB);
+  border-radius:20px;padding:9px 18px;font-size:clamp(17px,2.6vw,22px);font-weight:800}
+
+/* cuento */
+.escena{border:7px solid var(--tinta);border-radius:30px;background:var(--carta);padding:26px 22px;
+  text-align:center;max-width:760px;margin:0 auto}
+.escena .e{font-size:clamp(80px,20vw,150px);line-height:1;display:block}
+.escena .t{font-size:clamp(21px,3.6vw,30px);font-weight:800;margin-top:10px}
+
+/* nota profe */
+.nota{display:none;background:var(--amarillo);border:5px dashed var(--amarilloB);border-radius:24px;
+  padding:18px 20px;margin:24px auto 0;max-width:840px;font-size:clamp(15px,2.1vw,18px);font-weight:700;line-height:1.5}
+body.profe-on .nota{display:block}
+.nota b{display:inline}
+.nota p{margin-top:8px}
+
+/* plan */
+.plan{background:var(--amarillo);border:5px dashed var(--amarilloB);border-radius:28px;padding:24px;
+  font-size:clamp(15px,2.1vw,18px);font-weight:700;line-height:1.55}
+.plan h4{font-size:22px;font-weight:800;margin:16px 0 6px}
+.plan table{width:100%;border-collapse:collapse;margin-top:8px}
+.plan td{border-bottom:1px solid rgba(0,0,0,.14);padding:6px 4px}
+.plan td:last-child{text-align:right;font-weight:800}
+
+/* certificado */
+.cert{background:#fff;border:9px double var(--tinta);border-radius:14px;padding:34px 26px;text-align:center;
+  max-width:840px;margin:0 auto}
+.cert .med{font-size:64px;line-height:1}
+.cert h2{font-size:clamp(26px,5vw,42px);font-weight:800;margin:6px 0}
+.cert .nom{font-family:'Fredoka', system-ui, sans-serif;font-size:clamp(30px,6vw,52px);font-weight:800;color:var(--acento2);
+  border-bottom:5px solid var(--tinta);display:inline-block;padding:0 26px 6px;margin:10px 0 18px}
+.cert .pals{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:16px 0}
+.cert .pals span{border:4px solid var(--tinta);border-radius:18px;padding:7px 14px;font-size:18px;font-weight:800}
+.cert .deber{background:var(--amarillo);border:4px solid var(--amarilloB);border-radius:20px;
+  padding:16px;font-size:clamp(17px,2.5vw,21px);font-weight:800;margin-top:16px;text-align:left}
+@media print{.top,.volver,.grande,.nota{display:none!important}.act{display:block!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="in">
+  <span class="marca">🕰️ El Reloj de la Semana · la hora</span>
+  <span class="estr" id="estr">⭐ 0</span>
+  <button id="btn-en" aria-pressed="false">English</button>
+  <button id="btn-profe" aria-pressed="false">Modo profe</button>
+</div></div>
+
+<div class="wrap">
+
+<section class="act on" id="portada">
+  <div class="portada">
+    <span class="emo">🕰️</span>
+    <h1>El Reloj de la Semana · la hora</h1>
+    <div class="bocadillo">En español la hora se dice con SON: son las tres. Solo la una lleva ES: es la una. Una sola excepción en toda la clase.</div>
+    <label for="in-nombre" style="display:block;font-size:20px;font-weight:800;margin-bottom:10px">¿Cómo te llamas?</label>
+    <input id="in-nombre" placeholder="Tu nombre" autocomplete="off">
+    <br><button class="grande" id="btn-empezar">¡Empezamos! ▶</button>
+  </div>
+  <div class="nota"><b>Objetivo de la clase:</b> Dice la hora que marca un reloj y contesta a qué hora hace las cosas de su día.
+  <p><b>Di esto:</b> «Al final vas a contar a qué hora haces cinco cosas de tu día.»</p>
+  <p><b>Cómo funciona:</b> el alumno elige la actividad del menú. Cada una se juega suelta; si una no va, la saltas y no se rompe nada. El botón <b>Modo profe</b> muestra estas notas amarillas y el plan de clase.</p></div>
+</section>
+
+<section class="act" id="menu">
+  <div class="orden">Elige tu actividad</div>
+  <div class="sub">Elige por dónde empiezas. Todas se juegan sueltas.</div>
+  <div class="menu"><button class="mt" id="tarj-0" style="background:#7CE3B1" data-ir="act-0"><span class="e">🕰️</span><h3>Las horas en punto</h3><p>Toca y repite</p><span class="min">10 min</span></button><button class="mt" id="tarj-1" style="background:#FFD166" data-ir="act-1"><span class="e">🃏</span><h3>Encuentra las parejas</h3><p>Encuentra las parejas</p><span class="min">7 min</span></button><button class="mt" id="tarj-2" style="background:#8AB4FF" data-ir="act-2"><span class="e">🧩</span><h3>Y media, y cuarto</h3><p>¿Qué hora es?</p><span class="min">8 min</span></button><button class="mt" id="tarj-3" style="background:#FF9BB0" data-ir="act-3"><span class="e">⏱️</span><h3>Contra el cronómetro</h3><p>¿Qué hora es?</p><span class="min">6 min</span></button><button class="mt" id="tarj-4" style="background:#C7A8FF" data-ir="act-4"><span class="e">🌅</span><h3>¿Cuándo?</h3><p>Cada hora a su parte</p><span class="min">7 min</span></button><button class="mt" id="tarj-5" style="background:#FFA46B" data-ir="act-5"><span class="e">🗣️</span><h3>Dilo en voz alta</h3><p>Dilo en voz alta</p><span class="min">9 min</span></button><button class="mt" style="background:#68E0D8" data-ir="act-cert"><span class="e">🏅</span><h3>Mi certificado</h3><p>Lo que has aprendido hoy</p><span class="min">3 min</span></button><button class="mt profe" data-ir="act-plan"><span class="e">🗂️</span><h3>Plan de clase</h3><p>Solo para el profesor</p><span class="min">50 min</span></button></div>
+</section>
+
+<section class="act" id="act-0"><button class="volver" data-ir="menu">◀ Volver al menú</button><div class="orden">Toca y repite</div><div class="sub">Toca y repite</div><div id="cuerpo-0"></div><div class="aviso" id="aviso-0"></div><div class="nota"><b>Objetivo:</b> Diez horas en punto. La una es la única con «es»: que la oiga la primera y la última.<p><b>Di esto:</b> «Todas llevan SON menos una. ¿Cuál? Búscala tú.»</p><p><b>Criterio:</b> Si dice «son las una», no lo expliques: toca tú la carta, deja que suene y que la repita. Tres veces y sigue.</p></div></section><section class="act" id="act-1"><button class="volver" data-ir="menu">◀ Volver al menú</button><div class="orden">Encuentra las parejas</div><div class="sub">Encuentra las parejas</div><div id="cuerpo-1"></div><div class="aviso" id="aviso-1"></div><div class="nota"><b>Objetivo:</b> Unir el reloj con la frase escrita. Seis horas, doce fichas.<p><b>Di esto:</b> «Di la hora en voz alta cada vez que levantes una ficha.»</p><p><b>Criterio:</b> Si no dice nada al levantar, para la partida y vuelve a empezar con la regla: se levanta y se dice. Callado no vale.</p></div></section><section class="act" id="act-2"><button class="volver" data-ir="menu">◀ Volver al menú</button><div class="orden">¿Qué hora es?</div><div class="sub">¿Qué hora es?</div><div id="cuerpo-2"></div><div class="aviso" id="aviso-2"></div><div class="nota"><b>Objetivo:</b> Aquí entran «y media», «de la mañana/tarde/noche» y la preposición «a las».<p><b>Di esto:</b> ««Qué hora es» lleva SON. «A qué hora» lleva A LAS. Dos preguntas distintas.»</p><p><b>Criterio:</b> La confusión típica es responder «son las siete» a «¿a qué hora te levantas?». Si pasa, repite la pregunta poniendo énfasis en «a qué hora» y no digas nada más.</p></div></section><section class="act" id="act-3"><button class="volver" data-ir="menu">◀ Volver al menú</button><div class="orden">¿Qué hora es?</div><div class="sub">¿Qué hora es?</div><div id="cuerpo-3"></div><div class="aviso" id="aviso-3"></div><div class="nota"><b>Objetivo:</b> Velocidad pura. Las horas son las mismas: lo único nuevo es el reloj.<p><b>Di esto:</b> «Cuarenta y cinco segundos. Yo he sacado siete. A ver tú.»</p><p><b>Criterio:</b> Dos rondas máximo. Si en la segunda no mejora, no hagas la tercera: pásalo a la 05.</p></div></section><section class="act" id="act-4"><button class="volver" data-ir="menu">◀ Volver al menú</button><div class="orden">Cada hora a su parte</div><div class="sub">Cada hora a su parte</div><div id="cuerpo-4"></div><div class="aviso" id="aviso-4"></div><div class="nota"><b>Objetivo:</b> Conectar la hora con las partes del día, que es lo que necesita para hablar de su rutina.<p><b>Di esto:</b> «Las diez sale dos veces: de la mañana y de la noche. En español lo dices tú, no el reloj.»</p><p><b>Criterio:</b> Si mete «las diez» en la noche, no es un error: preséntalo como el descubrimiento de la actividad y sigue.</p></div></section><section class="act" id="act-5"><button class="volver" data-ir="menu">◀ Volver al menú</button><div class="orden">Dilo en voz alta</div><div class="sub">Dilo en voz alta</div><div id="cuerpo-5"></div><div class="aviso" id="aviso-5"></div><div class="nota"><b>Objetivo:</b> Llevar la hora a su vida. Es el puente directo a la ruta «Mi día y mis razones».<p><b>Di esto:</b> «No te interrumpo. Dime la hora y qué haces, todo seguido.»</p><p><b>Criterio:</b> «Lo dijo» solo si dice hora + acción. «Las siete» no cuenta; «me levanto a las siete» sí. Si sale bien seis de ocho, ya puede empezar la clase 1 de la ruta.</p></div></section>
+<section class="act" id="act-plan"><button class="volver" data-ir="menu">◀ Volver al menú</button><div class="orden">Plan de clase</div><div class="sub">No compartir con el alumno</div><div class="plan"><h4>Objetivo único</h4><p>Dice la hora que marca un reloj y contesta a qué hora hace las cosas de su día.</p><h4>Reparto</h4><table><tr><td>01 · Las horas en punto</td><td>10</td></tr><tr><td>02 · Encuentra las parejas</td><td>7</td></tr><tr><td>03 · Y media, y cuarto</td><td>8</td></tr><tr><td>04 · Contra el cronómetro</td><td>6</td></tr><tr><td>05 · ¿Cuándo?</td><td>7</td></tr><tr><td>06 · Dilo en voz alta</td><td>9</td></tr><tr><td>07 · Certificado</td><td>3</td></tr><tr><td><b>Total</b></td><td>50</td></tr></table><h4>Por qué en este orden</h4><p>La 01 mete la una aparte desde el principio, que es lo único irregular. La 02 fija reloj-palabra. La 03 introduce «y media» y «y cuarto». La 04 automatiza con reloj. La 05 conecta la hora con las partes del día y la 06 la lleva a su vida.</p><h4>Si va lento</h4><p>Salta la 04. Si en la 03 se atasca con «y cuarto», quítalo y trabaja solo en punto y y media: dos formas bien valen más que cuatro a medias.</p><h4>Deberes</h4><p>Haz la agenda de tu sábado: seis horas con lo que haces en cada una. Escríbelo en frases enteras, no en lista.</p></div></section>
+<section class="act" id="act-cert"><button class="volver" data-ir="menu">◀ Volver al menú</button><div class="cert"><div class="med">🏅</div><h2>Certificado de español</h2><div class="nom" id="cert-nombre">________</div><p style="font-size:20px;font-weight:800">ha aprendido <b>la hora y los días de la semana (¿qué hora es? / ¿a qué hora?)</b></p><div class="pals" id="cert-pals"></div><p style="font-size:19px;font-weight:800">Estrellas: <span id="cert-estr">0</span> ⭐</p><div class="deber"><b>Deber para la próxima clase:</b><br>Haz la agenda de tu sábado: seis horas con lo que haces en cada una. Escríbelo en frases enteras, no en lista.</div></div><div style="text-align:center"><button class="grande" id="btn-imprimir">🖨️ Imprimir</button></div></section>
+
+</div>
+<script>
+(function(){
+"use strict";
+var D = {"paleta": ["#7CE3B1", "#FFD166", "#8AB4FF", "#FF9BB0", "#C7A8FF", "#FFA46B", "#68E0D8", "#F0F07A"], "voc": [{"p": "es la una", "e": "🕐", "en": "it's one o'clock"}, {"p": "son las dos", "e": "🕑", "en": "it's two o'clock"}, {"p": "son las tres", "e": "🕒", "en": "it's three o'clock"}, {"p": "son las cuatro", "e": "🕓", "en": "it's four o'clock"}, {"p": "son las cinco", "e": "🕔", "en": "it's five o'clock"}, {"p": "son las seis", "e": "🕕", "en": "it's six o'clock"}, {"p": "son las siete", "e": "🕖", "en": "it's seven o'clock"}, {"p": "son las ocho", "e": "🕗", "en": "it's eight o'clock"}, {"p": "son las nueve", "e": "🕘", "en": "it's nine o'clock"}, {"p": "son las diez", "e": "🕙", "en": "it's ten o'clock"}], "repaso": ["los números del 1 al 12", "mi rutina diaria"], "acts": [{"tipo": "aprender"}, {"tipo": "parejas", "pares": 6}, {"tipo": "elige", "mezcla": false, "items": [{"e": "🕜", "t": "______ una y media.", "ops": ["Es la", "Son las"], "r": 0}, {"e": "🕒", "t": "______ tres en punto.", "ops": ["Es la", "Son las"], "r": 1}, {"e": "🕞", "t": "Son las cuatro ______.", "ops": ["y media", "y cuarto"], "r": 0}, {"e": "🕗", "t": "______ ocho de la mañana.", "ops": ["Es la", "Son las"], "r": 1}, {"e": "🕠", "t": "Son las seis ______.", "ops": ["y media", "menos cuarto"], "r": 0}, {"e": "🕐", "t": "______ una en punto.", "ops": ["Es la", "Son las"], "r": 0}, {"e": "🕙", "t": "Son las diez ______ la noche.", "ops": ["de", "en"], "r": 0}, {"e": "🕕", "t": "Como a las ______ de la tarde.", "ops": ["seis", "una"], "r": 0}, {"e": "🕖", "t": "Me levanto ______ las siete.", "ops": ["a", "en"], "r": 0}, {"e": "🕓", "t": "______ cuatro de la tarde.", "ops": ["Es la", "Son las"], "r": 1}]}, {"tipo": "reloj", "seg": 45, "items": [{"e": "🕐", "t": "¿Qué hora es?", "di": false, "ops": ["Es la una", "Son las dos"], "r": 0}, {"e": "🕑", "t": "¿Qué hora es?", "di": false, "ops": ["Son las dos", "Son las tres"], "r": 0}, {"e": "🕒", "t": "¿Qué hora es?", "di": false, "ops": ["Son las cuatro", "Son las tres"], "r": 1}, {"e": "🕓", "t": "¿Qué hora es?", "di": false, "ops": ["Son las cuatro", "Es la una"], "r": 0}, {"e": "🕔", "t": "¿Qué hora es?", "di": false, "ops": ["Son las seis", "Son las cinco"], "r": 1}, {"e": "🕕", "t": "¿Qué hora es?", "di": false, "ops": ["Son las seis", "Son las siete"], "r": 0}, {"e": "🕖", "t": "¿Qué hora es?", "di": false, "ops": ["Son las ocho", "Son las siete"], "r": 1}, {"e": "🕗", "t": "¿Qué hora es?", "di": false, "ops": ["Son las ocho", "Son las nueve"], "r": 0}, {"e": "🕘", "t": "¿Qué hora es?", "di": false, "ops": ["Son las diez", "Son las nueve"], "r": 1}, {"e": "🕙", "t": "¿Qué hora es?", "di": false, "ops": ["Son las diez", "Es la una"], "r": 0}]}, {"tipo": "canastas", "cestas": [{"t": "Por la mañana", "e": "🌅"}, {"t": "Por la tarde", "e": "🌇"}, {"t": "Por la noche", "e": "🌙"}], "piezas": [{"p": "las siete", "e": "🕖", "c": 0, "i": 0}, {"p": "las ocho", "e": "🕗", "c": 0, "i": 1}, {"p": "las diez", "e": "🕙", "c": 0, "i": 2}, {"p": "las cuatro", "e": "🕓", "c": 1, "i": 3}, {"p": "las cinco", "e": "🕔", "c": 1, "i": 4}, {"p": "las seis", "e": "🕕", "c": 1, "i": 5}, {"p": "las diez de la noche", "e": "🌛", "c": 2, "i": 6}, {"p": "las once", "e": "🕚", "c": 2, "i": 7}, {"p": "las doce de la noche", "e": "🌙", "c": 2, "i": 0}]}, {"tipo": "hablar", "cartas": [{"q": "¿A qué hora te levantas?", "pide": "Empieza por «Me levanto a las…»"}, {"q": "¿A qué hora empiezas el colegio?", "pide": "Frase entera"}, {"q": "¿A qué hora comes?", "pide": "Di también la parte del día"}, {"q": "¿A qué hora te acuestas los viernes?", "pide": "Frase entera"}, {"q": "¿Qué hora es ahora?", "pide": "Mira el reloj de verdad"}, {"q": "¿A qué hora sales del colegio?", "pide": "Con «y media» si hace falta"}, {"q": "Cuenta tres cosas de tu sábado con su hora.", "pide": "Tres frases seguidas"}, {"q": "Pregúntame a mí dos horas.", "pide": "Empieza por «¿A qué hora…?»"}]}]};
+var estrellas = 0, nombre = "", hechas = {};
+
+function $(id){ return document.getElementById(id); }
+function suma(n){ estrellas += n; $("estr").textContent = "\u2b50 " + estrellas; }
+function di(t){
+  try{
+    if(!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = "es-ES"; u.rate = .85;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function baraja(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function col(i){ return D.paleta[i % D.paleta.length]; }
+
+/* ── navegación ── */
+function ver(id){
+  [].forEach.call(document.querySelectorAll(".act"), function(s){ s.classList.toggle("on", s.id === id); });
+  window.scrollTo({top:0, behavior:"smooth"});
+  if(id === "act-cert") pintaCert();
+}
+window.__ver = ver;
+
+$("btn-profe").onclick = function(){
+  var on = document.body.classList.toggle("profe-on");
+  this.setAttribute("aria-pressed", on ? "true" : "false");
+};
+$("btn-en").onclick = function(){
+  var on = document.body.classList.toggle("en-on");
+  this.setAttribute("aria-pressed", on ? "true" : "false");
+};
+$("in-nombre").addEventListener("input", function(){ nombre = this.value.trim(); });
+$("btn-empezar").onclick = function(){ ver("menu"); };
+[].forEach.call(document.querySelectorAll("[data-ir]"), function(b){
+  b.onclick = function(){ ver(this.dataset.ir); };
+});
+
+function marca(id){ if(!hechas[id]){ hechas[id] = true; var t = $("tarj-"+id); if(t) t.style.opacity = ".55"; } }
+
+/* ── 1. Toca y escucha ── */
+(D.acts || []).forEach(function(a, ai){
+  var raiz = $("cuerpo-" + ai);
+  if(!raiz) return;
+
+  if(a.tipo === "aprender"){
+    var r = document.createElement("div"); r.className = "rejilla";
+    D.voc.forEach(function(v, i){
+      var b = document.createElement("button");
+      b.className = "carta"; b.style.background = col(i);
+      b.innerHTML = '<span class="e">'+v.e+'</span><span class="p">'+v.p+'</span><span class="en">'+v.en+'</span>';
+      b.onclick = function(){ di(v.p); b.classList.remove("bien"); void b.offsetWidth; b.classList.add("bien");
+        if(!b.dataset.ya){ b.dataset.ya = "1"; suma(1); } marca(ai); };
+      r.appendChild(b);
+    });
+    raiz.appendChild(r);
+  }
+
+  /* ── 2. Memoria ── */
+  if(a.tipo === "parejas"){
+    var voc = D.voc.slice(0, a.pares);
+    var cartas = [];
+    voc.forEach(function(v, i){ cartas.push({k:i, tipo:"e"}); cartas.push({k:i, tipo:"p"}); });
+    cartas = baraja(cartas);
+    var g = document.createElement("div"); g.className = "mem";
+    var abierta = null, bloqueo = false, listas = 0;
+    cartas.forEach(function(c){
+      var b = document.createElement("button");
+      b.className = "ficha"; b.style.background = col(c.k);
+      var v = voc[c.k];
+      b.innerHTML = '<span>' + (c.tipo === "e" ? v.e : '<span class="txt">'+v.p+'</span>') + '</span>';
+      b.onclick = function(){
+        if(bloqueo || b.classList.contains("abierta") || b.classList.contains("lista")) return;
+        b.classList.add("abierta");
+        if(c.tipo === "p" || c.tipo === "e") di(v.p);
+        if(!abierta){ abierta = {b:b, c:c}; return; }
+        if(abierta.c.k === c.k && abierta.b !== b){
+          b.classList.add("lista"); abierta.b.classList.add("lista");
+          abierta = null; listas++; suma(2);
+          if(listas === voc.length){ $("aviso-"+ai).textContent = "\u00a1Todas! " + voc.length + " parejas."; marca(ai); }
+        } else {
+          bloqueo = true;
+          var x = abierta.b; abierta = null;
+          setTimeout(function(){ b.classList.remove("abierta"); x.classList.remove("abierta"); bloqueo = false; }, 750);
+        }
+      };
+      g.appendChild(b);
+    });
+    raiz.appendChild(g);
+  }
+
+  /* ── 3. Canastas ── */
+  if(a.tipo === "canastas"){
+    var quedan = baraja(a.piezas);
+    var idx = 0;
+    var fila = document.createElement("div"); fila.className = "fila-c";
+    var zona = document.createElement("div"); zona.className = "zona";
+    raiz.appendChild(fila); raiz.appendChild(zona);
+    var cestas = [];
+    a.cestas.forEach(function(c, ci){
+      var d = document.createElement("button");
+      d.className = "cesta"; d.style.background = col(ci + 3);
+      d.innerHTML = '<span class="ce">'+c.e+'</span><h4>'+c.t+'</h4><div class="caidas"></div>';
+      d.onclick = function(){
+        if(idx >= quedan.length) return;
+        var p = quedan[idx];
+        if(p.c === ci){
+          d.querySelector(".caidas").innerHTML += '<span>'+p.e+'</span>';
+          suma(2); idx++; pinta();
+        } else {
+          if(d.animate) d.animate([{transform:"translateX(-9px)"},{transform:"translateX(9px)"},{transform:"none"}], 300);
+          $("aviso-"+ai).textContent = "Esa no. Mira el color.";
+        }
+      };
+      zona.appendChild(d); cestas.push(d);
+    });
+    function pinta(){
+      if(idx >= quedan.length){
+        fila.innerHTML = ""; $("aviso-"+ai).textContent = "\u00a1Todo colocado!"; marca(ai); return;
+      }
+      var p = quedan[idx];
+      fila.innerHTML = "";
+      var b = document.createElement("button");
+      b.className = "pieza"; b.style.background = col(p.i !== undefined ? p.i : idx);
+      b.innerHTML = '<span class="e">'+p.e+'</span>'+p.p;
+      b.onclick = function(){ di(p.p); };
+      fila.appendChild(b);
+      $("aviso-"+ai).textContent = (quedan.length - idx) + " por colocar";
+      di(p.p);
+    }
+    pinta();
+  }
+
+  /* ── 4. Semáforo / verdadero-falso ── */
+  if(a.tipo === "semaforo"){
+    var lista = baraja(a.items), i2 = 0, aciertos = 0;
+    var caja = document.createElement("div"); caja.className = "pregunta";
+    var ops = document.createElement("div"); ops.className = "ops";
+    raiz.appendChild(caja); raiz.appendChild(ops);
+    a.botones.forEach(function(t, bi){
+      var b = document.createElement("button");
+      b.className = "op"; b.textContent = t;
+      b.onclick = function(){
+        if(i2 >= lista.length) return;
+        var it = lista[i2];
+        if(it.r === bi){ b.classList.add("bien"); suma(2); aciertos++; }
+        else { b.classList.add("mal"); }
+        setTimeout(function(){ b.classList.remove("bien","mal"); i2++; pinta2(); }, 550);
+      };
+      ops.appendChild(b);
+    });
+    function pinta2(){
+      if(i2 >= lista.length){
+        caja.innerHTML = '<span class="e">\ud83c\udf89</span><div class="t">'+aciertos+' de '+lista.length+'</div>';
+        $("aviso-"+ai).textContent = "Ronda terminada."; marca(ai); return;
+      }
+      var it = lista[i2];
+      caja.innerHTML = '<span class="e">'+(it.e||"\u2753")+'</span><div class="t">'+it.t+'</div>';
+      caja.style.background = col(i2);
+      if(it.di !== false) di(it.t);
+      $("aviso-"+ai).textContent = (i2+1) + " de " + lista.length;
+    }
+    pinta2();
+  }
+
+  /* ── 5. ¿Qué falta? / elegir opción ── */
+  if(a.tipo === "elige"){
+    var lista3 = a.mezcla === false ? a.items.slice() : baraja(a.items), i3 = 0, ac3 = 0;
+    var caja3 = document.createElement("div"); caja3.className = "pregunta";
+    var ops3 = document.createElement("div"); ops3.className = "ops";
+    raiz.appendChild(caja3); raiz.appendChild(ops3);
+    function pinta3(){
+      if(i3 >= lista3.length){
+        caja3.innerHTML = '<span class="e">\ud83c\udf89</span><div class="t">'+ac3+' de '+lista3.length+'</div>';
+        ops3.innerHTML = ""; $("aviso-"+ai).textContent = "Terminado."; marca(ai); return;
+      }
+      var it = lista3[i3];
+      caja3.style.background = col(i3);
+      caja3.innerHTML = '<span class="e">'+(it.e||"\u2b50")+'</span><div class="t">'+it.t+'</div>';
+      ops3.innerHTML = "";
+      it.ops.forEach(function(o, oi){
+        var b = document.createElement("button");
+        b.className = "op"; b.textContent = o;
+        b.onclick = function(){
+          if(oi === it.r){
+            b.classList.add("bien"); suma(2); ac3++;
+            di(it.t.replace(/_+/, o));
+            setTimeout(function(){ i3++; pinta3(); }, 800);
+          } else {
+            b.classList.add("mal");
+            setTimeout(function(){ b.classList.remove("mal"); }, 500);
+          }
+        };
+        ops3.appendChild(b);
+      });
+      $("aviso-"+ai).textContent = (i3+1) + " de " + lista3.length;
+    }
+    pinta3();
+  }
+
+  /* ── 6. Carrera contra el reloj ── */
+  if(a.tipo === "reloj"){
+    var caja4 = document.createElement("div"); caja4.className = "pregunta";
+    var ops4 = document.createElement("div"); ops4.className = "ops";
+    var rel = document.createElement("div"); rel.className = "reloj"; rel.textContent = a.seg;
+    var arr = document.createElement("div"); arr.className = "ops";
+    var bE = document.createElement("button"); bE.className = "op"; bE.textContent = "\u25b6 Empezar";
+    arr.appendChild(bE);
+    raiz.appendChild(rel); raiz.appendChild(arr); raiz.appendChild(caja4); raiz.appendChild(ops4);
+    var t4 = null, queda = a.seg, punt = 0, i4 = 0, lista4 = [];
+    bE.onclick = function(){
+      queda = a.seg; punt = 0; i4 = 0; lista4 = baraja(a.items);
+      rel.classList.remove("poco"); rel.textContent = queda;
+      clearInterval(t4);
+      t4 = setInterval(function(){
+        queda--; rel.textContent = queda;
+        if(queda <= 5) rel.classList.add("poco");
+        if(queda <= 0){ clearInterval(t4); fin4(); }
+      }, 1000);
+      pinta4();
+    };
+    function fin4(){
+      caja4.innerHTML = '<span class="e">\u23f1\ufe0f</span><div class="t">'+punt+' aciertos</div>';
+      ops4.innerHTML = ""; $("aviso-"+ai).textContent = "\u00bfOtra vez? Pulsa Empezar.";
+      if(punt > 0){ suma(punt); marca(ai); }
+    }
+    function pinta4(){
+      if(i4 >= lista4.length) lista4 = baraja(a.items).concat(), i4 = 0;
+      var it = lista4[i4];
+      caja4.style.background = col(i4);
+      caja4.innerHTML = '<span class="e">'+(it.e||"\u2753")+'</span><div class="t">'+it.t+'</div>';
+      if(it.di !== false) di(it.t);
+      ops4.innerHTML = "";
+      it.ops.forEach(function(o, oi){
+        var b = document.createElement("button");
+        b.className = "op"; b.textContent = o;
+        b.onclick = function(){
+          if(queda <= 0) return;
+          if(oi === it.r){ punt++; i4++; pinta4(); }
+          else { b.classList.add("mal"); setTimeout(function(){ b.classList.remove("mal"); }, 350); }
+        };
+        ops4.appendChild(b);
+      });
+      $("aviso-"+ai).textContent = "Aciertos: " + punt;
+    }
+  }
+
+  /* ── 7. Marcador contra el profe ── */
+  if(a.tipo === "marcador"){
+    var mA = 0, mP = 0, i5 = 0, lista5 = baraja(a.items);
+    var mar = document.createElement("div"); mar.className = "marcador";
+    var caja5 = document.createElement("div"); caja5.className = "pregunta";
+    var ops5 = document.createElement("div"); ops5.className = "ops";
+    raiz.appendChild(mar); raiz.appendChild(caja5); raiz.appendChild(ops5);
+    function pinta5(){
+      mar.textContent = "T\u00fa " + mA + "  \u2014  Profe " + mP;
+      if(i5 >= lista5.length){
+        caja5.innerHTML = '<span class="e">' + (mA > mP ? "\ud83c\udfc6" : "\ud83e\udd1d") + '</span><div class="t">' +
+          (mA > mP ? "\u00a1Ganas t\u00fa!" : (mA === mP ? "Empate" : "Gana el profe")) + '</div>';
+        ops5.innerHTML = ""; marca(ai); return;
+      }
+      var it = lista5[i5];
+      caja5.style.background = col(i5);
+      caja5.innerHTML = '<span class="e">'+(it.e||"\u26bd")+'</span><div class="t">'+it.t+'</div>';
+      ops5.innerHTML = "";
+      it.ops.forEach(function(o, oi){
+        var b = document.createElement("button");
+        b.className = "op"; b.textContent = o;
+        b.onclick = function(){
+          if(oi === it.r){ b.classList.add("bien"); mA++; suma(2); }
+          else { b.classList.add("mal"); mP++; }
+          setTimeout(function(){ i5++; pinta5(); }, 700);
+        };
+        ops5.appendChild(b);
+      });
+      $("aviso-"+ai).textContent = (i5+1) + " de " + lista5.length;
+    }
+    pinta5();
+  }
+
+  /* ── 8. Ganar hablando ── */
+  if(a.tipo === "hablar"){
+    var i6 = -1, dichas = 0, lista6 = baraja(a.cartas);
+    var mazo = document.createElement("div"); mazo.className = "mazo";
+    mazo.innerHTML = '<div class="q">Pulsa Empezar</div>';
+    var ops6 = document.createElement("div"); ops6.className = "ops";
+    var b1 = document.createElement("button"); b1.className = "op"; b1.textContent = "\u25b6 Empezar";
+    var b2 = document.createElement("button"); b2.className = "op"; b2.textContent = "\u2713 Lo dijo";
+    var b3 = document.createElement("button"); b3.className = "op"; b3.textContent = "\u21ba Otra vez";
+    b2.style.display = b3.style.display = "none";
+    ops6.appendChild(b1); ops6.appendChild(b2); ops6.appendChild(b3);
+    raiz.appendChild(mazo); raiz.appendChild(ops6);
+    function pinta6(){
+      if(i6 >= lista6.length){
+        mazo.innerHTML = '<div class="q">\ud83c\udf1f Dichas ' + dichas + ' de ' + lista6.length + '</div>';
+        b2.style.display = b3.style.display = "none"; b1.style.display = "";
+        b1.textContent = "\u21ba Otra ronda"; marca(ai); return;
+      }
+      var c = lista6[i6];
+      mazo.style.background = col(i6);
+      mazo.innerHTML = '<div class="q">'+c.q+'</div><span class="pide">'+c.pide+'</span>';
+      di(c.q);
+      $("aviso-"+ai).textContent = "Carta " + (i6+1) + " de " + lista6.length;
+    }
+    b1.onclick = function(){ i6 = 0; dichas = 0; lista6 = baraja(a.cartas); b1.style.display = "none";
+      b2.style.display = b3.style.display = ""; pinta6(); };
+    b2.onclick = function(){ dichas++; suma(3); i6++; pinta6(); };
+    b3.onclick = function(){ pinta6(); };
+  }
+
+  /* ── 9. Cuento con decisiones ── */
+  if(a.tipo === "cuento"){
+    var esc = document.createElement("div"); esc.className = "escena";
+    var ops7 = document.createElement("div"); ops7.className = "ops";
+    raiz.appendChild(esc); raiz.appendChild(ops7);
+    function pinta7(k){
+      var s = a.escenas[k];
+      esc.style.background = col(k);
+      esc.innerHTML = '<span class="e">'+s.e+'</span><div class="t">'+s.t+'</div>';
+      di(s.t);
+      ops7.innerHTML = "";
+      if(!s.ops || !s.ops.length){
+        var f = document.createElement("button"); f.className = "op"; f.textContent = "\u21ba Otra vez";
+        f.onclick = function(){ pinta7(0); };
+        ops7.appendChild(f); marca(ai); return;
+      }
+      s.ops.forEach(function(o){
+        var b = document.createElement("button"); b.className = "op"; b.textContent = o.t;
+        b.onclick = function(){ suma(1); pinta7(o.n); };
+        ops7.appendChild(b);
+      });
+    }
+    pinta7(0);
+  }
+});
+
+/* ── certificado ── */
+function pintaCert(){
+  $("cert-nombre").textContent = nombre || "________";
+  $("cert-estr").textContent = estrellas;
+  var c = $("cert-pals");
+  if(c.dataset.ya) return;
+  c.dataset.ya = "1";
+  D.voc.forEach(function(v, i){
+    var s = document.createElement("span");
+    s.style.background = D.paleta[i % D.paleta.length];
+    s.textContent = v.e + " " + v.p;
+    c.appendChild(s);
+  });
+  (D.repaso || []).forEach(function(v, i){
+    var s = document.createElement("span");
+    s.style.background = "#fff"; s.style.opacity = ".75";
+    s.textContent = v;
+    c.appendChild(s);
+  });
+}
+$("btn-imprimir").onclick = function(){ window.print(); };
+})();
+</script>
+</body>
+</html>

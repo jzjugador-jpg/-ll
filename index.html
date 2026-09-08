@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biblioteca de clases web · español (ELE)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <a class="marca" href="index.html">Biblioteca de clases web</a>
+  <nav>
+    <a href="index.html" aria-current="page">Clases</a>
+    <a href="rutas.html">Rutas</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Clases de español,<br>listas para dar.</h1>
+    <p>Un archivo que se abre en el navegador y se comparte por pantalla. Con Modo profe incluido y el prompt que lo creó. Gratis y para todos.</p>
+    <div class="stats">
+      <div class="stat"><b id="n-clases">0</b><span>clases</span></div>
+      <div class="stat"><b id="n-rutas">0</b><span>rutas</span></div>
+      <div class="stat"><b id="n-horas">0</b><span>horas</span></div>
+      <div class="stat"><b id="n-tareas">0</b><span>tareas PDF</span></div>
+    </div>
+  </div>
+
+  <section class="rutas-tira">
+    <div class="cab">
+      <h2>Rutas de aprendizaje</h2>
+      <a href="rutas.html">Verlas todas &rarr;</a>
+    </div>
+    <p>Una clase suelta resuelve una hora. Una ruta lleva a un alumno hasta un objetivo concreto en varias semanas, y algunas terminan en evaluación y certificado.</p>
+    <div class="rt-lista" id="rt-lista"></div>
+  </section>
+</div>
+
+<div class="barra"><div class="wrap">
+  <input id="buscar" type="text" placeholder="Busca por tema, título, ruta o mecánica…">
+  <div class="filtros">
+    <span class="et">Nivel</span><div class="grupo" id="f-nivel"></div>
+    <span class="et" style="margin-left:8px">Edad</span><div class="grupo" id="f-edad"></div>
+    <span class="et" style="margin-left:8px">Extras</span>
+    <div class="grupo"><button class="f" id="f-tarea">Con tarea PDF</button></div>
+  </div>
+</div></div>
+
+<div class="wrap"><div class="rej" id="rej"></div></div>
+
+<div id="modal" onclick="if(event.target.id==='modal')cerrar()">
+  <div class="mcaja">
+    <h3 id="mtit">—</h3>
+    <p class="sub">El prompt con el que se creó. Rellena lo que está entre corchetes, pégalo en Claude y tendrás tu propia versión.</p>
+    <textarea id="mtexto" readonly></textarea>
+    <div class="mfila">
+      <button class="mb" id="mcopiar">Copiar prompt</button>
+      <button class="mb sec" onclick="cerrar()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  Cada clase trae el prompt con el que se hizo, y algunas una tarea en PDF lista para imprimir. ¿Quieres añadir la tuya o mejorar una? Escríbeme.
+</div></footer>
+
+<script>
+const CLASES = [
+ {
+  "titulo": "El Bar de los Arrepentidos",
+  "tema": "el condicional compuesto",
+  "objetivo": "Habla de cosas que habrían pasado si hubiera hecho algo distinto, sin bloquearse al construir la frase.",
+  "nivel": "B2",
+  "edad": "adulto",
+  "duracion": "60",
+  "personaje": "ninguno",
+  "serie": "ninguna",
+  "mecanicas": "narrativa, constructor de frases",
+  "tarea_pdf": "no",
+  "archivo": "clases/bar-de-los-arrepentidos.html",
+  "prompt": "Prepara una clase web interactiva de 60 minutos sobre el condicional compuesto en espanol, para un alumno de adulto anos, nivel B2. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 60 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: narrativa, constructor de frases. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "¿Dónde está?",
+  "tema": "preguntar y entender direcciones · estar frente a ser",
+  "objetivo": "Para a un desconocido, pregunta dónde está un sitio y sigue la respuesta hablada sin pedir que se la repitan en inglés.",
+  "nivel": "A0",
+  "edad": "adulto",
+  "duracion": "50",
+  "ruta": "Adultos desde cero",
+  "ruta_objetivo": "apañarse solo en español los tres primeros días",
+  "orden": "3 de 4",
+  "tipo": "clase",
+  "requisitos": "se presenta con me llamo, soy de y soy (sesión 2 de la ruta)",
+  "salida": "ejecuta tres instrucciones habladas seguidas sin traducirlas",
+  "personaje": "ninguno",
+  "serie": "ninguna",
+  "mecanicas": "consola de sesion, drill, mapa que escucha, roleplay, guia del profe aparte",
+  "tarea_pdf": "si",
+  "archivo": "clases/clase-A0-donde-esta.html",
+  "tarea": "tareas/clase-A0-donde-esta.pdf",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre preguntar y entender direcciones · estar frente a ser en espanol, para un alumno de adulto anos, nivel A0. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: consola de sesion, drill, mapa que escucha, roleplay, guia del profe aparte. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "En la cafetería",
+  "tema": "pedir en un café, primeras frases",
+  "objetivo": "Pide de comer y de beber en un bar y pregunta el precio, sin cambiar al inglés.",
+  "nivel": "A0",
+  "edad": "adulto",
+  "duracion": "50",
+  "personaje": "ninguno",
+  "serie": "ninguna",
+  "mecanicas": "roleplay, tarjetas",
+  "tarea_pdf": "si",
+  "archivo": "clases/clase-A0-en-la-cafeteria.html",
+  "tarea": "tareas/clase-A0-en-la-cafeteria.pdf",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre pedir en un café, primeras frases en espanol, para un alumno de adulto anos, nivel A0. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: roleplay, tarjetas. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "Me presento",
+  "tema": "nombre, origen y trabajo · llamarse frente a ser",
+  "objetivo": "Se presenta en cuatro frases seguidas (nombre, origen, trabajo, dónde vive) y presenta a otra persona, sin cambiar al inglés.",
+  "nivel": "A0",
+  "edad": "adulto",
+  "duracion": "50",
+  "ruta": "Adultos desde cero",
+  "ruta_objetivo": "apañarse solo en español los tres primeros días",
+  "orden": "2 de 4",
+  "tipo": "clase",
+  "requisitos": "pide algo en un bar y pregunta el precio (sesión 1 de la ruta)",
+  "salida": "dice cuatro frases sobre sí mismo sin leer y cambia a él o ella sin ayuda",
+  "personaje": "ninguno",
+  "serie": "ninguna",
+  "mecanicas": "consola de sesion, drill, roleplay, guia del profe aparte",
+  "tarea_pdf": "si",
+  "archivo": "clases/clase-A0-me-presento.html",
+  "tarea": "tareas/clase-A0-me-presento.pdf",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre nombre, origen y trabajo · llamarse frente a ser en espanol, para un alumno de adulto anos, nivel A0. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: consola de sesion, drill, roleplay, guia del profe aparte. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "La Selva de Nilo · los animales",
+  "tema": "los animales y el verbo tener (tiene / no tiene)",
+  "objetivo": "Nombra diez animales y describe uno diciendo lo que tiene: «el elefante tiene una nariz grande».",
+  "nivel": "A1",
+  "edad": "6-8",
+  "duracion": "50",
+  "personaje": "Nilo",
+  "serie": "ninguna",
+  "mecanicas": "toca y escucha, memoria, semáforo de dos botones, canastas, qué palabra falta, ganar hablando, cuento con decisiones",
+  "tarea_pdf": "no",
+  "archivo": "clases/clase-animales-la-selva-de-nilo.html",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre los animales y el verbo tener (tiene / no tiene) en espanol, para un alumno de 6-8 anos, nivel A1. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nUN PERSONAJE HABLA: Nilo, con cara y frases cortas en primera persona. No narra el sistema, habla alguien.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: toca y escucha, memoria, semáforo de dos botones, canastas, qué palabra falta, ganar hablando, cuento con decisiones. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "¡Palabras Gemelas!",
+  "tema": "los cognados inglés-español",
+  "objetivo": "Reconoce que ya sabe cientos de palabras en español y se atreve a decirlas en voz alta.",
+  "nivel": "A0",
+  "edad": "6-8",
+  "duracion": "50",
+  "personaje": "ninguno",
+  "serie": "ninguna",
+  "mecanicas": "emparejar, toca el intruso",
+  "tarea_pdf": "si",
+  "archivo": "clases/clase-cognados-7-anos.html",
+  "tarea": "tareas/clase-cognados-7-anos.pdf",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre los cognados inglés-español en espanol, para un alumno de 6-8 anos, nivel A0. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: emparejar, toca el intruso. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "Decir cosas difíciles",
+  "tema": "quejarse, pedir ayuda, decir que no",
+  "objetivo": "Se queja, pide ayuda y dice que no en español, sin sonar brusco ni traducir del inglés.",
+  "nivel": "A2",
+  "edad": "adolescente-adulto",
+  "duracion": "60",
+  "personaje": "ninguno",
+  "serie": "ninguna",
+  "mecanicas": "roleplay, semaforo",
+  "tarea_pdf": "si",
+  "archivo": "clases/clase-cosas-dificiles-A2.html",
+  "tarea": "tareas/clase-cosas-dificiles-A2.pdf",
+  "prompt": "Prepara una clase web interactiva de 60 minutos sobre quejarse, pedir ayuda, decir que no en espanol, para un alumno de adolescente-adulto anos, nivel A2. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 60 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: roleplay, semaforo. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "El Vestuario de Rayo",
+  "tema": "los verbos tener, poder y hacer (conversación A0, fútbol)",
+  "objetivo": "Dice qué tiene, qué puede hacer y qué hace, en primera persona y sin modelo delante.",
+  "nivel": "A0",
+  "edad": "7-9",
+  "duracion": "50",
+  "personaje": "Rayo",
+  "serie": "ninguna",
+  "mecanicas": "toca y escucha, pescar cartas, semáforo de dos botones, emparejar dos columnas, penaltis contra el profe, memoria, ruleta de preguntas",
+  "tarea_pdf": "si",
+  "archivo": "clases/clase-futbol-tener-poder-hacer.html",
+  "tarea": "tareas/clase-futbol-tener-poder-hacer.pdf",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre los verbos tener, poder y hacer (conversación A0, fútbol) en espanol, para un alumno de 7-9 anos, nivel A0. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nUN PERSONAJE HABLA: Rayo, con cara y frases cortas en primera persona. No narra el sistema, habla alguien.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: toca y escucha, pescar cartas, semáforo de dos botones, emparejar dos columnas, penaltis contra el profe, memoria, ruleta de preguntas. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "El Reloj de la Semana · la hora",
+  "tema": "la hora y los días de la semana (¿qué hora es? / ¿a qué hora?)",
+  "objetivo": "Dice la hora que marca un reloj y contesta a qué hora hace las cosas de su día.",
+  "nivel": "A1",
+  "edad": "9-11",
+  "duracion": "50",
+  "personaje": "ninguno",
+  "serie": "ninguna",
+  "mecanicas": "toca y escucha, memoria, qué palabra falta, carrera contra el reloj, canastas, ganar hablando",
+  "tarea_pdf": "no",
+  "archivo": "clases/clase-la-hora-el-reloj-de-la-semana.html",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre la hora y los días de la semana (¿qué hora es? / ¿a qué hora?) en espanol, para un alumno de 9-11 anos, nivel A1. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: toca y escucha, memoria, qué palabra falta, carrera contra el reloj, canastas, ganar hablando. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "El Marcador · me gusta y me gustan",
+  "tema": "el verbo gustar (me gusta / me gustan)",
+  "objetivo": "Dice lo que le gusta y lo que no, eligiendo bien entre «me gusta» y «me gustan».",
+  "nivel": "A1",
+  "edad": "9-11",
+  "duracion": "50",
+  "personaje": "ninguno",
+  "serie": "ninguna",
+  "mecanicas": "toca y escucha, canastas, qué palabra falta, semáforo de dos botones, marcador contra el profe, ganar hablando",
+  "tarea_pdf": "no",
+  "archivo": "clases/clase-me-gusta-el-marcador.html",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre el verbo gustar (me gusta / me gustan) en espanol, para un alumno de 9-11 anos, nivel A1. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: toca y escucha, canastas, qué palabra falta, semáforo de dos botones, marcador contra el profe, ganar hablando. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "Dos Flechas · por y para",
+  "tema": "por y para",
+  "objetivo": "Elige entre por y para sin pararse a pensar, apoyándose en la línea del tiempo.",
+  "nivel": "A2",
+  "edad": "10-13",
+  "duracion": "50",
+  "ruta": "Mi día y mis razones",
+  "ruta_objetivo": "contar mi rutina y explicar mis razones",
+  "orden": "3 de 5",
+  "tipo": "clase",
+  "requisitos": "cuenta su rutina con verbos reflexivos (clases 1 y 2 de la ruta)",
+  "salida": "da motivo, destino, destinatario y finalidad sobre su propia rutina",
+  "personaje": "ninguno",
+  "serie": "ninguna",
+  "mecanicas": "linea del tiempo, flip cards, caza al intruso",
+  "tarea_pdf": "si",
+  "archivo": "clases/clase-por-y-para-dos-flechas.html",
+  "tarea": "tareas/clase-por-y-para-dos-flechas.pdf",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre por y para en espanol, para un alumno de 10-13 anos, nivel A2. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: linea del tiempo, flip cards, caza al intruso. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "La Bota · presente irregular",
+  "tema": "presente de indicativo irregular (e>ie, o>ue, e>i)",
+  "objetivo": "Dice qué hace cada día con verbos irregulares frecuentes, sin regularizarlos.",
+  "nivel": "A2",
+  "edad": "11-13",
+  "duracion": "50",
+  "ruta": "Mi día y mis razones",
+  "ruta_objetivo": "contar mi rutina y explicar mis razones",
+  "orden": "1 de 5",
+  "tipo": "clase",
+  "requisitos": "conjuga el presente regular y usa tener, poder y hacer en primera persona",
+  "salida": "usa 12 verbos irregulares en presente sin regularizarlos al hablar",
+  "personaje": "ninguno",
+  "serie": "ninguna",
+  "mecanicas": "bota interactiva, tarjetas que giran, alineacion por lineas, cronica con huecos, marcador contra el profe, ganar hablando",
+  "tarea_pdf": "si",
+  "archivo": "clases/clase-presente-irregular-la-bota.html",
+  "tarea": "tareas/clase-presente-irregular-la-bota.pdf",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre presente de indicativo irregular (e>ie, o>ue, e>i) en espanol, para un alumno de 11-13 anos, nivel A2. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: bota interactiva, tarjetas que giran, alineacion por lineas, cronica con huecos, marcador contra el profe, ganar hablando. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "Clase de prueba · Akshat",
+  "tema": "diagnostico IB Spanish B SL",
+  "objetivo": "Sabe cuáles son sus tres puntos débiles de cara al examen y por dónde empieza el curso.",
+  "nivel": "B1",
+  "edad": "16-18",
+  "duracion": "50",
+  "personaje": "ninguno",
+  "serie": "Akshat IB (0 de 9)",
+  "mecanicas": "consola de sesion",
+  "tarea_pdf": "no",
+  "archivo": "clases/clase-prueba-akshat.html",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre diagnostico IB Spanish B SL en espanol, para un alumno de 16-18 anos, nivel B1. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: consola de sesion. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "El Espejo Mágico · verbos reflexivos",
+  "tema": "los verbos reflexivos",
+  "objetivo": "Cuenta su rutina diaria colocando bien me, te, se y nos delante del verbo.",
+  "nivel": "A2",
+  "edad": "10-13",
+  "duracion": "50",
+  "ruta": "Mi día y mis razones",
+  "ruta_objetivo": "contar mi rutina y explicar mis razones",
+  "orden": "2 de 5",
+  "tipo": "clase",
+  "requisitos": "conjuga el presente irregular (clase 1 de la ruta, La Bota)",
+  "salida": "encadena su rutina completa colocando bien el pronombre reflexivo",
+  "personaje": "ninguno",
+  "serie": "ninguna",
+  "mecanicas": "espejo interactivo, mazo de cartas, caza al intruso",
+  "tarea_pdf": "si",
+  "archivo": "clases/clase-reflexivos-espejo-magico.html",
+  "tarea": "tareas/clase-reflexivos-espejo-magico.pdf",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre los verbos reflexivos en espanol, para un alumno de 10-13 anos, nivel A2. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: espejo interactivo, mazo de cartas, caza al intruso. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "El Armario de Lola · la ropa",
+  "tema": "la ropa y el verbo llevar",
+  "objetivo": "Nombra diez prendas de ropa y dice qué lleva puesto con «yo llevo una camiseta».",
+  "nivel": "A1",
+  "edad": "7-9",
+  "duracion": "50",
+  "personaje": "Lola",
+  "serie": "ninguna",
+  "mecanicas": "toca y escucha, memoria, canastas, qué palabra falta, carrera contra el reloj, ganar hablando, cuento con decisiones",
+  "tarea_pdf": "no",
+  "archivo": "clases/clase-ropa-el-armario-de-lola.html",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre la ropa y el verbo llevar en espanol, para un alumno de 7-9 anos, nivel A1. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nUN PERSONAJE HABLA: Lola, con cara y frases cortas en primera persona. No narra el sistema, habla alguien.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: toca y escucha, memoria, canastas, qué palabra falta, carrera contra el reloj, ganar hablando, cuento con decisiones. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "Un día en mi vida · integración",
+  "tema": "integración de presente irregular, reflexivos y por/para",
+  "objetivo": "Cuenta su día entero seguido, con conectores, y responde repreguntas usando por y para.",
+  "nivel": "A2",
+  "edad": "11-13",
+  "duracion": "50",
+  "ruta": "Mi día y mis razones",
+  "ruta_objetivo": "contar mi rutina y explicar mis razones",
+  "orden": "4 de 5",
+  "tipo": "clase",
+  "requisitos": "ha hecho las clases 1, 2 y 3 de la ruta",
+  "salida": "habla 90 segundos seguidos sobre su día y sostiene tres repreguntas",
+  "personaje": "ninguno",
+  "serie": "ninguna",
+  "mecanicas": "ordenar el guion, banco de conectores, ensayo por bloques con foto, mazo de repreguntas, la toma buena con cronometro",
+  "tarea_pdf": "si",
+  "archivo": "clases/clase-un-dia-en-mi-vida.html",
+  "tarea": "tareas/clase-un-dia-en-mi-vida.pdf",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre integración de presente irregular, reflexivos y por/para en espanol, para un alumno de 11-13 anos, nivel A2. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: ordenar el guion, banco de conectores, ensayo por bloques con foto, mazo de repreguntas, la toma buena con cronometro. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "Diagnóstico IB · 45 minutos y un informe",
+  "tema": "diagnostico IB Spanish B, las cuatro pruebas, banda prevista e informe para la familia",
+  "objetivo": "Sale con un informe escrito que dice su banda prevista, sus tres puntos débiles y por qué sesión empieza.",
+  "nivel": "B1-B2",
+  "edad": "15-18",
+  "duracion": "45",
+  "personaje": "ninguno",
+  "serie": "Banco de mocks IB (0 de 12)",
+  "mecanicas": "consola de diagnostico, cuatro pruebas cronometradas, panel de bandas, informe imprimible, guia del profe aparte",
+  "tarea_pdf": "no",
+  "archivo": "clases/diagnostico-ib-informe.html",
+  "prompt": "Prepara una clase web interactiva de 45 minutos sobre diagnostico IB Spanish B, las cuatro pruebas, banda prevista e informe para la familia en espanol, para un alumno de 15-18 anos, nivel B1-B2. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 45 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: consola de diagnostico, cuatro pruebas cronometradas, panel de bandas, informe imprimible, guia del profe aparte. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "Evaluación de ruta · Mi día y mis razones",
+  "tema": "presente irregular, verbos reflexivos, por y para",
+  "objetivo": "Comprobar que el alumno cuenta su rutina y explica sus razones hablando, no solo eligiendo opciones.",
+  "nivel": "A2",
+  "edad": "11-13",
+  "duracion": "30",
+  "ruta": "Mi día y mis razones",
+  "ruta_objetivo": "contar mi rutina y explicar mis razones",
+  "orden": "5 de 5",
+  "tipo": "evaluacion",
+  "requisitos": "ha hecho las clases 1 a 4 de la ruta",
+  "salida": "certificado de ruta si supera el 70% y aprueba la parte hablada",
+  "personaje": "ninguno",
+  "serie": "ninguna",
+  "mecanicas": "semaforo de dos botones, escribir la forma, hablar sobre foto, diagnostico por clase",
+  "tarea_pdf": "no",
+  "archivo": "clases/evaluacion-ruta-mi-dia.html",
+  "prompt": "Prepara una clase web interactiva de 30 minutos sobre presente irregular, verbos reflexivos, por y para en espanol, para un alumno de 11-13 anos, nivel A2. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 30 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: semaforo de dos botones, escribir la forma, hablar sobre foto, diagnostico por clase. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "La Fábrica de Monstruos",
+  "tema": "tener, poder y hacer en yo / tú / él-ella (presente, A1)",
+  "objetivo": "Cambia de persona con tener, poder y hacer: dice yo tengo, tú tienes y ella tiene sin mezclarlos.",
+  "nivel": "A1",
+  "edad": "9-11",
+  "duracion": "50",
+  "personaje": "Bip",
+  "serie": "ninguna",
+  "mecanicas": "toca y escucha, verdadero-falso relámpago, memoria, panel de formas, máquina de inventar, dibujo a ciegas, toca el intruso, entrevista con el personaje",
+  "tarea_pdf": "si",
+  "archivo": "clases/la-fabrica-de-monstruos.html",
+  "tarea": "tareas/la-fabrica-de-monstruos.pdf",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre tener, poder y hacer en yo / tú / él-ella (presente, A1) en espanol, para un alumno de 9-11 anos, nivel A1. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nUN PERSONAJE HABLA: Bip, con cara y frases cortas en primera persona. No narra el sistema, habla alguien.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: toca y escucha, verdadero-falso relámpago, memoria, panel de formas, máquina de inventar, dibujo a ciegas, toca el intruso, entrevista con el personaje. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "Misión 2 · El Volcán de Chispa",
+  "tema": "la familia + grande/pequeño (repaso: colores y números)",
+  "objetivo": "Presenta a su familia con una frase por persona y usa grande y pequeño para describirlas.",
+  "nivel": "A1",
+  "edad": "6-8",
+  "duracion": "50",
+  "personaje": "Chispa",
+  "serie": "Misiones de Ryan (2 de 4)",
+  "mecanicas": "toca y escucha, grande o pequeño, dos casas, memoria, carrera contra el reloj, hablar con el jefe",
+  "tarea_pdf": "si",
+  "archivo": "clases/mision2-volcan-v4.html",
+  "tarea": "tareas/mision2-volcan-v4.pdf",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre la familia + grande/pequeño (repaso: colores y números) en espanol, para un alumno de 6-8 anos, nivel A1. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nUN PERSONAJE HABLA: Chispa, con cara y frases cortas en primera persona. No narra el sistema, habla alguien.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: toca y escucha, grande o pequeño, dos casas, memoria, carrera contra el reloj, hablar con el jefe. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "Misión 2 · El Volcán (versión antigua)",
+  "tema": "la familia + grande/pequeño",
+  "objetivo": "Presenta a su familia con una frase por persona y usa grande y pequeño para describirlas.",
+  "nivel": "A1",
+  "edad": "7-9",
+  "duracion": "50",
+  "personaje": "Chispa",
+  "serie": "Misiones de Ryan (2 de 4)",
+  "mecanicas": "quiz con vidas",
+  "tarea_pdf": "si",
+  "archivo": "clases/mision2-volcan.html",
+  "tarea": "tareas/mision2-volcan.pdf",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre la familia + grande/pequeño en espanol, para un alumno de 7-9 anos, nivel A1. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nUN PERSONAJE HABLA: Chispa, con cara y frases cortas en primera persona. No narra el sistema, habla alguien.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: quiz con vidas. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "Misión 3 · La Fábrica de Frases",
+  "tema": "hacer frases con tengo/tiene (repaso: la familia y los animales)",
+  "objetivo": "Junta las palabras que ya conoce en frases enteras con tengo y tiene, sin quedarse en palabras sueltas.",
+  "nivel": "A0",
+  "edad": "5-7",
+  "duracion": "60",
+  "personaje": "Chispa",
+  "serie": "Misiones de Ryan (3 de 4)",
+  "mecanicas": "toca y escucha, máquina de tres piezas, escucha y señala, memoria, hablar con Chispa, cuento con decisiones",
+  "tarea_pdf": "si",
+  "archivo": "clases/mision3-fabrica-de-frases.html",
+  "tarea": "tareas/mision3-fabrica-de-frases.pdf",
+  "prompt": "Prepara una clase web interactiva de 60 minutos sobre hacer frases con tengo/tiene (repaso: la familia y los animales) en espanol, para un alumno de 5-7 anos, nivel A0. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 60 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nUN PERSONAJE HABLA: Chispa, con cara y frases cortas en primera persona. No narra el sistema, habla alguien.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: toca y escucha, máquina de tres piezas, escucha y señala, memoria, hablar con Chispa, cuento con decisiones. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "Mock 01 · Paper 1 con el reloj puesto",
+  "tema": "IB Spanish B Paper 1, tipos de texto y criterios oficiales",
+  "objetivo": "Resuelve un Paper 1 completo en 75 minutos y se puntúa a sí mismo con los tres criterios oficiales.",
+  "nivel": "B1-B2",
+  "edad": "16-18",
+  "duracion": "75",
+  "personaje": "ninguno",
+  "serie": "Banco de mocks IB (1 de 12)",
+  "mecanicas": "consola de examen, reloj de tres fases, drill de convenciones, rubrica interactiva, modelo anotado, guia del profe aparte",
+  "tarea_pdf": "no",
+  "archivo": "clases/mock-ib-p1-01-la-semana-sin-movil.html",
+  "prompt": "Prepara una clase web interactiva de 75 minutos sobre IB Spanish B Paper 1, tipos de texto y criterios oficiales en espanol, para un alumno de 16-18 anos, nivel B1-B2. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 75 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: consola de examen, reloj de tres fases, drill de convenciones, rubrica interactiva, modelo anotado, guia del profe aparte. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "Momo y las frutas",
+  "tema": "las frutas, los colores, el verbo querer",
+  "objetivo": "Nombra diez frutas con su color y pide una diciendo «yo quiero la manzana roja».",
+  "nivel": "A1",
+  "edad": "4-7",
+  "duracion": "60",
+  "personaje": "Momo",
+  "serie": "Momo (1 de 2)",
+  "mecanicas": "toca y escucha, canastas, memoria",
+  "tarea_pdf": "si",
+  "archivo": "clases/momo-frutas-colores.html",
+  "tarea": "tareas/momo-frutas-colores.pdf",
+  "prompt": "Prepara una clase web interactiva de 60 minutos sobre las frutas, los colores, el verbo querer en espanol, para un alumno de 4-7 anos, nivel A1. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 60 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nUN PERSONAJE HABLA: Momo, con cara y frases cortas en primera persona. No narra el sistema, habla alguien.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: toca y escucha, canastas, memoria. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "Momo y la huerta · Parte 2",
+  "tema": "las verduras, los colores, el verbo comer",
+  "objetivo": "Nombra diez verduras con su color y dice lo que come, distinguiendo comer de querer.",
+  "nivel": "A1",
+  "edad": "4-7",
+  "duracion": "80",
+  "personaje": "Momo",
+  "serie": "Momo (2 de 2)",
+  "mecanicas": "toca y escucha, canastas, memoria, carrera contra el reloj, cuento con decisiones",
+  "tarea_pdf": "si",
+  "archivo": "clases/momo-verduras-parte2.html",
+  "tarea": "tareas/momo-verduras-parte2.pdf",
+  "prompt": "Prepara una clase web interactiva de 80 minutos sobre las verduras, los colores, el verbo comer en espanol, para un alumno de 4-7 anos, nivel A1. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 80 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nUN PERSONAJE HABLA: Momo, con cara y frases cortas en primera persona. No narra el sistema, habla alguien.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: toca y escucha, canastas, memoria, carrera contra el reloj, cuento con decisiones. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "Sesión 2 · La cámara y el cambio",
+  "tema": "escritura de blog, pretérito e imperfecto",
+  "objetivo": "Escribe una entrada de blog con voz personal y sostiene el contraste pretérito-imperfecto.",
+  "nivel": "B1",
+  "edad": "16-18",
+  "duracion": "50",
+  "personaje": "ninguno",
+  "serie": "Akshat IB (2 de 9)",
+  "mecanicas": "consola de sesion, guia del profe aparte",
+  "tarea_pdf": "no",
+  "archivo": "clases/sesion2-akshat.html",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre escritura de blog, pretérito e imperfecto en espanol, para un alumno de 16-18 anos, nivel B1. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: consola de sesion, guia del profe aparte. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "Sesión 3 · El correo formal",
+  "tema": "registro formal, pretérito e imperfecto",
+  "objetivo": "Mantiene el registro formal de principio a fin de un texto, sin resbalar al tuteo.",
+  "nivel": "B1",
+  "edad": "16-18",
+  "duracion": "50",
+  "personaje": "ninguno",
+  "serie": "Akshat IB (3 de 9)",
+  "mecanicas": "consola de sesion, guia del profe aparte",
+  "tarea_pdf": "no",
+  "archivo": "clases/sesion3-akshat.html",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre registro formal, pretérito e imperfecto en espanol, para un alumno de 16-18 anos, nivel B1. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: consola de sesion, guia del profe aparte. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "Sesión 4 · La foto y el cronómetro",
+  "tema": "el oral individual, describir vs contar, Afirmo-Muestro-Explico en voz alta",
+  "objetivo": "Sostiene el oral individual con la estructura Afirmo-Muestro-Explico, sin quedarse en describir.",
+  "nivel": "B1",
+  "edad": "16-18",
+  "duracion": "50",
+  "personaje": "ninguno",
+  "serie": "Akshat IB (4 de 9)",
+  "mecanicas": "consola de sesion, drill, cronometro de oral, guia del profe aparte",
+  "tarea_pdf": "no",
+  "archivo": "clases/sesion4-akshat.html",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre el oral individual, describir vs contar, Afirmo-Muestro-Explico en voz alta en espanol, para un alumno de 16-18 anos, nivel B1. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: consola de sesion, drill, cronometro de oral, guia del profe aparte. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "Tomate se esconde · Parte 1",
+  "tema": "las habitaciones de la casa + el verbo estar (está en)",
+  "objetivo": "Dice en qué habitación está algo con la frase «está en la cocina», sin quedarse en la palabra suelta.",
+  "nivel": "A0",
+  "edad": "5-7",
+  "duracion": "50",
+  "personaje": "Tomate",
+  "serie": "Tomate se esconde (1 de 2)",
+  "mecanicas": "toca y escucha, escucha y señala, memoria, semáforo de dos botones, ganar hablando, cuento con decisiones",
+  "tarea_pdf": "no",
+  "archivo": "clases/tomate-se-esconde-1-casa.html",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre las habitaciones de la casa + el verbo estar (está en) en espanol, para un alumno de 5-7 anos, nivel A0. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nUN PERSONAJE HABLA: Tomate, con cara y frases cortas en primera persona. No narra el sistema, habla alguien.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: toca y escucha, escucha y señala, memoria, semáforo de dos botones, ganar hablando, cuento con decisiones. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ },
+ {
+  "titulo": "Tomate se esconde · Parte 2",
+  "tema": "las cosas de la casa + debajo, encima y dentro (repaso: las habitaciones y está en)",
+  "objetivo": "Dice dónde está algo con «está debajo de la cama», eligiendo bien entre debajo, encima y dentro.",
+  "nivel": "A0",
+  "edad": "5-7",
+  "duracion": "50",
+  "personaje": "Tomate",
+  "serie": "Tomate se esconde (2 de 2)",
+  "mecanicas": "toca y escucha, escucha y coloca, escucha y señala, canastas, ganar hablando, cuento con decisiones",
+  "tarea_pdf": "no",
+  "archivo": "clases/tomate-se-esconde-2-debajo-encima-dentro.html",
+  "prompt": "Prepara una clase web interactiva de 50 minutos sobre las cosas de la casa + debajo, encima y dentro (repaso: las habitaciones y está en) en espanol, para un alumno de 5-7 anos, nivel A0. Entregamela como UN SOLO archivo .html autocontenido.\n\nESTRUCTURA\nPantalla de inicio con un MENU de actividades donde el alumno elige. Cada tarjeta con emoji, titulo de dos o tres palabras, una linea de que se hace y los minutos. De 6 a 9 actividades que sumen 50 minutos. Cada actividad se explica sola y se puede jugar suelta.\n\nUN PERSONAJE HABLA: Tomate, con cara y frases cortas en primera persona. No narra el sistema, habla alguien.\n\nREGLA MAS IMPORTANTE: la dificultad va en el JUEGO, nunca en el idioma.\n- Sube la dificultad con: cronometro mas corto, mas cartas que recordar, competir contra el profe, rachas.\n- Nunca con: frases mas largas, preguntas que hay que deducir o comparar, vocabulario nuevo dentro del enunciado.\n- Cada orden en pantalla: TRES O CUATRO PALABRAS, siempre la misma dentro de una actividad. Ejemplos buenos: \"Toca y repite\", \"Encuentra las parejas\", \"Cada uno a su casa\", \"Que palabra falta\". El alumno debe entender la tarea sin traducir.\n- Las tareas validas son identificar, emparejar, ordenar y completar. Nunca razonar sobre la lengua.\n- UN SOLO sistema nuevo por clase: estrellas y certificado siempre, y como mucho un extra (por ejemplo un cronometro). No mezcles escudos, pistas, niveles y reloj a la vez.\n\nMECANICAS: usa 3 o 4 de estas y no repitas las de la clase anterior: toca y escucha, escucha y coloca, escucha y señala, canastas, ganar hablando, cuento con decisiones. Puedes inventar otras si cumplen la regla de arriba.\n\nEL CONTENIDO SE MUESTRA CON SU REFERENTE REAL. Si ensenas la familia, en pantalla hay personas, no animales disfrazados. El personaje de la serie acompana; no sustituye al vocabulario.\n\nMODO PROFE (obligatorio): boton que muestra u oculta notas amarillas para el profesor, una por actividad, cada una con un GUION LITERAL entrecomillado para decir tal cual y un CRITERIO DE DECISION concreto (\"si falla dos veces, salta a la actividad 5\"). Anade tambien una tarjeta \"Plan de clase\" en el menu.\n\nTAMANOS (no negociable, se juega compartiendo pantalla)\n- Emoji en carta: clamp(56px,13vw,110px) · Emoji protagonista: clamp(80px,20vw,150px)\n- La orden: clamp(28px,6vw,48px) · Texto de cartas: clamp(19px,3vw,26px)\n- Botones: clamp(20px,3.2vw,28px) con padding 16px 40px · Bordes de 6-8px, esquinas 26-30px\n\nCOLOR: siete u ocho colores vivos y saturados. Cada palabra del vocabulario con su color fijo en todas las actividades. Tarjetas del menu cada una de un color. Fondo con varios degradados, nunca liso.\nTipografias Google Fonts: Baloo 2 + Nunito (hasta 9 anos) o Fredoka + Nunito + Space Mono (10-13).\n\nFUNCIONES FIJAS: contador de estrellas; CERTIFICADO final con marco doble, nombre en grande, las palabras aprendidas cada una con su emoji y su color, el deber escrito y boton de imprimir; boton de apoyo en la lengua materna; boton de audio con speechSynthesis en espanol; boton para volver al menu desde cualquier actividad; campo para escribir el nombre del alumno al empezar.\n\nTECNICO: un solo .html con CSS y JS dentro, JavaScript puro sin frameworks. NUNCA localStorage ni sessionStorage: todo el estado en memoria. Responsive, prefers-reduced-motion, foco visible al tabular.\n\nTodas las frases de ejemplo tienen que salir del mundo del alumno: [ESCRIBE AQUI 3-5 COSAS QUE LE GUSTAN]."
+ }
+];
+const RUTAS  = [
+ {
+  "id": "mi-dia-y-mis-razones",
+  "titulo": "Mi día y mis razones",
+  "emoji": "🏅",
+  "para": "Preadolescentes de 11 a 13 años",
+  "nivel": "A1 alto → A2",
+  "sesiones_txt": "4 clases + evaluación",
+  "certifica": true
+ },
+ {
+  "id": "primeras-palabras",
+  "titulo": "Mis primeras palabras",
+  "emoji": "🍓",
+  "para": "Niños de 4 a 7 años",
+  "nivel": "A0 → A1",
+  "sesiones_txt": "3 clases + 1 pendiente",
+  "certifica": false
+ },
+ {
+  "id": "hablo-de-mi",
+  "titulo": "Hablo de mí",
+  "emoji": "🙋",
+  "para": "Niños de 7 a 10 años",
+  "nivel": "A0 → A1",
+  "sesiones_txt": "4 clases + 1 pendiente",
+  "certifica": false
+ },
+ {
+  "id": "mi-dia",
+  "titulo": "Mi día entero",
+  "emoji": "⏰",
+  "para": "Niños de 9 a 12 años",
+  "nivel": "A1",
+  "sesiones_txt": "2 clases + 2 pendientes",
+  "certifica": false
+ },
+ {
+  "id": "adultos-cero",
+  "titulo": "Adultos desde cero",
+  "emoji": "☕",
+  "para": "Adultos, primera vez con el español",
+  "nivel": "A0",
+  "sesiones_txt": "3 clases + 1 pendiente",
+  "certifica": false
+ },
+ {
+  "id": "a2-lo-que-duele",
+  "titulo": "Lo que de verdad cuesta (A2)",
+  "emoji": "🧗",
+  "para": "Adolescentes y adultos que ya se apañan",
+  "nivel": "A2",
+  "sesiones_txt": "2 clases + 2 pendientes",
+  "certifica": false
+ },
+ {
+  "id": "ib-spanish-b",
+  "titulo": "IB Spanish B · SL",
+  "emoji": "🎓",
+  "para": "Alumnos de 16 a 18 años que preparan el examen",
+  "nivel": "B1 → B2",
+  "sesiones_txt": "6 sesiones + 4 pendientes",
+  "certifica": false
+ }
+];
+
+const grupoEdad = e => {
+  const n = parseInt(e);
+  if (isNaN(n)) return 'Adultos';
+  if (n <= 7) return 'Peques (3-7)';
+  if (n <= 13) return 'Niños (8-13)';
+  return 'Adolescentes';
+};
+
+let fNivel = null, fEdad = null, texto = '', soloTarea = false;
+
+function pintar(){
+  const lista = CLASES.filter(c => {
+    if (fNivel && c.nivel !== fNivel) return false;
+    if (fEdad && grupoEdad(c.edad) !== fEdad) return false;
+    if (soloTarea && !c.tarea) return false;
+    if (texto) {
+      const todo = [c.titulo,c.tema,c.objetivo,c.mecanicas,c.serie,c.nivel,c.ruta].join(' ').toLowerCase();
+      if (!todo.includes(texto.toLowerCase())) return false;
+    }
+    return true;
+  });
+
+  const rej = document.getElementById('rej');
+  if (!lista.length){ rej.innerHTML = '<div class="vacio">No hay clases con esos filtros.</div>'; return; }
+
+  rej.innerHTML = lista.map(c => `
+    <div class="card">
+      <div class="cab">
+        <h3>${c.titulo}</h3>
+        <span class="niv">${c.nivel}</span>
+      </div>
+      <div class="tema">${c.tema}</div>
+      ${c.objetivo ? `<div class="obj">${c.objetivo}</div>` : ''}
+      <div class="meta">
+        <span class="tag">${c.duracion} min</span>
+        <span class="tag">${grupoEdad(c.edad)}</span>
+        ${c.serie && c.serie !== 'ninguna' ? `<span class="tag serie">${c.serie}</span>` : ''}
+        ${c.tarea_pdf === 'si' ? '<span class="tag pdf">tarea PDF</span>' : ''}
+      </div>
+      <div class="acciones">
+        <a class="babrir" href="${c.archivo}" target="_blank">Abrir clase</a>
+        <button class="bprompt" onclick="verPrompt(${CLASES.indexOf(c)})">Ver el prompt</button>
+      </div>
+      ${c.tarea ? `<a class="btarea" href="${c.tarea}" download>Descargar la tarea en PDF</a>` : ''}
+    </div>`).join('');
+}
+
+function pintarRutas(){
+  document.getElementById('rt-lista').innerHTML = RUTAS.map(r => `
+    <a class="rt" href="rutas.html#${r.id}">
+      <span class="em">${r.emoji || '•'}</span>
+      <h4>${r.titulo}</h4>
+      <div class="d">${r.para} · ${r.nivel}</div>
+      <div class="d">${r.sesiones_txt}</div>
+      ${r.certifica ? '<span class="med">🏅 Con certificado</span>' : ''}
+    </a>`).join('');
+}
+
+function chips(id, valores, set){
+  const cont = document.getElementById(id);
+  cont.innerHTML = '';
+  ['Todos', ...valores].forEach(v => {
+    const b = document.createElement('button');
+    b.className = 'f' + (v === 'Todos' ? ' on' : '');
+    b.textContent = v;
+    b.onclick = () => {
+      [...cont.children].forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      set(v === 'Todos' ? null : v);
+      pintar();
+    };
+    cont.appendChild(b);
+  });
+}
+
+function verPrompt(i){
+  const c = CLASES[i];
+  document.getElementById('mtit').textContent = c.titulo;
+  document.getElementById('mtexto').value = c.prompt || '';
+  document.getElementById('modal').classList.add('on');
+}
+function cerrar(){ document.getElementById('modal').classList.remove('on'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+document.getElementById('mcopiar').onclick = function(){
+  const t = document.getElementById('mtexto');
+  t.select();
+  try { document.execCommand('copy'); this.textContent = 'Copiado'; }
+  catch(e) { this.textContent = 'Selecciona y copia'; }
+  setTimeout(() => { this.textContent = 'Copiar prompt'; }, 1800);
+};
+
+chips('f-nivel', [...new Set(CLASES.map(c => c.nivel))].sort(), v => fNivel = v);
+chips('f-edad', [...new Set(CLASES.map(c => grupoEdad(c.edad)))], v => fEdad = v);
+document.getElementById('f-tarea').onclick = function(){
+  soloTarea = !soloTarea;
+  this.classList.toggle('on', soloTarea);
+  pintar();
+};
+document.getElementById('buscar').oninput = e => { texto = e.target.value; pintar(); };
+
+document.getElementById('n-clases').textContent = CLASES.length;
+document.getElementById('n-rutas').textContent = RUTAS.length;
+document.getElementById('n-tareas').textContent = CLASES.filter(c => c.tarea).length;
+document.getElementById('n-horas').textContent =
+  Math.round(CLASES.reduce((s,c) => s + (parseInt(c.duracion)||0), 0) / 60);
+
+pintarRutas();
+pintar();
+</script>
+</body>
+</html>

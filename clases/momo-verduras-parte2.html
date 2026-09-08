@@ -1,0 +1,969 @@
+<!--META
+titulo: Momo y la huerta · Parte 2
+tema: las verduras, los colores, el verbo comer
+objetivo: Nombra diez verduras con su color y dice lo que come, distinguiendo comer de querer.
+nivel: A1
+edad: 4-7
+duracion: 80
+personaje: Momo
+serie: Momo (2 de 2)
+mecanicas: toca y escucha, canastas, memoria, carrera contra el reloj, cuento con decisiones
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Momo y la huerta · Parte 2 · Las verduras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rojo:#FF4D4D; --amarillo:#FFD23F; --morado:#A55EEA;
+    --naranja:#FF922B; --verde:#51CF66; --azul:#4DABF7;
+    --blanco:#B9C4CF; --cafe:#A9714B;
+    --ink:#2E3D2F; --paper:#FFFFFF;
+    --display:'Baloo 2', system-ui, sans-serif;
+    --body:'Nunito', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    font-family:var(--body); color:var(--ink);
+    background:
+      radial-gradient(1100px 600px at 10% -10%, #FFF2B8 0%, transparent 55%),
+      radial-gradient(900px 600px at 100% 0%, #FFD5B8 0%, transparent 50%),
+      linear-gradient(165deg, #CDF7C4 0%, #A9E7C6 50%, #9FD9F5 100%);
+    min-height:100dvh; display:flex; align-items:center; justify-content:center;
+    padding:16px; overflow-x:hidden;
+  }
+  .app{
+    width:min(980px,100%); background:rgba(255,255,255,.58);
+    border:4px solid #fff; border-radius:36px;
+    box-shadow:0 24px 60px rgba(40,90,60,.28);
+    padding:clamp(16px,3vw,32px); backdrop-filter:blur(6px);
+  }
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; flex-wrap:wrap;}
+  .stars{font-family:var(--display); font-weight:800; font-size:clamp(18px,3vw,26px);
+    background:#fff; border-radius:999px; padding:6px 16px; box-shadow:0 6px 0 #ffd23f66; display:flex; gap:6px; align-items:center;}
+  .stars .num{color:var(--naranja); min-width:22px; text-align:center; transition:transform .2s;}
+  .stars.bump .num{transform:scale(1.5);}
+  .clock{font-family:var(--display); font-weight:800; background:#fff; border-radius:999px;
+    padding:6px 14px; box-shadow:0 6px 0 #00000012; font-size:clamp(15px,2.4vw,20px); color:var(--verde);}
+  .row-right{display:flex; gap:8px;}
+  .iconbtn{border:none; cursor:pointer; font-size:22px; width:48px; height:48px; border-radius:50%;
+    background:#fff; box-shadow:0 5px 0 #00000015; display:grid; place-items:center; transition:transform .1s;}
+  .iconbtn:active{transform:translateY(3px);}
+
+  .momo-wrap{display:flex; align-items:flex-end; gap:14px; margin-bottom:16px;}
+  .momo{font-size:clamp(58px,11vw,100px); line-height:1; cursor:pointer; user-select:none;
+    filter:drop-shadow(0 8px 10px rgba(0,0,0,.15)); animation:breathe 3s ease-in-out infinite;}
+  .momo.talk{animation:wiggle .5s ease-in-out infinite;}
+  .momo.happy{animation:jump .6s ease;}
+  @keyframes breathe{50%{transform:translateY(-6px) scale(1.03);}}
+  @keyframes wiggle{25%{transform:rotate(-6deg);}75%{transform:rotate(6deg);}}
+  @keyframes jump{40%{transform:translateY(-28px) scale(1.15);}}
+  .bubble{position:relative; background:#fff; border-radius:26px; padding:14px 20px; flex:1;
+    font-family:var(--display); font-weight:700; font-size:clamp(18px,3.4vw,30px);
+    box-shadow:0 8px 0 #00000010; min-height:62px; display:flex; align-items:center;}
+  .bubble::before{content:""; position:absolute; left:-14px; bottom:20px; border:12px solid transparent; border-right-color:#fff;}
+
+  .screen{display:none; animation:pop .35s ease;}
+  .screen.active{display:block;}
+  @keyframes pop{from{opacity:0; transform:scale(.96);}}
+  h1{font-family:var(--display); font-weight:800; font-size:clamp(26px,5.6vw,44px); text-align:center; line-height:1.05;}
+  .sub{text-align:center; font-weight:700; font-size:clamp(14px,2.5vw,19px); opacity:.7; margin-top:4px;}
+
+  .bigbtn{font-family:var(--display); font-weight:800; font-size:clamp(17px,3.4vw,26px); color:#fff;
+    border:none; border-radius:24px; cursor:pointer; padding:16px 22px; width:100%;
+    box-shadow:0 8px 0 rgba(0,0,0,.18); transition:transform .08s, box-shadow .08s;}
+  .bigbtn:active{transform:translateY(6px); box-shadow:0 2px 0 rgba(0,0,0,.18);}
+  .bigbtn.green{background:linear-gradient(#69db7c,var(--verde));}
+  .bigbtn.blue{background:linear-gradient(#74c0fc,var(--azul));}
+  .bigbtn.purple{background:linear-gradient(#b489f0,var(--morado));}
+  .bigbtn.orange{background:linear-gradient(#ffb066,var(--naranja));}
+
+  .menu{display:grid; gap:12px; margin-top:20px;}
+  .card{display:flex; align-items:center; gap:14px; text-align:left; border:none; cursor:pointer; width:100%;
+    background:#fff; border-radius:24px; padding:14px 18px; box-shadow:0 8px 0 #00000012; transition:transform .1s;}
+  .card:active{transform:translateY(4px);}
+  .card.done{background:#EAFBEF;}
+  .card .emo{font-size:clamp(36px,7vw,52px);}
+  .card .txt{font-family:var(--display); font-weight:800; font-size:clamp(18px,3.3vw,26px);}
+  .card .txt small{display:block; font-family:var(--body); font-weight:700; font-size:13px; opacity:.6;}
+  .card .go{margin-left:auto; font-size:22px; opacity:.45; font-family:var(--display); font-weight:800;}
+
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px;}
+  @media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr);}}
+  .veg{border:5px solid; border-radius:22px; cursor:pointer; background:#fff; padding:14px 6px 10px;
+    text-align:center; box-shadow:0 8px 0 #00000010; transition:transform .1s;}
+  .veg:active{transform:translateY(5px) scale(.98);}
+  .veg .fe{font-size:clamp(40px,9vw,64px); display:block; line-height:1;}
+  /* --- fotos reales: ocupan lo mismo que el emoji --- */
+  .fig{position:relative; display:inline-grid; place-items:center;
+       width:1.15em; height:1.15em; border-radius:.2em; overflow:hidden; vertical-align:middle;}
+  .fig img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none;}
+  .fig .emo{line-height:1;}
+  .veg .fn{font-family:var(--display); font-weight:800; font-size:clamp(15px,2.8vw,20px); margin-top:4px;}
+  .veg .fc{font-weight:800; font-size:12px; text-transform:uppercase; letter-spacing:1px;}
+  .veg.pick-in{animation:pickpop .5s ease;}
+  @keyframes pickpop{40%{transform:scale(1.12) rotate(-3deg);}}
+
+  .options{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:10px;}
+  @media(max-width:520px){.options{grid-template-columns:repeat(2,1fr);}}
+  .opt{border:5px solid #fff; border-radius:22px; cursor:pointer; background:#fff; padding:14px 6px;
+    text-align:center; box-shadow:0 8px 0 #00000010; transition:transform .1s; font-size:clamp(42px,10vw,70px);}
+  .opt:active{transform:translateY(5px);}
+  .opt.wrong{animation:shake .4s; border-color:#ff8787;}
+  .opt.right{animation:pickpop .5s; border-color:var(--verde);}
+  @keyframes shake{25%{transform:translateX(-8px);}75%{transform:translateX(8px);}}
+
+  /* Conjugación */
+  .conj-sentence{background:#fff; border-radius:24px; padding:20px; margin-top:16px; text-align:center;
+    box-shadow:0 8px 0 #00000010; font-family:var(--display); font-weight:800;
+    font-size:clamp(22px,5vw,38px); line-height:1.3;}
+  .blank{display:inline-block; min-width:110px; border-bottom:5px dotted var(--morado); color:var(--morado);}
+  .word-row{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px;}
+  .word{border:5px solid #fff; background:#fff; border-radius:20px; cursor:pointer; padding:16px 6px;
+    font-family:var(--display); font-weight:800; font-size:clamp(18px,4vw,28px); box-shadow:0 8px 0 #00000010;}
+  .word:active{transform:translateY(4px);}
+  .word.wrong{animation:shake .4s; border-color:#ff8787;}
+  .word.right{border-color:var(--verde); animation:pickpop .5s;}
+
+  /* Sopa */
+  .pot{font-size:clamp(70px,16vw,120px); text-align:center; line-height:1; margin-top:6px; transition:transform .2s;}
+  .pot.bump{transform:scale(1.12) rotate(-3deg);}
+  .pot-list{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; font-size:clamp(24px,5vw,34px); min-height:44px;}
+
+  /* Huerta (canastas) */
+  .tray{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:16px; min-height:86px;
+    padding:10px; background:rgba(255,255,255,.45); border-radius:22px;}
+  .drag-veg{font-size:clamp(36px,8vw,54px); cursor:grab; user-select:none; background:#fff; border-radius:18px;
+    padding:6px 10px; box-shadow:0 6px 0 #00000012; transition:transform .15s, opacity .2s; touch-action:none;}
+  .drag-veg.selected{transform:scale(1.15) translateY(-4px);}
+  .drag-veg.placed{opacity:0; pointer-events:none; transform:scale(.3);}
+  .baskets{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px;}
+  @media(max-width:520px){.baskets{grid-template-columns:repeat(2,1fr);}}
+  .basket{border:5px dashed; border-radius:22px; text-align:center; padding:14px 6px 10px; background:#fff;
+    transition:transform .15s, background .15s; cursor:pointer;}
+  .basket .be{font-size:clamp(32px,7vw,48px); display:block;}
+  .basket .bn{font-family:var(--display); font-weight:800; font-size:clamp(13px,2.4vw,17px); text-transform:capitalize;}
+  .basket.hover{transform:scale(1.06); background:#fffceb;}
+  .basket.wrong-drop{animation:shake .4s;}
+  .basket.right-drop{animation:pickpop .5s;}
+
+  /* Verdura o fruta */
+  .sortbar{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px;}
+  .sortbtn{border:none; border-radius:24px; cursor:pointer; padding:20px; color:#fff;
+    font-family:var(--display); font-weight:800; font-size:clamp(18px,4vw,28px); box-shadow:0 8px 0 rgba(0,0,0,.18);}
+  .sortbtn:active{transform:translateY(5px);}
+  .sortbtn.veggie{background:linear-gradient(#69db7c,var(--verde));}
+  .sortbtn.fruit{background:linear-gradient(#ffb066,var(--naranja));}
+  .bigemo{font-size:clamp(80px,20vw,150px); text-align:center; line-height:1; margin-top:10px;}
+  .bigemo.wrong{animation:shake .4s;}
+  .bigemo.right{animation:pickpop .5s;}
+
+  /* Memoria */
+  .board{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:16px;}
+  .memo{aspect-ratio:1; border-radius:20px; cursor:pointer; position:relative; border:none; background:none; perspective:600px;}
+  .memo .inner{position:absolute; inset:0; transition:transform .4s; transform-style:preserve-3d;}
+  .memo.flip .inner,.memo.done .inner{transform:rotateY(180deg);}
+  .memo .face{position:absolute; inset:0; border-radius:20px; display:grid; place-items:center;
+    backface-visibility:hidden; box-shadow:0 6px 0 #00000012;}
+  .memo .back{background:linear-gradient(135deg,#69db7c,#74c0fc); font-size:30px;}
+  .memo .front{background:#fff; font-size:clamp(30px,7vw,50px); transform:rotateY(180deg);}
+  .memo.done{opacity:.55;}
+
+  /* Cuento */
+  .story-box{background:#fff; border-radius:26px; padding:22px; margin-top:16px; text-align:center; box-shadow:0 8px 0 #00000010;}
+  .story-emo{font-size:clamp(56px,13vw,96px); margin-bottom:8px;}
+  .story-text{font-family:var(--display); font-weight:700; font-size:clamp(17px,3.4vw,25px); line-height:1.35;}
+
+  /* Carrera */
+  .race-bar{display:flex; align-items:center; justify-content:space-between; gap:10px; background:#fff;
+    border-radius:20px; padding:12px 16px; margin-top:14px; font-family:var(--display); font-weight:800;
+    font-size:clamp(15px,2.8vw,21px); box-shadow:0 6px 0 #00000010; flex-wrap:wrap;}
+  .race-timer{color:var(--rojo); font-size:clamp(20px,4vw,28px);}
+  .race-score{color:var(--verde);}
+  .veg.race-out{opacity:0; transform:scale(.3); pointer-events:none;}
+  .veg.race-wrong{animation:shake .3s;}
+
+  /* Diploma */
+  .diploma{background:#fff; border:6px solid var(--verde); border-radius:28px; padding:clamp(18px,5vw,38px);
+    text-align:center; margin-top:8px; box-shadow:0 10px 0 #00000012;}
+  .diploma-ribbon{font-size:clamp(46px,10vw,76px);}
+  .diploma-name{font-family:var(--display); font-weight:800; color:var(--verde);
+    font-size:clamp(24px,6vw,40px); margin:8px 0; border-bottom:3px dotted var(--verde); display:inline-block; padding-bottom:4px;}
+  .diploma-text{font-weight:700; opacity:.75; margin-top:6px; font-size:clamp(13px,2.5vw,17px);}
+  .diploma-stars{font-family:var(--display); font-weight:800; font-size:clamp(18px,4vw,26px); color:var(--naranja); margin-top:12px;}
+  .diploma-veg{font-size:clamp(26px,6vw,42px); margin-top:12px; letter-spacing:6px;}
+
+  /* Plan de clase */
+  .plan{background:#fff; border-radius:24px; padding:18px; margin-top:16px; box-shadow:0 8px 0 #00000010;}
+  .plan li{margin:10px 0 10px 22px; font-weight:700; font-size:15px; line-height:1.4;}
+  .plan b{font-family:var(--display);}
+  .plan h3{font-family:var(--display); font-size:20px; margin-bottom:6px;}
+
+  .footer{margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;}
+  .footer .bigbtn{font-size:clamp(15px,2.8vw,20px); padding:14px; flex:1; min-width:150px;}
+  #confetti{position:fixed; inset:0; pointer-events:none; z-index:50;}
+  .nameinput{width:100%; margin-top:12px; font-family:var(--display); font-weight:700;
+    font-size:clamp(19px,4vw,26px); text-align:center; color:var(--ink); border:4px solid #fff;
+    border-radius:20px; padding:14px; background:#fff; box-shadow:0 6px 0 #00000012; outline:none;}
+  .nameinput:focus{border-color:var(--verde);}
+  .reduced *{animation:none !important;}
+  button:focus-visible,input:focus-visible{outline:4px solid var(--morado); outline-offset:3px;}
+  @media print{ body *{visibility:hidden;} .diploma,.diploma *{visibility:visible;} .diploma{position:absolute; top:0; left:0; width:100%;} }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="app" id="app">
+
+  <div class="topbar">
+    <div class="stars" id="starBox">⭐ <span class="num" id="starNum">0</span></div>
+    <div class="clock" id="clock">⏳ 80:00</div>
+    <div class="row-right">
+      <button class="iconbtn" id="soundBtn" title="Sonido">🔊</button>
+      <button class="iconbtn" id="homeBtn" title="Inicio">🏠</button>
+    </div>
+  </div>
+
+  <div class="momo-wrap">
+    <div class="momo" id="momo">🐵</div>
+    <div class="bubble" id="bubble">¡Volví! Hoy comemos verduras. 🥕</div>
+  </div>
+
+  <!-- INICIO -->
+  <section class="screen active" id="s-inicio">
+    <h1>Momo y la huerta</h1>
+    <p class="sub">Parte 2 · Las verduras, los colores y el verbo <b>comer</b></p>
+    <div id="nameGate">
+      <div class="bubble" style="margin-top:16px;">🐵 ¿Cómo te llamas?</div>
+      <input id="nameInput" class="nameinput" type="text" placeholder="Escribe tu nombre" maxlength="16">
+      <button class="bigbtn green" id="nameGo" style="margin-top:12px;">¡Listo! ➜</button>
+    </div>
+    <div class="menu" id="mainMenu" style="display:none;">
+      <button class="card" data-go="aprender" data-step="1"><span class="emo">🥕</span><span class="txt">1. Aprender verduras<small>Toca, escucha y repite · 10 min</small></span><span class="go">▶</span></button>
+      <button class="card" data-go="come" data-step="2"><span class="emo">🍽️</span><span class="txt">2. Momo come…<small>Escucha y dale su verdura · 10 min</small></span><span class="go">▶</span></button>
+      <button class="card" data-go="conjugar" data-step="3"><span class="emo">🗣️</span><span class="txt">3. Yo como, tú comes<small>Completa la frase · 10 min</small></span><span class="go">▶</span></button>
+      <button class="card" data-go="sopa" data-step="4"><span class="emo">🍲</span><span class="txt">4. La sopa de Momo<small>Sigue la receta hablada · 10 min</small></span><span class="go">▶</span></button>
+      <button class="card" data-go="huerta" data-step="5"><span class="emo">🧺</span><span class="txt">5. Canastas de colores<small>Cada verdura a su color · 10 min</small></span><span class="go">▶</span></button>
+      <button class="card" data-go="clasificar" data-step="6"><span class="emo">🤔</span><span class="txt">6. ¿Verdura o fruta?<small>Repasa la Parte 1 · 8 min</small></span><span class="go">▶</span></button>
+      <button class="card" data-go="cuento" data-step="7"><span class="emo">📖</span><span class="txt">7. El cuento de Momo<small>Tú decides qué pasa · 10 min</small></span><span class="go">▶</span></button>
+      <button class="card" data-go="carrera" data-step="8"><span class="emo">⏱️</span><span class="txt">8. Carrera de colores<small>¡Rápido, contra el reloj! · 7 min</small></span><span class="go">▶</span></button>
+      <button class="card" data-go="memoria" data-step="9"><span class="emo">🃏</span><span class="txt">9. Juego de memoria<small>Encuentra las parejas · 5 min</small></span><span class="go">▶</span></button>
+      <button class="card" data-go="diploma"><span class="emo">🏅</span><span class="txt">Mi diploma<small>Al terminar la clase</small></span><span class="go">▶</span></button>
+      <button class="card" data-go="plan"><span class="emo">👩‍🏫</span><span class="txt">Plan de clase (80 min)<small>Para el adulto que acompaña</small></span><span class="go">▶</span></button>
+    </div>
+  </section>
+
+  <!-- 1 APRENDER -->
+  <section class="screen" id="s-aprender">
+    <h1>Toca una verdura</h1>
+    <p class="sub">Escucha su nombre, su color y repite en voz alta</p>
+    <div class="grid" id="learnGrid"></div>
+    <div class="footer">
+      <button class="bigbtn purple" data-go="come">Siguiente ➜ Momo come…</button>
+      <button class="bigbtn blue" data-go="inicio">🏠 Menú</button>
+    </div>
+  </section>
+
+  <!-- 2 MOMO COME -->
+  <section class="screen" id="s-come">
+    <h1>¿Qué come Momo?</h1>
+    <p class="sub">Escucha la frase y toca la verdura correcta</p>
+    <div class="options" id="comeOpts"></div>
+    <button class="bigbtn blue" id="repeatBtn" style="margin-top:14px;">🔁 Repetir</button>
+    <div class="footer">
+      <button class="bigbtn purple" data-go="conjugar">Siguiente ➜ Yo como</button>
+      <button class="bigbtn blue" data-go="inicio">🏠 Menú</button>
+    </div>
+  </section>
+
+  <!-- 3 CONJUGAR -->
+  <section class="screen" id="s-conjugar">
+    <h1>Yo como, tú comes</h1>
+    <p class="sub">Elige la palabra que falta</p>
+    <div class="conj-sentence" id="conjSentence"></div>
+    <div class="word-row" id="conjWords"></div>
+    <button class="bigbtn blue" id="conjRepeat" style="margin-top:14px;">🔁 Escuchar otra vez</button>
+    <div class="footer">
+      <button class="bigbtn orange" data-go="sopa">Siguiente ➜ La sopa</button>
+      <button class="bigbtn blue" data-go="inicio">🏠 Menú</button>
+    </div>
+  </section>
+
+  <!-- 4 SOPA -->
+  <section class="screen" id="s-sopa">
+    <h1>La sopa de Momo</h1>
+    <p class="sub">Momo dice qué come. Ponlo en la olla.</p>
+    <div class="pot" id="pot">🍲</div>
+    <div class="pot-list" id="potList"></div>
+    <div class="grid" id="sopaGrid"></div>
+    <div class="footer">
+      <button class="bigbtn green" id="sopaAgain">🔄 Otra sopa</button>
+      <button class="bigbtn purple" data-go="huerta">Siguiente ➜ Canastas</button>
+      <button class="bigbtn blue" data-go="inicio">🏠 Menú</button>
+    </div>
+  </section>
+
+  <!-- 5 HUERTA -->
+  <section class="screen" id="s-huerta">
+    <h1>Canastas de colores</h1>
+    <p class="sub">Toca la verdura y después su canasta</p>
+    <div class="tray" id="vegTray"></div>
+    <div class="baskets" id="baskets"></div>
+    <div class="footer">
+      <button class="bigbtn green" id="basketAgain">🔄 Otra vez</button>
+      <button class="bigbtn purple" data-go="clasificar">Siguiente ➜ ¿Verdura o fruta?</button>
+      <button class="bigbtn blue" data-go="inicio">🏠 Menú</button>
+    </div>
+  </section>
+
+  <!-- 6 CLASIFICAR -->
+  <section class="screen" id="s-clasificar">
+    <h1>¿Verdura o fruta?</h1>
+    <p class="sub">Mira, di el nombre y elige</p>
+    <div class="bigemo" id="sortEmo">🥕</div>
+    <div class="conj-sentence" id="sortName" style="font-size:clamp(18px,4vw,28px);">…</div>
+    <div class="sortbar">
+      <button class="sortbtn veggie" data-kind="verdura">🥦 Verdura</button>
+      <button class="sortbtn fruit" data-kind="fruta">🍎 Fruta</button>
+    </div>
+    <div class="footer">
+      <button class="bigbtn purple" data-go="cuento">Siguiente ➜ El cuento</button>
+      <button class="bigbtn blue" data-go="inicio">🏠 Menú</button>
+    </div>
+  </section>
+
+  <!-- 7 CUENTO -->
+  <section class="screen" id="s-cuento">
+    <h1>El cuento de Momo</h1>
+    <p class="sub">Escucha y elige qué pasa</p>
+    <div class="story-box">
+      <div class="story-emo" id="storyEmo">📖</div>
+      <p class="story-text" id="storyText"></p>
+    </div>
+    <div class="options" id="storyOpts"></div>
+    <div class="footer">
+      <button class="bigbtn purple" data-go="carrera">Siguiente ➜ La carrera</button>
+      <button class="bigbtn blue" data-go="inicio">🏠 Menú</button>
+    </div>
+  </section>
+
+  <!-- 8 CARRERA -->
+  <section class="screen" id="s-carrera">
+    <h1>Carrera de colores</h1>
+    <p class="sub">Toca solo las verduras del color que pide Momo</p>
+    <div class="race-bar">
+      <div id="raceTarget">🎯 verde</div>
+      <div class="race-timer" id="raceTimer">40</div>
+      <div class="race-score">🍀 <span id="raceScore">0</span></div>
+    </div>
+    <div class="grid" id="raceGrid"></div>
+    <div class="footer">
+      <button class="bigbtn green" id="raceStartBtn">▶ ¡Empezar!</button>
+      <button class="bigbtn purple" data-go="memoria">Siguiente ➜ Memoria</button>
+      <button class="bigbtn blue" data-go="inicio">🏠 Menú</button>
+    </div>
+  </section>
+
+  <!-- 9 MEMORIA -->
+  <section class="screen" id="s-memoria">
+    <h1>Encuentra las parejas</h1>
+    <p class="sub">Toca dos verduras iguales y di su nombre</p>
+    <div class="board" id="board"></div>
+    <div class="footer">
+      <button class="bigbtn green" id="againBtn">🔄 Otra vez</button>
+      <button class="bigbtn orange" data-go="diploma">🏅 Mi diploma</button>
+      <button class="bigbtn blue" data-go="inicio">🏠 Menú</button>
+    </div>
+  </section>
+
+  <!-- DIPLOMA -->
+  <section class="screen" id="s-diploma">
+    <div class="diploma">
+      <div class="diploma-ribbon">🏅</div>
+      <h1>¡Diploma de la huerta!</h1>
+      <p class="diploma-name" id="diplomaName">Nombre</p>
+      <p class="diploma-text">aprendió las verduras, los colores<br>y el verbo <b>comer</b> con Momo el mono</p>
+      <p class="diploma-stars">⭐ <span id="diplomaStars">0</span> estrellas ganadas</p>
+      <p class="diploma-stars" style="color:var(--verde);">🎯 <span id="diplomaGames">0</span> de 9 juegos completos</p>
+      <div class="diploma-veg" id="diplomaVeg"></div>
+    </div>
+    <div class="footer">
+      <button class="bigbtn orange" id="printBtn">🖨️ Imprimir diploma</button>
+      <button class="bigbtn blue" data-go="inicio">🏠 Menú</button>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section class="screen" id="s-plan">
+    <h1>Plan de clase · 80 minutos</h1>
+    <p class="sub">Guía para el adulto. El niño solo necesita el menú.</p>
+    <div class="plan">
+      <h3>Objetivo</h3>
+      <p style="font-weight:700; font-size:15px;">Nombrar 10 verduras, describirlas con su color y usar el verbo <b>comer</b>: yo como, tú comes, él/ella come.</p>
+      <h3 style="margin-top:14px;">Ritmo sugerido</h3>
+      <ol>
+        <li><b>0–10 min · Aprender verduras.</b> El niño toca cada verdura y repite en voz alta: “la zanahoria naranja”.</li>
+        <li><b>10–20 min · Momo come.</b> Escucha la frase completa y señala. Pídele que repita la frase antes de tocar.</li>
+        <li><b>20–30 min · Yo como, tú comes.</b> Después de cada acierto, hazle la pregunta real: “¿Y tú qué comes?”.</li>
+        <li><b>30–40 min · La sopa.</b> Pausa activa: que diga cada ingrediente mientras lo echa a la olla.</li>
+        <li><b>40–50 min · Canastas de colores.</b> Refuerzo de color + concordancia (roja / verde / morada).</li>
+        <li><b>50–58 min · ¿Verdura o fruta?</b> Repaso de la Parte 1.</li>
+        <li><b>58–68 min · El cuento.</b> Deténganse en cada decisión y pregúntenle por qué eligió eso.</li>
+        <li><b>68–75 min · Carrera de colores.</b> De pie, en voz alta, con energía.</li>
+        <li><b>75–80 min · Memoria y diploma.</b> Cierre tranquilo, imprimir el diploma.</li>
+      </ol>
+      <h3 style="margin-top:14px;">Sin pantalla, si hace falta</h3>
+      <ul>
+        <li>Trae verduras reales y repite “yo como…”.</li>
+        <li>Dibujen una canasta por color y peguen recortes.</li>
+      </ul>
+    </div>
+    <div class="footer">
+      <button class="bigbtn blue" data-go="inicio">🏠 Menú</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ---------- Datos ---------- */
+/* ============================================================
+   TUS FOTOS  ·  no hace falta tocar nada mas
+   Mete imagenes en   fotos/momo-verduras-parte2/   con estos nombres:
+   zanahoria.jpg brocoli.jpg tomate.jpg maiz.jpg berenjena.jpg
+   lechuga.jpg pimiento.jpg cebolla.jpg papa.jpg chile.jpg
+   Si una no esta, sale el emoji. Nada se rompe.
+   ============================================================ */
+const CARPETA = "fotos/momo-verduras-parte2/";
+function fig(k, emo){
+  return '<span class="fig"><span class="emo">'+emo+'</span>'+
+         '<img src="'+CARPETA+k+'.jpg" alt="" draggable="false" onerror="this.remove()"></span>';
+}
+
+const VEG = [
+  {k:'zanahoria', emo:'🥕', name:'zanahoria', art:'la', color:'naranja',  adj:'naranja',  hex:'var(--naranja)'},
+  {k:'brocoli', emo:'🥦', name:'brócoli',   art:'el', color:'verde',    adj:'verde',    hex:'var(--verde)'},
+  {k:'tomate', emo:'🍅', name:'tomate',    art:'el', color:'rojo',     adj:'rojo',     hex:'var(--rojo)'},
+  {k:'maiz', emo:'🌽', name:'maíz',      art:'el', color:'amarillo', adj:'amarillo', hex:'var(--amarillo)'},
+  {k:'berenjena', emo:'🍆', name:'berenjena', art:'la', color:'morado',   adj:'morada',   hex:'var(--morado)'},
+  {k:'lechuga', emo:'🥬', name:'lechuga',   art:'la', color:'verde',    adj:'verde',    hex:'var(--verde)'},
+  {k:'pimiento', emo:'🫑', name:'pimiento',  art:'el', color:'verde',    adj:'verde',    hex:'var(--verde)'},
+  {k:'cebolla', emo:'🧅', name:'cebolla',   art:'la', color:'blanco',   adj:'blanca',   hex:'var(--blanco)'},
+  {k:'papa', emo:'🥔', name:'papa',      art:'la', color:'cafe',     adj:'café',     hex:'var(--cafe)'},
+  {k:'chile', emo:'🌶️', name:'chile',     art:'el', color:'rojo',     adj:'rojo',     hex:'var(--rojo)'},
+];
+const COLOR_LABEL = {naranja:'naranja', verde:'verde', rojo:'rojo', amarillo:'amarillo', morado:'morado', blanco:'blanco', cafe:'café'};
+const FRUTAS = ['🍎','🍌','🍇','🍊','🥝','🍓','🍋','🍉'];
+const FRUTA_NOMBRE = {'🍎':'la manzana','🍌':'el plátano','🍇':'las uvas','🍊':'la naranja','🥝':'el kiwi','🍓':'la fresa','🍋':'el limón','🍉':'la sandía'};
+
+/* ---------- Estado ---------- */
+let stars=0, childName='', soundOn=true;
+const doneGames = new Set();
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduced) document.body.classList.add('reduced');
+
+/* ---------- Voz ---------- */
+let ves=null;
+function pickVoice(){
+  const vs=speechSynthesis.getVoices();
+  ves = vs.find(v=>/es-MX|es-419|es-US/.test(v.lang)) || vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith('es')) || null;
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(text, rate=0.88){
+  if(!soundOn || !('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='es-ES'; u.rate=rate; u.pitch=1.15; if(ves) u.voice=ves;
+  talk(true); u.onend=()=>talk(false);
+  speechSynthesis.speak(u);
+}
+
+/* ---------- Sonido ---------- */
+let ac=null;
+function beep(freqs,dur=0.14){
+  if(!soundOn) return;
+  try{
+    ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+    let t=ac.currentTime;
+    freqs.forEach(f=>{
+      const o=ac.createOscillator(), g=ac.createGain();
+      o.type='triangle'; o.frequency.value=f; o.connect(g); g.connect(ac.destination);
+      g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.25,t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      o.start(t); o.stop(t+dur); t+=dur*0.9;
+    });
+  }catch(e){}
+}
+const goodSound=()=>beep([523,659,784,1047]);
+const tada=()=>beep([523,659,784,1047,784,1047],0.12);
+const softSound=()=>beep([300,240],0.18);
+
+/* ---------- Momo ---------- */
+const momo=document.getElementById('momo'), bubble=document.getElementById('bubble');
+function talk(on){ momo.classList.toggle('talk', on && !reduced); }
+function momoHappy(){ momo.classList.remove('happy'); void momo.offsetWidth; momo.classList.add('happy'); }
+function setBubble(t){ bubble.textContent=t; }
+momo.addEventListener('click',()=>{ momoHappy(); say('¡Hola! Yo soy Momo y yo como verduras.'); });
+
+/* ---------- Estrellas ---------- */
+function addStar(n=1){
+  stars+=n;
+  const box=document.getElementById('starBox');
+  document.getElementById('starNum').textContent=stars;
+  box.classList.remove('bump'); void box.offsetWidth; box.classList.add('bump');
+}
+function markDone(step){
+  if(!step || doneGames.has(step)) return;
+  doneGames.add(step);
+  const c=document.querySelector(`.card[data-step="${step}"]`);
+  if(c){ c.classList.add('done'); c.querySelector('.go').textContent='✅'; }
+}
+
+/* ---------- Reloj de clase (80 min) ---------- */
+let secs=80*60;
+setInterval(()=>{
+  if(secs<=0) return;
+  secs--;
+  const m=String(Math.floor(secs/60)).padStart(2,'0'), s=String(secs%60).padStart(2,'0');
+  document.getElementById('clock').textContent=`⏳ ${m}:${s}`;
+  if(secs===0){ document.getElementById('clock').textContent='🎉 ¡Fin!'; }
+},1000);
+
+/* ---------- Navegación ---------- */
+function go(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s-'+name).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='inicio'){ const g = childName?`¿Qué quieres hacer, ${childName}?`:'¿Qué quieres hacer?'; setBubble(g+' 😊'); say(g); }
+  if(name==='aprender'){ buildLearn(); setBubble('Toca una verdura 🥦'); say('Toca una verdura y repite conmigo.'); }
+  if(name==='come'){ startCome(); }
+  if(name==='conjugar'){ startConj(); }
+  if(name==='sopa'){ startSopa(); }
+  if(name==='huerta'){ buildBaskets(); setBubble('¡Cada verdura a su color! 🧺'); say('Lleva cada verdura a su canasta de color.'); }
+  if(name==='clasificar'){ nextSort(); }
+  if(name==='cuento'){ renderStory(0); }
+  if(name==='carrera'){ setupRace(); }
+  if(name==='memoria'){ buildBoard(); setBubble('¡Encuentra las parejas! 🃏'); say('Encuentra las parejas.'); }
+  if(name==='diploma'){ showDiploma(); }
+  if(name==='plan'){ setBubble('Esta pantalla es para el adulto 👩‍🏫'); }
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+document.getElementById('homeBtn').addEventListener('click',()=>go('inicio'));
+document.getElementById('soundBtn').addEventListener('click',e=>{
+  soundOn=!soundOn; e.currentTarget.textContent=soundOn?'🔊':'🔇';
+  if(!soundOn && 'speechSynthesis' in window) speechSynthesis.cancel();
+});
+document.getElementById('nameGo').addEventListener('click',submitName);
+document.getElementById('nameInput').addEventListener('keydown',e=>{ if(e.key==='Enter') submitName(); });
+function submitName(){
+  childName = document.getElementById('nameInput').value.trim() || 'Amigo';
+  document.getElementById('nameGate').style.display='none';
+  document.getElementById('mainMenu').style.display='grid';
+  momoHappy(); setBubble(`¡Hola otra vez, ${childName}! 🥕`);
+  say(`Hola otra vez, ${childName}. Hoy yo como verduras. ¿Y tú?`);
+}
+
+/* ---------- 1. APRENDER ---------- */
+function buildLearn(){
+  const g=document.getElementById('learnGrid');
+  if(g.childElementCount) return;
+  VEG.forEach(v=>{
+    const b=document.createElement('button');
+    b.className='veg'; b.style.borderColor=v.hex; b.style.color=v.hex;
+    b.innerHTML=`<span class="fe">${fig(v.k,v.emo)}</span><span class="fn" style="color:var(--ink)">${cap(v.name)}</span><span class="fc">${COLOR_LABEL[v.color]}</span>`;
+    b.addEventListener('click',()=>{
+      b.classList.remove('pick-in'); void b.offsetWidth; b.classList.add('pick-in');
+      goodSound(); markDone('1');
+      setBubble(`${v.emo} Yo como ${v.art} ${v.name} ${v.adj}.`);
+      say(`${v.art} ${v.name}. ${cap(v.adj)}. Yo como ${v.art} ${v.name}.`);
+    });
+    g.appendChild(b);
+  });
+}
+
+/* ---------- 2. MOMO COME ---------- */
+let target=null, comeRound=0;
+function startCome(){ comeRound=0; nextCome(); }
+function nextCome(){
+  const opts=document.getElementById('comeOpts'); opts.innerHTML=''; comeRound++;
+  const choices=shuffle([...VEG]).slice(0,4);
+  target=choices[Math.floor(Math.random()*4)];
+  const frase=`Yo como ${target.art} ${target.name} ${target.adj}.`;
+  setBubble('🍽️ '+frase); say(frase);
+  choices.forEach(v=>{
+    const b=document.createElement('button');
+    b.className='opt'; b.innerHTML=fig(v.k,v.emo); b.setAttribute('aria-label',v.name);
+    b.addEventListener('click',()=>chooseCome(v,b));
+    opts.appendChild(b);
+  });
+}
+function chooseCome(v,b){
+  if(v.name===target.name){
+    b.classList.add('right'); goodSound(); momoHappy(); addStar(); confetti(); markDone('2');
+    setBubble('¡Muy bien! 🎉 ¡Gracias!'); say('¡Muy bien! Gracias. ¿Y tú qué comes?');
+    setTimeout(()=>{
+      if(comeRound>=8){ setBubble('¡Terminaste! 🌟'); say('¡Terminaste! Eres increíble.'); tada(); confetti(true); }
+      else nextCome();
+    },1500);
+  }else{
+    b.classList.add('wrong'); softSound();
+    setBubble(`Casi… Momo come ${target.emo}`);
+    say(`Casi. Yo como ${target.art} ${target.name} ${target.adj}.`);
+    setTimeout(()=>b.classList.remove('wrong'),400);
+  }
+}
+document.getElementById('repeatBtn').addEventListener('click',()=>{ if(target) say(`Yo como ${target.art} ${target.name} ${target.adj}.`); });
+
+/* ---------- 3. CONJUGAR ---------- */
+const CONJ=[
+  {sujeto:'Yo', forma:'como'},
+  {sujeto:'Tú', forma:'comes'},
+  {sujeto:'Momo', forma:'come'},
+  {sujeto:'Ella', forma:'come'},
+];
+let conjItem=null, conjVeg=null, conjRound=0;
+function startConj(){ conjRound=0; nextConj(); }
+function nextConj(){
+  conjRound++;
+  conjItem = CONJ[Math.floor(Math.random()*CONJ.length)];
+  conjVeg  = VEG[Math.floor(Math.random()*VEG.length)];
+  document.getElementById('conjSentence').innerHTML =
+    `${conjItem.sujeto} <span class="blank" id="blankSpot">____</span> ${conjVeg.art} ${conjVeg.name} ${conjVeg.adj} ${conjVeg.emo}`;
+  setBubble('¿Qué palabra falta? 🗣️');
+  sayConj();
+  const words=shuffle(['como','comes','come']);
+  const row=document.getElementById('conjWords'); row.innerHTML='';
+  words.forEach(w=>{
+    const b=document.createElement('button');
+    b.className='word'; b.textContent=w;
+    b.addEventListener('click',()=>{
+      if(w===conjItem.forma){
+        b.classList.add('right'); goodSound(); addStar(); momoHappy(); markDone('3');
+        document.getElementById('blankSpot').textContent=w;
+        const full=`${conjItem.sujeto} ${w} ${conjVeg.art} ${conjVeg.name} ${conjVeg.adj}.`;
+        setBubble('¡Perfecto! '+full); say(full+' ¡Muy bien!');
+        confetti();
+        setTimeout(()=>{ if(conjRound>=8){ setBubble('¡Ya sabes conjugar comer! 🏆'); say('Ya sabes conjugar el verbo comer. Yo como, tú comes, él come.'); tada(); confetti(true);} else nextConj(); },1800);
+      }else{
+        b.classList.add('wrong'); softSound();
+        say(`Con ${conjItem.sujeto.toLowerCase()==='yo'?'yo':conjItem.sujeto}, no decimos ${w}. Escucha otra vez.`);
+        setTimeout(()=>b.classList.remove('wrong'),400);
+      }
+    });
+    row.appendChild(b);
+  });
+}
+function sayConj(){ if(conjItem) say(`${conjItem.sujeto}... ¿qué? ... ${conjVeg.art} ${conjVeg.name} ${conjVeg.adj}.`); }
+document.getElementById('conjRepeat').addEventListener('click', sayConj);
+
+/* ---------- 4. SOPA ---------- */
+let sopaRecipe=[], sopaIndex=0;
+function startSopa(){
+  sopaRecipe = shuffle([...VEG]).slice(0,5);
+  sopaIndex=0;
+  document.getElementById('potList').textContent='';
+  const g=document.getElementById('sopaGrid'); g.innerHTML='';
+  shuffle([...VEG]).forEach(v=>{
+    const b=document.createElement('button');
+    b.className='veg'; b.style.borderColor=v.hex; b.style.color=v.hex;
+    b.innerHTML=`<span class="fe">${fig(v.k,v.emo)}</span><span class="fn" style="color:var(--ink)">${cap(v.name)}</span>`;
+    b.addEventListener('click',()=>sopaTap(v,b));
+    g.appendChild(b);
+  });
+  askSopa();
+}
+function askSopa(){
+  const v=sopaRecipe[sopaIndex];
+  const frase=`Para mi sopa, yo como ${v.art} ${v.name} ${v.adj}.`;
+  setBubble('🍲 '+frase); say(frase);
+}
+function sopaTap(v,b){
+  const want=sopaRecipe[sopaIndex];
+  if(v.name===want.name){
+    goodSound(); addStar(); markDone('4');
+    document.getElementById('potList').textContent += v.emo+' ';
+    const pot=document.getElementById('pot');
+    pot.classList.remove('bump'); void pot.offsetWidth; pot.classList.add('bump');
+    b.classList.remove('pick-in'); void b.offsetWidth; b.classList.add('pick-in');
+    sopaIndex++;
+    if(sopaIndex>=sopaRecipe.length){
+      momoHappy(); tada(); confetti(true);
+      setBubble('¡La sopa está lista! 🍲🎉'); say('¡La sopa está lista! Gracias. Ahora tú comes la sopa.');
+    }else setTimeout(askSopa,900);
+  }else{
+    softSound(); b.classList.add('race-wrong');
+    setTimeout(()=>b.classList.remove('race-wrong'),300);
+    setBubble(`Esa no… yo como ${want.emo}`); say(`Esa no. Yo como ${want.art} ${want.name} ${want.adj}.`);
+  }
+}
+document.getElementById('sopaAgain').addEventListener('click', startSopa);
+
+/* ---------- 5. CANASTAS ---------- */
+let selectedVeg=null, placed=0, totalPlace=6;
+function buildBaskets(){
+  const tray=document.getElementById('vegTray'), baskets=document.getElementById('baskets');
+  tray.innerHTML=''; baskets.innerHTML=''; selectedVeg=null; placed=0;
+  const set=shuffle([...VEG]).slice(0,totalPlace);
+  const colors=[...new Set(set.map(v=>v.color))];
+  shuffle([...set]).forEach(v=>{
+    const el=document.createElement('div');
+    el.className='drag-veg'; el.innerHTML=fig(v.k,v.emo); el.dataset.name=v.name; el.dataset.color=v.color;
+    el.draggable=true; el.setAttribute('role','button'); el.tabIndex=0;
+    el.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',v.name));
+    const choose=()=>{
+      if(el.classList.contains('placed')) return;
+      document.querySelectorAll('.drag-veg').forEach(d=>d.classList.remove('selected'));
+      if(selectedVeg===v){ selectedVeg=null; return; }
+      selectedVeg=v; el.classList.add('selected'); say(`${v.art} ${v.name} ${v.adj}`);
+    };
+    el.addEventListener('click',choose);
+    el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' ') {e.preventDefault(); choose();} });
+    tray.appendChild(el);
+  });
+  colors.forEach(c=>{
+    const b=document.createElement('div');
+    b.className='basket'; b.style.borderColor=`var(--${c})`; b.dataset.color=c;
+    b.setAttribute('role','button'); b.tabIndex=0;
+    b.innerHTML=`<span class="be">🧺</span><span class="bn" style="color:var(--${c})">${COLOR_LABEL[c]}</span>`;
+    b.addEventListener('dragover',e=>{ e.preventDefault(); b.classList.add('hover'); });
+    b.addEventListener('dragleave',()=>b.classList.remove('hover'));
+    b.addEventListener('drop',e=>{
+      e.preventDefault(); b.classList.remove('hover');
+      const n=e.dataTransfer.getData('text/plain');
+      const el=[...document.querySelectorAll('.drag-veg')].find(d=>d.dataset.name===n && !d.classList.contains('placed'));
+      if(el) tryPlace(el,b);
+    });
+    const drop=()=>{
+      if(!selectedVeg) return;
+      const el=[...document.querySelectorAll('.drag-veg')].find(d=>d.dataset.name===selectedVeg.name && !d.classList.contains('placed'));
+      if(el) tryPlace(el,b);
+    };
+    b.addEventListener('click',drop);
+    b.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault(); drop();} });
+    baskets.appendChild(b);
+  });
+}
+function tryPlace(el,basket){
+  const v=VEG.find(x=>x.name===el.dataset.name);
+  if(el.dataset.color===basket.dataset.color){
+    basket.classList.remove('right-drop'); void basket.offsetWidth; basket.classList.add('right-drop');
+    el.classList.add('placed'); goodSound(); addStar(); placed++; markDone('5');
+    setBubble(`¡Sí! ${cap(v.art)} ${v.name} es ${v.adj} 🎉`); say(`Sí. ${v.art} ${v.name} es ${v.adj}.`);
+    selectedVeg=null;
+    if(placed>=totalPlace) setTimeout(()=>{ momoHappy(); setBubble('¡Todas en su canasta! 🏆'); say('Todas las verduras en su canasta. ¡Muy bien!'); tada(); confetti(true); },500);
+  }else{
+    basket.classList.remove('wrong-drop'); void basket.offsetWidth; basket.classList.add('wrong-drop');
+    softSound();
+    setBubble(`Esa no es la canasta ${COLOR_LABEL[basket.dataset.color]}…`);
+    say('Esa no es. Inténtalo otra vez.');
+    document.querySelectorAll('.drag-veg').forEach(d=>d.classList.remove('selected'));
+    selectedVeg=null;
+  }
+}
+document.getElementById('basketAgain').addEventListener('click', buildBaskets);
+
+/* ---------- 6. VERDURA O FRUTA ---------- */
+let sortItem=null;
+function nextSort(){
+  const isVeg = Math.random()<0.5;
+  if(isVeg){ const v=VEG[Math.floor(Math.random()*VEG.length)]; sortItem={emo:v.emo, nombre:`${v.art} ${v.name}`, kind:'verdura'}; }
+  else{ const f=FRUTAS[Math.floor(Math.random()*FRUTAS.length)]; sortItem={emo:f, nombre:FRUTA_NOMBRE[f], kind:'fruta'}; }
+  document.getElementById('sortEmo').textContent=sortItem.emo;
+  document.getElementById('sortName').textContent=cap(sortItem.nombre);
+  setBubble('¿Es verdura o fruta? 🤔');
+  say(`${sortItem.nombre}. ¿Es una verdura o una fruta?`);
+}
+document.querySelectorAll('.sortbtn').forEach(b=>b.addEventListener('click',()=>{
+  const emo=document.getElementById('sortEmo');
+  if(b.dataset.kind===sortItem.kind){
+    emo.classList.remove('right'); void emo.offsetWidth; emo.classList.add('right');
+    goodSound(); addStar(); momoHappy(); markDone('6');
+    setBubble(`¡Sí! ${cap(sortItem.nombre)} es una ${sortItem.kind} ✅`);
+    say(`Sí. ${sortItem.nombre} es una ${sortItem.kind}. Yo como ${sortItem.nombre}.`);
+    setTimeout(nextSort,1900);
+  }else{
+    emo.classList.remove('wrong'); void emo.offsetWidth; emo.classList.add('wrong');
+    softSound(); setBubble('Mmm… escucha otra vez 🤔');
+    say(`No. ${sortItem.nombre} no es una ${b.dataset.kind}.`);
+  }
+}));
+
+/* ---------- 7. CUENTO ---------- */
+const STORY=[
+  {emo:'🐵🌱', text:()=>`Hola ${childName||'amigo'}. Hoy sembré una huerta detrás de mi casa. ¿Qué verdura quieres que crezca primero?`,
+   opts:[{label:'🥕 Zanahoria', next:1, say:'Yo como la zanahoria naranja.'},
+         {label:'🍅 Tomate', next:1, say:'Yo como el tomate rojo.'},
+         {label:'🥦 Brócoli', next:1, say:'Yo como el brócoli verde.'}]},
+  {emo:'🌧️🥕', text:()=>`¡Creció! Pero llegó la lluvia y la huerta tiene mucha agua. ¿Qué hacemos?`,
+   opts:[{label:'☂️ Poner una sombrilla', next:2, say:'Ponemos una sombrilla grande.'},
+         {label:'🧺 Recoger las verduras', next:2, say:'Recogemos las verduras en la canasta.'}]},
+  {emo:'🐰🥬', text:()=>`Un conejito llegó y me dice: “yo como lechuga, ¿me das un poco?”. ¿Qué le digo?`,
+   opts:[{label:'🙋 “Sí, tú comes conmigo”', next:3, say:'Sí. Tú comes conmigo, conejito.'},
+         {label:'🙅 “No, es toda mía”', next:3, say:'No, es toda mía.'}]},
+  {emo:'🍲🐵🐰', text:()=>`Hicimos una sopa de verduras. Yo como, tú comes, el conejito come. ¡Todos comemos juntos! FIN. Gracias, ${childName||'amigo'} 🎉`,
+   opts:[{label:'🔁 Otra vez', next:0, say:''},{label:'🏠 Menú', next:-1, say:''}]}
+];
+function renderStory(i){
+  if(i<0){ go('inicio'); return; }
+  const s=STORY[i];
+  document.getElementById('storyEmo').textContent=s.emo;
+  const txt=s.text();
+  document.getElementById('storyText').textContent=txt;
+  say(txt);
+  const opts=document.getElementById('storyOpts'); opts.innerHTML='';
+  s.opts.forEach(o=>{
+    const b=document.createElement('button');
+    b.className='opt'; b.style.fontSize='clamp(15px,3vw,20px)'; b.style.padding='16px 10px';
+    b.style.fontFamily='var(--display)'; b.style.fontWeight='800';
+    b.textContent=o.label;
+    b.addEventListener('click',()=>{
+      if(o.say) say(o.say);
+      goodSound();
+      if(i===STORY.length-1){ addStar(); confetti(); markDone('7'); }
+      setTimeout(()=>renderStory(o.next), o.say?1400:0);
+    });
+    opts.appendChild(b);
+  });
+}
+
+/* ---------- 8. CARRERA ---------- */
+const RACE_COLORS=['verde','rojo','naranja','amarillo','morado'];
+let raceTimer=null, raceTime=40, raceScore=0, raceColor='verde', raceActive=false;
+function setupRace(){
+  raceActive=false; raceScore=0; raceTime=40; clearInterval(raceTimer);
+  document.getElementById('raceScore').textContent=0;
+  document.getElementById('raceTimer').textContent=40;
+  document.getElementById('raceStartBtn').style.display='block';
+  pickRaceColor(); buildRaceGrid();
+  setBubble('¡Prepárate! ⏱️'); say('Prepárate para la carrera de colores.');
+}
+function pickRaceColor(){
+  raceColor=RACE_COLORS[Math.floor(Math.random()*RACE_COLORS.length)];
+  document.getElementById('raceTarget').textContent=`🎯 ${COLOR_LABEL[raceColor]}`;
+}
+function buildRaceGrid(){
+  const g=document.getElementById('raceGrid'); g.innerHTML='';
+  shuffle([...VEG,...VEG]).slice(0,9).forEach(v=>g.appendChild(makeRaceCell(v)));
+}
+function makeRaceCell(v){
+  const b=document.createElement('button');
+  b.className='veg'; b.style.borderColor=v.hex; b.style.color=v.hex;
+  b.innerHTML=`<span class="fe">${fig(v.k,v.emo)}</span><span class="fn" style="color:var(--ink)">${cap(v.name)}</span>`;
+  b.addEventListener('click',()=>raceTap(v,b));
+  return b;
+}
+document.getElementById('raceStartBtn').addEventListener('click',()=>{
+  raceActive=true; raceScore=0; raceTime=40;
+  document.getElementById('raceStartBtn').style.display='none';
+  document.getElementById('raceScore').textContent=0;
+  say(`Toca las verduras de color ${COLOR_LABEL[raceColor]}. ¡Ya!`);
+  clearInterval(raceTimer);
+  raceTimer=setInterval(()=>{
+    raceTime--; document.getElementById('raceTimer').textContent=raceTime;
+    if(raceTime<=0) endRace();
+  },1000);
+});
+function raceTap(v,b){
+  if(!raceActive) return;
+  if(v.color===raceColor){
+    goodSound(); raceScore++; addStar(); markDone('8');
+    document.getElementById('raceScore').textContent=raceScore;
+    b.classList.add('race-out');
+    setTimeout(()=>{ const nv=VEG[Math.floor(Math.random()*VEG.length)]; b.replaceWith(makeRaceCell(nv)); },320);
+    if(raceScore%5===0) pickRaceColor();
+  }else{
+    softSound(); b.classList.add('race-wrong'); setTimeout(()=>b.classList.remove('race-wrong'),300);
+  }
+}
+function endRace(){
+  raceActive=false; clearInterval(raceTimer);
+  const btn=document.getElementById('raceStartBtn');
+  btn.style.display='block'; btn.textContent='🔁 Otra vez';
+  momoHappy(); tada(); confetti(true);
+  setBubble(`¡Tiempo! ${raceScore} verduras 🍀`);
+  say(`¡Tiempo! Conseguiste ${raceScore} verduras. Muy bien.`);
+}
+
+/* ---------- 9. MEMORIA ---------- */
+let first=null, lock=false, matched=0, pairs=6;
+function buildBoard(){
+  const board=document.getElementById('board'); board.innerHTML='';
+  first=null; lock=false; matched=0;
+  const six=shuffle([...VEG]).slice(0,pairs);
+  shuffle([...six,...six]).forEach(v=>{
+    const b=document.createElement('button');
+    b.className='memo'; b.setAttribute('aria-label','carta');
+    b.innerHTML=`<div class="inner"><div class="face back">🌱</div><div class="face front">${fig(v.k,v.emo)}</div></div>`;
+    b.addEventListener('click',()=>flip(b,v));
+    board.appendChild(b);
+  });
+}
+function flip(b,v){
+  if(lock||b.classList.contains('flip')||b.classList.contains('done')) return;
+  b.classList.add('flip'); beep([500+Math.random()*200],0.08);
+  if(!first){ first={b,v}; return; }
+  lock=true;
+  if(first.v.name===v.name){
+    goodSound(); setBubble(`¡Pareja! Yo como ${v.art} ${v.name} ${v.adj}`); say(`Yo como ${v.art} ${v.name} ${v.adj}.`);
+    setTimeout(()=>{
+      first.b.classList.add('done'); b.classList.add('done');
+      first=null; lock=false; matched++; addStar(); markDone('9');
+      if(matched===pairs){ momoHappy(); setBubble('¡Ganaste! 🏆'); say('¡Ganaste! Bravo.'); tada(); confetti(true); }
+    },700);
+  }else{
+    softSound(); setBubble('Mmm… no son iguales 🤔');
+    setTimeout(()=>{ first.b.classList.remove('flip'); b.classList.remove('flip'); first=null; lock=false; },900);
+  }
+}
+document.getElementById('againBtn').addEventListener('click',()=>{ buildBoard(); setBubble('¡Vamos otra vez! 🃏'); });
+
+/* ---------- DIPLOMA ---------- */
+function showDiploma(){
+  document.getElementById('diplomaName').textContent=childName||'Amigo';
+  document.getElementById('diplomaStars').textContent=stars;
+  document.getElementById('diplomaGames').textContent=doneGames.size;
+  document.getElementById('diplomaVeg').textContent=VEG.slice(0,6).map(v=>v.emo).join(' ');
+  momoHappy(); tada(); confetti(true);
+  setBubble(`¡Felicidades, ${childName||'amigo'}! 🏅`);
+  say(`Felicidades ${childName||'amigo'}. Yo como verduras y tú también. Aquí está tu diploma.`);
+}
+document.getElementById('printBtn').addEventListener('click',()=>window.print());
+
+/* ---------- Confetti ---------- */
+const cv=document.getElementById('confetti'), ctx=cv.getContext('2d');
+function fit(){ cv.width=innerWidth; cv.height=innerHeight; } fit(); addEventListener('resize',fit);
+let pieces=[], raf=null;
+function confetti(big=false){
+  if(reduced) return;
+  const cols=['#FF4D4D','#FFD23F','#A55EEA','#FF922B','#51CF66','#4DABF7'];
+  const n=big?140:60;
+  for(let i=0;i<n;i++) pieces.push({x:cv.width/2,y:cv.height/3,vx:(Math.random()-.5)*12,vy:Math.random()*-12-4,
+    g:.4+Math.random()*.2,c:cols[i%cols.length],r:Math.random()*Math.PI,s:6+Math.random()*8,life:80});
+  if(pieces.length && !raf) loop();
+}
+function loop(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  pieces.forEach(p=>{ p.vy+=p.g; p.x+=p.vx; p.y+=p.vy; p.r+=.2; p.life--;
+    ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle=p.c;
+    ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*1.4); ctx.restore(); });
+  pieces=pieces.filter(p=>p.life>0 && p.y<cv.height+40);
+  if(pieces.length) raf=requestAnimationFrame(loop); else { raf=null; ctx.clearRect(0,0,cv.width,cv.height); }
+}
+
+/* ---------- Helpers ---------- */
+function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+document.getElementById('app').addEventListener('click',function once(){
+  say('¡Hola! Hoy aprendemos las verduras.');
+},{once:true});
+</script>
+</body>
+</html>

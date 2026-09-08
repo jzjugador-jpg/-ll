@@ -1,0 +1,22 @@
+FOTOS DE "UN DIA EN MI VIDA" (clase 4 de la ruta)
+=================================================
+
+Esta clase NO necesita fotos. Funciona con los emojis de los tres
+bloques y vale igual para cualquier alumno.
+
+Las fotos son OPCIONALES y las decide el profesor:
+
+  a) Genericas, para toda la biblioteca: mete aqui manana.jpg,
+     tarde.jpg y noche.jpg y las vera cualquier alumno.
+
+  b) Del propio alumno, solo para una clase: boton "Cambiar la imagen"
+     debajo de cada bloque, o arrastra la imagen encima. Esas se
+     pierden al cerrar la pagina y no afectan a nadie mas.
+
+La opcion (b) produce mas frases porque habla de su cocina de verdad,
+pero pide las fotos a la familia antes de la clase. Si no las tienes,
+no pasa nada.
+
+Si una foto no esta, sale el emoji. No se rompe nada.
+Da igual el tamano ni la orientacion: la imagen se ve entera y el
+hueco lo rellena una copia desenfocada de ella misma.

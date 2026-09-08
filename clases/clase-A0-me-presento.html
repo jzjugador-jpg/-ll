@@ -1,0 +1,649 @@
+<!--META
+titulo: Me presento
+tema: nombre, origen y trabajo · llamarse frente a ser
+objetivo: Se presenta en cuatro frases seguidas (nombre, origen, trabajo, dónde vive) y presenta a otra persona, sin cambiar al inglés.
+nivel: A0
+edad: adulto
+duracion: 50
+ruta: Adultos desde cero
+ruta_objetivo: apañarse solo en español los tres primeros días
+orden: 2 de 4
+tipo: clase
+requisitos: pide algo en un bar y pregunta el precio (sesión 1 de la ruta)
+salida: dice cuatro frases sobre sí mismo sin leer y cambia a él o ella sin ayuda
+personaje: ninguno
+serie: ninguna
+mecanicas: consola de sesion, drill, roleplay, guia del profe aparte
+tarea_pdf: si
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Me presento · Español A0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Public+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cobalt:#0F3FA8;
+  --cobalt-deep:#092459;
+  --cobalt-soft:#E3EBFA;
+  --tile:#F6F8FD;
+  --white:#FFFFFF;
+  --sun:#FFC300;
+  --tomato:#E23D28;
+  --olive:#4F8C3A;
+  --line:#C9D6EF;
+  --grey:#5C6B8A;
+  --display:"Familjen Grotesk",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,sans-serif;
+  --mono:"Space Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--tile);color:var(--cobalt-deep);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:none}
+input{font-family:inherit}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:3px;border-radius:4px}
+
+.azulejo{height:10px;background:
+  repeating-linear-gradient(45deg,var(--cobalt) 0 10px,transparent 10px 20px),
+  repeating-linear-gradient(-45deg,var(--cobalt) 0 10px,var(--sun) 10px 20px);
+  opacity:.9}
+
+.app{display:flex;flex-direction:column;height:100vh;max-width:1500px;margin:0 auto;background:var(--white);
+  box-shadow:0 0 0 1px var(--line)}
+header.bar{display:flex;align-items:center;gap:20px;padding:12px 26px;border-bottom:2px solid var(--cobalt);flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.02em;line-height:1.05}
+.brand span{display:block;font-family:var(--mono);font-size:10.5px;font-weight:400;color:var(--cobalt);letter-spacing:.14em;text-transform:uppercase}
+
+.timer{display:flex;align-items:center;gap:12px;margin-left:auto;flex-wrap:wrap}
+.clock{font-family:var(--mono);font-weight:700;font-size:38px;padding:2px 16px;border-radius:8px;
+  background:var(--cobalt-soft);border:2px solid var(--cobalt);min-width:148px;text-align:center;font-variant-numeric:tabular-nums;color:var(--cobalt-deep)}
+.clock.run{background:var(--cobalt);color:#fff}
+.clock.low{background:var(--tomato);color:#fff;border-color:var(--tomato)}
+.clock.done{background:var(--sun);border-color:var(--sun);color:var(--cobalt-deep)}
+.tbtn{padding:9px 15px;border-radius:8px;background:var(--white);border:2px solid var(--cobalt);font-size:14px;font-weight:700;color:var(--cobalt)}
+.tbtn:hover{background:var(--cobalt-soft)}
+.tbtn.go{background:var(--sun);border-color:var(--sun);color:var(--cobalt-deep)}
+.presets{display:flex;gap:5px}
+.presets button{font-family:var(--mono);font-size:12px;padding:8px;border-radius:6px;border:1px solid var(--line);color:var(--grey)}
+.presets button:hover{border-color:var(--cobalt);color:var(--cobalt)}
+
+.main{display:flex;flex:1;min-height:0}
+nav.rail{width:212px;flex-shrink:0;border-right:1px solid var(--line);padding:16px 10px;overflow-y:auto;background:var(--tile)}
+.rail-t{font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--grey);text-transform:uppercase;padding:0 10px 10px}
+.step{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;padding:10px;border-radius:8px;color:var(--grey);font-size:14.5px;font-weight:500;line-height:1.25}
+.step:hover{background:var(--cobalt-soft);color:var(--cobalt-deep)}
+.step .n{font-family:var(--mono);font-size:11px}
+.step .mins{margin-left:auto;font-family:var(--mono);font-size:11px;opacity:.7}
+.step[aria-current="true"]{background:var(--cobalt);color:#fff}
+.step[aria-current="true"] .n,.step[aria-current="true"] .mins{color:var(--sun)}
+
+.stage{flex:1;overflow-y:auto;padding:32px 42px 110px;min-width:0}
+.slide{display:none;animation:in .3s ease both}
+.slide.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--tomato);margin-bottom:10px}
+h1{font-family:var(--display);font-size:clamp(30px,4.4vw,54px);font-weight:700;letter-spacing:-.03em;line-height:1.03;margin:0 0 14px}
+h2{font-family:var(--display);font-size:21px;font-weight:600;margin:28px 0 12px}
+.lede{font-size:18px;color:var(--grey);max-width:56ch;margin:0 0 22px}
+.en{color:var(--grey);font-size:15px}
+
+.cover{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:56vh}
+.cover h1{font-size:clamp(38px,6vw,72px)}
+.board{background:var(--cobalt);color:#fff;border-radius:16px;padding:26px 28px;font-family:var(--display)}
+.board .bt{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--sun);text-transform:uppercase;margin-bottom:14px}
+.board .li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.3);font-size:20px}
+.board .li:last-child{border:none}
+.board .li span:last-child{color:var(--sun);font-family:var(--mono);font-size:13px}
+
+.goal{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);font-size:16px}
+.goal b{font-family:var(--mono);font-size:12px;color:var(--tomato);padding-top:3px}
+
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--white);border:2px solid var(--line);border-radius:14px;padding:18px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--tomato)}
+
+.say{text-align:left;width:100%;background:var(--white);border:2px solid var(--line);border-radius:14px;padding:18px;transition:.15s}
+.say:hover{border-color:var(--cobalt);background:var(--cobalt-soft);transform:translateY(-2px)}
+.say .es{font-family:var(--display);font-size:clamp(21px,2.4vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.say .ph{font-family:var(--mono);font-size:12.5px;color:var(--tomato);margin-top:7px}
+.say .tr{font-size:15px;color:var(--grey);margin-top:4px}
+.say .emo{font-size:30px;line-height:1;margin-bottom:8px;display:block}
+.au{font-family:var(--mono);font-size:10px;color:var(--grey);margin-top:10px;letter-spacing:.1em}
+
+/* las dos cajas: llamarse / ser */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{border-radius:16px;padding:24px;border:3px solid}
+.box.name{border-color:var(--tomato);background:#FDF0EE}
+.box.be{border-color:var(--cobalt);background:var(--cobalt-soft)}
+.box .bh{font-family:var(--display);font-size:clamp(26px,3.4vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.box .bs{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.box.name .bs{color:var(--tomato)}
+.box.be .bs{color:var(--cobalt)}
+.box ul{margin:14px 0 0;padding-left:20px}
+.box li{font-size:17px;margin-bottom:6px}
+.box .only{margin-top:14px;font-size:15px;color:var(--grey);border-top:1px dashed var(--line);padding-top:10px}
+
+/* tabla de conjugación mínima */
+.conj{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.cell{background:var(--white);border:2px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.cell .p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.cell .v{font-family:var(--display);font-size:clamp(22px,3vw,32px);font-weight:700;margin-top:4px}
+.cell.hot{border-color:var(--cobalt);background:var(--cobalt-soft)}
+
+/* drill */
+.drill{max-width:900px}
+.item{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:13px 16px;border:2px solid var(--line);
+  border-radius:12px;margin-bottom:10px;background:var(--white)}
+.item .frase{font-family:var(--display);font-size:clamp(18px,2.2vw,24px);font-weight:600}
+.item .frase i{font-style:normal;border-bottom:3px dotted var(--tomato);padding:0 22px}
+.pick{font-family:var(--display);font-weight:700;font-size:18px;padding:10px 18px;border-radius:99px;border:2px solid var(--line);background:var(--white)}
+.pick:hover{border-color:var(--cobalt);background:var(--cobalt-soft)}
+.item.done .pick{opacity:.35}
+.item.done .pick.ok{opacity:1;background:#E4F3DD;border-color:var(--olive)}
+.item.done .pick.no{opacity:1;background:#FCE3E0;border-color:var(--tomato)}
+.item .why{grid-column:1/-1;font-size:15px;color:var(--grey);display:none}
+.item.done .why{display:block}
+.count{font-family:var(--mono);font-size:14px;color:var(--tomato);margin-bottom:12px}
+
+/* trampa */
+.trap{background:var(--cobalt-deep);color:#fff;border-radius:16px;padding:26px 28px}
+.trap .no{font-family:var(--display);font-size:clamp(22px,3vw,32px);font-weight:700;text-decoration:line-through;text-decoration-color:var(--tomato);text-decoration-thickness:4px}
+.trap .si{font-family:var(--display);font-size:clamp(24px,3.4vw,36px);font-weight:700;color:var(--sun);margin-top:10px}
+.trap p{color:#C9D6EF;margin:14px 0 0;font-size:16px}
+
+/* constructor de ficha */
+.slot{background:var(--cobalt-deep);border-radius:18px;padding:28px;color:#fff}
+.slot-out{font-family:var(--display);font-weight:700;font-size:clamp(21px,3vw,34px);letter-spacing:-.02em;line-height:1.3;
+  background:#fff;color:var(--cobalt-deep);border-radius:12px;padding:22px 24px;min-height:1.6em}
+.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.field{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:14px}
+.field label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--sun);text-transform:uppercase;margin-bottom:7px}
+.field input{width:100%;font-family:var(--display);font-size:20px;font-weight:600;padding:9px 12px;border-radius:8px;border:none;background:#fff;color:var(--cobalt-deep)}
+
+/* diálogo */
+.dlg{display:grid;gap:10px;max-width:920px}
+.turn{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start;padding:14px 16px;border-radius:12px;background:var(--tile);border:1px solid var(--line)}
+.turn.you{background:var(--cobalt-soft);border-color:var(--cobalt)}
+.who{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tomato);padding-top:6px}
+.turn.you .who{color:var(--cobalt)}
+.line{font-family:var(--display);font-size:clamp(19px,2.2vw,26px);font-weight:600;letter-spacing:-.01em}
+.turn .tr{font-size:14.5px;color:var(--grey);margin-top:3px}
+.spk{font-size:19px;padding:4px 8px;border-radius:8px;border:1px solid var(--line)}
+.spk:hover{background:var(--sun)}
+
+/* fichas de terceras personas */
+.person{background:var(--white);border:2px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.person .face{font-size:52px;line-height:1}
+.person .nm{font-family:var(--display);font-size:22px;font-weight:700;margin-top:6px}
+.person .dt{font-size:15px;color:var(--grey);margin-top:4px}
+
+.big-btn{background:var(--sun);color:var(--cobalt-deep);font-family:var(--display);font-weight:700;font-size:17px;padding:14px 24px;border-radius:10px}
+.big-btn:hover{filter:brightness(1.06)}
+.ghost{background:var(--white);border:2px solid var(--cobalt);color:var(--cobalt);font-weight:700;font-size:15px;padding:12px 20px;border-radius:10px}
+.ghost:hover{background:var(--cobalt-soft)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+
+footer.nav{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;padding:11px 26px;border-top:2px solid var(--cobalt);background:rgba(255,255,255,.96);backdrop-filter:blur(6px)}
+.dots{display:flex;gap:7px;margin:0 auto}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dot.on{background:var(--tomato);transform:scale(1.3)}
+.kit-btn{background:var(--cobalt);color:#fff;font-weight:700;font-size:14px;padding:11px 16px;border-radius:10px}
+
+.kit{position:fixed;right:0;top:0;bottom:0;width:380px;max-width:88vw;background:var(--white);border-left:6px solid var(--sun);
+  padding:26px;overflow-y:auto;transform:translateX(102%);transition:transform .3s ease;z-index:40;box-shadow:-14px 0 40px rgba(9,36,89,.14)}
+.kit.open{transform:none}
+.kit h3{font-family:var(--display);font-size:25px;margin:0 0 4px}
+.kit p.sub{color:var(--grey);font-size:14px;margin:0 0 18px}
+.kit ul{padding:0;margin:0}
+.kit li{list-style:none;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.kit li:hover .k-es{color:var(--tomato)}
+.kit .k-es{font-family:var(--display);font-size:20px;font-weight:700}
+.kit .k-ph{font-family:var(--mono);font-size:11.5px;color:var(--tomato)}
+.kit .k-tr{font-size:14px;color:var(--grey);margin-top:2px}
+.kit .close{position:absolute;top:16px;right:20px;font-size:26px;color:var(--grey);line-height:1}
+
+@media (max-width:900px){
+  .cover{grid-template-columns:1fr;gap:22px;min-height:auto}
+  .main{flex-direction:column}
+  nav.rail{width:100%;display:flex;gap:6px;overflow-x:auto;border-right:none;border-bottom:1px solid var(--line);padding:10px}
+  .rail-t{display:none}
+  .step{width:auto;white-space:nowrap}.step .mins{display:none}
+  .stage{padding:20px 16px 80px}
+  .g2,.g3,.g4{grid-template-columns:1fr 1fr}
+  .two,.fields,.conj{grid-template-columns:1fr}
+  .item{grid-template-columns:1fr}
+  .turn{grid-template-columns:1fr}
+  .clock{font-size:28px;min-width:112px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="azulejo"></div>
+
+<header class="bar">
+  <div class="brand">Me presento<span>Español A0 · 50 min · ruta Adultos desde cero · 2 de 4</span></div>
+  <div class="timer">
+    <div class="presets">
+      <button data-set="60">1′</button><button data-set="120">2′</button><button data-set="300">5′</button>
+    </div>
+    <div class="clock" id="clock">00:00</div>
+    <button class="tbtn go" id="toggle">Empezar</button>
+    <button class="tbtn" id="reset">Reiniciar</button>
+  </div>
+</header>
+
+<div class="main">
+  <nav class="rail" id="rail"><div class="rail-t">La sesión de hoy</div></nav>
+  <div class="stage" id="stage">
+
+    <!-- 1 · portada -->
+    <section class="slide on" data-title="Cuatro frases" data-mins="3" data-time="180">
+      <div class="cover">
+        <div>
+          <div class="eyebrow">Sesión 2 · Nivel A0</div>
+          <h1>En cuatro frases ya saben quién eres.</h1>
+          <p class="lede">Four sentences. That's the whole class. By the end you will say them without reading, and you will be able to say them about somebody else too.</p>
+          <button class="big-btn" onclick="go(1)">Empezar / Start</button>
+        </div>
+        <div class="board">
+          <div class="bt">Tu ficha · your card</div>
+          <div class="li"><span>Me llamo…</span><span>nombre</span></div>
+          <div class="li"><span>Soy de…</span><span>origen</span></div>
+          <div class="li"><span>Soy…</span><span>trabajo</span></div>
+          <div class="li"><span>Vivo en…</span><span>dónde</span></div>
+        </div>
+      </div>
+      <h2>Lo único nuevo de hoy / The one new thing</h2>
+      <div class="goal"><b>01</b><div><b>Llamarse</b> es solo para el nombre. Nothing else.</div></div>
+      <div class="goal"><b>02</b><div><b>Ser</b> es para todo lo demás: origen, trabajo, quién eres.</div></div>
+      <div class="goal"><b>03</b><div>Y lo mismo, cambiando a <b>él</b> y <b>ella</b>: se llama, es de, es.</div></div>
+    </section>
+
+    <!-- 2 · recuperación -->
+    <section class="slide" data-title="Antes de nada" data-mins="4" data-time="240">
+      <div class="eyebrow">Paso 1 · Recuperación</div>
+      <h1>Antes de nada: pide un café.</h1>
+      <p class="lede">From last class. No screen help — say them out loud. <b>Your teacher is going to wait in silence.</b></p>
+      <div class="grid g3" id="back"></div>
+      <div class="card" style="margin-top:20px;border-color:var(--tomato)">
+        <div class="tag">Ahora en serio / For real</div>
+        <p style="margin:8px 0 0;font-size:18px">El camarero te trae otra cosa. You ordered a coffee, he brings a beer. Hoy solo necesitas una palabra: <b class="es">Perdón…</b> — and then you point.</p>
+      </div>
+    </section>
+
+    <!-- 3 · la regla -->
+    <section class="slide" data-title="Llamarse ≠ ser" data-mins="8" data-time="480">
+      <div class="eyebrow">Paso 2 · La regla de hoy</div>
+      <h1>Tu nombre tiene su propio verbo.</h1>
+      <p class="lede">In English <i>I am John</i> and <i>I am English</i> use the same verb. In Spanish they don't. This is the only rule of today.</p>
+      <div class="two">
+        <div class="box name">
+          <div class="bs">Solo el nombre</div>
+          <div class="bh">me llamo</div>
+          <ul>
+            <li>Me llamo Ana.</li>
+            <li>¿Cómo <b>te llamas</b>?</li>
+            <li><b>Se llama</b> Marco.</li>
+          </ul>
+          <div class="only">Se usa para esto y para nada más. Nothing else.</div>
+        </div>
+        <div class="box be">
+          <div class="bs">Todo lo demás</div>
+          <div class="bh">soy</div>
+          <ul>
+            <li><b>Soy</b> de Italia. <span class="en">(origen)</span></li>
+            <li><b>Soy</b> ingeniera. <span class="en">(trabajo)</span></li>
+            <li><b>Es</b> mi mujer. <span class="en">(quién es)</span></li>
+          </ul>
+          <div class="only">Origen, trabajo, quién eres.</div>
+        </div>
+      </div>
+      <h2>El verbo ser, hoy solo tres formas</h2>
+      <div class="conj">
+        <div class="cell hot"><div class="p">yo</div><div class="v">soy</div></div>
+        <div class="cell hot"><div class="p">tú</div><div class="v">eres</div></div>
+        <div class="cell hot"><div class="p">él / ella</div><div class="v">es</div></div>
+      </div>
+      <p class="en" style="margin-top:16px">💡 Haz clic en cualquier tarjeta azul para escucharla / Click any blue card to hear it.</p>
+      <div class="grid g3" id="serCards" style="margin-top:16px"></div>
+    </section>
+
+    <!-- 4 · la trampa -->
+    <section class="slide" data-title="Sin UN delante" data-mins="4" data-time="240">
+      <div class="eyebrow">Paso 3 · La trampa</div>
+      <h1>Un médico, no. Médico.</h1>
+      <p class="lede">Last class every noun needed <b>un</b> or <b>una</b>. Your job is the exception, and it's the mistake every English speaker makes.</p>
+      <div class="trap">
+        <div class="no">Soy un profesor.</div>
+        <div class="si">Soy profesor.</div>
+        <p>In English you say <i>I am <b>a</b> teacher</i>. In Spanish the article disappears when you say what you do. Soy médica. Soy estudiante. Soy camarero. Soy ingeniero.</p>
+      </div>
+      <div class="grid g4" id="jobs" style="margin-top:20px"></div>
+    </section>
+
+    <!-- 5 · drill -->
+    <section class="slide" data-title="Elige en voz alta" data-mins="7" data-time="420">
+      <div class="eyebrow">Paso 4 · Drill · 6 frases</div>
+      <h1>Dilo antes de que yo haga clic.</h1>
+      <p class="lede">Your teacher reads the sentence. <b>You say the missing word out loud first.</b> Then the button is pressed.</p>
+      <div class="count" id="dCount">0 de 6</div>
+      <div class="drill" id="drill"></div>
+      <div class="btns"><button class="ghost" onclick="resetDrill()">↺ Otra vez</button></div>
+    </section>
+
+    <!-- 6 · las tres preguntas -->
+    <section class="slide" data-title="Tres preguntas" data-mins="7" data-time="420">
+      <div class="eyebrow">Paso 5 · Las preguntas</div>
+      <h1>Te van a preguntar estas tres.</h1>
+      <p class="lede">Every single time you meet somebody. Learn the question and the answer together, like one block. Click to listen.</p>
+      <div class="grid g3" id="qs"></div>
+      <div class="card" style="margin-top:20px;border-color:var(--cobalt)">
+        <div class="tag">Truco / Trick</div>
+        <p style="margin:8px 0 0;font-size:18px">The answer always repeats a piece of the question. <b>¿De dónde eres?</b> → <b>Soy de…</b> · <b>¿Cómo te llamas?</b> → <b>Me llamo…</b> Si te pierdes, copia la pregunta.</p>
+      </div>
+    </section>
+
+    <!-- 7 · tu ficha -->
+    <section class="slide" data-title="Tu presentación" data-mins="8" data-time="480">
+      <div class="eyebrow">Paso 6 · Tú</div>
+      <h1>Escríbela una vez. Dila diez.</h1>
+      <p class="lede">Fill in the four boxes. The sentence builds itself above. Then <b>read it out loud until you don't need the screen.</b></p>
+      <div class="slot">
+        <div class="slot-out" id="sOut">Escribe abajo ↓</div>
+        <div class="fields">
+          <div class="field"><label>Me llamo…</label><input id="f0" placeholder="Anna"></div>
+          <div class="field"><label>Soy de… (país o ciudad)</label><input id="f1" placeholder="Alemania"></div>
+          <div class="field"><label>Soy… (trabajo, sin UN)</label><input id="f2" placeholder="arquitecta"></div>
+          <div class="field"><label>Vivo en…</label><input id="f3" placeholder="París"></div>
+        </div>
+        <div class="btns">
+          <button class="big-btn" onclick="speak(document.getElementById('sOut').textContent)">🔊 Escuchar</button>
+          <button class="ghost" onclick="setTimer(60,true)">⏱ Repetir 60s</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · él y ella -->
+    <section class="slide" data-title="Él y ella" data-mins="6" data-time="360">
+      <div class="eyebrow">Paso 7 · Cambio de persona</div>
+      <h1>Ahora cuéntaselo a otra persona.</h1>
+      <p class="lede">Same three verbs, one letter different. <b>Me llamo → se llama · soy → es · vivo → vive.</b> Present these three people out loud, three sentences each.</p>
+      <div class="grid g3" id="people"></div>
+      <div class="btns">
+        <button class="ghost" onclick="setTimer(90,true)">⏱ 90 segundos</button>
+        <button class="ghost" onclick="openKit()">🆘 Abrir kit</button>
+      </div>
+    </section>
+
+    <!-- 9 · diálogo -->
+    <section class="slide" data-title="El encuentro" data-mins="6" data-time="360">
+      <div class="eyebrow">Paso 8 · Roleplay</div>
+      <h1>Dos personas que no se conocen.</h1>
+      <p class="lede">First we read it together. Then you are <b>TÚ</b> and I am the other person. Then we swap. Click 🔊 on any line.</p>
+      <div class="dlg" id="dlg"></div>
+      <div class="btns">
+        <button class="ghost" onclick="setTimer(120,true)">⏱ Role play 2 min</button>
+        <button class="ghost" onclick="toggleHide()" id="hideBtn">🙈 Esconder el inglés</button>
+      </div>
+    </section>
+
+    <!-- 10 · cierre -->
+    <section class="slide" data-title="Cierre" data-mins="3" data-time="180">
+      <div class="eyebrow">Paso 9 · Fin</div>
+      <h1>Tres cosas se van contigo.</h1>
+      <div class="grid g3" id="close"></div>
+      <h2>Tarea / Homework</h2>
+      <div class="goal"><b>01</b><div>La hoja de esta clase. Empieza por la página 1: <b>está para copiar</b>, no es un examen.</div></div>
+      <div class="goal"><b>02</b><div>Grábate 30 segundos presentándote, de pie y en voz alta. Envíaselo a tu profe.</div></div>
+      <div class="goal"><b>03</b><div>Presenta a <b>tres personas de tu casa o tu trabajo</b> en voz alta: se llama, es de, es…</div></div>
+      <h2>La próxima vez</h2>
+      <p class="lede">Ya sabes decir <b>soy de Alemania</b>. La próxima clase aprendes a decir <b>estoy en la Plaza Mayor</b> — y sobre todo a entender por dónde te mandan ir.</p>
+    </section>
+
+  </div>
+</div>
+
+<footer class="nav">
+  <button class="ghost" onclick="go(idx-1)">← Anterior</button>
+  <div class="dots" id="dots"></div>
+  <button class="kit-btn" onclick="openKit()">🆘 Kit de rescate</button>
+  <button class="ghost" onclick="go(idx+1)">Siguiente →</button>
+</footer>
+</div>
+
+<aside class="kit" id="kit" aria-label="Kit de rescate">
+  <button class="close" onclick="closeKit()" aria-label="Cerrar">×</button>
+  <h3>Kit de rescate</h3>
+  <p class="sub">When you don't understand. Click to listen.</p>
+  <ul id="kitList"></ul>
+</aside>
+
+<script>
+/* ===== AUDIO ===== */
+let voiceES=null;
+function pickVoice(){
+  const v=speechSynthesis.getVoices();
+  voiceES=v.find(x=>x.lang==='es-ES')||v.find(x=>x.lang&&x.lang.startsWith('es'))||null;
+}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function speak(t){
+  if(!('speechSynthesis' in window)||!t)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=.85;
+  if(voiceES)u.voice=voiceES;speechSynthesis.speak(u);
+}
+
+/* ===== DATOS ===== */
+const BACK=[
+  ["☕","Un café, por favor.","oon kah-FEH por fah-BOR","A coffee, please."],
+  ["💶","¿Cuánto es?","KWAN-to es","How much is it?"],
+  ["🤷","No entiendo.","no en-tee-EN-do","I don't understand."]
+];
+const SER=[
+  ["🇮🇹","Soy de Italia.","soy deh ee-TAH-lya","I'm from Italy."],
+  ["👩‍⚕️","Soy médica.","soy MEH-dee-ka","I'm a doctor."],
+  ["🏠","Vivo en Madrid.","BEE-bo en ma-DRID","I live in Madrid."]
+];
+const JOBS=[
+  ["👨‍🏫","profesor / profesora","teacher"],
+  ["👷","ingeniero / ingeniera","engineer"],
+  ["🧑‍💻","informático / informática","IT worker"],
+  ["🎓","estudiante","student"],
+  ["🍽️","camarero / camarera","waiter"],
+  ["💼","abogado / abogada","lawyer"],
+  ["🏥","enfermero / enfermera","nurse"],
+  ["🧑‍🔧","mecánico / mecánica","mechanic"]
+];
+const DRILL=[
+  ["", "Hola, ", " Laura.", "me llamo", "soy", "El nombre siempre con llamarse. Names: llamarse, always."],
+  ["", "", " de Irlanda.", "Soy", "Me llamo", "Origen = ser. Where you're from: ser."],
+  ["", "¿Cómo ", "?", "te llamas", "eres", "«¿Cómo eres?» existe, pero significa otra cosa: what are you like."],
+  ["", "", " arquitecto.", "Soy", "Me llamo", "El trabajo = ser. Y sin UN delante."],
+  ["", "Ella ", " Nuria.", "se llama", "es", "Tercera persona del nombre: se llama."],
+  ["", "¿De dónde ", "?", "eres", "te llamas", "De dónde → ser. La respuesta: soy de…"]
+];
+const QS=[
+  ["❓","¿Cómo te llamas?","KO-mo teh YA-mas","What's your name? → Me llamo…"],
+  ["🌍","¿De dónde eres?","deh DON-deh EH-res","Where are you from? → Soy de…"],
+  ["💼","¿A qué te dedicas?","a keh teh deh-DEE-kas","What do you do? → Soy…"]
+];
+const PEOPLE=[
+  ["👩‍🍳","Rosa","Sevilla · cocinera · vive en Lisboa"],
+  ["🧔","Tom","Escocia · profesor · vive en Madrid"],
+  ["👵","Carmen","México · abogada · vive en Bilbao"]
+];
+const DLG=[
+  ["otro","Hola, buenas tardes.","Hello, good afternoon."],
+  ["you","Hola, buenas tardes.","Hello, good afternoon."],
+  ["otro","¿Cómo te llamas?","What's your name?"],
+  ["you","Me llamo ______. ¿Y tú?","My name is ______. And you?"],
+  ["otro","Yo me llamo Paula. ¿De dónde eres?","I'm Paula. Where are you from?"],
+  ["you","Soy de ______. Vivo en ______.","I'm from ______. I live in ______."],
+  ["otro","¿Y a qué te dedicas?","And what do you do?"],
+  ["you","Soy ______. ¿Y tú?","I'm a ______. And you?"],
+  ["otro","Soy enfermera. Encantada.","I'm a nurse. Nice to meet you."],
+  ["you","Encantado. Hasta luego.","Nice to meet you. See you later."]
+];
+const KIT=[
+  ["No entiendo.","no en-tee-EN-do","I don't understand."],
+  ["Más despacio, por favor.","mas des-PA-thee-o","More slowly, please."],
+  ["¿Cómo se escribe?","KO-mo seh es-KREE-beh","How do you spell it?"],
+  ["Otra vez, por favor.","O-tra beth","Again, please."],
+  ["¿Cómo se dice… en español?","KO-mo seh DEE-theh","How do you say… in Spanish?"],
+  ["Encantado / Encantada.","en-kan-TA-do","Nice to meet you."]
+];
+const CLOSE=[
+  ["Me llamo…","meh YA-mo"],
+  ["Soy de… y soy…","soy deh"],
+  ["Se llama… y es…","seh YA-ma"]
+];
+
+/* ===== NAVEGACIÓN ===== */
+const slides=[...document.querySelectorAll('.slide')];
+const rail=document.getElementById('rail'),dots=document.getElementById('dots');
+let idx=0;
+slides.forEach((s,i)=>{
+  const b=document.createElement('button');b.className='step';
+  b.innerHTML=`<span class="n">${String(i).padStart(2,'0')}</span><span>${s.dataset.title}</span><span class="mins">${s.dataset.mins}′</span>`;
+  b.onclick=()=>go(i);rail.appendChild(b);
+  const d=document.createElement('div');d.className='dot';dots.appendChild(d);
+});
+function go(n){
+  if(n<0||n>=slides.length)return;idx=n;
+  slides.forEach((s,i)=>s.classList.toggle('on',i===n));
+  [...rail.querySelectorAll('.step')].forEach((b,i)=>b.setAttribute('aria-current',i===n));
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===n));
+  document.getElementById('stage').scrollTop=0;
+  setTimer(+slides[n].dataset.time,false);
+}
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight')go(idx+1);
+  if(e.key==='ArrowLeft')go(idx-1);
+  if(e.key.toLowerCase()==='t'){e.preventDefault();toggleTimer();}
+  if(e.key==='Escape')closeKit();
+});
+
+/* ===== RELOJ ===== */
+const clock=document.getElementById('clock'),tgl=document.getElementById('toggle');
+let left=180,total=180,tick=null,running=false;
+function paint(){
+  const m=Math.floor(left/60),s=left%60;
+  clock.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  clock.className='clock'+(left===0?' done':running?(left<=10?' low':' run'):'');
+}
+function setTimer(sec,start){clearInterval(tick);running=false;total=left=sec||60;tgl.textContent='Empezar';paint();if(start)toggleTimer();}
+function toggleTimer(){
+  if(running){clearInterval(tick);running=false;tgl.textContent='Continuar';paint();return;}
+  if(left===0)left=total;
+  running=true;tgl.textContent='Pausa';paint();
+  tick=setInterval(()=>{left--;paint();if(left<=0){clearInterval(tick);running=false;tgl.textContent='Empezar';beep();paint();}},1000);
+}
+tgl.onclick=toggleTimer;
+document.getElementById('reset').onclick=()=>setTimer(total,false);
+document.querySelectorAll('.presets button').forEach(b=>b.onclick=()=>setTimer(+b.dataset.set,true));
+function beep(){try{
+  const a=new (window.AudioContext||window.webkitAudioContext)();
+  [0,.22,.44].forEach(t=>{const o=a.createOscillator(),g=a.createGain();
+    o.frequency.value=740;o.connect(g);g.connect(a.destination);
+    g.gain.setValueAtTime(.0001,a.currentTime+t);
+    g.gain.exponentialRampToValueAtTime(.25,a.currentTime+t+.02);
+    g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t+.18);
+    o.start(a.currentTime+t);o.stop(a.currentTime+t+.2);});
+}catch(e){}}
+paint();
+
+/* ===== TARJETAS ===== */
+document.getElementById('back').innerHTML=BACK.map(([e,es,ph,tr])=>
+ `<button class="say" data-say="${es}"><span class="emo">${e}</span><div class="es">${es}</div><div class="ph">${ph}</div><div class="tr">${tr}</div><div class="au">🔊 clic para escuchar</div></button>`).join('');
+document.getElementById('serCards').innerHTML=SER.map(([e,es,ph,tr])=>
+ `<button class="say" data-say="${es}"><span class="emo">${e}</span><div class="es">${es}</div><div class="ph">${ph}</div><div class="tr">${tr}</div></button>`).join('');
+document.getElementById('jobs').innerHTML=JOBS.map(([e,es,tr])=>
+ `<button class="say" data-say="Soy ${es.split(' / ')[0]}" style="text-align:center"><span class="emo">${e}</span><div class="es" style="font-size:19px">${es}</div><div class="tr">${tr}</div></button>`).join('');
+document.getElementById('qs').innerHTML=QS.map(([e,es,ph,tr])=>
+ `<button class="say" data-say="${es}"><span class="emo">${e}</span><div class="es">${es}</div><div class="ph">${ph}</div><div class="tr">${tr}</div></button>`).join('');
+document.getElementById('people').innerHTML=PEOPLE.map(([f,n,d])=>
+ `<div class="person"><div class="face">${f}</div><div class="nm">${n}</div><div class="dt">${d}</div></div>`).join('');
+document.getElementById('close').innerHTML=CLOSE.map(([es,ph])=>
+ `<button class="say" data-say="${es}"><div class="es">${es}</div><div class="ph">${ph}</div></button>`).join('');
+document.getElementById('kitList').innerHTML=KIT.map(([es,ph,tr])=>
+ `<li data-say="${es}"><div class="k-es">${es}</div><div class="k-ph">${ph}</div><div class="k-tr">${tr}</div></li>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});
+
+/* ===== DRILL ===== */
+let hechos=0;
+function pintaDrill(){
+  hechos=0;document.getElementById('dCount').textContent='0 de 6';
+  document.getElementById('drill').innerHTML=DRILL.map(([_,a,b,ok,no,why],i)=>{
+    const opciones=Math.random()<.5?[ok,no]:[no,ok];
+    return `<div class="item" id="it${i}">
+      <div class="frase">${a}<i>____</i>${b}</div>
+      <button class="pick" onclick="responde(${i},this,'${opciones[0]}','${ok}')">${opciones[0]}</button>
+      <button class="pick" onclick="responde(${i},this,'${opciones[1]}','${ok}')">${opciones[1]}</button>
+      <div class="why">✔ <b>${ok}</b> — ${why}</div>
+    </div>`;
+  }).join('');
+}
+function responde(i,btn,elegida,ok){
+  const it=document.getElementById('it'+i);
+  if(it.classList.contains('done'))return;
+  it.classList.add('done');
+  [...it.querySelectorAll('.pick')].forEach(b=>{
+    if(b.textContent===ok)b.classList.add('ok');
+    else if(b===btn)b.classList.add('no');
+  });
+  const frase=it.querySelector('.frase').textContent.replace('____',ok);
+  speak(frase);
+  hechos++;document.getElementById('dCount').textContent=hechos+' de 6';
+}
+function resetDrill(){pintaDrill()}
+pintaDrill();
+
+/* ===== FICHA ===== */
+const campos=['f0','f1','f2','f3'];
+function dibujaFicha(){
+  const v=campos.map(id=>document.getElementById(id).value.trim());
+  const partes=[];
+  if(v[0])partes.push('Me llamo '+v[0]+'.');
+  if(v[1])partes.push('Soy de '+v[1]+'.');
+  if(v[2])partes.push('Soy '+v[2]+'.');
+  if(v[3])partes.push('Vivo en '+v[3]+'.');
+  document.getElementById('sOut').textContent=partes.length?partes.join(' '):'Escribe abajo ↓';
+}
+campos.forEach(id=>document.getElementById(id).addEventListener('input',dibujaFicha));
+
+/* ===== DIÁLOGO ===== */
+let oculto=false;
+function pintaDlg(){
+  document.getElementById('dlg').innerHTML=DLG.map(([q,es,tr])=>
+   `<div class="turn ${q==='you'?'you':''}">
+      <div class="who">${q==='you'?'Tú':'Otra persona'}</div>
+      <div><div class="line">${es} <button class="spk" data-say="${es}">🔊</button></div>
+      <div class="tr" ${oculto?'style="display:none"':''}>${tr}</div></div>
+    </div>`).join('');
+}
+function toggleHide(){
+  oculto=!oculto;pintaDlg();
+  document.getElementById('hideBtn').textContent=oculto?'👁 Ver el inglés':'🙈 Esconder el inglés';
+}
+pintaDlg();
+
+/* ===== KIT ===== */
+function openKit(){document.getElementById('kit').classList.add('open')}
+function closeKit(){document.getElementById('kit').classList.remove('open')}
+
+go(0);
+</script>
+</body>
+</html>

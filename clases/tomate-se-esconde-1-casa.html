@@ -1,0 +1,640 @@
+<!--META
+titulo: Tomate se esconde · Parte 1
+tema: las habitaciones de la casa + el verbo estar (está en)
+objetivo: Dice en qué habitación está algo con la frase «está en la cocina», sin quedarse en la palabra suelta.
+nivel: A0
+edad: 5-7
+duracion: 50
+personaje: Tomate
+serie: Tomate se esconde (1 de 2)
+mecanicas: toca y escucha, escucha y señala, memoria, semáforo de dos botones, ganar hablando, cuento con decisiones
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tomate se esconde · Parte 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rojo:#FF3B5C; --amarillo:#FFD60A; --morado:#B14BF4; --naranja:#FF8A00;
+  --verde:#2FD968; --azul:#2E9BFF; --rosa:#FF4FA3; --turquesa:#00D9D0;
+  --tinta:#3A2415; --papel:#FFFFFF;
+  --sombra:0 8px 0 rgba(58,36,21,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Nunito',sans-serif;color:var(--tinta);min-height:100vh;
+  background:
+    radial-gradient(900px 520px at 4% -8%,#FFE066 0%,transparent 58%),
+    radial-gradient(820px 520px at 100% 0%,#FFB199 0%,transparent 55%),
+    radial-gradient(760px 520px at 45% 112%,#B8E8FF 0%,transparent 58%),
+    radial-gradient(620px 460px at 90% 90%,#D5C0FF 0%,transparent 55%),
+    linear-gradient(180deg,#FFF8EC 0%,#FFF1DA 100%);
+}
+button{font-family:inherit;color:inherit;border:none;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:5px solid var(--azul);outline-offset:4px}
+header{
+  display:flex;gap:8px;align-items:center;padding:10px 14px;flex-wrap:wrap;
+  background:rgba(255,255,255,.78);border-bottom:5px solid var(--tinta);position:sticky;top:0;z-index:9;
+}
+#logo{font-family:'Baloo 2';font-weight:800;font-size:clamp(18px,3vw,26px)}
+#quien{font-weight:900;font-size:clamp(15px,2.4vw,20px);background:var(--amarillo);
+  border:4px solid var(--tinta);border-radius:999px;padding:3px 14px}
+#estrellas{font-family:'Baloo 2';font-weight:800;font-size:clamp(18px,3vw,26px)}
+.bi{font-size:22px;background:var(--papel);border:4px solid var(--tinta);border-radius:16px;
+  padding:5px 12px;box-shadow:0 5px 0 rgba(58,36,21,.25)}
+.bi.on{background:var(--amarillo)}
+main{padding:18px 16px 60px;max-width:1100px;margin:0 auto}
+.pant{display:none}
+.pant.on{display:block;animation:ap .3s ease}
+@keyframes ap{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.globo{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.gato{font-size:clamp(80px,20vw,150px);line-height:1;filter:drop-shadow(0 6px 0 rgba(58,36,21,.15))}
+.dice{background:var(--papel);border:6px solid var(--tinta);border-radius:26px;padding:14px 18px;
+  font-size:clamp(19px,3vw,26px);font-weight:900;box-shadow:var(--sombra);flex:1}
+.orden{font-family:'Baloo 2';font-weight:800;font-size:clamp(28px,6vw,48px);text-align:center;margin:6px 0 14px}
+.orden .en{font-family:'Nunito';font-size:clamp(14px,2.2vw,18px);font-weight:700;color:#8C7A66}
+
+.pg{max-width:520px;margin:0 auto 16px;text-align:center}
+.pg .n{font-family:'Baloo 2';font-weight:800;font-size:clamp(20px,3.4vw,28px)}
+.barra{height:22px;border:5px solid var(--tinta);border-radius:999px;background:#fff;overflow:hidden;margin-top:6px}
+.barra i{display:block;height:100%;background:var(--verde);width:0;transition:width .3s}
+
+.rej{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.gr2{grid-template-columns:repeat(2,1fr);max-width:700px;margin:0 auto}
+.c{background:var(--papel);border:7px solid var(--tinta);border-radius:28px;padding:14px 8px;text-align:center;
+  box-shadow:var(--sombra)}
+.c:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(58,36,21,.2)}
+.c .e{font-size:clamp(56px,13vw,110px);line-height:1;display:block}
+.c .t{font-family:'Baloo 2';font-weight:800;font-size:clamp(19px,3vw,26px);margin-top:4px}
+.c.ok{background:#D8FFE4}
+.c.vista{opacity:.55}
+
+.caja{background:var(--papel);border:6px solid var(--tinta);border-radius:26px;padding:14px;
+  box-shadow:var(--sombra);margin:16px auto;max-width:840px}
+.eco{text-align:center;font-family:'Baloo 2';font-weight:800;font-size:clamp(24px,4.5vw,36px);min-height:64px}
+.fila{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.b{font-family:'Baloo 2';font-weight:800;font-size:clamp(20px,3.2vw,28px);color:#fff;background:var(--naranja);
+  border:6px solid var(--tinta);border-radius:22px;padding:16px 40px;box-shadow:0 7px 0 rgba(58,36,21,.3)}
+.b:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(58,36,21,.3)}
+.b.v{background:var(--verde)} .b.a{background:var(--azul)} .b.m{background:var(--morado)} .b.r{background:var(--rojo)}
+.b.s{background:var(--papel);color:var(--tinta)}
+input{font-family:'Baloo 2';font-weight:800;font-size:clamp(22px,4vw,30px);text-align:center;
+  border:6px solid var(--tinta);border-radius:22px;padding:10px 16px;width:min(420px,92%)}
+
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.mt{display:flex;gap:14px;align-items:center;text-align:left;border:7px solid var(--tinta);border-radius:28px;
+  padding:16px;box-shadow:var(--sombra);width:100%}
+.mt .e{font-size:clamp(48px,9vw,66px);line-height:1}
+.mt h3{font-family:'Baloo 2';font-size:clamp(21px,3.4vw,27px)}
+.mt p{font-size:clamp(15px,2.3vw,18px);font-weight:700;opacity:.8;margin-top:3px}
+.mt.hecha{filter:grayscale(1);opacity:.6}
+.m1{background:#FFE9CC}.m2{background:#D9F2FF}.m3{background:#E8FFE0}.m4{background:#FFE0F0}
+.m5{background:#EFE0FF}.m6{background:#FFF3C4}.m7{background:#D9FFFA}.m8{background:#ECECEC}
+
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:780px;margin:0 auto}
+.mc{aspect-ratio:1/1;border:7px solid var(--tinta);border-radius:24px;background:var(--morado);color:#fff;
+  font-family:'Baloo 2';font-weight:800;font-size:clamp(28px,6vw,48px);
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;box-shadow:var(--sombra)}
+.mc.ab{background:var(--papel);color:var(--tinta);font-size:clamp(17px,3.4vw,30px)}
+.mc.he{background:#D8FFE4;color:var(--tinta);font-size:clamp(17px,3.4vw,30px)}
+
+.escena{background:var(--papel);border:8px solid var(--tinta);border-radius:32px;padding:18px;text-align:center;
+  box-shadow:var(--sombra);max-width:760px;margin:0 auto}
+.escena .big{font-size:clamp(80px,20vw,150px);line-height:1.1}
+.escena .fr{font-family:'Baloo 2';font-weight:800;font-size:clamp(24px,5vw,40px);margin-top:8px}
+
+.profe{background:#FFF3B0;border:5px dashed #C79A00;border-radius:24px;padding:14px 16px;margin:18px 0;display:none}
+body.pf .profe{display:block}
+.profe h4{font-family:'Baloo 2';font-size:21px;margin-bottom:6px}
+.profe .g{background:#fff;border-radius:14px;padding:8px 12px;margin:8px 0;font-style:italic;font-weight:700}
+.profe .cr{background:#fff;border-left:7px solid var(--rojo);border-radius:10px;padding:8px 12px;margin-top:8px;font-weight:700}
+.en{display:none}
+body.eng .en{display:block}
+
+.cert{background:#fff;border:10px double var(--tinta);border-radius:22px;padding:20px}
+.cert .in{border:5px solid var(--verde);border-radius:16px;padding:20px;text-align:center}
+.cert h2{font-family:'Baloo 2';font-size:clamp(28px,6vw,46px)}
+.cert .nom{font-family:'Baloo 2';font-size:clamp(34px,8vw,66px);color:var(--morado);margin:10px 0}
+.pal{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.p1{border:5px solid var(--tinta);border-radius:16px;padding:8px 14px;font-family:'Baloo 2';font-weight:800;
+  font-size:clamp(17px,2.6vw,22px);color:#fff}
+.deber{background:#FFF3C4;border:5px solid var(--tinta);border-radius:18px;padding:12px;font-weight:900;
+  font-size:clamp(18px,3vw,24px);margin-top:12px}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+td,th{border:4px solid var(--tinta);padding:8px 10px;text-align:left;font-weight:700;font-size:17px}
+th{background:var(--amarillo);font-family:'Baloo 2'}
+@media(max-width:560px){.mem{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{header,.b,.profe,.fila{display:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div id="logo">🐱 TOMATE · 1</div>
+  <div id="quien">🏠 —</div>
+  <div id="estrellas">⭐ 0 / 6</div>
+  <div style="flex:1"></div>
+  <button class="bi" id="b-en" onclick="tEn()">EN</button>
+  <button class="bi" id="b-profe" onclick="tPf()">👩‍🏫</button>
+  <button class="bi" onclick="alMenu()">🏠</button>
+</header>
+
+<main>
+
+<!-- ===== NOMBRE ===== -->
+<section class="pant on" id="p-nombre">
+  <div class="globo">
+    <div class="gato">🐱</div>
+    <div class="dice">¡Hola! Yo soy <b>Tomate</b>. Yo soy un gato y yo me escondo en la casa. ¿Cómo te llamas?
+      <div class="en">Hi! I'm Tomate the cat. I hide in the house. What's your name?</div>
+    </div>
+  </div>
+  <div class="caja" style="text-align:center">
+    <input id="in-nombre" placeholder="Tu nombre" maxlength="16">
+    <div class="fila"><button class="b" onclick="empezar()">¡Vamos! 🏠</button></div>
+  </div>
+</section>
+
+<!-- ===== MENÚ ===== -->
+<section class="pant" id="p-menu">
+  <div class="globo">
+    <div class="gato">🐱</div>
+    <div class="dice">Hoy me escondo en <b>mi casa</b>. ¿Con qué jugamos?
+      <div class="en">Today I hide in my house. What shall we play?</div>
+    </div>
+  </div>
+  <div class="menu" id="menu">
+    <button class="mt m1" id="mt1" onclick="ir(1)"><span class="e">🏠</span><div><h3>1. La casa de Tomate</h3><p>Toca y escucha · 8 min</p></div></button>
+    <button class="mt m2" id="mt2" onclick="ir(2)"><span class="e">🔦</span><div><h3>2. ¿Dónde está Tomate?</h3><p>Escucha y toca · 8 min</p></div></button>
+    <button class="mt m3" id="mt3" onclick="ir(3)"><span class="e">🧠</span><div><h3>3. Memoria de la casa</h3><p>Encuentra las parejas · 8 min</p></div></button>
+    <button class="mt m4" id="mt4" onclick="ir(4)"><span class="e">✅</span><div><h3>4. ¿Sí o no?</h3><p>Dos botones grandes · 7 min</p></div></button>
+    <button class="mt m5" id="mt5" onclick="ir(5)"><span class="e">🎤</span><div><h3>5. Habla con Tomate</h3><p>Dilo en voz alta · 9 min</p></div></button>
+    <button class="mt m6" id="mt6" onclick="ir(6)"><span class="e">📖</span><div><h3>6. El cuento de Tomate</h3><p>Tú eliges qué pasa · 6 min</p></div></button>
+    <button class="mt m7" id="mt7" onclick="ir(7)"><span class="e">🏆</span><div><h3>7. Certificado</h3><p>Tu premio · 4 min</p></div></button>
+    <button class="mt m8" onclick="ir(8)"><span class="e">📋</span><div><h3>Plan de clase</h3><p>Para el profe</p></div></button>
+  </div>
+  <div class="profe">
+    <h4>Antes de empezar · 50 min</h4>
+    <div class="g">"Mira: esta es la casa de Tomate. Tomate es un gato y se esconde. Nosotros lo buscamos."</div>
+    <p>Punto único de la clase: <b>está en + habitación</b>. Todo lo demás es repaso. El niño no tiene que conjugar <i>estar</i>: solo produce <b>está en</b> como bloque fijo.</p>
+    <div class="cr">Si en los 5 primeros minutos no dice ninguna palabra en voz alta, salta a la 2 (ahí solo hay que tocar) y vuelve a la 1 al final.</div>
+  </div>
+</section>
+
+<!-- ===== 1 · TOCA Y ESCUCHA ===== -->
+<section class="pant" id="p-1">
+  <div class="orden">Toca y escucha<div class="en">Tap and listen</div></div>
+  <div class="pg"><div class="n" id="pgn-1">0 / 8</div><div class="barra"><i id="pgb-1"></i></div></div>
+  <div class="rej" id="rej-1"></div>
+  <div class="caja eco" id="eco-1">👆</div>
+  <div class="profe">
+    <h4>1 · La casa de Tomate · 8 min</h4>
+    <div class="g">"La cocina. ¿Dónde está Tomate? Tomate está EN LA COCINA. Ahora tú: está en la cocina."</div>
+    <p>Ocho habitaciones. Cada carta habla sola. Repite tú la frase entera después de cada toque, aunque el niño solo diga la palabra: la frase entra por el oído antes que por la boca.</p>
+    <div class="cr">Si repite las ocho a la primera, no las repases: vete a la 5, donde tiene que producir.</div>
+  </div>
+  <div class="fila"><button class="b s" onclick="alMenu()">🏠 Menú</button></div>
+</section>
+
+<!-- ===== 2 · ESCUCHA Y TOCA ===== -->
+<section class="pant" id="p-2">
+  <div class="orden">Escucha y toca<div class="en">Listen and tap</div></div>
+  <div class="pg"><div class="n" id="pgn-2">0 / 6</div><div class="barra"><i id="pgb-2"></i></div></div>
+  <div class="caja" style="text-align:center">
+    <div class="eco" id="dice-2">🐱</div>
+    <button class="b a" onclick="repite2()">🔊 Otra vez</button>
+  </div>
+  <div class="rej gr2" id="rej-2"></div>
+  <div class="caja eco" id="eco-2">👂</div>
+  <div class="profe">
+    <h4>2 · ¿Dónde está Tomate? · 8 min</h4>
+    <div class="g">"Escucha a Tomate. ¿Está en el baño o está en el jardín? Toca."</div>
+    <p>Dos opciones grandes, sin reloj y sin penalización: si falla, suena otra vez y sigue. Aquí solo comprende; hablar viene en la 5.</p>
+    <div class="cr">Si acierta seis seguidas sin dudar, tapa la pantalla con la mano y que responda solo de oído.</div>
+  </div>
+  <div class="fila"><button class="b s" onclick="alMenu()">🏠 Menú</button></div>
+</section>
+
+<!-- ===== 3 · MEMORIA ===== -->
+<section class="pant" id="p-3">
+  <div class="orden">Encuentra las parejas<div class="en">Find the pairs</div></div>
+  <div class="pg"><div class="n" id="pgn-3">0 / 6</div><div class="barra"><i id="pgb-3"></i></div></div>
+  <div class="mem" id="mem"></div>
+  <div class="caja eco" id="eco-3">🧠</div>
+  <div class="profe">
+    <h4>3 · Memoria de la casa · 8 min</h4>
+    <div class="g">"Levanta dos. ¿Qué es? Dilo: la cocina."</div>
+    <p>Seis parejas: dibujo con palabra. Obliga a decir la palabra en voz alta cada vez que levanta una carta, aunque no sea pareja. Ese es el verdadero ejercicio; el juego es la excusa.</p>
+    <div class="cr">Si se atasca buscando, dile tú dónde está una: se juega para hablar, no para entrenar la memoria.</div>
+  </div>
+  <div class="fila"><button class="b s" onclick="alMenu()">🏠 Menú</button></div>
+</section>
+
+<!-- ===== 4 · SÍ O NO ===== -->
+<section class="pant" id="p-4">
+  <div class="orden">¿Sí o no?<div class="en">Yes or no?</div></div>
+  <div class="pg"><div class="n" id="pgn-4">0 / 6</div><div class="barra"><i id="pgb-4"></i></div></div>
+  <div class="escena">
+    <div class="big" id="big-4">🐱</div>
+    <div class="fr" id="fr-4">—</div>
+  </div>
+  <div class="fila">
+    <button class="b v" onclick="sino(true)" style="font-size:clamp(26px,5vw,40px)">✅ SÍ</button>
+    <button class="b r" onclick="sino(false)" style="font-size:clamp(26px,5vw,40px)">❌ NO</button>
+  </div>
+  <div class="caja eco" id="eco-4">👀</div>
+  <div class="profe">
+    <h4>4 · ¿Sí o no? · 7 min</h4>
+    <div class="g">"Mira el dibujo. Yo digo: Tomate está en la cocina. ¿Sí o no?"</div>
+    <p>Lee tú la frase en voz alta antes de que toque el botón, siempre. Cuando diga NO, pídele la buena: "¿Entonces dónde está?".</p>
+    <div class="cr">Si contesta sin mirar el dibujo, tapa los botones dos segundos y hazle señalar la habitación con el dedo primero.</div>
+  </div>
+  <div class="fila"><button class="b s" onclick="alMenu()">🏠 Menú</button></div>
+</section>
+
+<!-- ===== 5 · HABLAR ===== -->
+<section class="pant" id="p-5">
+  <div class="orden">Dilo en voz alta<div class="en">Say it out loud</div></div>
+  <div class="pg"><div class="n" id="pgn-5">0 / 6</div><div class="barra"><i id="pgb-5"></i></div></div>
+  <div class="escena">
+    <div class="big" id="big-5">🐱</div>
+    <div class="fr">Tomate está en…</div>
+    <div class="fr" id="pista-5" style="color:#B0A08C">_______</div>
+  </div>
+  <div class="fila">
+    <button class="b s" onclick="pista5()">💡 Pista</button>
+    <button class="b a" onclick="oir5()">🔊 Escucha</button>
+  </div>
+  <div class="fila">
+    <button class="b v" onclick="dijo(true)">Lo dijo ✓</button>
+    <button class="b s" onclick="dijo(false)">Otra vez 🔁</button>
+  </div>
+  <div class="caja eco" id="eco-5">🎤</div>
+  <div class="profe">
+    <h4>5 · Habla con Tomate · 9 min — LA ACTIVIDAD CLAVE</h4>
+    <div class="g">"Yo no digo nada. Tú se lo dices a Tomate: Tomate está en el garaje."</div>
+    <p>Decides tú, no el ordenador. Cuenta como bueno si dice <b>está en + habitación</b>, aunque se coma el artículo o pronuncie regular. No cuentes solo la palabra suelta ("garaje"): ahí pulsas <i>Otra vez</i> y le das el modelo entero.</p>
+    <div class="cr">Si falla dos seguidas, dilo tú primero y que repita detrás: eso también cuenta como bueno. Nunca dejes la actividad sin la estrella.</div>
+  </div>
+  <div class="fila"><button class="b s" onclick="alMenu()">🏠 Menú</button></div>
+</section>
+
+<!-- ===== 6 · CUENTO ===== -->
+<section class="pant" id="p-6">
+  <div class="orden">Tú eliges qué pasa<div class="en">You choose what happens</div></div>
+  <div class="pg"><div class="n" id="pgn-6">0 / 4</div><div class="barra"><i id="pgb-6"></i></div></div>
+  <div class="escena">
+    <div class="big" id="big-6">🐱</div>
+    <div class="fr" id="txt-6">—</div>
+  </div>
+  <div class="fila" id="ops-6"></div>
+  <div class="profe">
+    <h4>6 · El cuento de Tomate · 6 min</h4>
+    <div class="g">"Tomate tiene hambre. ¿Va al jardín o va a la cocina? Tú eliges."</div>
+    <p>No hay opción mala: las dos continúan el cuento. Antes de que toque, pídele que diga en voz alta la habitación que elige. Cierre suave de la clase.</p>
+    <div class="cr">Si queda tiempo, vuelve a contarlo tú entero y que él diga solo las habitaciones.</div>
+  </div>
+  <div class="fila"><button class="b s" onclick="alMenu()">🏠 Menú</button></div>
+</section>
+
+<!-- ===== 7 · CERTIFICADO ===== -->
+<section class="pant" id="p-7">
+  <div id="candado" style="text-align:center">
+    <div class="escena">
+      <div class="big">🔒</div>
+      <div class="fr">Te faltan estrellas</div>
+      <p style="font-weight:800;font-size:22px;margin-top:10px" id="faltan">—</p>
+    </div>
+    <div class="fila"><button class="b" onclick="alMenu()">🏠 Volver a jugar</button></div>
+  </div>
+  <div id="cert-box" style="display:none">
+    <div class="cert">
+      <div class="in">
+        <h2>🏆 CERTIFICADO 🏆</h2>
+        <p style="font-weight:900;font-size:20px">Este certificado es para</p>
+        <div class="nom" id="cert-nom">—</div>
+        <p style="font-weight:900;font-size:clamp(18px,3vw,24px)">por encontrar a Tomate en toda la casa<br>y decir <b>«está en…»</b> él solo 🐱</p>
+        <div class="pal" id="cert-pal"></div>
+        <div class="deber">📌 Deber para casa: enseña tu casa a Tomate. Di <b>«está en…»</b> con 3 cosas de verdad: <i>mi cama está en el dormitorio</i>.</div>
+      </div>
+    </div>
+    <div class="fila">
+      <button class="b a" onclick="window.print()">🖨️ Imprimir</button>
+      <button class="b s" onclick="alMenu()">🏠 Menú</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8 · PLAN ===== -->
+<section class="pant" id="p-8">
+  <div class="orden">Plan de clase</div>
+  <div class="caja">
+    <p style="font-weight:900;font-size:20px">Objetivo: al terminar, el niño dice <b>«está en + habitación»</b> él solo, sin modelo delante.</p>
+    <table>
+      <tr><th>Min</th><th>Actividad</th><th>Qué mira el profe</th></tr>
+      <tr><td>0-2</td><td>Nombre y saludo</td><td>Que diga su nombre en español</td></tr>
+      <tr><td>2-10</td><td>1 · La casa</td><td>Repite las 8 habitaciones</td></tr>
+      <tr><td>10-18</td><td>2 · ¿Dónde está?</td><td>Comprende de oído sin mirar la palabra</td></tr>
+      <tr><td>18-26</td><td>3 · Memoria</td><td>Dice la palabra al levantar cada carta</td></tr>
+      <tr><td>26-33</td><td>4 · ¿Sí o no?</td><td>Corrige con la habitación buena</td></tr>
+      <tr><td>33-42</td><td>5 · Habla con Tomate</td><td><b>Produce la frase entera</b></td></tr>
+      <tr><td>42-48</td><td>6 · Cuento</td><td>Elige diciendo la habitación</td></tr>
+      <tr><td>48-50</td><td>7 · Certificado</td><td>Deber para casa</td></tr>
+    </table>
+    <p style="font-weight:800;margin-top:12px">Si solo hay 30 minutos: 1, 2 y 5. La 5 no se salta nunca.</p>
+    <p style="font-weight:800;margin-top:8px">Gancho para la Parte 2: Tomate se esconde <i>debajo</i> de los muebles. Dilo al despedirte.</p>
+  </div>
+  <div class="fila"><button class="b s" onclick="alMenu()">🏠 Menú</button></div>
+</section>
+
+</main>
+
+<script>
+/* ============ DATOS ============ */
+const V=[
+ {t:'la cocina',    e:'🍳', c:'#FF3B5C'},
+ {t:'el baño',      e:'🛁', c:'#2E9BFF'},
+ {t:'el salón',     e:'🛋️', c:'#B14BF4'},
+ {t:'el dormitorio',e:'🛏️', c:'#FF8A00'},
+ {t:'el jardín',    e:'🌳', c:'#2FD968'},
+ {t:'el garaje',    e:'🚗', c:'#00D9D0'},
+ {t:'la escalera',  e:'🪜', c:'#FF4FA3'},
+ {t:'la terraza',   e:'🪴', c:'#C79A00'}
+];
+const MAX=6;
+let estrellas=0, hechas={}, nombre='';
+
+function habla(t){
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=.8;speechSynthesis.speak(u);}catch(e){}
+}
+function tEn(){document.body.classList.toggle('eng');document.getElementById('b-en').classList.toggle('on');}
+function tPf(){document.body.classList.toggle('pf');document.getElementById('b-profe').classList.toggle('on');}
+function pinta(){document.getElementById('estrellas').textContent='⭐ '+estrellas+' / '+MAX;}
+function prog(n,hecho,total){
+  document.getElementById('pgn-'+n).textContent=hecho+' / '+total;
+  document.getElementById('pgb-'+n).style.width=Math.round(hecho*100/total)+'%';
+}
+function cerrar(n,msg){
+  if(!hechas[n]){hechas[n]=1;estrellas++;pinta();document.getElementById('mt'+n).classList.add('hecha');}
+  const eco=document.getElementById('eco-'+n);
+  if(eco)eco.textContent='⭐ '+msg;
+  habla('¡Muy bien! Una estrella.');
+  setTimeout(alMenu,1900);
+}
+function ir(n){
+  document.querySelectorAll('.pant').forEach(p=>p.classList.remove('on'));
+  document.getElementById('p-'+n).classList.add('on');
+  window.scrollTo(0,0);
+  if(n===1)act1(); if(n===2)act2(); if(n===3)act3();
+  if(n===4)act4(); if(n===5)act5(); if(n===6)act6(); if(n===7)act7();
+}
+function alMenu(){
+  document.querySelectorAll('.pant').forEach(p=>p.classList.remove('on'));
+  document.getElementById('p-menu').classList.add('on');window.scrollTo(0,0);
+  document.getElementById('mt7').classList.toggle('hecha',estrellas<MAX);
+}
+function empezar(){
+  nombre=(document.getElementById('in-nombre').value||'Campeón').trim();
+  document.getElementById('quien').textContent='🏠 '+nombre;
+  habla('¡Hola '+nombre+'! Yo soy Tomate.');
+  alMenu();
+}
+
+/* ===== 1 · toca y escucha ===== */
+let tocadas={};
+function act1(){
+  const c=document.getElementById('rej-1');
+  if(c.childElementCount)return;
+  V.forEach((v,i)=>{
+    const b=document.createElement('button');
+    b.className='c';b.style.borderColor=v.c;
+    b.innerHTML='<span class="e">'+v.e+'</span><span class="t" style="color:'+v.c+'">'+v.t+'</span>';
+    b.onclick=()=>{
+      habla('Tomate está en '+v.t);
+      document.getElementById('eco-1').textContent='🐱 Tomate está en '+v.t;
+      b.classList.add('vista');
+      if(!tocadas[i]){tocadas[i]=1;const n=Object.keys(tocadas).length;prog(1,n,V.length);
+        if(n===V.length)setTimeout(()=>cerrar(1,'¡Ya conoces toda la casa!'),900);}
+    };
+    c.appendChild(b);
+  });
+  prog(1,Object.keys(tocadas).length,V.length);
+}
+
+/* ===== 2 · escucha y toca ===== */
+let r2=[],i2=0,ok2=0;
+function act2(){
+  if(hechas[2]){ok2=0;i2=0;}
+  r2=V.slice().sort(()=>Math.random()-.5).slice(0,6);
+  ok2=0;i2=0;prog(2,0,6);ronda2();
+}
+function ronda2(){
+  const buena=r2[i2];
+  let otra=V[Math.floor(Math.random()*V.length)];
+  while(otra.t===buena.t)otra=V[Math.floor(Math.random()*V.length)];
+  document.getElementById('dice-2').textContent='🐱 «Estoy en '+buena.t+'»';
+  habla('Estoy en '+buena.t);
+  const c=document.getElementById('rej-2');c.innerHTML='';
+  [buena,otra].sort(()=>Math.random()-.5).forEach(v=>{
+    const b=document.createElement('button');
+    b.className='c';b.style.borderColor=v.c;
+    b.innerHTML='<span class="e">'+v.e+'</span><span class="t" style="color:'+v.c+'">'+v.t+'</span>';
+    b.onclick=()=>{
+      if(v.t===buena.t){
+        b.classList.add('ok');
+        document.getElementById('eco-2').textContent='¡SÍ! 🐱 está en '+buena.t;
+        habla('¡Muy bien! Está en '+buena.t);
+        ok2++;prog(2,ok2,6);i2++;
+        if(ok2===6){setTimeout(()=>cerrar(2,'¡Lo encontraste 6 veces!'),1200);}
+        else setTimeout(ronda2,1400);
+      }else{
+        document.getElementById('eco-2').textContent='Casi… escucha otra vez 👂';
+        habla('Escucha. Estoy en '+buena.t);
+      }
+    };
+    c.appendChild(b);
+  });
+}
+function repite2(){if(r2[i2])habla('Estoy en '+r2[i2].t);}
+
+/* ===== 3 · memoria ===== */
+let m3=[],ab=[],par=0,bloq=false;
+function act3(){
+  const seis=V.slice().sort(()=>Math.random()-.5).slice(0,6);
+  m3=[];par=0;ab=[];bloq=false;
+  seis.forEach((v,i)=>{m3.push({id:i,v:v,tipo:'e'});m3.push({id:i,v:v,tipo:'t'});});
+  m3.sort(()=>Math.random()-.5);
+  const c=document.getElementById('mem');c.innerHTML='';prog(3,0,6);
+  m3.forEach((x,k)=>{
+    const b=document.createElement('button');
+    b.className='mc';b.textContent='🐱';b.dataset.k=k;
+    b.onclick=()=>voltea(b,x);
+    c.appendChild(b);
+  });
+  document.getElementById('eco-3').textContent='🧠';
+}
+function voltea(b,x){
+  if(bloq||b.classList.contains('ab')||b.classList.contains('he'))return;
+  b.classList.add('ab');
+  b.textContent = x.tipo==='e' ? x.v.e : x.v.t;
+  b.style.color=x.v.c;
+  habla(x.v.t);
+  ab.push({b:b,x:x});
+  if(ab.length===2){
+    bloq=true;
+    const [a,z]=ab;
+    if(a.x.id===z.x.id && a.b!==z.b){
+      setTimeout(()=>{
+        a.b.className='mc he';z.b.className='mc he';
+        par++;prog(3,par,6);
+        document.getElementById('eco-3').textContent='¡Pareja! '+a.x.v.t;
+        ab=[];bloq=false;
+        if(par===6)setTimeout(()=>cerrar(3,'¡Seis parejas!'),800);
+      },700);
+    }else{
+      setTimeout(()=>{
+        [a,z].forEach(o=>{o.b.className='mc';o.b.textContent='🐱';o.b.style.color='#fff';});
+        ab=[];bloq=false;
+      },1200);
+    }
+  }
+}
+
+/* ===== 4 · sí o no ===== */
+let r4=[],i4=0,ok4=0;
+function act4(){
+  r4=[];
+  const mez=V.slice().sort(()=>Math.random()-.5);
+  for(let k=0;k<6;k++){
+    const real=mez[k%mez.length];
+    const verdad=k%2===0;
+    let dicha=real;
+    if(!verdad){do{dicha=V[Math.floor(Math.random()*V.length)];}while(dicha.t===real.t);}
+    r4.push({real:real,dicha:dicha,v:verdad});
+  }
+  r4.sort(()=>Math.random()-.5);
+  i4=0;ok4=0;prog(4,0,6);pinta4();
+}
+function pinta4(){
+  const r=r4[i4];
+  document.getElementById('big-4').textContent='🐱 '+r.real.e;
+  const f='Tomate está en '+r.dicha.t;
+  const el=document.getElementById('fr-4');el.textContent=f;el.style.color=r.dicha.c;
+  habla(f);
+  document.getElementById('eco-4').textContent='👀';
+}
+function sino(resp){
+  const r=r4[i4];
+  if(resp===r.v){
+    ok4++;prog(4,ok4,6);
+    document.getElementById('eco-4').textContent= r.v ? '¡SÍ! Está en '+r.real.t : '¡NO! Está en '+r.real.t;
+    habla(r.v?'¡Sí! Está en '+r.real.t:'¡No! Está en '+r.real.t);
+    i4++;
+    if(ok4===6)setTimeout(()=>cerrar(4,'¡Seis aciertos!'),1300);
+    else setTimeout(pinta4,1500);
+  }else{
+    document.getElementById('eco-4').textContent='Mira el dibujo otra vez 👀';
+    habla('Mira. Tomate está en '+r.real.t);
+  }
+}
+
+/* ===== 5 · hablar ===== */
+let r5=[],i5=0,ok5=0;
+function act5(){
+  r5=V.slice().sort(()=>Math.random()-.5).slice(0,6);
+  i5=0;ok5=0;prog(5,0,6);pinta5();
+}
+function pinta5(){
+  const v=r5[i5];
+  document.getElementById('big-5').textContent='🐱 '+v.e;
+  document.getElementById('pista-5').textContent='_______';
+  document.getElementById('pista-5').style.color='#B0A08C';
+  document.getElementById('eco-5').textContent='🎤 Díselo tú';
+}
+function pista5(){
+  const v=r5[i5];
+  document.getElementById('pista-5').textContent=v.t;
+  document.getElementById('pista-5').style.color=v.c;
+}
+function oir5(){const v=r5[i5];habla('Tomate está en '+v.t);}
+function dijo(bien){
+  if(bien){
+    ok5++;prog(5,ok5,6);
+    document.getElementById('eco-5').textContent='⭐ ¡Bravo! '+r5[i5].t;
+    habla('¡Muy bien!');
+    i5=(i5+1)%r5.length;
+    if(ok5===6)setTimeout(()=>cerrar(5,'¡Hablaste seis veces!'),1200);
+    else setTimeout(pinta5,1200);
+  }else{
+    oir5();
+    document.getElementById('eco-5').textContent='Escucha y repite 🔁';
+  }
+}
+
+/* ===== 6 · cuento ===== */
+const CUENTO=[
+ {t:'Tomate tiene hambre. ¿Adónde va?', e:'🐱',
+  ops:[{l:'🍳 la cocina',r:'Tomate está en la cocina. ¡Hay pescado! 🐟'},
+       {l:'🌳 el jardín',r:'Tomate está en el jardín. ¡Hay un pájaro! 🐦'}]},
+ {t:'Tomate está sucio. ¿Adónde va?', e:'😾',
+  ops:[{l:'🛁 el baño',r:'Tomate está en el baño. ¡Agua, no! 💦'},
+       {l:'🚗 el garaje',r:'Tomate está en el garaje. ¡Más sucio todavía! 🛞'}]},
+ {t:'Tomate tiene sueño. ¿Adónde va?', e:'😽',
+  ops:[{l:'🛏️ el dormitorio',r:'Tomate está en el dormitorio. Zzz… 😴'},
+       {l:'🛋️ el salón',r:'Tomate está en el salón. Zzz… 😴'}]},
+ {t:'¡Viene el perro! ¿Adónde se esconde?', e:'🙀',
+  ops:[{l:'🪜 la escalera',r:'Tomate está en la escalera. ¡No lo ve! 🐶'},
+       {l:'🪴 la terraza',r:'Tomate está en la terraza. ¡No lo ve! 🐶'}]}
+];
+let i6=0;
+function act6(){i6=0;prog(6,0,4);pinta6();}
+function pinta6(){
+  if(i6>=CUENTO.length){cerrar(6,'¡Fin del cuento!');return;}
+  const e=CUENTO[i6];
+  document.getElementById('big-6').textContent=e.e;
+  document.getElementById('txt-6').textContent=e.t;
+  habla(e.t);
+  const c=document.getElementById('ops-6');c.innerHTML='';
+  e.ops.forEach(o=>{
+    const b=document.createElement('button');
+    b.className='b m';b.textContent=o.l;
+    b.onclick=()=>{
+      document.getElementById('txt-6').textContent=o.r;
+      habla(o.r);c.innerHTML='';
+      i6++;prog(6,i6,4);
+      setTimeout(pinta6,2400);
+    };
+    c.appendChild(b);
+  });
+}
+
+/* ===== 7 · certificado ===== */
+function act7(){
+  const lock=estrellas<MAX;
+  document.getElementById('candado').style.display=lock?'block':'none';
+  document.getElementById('cert-box').style.display=lock?'none':'block';
+  if(lock){document.getElementById('faltan').textContent='Tienes '+estrellas+' de '+MAX+'. Juega '+(MAX-estrellas)+' más y vuelve. 🐱';return;}
+  document.getElementById('cert-nom').textContent=nombre;
+  const c=document.getElementById('cert-pal');c.innerHTML='';
+  V.forEach(v=>{
+    const d=document.createElement('div');
+    d.className='p1';d.style.background=v.c;d.textContent=v.e+' '+v.t;
+    c.appendChild(d);
+  });
+  const d=document.createElement('div');
+  d.className='p1';d.style.background='#3A2415';d.textContent='🐱 está en…';
+  c.appendChild(d);
+  habla('¡Enhorabuena '+nombre+'!');
+}
+pinta();
+</script>
+</body>
+</html>

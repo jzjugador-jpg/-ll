@@ -1,0 +1,322 @@
+[
+  {
+    "id": "mi-dia-y-mis-razones",
+    "titulo": "Mi día y mis razones",
+    "emoji": "🏅",
+    "color": "#B8891A",
+    "para": "Preadolescentes de 11 a 13 años",
+    "nivel": "A1 alto → A2",
+    "sesiones_txt": "4 clases + evaluación",
+    "objetivo": "Al terminar, cuenta su día entero hablando 90 segundos seguidos y explica por qué hace cada cosa. Es la primera ruta de la biblioteca que se cierra con evaluación y certificado.",
+    "entrada": "Conjuga el presente regular y usa tener, poder y hacer en primera persona.",
+    "salida": "Supera la evaluación: 70 puntos y 11 de 18 criterios de la parte hablada.",
+    "certifica": true,
+    "umbral": "70 puntos sobre 100 y 11 de 18 criterios hablados. Las dos condiciones, no una.",
+    "puede": [
+      "Cuenta su rutina diaria completa, en orden y con horas.",
+      "Coloca bien el pronombre de los verbos reflexivos.",
+      "Conjuga en presente los irregulares más frecuentes.",
+      "Explica el motivo y la finalidad de lo que hace.",
+      "Sostiene una conversación sobre su día y responde repreguntas."
+    ],
+    "sesiones": [
+      {
+        "archivo": "clases/clase-presente-irregular-la-bota.html",
+        "porque": "Entra por el presente irregular con la metáfora de la bota y el mundo del fútbol. Sin estos verbos, el contraste de la sesión siguiente no se puede ver.",
+        "salida": "Usa doce verbos irregulares hablando, sin regularizarlos."
+      },
+      {
+        "archivo": "clases/clase-reflexivos-espejo-magico.html",
+        "porque": "Los reflexivos son el corazón de contar una rutina y en inglés no existen igual. Arranca repasando los verbos de la sesión 1 para que se vea duermo frente a me duermo.",
+        "salida": "Encadena su rutina completa sin poner el pronombre al final."
+      },
+      {
+        "archivo": "clases/clase-por-y-para-dos-flechas.html",
+        "porque": "Ya sabe qué hace cada día; aquí aprende a decir por qué. Los ejemplos salen de su propia rutina, no de frases de manual.",
+        "salida": "Elige entre por y para sin pararse a pensar."
+      },
+      {
+        "archivo": "clases/clase-un-dia-en-mi-vida.html",
+        "porque": "No enseña nada nuevo: junta las tres anteriores en una sola producción hablada larga. Es donde ocurre la transferencia y es la sesión que casi nadie hace.",
+        "salida": "Habla 90 segundos seguidos y aguanta tres repreguntas."
+      },
+      {
+        "archivo": "clases/evaluacion-ruta-mi-dia.html",
+        "porque": "Evaluación de 30 minutos con la mitad de la nota en la parte hablada. Si no llega al umbral, no dice suspenso: dice qué clase repetir.",
+        "salida": "Certificado de ruta, o diagnóstico con la clase concreta que hay que volver a dar."
+      }
+    ],
+    "huecos": []
+  },
+  {
+    "id": "primeras-palabras",
+    "titulo": "Mis primeras palabras",
+    "emoji": "🍓",
+    "color": "#12B76A",
+    "para": "Niños de 4 a 7 años",
+    "nivel": "A0 → A1",
+    "sesiones_txt": "3 clases + 1 pendiente",
+    "objetivo": "Al terminar, el niño nombra unas 30 palabras de comida y color y las mete en una frase de tres palabras («quiero la manzana roja»), sin traducir del inglés.",
+    "entrada": "No hace falta nada. Es el punto de partida absoluto.",
+    "salida": "Contesta «¿qué quieres?» y «¿qué comes?» con una frase entera, sin que le des el principio.",
+    "sesiones": [
+      {
+        "archivo": "clases/momo-frutas-colores.html",
+        "porque": "Entra por comida y color, que son las dos cosas que un niño de esa edad ya sabe señalar en su idioma. El verbo querer viene de regalo dentro del juego.",
+        "salida": "Dice el nombre de cinco frutas sin mirar la pantalla."
+      },
+      {
+        "archivo": "clases/momo-verduras-parte2.html",
+        "porque": "Mismo personaje, mismo mecanismo, vocabulario nuevo. La segunda vez el niño ya no aprende la interfaz: aprende español.",
+        "salida": "Distingue fruta de verdura y usa «como» y «quiero» sin mezclarlos."
+      },
+      {
+        "archivo": "clases/mision3-fabrica-de-frases.html",
+        "porque": "Aquí se junta todo lo anterior en frases. Es la sesión que convierte una lista de palabras en habla.",
+        "salida": "Construye tres frases seguidas con tengo/tiene sin ayuda."
+      },
+      {
+        "archivo": "clases/clase-animales-la-selva-de-nilo.html",
+        "porque": "Ya nombra frutas y verduras y ya junta palabras con tengo y tiene. Los animales reutilizan ese mismo verbo con vocabulario que el niño trae de casa, así que puede describir sin aprender gramática nueva.",
+        "salida": "describe un animal con una frase entera del tipo «el elefante tiene una nariz grande»"
+      }
+    ],
+    "huecos": []
+  },
+  {
+    "id": "hablo-de-mi",
+    "titulo": "Hablo de mí",
+    "emoji": "🙋",
+    "color": "#FF5A36",
+    "para": "Niños de 7 a 10 años",
+    "nivel": "A0 → A1",
+    "sesiones_txt": "4 clases + 1 pendiente",
+    "objetivo": "Al terminar, el niño habla un minuto seguido sobre sí mismo: qué tiene, qué puede hacer, quién es su familia. Y sabe cambiar de persona: yo, tú, él.",
+    "entrada": "Sabe saludar y decir su nombre. Nada más.",
+    "salida": "Contesta cuatro preguntas seguidas sobre su vida sin leer ningún modelo de la pantalla.",
+    "sesiones": [
+      {
+        "archivo": "clases/clase-cognados-7-anos.html",
+        "porque": "Primera sesión de todas: le enseña que ya sabe cientos de palabras en español sin haberlas estudiado. Sirve para quitar el miedo, no para enseñar contenido.",
+        "salida": "Se atreve a decir una palabra en voz alta sin que se la pidas dos veces."
+      },
+      {
+        "archivo": "clases/clase-futbol-tener-poder-hacer.html",
+        "porque": "Los tres verbos que sostienen todo lo demás, en primera persona y en un mundo que le importa.",
+        "salida": "Dice «yo tengo», «yo puedo» y «yo hago» en voz alta sin modelo delante."
+      },
+      {
+        "archivo": "clases/mision2-volcan-v4.html",
+        "porque": "Añade a las personas de su casa. Ya tiene verbos: ahora tiene de quién hablar.",
+        "salida": "Presenta a tres miembros de su familia con una frase cada uno."
+      },
+      {
+        "archivo": "clases/la-fabrica-de-monstruos.html",
+        "porque": "Mismo trío de verbos, pero cambiando de persona. Es el salto real de A0 a A1 y por eso va al final, cuando las formas de «yo» ya salen solas.",
+        "salida": "Corrige él mismo cuando dice «tú tengo». Ahí está hecho."
+      },
+      {
+        "archivo": "clases/clase-ropa-el-armario-de-lola.html",
+        "porque": "Después de tener, poder y hacer, llevar es el siguiente verbo que le deja hablar de sí mismo mirándose. La ropa es el único vocabulario que el alumno tiene puesto encima mientras habla.",
+        "salida": "dice qué lleva puesto con tres prendas y un color, sin modelo delante"
+      },
+      {
+        "archivo": "clases/clase-me-gusta-el-marcador.html",
+        "porque": "Cierra la ruta: ya sabe decir qué tiene, qué hace y qué lleva; falta decir qué le gusta. Es la primera estructura en la que el español no se parece al inglés, y por eso va al final.",
+        "salida": "dice cinco cosas que le gustan eligiendo bien entre gusta y gustan"
+      }
+    ],
+    "huecos": []
+  },
+  {
+    "id": "mi-dia",
+    "titulo": "Mi día entero",
+    "emoji": "⏰",
+    "color": "#8B5CF6",
+    "para": "Niños de 9 a 12 años",
+    "nivel": "A1",
+    "sesiones_txt": "2 clases + 2 pendientes",
+    "objetivo": "Al terminar, cuenta su día de la mañana a la noche, en orden y con horas. Es la primera vez que produce un texto largo, no frases sueltas.",
+    "entrada": "Ya usa tener, poder y hacer en yo/tú/él. Es decir: viene de la ruta «Hablo de mí».",
+    "salida": "Cuenta seis cosas de su día seguidas, en orden, usando al menos dos verbos reflexivos.",
+    "sesiones": [
+      {
+        "archivo": "clases/la-fabrica-de-monstruos.html",
+        "porque": "Sirve de puente y de repaso si viene de otra ruta o de otro profesor. Si ya la ha hecho, sáltala y empieza por la siguiente.",
+        "salida": "Ya la tiene hecha o la pasa sin fallos."
+      },
+      {
+        "archivo": "clases/clase-la-hora-el-reloj-de-la-semana.html",
+        "porque": "Sin la hora no hay rutina: puede decir que se levanta, pero no cuándo. Va antes de los reflexivos porque «a las siete» se pega a cualquier verbo que ya sepa.",
+        "salida": "dice la hora de un reloj y contesta «¿a qué hora?» con una acción de su día"
+      },
+      {
+        "archivo": "clases/clase-reflexivos-espejo-magico.html",
+        "porque": "Los reflexivos son el corazón de contar una rutina y en inglés no existen igual, así que necesitan su propia sesión entera.",
+        "salida": "Dice «me levanto», «me ducho», «me visto» sin poner el pronombre al final."
+      }
+    ],
+    "huecos": [
+      {
+        "archivo": "",
+        "titulo": "Mi día de principio a fin",
+        "nivel": "A1",
+        "edad": "9-12",
+        "tema": "juntar rutina + hora + conectores (primero, después, luego)",
+        "porque": "Sesión de cierre: no enseña nada nuevo, solo junta las tres anteriores en un texto hablado de un minuto."
+      }
+    ]
+  },
+  {
+    "id": "adultos-cero",
+    "titulo": "Adultos desde cero",
+    "emoji": "☕",
+    "color": "#2E9BFF",
+    "para": "Adultos, primera vez con el español",
+    "nivel": "A0",
+    "sesiones_txt": "3 clases + 1 pendiente",
+    "objetivo": "Al terminar, se apaña solo en las cuatro situaciones de un viaje corto: pedir en un bar, comprar, preguntar dónde está algo y presentarse.",
+    "entrada": "Nada. Está pensada para la primera clase de su vida.",
+    "salida": "Resuelve una conversación de tres turnos sin cambiar al inglés a mitad.",
+    "sesiones": [
+      {
+        "archivo": "clases/clase-A0-en-la-cafeteria.html",
+        "porque": "Un adulto necesita ver la utilidad el primer día. Pedir un café es la situación que va a usar antes que ninguna otra.",
+        "salida": "Pide algo de beber y de comer y pregunta el precio, sin leer."
+      },
+      {
+        "archivo": "clases/clase-A0-me-presento.html",
+        "porque": "Es lo primero que le van a preguntar y casi nunca se enseña antes que el vocabulario de clase. Entra aquí porque en la sesión 1 ya se ha oído hablar en español y ahora tiene algo que contestar.",
+        "salida": "Dice cuatro frases seguidas sobre sí mismo sin leer, y cambia a él o ella."
+      },
+      {
+        "archivo": "clases/clase-A0-donde-esta.html",
+        "porque": "La segunda necesidad real de un viaje, y la primera vez que tiene que entender una respuesta hablada, no solo producir. Va después de «Me presento» porque estar se descubre por contraste con el soy de la sesión anterior.",
+        "salida": "Sigue tres instrucciones habladas seguidas sin pedir traducción."
+      }
+    ],
+    "huecos": [
+      {
+        "titulo": "De compras",
+        "nivel": "A0",
+        "edad": "adulto",
+        "tema": "números, precios, cantidades, «quiero / me llevo»",
+        "porque": "Cierra el bloque de supervivencia y mete los números, que hasta aquí solo han salido de refilón."
+      }
+    ]
+  },
+  {
+    "id": "a2-lo-que-duele",
+    "titulo": "Lo que de verdad cuesta (A2)",
+    "emoji": "🧗",
+    "color": "#FFB020",
+    "para": "Adolescentes y adultos que ya se apañan",
+    "nivel": "A2",
+    "sesiones_txt": "2 clases + 2 pendientes",
+    "objetivo": "Desatascar los tres puntos donde se queda parado el que ya lleva un año: por/para, ser/estar y decir cosas incómodas sin sonar borde.",
+    "entrada": "Habla en presente con soltura y ya ha intentado estos temas al menos una vez sin éxito.",
+    "salida": "Elige entre por y para sin pararse a pensar, y sabe protestar en español sin traducir del inglés.",
+    "sesiones": [
+      {
+        "archivo": "clases/clase-por-y-para-dos-flechas.html",
+        "porque": "El error número uno del hispanohablante en formación. La metáfora de las dos flechas se recuerda años después.",
+        "salida": "Acierta ocho de diez sin releer la regla."
+      },
+      {
+        "archivo": "clases/clase-cosas-dificiles-A2.html",
+        "porque": "Quejarse, pedir ayuda y decir que no son funciones que no aparecen en los manuales hasta B1 y que se necesitan desde el primer mes.",
+        "salida": "Rechaza una invitación con una excusa creíble, en tres frases."
+      }
+    ],
+    "huecos": [
+      {
+        "titulo": "Ser y estar",
+        "nivel": "A2",
+        "edad": "adolescente-adulto",
+        "tema": "ser vs estar, con adjetivos que cambian de significado",
+        "porque": "El otro gran atasco. Va después de por/para porque comparte el mismo mecanismo mental: dos opciones, una decisión rápida."
+      },
+      {
+        "titulo": "Ya lo hice: el pasado",
+        "nivel": "A2",
+        "edad": "adolescente-adulto",
+        "tema": "pretérito indefinido en las formas más frecuentes",
+        "porque": "Es lo que le permite contar algo que le ha pasado, que es cuando la conversación deja de ser un ejercicio."
+      }
+    ]
+  },
+  {
+    "id": "ib-spanish-b",
+    "titulo": "IB Spanish B · SL",
+    "emoji": "🎓",
+    "color": "#1B1420",
+    "para": "Alumnos de 16 a 18 años que preparan el examen",
+    "nivel": "B1 → B2",
+    "sesiones_txt": "6 sesiones + 4 pendientes",
+    "objetivo": "Cubrir las cuatro pruebas del IB Spanish B SL con la lengua que cada una exige, no con gramática suelta. Se abre con un diagnóstico que da banda prevista por escrito y se cierra con simulacros cronometrados del banco de mocks.",
+    "entrada": "Diagnóstico primero, siempre. Sale de él un informe con la banda prevista y el orden de las sesiones.",
+    "salida": "Resuelve un Paper 1 completo dentro del tiempo y se puntúa con los tres criterios oficiales.",
+    "sesiones": [
+      {
+        "archivo": "clases/diagnostico-ib-informe.html",
+        "porque": "Sesión 0 vendible por separado. Cuatro pruebas cronometradas, una por componente, y un informe imprimible con la banda prevista, los tres puntos débiles y las tres primeras sesiones. Sustituye a la clase de prueba improvisada.",
+        "salida": "Sale con un informe de una página: banda prevista de hoy y plan de las tres primeras sesiones."
+      },
+      {
+        "archivo": "clases/clase-prueba-akshat.html",
+        "porque": "Diagnóstico. No se enseña nada: se mira qué falta y se decide el orden de las siguientes.",
+        "salida": "Tienes por escrito sus tres puntos débiles."
+      },
+      {
+        "archivo": "clases/sesion2-akshat.html",
+        "porque": "El blog es el tipo de texto más rentable del examen: aparece mucho y admite voz personal.",
+        "salida": "Escribe una entrada con registro coherente de principio a fin."
+      },
+      {
+        "archivo": "clases/sesion3-akshat.html",
+        "porque": "El registro formal es lo que más puntos cuesta cuando falla, y falla casi siempre por contagio del inglés.",
+        "salida": "Cambia de tú a usted sin resbalar en todo un texto."
+      },
+      {
+        "archivo": "clases/sesion4-akshat.html",
+        "porque": "El oral individual tiene una estructura que se puede entrenar: Afirmo-Muestro-Explico.",
+        "salida": "Sostiene el oral sin quedarse en descripción pura."
+      },
+      {
+        "archivo": "clases/mock-ib-p1-01-la-semana-sin-movil.html",
+        "porque": "Primer simulacro del banco. Paper 1 entero con el reloj puesto, respuesta modelo del profesor anotada por criterios y rúbrica que se rellena él.",
+        "salida": "Escribe un Paper 1 en 75 minutos y se pone la nota sobre 30 sabiendo por qué."
+      }
+    ],
+    "huecos": [
+      {
+        "titulo": "Sesión 1 · el texto de opinión",
+        "nivel": "B1",
+        "edad": "16-18",
+        "tema": "argumentar y matizar por escrito",
+        "porque": "Falta la que iba entre el diagnóstico y el blog."
+      },
+      {
+        "titulo": "Sesión 5 · la comprensión de lectura",
+        "nivel": "B1-B2",
+        "edad": "16-18",
+        "tema": "atacar un texto que no se entiende entero, a contrarreloj",
+        "porque": "Es el componente que él mismo dijo que le preocupaba y sigue sin sesión propia."
+      },
+      {
+        "titulo": "Sesiones 6 y 7 · subjuntivo de opinión y conectores",
+        "nivel": "B2",
+        "edad": "16-18",
+        "tema": "subjuntivo tras opinión negada, conectores de contraste y causa",
+        "porque": "Son los dos puntos que el radar del diagnóstico detecta más veces y todavía no tienen remedio propio."
+      },
+      {
+        "titulo": "Mocks 02 a 12",
+        "nivel": "B1-B2",
+        "edad": "16-18",
+        "tema": "Paper 2, orales individuales y más Paper 1",
+        "porque": "El resto del banco. Cada uno con respuesta modelo del profesor y rúbrica."
+      }
+    ]
+  }
+]
