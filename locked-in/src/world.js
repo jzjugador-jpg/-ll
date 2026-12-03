@@ -226,6 +226,7 @@
     holes = defs.querySelector('#holes');
     W.jules = Rig.build({ kind: 'jules', headphones: true, ground: FLOOR });
     W.ravi = Rig.build({ kind: 'ravi', backpack: true, glasses: true, ground: FLOOR });
+    W.jules.alive(true); W.ravi.alive(true);
     W.shadow = Rig.build({ kind: 'ravi', backpack: true, ground: FLOOR, colors: { skin: '#07080b', skinD: '#07080b', hair: '#07080b', top: '#0a0b10', topD: '#07080b', pants: '#0a0b10', pantsD: '#07080b', shoe: '#0a0b10', shoeD: '#07080b', line: '#07080b', pack: '#07080b' } });
     // móvil en la mano de Jules
     W.phone = el('g', { opacity: 0 }, W.jules.hand.R);
@@ -251,6 +252,8 @@
     W.w = info.w; W.loc = name;
     Lact.appendChild(W.jules.el);
     W.lights = {};
+    // motas de polvo: viven bajo la oscuridad, así solo se ven donde da la luz
+    { let d = '<g class="motes">'; for (let i = 0; i < 34; i++) d += `<circle class="mote" cx="${(Math.random() * info.w).toFixed(0)}" cy="${(140 + Math.random() * (FLOOR - 190)).toFixed(0)}" r="${(.8 + Math.random() * 1.5).toFixed(1)}" fill="#fff" opacity="${(.18 + Math.random() * .3).toFixed(2)}" style="--d:${(7 + Math.random() * 9).toFixed(1)}s;--mx:${(Math.random() * 60 - 30).toFixed(0)}px;--my:${(-20 - Math.random() * 50).toFixed(0)}px;animation-delay:-${(Math.random() * 9).toFixed(1)}s"/>`; Lfg.insertAdjacentHTML('beforeend', d + '</g>'); }
     if (name === 'study') { const sf = svg.querySelector('#shadowFig'); sf.appendChild(W.shadow.el); W.shadow.set({ x: 0, face: 1 }); }
     return info;
   };
@@ -315,6 +318,7 @@
       shakeS.a *= Math.pow(.02, dt);
       if (svg) svg.setAttribute('viewBox', `${(cx - w / 2 + dx + sx).toFixed(1)} ${(cy - h / 2 + dy + sy).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
       if (follow && W.lights[follow]) { const j = W.jules.st; const L = W.lights[follow]; L.h.setAttribute('cx', j.x + j.face * 40); if (L.t) L.t.setAttribute('cx', j.x + j.face * 40); }
+      if (W.jules) W.jules.tick(dt); if (W.ravi && W.ravi.el.parentNode) W.ravi.tick(dt);
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);

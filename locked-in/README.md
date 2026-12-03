@@ -19,7 +19,9 @@ Abre **`dist/locked-in.html`** en Chrome o Edge (doble clic). Funciona sin inter
 | `M` | Menú: nivel, voces, subtítulos, menos movimiento |
 | `R` | Informe |
 
-La voz del alumno (micrófono, en-US) **solo sugiere**: la nota la pone el profe.
+El alumno puede **tocar una opción** de la tarjeta YOUR TURN, escribir la frase o decirla en voz alta. La voz del alumno (micrófono, en-US) **solo sugiere**: la nota la pone el profe.
+
+**Voces:** con internet usa voces naturales online gratuitas; sin internet, la mejor voz del navegador. Se cambia en el menú (`M` → Motor de voz).
 
 ## Carpetas
 - `docs/01-analisis.md` · `docs/02-diseno.md` (investigación, guion y storyboard) · `docs/03-prueba.md` (validador, checklist y capturas)

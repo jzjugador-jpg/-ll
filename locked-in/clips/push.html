@@ -38,7 +38,7 @@
   const L = { thigh: 80, shin: 78, foot: 10, torso: 118, upper: 62, fore: 58 };
   const DEF = { x: 0, y: null, lift: 0, rot: 0, s: 1, face: 1,
     torso: 0, neck: 0, shL: 8, elL: -10, shR: -6, elR: -12,
-    hipL: 4, knL: 2, hipR: -4, knR: 2 };
+    hipL: 4, knL: 2, hipR: -4, knR: 2, ankL: null, ankR: null };
   let uid = 0;
 
   const PAL = {
@@ -73,6 +73,7 @@
     const P = Object.assign({}, PAL[opt.palette || kind] || PAL.jules, opt.colors || {});
     const id = 'rg' + (++uid);
     const root = el('g', { class: 'rig rig-' + kind, 'data-rig': id });
+    const shadow = el('ellipse', { cx: 0, cy: 0, rx: 46, ry: 7, fill: '#000', opacity: 0 }, root);
     const pos = el('g', { transform: 'translate(0 0)' }, root);
     const sc = el('g', { transform: 'scale(1 1)' }, pos);
     const rot = el('g', { transform: 'rotate(0)' }, sc);
@@ -94,7 +95,7 @@
       limb(hip, L.thigh, 27, dark ? P.pantsD : P.pants);
       const kn = joint(hip, 'kn' + side, 0, L.thigh);
       limb(kn, L.shin, 23, dark ? P.pantsD : P.pants);
-      const ft = el('g', { transform: `translate(0 ${L.shin})` }, kn);
+      const ft = joint(kn, 'ank' + side, 0, L.shin);
       el('path', { d: 'M-12,-4 q0,-8 10,-8 l10,0 q14,2 16,12 l0,6 l-36,0 z', fill: dark ? P.shoeD : P.shoe }, ft);
       el('rect', { x: -12, y: 4, width: 38, height: 4, rx: 2, fill: dark ? '#9a958c' : '#d8d3ca', opacity: kind === 'cctv' ? 0.5 : 1 }, ft);
       return hip;
@@ -111,14 +112,16 @@
     }
 
     // torso (hijo de 'torso')
-    const torsoT = el('g', { transform: 'translate(0 0)' }, mid);
+    const torsoT = el('g', { class: 'br' }, mid);
     const torso = el('g', { transform: 'rotate(0)', 'data-j': 'torso' }, torsoT); J.torso = torso;
     // el brazo trasero vive dentro del torso pero detrás
     const torsoBack = el('g', {}, torso);
     const handL = arm(torsoBack, 'L', true);
+    let packG = null;
     if (opt.backpack) {
-      el('rect', { x: -44, y: -104, width: 28, height: 66, rx: 10, fill: P.pack || '#334' }, torso);
-      el('rect', { x: -40, y: -70, width: 20, height: 16, rx: 5, fill: '#000', opacity: .18 }, torso);
+      packG = el('g', {}, torso);
+      el('rect', { x: -44, y: -104, width: 28, height: 66, rx: 10, fill: P.pack || '#334' }, packG);
+      el('rect', { x: -40, y: -70, width: 20, height: 16, rx: 5, fill: '#000', opacity: .18 }, packG);
     }
     // sudadera
     el('path', { d: 'M-22,6 L-25,-92 Q-24,-122 2,-124 Q24,-122 24,-96 L23,6 Q0,12 -22,6 Z', fill: P.top }, torso);
@@ -166,13 +169,13 @@
     const legL = leg(back, 'L', true);
     const legR = leg(front, 'R', false);
     // brazo delantero (dentro de un torso espejo que copia el ángulo del torso)
-    const torsoFT = el('g', {}, front);
+    const torsoFT = el('g', { class: 'br' }, front);
     const torsoF = el('g', { transform: 'rotate(0)', 'data-j': 'torsoF' }, torsoFT); J.torsoF = torsoF;
     const handR = arm(torsoF, 'R', false);
     // orden final: pierna trasera, torso + brazo trasero, pierna delantera, cabeza, brazo delantero
     front.removeChild(torsoFT);
     const headLayer = el('g', {}, rot);
-    const torsoH = el('g', { transform: 'rotate(0)', 'data-j': 'torsoH' }, el('g', {}, headLayer)); J.torsoH = torsoH;
+    const torsoH = el('g', { transform: 'rotate(0)', 'data-j': 'torsoH' }, el('g', { class: 'br' }, headLayer)); J.torsoH = torsoH;
     torsoH.appendChild(neck.parentNode);
     el('g', {}, rot).appendChild(torsoFT);
 
@@ -193,28 +196,34 @@
       A.push([sc, `scale(${s.face * s.s} ${s.s})`]);
       A.push([rot, `rotate(${s.rot})`]);
       ['neck', 'shL', 'elL', 'shR', 'elR', 'hipL', 'knL', 'hipR', 'knR'].forEach(k => A.push([J[k], `rotate(${s[k]})`]));
+      ['L', 'R'].forEach(k => { const a = s['ank' + k] != null ? s['ank' + k] : Math.max(-48, Math.min(48, -(s['hip' + k] + s['kn' + k]))); A.push([J['ank' + k], `rotate(${+a.toFixed(2)})`]); });
       A.push([J.torso, `rotate(${s.torso})`]); A.push([J.torsoF, `rotate(${s.torso})`]); A.push([J.torsoH, `rotate(${s.torso})`]);
       return A;
     }
     rig.set = function (p) {
       Object.assign(st, p || {});
       if (!p || p.y === undefined) st.y = (p && 'y' in p) ? p.y : null;
+      if (!p || !('ankL' in p)) st.ankL = null; if (!p || !('ankR' in p)) st.ankR = null;
       attrs(st).forEach(([e, v]) => e.setAttribute('transform', v));
       return rig;
     };
     /* Pose animada. Devuelve un timeline. tl/at opcionales para insertar. */
-    rig.to = function (p, dur, ease, tl, at) {
+    rig.to = function (p, dur, ease, tl, at, posEase) {
       dur = dur == null ? .35 : dur;
       const next = Object.assign({}, st, p);
       if (!('y' in p)) next.y = null;
+      if (!('ankL' in p)) next.ankL = null; if (!('ankR' in p)) next.ankR = null;
       const faceFlip = p.face != null && p.face !== st.face;
       const T = tl || G.gsap.timeline();
       const pos0 = at == null ? (tl ? '>' : 0) : at;
       const label = 'p' + Math.random().toString(36).slice(2, 7);
       T.addLabel(label, pos0);
+      // acción solapada: antebrazos y cabeza llegan un poco después y se pasan un pelín (solo en poses «normales»)
+      const soft = !ease && dur >= .22, lag = soft ? Math.min(.07, dur * .18) : 0;
       attrs(next).forEach(([e, v]) => {
-        if (e === sc && faceFlip) T.set(e, { attr: { transform: v } }, label);
-        else T.to(e, { attr: { transform: v }, duration: dur, ease: ease || 'power2.inOut' }, label);
+        if (e === sc && faceFlip) { T.set(e, { attr: { transform: v } }, label); return; }
+        const distal = soft && (e === J.elL || e === J.elR || e === J.neck);
+        T.to(e, { attr: { transform: v }, duration: dur - (distal ? lag : 0), ease: e === pos && posEase ? posEase : distal ? 'back.out(1.7)' : (ease || 'power2.inOut') }, label + (distal ? '+=' + lag : ''));
       });
       Object.assign(st, next);
       return T;
@@ -239,28 +248,68 @@
     };
     rig.mouth = function (shape) { mouth.setAttribute('d', MOUTH[shape] || MOUTH.neutral); mouth.setAttribute('fill-opacity', shape === 'o' || shape === 'scream' ? 1 : 0); };
 
-    /* Ciclo de caminar/correr hasta x. Devuelve el timeline. */
+    /* Ciclo de caminar/correr hasta x. Devuelve el timeline.
+       Cada paso tiene dos claves: «paso» (pierna de apoyo vertical, la otra recogida) y «contacto»
+       (talón delante, puntera detrás). La zancada sale de la geometría de la pierna, así el pie de apoyo no patina,
+       y el cuerpo sube y baja solo porque el rig se apoya siempre en el pie más bajo. */
     rig.walk = function (toX, o, tl, at) {
       o = o || {};
       const run = !!o.run;
-      const step = run ? 0.16 : (o.slow ? 0.42 : 0.28);
-      const stride = run ? 92 : (o.slow ? 34 : 54);
-      const dist = toX - st.x;
+      const dist = toX - st.x, ad = Math.abs(dist);
       const dir = Math.sign(dist) || 1;
+      const total = Math.max(2, Math.round(ad / (run ? 92 : (o.slow ? 34 : 54)))) * (run ? 0.16 : (o.slow ? 0.42 : 0.28)); // misma duración que siempre
+      const A = run ? { hip: 40, back: 30, kn: 96, knB: 52, sh: 58, elF: -100, elB: -78, torso: 15, fly: 12 }
+        : o.slow ? { hip: 13, back: 12, kn: 40, knB: 14, sh: 12, elF: -22, elB: -10, torso: 5, fly: 0 }
+        : { hip: 23, back: 21, kn: 60, knB: 20, sh: 24, elF: -34, elB: -12, torso: 4, fly: 0 };
+      const legLen = (L.thigh + L.shin) * st.s;
+      const stride = legLen * (Math.sin(A.hip * Math.PI / 180) + Math.sin(A.back * Math.PI / 180)) * (run ? 1.25 : 1);
+      const n = Math.max(2, Math.round(ad / stride)), step = total / n, h = step / 2;
       const T = tl || G.gsap.timeline();
       const start = at == null ? (tl ? '>' : 0) : at;
       const label = 'w' + Math.random().toString(36).slice(2, 7);
       T.addLabel(label, start);
-      const n = Math.max(2, Math.round(Math.abs(dist) / stride));
       if (dir !== st.face) rig.to({ face: dir }, 0.01, 'none', T, label);
-      const A = run ? { hip: 38, kn: 70, sh: 55, el: -85, torso: 14 } : { hip: 22, kn: 28, sh: 22, el: -18, torso: 3 };
+      const x0 = st.x;
       for (let i = 0; i < n; i++) {
-        const sgn = i % 2 ? 1 : -1;
-        rig.to({ x: st.x + dist / n, torso: A.torso, hipL: sgn * A.hip, knL: sgn > 0 ? A.kn : 6, hipR: -sgn * A.hip, knR: sgn < 0 ? A.kn : 6,
-          shL: -sgn * A.sh, elL: A.el, shR: sgn * A.sh, elR: A.el, lift: run ? 8 : 0 }, step, 'sine.inOut', T, label + '+=' + (i * step));
+        const F = i % 2 ? 'L' : 'R', B = i % 2 ? 'R' : 'L'; // F = pierna que adelanta en este paso
+        const t0 = label + '+=' + (i * step).toFixed(4), t1 = label + '+=' + (i * step + h).toFixed(4);
+        // paso: apoyo vertical, la que adelanta pasa recogida
+        const pass = { x: x0 + dist * (i + .5) / n, torso: A.torso, neck: -A.torso * .5, lift: 0 };
+        pass['hip' + B] = run ? 6 : 2; pass['kn' + B] = run ? 22 : 5;
+        pass['hip' + F] = run ? -34 : -14; pass['kn' + F] = A.kn;
+        pass['sh' + F] = 0; pass['el' + F] = (A.elF + A.elB) / 2; pass['sh' + B] = 0; pass['el' + B] = (A.elF + A.elB) / 2;
+        rig.to(pass, h, 'sine.in', T, t0, 'none');
+        // contacto: talón delante (puntera arriba), detrás despega de puntera
+        const con = { x: x0 + dist * (i + 1) / n, torso: A.torso, neck: -A.torso * .5, lift: A.fly };
+        con['hip' + F] = -A.hip; con['kn' + F] = run ? 26 : 5; con['ank' + F] = A.hip - (run ? 26 : 5) - (run ? 4 : 13);
+        con['hip' + B] = A.back; con['kn' + B] = A.knB; con['ank' + B] = -(A.back + A.knB) + (run ? 34 : 26);
+        con['sh' + F] = A.sh; con['el' + F] = A.elB; con['sh' + B] = -A.sh; con['el' + B] = A.elF;
+        rig.to(con, h, 'sine.out', T, t1, 'none');
       }
-      if (!o.keep) rig.to({ hipL: 4, knL: 2, hipR: -4, knR: 2, shL: 8, elL: -10, shR: -6, elR: -12, torso: 0, lift: 0 }, 0.25, 'power2.out', T, '>');
+      if (!o.keep) rig.to({ hipL: 4, knL: 2, hipR: -4, knR: 2, shL: 8, elL: -10, shR: -6, elR: -12, torso: 0, neck: 0, lift: 0 }, 0.25, 'power2.out', T, '>');
       return T;
+    };
+    /* vida fuera de los clips: respira, parpadea, el pelo y la mochila llevan inercia y hay sombra de contacto */
+    const hairSp = { a: 0, v: 0 }; let lastX = null, blinkT = null;
+    rig.alive = function (on) {
+      root.classList.toggle('alive', !!on); clearTimeout(blinkT);
+      shadow.setAttribute('opacity', on ? .34 : 0);
+      if (!on) return rig;
+      const blink = () => { blinkT = setTimeout(() => { const ry = eyeW.getAttribute('ry'); if (+ry > 1.5) { eyeW.setAttribute('ry', .5); setTimeout(() => { if (+eyeW.getAttribute('ry') === .5) eyeW.setAttribute('ry', ry); }, 110); } blink(); }, 2200 + Math.random() * 3200); };
+      blink(); return rig;
+    };
+    rig.tick = function (dt) {
+      const m = /translate\(([-\d.e]+)[ ,]+([-\d.e]+)\)/.exec(pos.getAttribute('transform')); if (!m) return;
+      const x = +m[1], y = +m[2];
+      const vx = lastX == null ? 0 : (x - lastX) / Math.max(dt, .001); lastX = x;
+      const target = Math.max(-16, Math.min(16, -vx * st.face * .022));
+      hairSp.v += ((target - hairSp.a) * 90 - hairSp.v * 9) * dt; hairSp.a += hairSp.v * dt;
+      hb.setAttribute('transform', `rotate(${hairSp.a.toFixed(2)} 0 -150)`);
+      if (packG) packG.setAttribute('transform', `rotate(${(hairSp.a * .35).toFixed(2)} -30 -104)`);
+      const air = Math.max(0, rig.ground - y - hipH(st) * st.s), lie = Math.abs(Math.sin(st.rot * Math.PI / 180));
+      const k = Math.max(.35, 1 - air / 90);
+      shadow.setAttribute('cx', x.toFixed(1)); shadow.setAttribute('cy', rig.ground + 3);
+      shadow.setAttribute('rx', ((44 + lie * 80) * st.s * k).toFixed(1)); shadow.setAttribute('ry', (7 * st.s * k).toFixed(1));
     };
     /* posición del mundo de la mano para un estado (por defecto el actual) */
     rig.handAt = function (side, s) {

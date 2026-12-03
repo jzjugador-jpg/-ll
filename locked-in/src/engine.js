@@ -77,17 +77,19 @@
   const Vox = G.Vox = (() => {
     const ss = G.speechSynthesis;
     let voices = [];
-    const cfg = { provider: 'web', key: '', rate: .98 }; // la clave vive aquí y en ningún otro sitio
+    const cfg = { provider: 'online', key: '', rate: .96 }; // la clave vive aquí y en ningún otro sitio
     const CAST = LESSON.cast;
     function load() { if (!ss) return; voices = ss.getVoices().filter(v => /^en(-|_|$)/i.test(v.lang)); pick(); }
     function pick() {
-      const pref = (list, re, avoid) => list.find(v => re.test(v.name) && (!avoid || !avoid.includes(v))) || null;
-      const fem = /(Aria|Jenny|Ava|Samantha|Sonia|Libby|Emma|Michelle|Zira|Google US English|Karen|Moira|Tessa|Female|Allison|Susan)/i;
-      const mal = /(Guy|Ryan|Daniel|Rishi|Alex|Google UK English Male|Thomas|Christopher|Eric|Fred|Male|Aaron|Arthur|Oliver)/i;
+      // primero las voces neuronales (Natural / Online / Google), luego las buenas de sistema; nunca las robóticas si hay otra
+      const score = v => (/natural|neural/i.test(v.name) ? 60 : 0) + (/online/i.test(v.name) ? 25 : 0) + (/^Google/i.test(v.name) ? 40 : 0) + (/Samantha|Ava|Allison|Evan|Nathan|Zoe|Siri/i.test(v.name) ? 30 : 0) + (/en[-_]US/i.test(v.lang) ? 12 : /en[-_]GB/i.test(v.lang) ? 6 : 0) + (v.localService ? 0 : 5) - (/espeak|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Good News|Hysterical|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Princess|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley/i.test(v.name) ? 80 : 0);
+      const fem = /(Aria|Jenny|Ava|Emma|Michelle|Ana|Samantha|Sonia|Libby|Zira|Google US English|Google UK English Female|Karen|Moira|Tessa|Female|Allison|Susan|Zoe|Nicky|Joanna|Salli)/i;
+      const mal = /(Guy|Andrew|Brian|Ryan|Davis|Tony|Daniel|Rishi|Alex|Google UK English Male|Thomas|Christopher|Eric|Roger|Steffan|Male|Aaron|Arthur|Oliver|Evan|Nathan|David|Mark|Tom)/i;
+      const ranked = voices.slice().sort((x, y) => score(y) - score(x));
       const used = [];
       for (const [k, c] of Object.entries(CAST)) {
-        let v = c.g === 'f' ? pref(voices, fem, used) : pref(voices, mal, used);
-        v = v || voices.find(x => !used.includes(x)) || voices[0] || null;
+        const re = c.g === 'f' ? fem : mal, other = c.g === 'f' ? mal : fem;
+        let v = ranked.find(x => re.test(x.name) && !used.includes(x)) || ranked.find(x => re.test(x.name)) || ranked.find(x => !other.test(x.name)) || ranked[0] || null;
         c._v = v; if (v && k !== 'robot') used.push(v);
       }
     }
@@ -107,16 +109,40 @@
       const blob = await r.blob(); const a = new Audio(URL.createObjectURL(blob));
       return new Promise(res => { a.onloadedmetadata = () => { const n = text.split(/\s+/).length; const d = a.duration || est(text); let i = 0; const it = setInterval(() => { onWord && onWord(i++); if (i >= n) clearInterval(it); }, d * 1000 / n); }; a.onended = res; a.onerror = res; a.play().catch(res); Vox._audio = a; });
     }
-    function speak(who, text, onWord) {
+    /* voz online gratuita (voces neuronales de Amazon Polly vía StreamElements, como en La Pluma).
+       El nombre del alumno nunca se envía: se cambia por «mod». Si falla dos veces, se pasa al navegador. */
+    let onlineFails = 0;
+    function online(who, text, onWord) {
       const c = CAST[who] || CAST.jules;
-      const spoken = text.replace(/[*_]/g, '').replace(/\p{Extended_Pictographic}/gu, '');
-      if (!S.voice) return simulate(text, onWord);
-      if (cfg.provider !== 'web' && cfg.key) return cloud(who, spoken, onWord).catch(() => simulate(text, onWord));
+      return new Promise((res, rej) => {
+        const a = new Audio(); let started = false, it = null;
+        const to = setTimeout(() => { if (!started) { try { a.pause(); a.removeAttribute('src'); } catch (e) {} rej(new Error('tiempo')); } }, 4500);
+        a.onplaying = () => { if (started) return; started = true; clearTimeout(to); const n = text.split(/\s+/).length, d = isFinite(a.duration) && a.duration > 0 ? a.duration / (a.playbackRate || 1) : est(text); let i = 0; onWord && onWord(i++); it = setInterval(() => { if (i < n) onWord && onWord(i++); else clearInterval(it); }, Math.max(90, d * 1000 * .92 / n)); };
+        a.onended = () => { clearTimeout(to); clearInterval(it); res(); };
+        a.onerror = () => { clearTimeout(to); clearInterval(it); started ? res() : rej(new Error('audio')); };
+        a.src = 'https://api.streamelements.com/kappa/v2/speech?voice=' + (c.se || 'Salli') + '&text=' + encodeURIComponent(text);
+        a.playbackRate = c.seRate || 1; Vox._audio = a;
+        const pr = a.play(); if (pr) pr.catch(e => { clearTimeout(to); if (!started) rej(e); });
+        skipWaiters.push(() => { clearTimeout(to); clearInterval(it); try { a.pause(); } catch (e) {} res(); });
+      });
+    }
+    function speak(who, text, onWord) {
+      const spoken = text.replace(/[*_]/g, '').replace(/\p{Extended_Pictographic}/gu, '').split(S.name).join('mod').replace(/\s+/g, ' ').trim();
+      if (!S.voice || SPEED > 1) return simulate(text, onWord);
+      if (cfg.provider !== 'web' && cfg.provider !== 'online' && cfg.key) return cloud(who, spoken, onWord).catch(() => web(who, spoken, text, onWord));
+      if (cfg.provider !== 'web' && onlineFails < 2 && navigator.onLine !== false && spoken) {
+        let fired = false; const ow = i => { fired = true; onWord && onWord(i); };
+        return online(who, spoken, ow).then(() => { onlineFails = 0; }, () => { onlineFails++; return fired ? null : web(who, spoken, text, onWord); });
+      }
+      return web(who, spoken, text, onWord);
+    }
+    function web(who, spoken, text, onWord) {
+      const c = CAST[who] || CAST.jules;
       if (!ss || !voices.length) return simulate(text, onWord);
       return new Promise(res => {
         ss.cancel();
         const u = new SpeechSynthesisUtterance(spoken);
-        u.voice = c._v; u.lang = (c._v && c._v.lang) || 'en-US'; u.rate = (c.rate || 1) * cfg.rate; u.pitch = c.pitch || 1;
+        u.voice = c._v; u.lang = (c._v && c._v.lang) || 'en-US'; u.rate = (c.rate || 1) * cfg.rate; u.pitch = c.pitch || 1; u.volume = 1;
         let words = 0, boundary = false;
         u.onboundary = e => { if (e.name === 'word' || e.name === undefined) { boundary = true; onWord && onWord(words++); } };
         const done = () => { clearTimeout(guard); clearInterval(fake); res(); };
@@ -417,11 +443,45 @@
   }
   E.submit = submit;
 
+  /* ---- tarjeta del turno: qué pasa, qué hay que decir y opciones para tocar ---- */
+  const VD = { look: ['👀', 'Look', 'mirar'], turnon: ['🔦', 'Turn on', 'encender'], push: ['🤜', 'Push', 'empujar'], take: ['✋', 'Take', 'coger'], open: ['🚪', 'Open', 'abrir'], hide: ['🙈', 'Hide', 'esconderse'], run: ['🏃', 'Run', 'correr'], call: ['📞', 'Call', 'llamar'],
+    dance: ['💃', 'Dance', 'bailar'], sleep: ['😴', 'Sleep', 'dormir'], sing: ['🎤', 'Sing', 'cantar'], cry: ['😭', 'Cry', 'llorar'], jump: ['🤸', 'Jump', 'saltar'], sit: ['🪑', 'Sit', 'sentarse'], eat: ['🍕', 'Eat', 'comer'], swim: ['🏊', 'Swim', 'nadar'], scream: ['😱', 'Scream', 'gritar'], wait: ['⏳', 'Wait', 'esperar'], walk: ['🚶', 'Walk', 'caminar'], pull: ['🧲', 'Pull', 'tirar'], close: ['🔒', 'Close', 'cerrar'], kick: ['🦶', 'Kick', 'dar una patada'], laugh: ['😂', 'Laugh', 'reír'], fly: ['🕊️', 'Fly', 'volar'], go: ['➡️', 'Go', 'ir'], help: ['🤝', 'Help', 'ayudar'] };
+  function frameFor(T) {
+    const lab = LESSON.verbs[T.verb].label, m = modelFor(T, 'A2'), re = new RegExp('^' + lab.replace(' ', '\\s+') + '\\b', 'i');
+    return '<i class="gap"></i>' + (re.test(m) ? esc(m.replace(re, '')) : '!');
+  }
+  function optsFor(T) {
+    const wr = (T.wrong || []).filter(w => w.verb && VD[w.verb]).slice(0, 2).map(w => w.verb);
+    const list = [T.verb].concat(wr); let h = 0; for (const ch of T.id) h = (h * 31 + ch.charCodeAt(0)) % 997;
+    for (let i = list.length - 1; i > 0; i--) { h = (h * 7 + 3) % 997; const j = h % (i + 1); [list[i], list[j]] = [list[j], list[i]]; }
+    return list;
+  }
+  function renderCard(T) {
+    const c = $('#tcard');
+    if (!T) { c.className = 'idle'; c.innerHTML = '<span class="dot"></span> Watch the stream — Jules will ask you <small>Mira el directo: Jules te preguntará</small>'; return; }
+    let h = '', how = '👆 tap · ⌨️ type · 🎤 say it';
+    if (T.options) { // decisión
+      h = `<div class="tc-h"><b>⚡ YOUR CALL</b><span>You decide · Tú decides</span></div><div class="tc-why">${esc(T.why || '')}</div><div class="tc-opts two">` + T.options.map((o, i) => `<button type="button" class="tc-o" data-g="${i + 1}"><span class="e">${o.key === 'help' ? '🤝' : '🏃'}</span><b>${esc(o.say)}</b></button>`).join('') + '</div>';
+    } else if (T.ask && !T.verb) { // charla
+      h = `<div class="tc-h"><b>💬 YOUR TURN</b><span>Answer Jules</span></div><div class="tc-why">${esc(T.es || '')}</div><div class="tc-opts two">` + (T.opts || [T.models.A2]).map(o => `<button type="button" class="tc-o txt" data-t="${esc(o)}"><b>${esc(o)}</b></button>`).join('') + '</div>'; how = '👆 tap · or ⌨️ type your own answer';
+    } else {
+      h = `<div class="tc-h"><b>🎤 YOUR TURN</b><span>Tell Jules what to do</span></div><div class="tc-why">${esc(T.why || '')}</div><div class="tc-frame">${frameFor(T)}</div><div class="tc-opts">` + optsFor(T).map(v => `<button type="button" class="tc-o" data-v="${v}"><span class="e">${VD[v][0]}</span><b>${VD[v][1]}</b><small>${VD[v][2]}</small></button>`).join('') + '</div>';
+    }
+    c.innerHTML = h + `<div class="tc-how">${how}</div>`; c.className = 'on' + (S.level === 'A1' || S.subsES ? ' es' : '');
+    c.querySelectorAll('.tc-o').forEach(b => b.addEventListener('click', () => {
+      Sfx.unlock(); if (S.turn == null || S.turn.T !== T || !answerQ) return;
+      if (b.dataset.g) { E.chatRaw(S.name, T.options[+b.dataset.g - 1].say, { mod: true }); deliver({ type: 'grade', g: +b.dataset.g }); }
+      else if (b.dataset.t) submit(b.dataset.t, 'tap');
+      else if (b.dataset.v === T.verb) { const txt = modelFor(T, S.level === 'A1' ? 'A1' : 'A2'); E.chatRaw(S.name, txt, { mod: true }); deliver({ type: 'tap', text: txt }); }
+      else submit(VD[b.dataset.v][1] + '!', 'tap');
+    }));
+  }
   function setPrompt(T) {
     const c = $('#composer');
     c.classList.toggle('live', !!T);
-    $('#inp').placeholder = T ? (T.placeholder || 'Tell Jules what to do…') : 'Message as mod…';
+    $('#inp').placeholder = T ? (T.placeholder || '…or type it here') : 'Message as mod…';
     $('#ladder').classList.remove('show');
+    renderCard(T);
     if (G.TEACH) G.TEACH.update(T);
   }
 
@@ -445,6 +505,7 @@
       const inp = await nextInput();
       idleStart = performance.now(); nudged = 0;
       if (inp.type === 'skip') { result = { grade: 'skip' }; break; }
+      if (inp.type === 'tap') { t.attempts++; t.said.push(inp.text); if (t.extend) { await pushMore(T, 1, t); continue; } result = { grade: t.gags || t.helps ? 2 : (S.level === 'B1' ? 2 : 1), by: 'tap', text: inp.text, rung: S.level === 'A1' ? 1 : 2 }; break; }
       if (inp.type === 'grade') {
         if (inp.g <= 2) { result = { grade: inp.g, by: 'teacher', text: modelFor(T, inp.g === 1 ? S.level : LV[Math.max(0, LV.indexOf(S.level) - 1)]) }; break; }
         if (inp.g === 3) { t.attempts++; await almost(T, t); continue; }
@@ -520,6 +581,7 @@
     if (stepN === 1) E.chat('*', fill(H[0] || ('it starts with ' + (modelFor(T, 'A1')[0] || '?') + ' 👀')), { hint: true });
     if (stepN === 2) { if (T.clip) E.clipCard(T.clip); if (H[1]) E.chat('*', fill(H[1]), { hint: true }); }
     if (stepN === 3) E.chat('*', fill(H[2] || ('just type ' + modelFor(T, S.level).toUpperCase())), { hint: true });
+    if (stepN >= 2) { const b = document.querySelector('#tcard .tc-o[data-v="' + T.verb + '"]'); if (b) b.classList.add('glow'); if (stepN === 3) $('#tcard').classList.add('es'); }
   }
   function adapt(e) {
     if (e.grade === 1 && e.helps === 0 && e.auto === 0) { S.streak++; S.miss = 0; }
@@ -537,8 +599,6 @@
     if (C.pre) await run(C.pre);
     await E.say(C.ask.who || 'jules', fill(C.ask.t), C.ask.es);
     setPrompt(C);
-    $('#choiceHint').innerHTML = C.options.map((o, i) => `<span><kbd>${i + 1}</kbd>${esc(o.say)}</span>`).join('');
-    $('#choiceHint').classList.add('show');
     let pick = null;
     const nT = setInterval(() => { if (S.turn === t) E.chat('*', rand(C.chatter)); }, 3500);
     while (!pick) {
@@ -648,7 +708,7 @@
     else if (k === 'h') { if (S.turn) { S.turn.helps++; help(S.turn); TEACH.flash('Ayuda ' + S.turn.hstep); } }
     else if (k === 'e') { if (S.turn && S.turn.T.ladder) { const t = S.turn; t.extend++; t.extendTo = Math.min(4, Math.max(NEED[S.level] + t.extend, 2)); const lad = t.T.ladder; $('#ladder').innerHTML = `<span>next level ↗</span>${esc(fill(lad[t.extendTo - 1] || lad[lad.length - 1]))}`; $('#ladder').classList.add('show'); E.chat('*', rand(['mod say the whole sentence 🙏', 'longer pls 👀', 'full sentence or ban 😤']), { hint: true }); TEACH.flash('¡Más larga! (peldaño ' + t.extendTo + ')'); } }
     else if (k === 'o') { if (S.lastLine) E.say(S.lastLine.who, S.lastLine.text, S.lastLine.es); }
-    else if (k === 't') { S.subsES = !S.subsES; $('#caption').classList.toggle('subs', S.subsES); TEACH.flash(S.subsES ? 'Traducción ON' : 'Traducción OFF'); }
+    else if (k === 't') { S.subsES = !S.subsES; $('#caption').classList.toggle('subs', S.subsES); $('#tcard').classList.toggle('es', S.subsES || S.level === 'A1'); TEACH.flash(S.subsES ? 'Traducción ON' : 'Traducción OFF'); }
     else if (k === ' ') { e.preventDefault(); Vox.stop(); skipNow(); }
     else if (k === 'n') { deliver({ type: 'skip' }); TEACH.flash('Turno saltado'); }
     else if (k === 'm') { openMenu(); }
@@ -709,7 +769,9 @@
     $('#endAgain').addEventListener('click', () => location.reload());
     $('#keysBtn').addEventListener('click', () => $('#keys').classList.toggle('show'));
     $('#sName').value = 'mod_' + rand(['nova', 'ash', 'kai', 'luz', 'remi', 'sol', 'nico', 'vee']);
-    $('#start form').addEventListener('submit', e => { e.preventDefault(); start(); });
+    $('#start form').addEventListener('submit', e => { e.preventDefault(); Sfx.unlock(); $('#start').classList.add('gone'); $('#howto').classList.add('show'); });
+    $('#howGo').addEventListener('click', () => { $('#howto').classList.remove('show'); start(); });
+    renderCard(null);
     if (G.matchMedia && G.matchMedia('(prefers-reduced-motion: reduce)').matches) { S.reduced = true; document.body.classList.add('reduced'); }
     // fondo vivo de la pantalla de inicio
     A.loc({ name: 'study', x: 728, cam: { x: 900, z: 1 } }); A.introSit();

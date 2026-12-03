@@ -20,11 +20,11 @@
     },
     keywords: ['look', 'looking', 'push', 'take', 'open', 'hide', 'hiding', 'run', 'running', 'call', 'help', 'turn', 'flashlight'],
     cast: {
-      jules: { name: 'Jules', g: 'f', color: '#9b8cff', rate: 1.02, pitch: 1.08, openai: 'nova', style: 'Young British woman, 21, live streaming, scared but funny.' },
-      ravi:  { name: 'Ravi', g: 'm', color: '#a9c46c', rate: .98, pitch: 1.05, openai: 'echo', style: 'Nervous 20-year-old student.' },
-      guard: { name: 'Security', g: 'm', color: '#7ee0ff', rate: .92, pitch: .8, openai: 'onyx', style: 'Calm security guard on a phone line.' },
-      mia:   { name: 'Mia', g: 'f', color: '#3dff96', rate: 1.12, pitch: 1.2, openai: 'shimmer', style: 'Worried flatmate, shouting.' },
-      robot: { name: 'SCRUBBY-3000', g: 'm', color: '#ff3b4a', rate: 1.1, pitch: 1.6, openai: 'fable', style: 'Flat robotic announcement.' }
+      jules: { name: 'Jules', g: 'f', color: '#9b8cff', rate: 1, pitch: 1, se: 'Salli', seRate: 1.04, openai: 'nova', style: 'Young American woman, 21, live streaming, scared but funny.' },
+      ravi:  { name: 'Ravi', g: 'm', color: '#a9c46c', rate: 1, pitch: 1, se: 'Joey', seRate: 1.03, openai: 'echo', style: 'Nervous 20-year-old student.' },
+      guard: { name: 'Security', g: 'm', color: '#7ee0ff', rate: .95, pitch: .9, se: 'Matthew', seRate: .97, openai: 'onyx', style: 'Calm security guard on a phone line.' },
+      mia:   { name: 'Mia', g: 'f', color: '#3dff96', rate: 1.05, pitch: 1.05, se: 'Kendra', seRate: 1.08, openai: 'shimmer', style: 'Worried flatmate, shouting.' },
+      robot: { name: 'SCRUBBY-3000', g: 'm', color: '#ff3b4a', rate: .9, pitch: .6, se: 'Brian', seRate: .9, openai: 'fable', style: 'Flat robotic announcement.' }
     },
     viewers: ['lil_saturn', 'notyourtutor', 'brokeinbristol', 'deadlinedemon', 'matcha_mami', 'sleepy_gonzalo', 'xXbookwormXx', 'uni_ghost_hunter', 'kev_from_maths', 'luna.mp3', 'cereal_at_3am', 'plantdad_99', 'hydrate_or_die', 'mx.frijol', 'tomodachi_tom', 'noodle_arms', 'zara_zzz', 'pixel_paz', 'its_dami', 'quietcoffee'],
     ambient: {
@@ -785,7 +785,7 @@
       { branch: 'decision', help: [{ s: 'ravi', t: 'Hi chat. Thanks for… everything.', es: 'Hola, chat. Gracias por… todo.' }], run: [{ s: 'ravi', t: 'Thanks for… leaving me. I\'m kidding. Mostly.', es: 'Gracias por… dejarme. Es broma. Casi.' }, { chat: [['*', '💀💀'], ['*', 'L moral W survival']], gap: .4 }] },
       { talk: {
         id: 'C1', who: 'jules', why: 'Charla personal ya a salvo', ask: 'Okay, real question chat. Would YOU hide or run?', es: 'Vale, pregunta seria, chat. ¿Tú te esconderías o correrías?',
-        models: { A1: 'Run!', A2: 'I would run.', B1: 'I would hide because I am slow.' },
+        models: { A1: 'Run!', A2: 'I would run.', B1: 'I would hide because I am slow.' }, opts: ['I would hide.', 'I would run.'],
         replies: [{ match: 'hide', j: 'Hide? Smart. Very Ravi.', es: '¿Esconderte? Listo. Muy Ravi.', chat: ['team hide 🫣'] }, { match: 'run', j: 'Run? Same. My legs hurt now.', es: '¿Correr? Igual. Ahora me duelen las piernas.', chat: ['team run 🏃'] }],
         fallback: 'Honestly? Fair.'
       } },
@@ -793,12 +793,14 @@
         id: 'C2', who: 'jules', why: 'Charla personal', ask: 'Have you ever been locked in somewhere?', es: '¿Alguna vez te has quedado encerrado en algún sitio?',
         models: { A1: 'Yes! A lift!', A2: 'Yes, in a lift.', B1: 'Yes, I was locked in a lift because it broke.' },
         replies: [{ match: '\\byes|yeah|once|elevator|lift|bathroom|toilet|car|room', j: 'No way! That\'s so scary.', es: '¡No me digas! Qué miedo.' }, { match: '\\bno\\b|never|nope', j: 'Lucky. Don\'t try it. Zero stars.', es: 'Qué suerte. No lo pruebes. Cero estrellas.' }],
+        opts: ['Yes, in a lift!', 'No, never.'],
         fallback: 'Same energy. I get it.'
       } },
       { talk: {
         id: 'C3', who: 'jules', why: 'Charla personal', ask: 'Last one. Can YOU run fast?', es: 'La última. ¿TÚ puedes correr rápido?',
         models: { A1: 'Yes!', A2: 'Yes, I can run fast.', B1: 'No, I can\'t, because I hate running.' },
         replies: [{ match: "can't|cannot|\\bno\\b|\\bnot\\b", j: 'Me neither. Tonight I could, though.', es: 'Yo tampoco. Aunque esta noche sí pude.' }, { match: '\\byes|\\bcan\\b|fast|yeah', j: 'Okay, athlete. Teach me.', es: 'Vale, atleta. Enséñame.' }],
+        opts: ['Yes, I can run fast!', 'No, I can\'t.'],
         fallback: 'Respect.'
       } },
       { j: 'Okay chat, I\'m going home. Thanks, {mod}.', es: 'Vale, chat, me voy a casa. Gracias, {mod}.', f: 'happy' },

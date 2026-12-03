@@ -65,6 +65,7 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
     <div id="msgs" role="log" aria-live="polite"></div>
     <div id="choiceHint"></div>
     <div id="ladder"></div>
+    <div id="tcard" class="idle" aria-live="polite"></div>
     <form id="composer" autocomplete="off">
       <span class="modtag">MOD</span>
       <input id="inp" type="text" placeholder="Message as mod…" aria-label="Message as moderator" maxlength="140" spellcheck="false">
@@ -92,8 +93,22 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
         <label class="ck"><input type="checkbox" id="sVoice" checked> Voices on</label>
       </div>
       <button type="submit" class="go">Join stream as mod →</button>
-      <p class="teacher">Profe: <kbd>?</kbd> teclas · <kbd>M</kbd> menú · <kbd>1</kbd>–<kbd>4</kbd> juzgar. Voz: Chrome o Edge.</p>
+      <p class="teacher">Profe: <kbd>?</kbd> teclas · <kbd>M</kbd> menú · <kbd>1</kbd>–<kbd>4</kbd> juzgar. Voces naturales con internet; sin internet usa las del navegador.</p>
     </form>
+  </div>
+
+  <div id="howto">
+    <div class="hbox">
+      <span class="hk">CÓMO SE JUEGA · HOW TO PLAY</span>
+      <h2>Eres el <b>MOD</b> del directo de Jules</h2>
+      <ol>
+        <li><span class="n">1</span><div><b>Mira el directo.</b> Jules está encerrada en la biblioteca y lee tu chat.<small>Watch the stream. Jules reads your chat.</small></div></li>
+        <li><span class="n">2</span><div><b>Cuando salga <em>YOUR TURN</em>, dile qué hacer en inglés.</b> Toca una opción, escríbela o dila en voz alta.<small>Tap an option, type it, or say it.</small></div></li>
+        <li><span class="n">3</span><div><b>¿Te equivocas? No pasa nada.</b> Jules hará exactamente lo que le digas… y el chat se reirá.<small>Wrong answer? Jules does it anyway.</small></div></li>
+      </ol>
+      <div class="demo"><div class="tc-h"><b>🎤 YOUR TURN</b><span>Tell Jules what to do</span></div><div class="tc-frame"><i class="gap"></i> the door!</div><div class="tc-opts"><span class="tc-o ok"><span class="e">🤜</span><b>Push</b></span><span class="tc-o"><span class="e">💃</span><b>Dance</b></span><span class="tc-o"><span class="e">😴</span><b>Sleep</b></span></div></div>
+      <button id="howGo" type="button">¡Entendido! Empezar →</button>
+    </div>
   </div>
 
   <div id="keys" class="modal">
@@ -118,7 +133,7 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
       <label>Nombre del alumno (mod)<input id="mName" maxlength="20"></label>
       <label>Nivel<select id="mLevel"><option>A1</option><option>A2</option><option>B1</option></select></label>
       <label>Voz de Jules (sistema)<select id="mJv"></select></label>
-      <label>Voz premium<select id="mProv"><option value="web">Web Speech (gratis)</option><option value="openai">OpenAI TTS</option><option value="eleven">ElevenLabs</option></select></label>
+      <label>Motor de voz<select id="mProv"><option value="online">Online natural (gratis, necesita internet)</option><option value="web">Voz del navegador (sin internet)</option><option value="openai">OpenAI TTS</option><option value="eleven">ElevenLabs</option></select></label>
       <label>Clave API (solo en memoria; se borra al cerrar)<input id="mKey" type="password" autocomplete="off" placeholder="sk-…"></label>
       <div class="cks"><label class="ck"><input type="checkbox" id="mVoice"> Voces</label><label class="ck"><input type="checkbox" id="mSfx"> Sonido</label><label class="ck"><input type="checkbox" id="mSubs"> Subtítulos en español</label><label class="ck"><input type="checkbox" id="mReduced"> Menos movimiento</label></div>
       <div class="mb"><button id="mSave">Guardar</button><button id="mReport" class="ghost">Informe</button><button id="mRestart" class="ghost">Reiniciar</button></div>

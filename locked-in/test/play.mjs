@@ -24,6 +24,8 @@ await p.fill('#sName', 'mod_alex');
 await p.selectOption('#sLevel', 'A2');
 await p.uncheck('#sVoice');
 await p.click('#start .go');
+await p.waitForTimeout(500); await shot('00b-como-se-juega');
+await p.click('#howGo');
 // respuestas: primero un error para ver gags en algunos turnos
 const plan = {
   T3: ['pull the door', null], T10: ['turn on the lights', null], T5: ['eat the key', null], T12: ['walk', null],
@@ -41,6 +43,7 @@ while (Date.now() - t0 < 9 * 60 * 1000) {
   if (st.loc === 'study' && st.turn === 'T2' && !shots.has('gancho')) { shots.add('gancho'); await shot('01-gancho'); }
   if (st.turn && st.waiting) {
     const id = st.turn; used[id] = used[id] || 0;
+    if (id === 'T1' && !shots.has('t1')) { shots.add('t1'); await p.waitForTimeout(300); await shot('01b-tu-turno'); }
     if (id === 'T13' && !shots.has('chase')) { shots.add('chase'); await shot('04-persecucion'); }
     if (st.kind === 'choice' && !shots.has('dec')) { shots.add('dec'); await shot('05-decision'); }
     const list = plan[id];
@@ -48,7 +51,9 @@ while (Date.now() - t0 < 9 * 60 * 1000) {
     if (ans === null || ans === undefined) ans = await p.evaluate(() => E.modelFor(S.turn.T, S.level));
     used[id]++;
     if (id !== last) console.log(id, '→', ans); last = id;
-    await p.fill('#inp', ans); await p.press('#inp', 'Enter');
+    if (['T2', 'T7', 'T18'].includes(id)) await p.click('#tcard .tc-o[data-v="' + (await p.evaluate(() => S.turn.T.verb)) + '"]');
+    else if (id === 'T9' && used[id] === 1) await p.click('#tcard .tc-o:not([data-v="hide"])');
+    else { await p.fill('#inp', ans); await p.press('#inp', 'Enter'); }
     if (id === 'T3' && used[id] === 1) { await p.waitForTimeout(900); await shot('02-gag-literal'); }
     if (id === 'T10' && used[id] === 1) { await p.waitForTimeout(500); await shot('02b-gag-luces'); }
     await p.waitForTimeout(400);

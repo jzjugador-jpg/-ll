@@ -22,7 +22,7 @@ También se puede lanzar desde la consola de la demo: `validateLesson(LESSON)`.
 ## 2. Partida automática completa (Playwright + Chromium)
 
 `node test/play.mjs <carpeta> [land|port] [help|run] [velocidad]` juega la clase entera.
-Responde con los modelos de cada nivel y mete errores a propósito en T3, T5, T10 y T12 para disparar gags.
+Responde escribiendo los modelos de cada nivel, toca opciones de la tarjeta en T2, T7, T9 y T18, y mete errores a propósito en T3, T5, T10 y T12 para disparar gags.
 Captura los momentos clave y guarda el informe del profe en JSON.
 
 | Pasada | Turnos | Errores de consola | Nivel final (adaptativo, empezó en A2) |
@@ -39,6 +39,8 @@ Informes de ejemplo: [`capturas/land-help-informe.json`](capturas/land-help-info
 | Momento | 16:9 | Vertical |
 |---|---|---|
 | 0 · Pantalla de inicio (invitación de mod) | ![](capturas/land-00-inicio.jpg) | ![](capturas/port-00-inicio.jpg) |
+| 0b · Cómo se juega (tutorial antes de empezar) | ![](capturas/land-00b-como-se-juega.jpg) | ![](capturas/port-00b-como-se-juega.jpg) |
+| 1b · Tarjeta YOUR TURN (frase con hueco + opciones para tocar) | ![](capturas/land-01b-tu-turno.jpg) | ![](capturas/port-01b-tu-turno.jpg) |
 | 1 · Gancho: se apagan las luces | ![](capturas/land-01-gancho.jpg) | ![](capturas/port-01-gancho.jpg) |
 | 2 · Gag literal (*pull the door* → tira con todas sus fuerzas) | ![](capturas/land-02-gag-literal.jpg) | ![](capturas/port-02-gag-literal.jpg) |
 | 2b · Gag (luces) | ![](capturas/land-02b-gag-luces.jpg) | ![](capturas/port-02b-gag-luces.jpg) |
@@ -70,7 +72,9 @@ Informes de ejemplo: [`capturas/land-help-informe.json`](capturas/land-help-info
 | Accesibilidad | Subtítulos siempre; subtítulos en español opcionales; «menos movimiento» (o el ajuste del sistema) quita temblores de cámara, whips, estrobo y animación del grano | ✅ |
 | Vertical | Chat bajo el vídeo, captions encima, nada recortado | ✅ |
 | Sin conexión | Funciona offline; sin Google Fonts usa fuentes del sistema | ✅ |
-| Voz (TTS / reconocimiento) | Web Speech en Chrome/Edge. No se puede probar en Chromium headless: no hay voces ni micrófono | ⚠️ manual |
+| Tutorial y tarjeta de turno | «Cómo se juega» antes de empezar; en cada turno, tarjeta YOUR TURN con la situación en español, la frase con hueco y 3 opciones para tocar | ✅ |
+| Animación de personajes | Paso con talón y puntera sin patinar, tobillos, respiración, parpadeo, inercia en pelo y mochila, sombra de contacto, polvo en la luz | ✅ |
+| Voz (TTS / reconocimiento) | Voces naturales online (StreamElements) con caída a la mejor voz del navegador. No se puede probar aquí: el entorno de pruebas no tiene audio ni acceso a ese servicio | ⚠️ manual |
 
 ## 5. Clips
 
@@ -82,3 +86,5 @@ En el juego se usan las mismas composiciones en vivo, así que no hacen falta lo
 
 - Voz real del alumno en clase (ruido de fondo, acento). El reconocimiento solo **sugiere**: el profe confirma con 1–4.
 - Elegir la voz de Jules en el menú (M) según las voces que tenga el ordenador.
+
+- Voces online: comprobar con internet que suenan (menú M → Motor de voz). El texto de cada línea se envía a un servicio externo gratuito; el nombre del alumno nunca se envía.
