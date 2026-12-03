@@ -215,7 +215,7 @@
       const c = Clips.build(set[i], g, { caption: false });
       c.svg.setAttribute('x', x + 2); c.svg.setAttribute('y', y + 2); c.svg.setAttribute('width', 196); c.svg.setAttribute('height', 131);
       c.svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-      c.tl.repeat(-1).play(i * .4);
+      W.loop(c.tl.repeat(-1).play(i * .4));
       const sb = W.el('g', { opacity: 0 }, g);
       W.el('rect', { x, y, width: 200, height: 135, fill: '#05070a' }, sb);
       const t = W.el('text', { x: x + 100, y: y + 74, 'text-anchor': 'middle', 'font-family': 'ui-monospace,Menlo,monospace', 'font-size': 14, fill: '#4d5466' }, sb); t.textContent = 'PRESS POWER ⏻';
@@ -225,11 +225,12 @@
   };
   A.zoomMonitor = async ({ i, z }) => {
     const m = W.mons[i]; S().whoosh();
+    W.mons.forEach((o, k) => { if (k !== i) o.c.tl.pause(); else if (o.c.tl.paused()) o.c.tl.play(); }); // solo se anima el monitor que se mira
     await new Promise(r => W.camTo({ x: m.x + 100, y: m.y + 67, z: z || 4.6 }, .9).eventCallback('onComplete', r));
   };
-  A.zoomOut = async ({ x }) => { await new Promise(r => W.camTo({ x: x || 800, y: W.port ? 470 : 450, z: 1 }, .7).eventCallback('onComplete', r)); };
-  A.monitorsOff = async () => { W.mons.forEach(m => gsap.to(m.sb, { attr: { opacity: 1 }, duration: .2 })); W.light('mons', { i: .1 }, .3); S().thunk(.3); };
-  A.monitorsOn = async () => {
+  A.zoomOut = async ({ x }) => { (W.mons || []).forEach(o => { if (o.c.tl.paused() && !o.off) o.c.tl.play(); }); await new Promise(r => W.camTo({ x: x || 800, y: W.port ? 470 : 450, z: 1 }, .7).eventCallback('onComplete', r)); };
+  A.monitorsOff = async () => { W.mons.forEach(m => { m.off = true; gsap.to(m.sb, { attr: { opacity: 1 }, duration: .2, onComplete: () => m.c.tl.pause() }); }); W.light('mons', { i: .1 }, .3); S().thunk(.3); };
+  A.monitorsOn = async () => { W.mons.forEach(m => { m.off = false; m.c.tl.play(); });
     E().kinetic('TURN ON'); S().click();
     for (const m of W.mons) { gsap.to(m.sb, { attr: { opacity: 0 }, duration: .1 }); S().blip(); await wait(.08); }
     W.light('mons', { i: .75 }, .3);
@@ -299,7 +300,7 @@
   A.shutterStart = async ({ id, dur }) => {
     const sh = q('#shut' + id), lamp = q('#lamp' + id);
     S().motor(true); S().alarm(true);
-    gsap.to(lamp, { attr: { opacity: 1 }, duration: .2, repeat: -1, yoyo: true });
+    W.loop(gsap.to(lamp, { attr: { opacity: 1 }, duration: .2, repeat: -1, yoyo: true }));
     W.light('lamp' + id, { x: +lamp.getAttribute('cx'), y: +lamp.getAttribute('cy') + 60, r: 260, i: .7, tint: 'A' }, .2);
     E().strobe(true, '#ffb224');
     shutT[id] = gsap.to(sh, { attr: { transform: 'translate(0 -130)' }, duration: dur || 6, ease: 'none' });
@@ -330,7 +331,7 @@
     W.addRobot();
     const r = W.robot; document.getElementById('Lprops').appendChild(r);
     r.setAttribute('opacity', 1); r.setAttribute('transform', `translate(${from} ${F})`);
-    gsap.to(r.querySelector('.siren'), { attr: { opacity: .2 }, duration: .25, repeat: -1, yoyo: true });
+    W.loop(gsap.to(r.querySelector('.siren'), { attr: { opacity: .2 }, duration: .25, repeat: -1, yoyo: true }));
     gsap.to(r.querySelector('.rbeam'), { attr: { opacity: .9 }, duration: .4 });
     W.light('robot', { x: from - 200, y: F - 140, r: 300, i: .8, tint: 'R' }, .2);
     S().robot(true);

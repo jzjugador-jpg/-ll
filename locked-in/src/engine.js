@@ -162,16 +162,17 @@
       return null;
     }
     function decode(k) {
-      if (bufs.has(k)) return bufs.get(k);
+      if (bufs.has(k)) { const p = bufs.get(k); bufs.delete(k); bufs.set(k, p); return p; } // LRU
+      while (bufs.size > 10) bufs.delete(bufs.keys().next().value); // sin esto, la memoria del móvil se llena a mitad de clase
       const ac = Sfx.ctx(); if (!ac) return Promise.reject(new Error('sin audio'));
       const bin = atob(PACK[k]), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-      const p = new Promise((res, rej) => { try { const r = ac.decodeAudioData(u8.buffer, res, rej); if (r && r.catch) r.catch(rej); } catch (e) { rej(e); } });
+      const p = new Promise((res, rej) => { const to = setTimeout(() => rej(new Error('decode lento')), 2500); try { const r = ac.decodeAudioData(u8.buffer, b => { clearTimeout(to); res(b); }, e => { clearTimeout(to); rej(e); }); if (r && r.catch) r.catch(rej); } catch (e) { clearTimeout(to); rej(e); } });
       bufs.set(k, p); p.catch(() => bufs.delete(k)); return p;
     }
     let packSrc = null;
     function packed(k, text, onWord) {
       return decode(k).then(buf => new Promise(res => {
-        const ac = Sfx.ctx(); if (ac.state === 'suspended') ac.resume();
+        const ac = Sfx.ctx(); if (ac.state !== 'running') ac.resume();
         const src = ac.createBufferSource(); src.buffer = buf; const g = ac.createGain(); g.gain.value = 1.15; src.connect(g); g.connect(ac.destination);
         // cada palabra se ilumina según su longitud (más letras, más tiempo)
         const ws = text.split(/\s+/), wt = ws.map(w => 1.6 + w.replace(/[^A-Za-z0-9]/g, '').length + (/[.!?…,]$/.test(w) ? 2.5 : 0)), tot = wt.reduce((a, b) => a + b, 0), D = buf.duration * 1000 * .94;
@@ -183,7 +184,7 @@
     }
     const prefetch = (who, text) => { const k = packKey(who, text); if (k && Sfx.ctx()) decode(k).catch(() => {}); };
     function speak(who, text, onWord) {
-      if (S.voice && SPEED <= 1 && (cfg.provider === 'pack' || !cfg.key)) { const k = cfg.provider === 'pack' ? packKey(who, text.replace(/\s+/g, ' ')) : null; if (k) return packed(k, text, onWord).catch(() => speak2(who, text, onWord)); }
+      if (S.voice && SPEED <= 1 && (cfg.provider === 'pack' || !cfg.key)) { const k = cfg.provider === 'pack' ? packKey(who, text.replace(/\s+/g, ' ')) : null; if (k) return packed(k, text, onWord).catch(() => simulate(text, onWord)); } // si el audio falla, sigue sin voz (nunca se queda pegado)
       return speak2(who, text, onWord);
     }
     function speak2(who, text, onWord) {
@@ -298,7 +299,8 @@
   E.clipCard = (verb, user) => {
     const d = E.chatRaw(user || rand(LESSON.viewers), 'clipped it 🎬', { clip: true });
     const box = document.createElement('div'); box.className = 'clipbox'; d.appendChild(box);
-    const c = Clips.build(verb, box); c.tl.repeat(-1).play();
+    (E._clips || []).forEach(t => t.kill()); // el anterior se queda quieto
+    const c = Clips.build(verb, box); c.tl.repeat(2).play(); E._clips = [c.tl];
     $('#msgs').scrollTop = 1e6;
   };
 
@@ -744,7 +746,9 @@
       const c = document.createElement('div'); c.className = 'hl';
       c.innerHTML = `<div class="v"></div><div class="cap"><span class="badge">MOD</span>${esc(S.said[v] || LESSON.verbs[v].model)}</div>`;
       grid.appendChild(c);
-      Clips.build(LESSON.verbs[v].clip, c.querySelector('.v')).tl.repeat(-1).play(Math.random() * 2);
+      const ct = Clips.build(LESSON.verbs[v].clip, c.querySelector('.v')).tl;
+      if (G.LITE) { ct.seek(LESSON.verbs[v].clip ? 1.6 : 0).pause(); c.addEventListener('click', () => ct.restart()); } // en móvil: fotograma fijo, se reproduce al tocarlo
+      else ct.repeat(-1).play(Math.random() * 2);
     }
     box.classList.add('show');
     G.TEACH && G.TEACH.update(null);
@@ -881,6 +885,7 @@
     $('#howGo').addEventListener('click', () => { $('#howto').classList.remove('show'); start(); });
     casePips();
     renderCard(null);
+    if (G.LITE) document.body.classList.add('lite');
     if (G.matchMedia && G.matchMedia('(prefers-reduced-motion: reduce)').matches) { S.reduced = true; document.body.classList.add('reduced'); }
     // fondo vivo de la pantalla de inicio
     A.loc({ name: 'study', x: 728, cam: { x: 900, z: 1 }, dark: .62 }); A.introSit();

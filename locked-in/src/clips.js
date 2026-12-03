@@ -290,10 +290,11 @@
     S[verb]({ L, R, tl, u, svg });
     // overlay de cámara
     el('rect', { x: 0, y: 0, width: 1280, height: 720, fill: `url(#${u}vig)` }, L.over);
-    const grain = el('rect', { x: 0, y: 0, width: 1280, height: 720, filter: `url(#${u}grain)`, opacity: .55 }, L.over);
+    const lite = G.LITE && !(o && o.full);
+    const grain = lite ? null : el('rect', { x: 0, y: 0, width: 1280, height: 720, filter: `url(#${u}grain)`, opacity: .55 }, L.over);
     el('rect', { x: 0, y: 0, width: 1280, height: 720, fill: `url(#${u}scan)` }, L.over);
     const turb = defs.querySelector('feTurbulence');
-    for (let i = 0; i < 12; i++) tl.set(turb, { attr: { seed: i + 2 } }, i * .25);
+    if (!lite) for (let i = 0; i < 12; i++) tl.set(turb, { attr: { seed: i + 2 } }, i * .25);
     const mono = 'ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace';
     txt(L.over, 44, 66, m.cam, { 'font-family': mono, 'font-size': 30, fill: '#e6efe9', 'font-weight': 700 });
     txt(L.over, 44, 100, m.place, { 'font-family': mono, 'font-size': 20, fill: '#b9c7bf' });

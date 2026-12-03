@@ -281,7 +281,7 @@
       root.classList.toggle('alive', !!on); clearTimeout(blinkT);
       shadow.setAttribute('opacity', on ? .3 : 0);
       if (!on) return rig;
-      if (!cast) { pos.setAttribute('id', id + 'p'); cast = el('use', { href: '#' + id + 'p', filter: 'url(#castF)' }); root.insertBefore(cast, pos); }
+      if (!cast && !G.LITE) { pos.setAttribute('id', id + 'p'); cast = el('use', { href: '#' + id + 'p', filter: 'url(#castF)' }); root.insertBefore(cast, pos); }
       const blink = () => { blinkT = setTimeout(() => { const ry = eyeW.getAttribute('ry'); if (+ry > 1.5) { eyeW.setAttribute('ry', .5); setTimeout(() => { if (+eyeW.getAttribute('ry') === .5) eyeW.setAttribute('ry', ry); }, 110); } blink(); }, 2200 + Math.random() * 3200); };
       blink(); return rig;
     };
@@ -291,8 +291,8 @@
       const vx = lastX == null ? 0 : (x - lastX) / Math.max(dt, .001); lastX = x;
       const target = Math.max(-16, Math.min(16, -vx * st.face * .022));
       hairSp.v += ((target - hairSp.a) * 90 - hairSp.v * 9) * dt; hairSp.a += hairSp.v * dt;
-      hb.setAttribute('transform', `rotate(${hairSp.a.toFixed(2)} 0 -150)`);
-      if (packG) packG.setAttribute('transform', `rotate(${(hairSp.a * .35).toFixed(2)} -30 -104)`);
+      const ha = hairSp.a.toFixed(1);
+      if (ha !== rig._ha) { rig._ha = ha; hb.setAttribute('transform', `rotate(${ha} 0 -150)`); if (packG) packG.setAttribute('transform', `rotate(${(hairSp.a * .35).toFixed(1)} -30 -104)`); }
       const air = Math.max(0, rig.ground - y - hipH(st) * st.s), lie = Math.abs(Math.sin(st.rot * Math.PI / 180));
       const k = Math.max(.35, 1 - air / 90);
       if (cast) { // sombra proyectada: la silueta tumbada sobre el suelo, alejándose de la luz más cercana
@@ -300,8 +300,8 @@
         skew += (Math.atan(k * 1.8) * 180 / Math.PI - skew) * Math.min(1, dt * 6);
         cast.setAttribute('transform', `translate(0 ${rig.ground + 2}) skewX(${skew.toFixed(1)}) scale(1 -0.23) translate(0 ${-rig.ground})`);
       }
-      shadow.setAttribute('cx', x.toFixed(1)); shadow.setAttribute('cy', rig.ground + 3);
-      shadow.setAttribute('rx', ((44 + lie * 80) * st.s * k).toFixed(1)); shadow.setAttribute('ry', (7 * st.s * k).toFixed(1));
+      const sk = x.toFixed(0) + '|' + k.toFixed(2) + '|' + lie.toFixed(2);
+      if (sk !== rig._sk) { rig._sk = sk; shadow.setAttribute('cx', x.toFixed(1)); shadow.setAttribute('cy', rig.ground + 3); shadow.setAttribute('rx', ((44 + lie * 80) * st.s * k).toFixed(1)); shadow.setAttribute('ry', (7 * st.s * k).toFixed(1)); }
     };
     /* posición del mundo de la mano para un estado (por defecto el actual) */
     rig.handAt = function (side, s) {
@@ -633,10 +633,11 @@
     S[verb]({ L, R, tl, u, svg });
     // overlay de cámara
     el('rect', { x: 0, y: 0, width: 1280, height: 720, fill: `url(#${u}vig)` }, L.over);
-    const grain = el('rect', { x: 0, y: 0, width: 1280, height: 720, filter: `url(#${u}grain)`, opacity: .55 }, L.over);
+    const lite = G.LITE && !(o && o.full);
+    const grain = lite ? null : el('rect', { x: 0, y: 0, width: 1280, height: 720, filter: `url(#${u}grain)`, opacity: .55 }, L.over);
     el('rect', { x: 0, y: 0, width: 1280, height: 720, fill: `url(#${u}scan)` }, L.over);
     const turb = defs.querySelector('feTurbulence');
-    for (let i = 0; i < 12; i++) tl.set(turb, { attr: { seed: i + 2 } }, i * .25);
+    if (!lite) for (let i = 0; i < 12; i++) tl.set(turb, { attr: { seed: i + 2 } }, i * .25);
     const mono = 'ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace';
     txt(L.over, 44, 66, m.cam, { 'font-family': mono, 'font-size': 30, fill: '#e6efe9', 'font-weight': 700 });
     txt(L.over, 44, 100, m.place, { 'font-family': mono, 'font-size': 20, fill: '#b9c7bf' });

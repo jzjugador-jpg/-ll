@@ -389,6 +389,22 @@ body.reduced .rig.alive .br,body.reduced .mote{animation:none}
 #howto .vol{margin:0 0 10px;text-align:center;font:700 14px var(--f-ui);color:#ffd68a}#howto .vol small{display:block;font-weight:500;color:#9aa0ae;font-size:12px}
 .compact #howto .vol{grid-column:1/3;margin:8px 0 0;font-size:13px}.compact #howto .vol small{display:inline;margin-left:6px}
 .port #howto .vol{font-size:18px}.port #howto .vol small{font-size:15px}
+
+/* ===== modo ligero (móvil): mismos dibujos, sin efectos caros ===== */
+body.lite #grain{display:none}
+body.lite .rig .br{animation:none!important}
+body.lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.lite #start{background:rgba(4,5,8,.9)}body.lite #howto{background:rgba(4,5,8,.94)}body.lite .notif{background:rgba(30,32,40,.96)}
+body.lite #call{background:rgba(6,8,12,.92)}body.lite .modal{background:rgba(0,0,0,.82)}
+body.lite #selfie svg{animation-duration:9s}
+body.lite #cam.whip #world,body.lite #cam.whip #selfie{animation:none}
+body.lite #caption .line{text-shadow:none}
+body.lite #tcard.on{animation:tcIn .35s cubic-bezier(.2,1.5,.4,1)}
+body.lite #end .hl{cursor:pointer}
+#selfie svg,#kinetic span{will-change:transform}
+.compact .tc-why{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.compact #pinned b{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+#chat>*:not(#msgs){flex-shrink:0}
 </style>
 <style id="reportCSS">
 .rep{font:14px/1.45 Inter,system-ui,sans-serif;color:#15171c;background:#fff;padding:28px}
@@ -802,7 +818,7 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
       root.classList.toggle('alive', !!on); clearTimeout(blinkT);
       shadow.setAttribute('opacity', on ? .3 : 0);
       if (!on) return rig;
-      if (!cast) { pos.setAttribute('id', id + 'p'); cast = el('use', { href: '#' + id + 'p', filter: 'url(#castF)' }); root.insertBefore(cast, pos); }
+      if (!cast && !G.LITE) { pos.setAttribute('id', id + 'p'); cast = el('use', { href: '#' + id + 'p', filter: 'url(#castF)' }); root.insertBefore(cast, pos); }
       const blink = () => { blinkT = setTimeout(() => { const ry = eyeW.getAttribute('ry'); if (+ry > 1.5) { eyeW.setAttribute('ry', .5); setTimeout(() => { if (+eyeW.getAttribute('ry') === .5) eyeW.setAttribute('ry', ry); }, 110); } blink(); }, 2200 + Math.random() * 3200); };
       blink(); return rig;
     };
@@ -812,8 +828,8 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
       const vx = lastX == null ? 0 : (x - lastX) / Math.max(dt, .001); lastX = x;
       const target = Math.max(-16, Math.min(16, -vx * st.face * .022));
       hairSp.v += ((target - hairSp.a) * 90 - hairSp.v * 9) * dt; hairSp.a += hairSp.v * dt;
-      hb.setAttribute('transform', `rotate(${hairSp.a.toFixed(2)} 0 -150)`);
-      if (packG) packG.setAttribute('transform', `rotate(${(hairSp.a * .35).toFixed(2)} -30 -104)`);
+      const ha = hairSp.a.toFixed(1);
+      if (ha !== rig._ha) { rig._ha = ha; hb.setAttribute('transform', `rotate(${ha} 0 -150)`); if (packG) packG.setAttribute('transform', `rotate(${(hairSp.a * .35).toFixed(1)} -30 -104)`); }
       const air = Math.max(0, rig.ground - y - hipH(st) * st.s), lie = Math.abs(Math.sin(st.rot * Math.PI / 180));
       const k = Math.max(.35, 1 - air / 90);
       if (cast) { // sombra proyectada: la silueta tumbada sobre el suelo, alejándose de la luz más cercana
@@ -821,8 +837,8 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
         skew += (Math.atan(k * 1.8) * 180 / Math.PI - skew) * Math.min(1, dt * 6);
         cast.setAttribute('transform', `translate(0 ${rig.ground + 2}) skewX(${skew.toFixed(1)}) scale(1 -0.23) translate(0 ${-rig.ground})`);
       }
-      shadow.setAttribute('cx', x.toFixed(1)); shadow.setAttribute('cy', rig.ground + 3);
-      shadow.setAttribute('rx', ((44 + lie * 80) * st.s * k).toFixed(1)); shadow.setAttribute('ry', (7 * st.s * k).toFixed(1));
+      const sk = x.toFixed(0) + '|' + k.toFixed(2) + '|' + lie.toFixed(2);
+      if (sk !== rig._sk) { rig._sk = sk; shadow.setAttribute('cx', x.toFixed(1)); shadow.setAttribute('cy', rig.ground + 3); shadow.setAttribute('rx', ((44 + lie * 80) * st.s * k).toFixed(1)); shadow.setAttribute('ry', (7 * st.s * k).toFixed(1)); }
     };
     /* posición del mundo de la mano para un estado (por defecto el actual) */
     rig.handAt = function (side, s) {
@@ -1155,10 +1171,11 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
     S[verb]({ L, R, tl, u, svg });
     // overlay de cámara
     el('rect', { x: 0, y: 0, width: 1280, height: 720, fill: `url(#${u}vig)` }, L.over);
-    const grain = el('rect', { x: 0, y: 0, width: 1280, height: 720, filter: `url(#${u}grain)`, opacity: .55 }, L.over);
+    const lite = G.LITE && !(o && o.full);
+    const grain = lite ? null : el('rect', { x: 0, y: 0, width: 1280, height: 720, filter: `url(#${u}grain)`, opacity: .55 }, L.over);
     el('rect', { x: 0, y: 0, width: 1280, height: 720, fill: `url(#${u}scan)` }, L.over);
     const turb = defs.querySelector('feTurbulence');
-    for (let i = 0; i < 12; i++) tl.set(turb, { attr: { seed: i + 2 } }, i * .25);
+    if (!lite) for (let i = 0; i < 12; i++) tl.set(turb, { attr: { seed: i + 2 } }, i * .25);
     const mono = 'ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace';
     txt(L.over, 44, 66, m.cam, { 'font-family': mono, 'font-size': 30, fill: '#e6efe9', 'font-weight': 700 });
     txt(L.over, 44, 100, m.place, { 'font-family': mono, 'font-size': 20, fill: '#b9c7bf' });
@@ -1202,6 +1219,11 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
    wrong (≥ 2 errores con su gag literal) y success (lo que pasa al decirlo).
 */
 (function (G) {
+  /* MODO LIGERO: en móviles y tabletas (o con ?lite) se quitan los efectos caros para que vaya fluido. ?full lo desactiva. */
+  if (typeof location !== 'undefined' && typeof matchMedia !== 'undefined') {
+    const q = location.search;
+    G.LITE = /[?&]lite/.test(q) || (!/[?&]full/.test(q) && (matchMedia('(pointer:coarse)').matches || Math.min(screen.width, screen.height) < 820));
+  }
   const ladder = (a1, a2, a2b, b1) => [a1, a2, a2b, b1];
   G.LESSON = {
     id: 'locked-in', title: 'LOCKED IN', target: 'English · action verbs · A1–A2', ages: '19-20',
@@ -2368,7 +2390,7 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
     Lact = el('g', { id: 'Lact' }, svg);
     Lfg = el('g', { id: 'Lfg' }, svg);
     darkRect = el('rect', { x: -2000, y: -2000, width: 7000, height: 5000, fill: '#020306', opacity: 0, mask: 'url(#lightM)' }, svg);
-    tints = el('g', { id: 'tints', style: 'mix-blend-mode:screen' }, svg);
+    tints = el('g', { id: 'tints', style: G.LITE ? 'opacity:.55' : 'mix-blend-mode:screen' }, svg);
     Lfx = el('g', { id: 'Lfx' }, svg);
     holes = defs.querySelector('#holes');
     W.jules = Rig.build({ kind: 'jules', headphones: true, ground: FLOOR });
@@ -2390,7 +2412,13 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
     W.camLoop();
   };
 
+  /* bucles infinitos de la escena: se paran al cambiar de sitio (antes seguían calculándose sin verse) */
+  W.loops = [];
+  W.loop = t => { W.loops.push(t); return t; };
+  W.killLoops = () => { W.loops.forEach(t => { try { t.kill(); } catch (e) {} }); W.loops = []; };
   W.setLoc = function (name) {
+    W.killLoops();
+    [Lbg, Lprops, Lfg, Lfx, holes, tints].forEach(L => gsap.killTweensOf(L.querySelectorAll('*')));
     W.p = {};
     Lbg.innerHTML = ''; Lprops.innerHTML = ''; Lfg.innerHTML = ''; holes.innerHTML = ''; tints.innerHTML = ''; Lfx.innerHTML = '';
     while (Lact.firstChild) Lact.removeChild(Lact.firstChild);
@@ -2400,7 +2428,7 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
     Lact.appendChild(W.jules.el);
     W.lights = {};
     // motas de polvo: viven bajo la oscuridad, así solo se ven donde da la luz
-    { let d = '<g class="motes">'; for (let i = 0; i < 34; i++) d += `<circle class="mote" cx="${(Math.random() * info.w).toFixed(0)}" cy="${(140 + Math.random() * (FLOOR - 190)).toFixed(0)}" r="${(.8 + Math.random() * 1.5).toFixed(1)}" fill="#fff" opacity="${(.18 + Math.random() * .3).toFixed(2)}" style="--d:${(7 + Math.random() * 9).toFixed(1)}s;--mx:${(Math.random() * 60 - 30).toFixed(0)}px;--my:${(-20 - Math.random() * 50).toFixed(0)}px;animation-delay:-${(Math.random() * 9).toFixed(1)}s"/>`; Lfg.insertAdjacentHTML('beforeend', d + '</g>'); }
+    if (!G.LITE) { let d = '<g class="motes">'; for (let i = 0; i < 34; i++) d += `<circle class="mote" cx="${(Math.random() * info.w).toFixed(0)}" cy="${(140 + Math.random() * (FLOOR - 190)).toFixed(0)}" r="${(.8 + Math.random() * 1.5).toFixed(1)}" fill="#fff" opacity="${(.18 + Math.random() * .3).toFixed(2)}" style="--d:${(7 + Math.random() * 9).toFixed(1)}s;--mx:${(Math.random() * 60 - 30).toFixed(0)}px;--my:${(-20 - Math.random() * 50).toFixed(0)}px;animation-delay:-${(Math.random() * 9).toFixed(1)}s"/>`; Lfg.insertAdjacentHTML('beforeend', d + '</g>'); }
     if (name === 'study') { const sf = svg.querySelector('#shadowFig'); sf.appendChild(W.shadow.el); W.shadow.set({ x: 0, face: 1 }); }
     return info;
   };
@@ -2471,12 +2499,13 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
         const half = w / 2 - 170;
         if (Math.abs(target - camT.x) > half * .55) camT.x += (target - camT.x) * Math.min(1, dt * 2.2);
       }
-      const rm = RM();
+      const rm = RM() || G.LITE;
       const dx = rm ? 0 : Math.sin(drift.t * .7) * 6 + Math.sin(drift.t * 1.9) * 2;
       const dy = rm ? 0 : Math.cos(drift.t * .9) * 4;
       const sx = (Math.random() - .5) * shakeS.a, sy = (Math.random() - .5) * shakeS.a;
       shakeS.a *= Math.pow(.02, dt);
-      if (svg) svg.setAttribute('viewBox', `${(cx - w / 2 + dx + sx).toFixed(1)} ${(cy - h / 2 + dy + sy).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+      const vb = `${(cx - w / 2 + dx + sx).toFixed(1)} ${(cy - h / 2 + dy + sy).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`;
+      if (svg && vb !== W._vb) { W._vb = vb; svg.setAttribute('viewBox', vb); } // si la cámara está quieta, no se redibuja nada
       if (follow && W.lights[follow]) { const j = W.jules.st; const L = W.lights[follow]; L.h.setAttribute('cx', j.x + j.face * 40); if (L.t) L.t.setAttribute('cx', j.x + j.face * 40); }
       { // luz encendida más cercana a cada personaje (para orientar su sombra)
         const ls = Object.keys(W.lights).map(k => W.lights[k].h).filter(h => +h.getAttribute('opacity') > .3 && +h.getAttribute('r') > 60).map(h => +h.getAttribute('cx'));
@@ -2729,7 +2758,7 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
       const c = Clips.build(set[i], g, { caption: false });
       c.svg.setAttribute('x', x + 2); c.svg.setAttribute('y', y + 2); c.svg.setAttribute('width', 196); c.svg.setAttribute('height', 131);
       c.svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-      c.tl.repeat(-1).play(i * .4);
+      W.loop(c.tl.repeat(-1).play(i * .4));
       const sb = W.el('g', { opacity: 0 }, g);
       W.el('rect', { x, y, width: 200, height: 135, fill: '#05070a' }, sb);
       const t = W.el('text', { x: x + 100, y: y + 74, 'text-anchor': 'middle', 'font-family': 'ui-monospace,Menlo,monospace', 'font-size': 14, fill: '#4d5466' }, sb); t.textContent = 'PRESS POWER ⏻';
@@ -2739,11 +2768,12 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
   };
   A.zoomMonitor = async ({ i, z }) => {
     const m = W.mons[i]; S().whoosh();
+    W.mons.forEach((o, k) => { if (k !== i) o.c.tl.pause(); else if (o.c.tl.paused()) o.c.tl.play(); }); // solo se anima el monitor que se mira
     await new Promise(r => W.camTo({ x: m.x + 100, y: m.y + 67, z: z || 4.6 }, .9).eventCallback('onComplete', r));
   };
-  A.zoomOut = async ({ x }) => { await new Promise(r => W.camTo({ x: x || 800, y: W.port ? 470 : 450, z: 1 }, .7).eventCallback('onComplete', r)); };
-  A.monitorsOff = async () => { W.mons.forEach(m => gsap.to(m.sb, { attr: { opacity: 1 }, duration: .2 })); W.light('mons', { i: .1 }, .3); S().thunk(.3); };
-  A.monitorsOn = async () => {
+  A.zoomOut = async ({ x }) => { (W.mons || []).forEach(o => { if (o.c.tl.paused() && !o.off) o.c.tl.play(); }); await new Promise(r => W.camTo({ x: x || 800, y: W.port ? 470 : 450, z: 1 }, .7).eventCallback('onComplete', r)); };
+  A.monitorsOff = async () => { W.mons.forEach(m => { m.off = true; gsap.to(m.sb, { attr: { opacity: 1 }, duration: .2, onComplete: () => m.c.tl.pause() }); }); W.light('mons', { i: .1 }, .3); S().thunk(.3); };
+  A.monitorsOn = async () => { W.mons.forEach(m => { m.off = false; m.c.tl.play(); });
     E().kinetic('TURN ON'); S().click();
     for (const m of W.mons) { gsap.to(m.sb, { attr: { opacity: 0 }, duration: .1 }); S().blip(); await wait(.08); }
     W.light('mons', { i: .75 }, .3);
@@ -2813,7 +2843,7 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
   A.shutterStart = async ({ id, dur }) => {
     const sh = q('#shut' + id), lamp = q('#lamp' + id);
     S().motor(true); S().alarm(true);
-    gsap.to(lamp, { attr: { opacity: 1 }, duration: .2, repeat: -1, yoyo: true });
+    W.loop(gsap.to(lamp, { attr: { opacity: 1 }, duration: .2, repeat: -1, yoyo: true }));
     W.light('lamp' + id, { x: +lamp.getAttribute('cx'), y: +lamp.getAttribute('cy') + 60, r: 260, i: .7, tint: 'A' }, .2);
     E().strobe(true, '#ffb224');
     shutT[id] = gsap.to(sh, { attr: { transform: 'translate(0 -130)' }, duration: dur || 6, ease: 'none' });
@@ -2844,7 +2874,7 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
     W.addRobot();
     const r = W.robot; document.getElementById('Lprops').appendChild(r);
     r.setAttribute('opacity', 1); r.setAttribute('transform', `translate(${from} ${F})`);
-    gsap.to(r.querySelector('.siren'), { attr: { opacity: .2 }, duration: .25, repeat: -1, yoyo: true });
+    W.loop(gsap.to(r.querySelector('.siren'), { attr: { opacity: .2 }, duration: .25, repeat: -1, yoyo: true }));
     gsap.to(r.querySelector('.rbeam'), { attr: { opacity: .9 }, duration: .4 });
     W.light('robot', { x: from - 200, y: F - 140, r: 300, i: .8, tint: 'R' }, .2);
     S().robot(true);
@@ -3284,16 +3314,17 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
       return null;
     }
     function decode(k) {
-      if (bufs.has(k)) return bufs.get(k);
+      if (bufs.has(k)) { const p = bufs.get(k); bufs.delete(k); bufs.set(k, p); return p; } // LRU
+      while (bufs.size > 10) bufs.delete(bufs.keys().next().value); // sin esto, la memoria del móvil se llena a mitad de clase
       const ac = Sfx.ctx(); if (!ac) return Promise.reject(new Error('sin audio'));
       const bin = atob(PACK[k]), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-      const p = new Promise((res, rej) => { try { const r = ac.decodeAudioData(u8.buffer, res, rej); if (r && r.catch) r.catch(rej); } catch (e) { rej(e); } });
+      const p = new Promise((res, rej) => { const to = setTimeout(() => rej(new Error('decode lento')), 2500); try { const r = ac.decodeAudioData(u8.buffer, b => { clearTimeout(to); res(b); }, e => { clearTimeout(to); rej(e); }); if (r && r.catch) r.catch(rej); } catch (e) { clearTimeout(to); rej(e); } });
       bufs.set(k, p); p.catch(() => bufs.delete(k)); return p;
     }
     let packSrc = null;
     function packed(k, text, onWord) {
       return decode(k).then(buf => new Promise(res => {
-        const ac = Sfx.ctx(); if (ac.state === 'suspended') ac.resume();
+        const ac = Sfx.ctx(); if (ac.state !== 'running') ac.resume();
         const src = ac.createBufferSource(); src.buffer = buf; const g = ac.createGain(); g.gain.value = 1.15; src.connect(g); g.connect(ac.destination);
         // cada palabra se ilumina según su longitud (más letras, más tiempo)
         const ws = text.split(/\s+/), wt = ws.map(w => 1.6 + w.replace(/[^A-Za-z0-9]/g, '').length + (/[.!?…,]$/.test(w) ? 2.5 : 0)), tot = wt.reduce((a, b) => a + b, 0), D = buf.duration * 1000 * .94;
@@ -3305,7 +3336,7 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
     }
     const prefetch = (who, text) => { const k = packKey(who, text); if (k && Sfx.ctx()) decode(k).catch(() => {}); };
     function speak(who, text, onWord) {
-      if (S.voice && SPEED <= 1 && (cfg.provider === 'pack' || !cfg.key)) { const k = cfg.provider === 'pack' ? packKey(who, text.replace(/\s+/g, ' ')) : null; if (k) return packed(k, text, onWord).catch(() => speak2(who, text, onWord)); }
+      if (S.voice && SPEED <= 1 && (cfg.provider === 'pack' || !cfg.key)) { const k = cfg.provider === 'pack' ? packKey(who, text.replace(/\s+/g, ' ')) : null; if (k) return packed(k, text, onWord).catch(() => simulate(text, onWord)); } // si el audio falla, sigue sin voz (nunca se queda pegado)
       return speak2(who, text, onWord);
     }
     function speak2(who, text, onWord) {
@@ -3420,7 +3451,8 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
   E.clipCard = (verb, user) => {
     const d = E.chatRaw(user || rand(LESSON.viewers), 'clipped it 🎬', { clip: true });
     const box = document.createElement('div'); box.className = 'clipbox'; d.appendChild(box);
-    const c = Clips.build(verb, box); c.tl.repeat(-1).play();
+    (E._clips || []).forEach(t => t.kill()); // el anterior se queda quieto
+    const c = Clips.build(verb, box); c.tl.repeat(2).play(); E._clips = [c.tl];
     $('#msgs').scrollTop = 1e6;
   };
 
@@ -3866,7 +3898,9 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
       const c = document.createElement('div'); c.className = 'hl';
       c.innerHTML = `<div class="v"></div><div class="cap"><span class="badge">MOD</span>${esc(S.said[v] || LESSON.verbs[v].model)}</div>`;
       grid.appendChild(c);
-      Clips.build(LESSON.verbs[v].clip, c.querySelector('.v')).tl.repeat(-1).play(Math.random() * 2);
+      const ct = Clips.build(LESSON.verbs[v].clip, c.querySelector('.v')).tl;
+      if (G.LITE) { ct.seek(LESSON.verbs[v].clip ? 1.6 : 0).pause(); c.addEventListener('click', () => ct.restart()); } // en móvil: fotograma fijo, se reproduce al tocarlo
+      else ct.repeat(-1).play(Math.random() * 2);
     }
     box.classList.add('show');
     G.TEACH && G.TEACH.update(null);
@@ -4003,6 +4037,7 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
     $('#howGo').addEventListener('click', () => { $('#howto').classList.remove('show'); start(); });
     casePips();
     renderCard(null);
+    if (G.LITE) document.body.classList.add('lite');
     if (G.matchMedia && G.matchMedia('(prefers-reduced-motion: reduce)').matches) { S.reduced = true; document.body.classList.add('reduced'); }
     // fondo vivo de la pantalla de inicio
     A.loc({ name: 'study', x: 728, cam: { x: 900, z: 1 }, dark: .62 }); A.introSit();

@@ -5,6 +5,11 @@
    wrong (≥ 2 errores con su gag literal) y success (lo que pasa al decirlo).
 */
 (function (G) {
+  /* MODO LIGERO: en móviles y tabletas (o con ?lite) se quitan los efectos caros para que vaya fluido. ?full lo desactiva. */
+  if (typeof location !== 'undefined' && typeof matchMedia !== 'undefined') {
+    const q = location.search;
+    G.LITE = /[?&]lite/.test(q) || (!/[?&]full/.test(q) && (matchMedia('(pointer:coarse)').matches || Math.min(screen.width, screen.height) < 820));
+  }
   const ladder = (a1, a2, a2b, b1) => [a1, a2, a2b, b1];
   G.LESSON = {
     id: 'locked-in', title: 'LOCKED IN', target: 'English · action verbs · A1–A2', ages: '19-20',

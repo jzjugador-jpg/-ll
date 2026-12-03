@@ -223,7 +223,7 @@
     Lact = el('g', { id: 'Lact' }, svg);
     Lfg = el('g', { id: 'Lfg' }, svg);
     darkRect = el('rect', { x: -2000, y: -2000, width: 7000, height: 5000, fill: '#020306', opacity: 0, mask: 'url(#lightM)' }, svg);
-    tints = el('g', { id: 'tints', style: 'mix-blend-mode:screen' }, svg);
+    tints = el('g', { id: 'tints', style: G.LITE ? 'opacity:.55' : 'mix-blend-mode:screen' }, svg);
     Lfx = el('g', { id: 'Lfx' }, svg);
     holes = defs.querySelector('#holes');
     W.jules = Rig.build({ kind: 'jules', headphones: true, ground: FLOOR });
@@ -245,7 +245,13 @@
     W.camLoop();
   };
 
+  /* bucles infinitos de la escena: se paran al cambiar de sitio (antes seguían calculándose sin verse) */
+  W.loops = [];
+  W.loop = t => { W.loops.push(t); return t; };
+  W.killLoops = () => { W.loops.forEach(t => { try { t.kill(); } catch (e) {} }); W.loops = []; };
   W.setLoc = function (name) {
+    W.killLoops();
+    [Lbg, Lprops, Lfg, Lfx, holes, tints].forEach(L => gsap.killTweensOf(L.querySelectorAll('*')));
     W.p = {};
     Lbg.innerHTML = ''; Lprops.innerHTML = ''; Lfg.innerHTML = ''; holes.innerHTML = ''; tints.innerHTML = ''; Lfx.innerHTML = '';
     while (Lact.firstChild) Lact.removeChild(Lact.firstChild);
@@ -255,7 +261,7 @@
     Lact.appendChild(W.jules.el);
     W.lights = {};
     // motas de polvo: viven bajo la oscuridad, así solo se ven donde da la luz
-    { let d = '<g class="motes">'; for (let i = 0; i < 34; i++) d += `<circle class="mote" cx="${(Math.random() * info.w).toFixed(0)}" cy="${(140 + Math.random() * (FLOOR - 190)).toFixed(0)}" r="${(.8 + Math.random() * 1.5).toFixed(1)}" fill="#fff" opacity="${(.18 + Math.random() * .3).toFixed(2)}" style="--d:${(7 + Math.random() * 9).toFixed(1)}s;--mx:${(Math.random() * 60 - 30).toFixed(0)}px;--my:${(-20 - Math.random() * 50).toFixed(0)}px;animation-delay:-${(Math.random() * 9).toFixed(1)}s"/>`; Lfg.insertAdjacentHTML('beforeend', d + '</g>'); }
+    if (!G.LITE) { let d = '<g class="motes">'; for (let i = 0; i < 34; i++) d += `<circle class="mote" cx="${(Math.random() * info.w).toFixed(0)}" cy="${(140 + Math.random() * (FLOOR - 190)).toFixed(0)}" r="${(.8 + Math.random() * 1.5).toFixed(1)}" fill="#fff" opacity="${(.18 + Math.random() * .3).toFixed(2)}" style="--d:${(7 + Math.random() * 9).toFixed(1)}s;--mx:${(Math.random() * 60 - 30).toFixed(0)}px;--my:${(-20 - Math.random() * 50).toFixed(0)}px;animation-delay:-${(Math.random() * 9).toFixed(1)}s"/>`; Lfg.insertAdjacentHTML('beforeend', d + '</g>'); }
     if (name === 'study') { const sf = svg.querySelector('#shadowFig'); sf.appendChild(W.shadow.el); W.shadow.set({ x: 0, face: 1 }); }
     return info;
   };
@@ -326,12 +332,13 @@
         const half = w / 2 - 170;
         if (Math.abs(target - camT.x) > half * .55) camT.x += (target - camT.x) * Math.min(1, dt * 2.2);
       }
-      const rm = RM();
+      const rm = RM() || G.LITE;
       const dx = rm ? 0 : Math.sin(drift.t * .7) * 6 + Math.sin(drift.t * 1.9) * 2;
       const dy = rm ? 0 : Math.cos(drift.t * .9) * 4;
       const sx = (Math.random() - .5) * shakeS.a, sy = (Math.random() - .5) * shakeS.a;
       shakeS.a *= Math.pow(.02, dt);
-      if (svg) svg.setAttribute('viewBox', `${(cx - w / 2 + dx + sx).toFixed(1)} ${(cy - h / 2 + dy + sy).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+      const vb = `${(cx - w / 2 + dx + sx).toFixed(1)} ${(cy - h / 2 + dy + sy).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`;
+      if (svg && vb !== W._vb) { W._vb = vb; svg.setAttribute('viewBox', vb); } // si la cámara está quieta, no se redibuja nada
       if (follow && W.lights[follow]) { const j = W.jules.st; const L = W.lights[follow]; L.h.setAttribute('cx', j.x + j.face * 40); if (L.t) L.t.setAttribute('cx', j.x + j.face * 40); }
       { // luz encendida más cercana a cada personaje (para orientar su sombra)
         const ls = Object.keys(W.lights).map(k => W.lights[k].h).filter(h => +h.getAttribute('opacity') > .3 && +h.getAttribute('r') > 60).map(h => +h.getAttribute('cx'));
