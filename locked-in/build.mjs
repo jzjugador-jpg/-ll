@@ -77,6 +77,8 @@ if (fs.existsSync(path.join(ROOT, 'src/shell.html'))) {
   const parts = { VOICES, CSS, GSAP: safe(GSAP), RIG: safe(RIG), CLIPS: safe(CLIPS), LESSON: safe(LESSON), VALIDATE: safe(VALIDATE), WORLD: safe(WORLD), ACTIONS: safe(ACTIONS), ENGINE: safe(ENGINE) };
   for (const [k, v] of Object.entries(parts)) out = out.replace(`/*@${k}*/`, () => v);
   fs.writeFileSync(path.join(ROOT, 'dist', 'locked-in.html'), out);
+  // copia publicada en el catálogo de la biblioteca (../clases/), que es lo que sirve la web
+  const pub = path.join(ROOT, '..', 'clases'); if (fs.existsSync(pub)) fs.writeFileSync(path.join(pub, 'locked-in.html'), out);
   console.log('✔ dist/locked-in.html · ' + (Buffer.byteLength(out) / 1024).toFixed(0) + ' KB');
 
   /* ---------- 3. Validador ---------- */
