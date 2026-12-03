@@ -1,0 +1,654 @@
+{
+  "name": "mod_alex",
+  "level": "B1",
+  "date": "2026-12-03 08:40",
+  "decision": "help",
+  "verbs": [
+    {
+      "verb": "look",
+      "label": "look",
+      "es": "mirar",
+      "n": 3,
+      "ok": 3,
+      "clean": 3,
+      "helps": 0,
+      "gags": 0,
+      "status": "dominado"
+    },
+    {
+      "verb": "turnon",
+      "label": "turn on",
+      "es": "encender",
+      "n": 4,
+      "ok": 4,
+      "clean": 4,
+      "helps": 0,
+      "gags": 1,
+      "status": "dominado"
+    },
+    {
+      "verb": "push",
+      "label": "push",
+      "es": "empujar",
+      "n": 3,
+      "ok": 3,
+      "clean": 3,
+      "helps": 0,
+      "gags": 1,
+      "status": "dominado"
+    },
+    {
+      "verb": "take",
+      "label": "take",
+      "es": "coger / llevarse",
+      "n": 3,
+      "ok": 3,
+      "clean": 3,
+      "helps": 0,
+      "gags": 1,
+      "status": "dominado"
+    },
+    {
+      "verb": "open",
+      "label": "open",
+      "es": "abrir",
+      "n": 3,
+      "ok": 3,
+      "clean": 3,
+      "helps": 0,
+      "gags": 0,
+      "status": "dominado"
+    },
+    {
+      "verb": "hide",
+      "label": "hide",
+      "es": "esconderse",
+      "n": 3,
+      "ok": 3,
+      "clean": 3,
+      "helps": 0,
+      "gags": 1,
+      "status": "dominado"
+    },
+    {
+      "verb": "run",
+      "label": "run",
+      "es": "correr",
+      "n": 3,
+      "ok": 3,
+      "clean": 3,
+      "helps": 0,
+      "gags": 1,
+      "status": "dominado"
+    },
+    {
+      "verb": "call",
+      "label": "call",
+      "es": "llamar",
+      "n": 3,
+      "ok": 3,
+      "clean": 3,
+      "helps": 0,
+      "gags": 0,
+      "status": "dominado"
+    }
+  ],
+  "log": [
+    {
+      "id": "T0",
+      "verb": "turnon",
+      "ctx": "desk lamp, calm, before the blackout",
+      "level": "A2",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 1,
+      "said": [
+        "Turn on the lamp!"
+      ],
+      "by": "chat",
+      "rung": 3,
+      "t": 1796287146872
+    },
+    {
+      "id": "T1",
+      "verb": "turnon",
+      "ctx": "phone flashlight, total darkness",
+      "level": "A2",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 1,
+      "said": [
+        "Turn on the flashlight!"
+      ],
+      "by": "chat",
+      "rung": 3,
+      "t": 1796287151860
+    },
+    {
+      "id": "T2",
+      "verb": "look",
+      "ctx": "noise and a shadow behind her",
+      "level": "A2",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 1,
+      "said": [
+        "Look behind you!"
+      ],
+      "by": "tap",
+      "rung": 2,
+      "t": 1796287154814
+    },
+    {
+      "id": "T3",
+      "verb": "push",
+      "ctx": "glass door to the lobby",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 1,
+      "unclear": 0,
+      "secs": 3,
+      "said": [
+        "pull the door",
+        "Push the door because it says push!"
+      ],
+      "by": "chat",
+      "rung": 4,
+      "t": 1796287162178
+    },
+    {
+      "id": "T4",
+      "verb": "call",
+      "ctx": "flatmate on the mobile, one bar",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 1,
+      "said": [
+        "Call Mia because she can help!"
+      ],
+      "by": "chat",
+      "rung": 4,
+      "t": 1796287164839
+    },
+    {
+      "id": "T5",
+      "verb": "take",
+      "ctx": "key on the front desk",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 1,
+      "unclear": 0,
+      "secs": 2,
+      "said": [
+        "eat the key",
+        "Take the key because the doors lock at two!"
+      ],
+      "by": "chat",
+      "rung": 4,
+      "t": 1796287169176
+    },
+    {
+      "id": "T6",
+      "verb": "push",
+      "ctx": "security office door (same mistake)",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 1,
+      "said": [
+        "Push the door because it says push again!"
+      ],
+      "by": "chat",
+      "rung": 4,
+      "t": 1796287171886
+    },
+    {
+      "id": "T7",
+      "verb": "open",
+      "ctx": "locker 7 from the CCTV",
+      "level": "B1",
+      "grade": 2,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 2,
+      "said": [
+        "Open the locker!"
+      ],
+      "by": "tap",
+      "rung": 2,
+      "t": 1796287177509
+    },
+    {
+      "id": "T8",
+      "verb": "take",
+      "ctx": "power bank in the locker, 9% battery",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 1,
+      "said": [
+        "Take the power bank because your battery is low!"
+      ],
+      "by": "chat",
+      "rung": 4,
+      "t": 1796287179198
+    },
+    {
+      "id": "T9",
+      "verb": "hide",
+      "ctx": "footsteps outside the office",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 1,
+      "unclear": 0,
+      "secs": 3,
+      "said": [
+        "Dance!",
+        "Hide under the desk because someone is coming!"
+      ],
+      "by": "chat",
+      "rung": 4,
+      "t": 1796287183755
+    },
+    {
+      "id": "T10",
+      "verb": "turnon",
+      "ctx": "CCTV screens in standby",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 1,
+      "unclear": 0,
+      "secs": 2,
+      "said": [
+        "turn on the lights",
+        "Turn on the screens so you can see the cameras!"
+      ],
+      "by": "chat",
+      "rung": 4,
+      "t": 1796287188345
+    },
+    {
+      "id": "T11",
+      "verb": "look",
+      "ctx": "camera 4 on the monitor wall",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 1,
+      "said": [
+        "Look at camera four because someone is there!"
+      ],
+      "by": "chat",
+      "rung": 4,
+      "t": 1796287190034
+    },
+    {
+      "id": "T12",
+      "verb": "run",
+      "ctx": "security shutter closing in the hall",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 1,
+      "unclear": 0,
+      "secs": 2,
+      "said": [
+        "walk",
+        "Run because the shutter is closing!"
+      ],
+      "by": "chat",
+      "rung": 4,
+      "t": 1796287196010
+    },
+    {
+      "id": "T13",
+      "verb": "hide",
+      "ctx": "cleaning robot in lockdown mode",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 1,
+      "said": [
+        "Hide behind the cart so the robot can't see you!"
+      ],
+      "by": "chat",
+      "rung": 4,
+      "t": 1796287198176
+    },
+    {
+      "id": "T14",
+      "verb": "push",
+      "ctx": "stairwell door during the chase",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 1,
+      "said": [
+        "Push the door because the robot is coming!"
+      ],
+      "by": "chat",
+      "rung": 4,
+      "t": 1796287200858
+    },
+    {
+      "id": "T15",
+      "verb": "turnon",
+      "ctx": "flashlight off by low power mode, stairs",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 1,
+      "said": [
+        "Turn on the flashlight because you can't see!"
+      ],
+      "by": "chat",
+      "rung": 4,
+      "t": 1796287203135
+    },
+    {
+      "id": "T16",
+      "verb": "run",
+      "ctx": "second shutter in the basement",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 1,
+      "said": [
+        "Run under it because it's closing!"
+      ],
+      "by": "chat",
+      "rung": 4,
+      "t": 1796287205209
+    },
+    {
+      "id": "T17",
+      "verb": "take",
+      "ctx": "student card on the floor",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 2,
+      "said": [
+        "Take the card because it opens the archive!"
+      ],
+      "by": "chat",
+      "rung": 4,
+      "t": 1796287207694
+    },
+    {
+      "id": "T18",
+      "verb": "open",
+      "ctx": "archive door with card reader",
+      "level": "B1",
+      "grade": 2,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 2,
+      "said": [
+        "Open the door!"
+      ],
+      "by": "tap",
+      "rung": 2,
+      "t": 1796287210808
+    },
+    {
+      "id": "T19",
+      "verb": "hide",
+      "ctx": "robot light under the archive door",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 1,
+      "said": [
+        "Hide behind the shelf because the robot is outside!"
+      ],
+      "by": "chat",
+      "rung": 4,
+      "t": 1796287212447
+    },
+    {
+      "id": "T20",
+      "verb": "look",
+      "ctx": "red phone through the door window",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 1,
+      "said": [
+        "Look at the window because the phone is there!"
+      ],
+      "by": "chat",
+      "rung": 4,
+      "t": 1796287217594
+    },
+    {
+      "id": "decision",
+      "verb": "help",
+      "ctx": "decision: help",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 1,
+      "said": [
+        "Help him!"
+      ],
+      "by": "choice",
+      "choice": "help",
+      "t": 1796287220756
+    },
+    {
+      "id": "T21",
+      "verb": "run",
+      "ctx": "last shutter, to the red phone",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 1,
+      "said": [
+        "Run to the phone because the shutter is closing!"
+      ],
+      "by": "chat",
+      "rung": 4,
+      "t": 1796287222202
+    },
+    {
+      "id": "T22",
+      "verb": "call",
+      "ctx": "emergency phone, internal number 4400",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 1,
+      "said": [
+        "Call 4400 because you are locked in!"
+      ],
+      "by": "chat",
+      "rung": 4,
+      "t": 1796287224651
+    },
+    {
+      "id": "T23",
+      "verb": "open",
+      "ctx": "security knocking at the stair door",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 1,
+      "said": [
+        "Open the door because security is here!"
+      ],
+      "by": "chat",
+      "rung": 4,
+      "t": 1796287228552
+    },
+    {
+      "id": "T24",
+      "verb": "call",
+      "ctx": "calling the flatmate back, signal returns",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 1,
+      "said": [
+        "Call Mia because she is worried!"
+      ],
+      "by": "chat",
+      "rung": 4,
+      "t": 1796287231210
+    },
+    {
+      "id": "C1",
+      "verb": "talk",
+      "ctx": "Okay, real question chat. Would YOU hide or run?",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 1,
+      "said": [
+        "I would run because I am fast"
+      ],
+      "by": "chat",
+      "talk": true,
+      "t": 1796287234285
+    },
+    {
+      "id": "C2",
+      "verb": "talk",
+      "ctx": "Have you ever been locked in somewhere?",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 1,
+      "said": [
+        "Yes, in a lift"
+      ],
+      "by": "chat",
+      "talk": true,
+      "t": 1796287235331
+    },
+    {
+      "id": "C3",
+      "verb": "talk",
+      "ctx": "Last one. Can YOU run fast?",
+      "level": "B1",
+      "grade": 1,
+      "helps": 0,
+      "auto": 0,
+      "extend": 0,
+      "gags": 0,
+      "unclear": 0,
+      "secs": 0,
+      "said": [
+        "No, I can't"
+      ],
+      "by": "chat",
+      "talk": true,
+      "t": 1796287236154
+    }
+  ]
+}
