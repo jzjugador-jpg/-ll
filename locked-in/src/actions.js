@@ -29,7 +29,7 @@
   A.wait = async ({ s }) => wait(s);
   A.face = async ({ f }) => { J().face(f); E().selfieExpr(f); };
   A.pose = async ({ p, d, x, face }) => W.pose(p, d, Object.assign({}, x != null ? { x } : {}, face ? { face } : {}));
-  A.walk = async ({ to, run, slow }) => { const t = tl(); J().walk(to, { run, slow }, t, 0); if (run) S().steps(8, .16); else S().steps(Math.max(2, Math.round(Math.abs(to - J().st.x) / 60)), slow ? .42 : .28); await play(t); };
+  A.walk = async ({ to, run, slow }) => { const t = tl(); J().walk(to, { run, slow }, t, 0); if (run) { const d = t.duration(); for (let k = 0; k * .3 < d; k++) gsap.delayedCall(k * .3, () => W.puff(J().px || J().st.x, F - 3, { n: 3, flat: true, dist: 34, r: 3.5, op: .4, dir: J().st.face > 0 ? -160 : -20, spread: 60 })); } if (run) S().steps(8, .16); else S().steps(Math.max(2, Math.round(Math.abs(to - J().st.x) / 60)), slow ? .42 : .28); await play(t); };
 
   /* ---------- 0 · intro ---------- */
   A.introSit = async () => {
@@ -47,8 +47,21 @@
     J().to({ elR: -34, elL: -46, neck: 12 }, .14, 'sine.inOut', typingTl, .3);
   };
   A.typing = async ({ on }) => A._typing(on);
+  /* lámpara del turno de práctica */
+  A.lampHint = async () => { const sh = q('#lampShade'); if (sh) gsap.fromTo(sh, { attr: { fill: '#6a7286' } }, { attr: { fill: '#3d4352' }, duration: .5, repeat: 3, yoyo: true }); W.camTo({ x: 960, z: 1.25 }, 1.1); await wait(.6); };
+  A.lampOn = async () => {
+    A._typing(false);
+    await play(J().to({ shR: -92, elR: -8, torso: 10, neck: 0 }, .45).pause());   // estira el brazo hasta el interruptor
+    S().click(); E().kinetic('TURN ON');
+    gsap.to(q('#lampCone'), { attr: { opacity: .16 }, duration: .12 }); q('#lampBulb').setAttribute('fill', '#fff3d1');
+    W.light('lamp', { x: 1100, y: F - 210, r: 430, i: 1, tint: 'A' }, .18); W.dark(.7, .3);
+    await wait(.35);
+    await play(J().to({ shR: -66, elR: -36, shL: -58, elL: -44, torso: 2, neck: 10 }, .5).pause());
+    J().face('happy'); W.camTo({ x: 900, z: 1 }, 1);
+  };
   A.lightsOut = async () => {
     A._typing(false);
+    if (q('#lampCone')) { gsap.set(q('#lampCone'), { attr: { opacity: 0 } }); q('#lampBulb').setAttribute('fill', '#59606e'); W.light('lamp', { i: 0 }, .05); }
     S().hum(false); S().thunk();
     W.dark(.96, .05);
     W.light('laptop', { i: .9 }, 0);
@@ -477,39 +490,99 @@
 
   /* ---------- GAGS (literales) ---------- */
   const G2 = {};
+  /* Cada gag tiene anticipación → acción → consecuencia → recuperación, con tiempos de persona real (no de marioneta). */
+  const pz = (o, d, e) => play(J().to(Object.assign({}, P.idle, o), d == null ? .35 : d, e).pause());
+  const jx = () => J().st.x, jf = () => J().st.face;
+  const shrug = async () => { await pz({ shL: -24, elL: -112, shR: -24, elR: -112, neck: -8, torso: -3 }, .32); await wait(.45); };
   G2.dance = async () => {
-    J().face('laugh');
-    for (let i = 0; i < 4; i++) {
-      await W.pose('idle', .18, { torso: i % 2 ? -10 : 10, shL: -150, elL: i % 2 ? -60 : 20, shR: -40, elR: -100, hipL: i % 2 ? -20 : 10, knL: i % 2 ? 30 : 0, lift: 6 });
-      S().blip(.3);
+    J().face('happy');
+    for (let i = 0; i < 6; i++) { // rebote con cambio de peso, brazos alternos, cabeza marcando el ritmo
+      const a = i % 2 ? 1 : -1;
+      await pz({ torso: a * 7, neck: -a * 9, hipL: 6 + a * 8, knL: 16 + a * 10, hipR: -6 + a * 8, knR: 16 - a * 10, shL: -70 + a * 24, elL: -96, shR: -54 - a * 24, elR: -104 }, .27, 'sine.inOut');
+      S().blip(.25);
+    }
+    J().face('deadpan'); await pz({ shL: -30, elL: -60, shR: -20, elR: -70 }, .25); await wait(.5); // se da cuenta y se queda congelada
+  };
+  G2.sleep = async () => {
+    J().face('sleep'); J().mouth('o');
+    await pz({ shL: -168, elL: -24, shR: -160, elR: -30, torso: -8, neck: -12 }, .55, 'sine.inOut'); await wait(.3); // bostezo y estirón
+    await pz(Object.assign({}, P.crouch, { neck: 10 }), .5, 'power2.in');
+    await play(J().to(Object.assign({}, P.lieDown, { y: F - 26 }), .55, 'power2.out').pause()); S().thud(.25); W.puff(jx(), F - 4, { n: 6, flat: true, dist: 60 });
+    S().snore(); for (let i = 0; i < 3; i++) { W.floatText(jx() - jf() * 90 + i * 14, F - 70 - i * 10, 'z', { size: 26 + i * 10, color: '#cfd6ff', dur: 1.1 }); await wait(.42); }
+    J().face('scared'); await wait(.2);
+  };
+  G2.sing = async () => { J().face('happy'); for (let i = 0; i < 3; i++) { await pz({ torso: -8, neck: -14, shL: -120, elL: -40, shR: -60, elR: -112 }, .38, 'sine.inOut'); J().mouth('o'); W.floatText(jx() + jf() * 50, F - 300, '♪', { color: '#ffb224', size: 36 }); S().blip(.5); await pz({ torso: 4, neck: 6, shR: -50, elR: -116 }, .38, 'sine.inOut'); } J().face('deadpan'); };
+  G2.cry = async () => { J().face('worried'); await pz({ shL: -150, elL: -120, shR: -150, elR: -120, torso: 14, neck: 18 }, .4); for (let i = 0; i < 5; i++) await play(J().to({ torso: 14 + (i % 2) * 5, neck: 18 + (i % 2) * 4 }, .2, 'sine.inOut').pause()); };
+  G2.jump = async () => {
+    for (let i = 0; i < 2; i++) {
+      await pz({ hipL: -34, knL: 68, hipR: -38, knR: 70, torso: 16, shL: 40, shR: 36 }, .26, 'power2.out');          // anticipación
+      await pz(Object.assign({}, P.cheer, { lift: 105, hipL: 6, knL: 10, hipR: -8, knR: 14 }), .3, 'power2.out'); S().whoosh(); // sube frenando
+      await pz({ lift: 0, hipL: -8, knL: 16, hipR: -12, knR: 18 }, .26, 'power2.in');                                   // cae acelerando
+      S().thud(.45); W.puff(jx(), F - 4, { n: 8, flat: true, dist: 70 }); W.shake(5);
+      await pz({ hipL: -30, knL: 58, hipR: -34, knR: 60, torso: 12 }, .12, 'power2.out');                             // amortigua
     }
   };
-  G2.sleep = async () => { J().face('sleep'); await play(J().to(Object.assign({}, P.lieDown, { y: F - 26 }), .7, 'power2.inOut').pause()); S().snore(); await wait(1.4); };
-  G2.sing = async () => { J().face('happy'); for (let i = 0; i < 3; i++) { await W.pose('idle', .3, { torso: -8, neck: -14, shL: -120, elL: -40, shR: -60, elR: -110 }); J().mouth('o'); await W.pose('idle', .3, { torso: 4, neck: 6 }); } S().blip(.5); };
-  G2.cry = async () => { J().face('worried'); for (let i = 0; i < 4; i++) await W.pose('idle', .14, { shL: -150, elL: -120, shR: -150, elR: -120, torso: 14 + (i % 2) * 4, neck: 18 }); };
-  G2.jump = async () => { for (let i = 0; i < 2; i++) { await W.pose('idle', .14, { hipL: -30, knL: 60, hipR: -30, knR: 60 }); await W.pose('cheer', .2, { lift: 120 }); S().whoosh(); await W.pose('idle', .2, { lift: 0 }); S().thud(.4); } };
-  G2.sit = async () => { await play(J().to({ hipL: -88, knL: 4, hipR: -84, knR: 6, torso: -6, shL: 30, shR: 30, elL: 0, elR: 0, lift: 0 }, .5).pause()); J().face('deadpan'); await wait(1); };
-  G2.eat = async () => { await W.pose('phoneEar', .3, { shR: -10, elR: -150, neck: -6 }); J().mouth('o'); S().crunch(); await wait(.5); J().face('deadpan'); await wait(.5); };
-  G2.swim = async () => { for (let i = 0; i < 3; i++) { await W.pose('idle', .22, { torso: 30, shL: -170, shR: 10, elL: -10, elR: -10 }); await W.pose('idle', .22, { torso: 30, shL: 10, shR: -170 }); } };
-  G2.scream = async () => { J().face('scream'); S().scream(.6); await W.pose('panic', .2); W.shake(12); await wait(.9); };
-  G2.wait = async () => { J().face('deadpan'); await W.pose('idle', .3, { shL: -60, elL: -100, shR: -50, elR: -110 }); for (let i = 0; i < 3; i++) { await W.pose('idle', .2, { hipR: -14 }); await W.pose('idle', .2, { hipR: -4 }); } };
-  G2.walk = async () => { const x = J().st.x; await A.walk({ to: x + 70, slow: true }); await A.walk({ to: x, slow: true }); };
-  G2.pull = async () => { for (let i = 0; i < 2; i++) { await W.pose('pull', .16); S().rattle(); await W.pose('reach', .12, { shR: -84, elR: -16 }); } };
-  G2.close = async () => { await W.pose('reach', .3, { shR: -60, elR: -60 }); S().thud(.3); await W.pose('idle', .3); J().face('deadpan'); };
-  G2.kick = async () => { await W.pose('idle', .14, { hipR: 30, knR: 60 }); await W.pose('idle', .12, { hipR: -90, knR: 0, torso: -10 }); S().thud(); W.shake(8); J().face('scream'); await W.pose('idle', .14, { hipR: -30, knR: 90, lift: 30 }); await wait(.3); await W.pose('idle', .2); };
-  G2.laugh = async () => { J().face('laugh'); for (let i = 0; i < 4; i++) await W.pose('idle', .12, { torso: i % 2 ? -10 : 2, shL: 20, shR: 20 }); };
-  G2.fly = async () => { for (let i = 0; i < 3; i++) { await W.pose('idle', .15, { shL: -100, shR: -100, lift: 20 }); await W.pose('idle', .15, { shL: -10, shR: -10, lift: 0 }); } J().face('deadpan'); };
-  G2.go = async () => { J().face('worried'); await W.pose('idle', .3, { face: -J().st.face }); await W.pose('idle', .3, { face: -J().st.face }); };
+  G2.sit = async () => { await pz({ hipL: -50, knL: 100, hipR: -46, knR: 96, torso: 14 }, .35, 'power2.in'); await play(J().to({ hipL: -88, knL: 4, hipR: -84, knR: 6, torso: -6, shL: 30, shR: 30, elL: 0, elR: 0, lift: 0 }, .35, 'power2.out').pause()); S().thud(.3); W.puff(jx(), F - 4, { n: 5, flat: true }); J().face('deadpan'); await wait(.9); };
+  G2.eat = async () => {
+    W.handProp.innerHTML = '<rect x="-9" y="-6" width="18" height="12" rx="3" fill="#c98b4a"/>';
+    await pz({ shR: -52, elR: -108, neck: 6 }, .35); await pz({ shR: -16, elR: -152, neck: -4 }, .3); J().mouth('o'); S().crunch();
+    for (let i = 0; i < 3; i++) { J().mouth(i % 2 ? 'o' : 'flat'); await wait(.2); }
+    W.handProp.innerHTML = ''; J().face('deadpan'); await pz({ shR: -30, elR: -100, torso: 8, neck: 14 }, .3); await wait(.4); // cara de asco
+  };
+  G2.swim = async () => { for (let i = 0; i < 3; i++) { await pz({ torso: 34, neck: -20, shL: -175, elL: -8, shR: -20, elR: -40, hipL: 14, hipR: -10 }, .34, 'sine.inOut'); await pz({ torso: 34, neck: -20, shL: -20, elL: -40, shR: -175, elR: -8, hipL: -10, hipR: 14 }, .34, 'sine.inOut'); } J().face('deadpan'); };
+  G2.scream = async () => { await pz({ torso: 8, shL: 20, shR: 16, neck: 8 }, .25); J().face('scream'); S().scream(.6); await W.pose('panic', .18); W.shake(12); await wait(.9); };
+  G2.wait = async () => { J().face('deadpan'); await pz({ shL: -52, elL: -108, shR: -46, elR: -112 }, .4); for (let i = 0; i < 3; i++) { await play(J().to({ ankR: -24 }, .16).pause()); await play(J().to({ ankR: 0 }, .16).pause()); S().click(); } await pz({ shL: -40, elL: -120, neck: 16 }, .3); await wait(.4); }; // brazos cruzados, pie impaciente, mira el reloj
+  G2.walk = async () => { const x = jx(); await A.walk({ to: x + 90, slow: true }); await wait(.2); await A.walk({ to: x, slow: true }); };
+  G2.pull = async () => {
+    J().face('determined');
+    await pz({ torso: 14, shR: -84, elR: -8, shL: -78, elL: -14 }, .32);                                   // agarra
+    await W.pose('pull', .26, {}); S().rattle(); W.shake(4);                                                // primer tirón
+    await pz({ torso: 6, shR: -84, elR: -20, shL: -80, elL: -24 }, .2);
+    await play(J().to(Object.assign({}, P.pull, { torso: -26, hipL: 34, knL: 30 }), .22, 'power3.in').pause()); S().rattle(); W.shake(7); // tirón fuerte
+    J().face('scream'); const x = jx(), f = jf();                                                           // se le escapa y trastabilla
+    await play(J().to({ x: x - f * 46, torso: -22, shL: -130, elL: -30, shR: -150, elR: -20, hipL: 30, knL: 10, hipR: -34, knR: 40, lift: 4 }, .22, 'power2.out').pause());
+    await play(J().to(Object.assign({}, P.idle, { x: x - f * 78, torso: 10, shL: 40, shR: 36 }), .3, 'power2.out').pause()); S().thud(.35); W.puff(x - f * 78, F - 4, { n: 5, flat: true });
+    J().face('deadpan'); await wait(.3); await A.walk({ to: x, slow: true });
+  };
+  G2.close = async () => { await pz({ torso: 12, shR: -78, elR: -30 }, .35); await pz({ torso: 4, shR: -60, elR: -70 }, .22, 'power2.in'); S().thud(.3); await wait(.2); J().face('deadpan'); await shrug(); };
+  G2.kick = async () => {
+    J().face('determined'); const x = jx(), f = jf();
+    await pz({ hipR: 34, knR: 72, torso: 8, shL: -40, shR: 30 }, .28, 'power2.out');                        // arma la pierna
+    await pz({ hipR: -84, knR: 4, torso: -14, shL: 30, shR: -40 }, .11, 'power3.in');                       // patada
+    S().thud(); W.shake(9); W.puff(x + f * 150, F - 110, { n: 7, top: false }); W.floatText(x + f * 120, F - 150, '✦', { color: '#ffe08a', size: 40, dur: .6, rise: 30 });
+    J().face('scream');
+    for (let i = 0; i < 3; i++) { // salta a la pata coja agarrándose el pie
+      await play(J().to({ hipR: -62, knR: 118, torso: 20, shR: -60, elR: -40, shL: -100, elL: -30, lift: 26, x: x - f * (i + 1) * 12 }, .17, 'power2.out').pause());
+      await play(J().to({ lift: 0 }, .15, 'power2.in').pause()); S().thud(.25);
+    }
+    J().face('worried'); await pz({ x: x - f * 36 }, .3); await A.walk({ to: x, slow: true });
+  };
+  G2.laugh = async () => { J().face('laugh'); for (let i = 0; i < 5; i++) await play(J().to({ torso: i % 2 ? -10 : 0, neck: i % 2 ? -10 : 2, shL: 18, shR: 16 }, .15, 'sine.inOut').pause()); J().face('worried'); await wait(.3); };
+  G2.fly = async () => { for (let i = 0; i < 3; i++) { await pz({ shL: -104, elL: -6, shR: -100, elR: -6, lift: 0, hipL: -14, knL: 30, hipR: -18, knR: 34 }, .2, 'power2.in'); await pz({ shL: -20, elL: -6, shR: -16, elR: -6, lift: 22 }, .2, 'power2.out'); await pz({ lift: 0, shL: -60, shR: -56 }, .16, 'power2.in'); S().thud(.2); } J().face('deadpan'); await shrug(); };
+  G2.go = async () => { J().face('worried'); const f = jf(); await pz({ face: -f, neck: -6, shR: -30, elR: -60 }, .35); await wait(.3); await pz({ face: f, neck: -6, shR: -30, elR: -60 }, .35); await shrug(); };
   // verbos de la clase usados fuera de su momento
-  G2.look = async () => { J().face('worried'); await W.pose('lookBack', .3, { face: -J().st.face }); await wait(.4); await W.pose('idle', .3, { face: -J().st.face }); };
-  G2.push = async () => { await W.pose('pushPrep', .2); await W.pose('pushHit', .15); S().whoosh(); await wait(.3); await W.pose('idle', .3); J().face('deadpan'); };
-  G2.take = async () => { await W.pose('crouch', .3, { shR: -50, elR: -10 }); W.handProp.innerHTML = '<rect x="-10" y="-14" width="20" height="28" fill="#3c3a5e"/>'; await W.pose('hold', .3); await wait(.5); W.handProp.innerHTML = ''; await W.pose('idle', .3); };
-  G2.open = async () => { await W.pose('hold', .3, { shL: -60, elL: -60 }); S().zip(); await wait(.5); await W.pose('idle', .3); J().face('deadpan'); };
-  G2.hide = async () => { J().face('scared'); await W.pose('idle', .2, { shL: -150, elL: -130, shR: -150, elR: -130, neck: 14 }); await wait(1); await W.pose('idle', .3); };
-  G2.run = async () => { J().face('scared'); const x = J().st.x; const t = tl(); J().walk(x + 160, { run: true }, t, 0); await play(t); S().thud(); W.shake(10); await A.walk({ to: x }); };
-  G2.call = async () => { W.phone.setAttribute('opacity', 1); await W.pose('phoneEar', .3); await wait(.8); W.phone.setAttribute('opacity', 0); await W.pose('idle', .3); J().face('deadpan'); };
-  G2.turnon = async () => { await W.pose('idle', .3, { shL: -40, elL: -60, shR: -40, elR: -60, torso: -4 }); J().face('deadpan'); await wait(.6); await W.pose('idle', .3); };
-  G2.help = async () => { await W.pose('idle', .3, { shR: -100, elR: -10 }); J().face('worried'); await wait(.6); await W.pose('idle', .3); };
+  G2.look = async () => { J().face('worried'); const f = jf(); await pz({ shR: -150, elR: -104, neck: -6, torso: 6 }, .35); await wait(.35); await pz({ face: -f, shR: -150, elR: -104, neck: -6, torso: 6 }, .3); await wait(.45); await pz({ face: f }, .3); await shrug(); }; // mano de visera, a un lado y a otro
+  G2.push = async () => {
+    J().face('determined'); await W.pose('pushPrep', .3); await W.pose('pushHit', .2); S().whoosh();
+    for (let i = 0; i < 4; i++) await play(J().to({ torso: 26 + (i % 2) * 3, shR: -88 + (i % 2) * 3 }, .09, 'none').pause()); // aprieta y tiembla
+    const x = jx(), f = jf(); await play(J().to({ x: x + f * 26, torso: 44, hipL: 40, knL: 30 }, .2, 'power2.in').pause()); await pz({ x, torso: 8 }, .35, 'power2.out'); // resbala
+    J().face('deadpan'); await pz({ shR: -150, elR: -112, neck: 8 }, .3); await wait(.4); // se seca la frente
+  };
+  G2.take = async () => { await pz(Object.assign({}, P.crouch, { shR: -50, elR: -10 }), .4); W.handProp.innerHTML = '<rect x="-10" y="-14" width="20" height="28" fill="#3c3a5e"/>'; await W.pose('hold', .4); J().face('deadpan'); await pz({ shR: -70, elR: -60, neck: 14 }, .3); await wait(.5); W.handProp.innerHTML = ''; S().thud(.2); await shrug(); };
+  G2.open = async () => { await pz({ shR: -70, elR: -60, shL: -60, elL: -70, neck: 16, torso: 6 }, .35); S().zip(); await wait(.5); await pz({ shR: -60, elR: -90, shL: -50, elL: -40, neck: 20, torso: 8 }, .3); await wait(.5); J().face('deadpan'); await shrug(); };
+  G2.hide = async () => { J().face('scared'); await pz({ hipL: -50, knL: 96, hipR: -46, knR: 92, torso: 22, shL: -150, elL: -130, shR: -150, elR: -130, neck: 14 }, .4); await wait(.7); await play(J().to({ shR: -130, elR: -120, neck: 0 }, .25).pause()); await wait(.5); J().face('deadpan'); }; // se agacha tapándose la cara y espía entre los dedos
+  G2.run = async () => {
+    J().face('scared'); const x = jx(), f = jf();
+    await pz({ torso: 16, hipL: 14, knL: 30, hipR: -20, knR: 20, shL: -40, elL: -80, shR: 30, elR: -70 }, .22, 'power2.out'); // arranca
+    const t = tl(); J().walk(x + f * 190, { run: true, keep: true }, t, 0); await play(t);
+    S().thud(); W.shake(11); W.puff(x + f * 215, F - 150, { n: 8 }); W.floatText(x + f * 200, F - 260, '✦', { color: '#ffe08a', size: 46, dur: .7, rise: 40 }); J().face('scream'); // choca
+    await play(J().to(Object.assign({}, P.idle, { x: x + f * 150, torso: -24, neck: -16, shL: -120, elL: -40, shR: -140, elR: -30, hipL: 26, hipR: -30, knR: 30 }), .22, 'power2.out').pause());
+    await pz({ x: x + f * 120, torso: 6, shR: -158, elR: -118, neck: 12 }, .4); J().face('worried'); await wait(.5);                 // rebota y se frota la cabeza
+    await A.walk({ to: x, slow: true });
+  };
+  G2.call = async () => { W.phone.setAttribute('opacity', 1); await W.pose('phoneUp', .35); S().dial(); await wait(.35); await W.pose('phoneEar', .35); for (let i = 0; i < 2; i++) { S().beep(); await play(J().to({ ankL: -22 }, .18).pause()); await play(J().to({ ankL: 0 }, .18).pause()); await wait(.2); } await W.pose('phoneUp', .3); J().face('deadpan'); await wait(.5); W.phone.setAttribute('opacity', 0); await shrug(); };
+  G2.turnon = async () => { await pz({ shR: -128, elR: -14, torso: 8, neck: -8 }, .4); S().click(); await wait(.25); S().click(); await wait(.35); J().face('deadpan'); await shrug(); };
+  G2.help = async () => { J().face('worried'); await pz({ shR: -100, elR: -10, torso: 6 }, .35); await wait(.4); await shrug(); };
   G2.bigLights = async () => {
     S().buzz(); W.dark(0, .05); document.querySelectorAll('#Lbg .fluo').forEach(f => f.setAttribute('fill', '#f4f7ff'));
     S().alarm(true); E().strobe(true, '#ff3b4a'); W.shake(16); J().face('scream');

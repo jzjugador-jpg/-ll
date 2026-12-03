@@ -24,6 +24,7 @@
       ravi:  { name: 'Ravi', g: 'm', color: '#a9c46c', rate: 1, pitch: 1, se: 'Joey', seRate: 1.03, openai: 'echo', style: 'Nervous 20-year-old student.' },
       guard: { name: 'Security', g: 'm', color: '#7ee0ff', rate: .95, pitch: .9, se: 'Matthew', seRate: .97, openai: 'onyx', style: 'Calm security guard on a phone line.' },
       mia:   { name: 'Mia', g: 'f', color: '#3dff96', rate: 1.05, pitch: 1.05, se: 'Kendra', seRate: 1.08, openai: 'shimmer', style: 'Worried flatmate, shouting.' },
+      narr:  { name: 'Narrator', g: 'm', color: '#ffb224', rate: .92, pitch: .9, se: 'Brian', seRate: .95, openai: 'onyx', style: 'Calm documentary narrator.' },
       robot: { name: 'SCRUBBY-3000', g: 'm', color: '#ff3b4a', rate: .9, pitch: .6, se: 'Brian', seRate: .9, openai: 'fable', style: 'Flat robotic announcement.' }
     },
     viewers: ['lil_saturn', 'notyourtutor', 'brokeinbristol', 'deadlinedemon', 'matcha_mami', 'sleepy_gonzalo', 'xXbookwormXx', 'uni_ghost_hunter', 'kev_from_maths', 'luna.mp3', 'cereal_at_3am', 'plantdad_99', 'hydrate_or_die', 'mx.frijol', 'tomodachi_tom', 'noodle_arms', 'zara_zzz', 'pixel_paz', 'its_dami', 'quietcoffee'],
@@ -71,16 +72,59 @@
       help: { j: 'I\'m TRYING to help!', chat: ['help how 😭'] }
     },
 
+    /* frases sueltas del motor (aquí para que también tengan voz grabada) */
+    lines: { more: ['More! Say the whole thing!', 'The… what? Say more!', 'Full sentence, chat!'], almost: 'Wait… like this? Say it again!', lag: 'Wait, say that again? Chat was lagging.', choice: 'Help him, or run? Chat, PLEASE.' },
+    mystery: { q: 'Who is R.?', es: '¿Quién es R.?', total: 4 },
+    /* presentación del caso antes del directo (voz del narrador + texto en los dos idiomas) */
+    brief: [
+      { k: 'CASE FILE · 02:11 A.M.', en: 'A university library. Closed.', es: 'Una biblioteca universitaria. Cerrada.' },
+      { k: 'LIVE NOW', en: 'Jules is studying. Live.', es: 'Jules estudia en directo. Tú eres su moderador.' },
+      { k: 'BUT…', en: 'Someone else is inside.', es: 'Hay alguien más dentro. Firma sus notas con una «R.»' },
+      { k: 'YOUR MISSION', en: 'Help Jules. Find R.', es: 'Ayuda a Jules a salir y descubre quién es R.' }
+    ],
     script: [
       /* ---------------- GANCHO ---------------- */
-      { loc: { name: 'study', x: 728, cam: { x: 900, z: 1 } } }, { act: 'introSit' },
+      { loc: { name: 'study', x: 728, cam: { x: 900, z: 1 }, dark: .62 } }, { act: 'introSit' },
       { mood: 'calm' }, { signal: 1 }, { clock: '02:11' },
-      { chat: [['lil_saturn', 'day 6 of watching jules study instead of studying 💀'], ['matcha_mami', 'the lofi is so good tonight'], ['deadlinedemon', '2am library gang']], gap: .7 },
-      { j: 'Okay chat, back to it. Two more chapters.', es: 'Vale, chat, a lo nuestro. Dos capítulos más.', f: 'happy' },
-      { j: 'Oh, {mod} is here! Hi! Thanks for modding.', es: '¡Anda, {mod} está aquí! ¡Hola! Gracias por moderar.', f: 'happy' },
-      { chat: [['*', 'hi {mod} 👋'], ['notyourtutor', 'mod pls ban my procrastination']], gap: .6 },
-      { j: 'Is it me, or is it really quiet tonight?', es: '¿Soy yo, o esta noche hay mucho silencio?', f: 'neutral' },
-      { wait: 1 },
+      /* presentación tranquila: quién es, dónde está, qué hora es. Frases cortas y lentas. */
+      { chat: [['lil_saturn', 'hi jules 👋'], ['matcha_mami', 'day 6!! 📚'], ['deadlinedemon', '2am library gang']], gap: .7 },
+      { j: 'Hi chat! I\'m Jules.', es: '¡Hola, chat! Soy Jules.', f: 'happy' },
+      { j: 'This is the library. It\'s two a.m.', es: 'Esto es la biblioteca. Son las dos de la mañana.', f: 'happy' },
+      { j: 'I have an exam tomorrow. Help!', es: 'Tengo un examen mañana. ¡Socorro!', f: 'worried' },
+      { j: 'Oh! A new mod! Hi, {mod}!', es: '¡Anda! ¡Un mod nuevo! ¡Hola, {mod}!', f: 'happy' },
+      { chat: [['*', 'hi {mod} 👋'], ['notyourtutor', 'welcome mod!!']], gap: .6 },
+      { j: 'It\'s dark here. I can\'t read.', es: 'Aquí está oscuro. No puedo leer.', f: 'worried' },
+
+      /* T0 · TURN ON (lámpara): turno de práctica, sin prisa. Enseña la mecánica dentro de la historia. */
+      { turn: {
+        id: 'T0', verb: 'turnon', ctx: 'desk lamp, calm, before the blackout', who: 'Jules', why: 'Está oscuro y no puede leer. Hay una lámpara en la mesa.',
+        source: 'chat: TURN ON THE LAMP + la lámpara apagada sobre la mesa', clip: 'turnon', calm: true,
+        pre: [
+          { act: 'lampHint' },
+          { chat: [['plantdad_99', 'turn on the lamp jules'], ['luna.mp3', 'TURN ON THE LAMP 💡']], gap: .7 }
+        ],
+        ask: { t: '{mod}, what do I do?', es: '{mod}, ¿qué hago?', f: 'neutral' },
+        again: { t: 'The lamp, {mod}? What do I do?', es: '¿La lámpara, {mod}? ¿Qué hago?' },
+        models: { A1: 'Turn it on!', A2: 'Turn on the lamp!', B1: 'Turn on the lamp because it\'s dark!' },
+        ladder: ladder('Turn it on!', 'Turn on the lamp!', 'Turn on the lamp, please!', 'Turn on the lamp because it\'s dark!'),
+        objects: ['lamp', 'light', 'it'],
+        help: ['turn o_ the lamp 💡', 'chat is saying it 👀', 'just type TURN ON THE LAMP'],
+        wrong: [
+          { verb: 'sleep', j: 'Sleep? I have an exam!', es: '¿Dormir? ¡Tengo un examen!', chat: ['mood tho 💀'] },
+          { verb: 'dance', j: 'Dance? Okay… One second.', es: '¿Bailar? Vale… Un segundo.', chat: ['study break 💃'] }
+        ],
+        success: [
+          { act: 'lampOn' },
+          { j: 'Much better. Thanks, {mod}!', es: 'Mucho mejor. ¡Gracias, {mod}!', f: 'happy' },
+          { j: 'You tell me. I do it. Easy!', es: 'Tú me lo dices. Yo lo hago. ¡Fácil!', f: 'laugh' },
+          { chat: [['*', 'W MOD'], ['*', 'best mod 💡']], gap: .5 }
+        ] } },
+
+      { act: 'typing', on: true },
+      { wait: 1.2 },
+      { act: 'typing', on: false },
+      { j: 'It\'s very quiet tonight… Strange.', es: 'Esta noche hay mucho silencio… Qué raro.', f: 'neutral' },
+      { wait: .8 },
       { act: 'lightsOut' }, { mood: 'scared' }, { clock: '02:14' },
       { chat: [['*', 'WAIT'], ['*', '???'], ['brokeinbristol', 'jules?? the lights 😭']], gap: .35 },
       { act: 'laptopDies' },
@@ -146,6 +190,7 @@
           { j: 'Don\'t turn on the big lights. Who is R.?', es: 'No enciendas las luces grandes. ¿Quién es R.?' },
           { chat: [['*', 'R. 💀'], ['uni_ghost_hunter', 'R. is a ghost 100%']], gap: .5 },
           { act: 'noteAway' },
+          { clue: { n: 1, icon: '📝', en: 'A note from “R.”', es: 'Una nota firmada por «R.»' } },
           { j: 'Okay. The front desk. Let\'s go.', es: 'Vale. El mostrador. Vamos.', f: 'determined' },
           { act: 'walk', to: 1500 }
         ] } },
@@ -349,6 +394,7 @@
           { act: 'hideUnderDesk' },
           { chat: [['*', 'don\'t breathe'], ['*', '😶'], ['*', 'shhhhh']], gap: .7, bg: true },
           { act: 'shadowGlass' },
+          { clue: { n: 2, icon: '👤', en: 'Someone is in the library', es: 'Hay alguien más en la biblioteca' } },
           { wait: .5 },
           { j: '…Gone. I think.', es: '…Se ha ido. Creo.', f: 'scared' },
           { act: 'standUp', x: 700 }
@@ -399,6 +445,7 @@
           { act: 'cam4' },
           { j: 'That\'s… a student. With a backpack.', es: 'Es… un estudiante. Con mochila.', f: 'scared' },
           { chat: [['*', 'the ghost has a BACKPACK 💀'], ['*', 'he looks scared'], ['*', 'HELP sign 😭']], gap: .45 },
+          { clue: { n: 3, icon: '🎒', en: 'A student with a backpack', es: 'Es un estudiante con mochila' } },
           { j: 'R. isn\'t a ghost. He\'s locked in too!', es: 'R. no es un fantasma. ¡También está encerrado!', f: 'worried' },
           { j: 'Camera four… the archive. Downstairs.', es: 'Cámara cuatro… el archivo. Abajo.', f: 'determined' },
           { act: 'zoomOut', x: 800 }, { viewers: 500 }
@@ -546,6 +593,7 @@
           { act: 'cam', x: 1100, y: 650, z: 2.2, dur: .7 },
           { act: 'note', text: 'RAVI SINGH\nSTUDENT · YEAR 1\nARCHIVE ACCESS ✓' },
           { chat: [['*', 'RAVI 👀'], ['*', 'ARCHIVE ACCESS'], ['*', 'TAKE IT']], gap: .35 },
+          { clue: { n: 4, icon: '🪪', en: 'A student card: RAVI', es: 'Un carné de estudiante: RAVI' } },
           { act: 'noteAway' }, { act: 'cam', x: 1000, y: 450, z: 1, dur: .6 }
         ],
         ask: { t: 'Ravi. R. is Ravi! It\'s his card!', es: 'Ravi. ¡R. es Ravi! ¡Es su carné!', f: 'scared' },
@@ -617,6 +665,7 @@
           { j: 'ME?! I thought YOU were the ghost!', es: '¿¡YO!? ¡Pensaba que TÚ eras el fantasma!', f: 'scared' },
           { chat: [['*', 'THEY WERE SCARED OF EACH OTHER 😭😭'], ['*', 'the ghost has GLASSES']], gap: .45 }, { viewers: 600 },
           { s: 'ravi', t: 'I\'m Ravi. I fell asleep here. My phone died.', es: 'Soy Ravi. Me quedé dormido aquí. Se me murió el móvil.' },
+          { solve: { en: 'R. is RAVI — a student, not a ghost', es: 'R. es Ravi: un estudiante, no un fantasma' } },
           { j: 'I\'m Jules. Chat says hi.', es: 'Yo soy Jules. El chat te saluda.', f: 'happy' },
           { chat: [['*', 'HI RAVI 👋'], ['*', 'ravi is our son now']], gap: .4 },
           { s: 'ravi', t: 'There\'s an emergency phone. But I can\'t find it.', es: 'Hay un teléfono de emergencia. Pero no lo encuentro.' }

@@ -16,7 +16,7 @@
 
   /* ---------- estado ---------- */
   const S = G.S = {
-    name: 'mod', level: 'A2', voice: true, sfx: true, subsES: false, mic: false, reduced: false,
+    name: 'mod', level: 'A1', clues: 0, voice: true, sfx: true, subsES: false, mic: false, reduced: false,
     battery: 14, viewers: 214, clock: [2, 11], streamSec: 4324, signal: 0, drain: 40,
     mem: {}, log: [], streak: 0, miss: 0, turn: null, started: false, shot: 'wide', finished: false,
     t0: 0, lastLine: null, said: {}
@@ -28,13 +28,15 @@
      ====================================================================== */
   const Sfx = G.Sfx = (() => {
     let ac = null, master, humNodes = null, motorN = null, alarmN = null, robotN = null, beatT = null;
-    const ok = () => { if (!S.sfx) return false; if (!ac) { try { ac = new (G.AudioContext || G.webkitAudioContext)(); master = ac.createGain(); master.gain.value = .55; master.connect(ac.destination); } catch (e) { return false; } } if (ac.state === 'suspended') ac.resume(); return true; };
+    const mk = () => { if (!ac) { try { ac = new (G.AudioContext || G.webkitAudioContext)(); master = ac.createGain(); master.gain.value = .55; master.connect(ac.destination); } catch (e) { return false; } } if (ac.state === 'suspended') ac.resume(); return true; };
+    const ok = () => S.sfx ? mk() : false;
     const env = (node, t, a, d, v) => { const g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); node.connect(g); g.connect(master); return g; };
     const osc = (type, f, t, a, d, v, f2) => { const o = ac.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + a + d); env(o, t, a, d, v); o.start(t); o.stop(t + a + d + .05); return o; };
     let nb = null; const noiseBuf = () => { if (nb) return nb; nb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return nb; };
     const noise = (t, a, d, v, fType, f, q, f2) => { const s = ac.createBufferSource(); s.buffer = noiseBuf(); s.loop = true; const bq = ac.createBiquadFilter(); bq.type = fType || 'lowpass'; bq.frequency.setValueAtTime(f || 1200, t); if (f2) bq.frequency.exponentialRampToValueAtTime(f2, t + a + d); bq.Q.value = q || 1; s.connect(bq); env(bq, t, a, d, v); s.start(t); s.stop(t + a + d + .05); };
     const X = {};
-    X.unlock = () => ok();
+    X.unlock = () => mk();
+    X.ctx = () => mk() ? ac : null;
     X.hum = on => { if (!ok()) return; if (on && !humNodes) { const o1 = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(); o1.frequency.value = 120; o2.frequency.value = 240; o1.type = 'sawtooth'; o2.type = 'sine'; const lp = ac.createBiquadFilter(); lp.frequency.value = 400; g.gain.value = .018; o1.connect(lp); o2.connect(lp); lp.connect(g); g.connect(master); o1.start(); o2.start(); humNodes = [o1, o2, g]; } else if (!on && humNodes) { humNodes[2].gain.setTargetAtTime(0, ac.currentTime, .02); const h = humNodes; setTimeout(() => { h[0].stop(); h[1].stop(); }, 300); humNodes = null; } };
     X.thunk = (v) => { if (!ok()) return; const t = ac.currentTime; osc('sine', 90, t, .005, .5, (v || 1) * .7, 40); noise(t, .002, .25, (v || 1) * .3, 'lowpass', 300); };
     X.buzz = () => { if (!ok()) return; const t = ac.currentTime; osc('sawtooth', 120, t, .01, .25, .08); osc('square', 60, t + .1, .01, .15, .05); };
@@ -77,7 +79,7 @@
   const Vox = G.Vox = (() => {
     const ss = G.speechSynthesis;
     let voices = [];
-    const cfg = { provider: 'online', key: '', rate: .96 }; // la clave vive aquí y en ningún otro sitio
+    const cfg = { provider: 'pack', key: '', rate: .96 }; // la clave vive aquí y en ningún otro sitio
     const CAST = LESSON.cast;
     function load() { if (!ss) return; voices = ss.getVoices().filter(v => /^en(-|_|$)/i.test(v.lang)); pick(); }
     function pick() {
@@ -126,11 +128,45 @@
         skipWaiters.push(() => { clearTimeout(to); clearInterval(it); try { a.pause(); } catch (e) {} res(); });
       });
     }
+    /* voces grabadas (neuronales) incrustadas en el HTML: se decodifican con Web Audio, que en iPhone
+       funciona tras el primer toque y da la duración exacta para sincronizar los subtítulos */
+    const PACK = G.VOICEPACK || {}, bufs = new Map();
+    const vhash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36); };
+    function packKey(who, text) {
+      const c = [text, S.name && S.name.length > 1 ? text.split(S.name).join('{mod}') : text];
+      for (const t of c) { const k = vhash(who + '|' + t.trim()); if (PACK[k]) return k; }
+      return null;
+    }
+    function decode(k) {
+      if (bufs.has(k)) return bufs.get(k);
+      const ac = Sfx.ctx(); if (!ac) return Promise.reject(new Error('sin audio'));
+      const bin = atob(PACK[k]), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      const p = new Promise((res, rej) => { try { const r = ac.decodeAudioData(u8.buffer, res, rej); if (r && r.catch) r.catch(rej); } catch (e) { rej(e); } });
+      bufs.set(k, p); p.catch(() => bufs.delete(k)); return p;
+    }
+    let packSrc = null;
+    function packed(k, text, onWord) {
+      return decode(k).then(buf => new Promise(res => {
+        const ac = Sfx.ctx(); if (ac.state === 'suspended') ac.resume();
+        const src = ac.createBufferSource(); src.buffer = buf; const g = ac.createGain(); g.gain.value = 1.15; src.connect(g); g.connect(ac.destination);
+        // cada palabra se ilumina según su longitud (más letras, más tiempo)
+        const ws = text.split(/\s+/), wt = ws.map(w => 1.6 + w.replace(/[^A-Za-z0-9]/g, '').length + (/[.!?…,]$/.test(w) ? 2.5 : 0)), tot = wt.reduce((a, b) => a + b, 0), D = buf.duration * 1000 * .94;
+        const timers = []; let acc = 0; ws.forEach((w, i) => { timers.push(setTimeout(() => onWord && onWord(i), acc / tot * D)); acc += wt[i]; });
+        let done = false; const fin = () => { if (done) return; done = true; timers.forEach(clearTimeout); try { src.stop(); } catch (e) {} if (packSrc === src) packSrc = null; res(); };
+        src.onended = fin; packSrc = { stop: fin }; skipWaiters.push(fin); src.start();
+        setTimeout(fin, buf.duration * 1000 + 600);
+      }));
+    }
+    const prefetch = (who, text) => { const k = packKey(who, text); if (k && Sfx.ctx()) decode(k).catch(() => {}); };
     function speak(who, text, onWord) {
+      if (S.voice && SPEED <= 1 && (cfg.provider === 'pack' || !cfg.key)) { const k = cfg.provider === 'pack' ? packKey(who, text.replace(/\s+/g, ' ')) : null; if (k) return packed(k, text, onWord).catch(() => speak2(who, text, onWord)); }
+      return speak2(who, text, onWord);
+    }
+    function speak2(who, text, onWord) {
       const spoken = text.replace(/[*_]/g, '').replace(/\p{Extended_Pictographic}/gu, '').split(S.name).join('mod').replace(/\s+/g, ' ').trim();
       if (!S.voice || SPEED > 1) return simulate(text, onWord);
       if (cfg.provider !== 'web' && cfg.provider !== 'online' && cfg.key) return cloud(who, spoken, onWord).catch(() => web(who, spoken, text, onWord));
-      if (cfg.provider !== 'web' && onlineFails < 2 && navigator.onLine !== false && spoken) {
+      if (cfg.provider === 'online' && onlineFails < 2 && navigator.onLine !== false && spoken) {
         let fired = false; const ow = i => { fired = true; onWord && onWord(i); };
         return online(who, spoken, ow).then(() => { onlineFails = 0; }, () => { onlineFails++; return fired ? null : web(who, spoken, text, onWord); });
       }
@@ -156,10 +192,10 @@
     }
     function simulate(text, onWord) {
       const n = text.split(/\s+/).length; let i = 0;
-      return new Promise(res => { const it = setInterval(() => { onWord && onWord(i++); if (i >= n) { clearInterval(it); setTimeout(res, 380 / SPEED); } }, 300 / SPEED); skipWaiters.push(() => { clearInterval(it); res(); }); });
+      return new Promise(res => { const it = setInterval(() => { if (onWord) onWord(i); i++; if (i >= n) { clearInterval(it); setTimeout(res, 380 / SPEED); } }, 300 / SPEED); skipWaiters.push(() => { clearInterval(it); res(); }); });
     }
-    function stop() { if (ss) ss.cancel(); if (Vox._audio) { Vox._audio.pause(); } }
-    return { speak, stop, cfg, voices: () => voices, repick: pick };
+    function stop() { if (ss) ss.cancel(); if (Vox._audio) { Vox._audio.pause(); } if (packSrc) packSrc.stop(); }
+    return { speak, stop, cfg, prefetch, voices: () => voices, repick: pick };
   })();
 
   /* ======================================================================
@@ -247,7 +283,7 @@
   async function caption(who, text, es) {
     const c = LESSON.cast[who] || LESSON.cast.jules;
     const box = $('#caption');
-    const words = text.split(/\s+/);
+    const words = text.split(/\s+/); es = es ? fill(es) : es;
     box.innerHTML = (who !== 'jules' ? `<span class="who" style="color:${c.color}">${esc(c.name)}</span>` : '') + `<span class="line">${words.map(w => `<span class="w${KW.test(w) ? ' kw' : ''}">${esc(w)}</span>`).join(' ')}</span>` + (es ? `<span class="es">${esc(es)}</span>` : '');
     KW.lastIndex = 0;
     box.querySelectorAll('.w').forEach(w => { if (new RegExp(KW.source, 'i').test(w.textContent)) w.classList.add('kw'); });
@@ -265,7 +301,8 @@
 
   /* ---- efectos de pantalla ---- */
   E.kinetic = word => {
-    const k = $('#kinetic'); k.innerHTML = `<span>${esc(word)}</span>`; k.classList.remove('go'); void k.offsetWidth; k.classList.add('go');
+    const vk = Object.keys(LESSON.verbs).find(v => LESSON.verbs[v].label.toUpperCase() === String(word).toUpperCase());
+    const k = $('#kinetic'); k.innerHTML = `<span>${esc(word)}</span>` + (vk ? `<em>${esc(LESSON.verbs[vk].es)}</em>` : ''); k.classList.remove('go'); void k.offsetWidth; k.classList.add('go');
     Sfx.sting(); W.shake(10);
   };
   E.flashFx = (col, d) => { const f = $('#flash'); f.style.background = col; gsap.fromTo(f, { opacity: .7 }, { opacity: 0, duration: d || .3 }); };
@@ -384,6 +421,8 @@
     if (st.s) { await E.say(st.s, fill(st.t), st.es); if (st.w) await wait(st.w); return; }
     if (st.chat) { const p = E.chatMany(st.chat.map(l => [l[0], fill(l[1]), l[2]]), st.gap); if (!st.bg) await p; return; }
     if (st.mood) return E.mood(st.mood);
+    if (st.clue) return E.clue(st.clue);
+    if (st.solve) return E.solve(st.solve);
     if (st.notify) return E.notify(st.notify);
     if (st.battery != null) return E.battery(st.battery);
     if (st.batterySet != null) return E.setBattery(st.batterySet);
@@ -443,6 +482,35 @@
   }
   E.submit = submit;
 
+  /* ---- el misterio: pistas que se van encontrando ---- */
+  function casePips() { const M = LESSON.mystery; $('#case .pips').innerHTML = Array.from({ length: M.total }, (_, i) => `<i class="${i < S.clues ? 'on' : ''}"></i>`).join(''); }
+  E.clue = async c => {
+    S.clues = Math.max(S.clues, c.n); casePips();
+    const b = $('#clue'); b.querySelector('.ck').textContent = `CLUE ${c.n}/${LESSON.mystery.total} · PISTA`; b.querySelector('.ci').textContent = c.icon; b.querySelector('b').textContent = c.en; b.querySelector('small').textContent = c.es;
+    b.classList.remove('solved'); b.classList.add('show'); Sfx.notif(); $('#case').classList.add('ping');
+    E.chat('*', rand(['clue!! 🔎', 'who is R. 👀', 'detective mod 🕵️', 'the plot thickens']));
+    await wait(2.6); b.classList.remove('show'); $('#case').classList.remove('ping');
+  };
+  E.solve = async c => {
+    S.clues = LESSON.mystery.total; S.solved = true; casePips(); $('#case').classList.add('solved'); $('#case .cq b').textContent = 'R. = RAVI';
+    const b = $('#clue'); b.querySelector('.ck').textContent = 'CASE SOLVED · CASO RESUELTO'; b.querySelector('.ci').textContent = '✅'; b.querySelector('b').textContent = c.en; b.querySelector('small').textContent = c.es;
+    b.classList.add('show', 'solved'); Sfx.sting(); E.chatMany([['*', 'CASE SOLVED 🕵️'], ['*', 'R = RAVI 😭'], ['*', 'not a ghost!!']], .3);
+    await wait(3.2); b.classList.remove('show');
+  };
+  /* ---- presentación del caso (antes del directo) ---- */
+  async function brief() {
+    const B = LESSON.brief || []; if (!B.length || SPEED > 3) return;
+    const el = $('#brief'); el.classList.add('show'); let skip = false; $('#briefSkip').onclick = () => { skip = true; Vox.stop(); skipNow(); };
+    $('#brief .bdots').innerHTML = B.map(() => '<i></i>').join('');
+    for (let i = 0; i < B.length && !skip; i++) {
+      const b = B[i]; el.querySelector('.bk').textContent = b.k; el.querySelector('h2').textContent = b.en; el.querySelector('p').textContent = b.es;
+      $('#brief .bdots').querySelectorAll('i').forEach((d, k) => d.classList.toggle('on', k <= i));
+      const bx = el.querySelector('.bbox'); bx.classList.remove('in'); void bx.offsetWidth; bx.classList.add('in'); Sfx.thunk(.5);
+      await Promise.all([Vox.speak('narr', b.en, null), wait(2.6)]); if (!skip) await wait(.5);
+    }
+    el.classList.remove('show');
+  }
+
   /* ---- tarjeta del turno: qué pasa, qué hay que decir y opciones para tocar ---- */
   const VD = { look: ['👀', 'Look', 'mirar'], turnon: ['🔦', 'Turn on', 'encender'], push: ['🤜', 'Push', 'empujar'], take: ['✋', 'Take', 'coger'], open: ['🚪', 'Open', 'abrir'], hide: ['🙈', 'Hide', 'esconderse'], run: ['🏃', 'Run', 'correr'], call: ['📞', 'Call', 'llamar'],
     dance: ['💃', 'Dance', 'bailar'], sleep: ['😴', 'Sleep', 'dormir'], sing: ['🎤', 'Sing', 'cantar'], cry: ['😭', 'Cry', 'llorar'], jump: ['🤸', 'Jump', 'saltar'], sit: ['🪑', 'Sit', 'sentarse'], eat: ['🍕', 'Eat', 'comer'], swim: ['🏊', 'Swim', 'nadar'], scream: ['😱', 'Scream', 'gritar'], wait: ['⏳', 'Wait', 'esperar'], walk: ['🚶', 'Walk', 'caminar'], pull: ['🧲', 'Pull', 'tirar'], close: ['🔒', 'Close', 'cerrar'], kick: ['🦶', 'Kick', 'dar una patada'], laugh: ['😂', 'Laugh', 'reír'], fly: ['🕊️', 'Fly', 'volar'], go: ['➡️', 'Go', 'ir'], help: ['🤝', 'Help', 'ayudar'] };
@@ -473,7 +541,7 @@
       if (b.dataset.g) { E.chatRaw(S.name, T.options[+b.dataset.g - 1].say, { mod: true }); deliver({ type: 'grade', g: +b.dataset.g }); }
       else if (b.dataset.t) submit(b.dataset.t, 'tap');
       else if (b.dataset.v === T.verb) { const txt = modelFor(T, S.level === 'A1' ? 'A1' : 'A2'); E.chatRaw(S.name, txt, { mod: true }); deliver({ type: 'tap', text: txt }); }
-      else submit(VD[b.dataset.v][1] + '!', 'tap');
+      else { const v = VD[b.dataset.v]; b.classList.add('no'); const fb = c.querySelector('.tc-how'); fb.innerHTML = `😅 <b>${v[1]}</b> = ${v[2]}. Try another one!`; fb.classList.add('fb'); submit(v[1] + '!', 'tap'); }
     }));
   }
   function setPrompt(T) {
@@ -547,6 +615,7 @@
       const shown = result.text || modelFor(T, S.level);
       if (!S.said[T.verb]) S.said[T.verb] = shown;
       E.pin(shown, result.by === 'teacher' ? '🎙 said out loud' : result.by === 'voice' ? '🎙 voice' : '');
+      if (result.by === 'tap' || result.by === 'chat') { const m = [modelFor(T, 'A1'), modelFor(T, 'A2'), modelFor(T, 'B1')].concat(T.ladder || []).find(x => norm(x) === norm(shown)); if (m) await Promise.race([Vox.speak('mod', m, null), wait(3)]); } // el alumno oye su frase
       if (result.by === 'teacher') E.chatRaw(S.name, shown, { mod: true }).classList.add('voice');
       E.viewers(5 + Math.floor(Math.random() * 40));
     }
@@ -565,12 +634,12 @@
   }
   async function almost(T, t) {
     t.helps++;
-    await E.say('jules', fill(T.almost || "Wait… like this? Say it again!"));
+    await E.say('jules', fill(T.almost || LESSON.lines.almost));
     help(t, true);
   }
   async function pushMore(T, r, t) {
     const lad = T.ladder || [];
-    await E.say('jules', fill(rand(["More! Say the whole thing!", "The… what? Say more!", "Full sentence, chat!"])));
+    await E.say('jules', fill(rand(LESSON.lines.more)));
     E.chat('*', 'mod try: ' + (lad[t.extendTo - 1] || lad[lad.length - 1] || ''), { hint: true });
   }
   function help(t, auto) {
@@ -605,7 +674,7 @@
       const inp = await nextInput();
       if (inp.type === 'grade' && inp.g <= C.options.length) pick = C.options[inp.g - 1];
       else if (inp.type === 'skip') pick = C.options[0];
-      else if (inp.type === 'text') { const n = norm(inp.text); t.said.push(inp.text); pick = C.options.find(o => new RegExp(o.match, 'i').test(n)); if (!pick) await E.say('jules', fill(C.unclear || 'Help him, or run? Chat, PLEASE.')); }
+      else if (inp.type === 'text') { const n = norm(inp.text); t.said.push(inp.text); pick = C.options.find(o => new RegExp(o.match, 'i').test(n)); if (!pick) await E.say('jules', fill(C.unclear || LESSON.lines.choice)); }
     }
     clearInterval(nT);
     $('#choiceHint').classList.remove('show');
@@ -624,7 +693,7 @@
     while (!got) {
       const inp = await nextInput();
       if (inp.type === 'skip') { got = { text: '', grade: 'skip' }; break; }
-      if (inp.type === 'grade') { got = { text: '(spoken)', grade: inp.g <= 2 ? inp.g : 3, by: 'teacher' }; if (inp.g >= 3) { await E.say('jules', 'Wait, say that again? Chat was lagging.'); if (inp.g === 4) { got = null; continue; } } break; }
+      if (inp.type === 'grade') { got = { text: '(spoken)', grade: inp.g <= 2 ? inp.g : 3, by: 'teacher' }; if (inp.g >= 3) { await E.say('jules', LESSON.lines.lag); if (inp.g === 4) { got = null; continue; } } break; }
       if (inp.type === 'text') { got = { text: inp.text, grade: inp.text.trim().split(/\s+/).length >= (S.level === 'A1' ? 1 : 3) ? 1 : 2, by: inp.by }; t.said.push(inp.text); }
     }
     clearTimeout(nT);
@@ -645,7 +714,7 @@
     const box = $('#end');
     const peak = S.viewers;
     const verbs = Object.keys(LESSON.verbs);
-    box.querySelector('.stats').innerHTML = `<div><b>${peak >= 1000 ? (peak / 1000).toFixed(1) + 'K' : peak}</b><span>peak viewers</span></div><div><b>${Math.floor((S.streamSec) / 3600)}h ${Math.floor(S.streamSec / 60) % 60}m</b><span>stream</span></div><div><b>${S.log.filter(l => l.grade === 1 || l.grade === 2).length}</b><span>mod commands</span></div><div><b>${S.mem.decision === 'help' ? 'saved Ravi' : 'ran'}</b><span>the call</span></div>`;
+    box.querySelector('.stats').innerHTML = `<div><b>${peak >= 1000 ? (peak / 1000).toFixed(1) + 'K' : peak}</b><span>peak viewers</span></div><div><b>${S.solved ? '🕵️ solved' : S.clues + '/' + LESSON.mystery.total}</b><span>the R. mystery</span></div><div><b>${Math.floor((S.streamSec) / 3600)}h ${Math.floor(S.streamSec / 60) % 60}m</b><span>stream</span></div><div><b>${S.log.filter(l => l.grade === 1 || l.grade === 2).length}</b><span>mod commands</span></div><div><b>${S.mem.decision === 'help' ? 'saved Ravi' : 'ran'}</b><span>the call</span></div>`;
     const grid = box.querySelector('.grid'); grid.innerHTML = '';
     for (const v of verbs) {
       const c = document.createElement('div'); c.className = 'hl';
@@ -734,15 +803,27 @@
      ESCENARIO: escalado 1280×720 / 720×1280
      ====================================================================== */
   function layout() {
+    const ae = document.activeElement, coarse = G.matchMedia && G.matchMedia('(pointer:coarse)').matches;
+    if (coarse && ae && /INPUT|SELECT/.test(ae.tagName) && layout.done) return; // teclado del móvil abierto: no recolocar
     const vw = G.innerWidth, vh = G.innerHeight;
-    const port = vh > vw * 1.05;
+    const cs = getComputedStyle($('#safe')), sa = { t: parseFloat(cs.paddingTop) || 0, r: parseFloat(cs.paddingRight) || 0, b: parseFloat(cs.paddingBottom) || 0, l: parseFloat(cs.paddingLeft) || 0 };
+    const aw = Math.max(200, vw - sa.l - sa.r), ah = Math.max(200, vh - sa.t - sa.b);
+    const port = ah > aw * 1.05;
+    const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+    let w, h, compact = false, narrow = false;
+    if (port) { narrow = aw < 520; w = narrow ? 600 : 720; h = Math.round(cl(w * ah / aw, w * 1.45, w * 2.25)); }
+    else { compact = ah < 620; h = compact ? Math.round(cl(ah / .84, 430, 720)) : 720; w = Math.round(cl(h * aw / ah, h * 1.55, h * 2.3)); }
     const st = $('#stage');
-    st.classList.toggle('port', port); st.classList.toggle('land', !port);
-    const w = port ? 720 : 1280, h = port ? 1280 : 720;
-    const s = Math.min(vw / w, vh / h);
+    st.classList.toggle('port', port); st.classList.toggle('land', !port); st.classList.toggle('compact', compact); st.classList.toggle('narrow', narrow);
+    st.style.setProperty('--W', w + 'px'); st.style.setProperty('--H', h + 'px');
+    const s = Math.min(aw / w, ah / h);
+    st.style.left = (sa.l + aw / 2) + 'px'; st.style.top = (sa.t + ah / 2) + 'px';
     st.style.transform = `translate(-50%,-50%) scale(${s})`;
     W.port = port;
     const cam = $('#cam'); W.aspect = cam.offsetWidth / cam.offsetHeight;
+    // en vertical la escena se ve por encima del chat: se sube el encuadre para que Jules no quede tapada
+    W.viewH = port ? 1 - .46 : 1;
+    layout.done = true;
   }
 
   /* ======================================================================
@@ -753,7 +834,10 @@
     W.init($('#world'));
     Selfie.build($('#selfie'));
     const th = $('#start .thumb'); const cl = $('#selfieSvg').cloneNode(true); cl.removeAttribute('id'); cl.classList.add('thsvg'); th.insertBefore(cl, th.firstChild);
-    layout(); G.addEventListener('resize', layout);
+    layout(); G.addEventListener('resize', layout); G.addEventListener('orientationchange', () => setTimeout(layout, 250));
+    if (G.visualViewport) G.visualViewport.addEventListener('resize', layout);
+    document.addEventListener('focusout', () => setTimeout(layout, 120));
+    document.querySelectorAll('.kgrid span[data-k]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.k; if (k !== 'h' && k !== 'e' && k !== 't' && k !== 'o') $('#keys').classList.remove('show'); key({ key: k, target: document.body, preventDefault() {} }); }));
     hud();
     document.addEventListener('keydown', key);
     $('#composer').addEventListener('submit', e => { e.preventDefault(); const v = $('#inp').value; $('#inp').value = ''; submit(v, 'chat'); });
@@ -771,10 +855,11 @@
     $('#sName').value = 'mod_' + rand(['nova', 'ash', 'kai', 'luz', 'remi', 'sol', 'nico', 'vee']);
     $('#start form').addEventListener('submit', e => { e.preventDefault(); Sfx.unlock(); $('#start').classList.add('gone'); $('#howto').classList.add('show'); });
     $('#howGo').addEventListener('click', () => { $('#howto').classList.remove('show'); start(); });
+    casePips();
     renderCard(null);
     if (G.matchMedia && G.matchMedia('(prefers-reduced-motion: reduce)').matches) { S.reduced = true; document.body.classList.add('reduced'); }
     // fondo vivo de la pantalla de inicio
-    A.loc({ name: 'study', x: 728, cam: { x: 900, z: 1 } }); A.introSit();
+    A.loc({ name: 'study', x: 728, cam: { x: 900, z: 1 }, dark: .62 }); A.introSit();
     TEACH.update(null);
     G.__ready = true;
   }
@@ -786,6 +871,8 @@
     $('#start').classList.add('gone');
     S.started = true; S.t0 = performance.now();
     setInterval(() => { if (S.finished) return; S.streamSec++; if (S.streamSec % S.drain === 0) E.battery(-1); if (S.streamSec % 45 === 0) { S.clock[1]++; if (S.clock[1] > 59) { S.clock[1] = 0; S.clock[0]++; } } hud(); }, 1000);
+    if (S.level === 'A1') { S.subsES = true; }
+    await brief();
     ambient();
     await run(LESSON.script);
   }

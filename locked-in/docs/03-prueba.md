@@ -88,3 +88,32 @@ En el juego se usan las mismas composiciones en vivo, así que no hacen falta lo
 - Elegir la voz de Jules en el menú (M) según las voces que tenga el ordenador.
 
 - Voces online: comprobar con internet que suenan (menú M → Motor de voz). El texto de cada línea se envía a un servicio externo gratuito; el nombre del alumno nunca se envía.
+
+## 7. Tercera ronda: voz neuronal, misterio, principiantes e iPhone
+
+| Cambio | Comprobación | |
+|---|---|---|
+| Voz neuronal grabada | 335 frases grabadas con Kokoro (una voz por personaje; filtro de teléfono para Mia y el guardia, de robot para SCRUBBY) e incrustadas en el HTML. Reproducción con Web Audio probada: cada frase dura lo que su audio y los subtítulos avanzan palabra a palabra | ✅ |
+| Calidad de las voces al oído | No se puede escuchar en el entorno de pruebas | ⚠️ manual |
+| Presentación del caso | 4 pantallas (inglés grande + español) con narrador antes del directo; se puede saltar | ✅ |
+| Inicio tranquilo | Jules se presenta con frases cortas y hay un turno de práctica (T0, la lámpara) antes del apagón | ✅ |
+| Misterio | Contador «Who is R.?» con 4 pistas y aviso CLUE FOUND; al conocer a Ravi, CASE SOLVED | ✅ |
+| Apoyo para A1 | Nivel A1 por defecto con subtítulos en español; verbo + traducción al ejecutar la acción; al fallar, «Pull = tirar. Try another one!»; el alumno oye su frase | ✅ |
+| Errores animados | Cada gag tiene anticipación, golpe y recuperación (tira y se le escapa la puerta, da la patada y salta a la pata coja, corre y choca…) | ✅ |
+| Sombras y partículas | Sombra proyectada según la luz más cercana, sombra de contacto, polvo al correr, caer y golpear, motas en la luz | ✅ |
+| iPhone 13 Pro Max de pie (428×746 visibles) | Partida completa tocando opciones: 29 turnos, 0 errores, 0 elementos fuera de pantalla o pisándose | ✅ |
+| iPhone 13 Pro Max tumbado (926×380, con muesca) | Igual: 29 turnos, 0 errores, 0 solapes | ✅ |
+| Profe sin teclado | El panel «?» tiene todas las teclas como botones táctiles | ✅ |
+
+`node test/phone.mjs docs/capturas port|land` repite la prueba de iPhone. En cada turno comprueba que cabecera, tarjeta, caja de texto, subtítulos y avisos no se salen ni se pisan, y que los botones miden al menos 36 px.
+
+| iPhone de pie | | | |
+|---|---|---|---|
+| ![](capturas/iphone-port-01-como-se-juega.jpg) | ![](capturas/iphone-port-02-practica.jpg) | ![](capturas/iphone-port-03b-error.jpg) | ![](capturas/iphone-port-04-pista.jpg) |
+
+| iPhone tumbado | |
+|---|---|
+| ![](capturas/iphone-land-02-practica.jpg) | ![](capturas/iphone-land-03b-error.jpg) |
+| ![](capturas/iphone-land-05-persecucion.jpg) | ![](capturas/iphone-land-06-decision.jpg) |
+
+Sin probar en un iPhone real: Safari de iOS (audio tras el primer toque, micrófono) y cómo se abre el archivo en el teléfono.

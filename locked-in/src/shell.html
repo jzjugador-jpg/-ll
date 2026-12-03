@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#000000">
 <title>LOCKED IN · julesstudies is live</title>
 <meta name="description" content="Demo jugable: verbos de acción en inglés (A1-A2) dentro de un livestream que sale mal. Un solo archivo, sin servidor.">
 <!--META
@@ -37,6 +41,7 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
 </style>
 </head>
 <body>
+<div id="safe"></div>
 <div id="stage" class="land">
   <section id="cam" aria-label="Jules's livestream">
     <svg id="world" role="img" aria-label="The library, at night" preserveAspectRatio="xMidYMid slice"></svg>
@@ -48,6 +53,7 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
       <div class="hl">
         <div class="row"><span class="live">LIVE</span><span class="eye"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11a4 4 0 110-8 4 4 0 010 8z" fill="currentColor"/></svg><b id="viewers">214</b></span><span id="upt" class="upt">1:12:04</span></div>
         <div class="title"><span class="av">J</span><div><b>julesstudies</b><span>night study w/ me 📚 day 6</span></div></div>
+        <div id="case"><span class="cq"><b>Who is R.?</b><small>¿Quién es R.?</small></span><span class="pips"></span></div>
       </div>
       <div class="hr"><span id="clock">02:11</span><span id="signal" data-bars="1"><i></i><i></i><i></i><i></i></span><em id="sigTxt"></em><span id="bat"><span id="batPct">14%</span><span class="bi"><span id="batFill"></span></span></span></div>
     </div>
@@ -56,6 +62,7 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
     <div id="call"><div class="cbox"><div class="cav">M</div><div class="cn">Mia</div><div class="cs">calling…</div><div class="cbtn"><span class="end">✕</span></div></div></div>
     <div id="kinetic" aria-hidden="true"></div>
     <div id="caption" aria-live="polite"></div>
+    <div id="clue"><span class="ck">CLUE FOUND</span><span class="ci"></span><b></b><small></small></div>
     <div id="flash"></div>
     <div id="tFlash"></div>
   </section>
@@ -89,14 +96,15 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
       <p class="invite"><b>julesstudies</b> made you a moderator.</p>
       <label>Your mod name<input id="sName" maxlength="20" required></label>
       <div class="r2">
-        <label>Level<select id="sLevel"><option value="A1">A1 · word</option><option value="A2" selected>A2 · word + object</option><option value="B1">B1 · because / so</option></select></label>
+        <label>Level<select id="sLevel"><option value="A1" selected>A1 · word</option><option value="A2">A2 · word + object</option><option value="B1">B1 · because / so</option></select></label>
         <label class="ck"><input type="checkbox" id="sVoice" checked> Voices on</label>
       </div>
       <button type="submit" class="go">Join stream as mod →</button>
-      <p class="teacher">Profe: <kbd>?</kbd> teclas · <kbd>M</kbd> menú · <kbd>1</kbd>–<kbd>4</kbd> juzgar. Voces naturales con internet; sin internet usa las del navegador.</p>
+      <p class="teacher">Profe: <kbd>?</kbd> teclas · <kbd>M</kbd> menú · <kbd>1</kbd>–<kbd>4</kbd> juzgar. Las voces van grabadas dentro del archivo.</p>
     </form>
   </div>
 
+  <div id="brief"><div class="bscan"></div><div class="bbox"><span class="bk"></span><h2></h2><p></p></div><div class="bdots"></div><button id="briefSkip" type="button">Skip · Saltar ›</button></div>
   <div id="howto">
     <div class="hbox">
       <span class="hk">CÓMO SE JUEGA · HOW TO PLAY</span>
@@ -115,14 +123,14 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
     <div class="mbox">
       <h3>Modo profe <small>nivel actual: <b id="tLevel">A2</b></small></h3>
       <div class="kgrid">
-        <span><kbd>1</kbd> perfecto</span><span><kbd>2</kbd> bien</span><span><kbd>3</kbd> casi</span><span><kbd>4</kbd> otra vez</span>
-        <span><kbd>H</kbd> ayuda (pista → clip → modelo)</span><span><kbd>E</kbd> ¡más larga! (sube un peldaño)</span>
-        <span><kbd>O</kbd> repetir la última línea</span><span><kbd>T</kbd> traducción al español</span>
-        <span><kbd>Espacio</kbd> seguir / saltar espera</span><span><kbd>N</kbd> saltar turno</span>
-        <span><kbd>M</kbd> menú</span><span><kbd>R</kbd> informe</span>
+        <span data-k="1"><kbd>1</kbd> perfecto</span><span data-k="2"><kbd>2</kbd> bien</span><span data-k="3"><kbd>3</kbd> casi</span><span data-k="4"><kbd>4</kbd> otra vez</span>
+        <span data-k="h"><kbd>H</kbd> ayuda (pista → clip → modelo)</span><span data-k="e"><kbd>E</kbd> ¡más larga! (sube un peldaño)</span>
+        <span data-k="o"><kbd>O</kbd> repetir la última línea</span><span data-k="t"><kbd>T</kbd> traducción al español</span>
+        <span data-k=" "><kbd>Espacio</kbd> seguir / saltar espera</span><span data-k="n"><kbd>N</kbd> saltar turno</span>
+        <span data-k="m"><kbd>M</kbd> menú</span><span data-k="r"><kbd>R</kbd> informe</span>
       </div>
       <p class="tnow"><b>Turno:</b> <span id="tTurn">—</span><br><b>Modelo para este nivel:</b> <span id="tModel">—</span></p>
-      <p class="tip">Si el alumno lo dice en voz alta, pulsa <kbd>1</kbd> o <kbd>2</kbd> y la frase sale en el chat como suya. En la decisión, <kbd>1</kbd> = primera opción y <kbd>2</kbd> = segunda. Para escribir en el chat, haz clic en la caja. <kbd>Esc</kbd> sale de ella.</p>
+      <p class="tip">Si el alumno lo dice en voz alta, pulsa <kbd>1</kbd> o <kbd>2</kbd> y la frase sale en el chat como suya. En la decisión, <kbd>1</kbd> = primera opción y <kbd>2</kbd> = segunda. En móvil o tableta, toca aquí cada tecla. Para escribir en el chat, toca la caja. <kbd>Esc</kbd> sale de ella.</p>
       <button onclick="this.closest('.modal').classList.remove('show')">Cerrar</button>
     </div>
   </div>
@@ -133,7 +141,7 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
       <label>Nombre del alumno (mod)<input id="mName" maxlength="20"></label>
       <label>Nivel<select id="mLevel"><option>A1</option><option>A2</option><option>B1</option></select></label>
       <label>Voz de Jules (sistema)<select id="mJv"></select></label>
-      <label>Motor de voz<select id="mProv"><option value="online">Online natural (gratis, necesita internet)</option><option value="web">Voz del navegador (sin internet)</option><option value="openai">OpenAI TTS</option><option value="eleven">ElevenLabs</option></select></label>
+      <label>Motor de voz<select id="mProv"><option value="pack">Voces grabadas (recomendado, sin internet)</option><option value="online">Online (gratis, necesita internet)</option><option value="web">Voz del navegador (sin internet)</option><option value="openai">OpenAI TTS</option><option value="eleven">ElevenLabs</option></select></label>
       <label>Clave API (solo en memoria; se borra al cerrar)<input id="mKey" type="password" autocomplete="off" placeholder="sk-…"></label>
       <div class="cks"><label class="ck"><input type="checkbox" id="mVoice"> Voces</label><label class="ck"><input type="checkbox" id="mSfx"> Sonido</label><label class="ck"><input type="checkbox" id="mSubs"> Subtítulos en español</label><label class="ck"><input type="checkbox" id="mReduced"> Menos movimiento</label></div>
       <div class="mb"><button id="mSave">Guardar</button><button id="mReport" class="ghost">Informe</button><button id="mRestart" class="ghost">Reiniciar</button></div>
@@ -154,6 +162,7 @@ td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{co
 <script>/*@VALIDATE*/</script>
 <script>/*@WORLD*/</script>
 <script>/*@ACTIONS*/</script>
+<script>/*@VOICES*/</script>
 <script>/*@ENGINE*/</script>
 </body>
 </html>

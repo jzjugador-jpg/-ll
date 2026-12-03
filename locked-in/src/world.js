@@ -101,6 +101,7 @@
       <g id="laptop"><path d="M850,${T} l130,0 l12,-6 l-150,0 z" fill="#555c6b"/><path d="M990,${T - 6} l14,-96 l10,0 l-14,96 z" fill="#3b404c"/>
       <path id="screen" d="M992,${T - 10} l12,-84 l6,0 l-12,84 z" fill="#9ec5ff" opacity=".9"/></g>
       <rect x="1120" y="${T - 34}" width="70" height="34" fill="#3c3a5e"/><rect x="1126" y="${T - 50}" width="58" height="16" fill="#6b4b2a"/>
+      <g id="lamp"><path id="lampCone" d="M1068,${T - 96} L1010,${T} L1210,${T} L1108,${T - 96} Z" fill="#ffd9a0" opacity="0"/><rect x="1146" y="${T - 8}" width="46" height="8" rx="3" fill="#2b2f3b"/><path d="M1168,${T - 8} L1150,${T - 70} L1092,${T - 104}" fill="none" stroke="#3d4352" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path id="lampShade" d="M1062,${T - 112} l52,0 l10,26 l-72,0 z" fill="#3d4352"/><ellipse id="lampBulb" cx="1088" cy="${T - 86}" rx="22" ry="5" fill="#59606e"/></g>
       <g id="mug"><rect x="1220" y="${T - 38}" width="30" height="38" rx="5" fill="#d9d4cc"/><path d="M1250,${T - 28} q14,0 14,12 q0,10 -14,10" fill="none" stroke="#d9d4cc" stroke-width="5"/></g></g>`;
     return { w: 1600 };
   };
@@ -208,6 +209,7 @@
       <linearGradient id="moonG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3a5e"/><stop offset="1" stop-color="#121a2c"/></linearGradient>
       <radialGradient id="glowR"><stop offset="0" stop-color="#fff6dd" stop-opacity=".95"/><stop offset="1" stop-color="#ffb224" stop-opacity="0"/></radialGradient>
       <radialGradient id="holeG"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#000" stop-opacity=".85"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      <filter id="castF" x="-60%" y="-60%" width="220%" height="220%"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .38 0"/><feGaussianBlur stdDeviation="2.4"/></filter>
       <radialGradient id="tintF"><stop offset="0" stop-color="#d9ffe8" stop-opacity=".22"/><stop offset="1" stop-color="#b6ffcf" stop-opacity="0"/></radialGradient>
       <radialGradient id="tintR"><stop offset="0" stop-color="#ff3b4a" stop-opacity=".5"/><stop offset="1" stop-color="#ff3b4a" stop-opacity="0"/></radialGradient>
       <radialGradient id="tintA"><stop offset="0" stop-color="#ffb224" stop-opacity=".45"/><stop offset="1" stop-color="#ffb224" stop-opacity="0"/></radialGradient>
@@ -258,6 +260,19 @@
     return info;
   };
   W.q = sel => svg.querySelector(sel);
+  /* partículas: polvo (bajo la oscuridad), chispas/estrellas y texto flotante (encima) */
+  W.puff = function (x, y, o) {
+    o = o || {}; const n = o.n || 7, host = o.top ? Lfx : Lfg;
+    for (let i = 0; i < n; i++) {
+      const c = el('circle', { cx: x, cy: y, r: (o.r || 5) * (.5 + Math.random()), fill: o.color || '#b9bcc6', opacity: o.op || .55 }, host);
+      const a = (o.dir != null ? o.dir : -90) + (Math.random() - .5) * (o.spread || 150), d = (o.dist || 46) * (.4 + Math.random() * .8);
+      gsap.to(c, { attr: { cx: x + Math.cos(a * Math.PI / 180) * d, cy: y + Math.sin(a * Math.PI / 180) * d * (o.flat ? .35 : 1), r: (o.r || 5) * (o.grow || 2.2), opacity: 0 }, duration: (o.dur || .7) * (.7 + Math.random() * .6), ease: 'power2.out', onComplete: () => c.remove() });
+    }
+  };
+  W.floatText = function (x, y, txt, o) {
+    o = o || {}; const t = el('text', { x, y, 'font-size': o.size || 34, 'font-family': 'system-ui,sans-serif', 'font-weight': 800, fill: o.color || '#fff', 'text-anchor': 'middle', opacity: 0 }, Lfx); t.textContent = txt;
+    gsap.timeline({ onComplete: () => t.remove() }).to(t, { attr: { opacity: 1 }, duration: .2 }).to(t, { attr: { y: y - (o.rise || 70), x: x + (o.dx || 20) }, duration: o.dur || 1.3, ease: 'sine.out' }, 0).to(t, { attr: { opacity: 0 }, duration: .35 }, (o.dur || 1.3) - .35);
+  };
   W.addActor = function (r) { Lact.appendChild(r.el || r); };
   W.addFx = function (node) { Lfx.appendChild(node); };
   W.addRobot = function () { Lfg.appendChild(W.robot); };
@@ -303,7 +318,7 @@
       const dt = Math.min(.05, (now - last) / 1000); last = now; drift.t += dt;
       const H0 = W.port ? 1200 : 900;
       const h = H0 / camT.z, w = h * W.aspect;
-      let cx = camT.x, cy = camT.y;
+      let cx = camT.x, cy = camT.y + (W.port ? h * (W.portShift == null ? .2 : W.portShift) : 0); // en vertical el chat tapa la mitad de abajo: se sube la escena
       if (W.w > w) cx = Math.max(w / 2 - 60, Math.min(W.w - w / 2 + 60, cx));
       // seguimiento suave de Jules en plano abierto (si nadie está moviendo la cámara)
       if (W.follow !== false && camT.z <= 1.06 && !gsap.isTweening(camT) && W.jules) {
@@ -318,7 +333,10 @@
       shakeS.a *= Math.pow(.02, dt);
       if (svg) svg.setAttribute('viewBox', `${(cx - w / 2 + dx + sx).toFixed(1)} ${(cy - h / 2 + dy + sy).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
       if (follow && W.lights[follow]) { const j = W.jules.st; const L = W.lights[follow]; L.h.setAttribute('cx', j.x + j.face * 40); if (L.t) L.t.setAttribute('cx', j.x + j.face * 40); }
-      if (W.jules) W.jules.tick(dt); if (W.ravi && W.ravi.el.parentNode) W.ravi.tick(dt);
+      { // luz encendida más cercana a cada personaje (para orientar su sombra)
+        const ls = Object.keys(W.lights).map(k => W.lights[k].h).filter(h => +h.getAttribute('opacity') > .3 && +h.getAttribute('r') > 60).map(h => +h.getAttribute('cx'));
+        [W.jules, W.ravi].forEach(r => { if (!r || !r.el.parentNode) return; let b = null; ls.forEach(lx => { if (b == null || Math.abs(lx - r.st.x) < Math.abs(b - r.st.x)) b = lx; }); r.lightX = b; r.tick(dt); });
+      }
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);

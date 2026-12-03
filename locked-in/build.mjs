@@ -69,7 +69,12 @@ if (fs.existsSync(path.join(ROOT, 'src/shell.html'))) {
   const ACTIONS = rd('src/actions.js');
   const CSS = rd('src/game.css');
   let out = rd('src/shell.html');
-  const parts = { CSS, GSAP: safe(GSAP), RIG: safe(RIG), CLIPS: safe(CLIPS), LESSON: safe(LESSON), VALIDATE: safe(VALIDATE), WORLD: safe(WORLD), ACTIONS: safe(ACTIONS), ENGINE: safe(ENGINE) };
+  // voces grabadas: voices/<clave>.mp3 → base64 dentro del HTML (funciona sin internet)
+  const vdir = path.join(ROOT, 'voices'); const pack = {};
+  if (fs.existsSync(vdir)) for (const f of fs.readdirSync(vdir)) if (f.endsWith('.mp3')) pack[f.slice(0, -4)] = fs.readFileSync(path.join(vdir, f)).toString('base64');
+  const VOICES = 'window.VOICEPACK=' + JSON.stringify(pack) + ';';
+  console.log('✔ voces grabadas: ' + Object.keys(pack).length);
+  const parts = { VOICES, CSS, GSAP: safe(GSAP), RIG: safe(RIG), CLIPS: safe(CLIPS), LESSON: safe(LESSON), VALIDATE: safe(VALIDATE), WORLD: safe(WORLD), ACTIONS: safe(ACTIONS), ENGINE: safe(ENGINE) };
   for (const [k, v] of Object.entries(parts)) out = out.replace(`/*@${k}*/`, () => v);
   fs.writeFileSync(path.join(ROOT, 'dist', 'locked-in.html'), out);
   console.log('✔ dist/locked-in.html · ' + (Buffer.byteLength(out) / 1024).toFixed(0) + ' KB');
