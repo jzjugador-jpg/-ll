@@ -1,4 +1,4 @@
-VALIDADOR · LOCKED IN · 2026-12-03 08:39
+VALIDADOR · LOCKED IN · 2026-12-03 12:57
 1. Producción por verbo (≥ 3 en contextos distintos, en cada rama)
    ✅ [help] look     3× · 3 contextos: T2, T11, T20
    ✅ [help] turn on  4× · 4 contextos: T0, T1, T10, T15

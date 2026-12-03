@@ -117,3 +117,9 @@ En el juego se usan las mismas composiciones en vivo, así que no hacen falta lo
 | ![](capturas/iphone-land-05-persecucion.jpg) | ![](capturas/iphone-land-06-decision.jpg) |
 
 Sin probar en un iPhone real: Safari de iOS (audio tras el primer toque, micrófono) y cómo se abre el archivo en el teléfono.
+
+## 8. Sonido con el móvil en silencio
+
+- **iPhone:** el interruptor de silencio calla el Web Audio de Safari, pero no la reproducción de medios. Desde el primer toque la página pide la sesión de audio «playback» (iOS 17+) y deja sonando en bucle un audio silencioso, así iOS la trata como reproductor y se oyen voces y efectos. Al volver a la pestaña o tocar la pantalla se reanuda solo.
+- **Android:** el modo silencio o vibración no silencia el volumen multimedia, que es el que usa el navegador. Si no se oye, hay que subir ese volumen con los botones laterales. La pantalla «Cómo se juega» lo recuerda.
+- Pendiente de comprobar en los teléfonos reales.

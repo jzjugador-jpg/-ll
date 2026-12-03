@@ -30,12 +30,36 @@
     let ac = null, master, humNodes = null, motorN = null, alarmN = null, robotN = null, beatT = null;
     const mk = () => { if (!ac) { try { ac = new (G.AudioContext || G.webkitAudioContext)(); master = ac.createGain(); master.gain.value = .55; master.connect(ac.destination); } catch (e) { return false; } } if (ac.state === 'suspended') ac.resume(); return true; };
     const ok = () => S.sfx ? mk() : false;
+    /* MODO SILENCIO DEL MÓVIL
+       iPhone: con el interruptor de silencio, Safari calla el Web Audio («ambient»), pero NO un <audio> que reproduce
+       medios («playback»). Por eso: 1) se pide la sesión «playback» donde existe (iOS 17+) y 2) se deja sonando en bucle
+       un <audio> silencioso desde el primer toque; mientras suena, iOS trata toda la página como reproductor y deja oír el resto.
+       Android: el modo silencio no afecta al volumen multimedia; si no se oye, hay que subir ese volumen. */
+    let keep = null;
+    function silentWav() {
+      const sr = 8000, n = sr / 2, b = new Uint8Array(44 + n), v = new DataView(b.buffer);
+      const w = (o, s) => { for (let i = 0; i < s.length; i++) b[o + i] = s.charCodeAt(i); };
+      w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, sr, true); v.setUint32(28, sr, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true);
+      b.fill(128, 44); let s = ''; for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return 'data:audio/wav;base64,' + btoa(s);
+    }
+    function unmute() {
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+      if (!keep) { keep = document.createElement('audio'); keep.setAttribute('playsinline', ''); keep.setAttribute('x-webkit-airplay', 'deny'); keep.preload = 'auto'; keep.loop = true; keep.src = silentWav(); keep.style.display = 'none'; document.body.appendChild(keep); }
+      if (keep.paused && !document.hidden) { const p = keep.play(); if (p && p.catch) p.catch(() => {}); }
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (!keep) return;
+      if (document.hidden) { keep.pause(); } else { unmute(); if (ac && ac.state !== 'running') ac.resume(); }
+    });
+    // cualquier toque vuelve a asegurar el sonido (iOS a veces suspende el audio al bloquear/desbloquear)
+    ['touchend', 'pointerup', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (keep) unmute(); if (ac && ac.state !== 'running') ac.resume(); }, { passive: true }));
     const env = (node, t, a, d, v) => { const g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); node.connect(g); g.connect(master); return g; };
     const osc = (type, f, t, a, d, v, f2) => { const o = ac.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + a + d); env(o, t, a, d, v); o.start(t); o.stop(t + a + d + .05); return o; };
     let nb = null; const noiseBuf = () => { if (nb) return nb; nb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return nb; };
     const noise = (t, a, d, v, fType, f, q, f2) => { const s = ac.createBufferSource(); s.buffer = noiseBuf(); s.loop = true; const bq = ac.createBiquadFilter(); bq.type = fType || 'lowpass'; bq.frequency.setValueAtTime(f || 1200, t); if (f2) bq.frequency.exponentialRampToValueAtTime(f2, t + a + d); bq.Q.value = q || 1; s.connect(bq); env(bq, t, a, d, v); s.start(t); s.stop(t + a + d + .05); };
     const X = {};
-    X.unlock = () => mk();
+    X.unlock = () => { unmute(); return mk(); };
     X.ctx = () => mk() ? ac : null;
     X.hum = on => { if (!ok()) return; if (on && !humNodes) { const o1 = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(); o1.frequency.value = 120; o2.frequency.value = 240; o1.type = 'sawtooth'; o2.type = 'sine'; const lp = ac.createBiquadFilter(); lp.frequency.value = 400; g.gain.value = .018; o1.connect(lp); o2.connect(lp); lp.connect(g); g.connect(master); o1.start(); o2.start(); humNodes = [o1, o2, g]; } else if (!on && humNodes) { humNodes[2].gain.setTargetAtTime(0, ac.currentTime, .02); const h = humNodes; setTimeout(() => { h[0].stop(); h[1].stop(); }, 300); humNodes = null; } };
     X.thunk = (v) => { if (!ok()) return; const t = ac.currentTime; osc('sine', 90, t, .005, .5, (v || 1) * .7, 40); noise(t, .002, .25, (v || 1) * .3, 'lowpass', 300); };
