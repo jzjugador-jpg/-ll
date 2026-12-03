@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LOCKED IN · julesstudies is live</title>
+<meta name="description" content="Demo jugable: verbos de acción en inglés (A1-A2) dentro de un livestream que sale mal. Un solo archivo, sin servidor.">
+<!--META
+titulo: LOCKED IN
+tema: verbos básicos de acción en inglés (look, turn on, push, take, open, hide, run, call)
+objetivo: Da órdenes en inglés con el imperativo (Push the door!) y las amplía con objeto y because para guiar a alguien en una emergencia.
+nivel: A1-A2
+edad: 19-20
+duracion: 15
+personaje: Jules (streamer)
+serie: ninguna
+mecanicas: livestream diegético, gags literales, escalera de la frase, clips de cámara de seguridad
+tarea_pdf: no
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=Space+Grotesk:wght@500;700&family=Kalam:wght@700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>/*@CSS*/</style>
+<style id="reportCSS">
+.rep{font:14px/1.45 Inter,system-ui,sans-serif;color:#15171c;background:#fff;padding:28px}
+.rep h2,#reportBody h2{font:700 24px "Space Grotesk",Inter,sans-serif;margin:0 0 6px}
+.rep .meta,#reportBody .meta{color:#5b6070;margin:4px 0 16px}
+.vcards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.vc{border-radius:10px;padding:10px 12px;border:1px solid #d9dce4;display:flex;flex-direction:column;gap:2px}
+.vc b{font:700 17px "Space Grotesk",Inter,sans-serif}.vc span{color:#5b6070;font-size:12px}.vc em{font-style:normal;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.vc small{color:#5b6070;font-size:11px}
+.vc.dominado{background:#eafaf0;border-color:#9fe0b7}.vc.dominado em{color:#16803d}
+.vc.en-proceso{background:#fff6e5;border-color:#f5cf86}.vc.en-proceso em{color:#a86200}
+.vc.pendiente{background:#fdecee;border-color:#f2a7b0}.vc.pendiente em{color:#b4232f}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e3e5ea;vertical-align:top}
+th{font-weight:700;color:#5b6070;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+td.g1{color:#16803d;font-weight:700}td.g2{color:#2b6cb0;font-weight:700}td.g3{color:#a86200;font-weight:700}td.g4,td.gskip{color:#b4232f;font-weight:700}
+</style>
+</head>
+<body>
+<div id="stage" class="land">
+  <section id="cam" aria-label="Jules's livestream">
+    <svg id="world" role="img" aria-label="The library, at night" preserveAspectRatio="xMidYMid slice"></svg>
+    <div id="selfie" aria-hidden="true"></div>
+    <div id="strobe"></div>
+    <div id="vign"></div>
+    <div id="grain"></div>
+    <div id="hud">
+      <div class="hl">
+        <div class="row"><span class="live">LIVE</span><span class="eye"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11a4 4 0 110-8 4 4 0 010 8z" fill="currentColor"/></svg><b id="viewers">214</b></span><span id="upt" class="upt">1:12:04</span></div>
+        <div class="title"><span class="av">J</span><div><b>julesstudies</b><span>night study w/ me 📚 day 6</span></div></div>
+      </div>
+      <div class="hr"><span id="clock">02:11</span><span id="signal" data-bars="1"><i></i><i></i><i></i><i></i></span><em id="sigTxt"></em><span id="bat"><span id="batPct">14%</span><span class="bi"><span id="batFill"></span></span></span></div>
+    </div>
+    <div id="notifs" aria-live="polite"></div>
+    <div id="note" aria-live="polite"><div class="paper"></div></div>
+    <div id="call"><div class="cbox"><div class="cav">M</div><div class="cn">Mia</div><div class="cs">calling…</div><div class="cbtn"><span class="end">✕</span></div></div></div>
+    <div id="kinetic" aria-hidden="true"></div>
+    <div id="caption" aria-live="polite"></div>
+    <div id="flash"></div>
+    <div id="tFlash"></div>
+  </section>
+  <aside id="chat" aria-label="Live chat">
+    <header><span>LIVE CHAT</span><span class="vcount"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M16 11a4 4 0 10-4-4 4 4 0 004 4zM8 11a3 3 0 10-3-3 3 3 0 003 3zm0 2c-2.3 0-7 1.2-7 3.5V19h7v-2.5c0-.9.4-2 1.6-2.9A11 11 0 008 13zm8 0c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z" fill="currentColor"/></svg><b id="chatViewers">214</b></span></header>
+    <div id="pinned"></div>
+    <div id="msgs" role="log" aria-live="polite"></div>
+    <div id="choiceHint"></div>
+    <div id="ladder"></div>
+    <form id="composer" autocomplete="off">
+      <span class="modtag">MOD</span>
+      <input id="inp" type="text" placeholder="Message as mod…" aria-label="Message as moderator" maxlength="140" spellcheck="false">
+      <button type="button" id="mic" title="Speak (en-US)" aria-label="Speak"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 15a3 3 0 003-3V6a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.9V21h2v-2.1A7 7 0 0019 12z" fill="currentColor"/></svg></button>
+      <button type="submit" id="send" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 20l18-8L3 4v6l12 2-12 2z" fill="currentColor"/></svg></button>
+    </form>
+    <button id="keysBtn" title="Modo profe (?)" aria-label="Teclas del profe">?</button>
+  </aside>
+
+  <div id="end">
+    <div class="eh"><span class="live off">OFFLINE</span><h2>Stream ended</h2><p>julesstudies · night study w/ me 📚 day 6</p></div>
+    <div class="stats"></div>
+    <h3>Top clips <span>· voted by chat</span></h3>
+    <div class="grid"></div>
+    <div class="eb"><button id="endAgain" class="ghost">Watch again</button><button id="endReport">Informe del profe</button></div>
+  </div>
+
+  <div id="start">
+    <form class="card">
+      <div class="thumb"><span class="live">LIVE</span><span class="vw">214 watching</span><div class="tt"><b>night study w/ me 📚 day 6</b><span>julesstudies · Just Chatting</span></div></div>
+      <p class="invite"><b>julesstudies</b> made you a moderator.</p>
+      <label>Your mod name<input id="sName" maxlength="20" required></label>
+      <div class="r2">
+        <label>Level<select id="sLevel"><option value="A1">A1 · word</option><option value="A2" selected>A2 · word + object</option><option value="B1">B1 · because / so</option></select></label>
+        <label class="ck"><input type="checkbox" id="sVoice" checked> Voices on</label>
+      </div>
+      <button type="submit" class="go">Join stream as mod →</button>
+      <p class="teacher">Profe: <kbd>?</kbd> teclas · <kbd>M</kbd> menú · <kbd>1</kbd>–<kbd>4</kbd> juzgar. Voz: Chrome o Edge.</p>
+    </form>
+  </div>
+
+  <div id="keys" class="modal">
+    <div class="mbox">
+      <h3>Modo profe <small>nivel actual: <b id="tLevel">A2</b></small></h3>
+      <div class="kgrid">
+        <span><kbd>1</kbd> perfecto</span><span><kbd>2</kbd> bien</span><span><kbd>3</kbd> casi</span><span><kbd>4</kbd> otra vez</span>
+        <span><kbd>H</kbd> ayuda (pista → clip → modelo)</span><span><kbd>E</kbd> ¡más larga! (sube un peldaño)</span>
+        <span><kbd>O</kbd> repetir la última línea</span><span><kbd>T</kbd> traducción al español</span>
+        <span><kbd>Espacio</kbd> seguir / saltar espera</span><span><kbd>N</kbd> saltar turno</span>
+        <span><kbd>M</kbd> menú</span><span><kbd>R</kbd> informe</span>
+      </div>
+      <p class="tnow"><b>Turno:</b> <span id="tTurn">—</span><br><b>Modelo para este nivel:</b> <span id="tModel">—</span></p>
+      <p class="tip">Si el alumno lo dice en voz alta, pulsa <kbd>1</kbd> o <kbd>2</kbd> y la frase sale en el chat como suya. En la decisión, <kbd>1</kbd> = primera opción y <kbd>2</kbd> = segunda. Para escribir en el chat, haz clic en la caja. <kbd>Esc</kbd> sale de ella.</p>
+      <button onclick="this.closest('.modal').classList.remove('show')">Cerrar</button>
+    </div>
+  </div>
+
+  <div id="menu" class="modal">
+    <div class="mbox">
+      <h3>Menú del profe</h3>
+      <label>Nombre del alumno (mod)<input id="mName" maxlength="20"></label>
+      <label>Nivel<select id="mLevel"><option>A1</option><option>A2</option><option>B1</option></select></label>
+      <label>Voz de Jules (sistema)<select id="mJv"></select></label>
+      <label>Voz premium<select id="mProv"><option value="web">Web Speech (gratis)</option><option value="openai">OpenAI TTS</option><option value="eleven">ElevenLabs</option></select></label>
+      <label>Clave API (solo en memoria; se borra al cerrar)<input id="mKey" type="password" autocomplete="off" placeholder="sk-…"></label>
+      <div class="cks"><label class="ck"><input type="checkbox" id="mVoice"> Voces</label><label class="ck"><input type="checkbox" id="mSfx"> Sonido</label><label class="ck"><input type="checkbox" id="mSubs"> Subtítulos en español</label><label class="ck"><input type="checkbox" id="mReduced"> Menos movimiento</label></div>
+      <div class="mb"><button id="mSave">Guardar</button><button id="mReport" class="ghost">Informe</button><button id="mRestart" class="ghost">Reiniciar</button></div>
+    </div>
+  </div>
+
+  <div id="report" class="modal">
+    <div class="mbox wide">
+      <div id="reportBody"></div>
+      <div class="mb"><button id="rHTML">Descargar HTML</button><button id="rJSON" class="ghost">Descargar JSON</button><button class="ghost" onclick="window.print()">Imprimir / PDF</button><button id="rClose" class="ghost">Cerrar</button></div>
+    </div>
+  </div>
+</div>
+<script>/*@GSAP*/</script>
+<script>/*@RIG*/</script>
+<script>/*@CLIPS*/</script>
+<script>/*@LESSON*/</script>
+<script>/*@VALIDATE*/</script>
+<script>/*@WORLD*/</script>
+<script>/*@ACTIONS*/</script>
+<script>/*@ENGINE*/</script>
+</body>
+</html>

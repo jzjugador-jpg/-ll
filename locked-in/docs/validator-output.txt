@@ -1,0 +1,50 @@
+VALIDADOR · LOCKED IN · 2026-12-03 06:48
+1. Producción por verbo (≥ 3 en contextos distintos, en cada rama)
+   ✅ [help] look     3× · 3 contextos: T2, T11, T20
+   ✅ [help] turn on  3× · 3 contextos: T1, T10, T15
+   ✅ [help] push     3× · 3 contextos: T3, T6, T14
+   ✅ [help] take     3× · 3 contextos: T5, T8, T17
+   ✅ [help] open     3× · 3 contextos: T7, T18, T23
+   ✅ [help] hide     3× · 3 contextos: T9, T13, T19
+   ✅ [help] run      3× · 3 contextos: T12, T16, T21
+   ✅ [help] call     3× · 3 contextos: T4, T22, T24
+   ✅ [run] look     3× · 3 contextos: T2, T11, T20
+   ✅ [run] turn on  3× · 3 contextos: T1, T10, T15
+   ✅ [run] push     3× · 3 contextos: T3, T6, T14
+   ✅ [run] take     3× · 3 contextos: T5, T8, T17
+   ✅ [run] open     3× · 3 contextos: T7, T18, T23
+   ✅ [run] hide     3× · 3 contextos: T9, T13, T19
+   ✅ [run] run      3× · 3 contextos: T12, T16, T21
+   ✅ [run] call     3× · 3 contextos: T4, T22, T24
+2. Cada turno: fuente en el mundo + clip + ≥ 2 errores con gag
+   ✅ T1   turnon  fuente: sí · clip: turnon · errores: dance→dance, sleep→sleep, run→run
+   ✅ T2   look    fuente: sí · clip: look · errores: run→run, hide→hide, scream→scream
+   ✅ T3   push    fuente: sí · clip: push · errores: pull→pull, kick→kick, open→pull
+   ✅ T4   call    fuente: sí · clip: call · errores: wait→wait, run→run, dance→dance
+   ✅ T5   take    fuente: sí · clip: take · errores: eat→eat, push→push, look→look
+   ✅ T6   push    fuente: sí · clip: push · errores: pull→pull, kick→kick
+   ✅ T7   open    fuente: sí · clip: open · errores: close→close, kick→kick, pull→pull
+   ✅ T8   take    fuente: sí · clip: take · errores: open→open, eat→eat, call→call
+   ✅ T9   hide    fuente: sí · clip: hide · errores: run→run, dance→dance, call→call
+   ✅ T10  turnon  fuente: sí · clip: turnon · errores: \blights?\b→bigLights, look→look, sleep→sleep
+   ✅ T11  look    fuente: sí · clip: look · errores: turnon→turnon, hide→hide, run→run
+   ✅ T12  run     fuente: sí · clip: run · errores: walk→walk, hide→hide, wait→wait
+   ✅ T13  hide    fuente: sí · clip: hide · errores: run→run, call→call, take→take
+   ✅ T14  push    fuente: sí · clip: push · errores: pull→pull, kick→kick
+   ✅ T15  turnon  fuente: sí · clip: turnon · errores: run→run, look→look, sleep→sleep
+   ✅ T16  run     fuente: sí · clip: run · errores: walk→walk, wait→wait
+   ✅ T17  take    fuente: sí · clip: take · errores: push→push, eat→eat, call→call
+   ✅ T18  open    fuente: sí · clip: open · errores: push→push, kick→kick, call→call
+   ✅ T19  hide    fuente: sí · clip: hide · errores: open→open, run→run, dance→dance
+   ✅ T20  look    fuente: sí · clip: look · errores: call→call, open→open, hide→hide
+   ✅ T21  run     fuente: sí · clip: run · errores: walk→walk, hide→hide
+   ✅ T22  call    fuente: sí · clip: call · errores: run→run, open→open, look→look
+   ✅ T23  open    fuente: sí · clip: open · errores: hide→hide, push→push
+   ✅ T24  call    fuente: sí · clip: call · errores: hide→hide, run→run, sleep→sleep
+3. Imperativo en turnos del alumno: 24 ✅ (mínimo 12)
+4. Líneas de diálogo > 12 palabras: 0 ✅ (de 199 líneas)
+5. Turnos sin who/why: 0 ✅ (de 28 turnos: 24 de verbo, 1 decisión, 3 charla)
+6. Escalera de la frase (4 peldaños), modelos A1/A2/B1 y 3 ayudas: ✅
+7. Modelos B1 con because/so: ✅
+
+RESULTADO: ✅ TODO CORRECTO

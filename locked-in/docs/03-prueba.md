@@ -1,0 +1,84 @@
+# 03 · Prueba — LOCKED IN
+
+Fecha: 2026-12-03 · Archivo probado: `dist/locked-in.html` (≈ 314 KB, un solo archivo, sin servidor)
+
+## 1. Validador
+
+Se ejecuta en cada `node build.mjs` (salida completa en [`validator-output.txt`](validator-output.txt)).
+También se puede lanzar desde la consola de la demo: `validateLesson(LESSON)`.
+
+| Regla | Resultado |
+|---|---|
+| Cada verbo producido ≥ 3 veces en contextos distintos (en las dos ramas: *help* y *run*) | ✅ 8/8 verbos en las 2 ramas |
+| Cada turno con fuente en el mundo + clip + ≥ 2 errores con gag literal | ✅ 24/24 turnos de verbo |
+| Imperativo ≥ 12 veces | ✅ 24 |
+| Ninguna línea A1 de más de 12 palabras | ✅ 0 de 199 líneas |
+| Ningún turno sin *who/why* | ✅ 28/28 (24 de verbo, 1 decisión, 3 charla) |
+| Extra: escalera de 4 peldaños, modelos A1/A2/B1 y 3 ayudas por turno | ✅ |
+| Extra: modelos B1 con *because/so* | ✅ |
+
+**RESULTADO: ✅ TODO CORRECTO**
+
+## 2. Partida automática completa (Playwright + Chromium)
+
+`node test/play.mjs <carpeta> [land|port] [help|run] [velocidad]` juega la clase entera.
+Responde con los modelos de cada nivel y mete errores a propósito en T3, T5, T10 y T12 para disparar gags.
+Captura los momentos clave y guarda el informe del profe en JSON.
+
+| Pasada | Turnos | Errores de consola | Nivel final (adaptativo, empezó en A2) |
+|---|---|---|---|
+| 16:9 · rama *help* | 28 | 0 | B1 |
+| 16:9 · rama *run* | 28 | 0 | B1 |
+| Vertical (9:16) · rama *help* | 28 | 0 | B1 |
+
+Duración real a velocidad ×6: 78 s, que equivale a unos 13 min a velocidad normal (más el tiempo que tarde el alumno en responder).
+Informes de ejemplo: [`capturas/land-help-informe.json`](capturas/land-help-informe.json) y [`capturas/port-help-informe.json`](capturas/port-help-informe.json).
+
+## 3. Capturas (16:9 y vertical)
+
+| Momento | 16:9 | Vertical |
+|---|---|---|
+| 0 · Pantalla de inicio (invitación de mod) | ![](capturas/land-00-inicio.jpg) | ![](capturas/port-00-inicio.jpg) |
+| 1 · Gancho: se apagan las luces | ![](capturas/land-01-gancho.jpg) | ![](capturas/port-01-gancho.jpg) |
+| 2 · Gag literal (*pull the door* → tira con todas sus fuerzas) | ![](capturas/land-02-gag-literal.jpg) | ![](capturas/port-02-gag-literal.jpg) |
+| 2b · Gag (luces) | ![](capturas/land-02b-gag-luces.jpg) | ![](capturas/port-02b-gag-luces.jpg) |
+| 3 · Cámaras de seguridad (clips en vivo) | ![](capturas/land-03-camara-seguridad.jpg) | ![](capturas/port-03-camara-seguridad.jpg) |
+| 4 · Persecución (robot SCRUBBY-3000, persiana bajando) | ![](capturas/land-04-persecucion.jpg) | ![](capturas/port-04-persecucion.jpg) |
+| 5 · Decisión moral (*help him / run*) | ![](capturas/land-05-decision.jpg) | ![](capturas/port-05-decision.jpg) |
+| 6 · Final: highlights votados por el chat | ![](capturas/land-06-final-highlights.jpg) | ![](capturas/port-06-final-highlights.jpg) |
+| 7 · Informe del profe | ![](capturas/land-07-informe.jpg) | ![](capturas/port-07-informe.jpg) |
+
+## 4. Checklist de fluidez (escena a escena)
+
+| Escena | Comprobación | |
+|---|---|---|
+| Inicio | La tarjeta de stream muestra la cara de Jules; nombre y nivel editables; teclas del profe ocultas | ✅ |
+| Gancho (≤ 60 s) | Apagón, notificación de linterna, chat reacciona antes de pedir nada | ✅ |
+| T1–T4 (*turn on, look, push*) | La palabra aparece en el mundo (notificación, cartel PUSH) antes de pedirla | ✅ |
+| Gags | *pull, sleep, dance, kick…* → Jules hace literalmente lo pedido, sin ❌ ni pantallas de error | ✅ |
+| Llamada a Mia (*call*) | Pantalla de llamada, sin cobertura, el chat comenta | ✅ |
+| Cámaras (6 clips en vivo) | Zoom al monitor, cada clip en bucle sin salto visible (glitch tapa el reinicio) | ✅ |
+| Taquilla / powerbank (*open, take*) | Puerta abre, batería sube en el HUD | ✅ |
+| Persecución (*hide, run*) | Robot con sirena, cámara sigue a Jules, persiana con cuenta atrás | ✅ |
+| Archivo (*look*, Ravi) | Jules y Ravi visibles (estantería delantera baja), luz sobre Ravi | ✅ |
+| Decisión | Dos chips (1/2), el profe puede decidir con teclas; las dos ramas terminan | ✅ |
+| Charla final C1–C3 | Preguntas abiertas; se acepta cualquier respuesta con un verbo | ✅ |
+| Final | Highlights, estadísticas, botones visibles en 16:9 y vertical | ✅ |
+| Informe | Tarjetas por verbo (dominado / en proceso / pendiente), tabla del log, exportar HTML/JSON/PDF | ✅ |
+| Adaptativo | Sube de nivel tras 3 aciertos seguidos y baja tras 2 fallos (A2 → B1 en la prueba) | ✅ |
+| Modo profe | 1/2/3/4 · H · E · O · T · Espacio · N · M · R, todas operativas; panel oculto por defecto | ✅ |
+| Accesibilidad | Subtítulos siempre; subtítulos en español opcionales; «menos movimiento» (o el ajuste del sistema) quita temblores de cámara, whips, estrobo y animación del grano | ✅ |
+| Vertical | Chat bajo el vídeo, captions encima, nada recortado | ✅ |
+| Sin conexión | Funciona offline; sin Google Fonts usa fuentes del sistema | ✅ |
+| Voz (TTS / reconocimiento) | Web Speech en Chrome/Edge. No se puede probar en Chromium headless: no hay voces ni micrófono | ⚠️ manual |
+
+## 5. Clips
+
+8 composiciones HyperFrames en `clips/*.html` (galería: `clips/index.html`).
+Renderizadas a MP4 720p de 9 s (3 bucles) en `clips/mp4/`, unos 0,7 MB cada una.
+En el juego se usan las mismas composiciones en vivo, así que no hacen falta los MP4 para jugar.
+
+## 6. Pendiente de prueba humana
+
+- Voz real del alumno en clase (ruido de fondo, acento). El reconocimiento solo **sugiere**: el profe confirma con 1–4.
+- Elegir la voz de Jules en el menú (M) según las voces que tenga el ordenador.
