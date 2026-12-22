@@ -1,0 +1,23 @@
+const t = require('node:test'), a = require('node:assert/strict'), html = require('node:fs').readFileSync(__dirname + '/index.html', 'utf8');
+// Lee la lógica directamente del HTML, así se prueba el mismo código que se usa.
+const trozo = id => { const m = { exports: {} }; new Function('module', html.split(`<script id="${id}">`)[1].split('</script>')[0])(m); return m.exports; };
+const L = trozo('logica'), D = trozo('datos');
+const cab = 'Nro Factura;Fecha/Hora;Cédula Cliente;Nombre Cliente;Código SKU;Cantidad;Precio Unitario;Total;Método Pago\n', sk = new Set(['A', 'B']);
+t('números venezolanos y gringos', () => { a.equal(L.numero('1.234,56'), 1234.56); a.equal(L.numero('1,234.56'), 1234.56); a.equal(L.numero('Bs 12,5'), 12.5); a.ok(Number.isNaN(L.numero('#¡REF!'))); a.ok(Number.isNaN(L.numero(''))); });
+t('margen', () => { a.equal(L.margen(2, 1), .5); a.equal(L.margen(0, 1), 0); });
+t('precio sugerido llega a la meta', () => { a.equal(L.precioSugerido(3, .4), 5); for (const c of [.37, 1.1, 1.35, 13]) a.ok(L.margen(L.precioSugerido(c, .4), c) >= .4 - 1e-9); });
+t('costo sube en cascada por sub-recetas', () => { const i = structuredClone(D.insumos), x = L.costoReceta('racionchoc', D.recetas, i, 400); i.harina.precio *= 2; const y = L.costoReceta('racionchoc', D.recetas, i, 400); a.ok(Math.abs((y - x) - L.costoInsumo(D.insumos.harina, 400) * .45 / 10) < 1e-9); });
+t('insumo en Bs se abarata en USD si sube la tasa', () => a.equal(L.costoInsumo({ precio: 800, moneda: 'Bs', contenido: 1, rinde: 1 }, 400), 2));
+t('receta circular avisa, no se cuelga', () => a.throws(() => L.costoReceta('x', { x: { salen: 1, lleva: [['y', 1]] }, y: { salen: 1, lleva: [['x', 1]] } }, {}, 1), /circular/));
+t('tasa: caída, absurda y normal', () => { a.equal(L.elegirTasa(null, 400).tasa, 400); a.equal(L.elegirTasa(NaN, 400).tasa, 400); a.equal(L.elegirTasa(4000, 400).tasa, 400); a.equal(L.elegirTasa(4000, 400).estado, 'revisar'); a.equal(L.elegirTasa(404, 400).tasa, 404); });
+t('repetir archivo no duplica', () => { const x = cab + '1;;;;A;2;1,50;3,00;\n1;;;;B;1;2;2;'; const r = L.importarVentas(x, sk, new Set()); a.equal(r.nuevas.length, 1); a.equal(r.nuevas[0].items.length, 2); const s = L.importarVentas(x, sk, new Set(['1'])); a.equal(s.nuevas.length, 0); a.equal(s.repetidas, 1); });
+t('factura con una fila mala se aparta completa', () => { const r = L.importarVentas(cab + '1;;;;A;1;1;1;\n1;;;;Z;1;1;1;\n2;;;;A;1;1;9;\n3;;;;A;1;1;1;', sk, new Set()); a.deepEqual(r.nuevas.map(f => f.id), ['3']); a.equal(r.apartadas.length, 2); });
+t('archivo equivocado da error claro', () => a.match(L.importarVentas('hola;mundo\n1;2', sk, new Set()).error, /faltan columnas/));
+t('CSV con comillas y separador dentro', () => a.deepEqual(L.leerCSV('a,b\n"x, ""y""",2'), [['a', 'b'], ['x, "y"', '2']]));
+t('cierre bimoneda', () => { const c = L.cierre({ usd: 5000, pmovil: 1000 }, { usd: 49, pmovil: 4040 }, 400); a.equal(c.filas.find(f => f.k === 'usd').dif, -100); a.equal(c.filas.find(f => f.k === 'pmovil').dif, 4000); a.equal(c.difUsd, -90); });
+t('cierre exacto da cero', () => a.equal(L.cierre({ usd: 1010, bs: 333 }, { usd: 10.10, bs: 1332 }, 400).difUsd, 0));
+t('pronóstico', () => { a.equal(L.pronostico([10, 10, 10, 10], 0).hacer, 11); a.equal(L.pronostico([10, 10, 10, 10], 20).hacer, 0); a.equal(L.pronostico([], 0).hacer, 0); });
+t('merma', () => a.deepEqual(L.merma(50, 46, 1.25), { unidades: 4, usd: 500 }));
+t('cédulas', () => { a.equal(L.cedula('V-12.345.678'), '12345678'); a.equal(L.cedula('Cliente Contado'), null); a.equal(L.cedula('J-00000000-0'), null); });
+t('sincronizar dos veces guarda una', () => { const o = [{ id: 'a' }, { id: 'b' }], r = L.sincronizar(o, []); a.equal(r.nuevas, 2); a.equal(L.sincronizar(o, r.recibidas).nuevas, 0); });
+t('archivo de muestra entra; el dañado aparta 2', () => { const s = new Set(D.productos.map(p => p.id)), h = new Date(2026, 11, 22); a.equal(L.importarVentas(D.archivoCristy(h, 1), s, new Set()).nuevas.length, 14); const r = L.importarVentas(D.archivoCristy(h, 1, true), s, new Set()); a.equal(r.nuevas.length, 12); a.equal(r.apartadas.length, 2); });
