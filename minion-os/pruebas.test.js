@@ -1,7 +1,4 @@
-const t = require('node:test'), a = require('node:assert/strict'), html = require('node:fs').readFileSync(__dirname + '/index.html', 'utf8');
-// Lee la lógica directamente del HTML, así se prueba el mismo código que se usa.
-const trozo = id => { const m = { exports: {} }; new Function('module', html.split(`<script id="${id}">`)[1].split('</script>')[0])(m); return m.exports; };
-const L = trozo('logica'), D = trozo('datos');
+const t = require('node:test'), a = require('node:assert/strict'), L = require('./src/logica.js'), D = require('./src/datos.js');
 const cab = 'Nro Factura;Fecha/Hora;Cédula Cliente;Nombre Cliente;Código SKU;Cantidad;Precio Unitario;Total;Método Pago\n', sk = new Set(['A', 'B']);
 t('números venezolanos y gringos', () => { a.equal(L.numero('1.234,56'), 1234.56); a.equal(L.numero('1,234.56'), 1234.56); a.equal(L.numero('Bs 12,5'), 12.5); a.ok(Number.isNaN(L.numero('#¡REF!'))); a.ok(Number.isNaN(L.numero(''))); });
 t('margen', () => { a.equal(L.margen(2, 1), .5); a.equal(L.margen(0, 1), 0); });
@@ -21,3 +18,19 @@ t('merma', () => a.deepEqual(L.merma(50, 46, 1.25), { unidades: 4, usd: 500 }));
 t('cédulas', () => { a.equal(L.cedula('V-12.345.678'), '12345678'); a.equal(L.cedula('Cliente Contado'), null); a.equal(L.cedula('J-00000000-0'), null); });
 t('sincronizar dos veces guarda una', () => { const o = [{ id: 'a' }, { id: 'b' }], r = L.sincronizar(o, []); a.equal(r.nuevas, 2); a.equal(L.sincronizar(o, r.recibidas).nuevas, 0); });
 t('archivo de muestra entra; el dañado aparta 2', () => { const s = new Set(D.productos.map(p => p.id)), h = new Date(2026, 11, 22); a.equal(L.importarVentas(D.archivoCristy(h, 1), s, new Set()).nuevas.length, 14); const r = L.importarVentas(D.archivoCristy(h, 1, true), s, new Set()); a.equal(r.nuevas.length, 12); a.equal(r.apartadas.length, 2); });
+
+// ---------- Lectura de archivos ----------
+const lee = (t, op) => { const f = L.leerCSV(t), h = L.hallarCabecera(f), m = L.emparejar(f[h.fila]); return { m, ...L.leerVentas(f, h.fila + 1, m, op) }; };
+t('empareja columnas con otros nombres', () => { const m = L.emparejar(['Ticket', 'Fecha Emisión', 'Nombre Cliente', 'Descripción', 'Cant.', 'Precio Venta', 'Importe', 'Forma de Pago']); a.deepEqual(m, { fecha: 1, factura: 0, producto: 3, cant: 4, precio: 5, total: 6, metodo: 7, cliente: 2 }); });
+t('no confunde código de cliente con producto', () => a.equal(L.emparejar(['Código Cliente', 'Producto', 'Cantidad']).sku, undefined));
+t('reconoce los dos tipos de archivo', () => { a.equal(L.tipoArchivo(L.emparejar(['Categoría', 'Código', 'Nombre', 'Unidad', 'Costo', 'Existencia', 'Precio Máximo', '% Utilidad', 'Moneda'])), 'productos'); a.equal(L.tipoArchivo(L.emparejar(['Fecha', 'Producto', 'Cantidad', 'Total'])), 'ventas'); });
+t('fechas: día primero, ISO, Excel y mes primero', () => { a.deepEqual(L.leerFecha('05/12/2026 3:20 p. m.'), { d: '2026-12-05', h: 15 }); a.deepEqual(L.leerFecha('2026-12-05T08:10'), { d: '2026-12-05', h: 8 }); a.equal(L.leerFecha(46361.5).d, '2026-12-05'); a.equal(L.leerFecha(46361.5).h, 12); a.equal(L.leerFecha('31/02/2026'), null); a.equal(lee('Fecha;Producto;Cantidad;Total\n12/25/2026;X;1;1\n12/05/2026;X;1;1').filas[1].d, '2026-12-05'); });
+t('miles en bolívares y conversión a USD', () => { const r = lee('Fecha;Producto;Cantidad;Precio;Total\n01/12/2026;Pan;2;1.500;3.000', { bs: true, tasa: 300 }); a.equal(r.filas[0].t, 1000); a.equal(r.avisos.total, 0); });
+t('la columna moneda manda sobre la opción general', () => a.equal(lee('Producto;Cantidad;Total;Moneda\nPan;1;5;USD', { bs: true, tasa: 300 }).filas[0].t, 500));
+t('factura escrita solo en la primera fila', () => { const r = lee('Factura;Fecha;Producto;Cantidad;Total\nA1;01/12/2026;Pan;1;1\n;;Café;1;2'); a.equal(r.filas[1].f, 'A1'); a.equal(L.analizar(r.filas, {}).tickets, 1); });
+t('total con impuesto se respeta y se avisa', () => { const r = lee('Fecha;Producto;Cantidad;Precio;Total\n01/12/2026;Pan;1;10;11,60'); a.equal(r.filas[0].t, 1160); a.equal(r.avisos.total, 1); });
+t('devoluciones restan y la fila Total no se cuenta', () => { const r = lee('Fecha;Producto;Cantidad;Total\n01/12/2026;Pan;3;9\n01/12/2026;Pan;-1;-3\n;Total;2;6'); a.equal(L.analizar(r.filas, {}).total, 600); a.equal(r.filas.length, 2); });
+t('métodos de pago', () => a.deepEqual(['Pago Móvil', 'TDD Punto', 'Efectivo Bs', 'Efectivo $', 'Zelle', 'Efectivo', ''].map(L.metodoPago), ['pmovil', 'punto', 'bs', 'usd', 'zelle', 'otro', 'otro']));
+t('listado se une por código o nombre', () => { const r = L.unirProductos({ A: { sku: 'A', nombre: 'Café', precio: 2 }, B: { sku: 'B', nombre: 'Pan', precio: 1 } }, [{ sku: 'A', nombre: 'x', costo: 1 }, { sku: '99', nombre: 'PAN', costo: .5 }]); a.equal(r.unidos, 2); a.equal(r.productos.B.costo, .5); });
+t('ganancia solo cuenta lo que tiene costo', () => { const r = L.analizar([{ f: '1', d: '2026-12-01', h: 9, s: 'A', q: 2, t: 400, m: 'usd' }, { f: '1', d: '2026-12-01', h: 9, s: 'B', q: 1, t: 100, m: 'usd' }], { A: { costo: 1 }, B: {} }); a.equal(r.gana, 200); a.equal(r.cobertura, .8); a.equal(r.tickets, 1); });
+t('archivo de ejemplo: aparta exactamente los 3 errores y cuadra con lo generado', () => { const hoy = new Date(2026, 11, 22), r = lee(D.ventasEjemplo(hoy)); a.equal(r.malas.length, 3); a.equal(r.avisos.total, 0); const g = D.historia(hoy).filter(x => x.atras >= 3 && x.atras <= 45), lineas = g.reduce((s, x) => s + x.items.length, 0); a.equal(r.filas.length + 3, lineas); });
