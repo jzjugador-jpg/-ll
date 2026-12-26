@@ -37,3 +37,4 @@
 @media print{.ev,.asoma{display:none!important}}
 .quien{pointer-events:none}.quien .fig{height:min(38vh,310px)}.jefe .fig{height:min(50vh,430px)}.fila{position:relative;z-index:1}
 @media(max-width:900px){.ring,.labo{grid-template-columns:minmax(0,1fr)}.jefe .fig{height:34vh}}@media(max-width:600px){.jefe,.jefe .fig{height:24vh}.tubo{width:26vh}}
+@media(min-width:901px){.jefe,.jefe .fig{height:min(46vh,430px)}}
