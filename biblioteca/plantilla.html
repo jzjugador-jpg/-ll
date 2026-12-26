@@ -5,78 +5,83 @@
 <link rel="icon" href="assets/img/curi-hola.webp">
 <link rel="stylesheet" href="assets/base.css">
 <style>
-body{background:var(--cielo2);min-height:100vh}
+body{min-height:100vh;color:var(--tinta);background:linear-gradient(#BFE6FA,#E6F5FD 46%,#FFF6E6) fixed;overflow-x:hidden}
 a{color:inherit}
-.top{display:flex;align-items:center;gap:22px;padding:14px max(24px,calc(50vw - 610px));background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 5px 16px -12px rgba(20,40,90,.5)}
-.logo{display:flex;align-items:center;gap:10px;font:600 21px/1.05 Fredoka;text-decoration:none}.logo img{height:46px}
-.niv{display:flex;gap:5px;margin-left:auto}.niv a{font:600 17px Fredoka;text-decoration:none;padding:8px 12px;border-radius:12px}.niv a:hover{background:#EDF3F9}.niv a[aria-current]{background:var(--c);color:var(--tinta)}
-.busca{position:relative;width:250px}.busca input{width:100%;font:700 17px Nunito;color:var(--tinta);border:0;border-radius:14px;padding:11px 16px;background:#EDF3F9}
-.busca input::placeholder{color:#5B688F;opacity:1}
-main{max-width:1220px;margin:0 auto;padding:40px 24px 70px}
-h1{font-size:clamp(38px,5.2vw,64px);letter-spacing:-.015em}
-.ent{font-size:20px;color:var(--suave);margin:10px 0 28px;max-width:58ch}
-.nivs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.nivel{--c:#fff;display:flex;flex-direction:column;text-decoration:none;padding:20px 24px 28px;min-height:318px;border-radius:30px;transition:transform .16s}
-.nivel .ims{display:flex;height:122px;margin:0 -6px 10px}.nivel .ims img{height:122px;margin-right:-20px;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
-.nivel:hover .ims img:nth-child(1){transform:rotate(-6deg) translateY(-5px)}.nivel:hover .ims img:nth-child(2){transform:translateY(-12px)}.nivel:hover .ims img:nth-child(3){transform:rotate(6deg) translateY(-5px)}
-.nivel b{font:600 46px/1 Fredoka}.nivel h2{font-size:25px;margin:2px 0 4px}.nivel p{font-weight:600;line-height:1.4;margin-bottom:12px}.nivel small{margin-top:auto;font:700 16px Nunito}
-.otros{display:flex;gap:16px;flex-wrap:wrap;margin-top:34px;align-items:center;font-weight:700}
-.otros a{text-underline-offset:4px}
-.mig{font-weight:700;margin-bottom:14px;color:var(--suave)}.mig a{text-underline-offset:4px}
-.cabn{display:flex;align-items:center;gap:26px;border-radius:32px;padding:26px 34px 32px;margin-bottom:26px}.cabn b{font:600 clamp(56px,8vw,96px)/1 Fredoka}.cabn p{font-size:20px;font-weight:600;max-width:52ch}
-.unis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.uni{text-decoration:none;padding:16px 22px 26px;display:flex;flex-direction:column;border-radius:28px;transition:transform .16s}
-.uni>img{height:132px;width:132px;object-fit:contain}.uni h3{font-size:25px;margin:6px 0 8px}
-.uni dl,.datos{margin:0 0 14px;font-size:17px;line-height:1.4}.uni dt{font-weight:800;float:left;margin-right:6px}.uni dd{margin:0 0 5px}
-.pas{margin-top:auto;display:flex;align-items:center;gap:7px;font-weight:800;font-size:16px}.pas i{width:26px;height:12px;border-radius:7px;background:#D6E0EC}.pas i.s{background:var(--ok)}.pas span{margin-left:6px}
-.cierre{display:flex;gap:20px;align-items:center;margin-top:22px;padding:20px 26px 26px;border-radius:28px;font-weight:600}.cierre img{height:88px}.cierre h3{font-size:22px}
-.hero{display:grid;grid-template-columns:250px minmax(0,1fr);gap:34px;align-items:center;margin-bottom:26px}.hero>img{width:250px}
-.datos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:20px 0 0}.datos dt{font-weight:800}.datos dd{margin:2px 0 0}
-.pasos{display:grid;gap:16px;list-style:none;padding:0;margin:0;counter-reset:p}
-.paso{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 24px 25px;border-radius:26px}
-.paso .num{font:600 27px/58px Fredoka;text-align:center;border-radius:19px;height:58px;background:var(--n)}
-.paso h3{font-size:24px}.paso p{color:var(--suave);font-weight:600;line-height:1.4;max-width:66ch}.paso p.m{color:var(--tinta);font-size:16px;font-weight:800;margin-top:4px}
-.paso.no{background:transparent;box-shadow:inset 0 0 0 3px #C6D5E4}.paso.no .num{background:#D9E5EF}.paso.no h3{color:var(--suave)}
-.acc{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.b{--c:#fff;display:inline-block;font:600 19px Fredoka;text-decoration:none;padding:11px 20px 16px;border-radius:17px;white-space:nowrap;transition:transform .14s}.b.p{--c:#1B2547;color:#fff;box-shadow:inset 0 3px 1px rgba(255,255,255,.25),inset 0 -6px 0 rgba(0,0,0,.35),0 10px 16px -10px rgba(20,40,90,.6)}
-.b.s{--c:#EDF3F9}.pr{font-weight:800;color:var(--suave)}
-h2.sec{font-size:28px;margin:38px 0 14px}
-.nav{display:flex;justify-content:space-between;gap:16px;margin-top:34px;font-weight:800;flex-wrap:wrap}.nav a{text-underline-offset:4px}
-footer{padding:26px 24px 40px;text-align:center;color:var(--suave);font-weight:600}
-@media(max-width:940px){.top{flex-wrap:wrap;gap:10px 14px;padding:10px 16px}.niv{order:3;width:100%;margin:0;overflow-x:auto}.busca{flex:1;width:auto;min-width:150px}.nivs,.unis{grid-template-columns:repeat(2,minmax(0,1fr))}.paso{grid-template-columns:48px minmax(0,1fr)}.paso .num{height:48px;line-height:48px}.acc{grid-column:1/-1;justify-content:flex-start}.datos{grid-template-columns:1fr;gap:12px}main{padding:26px 16px 50px}}
-@media(max-width:620px){.nivs,.unis{grid-template-columns:1fr}.nivel{min-height:0}.hero{grid-template-columns:1fr;gap:8px}.hero>img{width:150px}.cabn{flex-direction:column;align-items:flex-start;gap:8px;padding:20px 22px 26px}.logo span{font-size:17px}.logo img{height:36px}}
+.cielo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.cielo i{position:absolute;width:340px;height:90px;border-radius:99px;background:#fff;opacity:.55;filter:blur(3px);animation:nube 90s linear infinite}.cielo i:before{content:"";position:absolute;left:70px;top:-54px;width:150px;height:130px;border-radius:50%;background:#fff}.cielo i:nth-child(2){top:46%;scale:.6;animation-duration:130s;animation-delay:-60s}.cielo i:nth-child(3){top:74%;scale:.8;animation-duration:110s;animation-delay:-25s}.cielo i:nth-child(1){top:14%;animation-delay:-40s}@keyframes nube{from{transform:translateX(-30vw)}to{transform:translateX(125vw)}}
+.top{display:flex;align-items:center;gap:20px;padding:10px 22px;margin:14px auto 0;width:min(1240px,calc(100% - 28px));background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-radius:99px;position:sticky;top:12px;z-index:5;box-shadow:0 14px 34px -22px rgba(20,50,110,.55)}
+.logo{display:flex;align-items:center;gap:10px;font:600 20px/1.05 Fredoka;text-decoration:none}.logo img{height:44px;transition:transform .4s cubic-bezier(.3,1.8,.5,1)}.logo:hover img{transform:rotate(-12deg) scale(1.1)}
+.niv{display:flex;gap:2px;margin-left:auto;position:relative}.niv a{position:relative;font:600 17px Fredoka;text-decoration:none;padding:8px 14px;border-radius:99px;z-index:1}.niv .bola{position:absolute;top:0;bottom:0;left:0;border-radius:99px;transition:transform .45s cubic-bezier(.3,1.3,.5,1),width .45s cubic-bezier(.3,1.3,.5,1),background .4s}
+.busca input{width:230px;font:700 17px Nunito;color:var(--tinta);border:0;border-radius:99px;padding:11px 20px;background:#EAF1F8}.busca input::placeholder{color:#56638B;opacity:1}
+main{max-width:1240px;margin:0 auto;padding:22px 24px 60px}
+h1{font-size:clamp(34px,4.2vw,56px);letter-spacing:-.015em}.ent{font-size:20px;font-weight:600;color:var(--suave);margin:8px 0 0;max-width:60ch}
+/* inicio: seis islas */
+.islas{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 26px;margin-top:8px}.islas svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}.islas path{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-dasharray:1 24}
+.isla{position:relative;text-decoration:none;text-align:center;display:block;padding-bottom:10px}.isla:nth-of-type(3n+2){margin-top:34px;margin-bottom:-34px}
+.isla img{width:min(100%,370px,38vh);min-width:min(100%,250px);display:block;margin:0 auto -22px;animation:flota 5s ease-in-out infinite;filter:drop-shadow(0 26px 18px rgba(40,80,140,.18))}.isla:nth-of-type(even) img{animation-delay:-2.4s}@keyframes flota{50%{translate:0 -13px}}
+.isla img{transition:scale .5s cubic-bezier(.3,1.6,.5,1)}.isla:hover img,.isla:focus-visible img{scale:1.09}
+.isla b{display:inline-block;font:700 21px Fredoka;background:var(--c);border-radius:99px;padding:3px 18px 4px}.isla h2{font-size:27px;margin:5px 0 2px}.isla p{font-weight:600;line-height:1.35;max-width:30ch;margin:0 auto;color:var(--suave)}.isla small{font-weight:800;font-size:15px}
+.otros{display:flex;gap:18px;flex-wrap:wrap;margin-top:56px;justify-content:center;font-weight:700}.otros a{text-underline-offset:4px}
+/* nivel: el camino de seis unidades y, debajo, las clases de la elegida */
+.cabn{display:grid;grid-template-columns:260px minmax(0,1fr);gap:26px;align-items:center;margin:-14px 0 6px}.cabn img{width:260px;animation:flota 5s ease-in-out infinite}.cabn h1 span{background:var(--c);border-radius:99px;padding:0 .4em .04em;margin-right:.25em;font-size:.8em}
+.camino{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:8px 0 26px}[data-nivel] .camino:before{content:"";position:absolute;left:8%;right:8%;top:68px;border-top:9px dotted #fff}
+.parada{position:relative;background:none;border:0;padding:0 2px;cursor:pointer;font:600 18px/1.2 Fredoka;color:var(--tinta);display:grid;justify-items:center;align-content:start;gap:8px;text-align:center}
+.parada i{display:grid;place-items:center;width:118px;height:118px;border-radius:50%;background:#fff;box-shadow:0 16px 26px -18px rgba(20,50,110,.6);transition:transform .45s cubic-bezier(.3,1.7,.5,1),background .3s}.parada img{width:82px;height:82px;object-fit:contain;transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.parada:hover i{transform:translateY(-6px)}.parada[aria-selected=true] i{background:var(--c);transform:scale(1.13)}.parada[aria-selected=true] img{transform:scale(1.1) rotate(-5deg)}.parada small{font:700 14px Nunito;color:var(--suave)}
+.ficha{background:rgba(255,255,255,.93);border-radius:40px;padding:30px 36px 34px;box-shadow:0 34px 60px -44px rgba(20,50,110,.7);position:relative}
+.ficha>h2{font-size:clamp(28px,3.2vw,42px)}.meta{font-weight:600;color:var(--suave);font-size:18px;margin:6px 0 4px;max-width:80ch}.meta b{color:var(--tinta)}
+.pasos{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.paso{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 18px;border-radius:26px;background:#F2F7FC;transition:background .25s,transform .35s cubic-bezier(.3,1.5,.5,1)}.paso:not(.no):hover{background:#E6F0FB;transform:translateX(6px)}
+.num{font:600 25px/54px Fredoka;text-align:center;border-radius:50%;height:54px;background:var(--n)}.paso h3{font-size:23px}.paso p{color:var(--suave);font-weight:600;line-height:1.35;max-width:64ch;margin:2px 0 0}.paso .m{font-size:15px;font-weight:800}
+.paso.no{background:none;padding-block:4px}.paso.no .num{background:#DCE7F1;height:40px;width:40px;line-height:40px;font-size:19px;justify-self:center}.paso.no h3{color:var(--suave);font-size:20px}.pr{font-weight:800;color:var(--suave);font-size:16px}
+.acc{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}.b{font:600 19px Fredoka;text-decoration:none;padding:11px 22px 12px;border-radius:99px;white-space:nowrap;background:#fff;transition:transform .35s cubic-bezier(.3,1.8,.5,1),box-shadow .3s;box-shadow:0 8px 16px -12px rgba(20,50,110,.6)}.b.p{background:#1B2547;color:#fff}.b:hover{transform:translateY(-3px) scale(1.04)}.b:active{transform:scale(.96)}
+.gala{display:flex;gap:18px;align-items:center;margin-top:18px;text-decoration:none;padding:12px 22px;border-radius:26px;background:color-mix(in srgb,var(--c) 32%,#fff);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}.gala:hover{transform:translateY(-4px)}.gala img{height:78px}.gala h3{font-size:22px}.gala p{margin:0;font-weight:600}
+h2.sec{font-size:25px;margin:30px 0 0}.nav{display:flex;justify-content:space-between;gap:16px;margin-top:26px;font-weight:800;flex-wrap:wrap}.nav a{text-underline-offset:4px}
+footer{padding:10px 24px 36px;text-align:center;color:var(--suave);font-weight:600}
+.sube>*{animation:sube .6s cubic-bezier(.2,1.1,.3,1) backwards}.sube>*:nth-child(2){animation-delay:.05s}.sube>*:nth-child(3){animation-delay:.1s}.sube>*:nth-child(4){animation-delay:.15s}.sube>*:nth-child(5){animation-delay:.2s}.sube>*:nth-child(n+6){animation-delay:.25s}@keyframes sube{from{opacity:0;transform:translateY(24px)}}
+::view-transition-old(root){animation:.18s ease-out both va}::view-transition-new(root){animation:.34s ease-out both ve}@keyframes va{to{opacity:0}}@keyframes ve{from{opacity:0}}
+@media(max-width:940px){.top{flex-wrap:wrap;border-radius:28px;gap:8px 14px}.niv{order:3;width:100%;margin:0;overflow-x:auto}.busca{flex:1}.busca input{width:100%}.islas{grid-template-columns:repeat(2,minmax(0,1fr))}.islas svg{display:none}.isla:nth-of-type(3n+2){margin-block:0}.camino{display:flex;overflow-x:auto;gap:16px;margin:0 -24px;padding:14px 24px 22px}[data-nivel] .camino:before{display:none}.parada{flex:0 0 128px}.paso{grid-template-columns:48px minmax(0,1fr)}.acc{grid-column:1/-1;justify-content:flex-start}.ficha{padding:22px 18px 26px;border-radius:30px}.otros{margin-top:30px}}
+@media(max-width:620px){.cabn{grid-template-columns:minmax(0,1fr);gap:0}.cabn img{width:190px}main{padding:20px 14px 40px}.camino{margin:0 -14px;padding-inline:14px}.isla p{display:none}.isla h2{font-size:20px}.logo span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
+<div class="cielo" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="top"><a class="logo" href="#/"><img src="assets/img/curi-hola.webp" alt=""><span>Biblioteca<br>de español</span></a><nav class="niv" id="nv" aria-label="Niveles"></nav><div class="busca"><input id="q" type="search" placeholder="Busca: me duele, ropa…" aria-label="Buscar tema, gramática o vocabulario"></div></header>
 <main id="m"></main>
-<footer>Clases interactivas de español, gratis para cualquier profe.</footer>
+<footer>Clases interactivas de español, gratis para cualquier profe. Voces generadas por ordenador con Supertonic 3.</footer>
 <script>
 const D=/*DATOS*/;
 const $=s=>document.querySelector(s),I=n=>`<img src="assets/img/${n}.webp" alt="" loading="lazy">`;
 const lis=c=>!!c.archivo,U=D.niveles.flatMap(n=>n.unidades.map(u=>Object.assign(u,{n})));
 const cta=a=>a.filter(lis).length;
 const nt=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const isl=id=>`assets/img/isla-${id.toLowerCase().replace('.','')}.webp`;
 function fila(c,k,col){
  const h=c.archivo;
- return `<li class="paso barro ${h?'':'no'}" style="--n:${col}"><div class="num">${k}</div><div><h3>${c.titulo}</h3>${h?`<p>${c.objetivo||''}</p><p class="m">${[c.edad&&(/^\d/.test(c.edad)?c.edad+' años':c.edad),c.duracion&&c.duracion+' min',c.nivel].filter(Boolean).join(' · ')}</p>`:''}</div><div class="acc">${!h?'<span class="pr">En preparación</span>':c.modos?`<a class="b barro p" href="${h}?modo=peque">Abrir Peque</a><a class="b barro p" href="${h}?modo=teen">Abrir Teen</a>`:`<a class="b barro p" href="${h}">Abrir clase</a>`}${c.pdf?`<a class="b barro s" href="${c.pdf}">Tarea PDF</a>`:''}${c.guia?`<a class="b barro s" href="${c.guia}">Guía</a>`:''}</div></li>`}
+ return `<li class="paso ${h?'':'no'}" style="--n:${col}"><div class="num">${k}</div><div><h3>${c.titulo}</h3>${h?`<p>${c.objetivo||''}</p><p class="m">${[c.edad&&(/^\d/.test(c.edad)?c.edad+' años':c.edad),c.duracion&&c.duracion+' min'].filter(Boolean).join(' · ')}</p>`:''}</div><div class="acc">${!h?'<span class="pr">En preparación</span>':c.modos?`<a class="b p" href="${h}?modo=peque">Peque</a><a class="b p" href="${h}?modo=teen">Teen</a>`:`<a class="b p" href="${h}">Abrir</a>`}${c.pdf?`<a class="b" href="${c.pdf}">Tarea PDF</a>`:''}${c.guia?`<a class="b" href="${c.guia}">Guía</a>`:''}</div></li>`}
 function inicio(){
- return `<h1>¿Qué nivel tiene tu alumno?</h1><p class="ent">Elige el nivel y verás sus unidades en orden. Dentro de cada una están las clases, listas para compartir en pantalla.</p>
- <div class="nivs">${D.niveles.map(n=>{const c=n.unidades.flatMap(u=>u.clases);return `<a class="nivel barro" style="--c:${n.color}" href="#/n/${n.id}"><div class="ims">${[0,2,4].map(i=>I(n.unidades[i].icono)).join('')}</div><b>${n.id}</b><h2>${n.nombre}</h2><p>${n.puede}</p><small>${cta(c)} de ${c.length} clases listas</small></a>`}).join('')}</div>
+ return `<h1>¿Qué nivel tiene tu alumno?</h1><p class="ent">Elige una isla. Dentro está el viaje entero, unidad por unidad.</p>
+ <div class="islas"><svg viewBox="0 0 1200 760" preserveAspectRatio="none" aria-hidden="true"><path d="M200 190 C400 120 420 300 600 250 S820 130 1000 190 C1200 270 1120 400 760 440 S150 440 200 560 C380 500 420 660 600 620 S820 500 1000 560"/></svg>${D.niveles.map(n=>{const c=n.unidades.flatMap(u=>u.clases);return `<a class="isla" style="--c:${n.color}" href="#/n/${n.id}"><img src="${isl(n.id)}" alt=""><b>${n.id}</b><h2>${n.nombre}</h2><p>${n.puede}</p><small>${cta(c)} de ${c.length} clases listas</small></a>`}).join('')}</div>
  <div class="otros"><span>¿Das clase a otros alumnos?</span>${D.aparte.map((a,i)=>`<a href="#/a/${i}">${a.titulo}</a>`).join('')}</div>`}
-const tarj=(u,k)=>`<a class="uni barro" href="#/u/${u.id}">${I(u.icono)}<h3>${k?k+'. ':''}${u.titulo}</h3><dl><dt>Gramática:</dt><dd>${u.gramatica}</dd><dt>Vocabulario:</dt><dd>${u.vocabulario}</dd></dl><div class="pas">${u.clases.map(c=>`<i class="${lis(c)?'s':''}"></i>`).join('')}<span>${cta(u.clases)?cta(u.clases)+' de 4 listas':'En preparación'}</span></div></a>`;
-function nivel(id){const n=D.niveles.find(n=>n.id===id);if(!n)return inicio();
- return `<div class="cabn barro" style="--c:${n.color}"><b>${n.id}</b><div><h1 style="font-size:clamp(30px,4vw,46px)">${n.nombre}</h1><p>${n.puede}</p></div></div><div class="unis">${n.unidades.map((u,i)=>tarj(u,i+1)).join('')}</div>
- <div class="cierre barro">${I('comparar')}<div><h3>Evaluación y certificado de ${n.id}</h3><p>Cierra el nivel cuando las seis unidades estén hechas. En preparación.</p></div></div>`}
-function unidad(id){const k=U.findIndex(u=>u.id===id),u=U[k];if(!u)return inicio();const a=U[k-1],s=U[k+1];
- return `<p class="mig"><a href="#/n/${u.n.id}">${u.n.id} · ${u.n.nombre}</a></p><div class="hero">${I(u.icono)}<div><h1>${u.titulo}</h1><p class="ent" style="margin-bottom:0;color:var(--tinta);font-weight:700">Al terminar: ${u.puede[0].toLowerCase()+u.puede.slice(1)}</p><dl class="datos"><div><dt>Gramática</dt><dd>${u.gramatica}</dd></div><div><dt>Vocabulario</dt><dd>${u.vocabulario}</dd></div><div><dt>Antes debe saber</dt><dd>${u.antes}</dd></div></dl></div></div>
+/* la unidad que se abre sola: la primera con más clases listas */
+const mejor=n=>n.unidades.reduce((a,u)=>cta(u.clases)>cta(a.clases)?u:a);
+function ficha(u){const k=U.indexOf(u),a=U[k-1],s=U[k+1];
+ return `<section class="ficha sube" role="tabpanel" style="--c:${u.n.color}"><h2>${u.titulo}</h2><p class="meta">Al terminar: <b>${u.puede[0].toLowerCase()+u.puede.slice(1)}</b></p><p class="meta"><b>Gramática:</b> ${u.gramatica} · <b>Vocabulario:</b> ${u.vocabulario} · <b>Antes debe saber:</b> ${u.antes}</p>
  <ol class="pasos">${u.clases.map((c,i)=>fila(c,i+1,u.n.color)).join('')}</ol>${(u.extra||[]).length?`<h2 class="sec">Más material de este tema</h2><ol class="pasos">${u.extra.map(c=>fila(c,'+',u.n.color)).join('')}</ol>`:''}
- <a class="cierre barro" style="text-decoration:none;color:inherit" href="certificado.html#u=${u.id}">${I('medalla')}<div><h3>Certificado de la unidad</h3><p>Al terminar las cuatro clases: el alumno demuestra lo que sabe y gana cuatro sellos.</p></div></a>
- <div class="nav">${a?`<a href="#/u/${a.id}">← ${a.titulo}</a>`:'<span></span>'}${s?`<a href="#/u/${s.id}">${s.titulo} →</a>`:''}</div>`}
-function aparte(i){const a=D.aparte[i];if(!a)return inicio();return `<h1>${a.titulo}</h1><p class="ent">${a.texto}</p><ol class="pasos">${a.clases.map((c,k)=>fila(c,k+1,'#C9D8F5')).join('')}</ol>${a.material?`<h2 class="sec">Material para imprimir</h2><div class="acc" style="justify-content:flex-start">${a.material.map(m=>`<a class="b barro" href="${m[1]}">${m[0]}</a>`).join('')}</div>`:''}`}
+ <a class="gala" href="certificado.html#u=${u.id}">${I('medalla')}<div><h3>Certificado de la unidad</h3><p>El alumno demuestra lo que sabe y gana cuatro sellos.</p></div></a>
+ <div class="nav">${a?`<a href="#/u/${a.id}">← ${a.titulo}</a>`:'<span></span>'}${s?`<a href="#/u/${s.id}">${s.titulo} →</a>`:''}</div></section>`}
+function nivel(n,u){
+ return `<div data-nivel="${n.id}" style="--c:${n.color}"><div class="cabn"><img src="${isl(n.id)}" alt=""><div><h1><span>${n.id}</span>${n.nombre}</h1><p class="ent">${n.puede}</p></div></div>
+ <div class="camino" role="tablist" aria-label="Unidades">${n.unidades.map(x=>`<button class="parada" role="tab" data-u="${x.id}" aria-selected="${x===u}"><i>${I(x.icono)}</i>${x.titulo}<small>${cta(x.clases)?cta(x.clases)+' de 4':'pronto'}</small></button>`).join('')}</div><div id="fi">${ficha(u)}</div></div>`}
+function aparte(i){const a=D.aparte[i];if(!a)return inicio();return `<h1>${a.titulo}</h1><p class="ent">${a.texto}</p><ol class="pasos">${a.clases.map((c,k)=>fila(c,k+1,'#C9D8F5')).join('')}</ol>${a.material?`<h2 class="sec">Material para imprimir</h2><div class="acc" style="justify-content:flex-start;margin-top:14px">${a.material.map(m=>`<a class="b" href="${m[1]}">${m[0]}</a>`).join('')}</div>`:''}`}
 function busca(q){const p=nt(q).split(/\s+/).filter(Boolean),ok=t=>{t=nt(t);return p.every(x=>t.includes(x))};
  const us=U.filter(u=>ok([u.titulo,u.gramatica,u.vocabulario,u.n.id].join(' ')));const cs=[...U.flatMap(u=>u.clases.concat(u.extra||[])),...D.aparte.flatMap(a=>a.clases)].filter(c=>lis(c)&&ok([c.titulo,c.tema,c.objetivo,c.nivel].join(' ')));
- return `<h1>«${q.replace(/[<&]/g,'')}»</h1><p class="ent">${us.length||cs.length?`${us.length} ${us.length===1?'unidad':'unidades'} y ${cs.length} ${cs.length===1?'clase lista':'clases listas'}.`:'No hay nada con esas palabras. Prueba con una sola, por ejemplo «ropa» o «subjuntivo».'}</p>${us.length?`<div class="unis">${us.map(u=>tarj(u).replace('<h3>',`<h3>${u.n.id} · `)).join('')}</div>`:''}${cs.length?`<h2 class="sec">Clases</h2><ol class="pasos">${cs.map((c,i)=>fila(c,i+1,'#C9D8F5')).join('')}</ol>`:''}`}
-function ve(){const[,t,x]=location.hash.split('/').map(decodeURIComponent),q=$('#q').value.trim();
- $('#m').innerHTML=q?busca(q):t==='n'?nivel(x):t==='u'?unidad(x):t==='a'?aparte(+x):inicio();
- const act=t==='n'?x:t==='u'?(U.find(u=>u.id===x)||{n:{}}).n.id:'';$('#nv').innerHTML=D.niveles.map(n=>`<a href="#/n/${n.id}" style="--c:${n.color}" ${!q&&act===n.id?'aria-current="page"':''}>${n.id}</a>`).join('')}
-addEventListener('hashchange',()=>{$('#q').value='';ve();scrollTo(0,0)});$('#q').addEventListener('input',ve);
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(a&&a.getAttribute('href')===location.hash&&$('#q').value){$('#q').value='';ve()}});ve();
+ return `<h1>«${q.replace(/[<&]/g,'')}»</h1><p class="ent">${us.length||cs.length?`${us.length} ${us.length===1?'unidad':'unidades'} y ${cs.length} ${cs.length===1?'clase lista':'clases listas'}.`:'No hay nada con esas palabras. Prueba con una sola, por ejemplo «ropa» o «subjuntivo».'}</p>${us.length?`<div class="camino">${us.map(u=>`<button class="parada" data-u="${u.id}" style="--c:${u.n.color}"><i>${I(u.icono)}</i>${u.titulo}<small>${u.n.id}</small></button>`).join('')}</div>`:''}${cs.length?`<h2 class="sec">Clases</h2><ol class="pasos">${cs.map((c,i)=>fila(c,i+1,'#C9D8F5')).join('')}</ol>`:''}`}
+let ANT='';
+function ve(){const[,t,x]=location.hash.split('/').map(decodeURIComponent),q=$('#q').value.trim(),u=t==='u'?U.find(u=>u.id===x):null,n=u?u.n:t==='n'?D.niveles.find(n=>n.id===x):null,v=$('[data-nivel]');
+ /* misma isla: solo cambia la ficha, sin recargar el camino */
+ if(n&&!q&&v&&v.dataset.nivel===n.id){const y=u||mejor(n);document.querySelectorAll('.parada').forEach(p=>p.setAttribute('aria-selected',p.dataset.u===y.id));$('#fi').innerHTML=ficha(y);return}
+ const pon=()=>{$('#m').innerHTML=q?busca(q):n?nivel(n,u||mejor(n)):t==='a'?aparte(+x):inicio();$('#m').classList.toggle('sube',!q);marca(n&&!q?n:null);const c=$('.camino'),y=c&&c.querySelector('[aria-selected=true]');if(y)c.scrollLeft=y.offsetLeft-c.clientWidth/2+y.offsetWidth/2};
+ const id=q?'q':location.hash;if(document.startViewTransition&&ANT&&id!==ANT&&id!=='q')document.startViewTransition(pon);else pon();ANT=id}
+function marca(n){const v=$('#nv');if(!v.children.length)v.innerHTML=`<span class="bola"></span>`+D.niveles.map(n=>`<a href="#/n/${n.id}">${n.id}</a>`).join('');const b=v.firstChild,a=n&&[...v.querySelectorAll('a')].find(a=>a.textContent===n.id);v.querySelectorAll('a').forEach(x=>x===a?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));b.style.width=a?a.offsetWidth+'px':0;if(a){b.style.transform=`translateX(${a.offsetLeft}px)`;b.style.background=n.color}}
+addEventListener('hashchange',()=>{$('#q').value='';const a=$('[data-nivel]'),x=a&&a.dataset.nivel;ve();const[,t,y]=location.hash.split('/'),u=U.find(u=>u.id===y);if(!(u&&u.n.id===x))scrollTo(0,0)});$('#q').addEventListener('input',ve);
+document.addEventListener('click',e=>{const p=e.target.closest('.parada');if(p){const h='#/u/'+p.dataset.u;if(location.hash===h){$('#q').value='';ve()}else location.hash=h;return}const a=e.target.closest('a[href^="#/"]');if(a&&a.getAttribute('href')===location.hash&&$('#q').value){$('#q').value='';ve()}});ve();document.fonts&&document.fonts.ready.then(()=>{const a=$('[data-nivel]');marca(a&&D.niveles.find(n=>n.id===a.dataset.nivel))});
 </script></body></html>

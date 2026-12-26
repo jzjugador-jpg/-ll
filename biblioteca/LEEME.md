@@ -44,3 +44,23 @@ Todo está en `assets/absurdo.js` y `assets/absurdo.css`. Las clases que lo carg
 - **Frases nuevas**: están en `LINEAS` y `ABS`. Después de cambiarlas hay que volver a grabar (`voces_lineas.js` y `voces.py`).
 - **Añadir a otra clase**: cargar los dos archivos después del motor, escribir `abs` y, si se quiere, los juegos `jefe` y `fusion`.
 - Los dibujos salen de `blender/absurdones.py`. Son personajes propios, no copias de los de internet.
+
+## Historia, charla y metáforas
+
+Está en `assets/historia.js` y `assets/historia.css`. Cada clase es una aventura de ocho capítulos y cada capítulo tiene tres partes:
+
+1. **Escena** (`h`): un personaje cuenta qué pasa. `[dibujo, frase]`.
+2. **Juego**.
+3. **Charla** (`ch`): a mitad del juego un personaje se para y habla con el alumno. Tiene tres pasos: contesta sobre su vida, cuenta más y le hace la misma pregunta a su profe. `[quién, pregunta, [[dibujo, respuesta, reacción] ×3], para seguir, pregunta para el profe]`. Las respuestas son una ayuda: también se puede escribir la suya. Sale en el certificado y no se guarda.
+
+La gramática se explica con el juego `metafora`, que tiene tres escenarios:
+
+- `puerta`: el dolor es una visita. La puerta dice de quién es la casa (me, te, le); si llama uno, duele; si llaman muchos, duelen.
+- `mochila`: en la mochila llevas cosas (tengo); la nube es el tiempo que hace hoy en ti (estoy).
+- `puente`: entre quien cruza (tengo, tienes) y el verbo (dormir) solo hay un puente, QUE.
+
+Al final el alumno se lo explica al profe. Los dibujos salen de `blender/metaforas.py`.
+
+## Voz
+
+Las voces de las clases con motor están hechas por ordenador con **Supertonic 3** (Supertone Inc., licencia OpenRAIL-M). Se puede usar en proyectos comerciales, pero hay que decir que la voz es generada: no quites la línea del pie de `index.html`.
