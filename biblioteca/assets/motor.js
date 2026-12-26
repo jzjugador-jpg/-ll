@@ -12,7 +12,7 @@ const T = (f, ms) => { const t = setTimeout(f, ms); TIM.push(t); return t; };
 const limpiaT = () => { TIM.forEach(clearTimeout); TIM = []; cancelAnimationFrame(RAF); calla(); };
 /* 'leo:mal' → leo-peque-mal.webp o leo-teen-mal.webp según el modo */
 const src = n => IMG + (n.includes(':') ? n.replace(':', '-' + S.modo + '-') : n) + '.webp';
-const BOCA = /^(curi-(hola|feliz|piensa|senala|gafas)|[a-z]+:(mal|feliz))$/;
+const BOCA = /^(curi-(hola|feliz|piensa|senala|gafas)|[a-z]+:(mal|feliz)|a_[a-z]+)$/;
 const im = (n, c) => BOCA.test(n) ? `<span class="fig ${c || ''}" data-q="${n.split(/[-:]/)[0]}"><img src="${src(n)}" alt=""><img src="${n.includes(':') ? src(n).replace('.webp', '-b.webp') : IMG + n + '-b.webp'}" alt=""></span>` : `<img src="${src(n)}" alt="" class="${c || ''}">`;
 const quien = () => S.nombre || (S.modo === 'teen' ? 'alumno' : 'campeón');
 /* ─────────── SONIDO ───────────
@@ -48,15 +48,16 @@ function calla() { HAB = null; if (VOZ) { try { VOZ.stop(); } catch (e) { } VOZ 
 /* habla(texto, quién, velocidad). También acepta una lista para decir trozos seguidos. */
 async function habla(t, q = 'voz', r = 1) {
   calla(); if (!audio()) return; const yo = HAB = {}, L = (Array.isArray(t) ? t : [t]).map(x => clave(x, q)); FINV = performance.now() + 900 * L.length;
-  await cargaVoz(C ? C.voz + '-' + S.modo : 'comun'); const bs = await Promise.all(L.map(buf)); if (HAB !== yo) return; if (!S.vol) { FINV = 0; return; }
+  await Promise.all([cargaVoz('comun'), C && cargaVoz(C.voz + '-' + S.modo)]); const bs = await Promise.all(L.map(buf)); if (HAB !== yo) return; if (!S.vol) { FINV = 0; return; }
   FINV = performance.now() + bs.reduce((s, b) => s + (b ? b.duration : 0), 0) * 1000 / r;
   const sig = i => { if (HAB !== yo) return; if (i >= bs.length) { calla(); return; } if (!bs[i]) return sig(i + 1); VOZ = AC.createBufferSource(); VOZ.buffer = bs[i]; VOZ.playbackRate.value = r; VOZ.connect(ANA); VOZ.onended = () => sig(i + 1); VOZ.start(); }; sig(0);
   /* la boca sigue el volumen real de la voz */
   const F = $$(`.fig[data-q="${q}"]`), d = new Uint8Array(ANA.frequencyBinCount); let ab = 0, ult = 0; if (F.length) (function m(t) { if (HAB !== yo) return; requestAnimationFrame(m); if (t - ult < 70) return; ult = t; ANA.getByteTimeDomainData(d); let x = 0; for (const v of d) x = Math.max(x, Math.abs(v - 128)); const o = x > 9 && !ab; ab = o; F.forEach(f => f.classList.toggle('b', !!o)); })(0);
 }
 /* espera a que termine la voz antes de seguir */
-const sigue = (f, ms) => { T(() => { const q = FINV - performance.now(); q > 0 ? T(f, q + 260) : f(); }, ms); };
-const prog = n => { $('#pn').textContent = n + ' / ' + TOT; $('#pb').style.transform = `scaleX(${n / TOT})`; };
+let BLOQ = false; /* una sorpresa está en pantalla: el juego espera */
+const sigue = (f, ms) => { T(function e() { if (BLOQ) return T(e, 150); const q = FINV - performance.now(); q > 0 ? T(e, q + 260) : f(); }, ms); };
+let PROG = 0; const prog = n => { if (n > PROG && window.avanza) avanza(); PROG = n; $('#pn').textContent = n + ' / ' + TOT; $('#pb').style.transform = `scaleX(${n / TOT})`; };
 const msg = t => { const m = $('#msg'); if (m) m.innerHTML = t ? md(t) : ''; };
 const BIEN = ['¡Muy bien!', '¡Genial!', '¡Eso es!', '¡Perfecto!'], bien = () => BIEN[Math.random() * BIEN.length | 0];
 
@@ -87,7 +88,7 @@ async function actua(n, frase, voz) { const a = act(); if (!a || OCUP) return; O
 function gag(t) {
   OCIO = performance.now(); const F = FR[S.modo];
   if (t === 'bien') { RACHA++; if (RACHA % 3 === 0) actua(uno(S.modo === 'teen' ? ['gafas', 'baile', 'salto'] : ['baile', 'salto', 'gafas']), uno(F.bien)); else if (!OCUP) mueve(act(), [{ transform: 'none' }, { transform: 'scale(1.1,.88)', offset: .2 }, { transform: 'translateY(-30px) scale(.95,1.08)', offset: .5 }, { transform: 'scale(1.08,.92)', offset: .8 }, { transform: 'none' }], { duration: 520 }); }
-  if (t === 'mal') { RACHA = 0; actua(uno(['aplasta', 'mareo', 'despega']), uno(F.mal), true); }
+  if (t === 'mal') { RACHA = 0; if (window.memeMal && memeMal()) return; actua(uno(['aplasta', 'mareo', 'despega']), uno(F.mal), true); }
   if (t === 'toca') { if (Math.random() < .35) { FX.risa(); actua('baile', '¡Ja, ja, ja!'); } else actua(uno(['achis', 'baile', 'salto', 'aplasta']), uno(F.toca), true); }
 }
 setInterval(() => { if (C && act() && !OCUP && !HAB && !document.hidden && performance.now() - OCIO > 24000) { OCIO = performance.now(); actua(uno(['achis', 'duerme'])); } }, 2000);
@@ -115,7 +116,7 @@ function CLASE(c) {
   pinta(); portada(); T(precarga, 400);
 }
 /* todo listo antes de jugar: sin parones a mitad de un juego */
-const DIBUJOS = new Set('abuela agua ahora ana-peque-feliz ana-peque-feliz-b ana-peque-mal ana-peque-mal-b ana-peque-susto ana-teen-feliz ana-teen-feliz-b ana-teen-mal ana-teen-mal-b ana-teen-susto antes ayer balon c_bien c_cansado c_fiebre c_frio c_hambre c_mareado c_mocos c_sed c_tos cactus calcetin cama casa ciudad colegio comida comparar compras condicional cuando cuerpo curi-achis curi-baile1 curi-baile2 curi-duerme curi-feliz curi-feliz-b curi-gafas curi-gafas-b curi-hola curi-hola-b curi-mal curi-mareo curi-piensa curi-piensa-b curi-senala curi-senala-b curi-sorpresa describir deseos dia dragon familia fiesta fondo-peque fondo-teen frases futuro gato gorro hola hoy jabon jarabe leo-peque-feliz leo-peque-feliz-b leo-peque-mal leo-peque-mal-b leo-peque-susto leo-teen-feliz leo-teen-feliz-b leo-teen-mal leo-teen-mal-b leo-teen-susto llevo maletin medalla medijo nevera nico-peque-feliz nico-peque-feliz-b nico-peque-mal nico-peque-mal-b nico-peque-susto nico-teen-feliz nico-teen-feliz-b nico-teen-mal nico-teen-mal-b nico-teen-susto nohagas numeros opinar ordenes panuelos pasados pastillas pinguino platano pronombres pulpo queso razones relativos robot ropa rutina salud sara-peque-feliz sara-peque-feliz-b sara-peque-mal sara-peque-mal-b sara-peque-susto sara-teen-feliz sara-teen-feliz-b sara-teen-mal sara-teen-mal-b sara-teen-susto selodoy situviera sopa tampon termometro vampiro viajes'.split(' ')); /* esta lista la escribe construir.py */
+const DIBUJOS = new Set('a_abuela a_abuela-b a_cactus a_cactus-b a_caja a_caja-b a_caracol a_caracol-b a_croqueta a_croqueta-b a_huevo a_huevo-b a_patata a_patata-b a_pepino a_pepino-b a_platano a_platano-b a_pollo a_pollo-b a_pulpo a_pulpo-b a_vaca a_vaca-b a_vater a_vater-b abuela agua ahora ana-peque-feliz ana-peque-feliz-b ana-peque-mal ana-peque-mal-b ana-peque-susto ana-teen-feliz ana-teen-feliz-b ana-teen-mal ana-teen-mal-b ana-teen-susto antes ayer balon c_bien c_cansado c_fiebre c_frio c_hambre c_mareado c_mocos c_sed c_tos cactus calcetin cama casa ciudad colegio comida comparar compras condicional cuando cuerpo curi-achis curi-baile1 curi-baile2 curi-duerme curi-feliz curi-feliz-b curi-gafas curi-gafas-b curi-hola curi-hola-b curi-mal curi-mareo curi-piensa curi-piensa-b curi-senala curi-senala-b curi-sorpresa describir deseos dia dragon familia fiesta fondo-peque fondo-teen frases futuro gato gorro hola hoy jabon jarabe leo-peque-feliz leo-peque-feliz-b leo-peque-mal leo-peque-mal-b leo-peque-susto leo-teen-feliz leo-teen-feliz-b leo-teen-mal leo-teen-mal-b leo-teen-susto llevo maletin medalla medijo nevera nico-peque-feliz nico-peque-feliz-b nico-peque-mal nico-peque-mal-b nico-peque-susto nico-teen-feliz nico-teen-feliz-b nico-teen-mal nico-teen-mal-b nico-teen-susto nohagas numeros opinar ordenes panuelos pasados pastillas pinguino platano pronombres pulpo queso razones relativos robot ropa rutina salud sara-peque-feliz sara-peque-feliz-b sara-peque-mal sara-peque-mal-b sara-peque-susto sara-teen-feliz sara-teen-feliz-b sara-teen-mal sara-teen-mal-b sara-teen-susto selodoy situviera sopa tampon termometro vampiro viajes'.split(' ')); /* esta lista la escribe construir.py */
 function precarga() {
   cargaVoz(C.voz + '-' + S.modo); const v = new Set('mal baile1 baile2 achis sorpresa mareo gafas duerme hola feliz piensa senala'.split(' ').map(p => 'curi-' + p)); JSON.stringify(C.acts, (k, x) => { if (typeof x === 'string' && (x.includes(':') ? /^[a-z]+:(mal|feliz)$/.test(x) : DIBUJOS.has(x))) v.add(x); return x; });
   for (const q of ['leo', 'ana', 'nico', 'sara']) if (v.has(q + ':mal')) v.add(q + ':feliz');
@@ -131,12 +132,12 @@ function portada() {
   limpiaT(); S.act = null; const i = C.intro[S.modo];
   $('#m').innerHTML = `<div class="portada"><button id="act" aria-label="Tocar a Curi">${im('curi-hola')}</button><div><h1>${C.titulo}</h1><p class="sub">${i}</p><form id="f"><label for="nom">¿Cómo te llamas?</label><div class="fila"><input id="nom" maxlength="18" autocomplete="off" value="${esc(S.nombre).replace(/"/g, '&quot;')}" placeholder="Tu nombre"><button class="gr barro">¡Empezamos!</button></div></form></div></div><span id="cu" hidden></span>`;
   POSE = 'hola'; OCUP = false; act().onclick = () => gag('toca'); mueve(act(), [{ transform: 'translateY(420px) scale(.8,1.2)' }, { transform: 'none' }], { duration: 1100, easing: MUELLE }); entra($$('.portada h1,.portada .sub,.portada form'), 90);
-  $('#f').onsubmit = e => { e.preventDefault(); S.nombre = $('#nom').value.trim(); menu(); habla(C.saludo, 'curi'); };
+  $('#f').onsubmit = e => { e.preventDefault(); S.nombre = $('#nom').value.trim(); const ir = () => { menu(); habla(C.saludo, 'curi'); }; window.arranque ? arranque(ir) : ir(); };
 }
 const COL = ['#FFD45E', '#FFA9BE', '#A6DDFB', '#B6EBC6', '#D3C1FF', '#FFC29A', '#9FE8DE', '#F6E3A1'];
 function menu() {
   limpiaT(); S.act = -1; pinta(); const todo = S.hechas.size >= C.acts.length;
-  $('#m').innerHTML = `<div class="esc">${curi(todo ? '¡Lo has conseguido, ' + quien() + '! Abre tu certificado.' : C.saludo, C.saludoEn, todo ? 'feliz' : 'senala')}<div class="menu">${C.acts.map((a, k) => `<button class="barro ${S.hechas.has(k) ? 'hecha' : ''}" style="--c:${COL[k % 8]}" data-k="${k}">${im(a.ico)}<b>${k + 1}. ${a.t}</b><span>${a.d}</span><i>${S.hechas.has(k) ? '★' : a.min + ' min'}</i></button>`).join('')}<button class="barro fin ${todo ? 'listo' : ''}" id="ce" ${todo ? '' : 'disabled'}>${im('medalla')}<b>${C.n === 4 ? 'Certificado de la unidad' : 'Certificado'}</b><span>${todo ? '¡Ábrelo!' : S.hechas.size + ' de ' + C.acts.length + ' estrellas'}</span></button><button class="barro fin" id="pl">${im('hoy')}<b>Plan de clase</b><span>Para el profe</span></button></div></div>`;
+  $('#m').innerHTML = `<div class="esc">${curi(todo ? '¡Lo has conseguido, ' + quien() + '! Abre tu certificado.' : C.saludo, C.saludoEn, todo ? 'feliz' : 'senala')}<div class="menu">${C.acts.map((a, k) => `<button class="barro ${S.hechas.has(k) ? 'hecha' : ''}" style="--c:${COL[k % 8]}" data-k="${k}">${im(S.bichos && S.bichos[k] ? 'a_' + S.bichos[k] : a.ico)}<b>${k + 1}. ${a.t}</b><span>${a.d}</span><i>${S.hechas.has(k) ? '★' : a.min + ' min'}</i></button>`).join('')}<button class="barro fin ${todo ? 'listo' : ''}" id="ce" ${todo ? '' : 'disabled'}>${im('medalla')}<b>${C.n === 4 ? 'Certificado de la unidad' : 'Certificado'}</b><span>${todo ? '¡Ábrelo!' : S.hechas.size + ' de ' + C.acts.length + ' estrellas'}</span></button><button class="barro fin" id="pl">${im('hoy')}<b>Plan de clase</b><span>Para el profe</span></button></div></div>`;
   vivo(); entra($$('.menu>button'), 35); $$('.menu button[data-k]').forEach(b => b.onclick = () => { FX.pop(); juega(+b.dataset.k); }); $('#ce').onclick = cert; $('#pl').onclick = plan;
 }
 function juega(k) {
@@ -148,7 +149,7 @@ function cerrar(t) {
   sigue(() => {
     limpiaT(); S.hechas.add(S.act); pinta(); sFin(); const v = document.createElement('div'); v.className = 'velo'; const u = S.hechas.size >= C.acts.length;
     v.innerHTML = `<div class="pan" role="dialog" aria-modal="true"><div class="bai">${im('curi-baile1')}${im('curi-baile2')}</div><h2>${t || '¡Una estrella más!'}</h2><div class="fila" style="justify-content:center"><button class="gr barro" id="fin">${u ? 'Ver mi certificado' : 'Seguir'}</button></div></div>`;
-    document.body.append(v); mueve(v.firstChild, [{ transform: 'translateY(-80vh) rotate(-14deg)' }, { transform: 'none' }], { duration: 950, easing: MUELLE }); confeti(); $('#fin').focus({ preventScroll: true }); $('#fin').onclick = () => { v.remove(); u ? cert() : menu(); };
+    document.body.append(v); mueve(v.firstChild, [{ transform: 'translateY(-80vh) rotate(-14deg)' }, { transform: 'none' }], { duration: 950, easing: MUELLE }); confeti(); const ya = () => { v.remove(); u ? cert() : menu(); }; $('#fin').onclick = ya; if (window.caja) caja(v, ya, u);
   }, 900);
 }
 /* confeti en lienzo: cien papeles sin frenar la página */
@@ -160,7 +161,7 @@ function confeti(n = 130) {
 function cert() {
   if (C.n === 4) { location.href = BASE + 'certificado.html#u=' + C.unidad + '&n=' + encodeURIComponent(S.nombre) + '&m=' + S.modo; return; }
   limpiaT(); S.act = -1; confeti(); FX.tachan(); const h = new Date().toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' });
-  $('#m').innerHTML = `<div class="cert"><img class="sello" src="${src('medalla')}" alt=""><p class="titulo" style="font-size:24px">Certificado · ${C.titulo}</p><h2>${esc(S.nombre || 'Mi nombre')}</h2><p class="pu">${C.puede}</p><ul>${C.palabras.map(p => `<li>${im(p[1])}${p[0]}</li>`).join('')}</ul><p><b>Para casa:</b> ${C.deber[S.modo]}</p><p style="margin-top:8px;color:var(--suave)">Parada ${C.n} de 4 del viaje «${C.ruta}» · ${h}</p></div><div class="fila no-print" style="justify-content:center;margin-top:18px"><button class="gr barro" id="im">Imprimir</button><button class="gr bl barro" id="vm">Volver al menú</button></div>`;
+  $('#m').innerHTML = `<div class="cert"><img class="sello" src="${src('medalla')}" alt=""><p class="titulo" style="font-size:24px">Certificado · ${C.titulo}</p><h2>${esc(S.nombre || 'Mi nombre')}</h2><p class="pu">${C.puede}</p><ul>${C.palabras.map(p => `<li>${im(p[1])}${p[0]}</li>`).join('')}</ul>${S.bichos ? `<div class="trofeos">${Object.values(S.bichos).map(b => im('a_' + b)).join('')}</div>` : ''}<p><b>Para casa:</b> ${C.deber[S.modo]}</p><p style="margin-top:8px;color:var(--suave)">Parada ${C.n} de 4 del viaje «${C.ruta}» · ${h}</p></div><div class="fila no-print" style="justify-content:center;margin-top:18px"><button class="gr barro" id="im">Imprimir</button><button class="gr bl barro" id="vm">Volver al menú</button></div>`;
   mueve($('.cert'), [{ transform: 'translateY(-90vh) rotate(8deg)' }, { transform: 'none' }], { duration: 1000, easing: MUELLE }); entra($$('.cert li'), 70); $('#im').onclick = () => print(); $('#vm').onclick = menu;
 }
 function plan() {
@@ -176,6 +177,7 @@ function elige(box, ops, buena, ayuda, luego, html) {
   let ya = false; box.innerHTML = baraja(ops.map((o, i) => [o, i])).map(([o, i]) => btn(html ? html(o) : md(o), i)).join('');
   [...box.children].forEach(b => b.onclick = () => { if (ya || b.disabled) return; if (+b.dataset.x === buena) { ya = true; b.classList.add('si'); sOk(); chispas(b); luego(ops[buena]); } else { b.classList.add('no', 'fuera'); b.disabled = true; sMal(); msg(typeof ayuda === 'function' ? ayuda(+b.dataset.x) : ayuda || 'Casi. Prueba otra.'); } });
 }
+const carap = (q, c) => q.startsWith('a_') ? q : q + c;
 /* cada parte del cuerpo duele a su manera */
 function dolor(p, b) {
   const f = $('.per .fig'); if (!f) return; b.innerHTML = '<i class="curita"></i>'; const s = new Image(); s.src = f.firstChild.src.replace('-mal', '-susto'); s.className = 'susto'; f.append(s); T(() => s.remove(), 700);
@@ -187,10 +189,10 @@ const VOCES = {
   cuento: d => d.items.map(s => [s.t, s.q || (s.img[0].includes(':') ? s.img[0].split(':')[0] : 'curi')]),
   cuerpo: d => d.items.map(i => [i[2], d.quien]), dos: d => d.items.map(i => [i[3] || i[0], 'voz']), fabrica: d => d.items.map(i => [i[0].split('|').join(' '), 'voz']),
   atrapa: d => d.items.flatMap(r => [r.busca, ...r.si]).map(t => [t, 'voz']), trampa: d => d.items.map(i => [i[1], 'voz']), hueco: d => d.items.map(i => [i[0].replace('___', i[1][0]), 'voz']), memo: d => d.items.map(i => [i[0], 'voz']),
-  cestas: d => d.items.map(i => [i[3], 'voz']), oye: d => d.items.map(i => [i[0], 'voz']), une: d => d.items.map(i => [i[4], 'voz']), ruleta: d => d.items.map(i => [i[2], 'voz']), duelo: d => d.items.map(i => [i[1], 'voz']),
+  cestas: d => d.items.map(i => [i[3], 'voz']), oye: d => d.items.map(i => [i[0], 'voz']), une: d => d.items.map(i => [i[4], 'voz']), jefe: d => d.items.map(i => [i[0].replace('___', i[1][0]), 'voz']), fusion: () => [], ruleta: d => d.items.map(i => [i[2], 'voz']), duelo: d => d.items.map(i => [i[1], 'voz']),
   chat: d => d.items.flatMap(i => [[i[0], 'curi'], [i[1][0], 'voz']]), decide: d => d.items.flatMap(i => [[i[1], 'voz'], [i[2][0], 'voz']]), consulta: d => d.items.flatMap(p => [[p.dice, p.q], [p.consejo[0], 'voz']]), habla: () => [], maquina: d => d.tiras.flat().map(x => [x[0], 'curi'])
 };
-const vocesDe = (c, m) => [[c.saludo, 'curi'], ...['mal', 'toca'].flatMap(k => FR[m][k].map(t => [t, 'curi'])), ...c.acts.flatMap(a => { const d = Object.assign({}, a.datos || {}, a[m] || {}); return [[d.bo || a.bo, 'curi'], ...VOCES[a.tipo](d)]; })];
+const vocesDe = (c, m) => [[c.saludo, 'curi'], ...['mal', 'toca'].flatMap(k => FR[m][k].map(t => [t, 'curi'])), ...Object.entries(c.abs || {}).map(([q, t]) => [t, 'a_' + q]), ...c.acts.flatMap(a => { const d = Object.assign({}, a.datos || {}, a[m] || {}); return [[d.bo || a.bo, 'curi'], ...VOCES[a.tipo](d)]; })];
 const EMO = { peque: ['como un robot', 'muy, muy bajito', 'llorando', 'cantando', 'como un monstruo', 'riéndote', 'con la nariz tapada'], teen: ['como en una telenovela', 'como un narrador de fútbol', 'susurrando un secreto', 'rapeando', 'como un robot sin batería', 'como tu abuela', 'a cámara lenta'] };
 const JUEGOS = {
   /* tragaperras de disparates: tres tiras y una forma de decirlo. En las dos últimas el final lo inventa el alumno */
@@ -311,8 +313,8 @@ const JUEGOS = {
   },
   /* pacientes: {q, dice, pasa:[…], consejo:[…]} */
   consulta(z, d) {
-    let n = 0; TOT = d.items.length; const sig = () => { const p = d.items[n]; z.innerHTML = `<div class="dos-col"><div class="per" style="height:min(56vh,480px)"><div id="pi">${im(p.q + ':mal')}</div></div><div class="pan"><div class="fr" id="fr">Paciente ${n + 1}</div><div class="ops" style="margin:14px 0"><button class="op barro" id="ot">Escuchar</button><button class="op barro" id="lee">Leer</button></div><div class="fr" id="q" style="font-size:26px"></div><div class="ops" id="o" style="margin-top:12px"></div><div class="msg" id="msg"></div></div></div>`; entra($$('#pi'), 0); habla(p.dice, p.q); $('#ot').onclick = () => habla(p.dice, p.q, .85); $('#lee').onclick = () => { $('#fr').style.fontSize = 'clamp(20px,2.3vw,28px)'; $('#fr').innerHTML = md(p.dice); };
-      $('#q').textContent = '¿Qué le pasa?'; elige($('#o'), p.pasa, 0, 'Escucha otra vez al paciente.', () => sigue(() => { msg(''); $('#q').textContent = '¿Qué tiene que hacer?'; elige($('#o'), p.consejo, 0, '¡Eso no le ayuda!', o => { habla(o); $('#pi').innerHTML = im(p.q + ':feliz'); FX.sube(); chispas($('#pi'), 20); mueve($('#pi'), [0, -46, 0, -34, 0, -20, 0].map((y, i) => ({ transform: `translateY(${y}px) rotate(${i % 2 ? (i % 4 === 1 ? 7 : -7) : 0}deg) scale(${i % 2 ? '.95,1.06' : '1.08,.93'})` })), { duration: 1500 }); msg('¡Paciente curado! Ahora dale el consejo tú, en voz alta.'); prog(++n); sigue(() => n < TOT ? sig() : cerrar(d.fin), 2600); }); }, 1200)); }; sig();
+    let n = 0; TOT = d.items.length; const sig = () => { const p = d.items[n]; z.innerHTML = `<div class="dos-col"><div class="per" style="height:min(56vh,480px)"><div id="pi">${im(carap(p.q, ':mal'))}</div></div><div class="pan"><div class="fr" id="fr">Paciente ${n + 1}</div><div class="ops" style="margin:14px 0"><button class="op barro" id="ot">Escuchar</button><button class="op barro" id="lee">Leer</button></div><div class="fr" id="q" style="font-size:26px"></div><div class="ops" id="o" style="margin-top:12px"></div><div class="msg" id="msg"></div></div></div>`; entra($$('#pi'), 0); habla(p.dice, p.q); $('#ot').onclick = () => habla(p.dice, p.q, .85); $('#lee').onclick = () => { $('#fr').style.fontSize = 'clamp(20px,2.3vw,28px)'; $('#fr').innerHTML = md(p.dice); };
+      $('#q').textContent = '¿Qué le pasa?'; elige($('#o'), p.pasa, 0, 'Escucha otra vez al paciente.', () => sigue(() => { msg(''); $('#q').textContent = '¿Qué tiene que hacer?'; elige($('#o'), p.consejo, 0, '¡Eso no le ayuda!', o => { habla(o); $('#pi').innerHTML = im(carap(p.q, ':feliz')); FX.sube(); chispas($('#pi'), 20); mueve($('#pi'), [0, -46, 0, -34, 0, -20, 0].map((y, i) => ({ transform: `translateY(${y}px) rotate(${i % 2 ? (i % 4 === 1 ? 7 : -7) : 0}deg) scale(${i % 2 ? '.95,1.06' : '1.08,.93'})` })), { duration: 1500 }); msg('¡Paciente curado! Ahora dale el consejo tú, en voz alta.'); prog(++n); sigue(() => n < TOT ? sig() : cerrar(d.fin), 2600); }); }, 1200)); }; sig();
   },
   /* hablar seguido: lista de cosas que el profe marca, con cronómetro */
   habla(z, d) {

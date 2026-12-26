@@ -9,7 +9,9 @@ import sys, json, re, os, hashlib, subprocess, base64, unicodedata
 from pathlib import Path
 A = Path(__file__).resolve().parent
 # personaje: (voz de Kokoro, tono en peque, tono en teen). 28 = ella, 29 = él, 30 = él, más grave
-REPARTO = {'curi': (28, 1.16, 1.10), 'voz': (28, 1.0, 1.0), 'leo': (29, 1.24, 1.05), 'nico': (30, 1.36, 1.14), 'ana': (28, 1.24, 1.05), 'sara': (28, 1.09, .95)}
+REPARTO = {'curi': (28, 1.16, 1.10), 'voz': (28, 1.0, 1.0), 'leo': (29, 1.24, 1.05), 'nico': (30, 1.36, 1.14), 'ana': (28, 1.24, 1.05), 'sara': (28, 1.09, .95),
+  # los Absurdones: la voz no pega con el bicho a propósito
+  'a_pulpo': (29, 1.3, 1.3), 'a_croqueta': (28, 1.42, 1.42), 'a_patata': (30, .74, .74), 'a_huevo': (30, .92, .92), 'a_cactus': (28, 1.5, 1.5), 'a_pollo': (29, 1.5, 1.5), 'a_vaca': (28, .8, .8), 'a_platano': (29, 1.12, 1.12), 'a_caracol': (30, .82, .82), 'a_abuela': (28, .9, .9), 'a_vater': (29, .82, .82), 'a_pepino': (30, .8, .8)}
 RITMO = {'peque': .86, 'teen': .97, 'comun': .95}
 ESPECIAL = {'ir': 'Tienes que ir.', 'reír': 'Hay que reír.', 'beber': 'Tienes que beber.', '___ hambre': '¿Tengo o estoy? Hambre.', 'Ana dice: «Estoy…»': 'Soy Ana. Hoy estoy...', 'A un dragón': 'Y a un dragón.', 'Una cabeza → me duele': 'Una cabeza: me duele.', 'Dos pies → me…': 'Dos pies: me...', 'la espalda → duele': 'La espalda: duele.', 'I am thirsty = ___ sed': '¿Cómo se dice? ... sed.', 'Tengo + cosa': 'Tengo... más una cosa.', 'Estoy + cómo': 'Estoy... más cómo.'}
 def limpia(t):

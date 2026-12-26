@@ -33,3 +33,14 @@ y tú le pones cuatro sellos. Se imprime en A4 horizontal o se guarda en PDF.
 
 ## Publicar en Cloudflare Pages
 Workers & Pages → Create → Pages → Upload assets → arrastra la carpeta.
+
+## Los Absurdones (sorpresas, caja misteriosa, jefe y laboratorio)
+
+Todo está en `assets/absurdo.js` y `assets/absurdo.css`. Las clases que lo cargan lo tienen; las demás no cambian.
+
+- **Sorpresas**: saltan solas cada 2–4 aciertos. El juego espera y sigue donde estaba. Botón **¡CAOS!** o tecla **C**: una sorpresa cuando tú quieras; con la barra llena, la grande.
+- **Apagarlas**: Modo profe → «Sorpresas». Útil con un alumno que se distrae o se asusta.
+- **Caja misteriosa**: al acabar cada juego sale un bicho. Para quedárselo, el alumno repite la frase del bicho, que siempre usa la gramática de la clase (`abs` en cada clase). La colección no se guarda.
+- **Frases nuevas**: están en `LINEAS` y `ABS`. Después de cambiarlas hay que volver a grabar (`voces_lineas.js` y `voces.py`).
+- **Añadir a otra clase**: cargar los dos archivos después del motor, escribir `abs` y, si se quiere, los juegos `jefe` y `fusion`.
+- Los dibujos salen de `blender/absurdones.py`. Son personajes propios, no copias de los de internet.

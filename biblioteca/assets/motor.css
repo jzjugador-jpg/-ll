@@ -172,3 +172,4 @@ main{flex:1;width:min(1360px,100%);margin:0 auto;padding:6px 20px 30px;display:f
 .cosa .fig{height:26vh}.cosa .fig img,.gig .cosa .fig img{height:100%}.op .fig{height:clamp(86px,11vw,132px)}.op .fig img{height:100%}.une .fig{height:62px}.memo .fig{height:86%}.menu .fig{height:88px}
 @media(max-width:560px){.imgs{flex-wrap:wrap}.esc .imgs img,.esc .imgs .fig{height:26vh}.esc .imgs .fig img{height:100%}}
 html{scrollbar-gutter:stable}
+body.teen{background:#1B2147}
