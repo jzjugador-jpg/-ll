@@ -11,7 +11,7 @@ A = Path(__file__).resolve().parent
 # personaje: (voz de Kokoro, tono en peque, tono en teen). 28 = ella, 29 = él, 30 = él, más grave
 REPARTO = {'curi': (28, 1.16, 1.10), 'voz': (28, 1.0, 1.0), 'leo': (29, 1.24, 1.05), 'nico': (30, 1.36, 1.14), 'ana': (28, 1.24, 1.05), 'sara': (28, 1.09, .95)}
 RITMO = {'peque': .86, 'teen': .97, 'comun': .95}
-ESPECIAL = {'Una cabeza → me duele': 'Una cabeza: me duele.', 'Dos pies → me…': 'Dos pies: me...', 'la espalda → duele': 'La espalda: duele.', 'I am thirsty = ___ sed': '¿Cómo se dice? ... sed.', 'Tengo + cosa': 'Tengo... más una cosa.', 'Estoy + cómo': 'Estoy... más cómo.'}
+ESPECIAL = {'ir': 'Tienes que ir.', 'reír': 'Hay que reír.', 'beber': 'Tienes que beber.', '___ hambre': '¿Tengo o estoy? Hambre.', 'Ana dice: «Estoy…»': 'Soy Ana. Hoy estoy...', 'A un dragón': 'Y a un dragón.', 'Una cabeza → me duele': 'Una cabeza: me duele.', 'Dos pies → me…': 'Dos pies: me...', 'la espalda → duele': 'La espalda: duele.', 'I am thirsty = ___ sed': '¿Cómo se dice? ... sed.', 'Tengo + cosa': 'Tengo... más una cosa.', 'Estoy + cómo': 'Estoy... más cómo.'}
 def limpia(t):
     t = ESPECIAL.get(t, t); t = t.replace('___', '...').replace('…', '...').replace(' · ', ', ').replace(' / ', ', ').replace('→', ':')
     t = re.sub(r'¡(Ay|Uf|Eh)[!…]* ', r'\1, ', t); t = re.sub(r'[«»—]', '', t).strip(); t = t[0].upper() + t[1:]
