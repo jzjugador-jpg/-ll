@@ -136,6 +136,7 @@
     if (tipo === 'bancos') return une('Fecha;Descripción;Referencia;Débito;Crédito;Moneda', bancos(historia(hoy, 45)).map((b, i) => [fd(b.d), 'Lote ' + b.c, 9000 + i, '', co(b.e), 'USD']));
     const pg = tipo === 'cxp'; return une((pg ? 'Proveedor' : 'Cliente;Cédula') + ';Nro Factura;Fecha;Vencimiento;Saldo Pendiente;Moneda', (pg ? pagar : cobrar)(hoy).map(c => [c.n, ...(pg ? [] : [c.c]), c.f, fd(c.d), fd(c.v), co(c.s), 'USD']));
   }
-  const D = { mesesViejos, mermaMes, compras, cobrar, pagar, bancos, gastos, ejemplo, tasaEj, ventasEjemplo, insumos, recetas, productos, clientes, zonas, historia, archivoChrystal, fecha, dia };
+  const ENVIO = { Centro: 200, Tipuro: 300, 'El Silencio / La Floresta': 250, 'Zona Industrial': 350 }; // tarifas inventadas
+  const D = { ENVIO, mesesViejos, mermaMes, compras, cobrar, pagar, bancos, gastos, ejemplo, tasaEj, ventasEjemplo, insumos, recetas, productos, clientes, zonas, historia, archivoChrystal, fecha, dia };
   if (typeof module !== 'undefined') module.exports = D; else raiz.D = D;
 })(globalThis);

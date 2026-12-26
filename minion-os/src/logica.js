@@ -341,6 +341,20 @@
   }
   function presupuesto(r, e) { const ventas = Math.round(r.ventas * (1 + e.ventas)), costo = Math.round(r.costo * (1 + e.ventas) * (1 + e.costos)), gastos = Math.round(r.gastos * (1 + e.gastos)), merma = Math.round(r.merma * (1 + e.ventas)); return { ventas, costo, gastos, merma, neta: ventas - costo - gastos - merma }; }
 
+  // ---------- Delivery ----------
+  // Junta los pedidos de una misma zona en una sola persona y equilibra la carga. Devuelve { pedido: repartidor }.
+  function repartir(pedidos, reps) {
+    const z = {}, r = {}, c = reps.map(x => ({ ...x })); if (!c.length) return r; for (const p of pedidos) (z[p.zona] ??= []).push(p);
+    for (const g of Object.values(z).sort((a, b) => b.length - a.length)) { const m = c.reduce((a, b) => b.n < a.n ? b : a); for (const p of g) r[p.id] = m.id; m.n += g.length; } return r;
+  }
+  // Teléfono venezolano al formato de wa.me. Vacío si no es válido: WhatsApp deja elegir el contacto.
+  const telWa = t => { let n = String(t ?? '').replace(/\D/g, '').replace(/^00/, ''); if (/^0\d{10}$/.test(n)) n = '58' + n.slice(1); else if (/^4\d{9}$/.test(n)) n = '58' + n; return /^\d{11,15}$/.test(n) ? n : ''; };
+  // Solo acepta enlaces de mapas conocidos o coordenadas.
+  function enlaceMapa(t) {
+    const x = String(t ?? '').trim(), m = /^(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)$/.exec(x); if (m) return `https://www.google.com/maps/search/?api=1&query=${m[1]}%2C${m[2]}`;
+    try { const u = new URL(x); return u.protocol === 'https:' && /^((www|maps)\.google\.com|maps\.app\.goo\.gl|goo\.gl|(www\.)?waze\.com|ul\.waze\.com|maps\.apple\.com)$/.test(u.hostname) ? u.href : ''; } catch { return ''; }
+  }
+
   // ---------- Claves ----------
   // SHA-256 en JavaScript puro: funciona también al abrir el archivo sin servidor. Protege poco por sí solo; es una demo.
   const K256 = [], H256 = []; for (let n = 2, i = 0; i < 64; n++) { let p = true; for (let d = 2; d * d <= n; d++) if (n % d === 0) { p = false; break; } if (p) { const f = x => (x - Math.floor(x)) * 4294967296 | 0; if (i < 8) H256.push(f(Math.sqrt(n))); K256.push(f(Math.cbrt(n))); i++; } }
@@ -365,6 +379,6 @@
     return { recibidas: [...r], cola: [], nuevas };
   }
 
-  const L = { cent, numero, elegirTasa, costoInsumo, costoReceta, margen, semaforo, precioSugerido, leerCSV, importarVentas, METODOS, cierre, pronostico, merma, matriz, combos, cedula, segmento, sincronizar, emparejar, hallarCabecera, tipoArchivo, leerFecha, metodoPago, leerVentas, leerProductos, unirProductos, masDias, diaSem, analizar, llano, leerCompras, leerCuentas, leerBancos, proponerCosto, redondeado, lineaNegocio, cohorte, porMes, resultado, mesMas, diasMes, variacion, sumaMeses, retencion, inflacion, presupuesto, sha256, huella };
+  const L = { cent, numero, elegirTasa, costoInsumo, costoReceta, margen, semaforo, precioSugerido, leerCSV, importarVentas, METODOS, cierre, pronostico, merma, matriz, combos, cedula, segmento, sincronizar, emparejar, hallarCabecera, tipoArchivo, leerFecha, metodoPago, leerVentas, leerProductos, unirProductos, masDias, diaSem, analizar, llano, leerCompras, leerCuentas, leerBancos, proponerCosto, redondeado, lineaNegocio, cohorte, porMes, resultado, mesMas, diasMes, variacion, sumaMeses, retencion, inflacion, presupuesto, sha256, huella, repartir, telWa, enlaceMapa };
   if (typeof module !== 'undefined') module.exports = L; else raiz.L = L;
 })(globalThis);
