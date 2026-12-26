@@ -123,7 +123,7 @@ function cities(){layer.replaceChildren();if(!st)return;const u=box(st)[2]/svg.c
   o.setAttribute('cx',c[3]);o.setAttribute('cy',c[4]);o.setAttribute('r',r);o.style.animationDelay=j*60+250+'ms';if(j==city)o.setAttribute('class','on');o.onclick=()=>{city=city==j?-1:j;draw()};layer.append(o);
   const z=14*u,w=c[0].length*z*.6,x=c[3],y=c[4]-r-5*u,B=[x-w/2,y-z,x+w/2,y];
   if(used.some(q=>B[0]<q[2]&&B[2]>q[0]&&B[1]<q[3]&&B[3]>q[1]))return;used.push(B);
-  const t=document.createElementNS(NS,'text');t.textContent=c[0];t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('font-size',z);t.setAttribute('stroke-width',4*u);T.push(t)});layer.append(...T)}
+  const t=document.createElementNS(NS,'text');t.textContent=c[0];t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('font-size',z);t.setAttribute('stroke-width',4*u);T.push(t)});const on=layer.querySelector('.on');if(on)layer.append(on);layer.append(...T)}
 function draw(fx){
  $('mA').setAttribute('aria-pressed',mode=='A');$('mB').setAttribute('aria-pressed',mode=='B');$('pA').hidden=mode!='A';$('pB').hidden=mode!='B';
  $('back').hidden=!(mode=='A'&&st);$('only').hidden=!(mode=='B'&&!D[day]);$('key').hidden=!!st;
