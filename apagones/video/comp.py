@@ -41,7 +41,7 @@ def frame(f):
             if u<0 or t>8.1:continue
             px,py=P((x,y));ox={'Valencia':-190,'Barquisimeto':-190,'Maracay':0,'Caracas':170}.get(nme,0);oy={'Valencia':-25,'Caracas':-20,'Barquisimeto':25}.get(nme,-50)
             if nme=='Maracay':continue
-            D.line([(px,py),(px+ox*.6,py+oy+28)],fill=BONE,width=2);text(D,(min(W-150,max(170,px+ox)),py+oy),f'{nme} {q}',F('m',42),BONE)
+            L=-1 if ox<0 else 1;py+=12;D.line([(px+8*L,py),(px+36*L,py)],fill=BONE,width=2);text(D,(px+46*L,py),f'{nme} {q}',F('m',40),BONE,'rm' if L<0 else 'lm')
         gx=P(J['st']['C'])[0]
         lab(1400,'x '+' '.join(f'{r.randrange(256):02X}' for _ in range(12)),(60,110,115),34)
         D.rectangle([190,1450,890,1458],fill=(30,45,50));D.rectangle([190,1450,190+700*k,1458],fill=RED)
