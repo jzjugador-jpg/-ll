@@ -36,7 +36,7 @@
     negrito: { salen: 1, lleva: [['cafe', .012], ['azucar', .008], ['envase', 1]] },
     helado100: { salen: 1, lleva: [['helado', .1], ['envase', 1]] }
   };
-  // id, nombre, categoría, precio, costo que tiene Cristy, venta diaria aproximada, queda en vitrina
+  // id, nombre, categoría, precio, costo anotado en Chrystal, venta diaria aproximada, queda en vitrina
   const productos = [
     ['torta22', 'Torta con relleno molde 22', 'Tortas enteras', 20, 13, 3, 1], ['tortachoc', 'Torta de chocolate molde 22', 'Tortas enteras', 24, 12, 2.4, 0],
     ['racionchoc', 'Ración de chocolate', 'Raciones', 2.5, 1, 17, 4], ['tresleches', 'Tres leches', 'Porciones frías', 3, 1.5, 15, 3],
@@ -48,7 +48,7 @@
     ['naranjada', 'Naranjada 1 L', 'Bebidas', 1.5, 1.35, 13, 48], ['malta', 'Malta', 'Bebidas', 1.25, 1.1, 18, 60],
     ['refresco2', 'Refresco 2 L', 'Bebidas', 2.75, 2, 7, 30], ['agua', 'Agua 600 ml', 'Bebidas', .75, .4, 14, 72],
     ['chocolate', 'Chocolate en barra', 'Golosinas', 1.5, 1, 6, 40], ['velas', 'Velas de cumpleaños', 'Confitería', 1.5, .5, 4, 35]
-  ].map(([id, nombre, cat, precio, cristy, dia, queda]) => ({ id, nombre, cat, precio, cristy, dia, queda }));
+  ].map(([id, nombre, cat, precio, anotado, dia, queda]) => ({ id, nombre, cat, precio, anotado, dia, queda }));
 
   const nombres = 'Ana Rivas,Luis Marcano,Carmen Salazar,Pedro Guevara,Rosa Bello,Jesús Natera,María Febres,Carlos Lara,Yelitza Mota,Daniel Rengel,Génesis Coa,Andrés Pinto,Luisa Cedeño,Miguel Tovar,Karla Rondón,José Azócar,Diana Fuentes,Rafael Maita,Paola Brito,Iván Leonett,Nora Campos,Simón Vallejo,Elena Prado,Víctor Arcia,Marta Gil,Oscar Ruiz,Sofía León,Hugo Parra,Inés Mata,Tomás Vera'.split(',');
   const zonas = ['Centro', 'Tipuro', 'El Silencio / La Floresta', 'Zona Industrial'];
@@ -64,10 +64,14 @@
   const P = Object.fromEntries(productos.map(p => [p.id, p]));
   const HORAS = [0, 0, 0, 0, 0, 0, 2, 7, 11, 9, 6, 5, 7, 5, 4, 7, 11, 13, 11, 7, 3], SH = HORAS.reduce((a, b) => a + b);
   const hora = z => { z *= SH; return HORAS.findIndex(x => (z -= x) < 0); };
+  // Estacionalidad inventada por categoría, enero a diciembre.
+  const EST = { 'Tortas enteras': [.8, 1.1, .9, .95, 1.35, 1.1, 1, .9, .9, .95, 1, 1.4], Helados: [.9, 1, 1.15, 1.25, 1.15, 1, 1.15, 1.2, 1, .95, .9, 1], Pasapalos: [.7, .9, .85, .9, 1.1, 1.05, 1.1, .9, .9, 1, 1.15, 1.7], Panadería: [1, .95, .95, 1.1, 1, 1, .95, .9, 1.05, 1, 1.05, 1.15] };
+  const esta = (cat, m) => EST[cat]?.[m] || [.92, .97, .97, 1, 1.05, 1, 1, .97, .98, 1, 1.02, 1.12][m];
+  const tasaEj = atras => Math.round(400 * Math.exp(-.0015 * atras) * 100) / 100;
   function facturasDia(d, atras) {
     const r = azar(fecha(d)), rh = azar('h' + fecha(d)), out = [], fz = FUERZA[d.getDay()] * (1 + (56 - atras) * .0015);
-    const bolsa = productos.flatMap(p => Array(Math.round(p.dia * 2)).fill(p.id));
-    const n = Math.round(105 * fz * (.92 + r() * .16));
+    const bolsa = productos.flatMap(p => Array(Math.round(p.dia * 2 * esta(p.cat, d.getMonth()))).fill(p.id));
+    const n = Math.round(105 * fz * bolsa.length / BASE * (.92 + r() * .16));
     for (let i = 0; i < n; i++) {
       const s = new Map(), pon = (id, q = 1) => s.set(id, (s.get(id) || 0) + q);
       const veces = 1 + (r() < .45) + (r() < .15);
@@ -76,13 +80,14 @@
       let cli = null;
       if (r() < .1) { const act = clientes.filter(c => atras >= c.hasta), t = act.reduce((x, c) => x + c.peso, 0); let z = r() * t; cli = act.find(c => (z -= c.peso) <= 0) || act[0]; }
       const m = r();
-      out.push({ id: fecha(d).replace(/-/g, '') + '-' + (i + 1), dia: fecha(d), atras, cedula: cli ? cli.cedula : '', items, total: items.reduce((x, y) => x + y.total, 0), h: hora(rh()), metodo: m < .24 ? 'usd' : m < .29 ? 'zelle' : m < .38 ? 'bs' : m < .72 ? 'pmovil' : 'punto' });
+      out.push({ id: fecha(d).replace(/-/g, '') + '-' + (i + 1), dia: fecha(d), atras, cedula: cli ? cli.cedula : '', zona: cli && rh() < .45 ? cli.zona : '', ta: tasaEj(atras), items, total: items.reduce((x, y) => x + y.total, 0), h: hora(rh()), metodo: m < .24 ? 'usd' : m < .29 ? 'zelle' : m < .38 ? 'bs' : m < .72 ? 'pmovil' : 'punto' });
     }
     return out;
   }
-  const historia = hoy => { const f = []; for (let a = 1; a <= 56; a++) f.push(...facturasDia(dia(hoy, a), a)); return f; };
-  // Archivo de ventas como el que exportaría Cristy (columnas de la guía de Minion OS).
-  function archivoCristy(hoy, lote, danado) {
+  const BASE = productos.reduce((s, p) => s + p.dia * 2, 0);
+  const historia = (hoy, dias = 56) => { const f = []; for (let a = 1; a <= dias; a++) f.push(...facturasDia(dia(hoy, a), a)); return f; };
+  // Archivo de ventas como el que exportaría Chrystal Ultra Plus (columnas de la guía de Minion OS).
+  function archivoChrystal(hoy, lote, danado) {
     const r = azar(fecha(hoy) + 'lote' + lote), f = [['Nro Factura', 'Fecha/Hora', 'Cédula Cliente', 'Nombre Cliente', 'Código SKU', 'Cantidad', 'Precio Unitario', 'Total', 'Método Pago'].join(';')];
     const co = n => n.toFixed(2).replace('.', ',');
     for (let i = 0; i < 14; i++) {
@@ -101,6 +106,36 @@
     const r = f[40].split(';'); r[7] = 'dos'; f[40] = r.join(';'); const s = f[90].split(';'); s[1] = 'ayer'; f[90] = s.join(';'); const t = f[140].split(';'); t[9] = '#¡REF!'; f[140] = t.join(';');
     return f.join('\r\n');
   }
-  const D = { ventasEjemplo, insumos, recetas, productos, clientes, zonas, historia, archivoCristy, fecha, dia };
+  // Meses anteriores al detalle: solo el resumen, para no generar cientos de miles de filas en un teléfono.
+  function mesesViejos(hoy, hasta, cuantos) {
+    const o = {}; for (let n = 1; n <= cuantos; n++) {
+      const f = new Date(hasta.getFullYear(), hasta.getMonth() - n, 15, 12), ym = fecha(f).slice(0, 7), dm = new Date(f.getFullYear(), f.getMonth() + 1, 0).getDate(), at = Math.round((hoy - f) / 864e5), r = azar('mes' + ym), cre = Math.exp(-.00033 * at) * (.97 + r() * .06);
+      const m = o[ym] = { ym, prods: {}, ta: tasaEj(at), tk: 0 }; let t = 0;
+      for (const p of productos) { const j = Object.entries(JUNTOS).filter(([, v]) => v[0] === p.id).reduce((s, [a, v]) => s + P[a].dia * v[1], 0), q = Math.round((p.dia * .92 + j * .85) * dm * esta(p.cat, f.getMonth()) * cre * (.95 + r() * .1) * .9); m.prods[p.id] = { q, t: Math.round(q * p.precio * 100) }; t += m.prods[p.id].t; } m.tk = Math.round(t / 470);
+    } return o;
+  }
+  const mermaMes = ym => Math.round((90 + azar('mer' + ym)() * 110) * 100);
+  const comprasBase = [['Harina de trigo', 'Molinos del Este', 'saco 45 kg', 4, 42, .05], ['Azúcar', 'Molinos del Este', 'saco 25 kg', 4, 29, .02], ['Huevos', 'Granja La Loma', 'cartón 30', 40, 6.6, .22], ['Leche líquida', 'Lácteos Sur', 'litro', 110, 1.65, .12], ['Mantequilla', 'Lácteos Sur', 'caja 5 kg', 7, 38, .09], ['Queso blanco', 'Lácteos Sur', 'kg', 60, 6.5, .15], ['Helado duro', 'Helados Oriente', 'cubeta 5 kg', 22, 48, .04], ['Jamón', 'Embutidos Sol', 'pieza 3 kg', 20, 21, .06]];
+  // Dos años de compras quincenales. La última trae cambios de precio y un error de unidad a propósito (aceite por litro, no por bidón).
+  function compras(hoy) {
+    const o = []; for (let n = 25; n >= 0; n--) for (const dd of n ? [6, 20] : [1]) { const f = n ? new Date(hoy.getFullYear(), hoy.getMonth() - n, dd, 12) : dia(hoy, 2), at = Math.round((hoy - f) / 864e5); if (at < 2) continue;
+      for (const [nom, prov, uni, q, p, inf] of comprasBase) { const u = Math.round(p * Math.exp(-inf * at / 365) * (n ? .985 + azar(nom + fecha(f))() * .03 : nom === 'Huevos' ? 1.14 : nom === 'Mantequilla' ? 1.08 : 1) * 100) / 100; o.push({ d: fecha(f), prov, f: 'C' + fecha(f).slice(2).replace(/-/g, ''), nom, uni, q, pu: u, t: Math.round(u * q * 100), ta: tasaEj(at) }); } }
+    o.push({ d: fecha(dia(hoy, 2)), prov: 'Embutidos Sol', f: 'C-77', nom: 'Aceite', uni: 'litro', q: 18, pu: 2.75, t: 4950, ta: tasaEj(2) }); return o;
+  }
+  const f2 = (hoy, n) => fecha(dia(hoy, n));
+  const cobrar = hoy => [['Colegio Los Pinos', '', 18500, 24, 9], ['Pedro Guevara', clientes[3].cedula, 4200, 40, 25], ['Oficina Técnica Delta', '', 9600, 12, -3], ['Marta Gil', clientes[24].cedula, 2400, 6, -9]].map(([n, c, s, a, v], i) => ({ n, c, f: 'F-' + (310 + i), d: f2(hoy, a), v: f2(hoy, v), s }));
+  const pagar = hoy => [['Lácteos Sur', 41200, 16, 1], ['Molinos del Este', 28400, 9, -5], ['Helados Oriente', 105600, 8, -7], ['Granja La Loma', 26400, 30, 8], ['Embutidos Sol', 42000, 4, -14]].map(([n, s, a, v], i) => ({ n, c: '', f: 'P-' + (88 + i), d: f2(hoy, a), v: f2(hoy, v), s }));
+  // Lotes bancarios por día y método. El último día le falta un Pago Móvil, a propósito.
+  function bancos(hist) { const o = {}; for (const f of hist) if (['pmovil', 'punto', 'zelle'].includes(f.metodo)) { const k = f.dia + '|' + f.metodo; (o[k] ??= { d: f.dia, c: NOMB[f.metodo], m: f.metodo, e: 0, x: 0, ta: f.ta }).e += f.total; } const l = Object.values(o), u = l.filter(x => x.m === 'pmovil').sort((a, b) => a.d < b.d ? 1 : -1)[0]; if (u) u.e -= 850; return l; }
+  const gastos = [['Nómina', 260000], ['Alquiler', 80000], ['Electricidad y gas', 35000], ['Contador', 15000], ['Internet y teléfono', 6000]].map(([n, usd], i) => ({ id: 'g' + i, n, usd }));
+  // Reportes de ejemplo, uno por módulo de Chrystal Ultra Plus.
+  function ejemplo(tipo, hoy) {
+    if (tipo === 'ventas') return ventasEjemplo(hoy); const co = c => (c / 100).toFixed(2).replace('.', ','), fd = d => d.split('-').reverse().join('/'), une = (t, l) => [t, ...l.map(x => x.join(';'))].join('\r\n');
+    if (tipo === 'productos') return une('Categoría;Código;Nombre;Unidad;Costo;Existencia;Precio Máximo;% Utilidad;Moneda', productos.map(p => [p.cat, p.id, p.nombre, 'UND', co(p.anotado * 100), p.queda + 5, co(p.precio * 100), Math.round((1 - p.anotado / p.precio) * 100), 'USD']));
+    if (tipo === 'compras') return une('Fecha;Proveedor;Nro Factura;Descripción;Unidad;Cantidad;Costo Unitario;Total;Moneda;Tasa BCV', compras(hoy).map(c => [fd(c.d), c.prov, c.f, c.nom, c.uni, c.q, co(c.pu * 100), co(c.t), 'USD', co(c.ta * 100)]));
+    if (tipo === 'bancos') return une('Fecha;Descripción;Referencia;Débito;Crédito;Moneda', bancos(historia(hoy, 45)).map((b, i) => [fd(b.d), 'Lote ' + b.c, 9000 + i, '', co(b.e), 'USD']));
+    const pg = tipo === 'cxp'; return une((pg ? 'Proveedor' : 'Cliente;Cédula') + ';Nro Factura;Fecha;Vencimiento;Saldo Pendiente;Moneda', (pg ? pagar : cobrar)(hoy).map(c => [c.n, ...(pg ? [] : [c.c]), c.f, fd(c.d), fd(c.v), co(c.s), 'USD']));
+  }
+  const D = { mesesViejos, mermaMes, compras, cobrar, pagar, bancos, gastos, ejemplo, tasaEj, ventasEjemplo, insumos, recetas, productos, clientes, zonas, historia, archivoChrystal, fecha, dia };
   if (typeof module !== 'undefined') module.exports = D; else raiz.D = D;
 })(globalThis);

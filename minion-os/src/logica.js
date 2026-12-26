@@ -44,7 +44,7 @@
   // Precio para llegar al margen, redondeado hacia arriba a 5 centavos.
   const precioSugerido = (costo, meta) => Math.ceil(+(costo / (1 - meta) * 20).toFixed(6)) / 20;
 
-  // ---------- Archivo de Cristy ----------
+  // ---------- Archivo de Chrystal Ultra Plus ----------
   function leerCSV(texto) {
     texto = String(texto).replace(/^\uFEFF/, '');
     const l1 = texto.split(/\r?\n/, 1)[0];
@@ -144,19 +144,22 @@
   const CAMPOS = {
     fecha: ['fecha', 'fechahora', 'fechaemision', 'dia', 'date'], hora: ['hora', 'time'],
     factura: ['factura', 'nrofactura', 'numerofactura', 'nfactura', 'ticket', 'documento', 'nrodocumento', 'recibo', 'orden', 'pedido'],
-    sku: ['codigosku', 'codigo', 'sku', 'codigoproducto', 'cod', 'referencia'], producto: ['producto', 'nombreproducto', 'descripcion', 'articulo', 'item', 'nombre'],
+    sku: ['codigosku', 'codigo', 'sku', 'codigoproducto', 'cod'], producto: ['producto', 'nombreproducto', 'descripcion', 'articulo', 'item', 'nombre'],
     categoria: ['categoria', 'departamento', 'grupo', 'linea', 'familia'], cant: ['cantidad', 'cant', 'unidades', 'qty', 'vendidos'],
     precio: ['preciounitario', 'precio', 'preciomaximo', 'precioventa', 'pvp', 'punitario'], total: ['total', 'importe', 'monto', 'totalusd', 'ventatotal', 'subtotal'],
     costo: ['costo', 'costounitario', 'costoactual', 'coste'], stock: ['existencia', 'existencias', 'stock', 'inventario'],
     metodo: ['metodopago', 'metododepago', 'formadepago', 'formapago', 'pago', 'tipodepago'], cedula: ['cedulacliente', 'cedula', 'rif', 'cirif', 'documentocliente', 'cedularif'],
-    cliente: ['nombrecliente', 'cliente', 'razonsocial'], moneda: ['moneda', 'divisa']
+    cliente: ['nombrecliente', 'cliente', 'razonsocial'], moneda: ['moneda', 'divisa'],
+    tasa: ['tasa', 'tasabcv', 'tasacambio', 'tasadecambio', 'factorcambio'], zona: ['zona', 'zonadelivery', 'sector'], unidad: ['unidad', 'unidadmedida', 'unidadcompra', 'presentacion', 'und'],
+    proveedor: ['proveedor', 'nombreproveedor'], vence: ['vencimiento', 'fechavencimiento', 'fechadevencimiento', 'vence', 'fechavence'], saldo: ['saldo', 'saldopendiente', 'pendiente', 'saldoactual'],
+    entra: ['credito', 'creditos', 'haber', 'ingreso', 'ingresos', 'abono', 'entrada'], sale: ['debito', 'debitos', 'debe', 'egreso', 'egresos', 'cargo', 'salida'], ref: ['referencia', 'nroreferencia', 'concepto', 'numeroreferencia']
   };
   // Devuelve { campo: número de columna }. Primero nombres exactos, después parecidos.
   function emparejar(cab) {
     const c = cab.map(llano), m = {}, usadas = new Set();
     const toma = (k, i) => { if (i >= 0) { m[k] = i; usadas.add(i); } };
     for (const k in CAMPOS) for (const n of CAMPOS[k]) if (!(k in m)) toma(k, c.findIndex((x, i) => x === n && !usadas.has(i)));
-    for (const k in CAMPOS) if (!(k in m)) toma(k, c.findIndex((x, i) => x && !usadas.has(i) && (/cliente/.test(x) ? k === 'cliente' || k === 'cedula' : true) && CAMPOS[k].some(n => n.length > 3 && x.includes(n))));
+    for (const k in CAMPOS) if (!(k in m)) toma(k, c.findIndex((x, i) => x && !usadas.has(i) && (/cliente/.test(x) ? k === 'cliente' || k === 'cedula' : /proveedor/.test(x) ? k === 'proveedor' : /venc/.test(x) ? k === 'vence' : true) && CAMPOS[k].some(n => n.length > 3 && x.includes(n))));
     return m;
   }
   // Los reportes suelen traer títulos arriba: busca la fila que más parece un encabezado.
@@ -165,7 +168,14 @@
     filas.slice(0, 25).forEach((f, i) => { const p = Object.keys(emparejar(f.map(x => typeof x === 'string' ? x : ''))).length; if (p > pts) { pts = p; mejor = i; } });
     return { fila: mejor, puntos: pts };
   }
-  const tipoArchivo = m => 'cant' in m && ('fecha' in m || 'factura' in m || 'total' in m) ? 'ventas' : 'costo' in m || 'stock' in m || 'precio' in m ? 'productos' : 'ventas';
+  // Reconoce el reporte por sus columnas y, si hay duda, por el nombre del archivo o de la hoja.
+  function tipoArchivo(m, nombre = '') {
+    const n = llano(nombre), h = k => k in m;
+    if (h('entra') || h('sale') || (/banco|extracto|movimiento/.test(n) && !h('cant'))) return 'bancos';
+    if (h('saldo') && !h('cant')) return h('proveedor') || /pagar|cxp/.test(n) ? 'cxp' : 'cxc';
+    if (h('cant') && (h('proveedor') || /compra/.test(n))) return 'compras';
+    return h('cant') && (h('fecha') || h('factura') || h('total')) ? 'ventas' : h('costo') || h('stock') || h('precio') ? 'productos' : 'ventas';
+  }
   const dinero = v => typeof v === 'number' ? v : /^\D*[1-9]\d{0,2}([.,])\d{3}(\1\d{3})*\D*$/.test(String(v ?? '')) ? Number(String(v).replace(/[^\d-]/g, '')) : numero(v);
   const cifra = v => typeof v === 'number' ? v : numero(v);
   const dos = n => String(n).padStart(2, '0');
@@ -189,6 +199,8 @@
     return /zelle/.test(s) ? 'zelle' : /movil/.test(s) ? 'pmovil' : /punto|tarjeta|debito|credito|td[dc]/.test(s) ? 'punto' : /\bbs\b|bolivar|\bves\b/.test(s) ? 'bs' : /usd|dolar|divisa|\$/.test(s) ? 'usd' : 'otro';
   }
   const esBs = (t, def) => { const s = llano(t || ''); return s ? /^(bs|bsd|bss|ves|bolivar)/.test(s) : def; };
+  // Tasa de una fila: la que trae el archivo; si no, la guardada para esa fecha; si no, la indicada al cargar.
+  const tasaFila = (propia, d, op) => propia > 0 ? propia : op.tasas?.[d] || op.tasa || 1;
   // op: { bs: los montos vienen en bolívares, tasa }. Los totales salen en centavos de USD.
   function leerVentas(filas, desde, m, op = {}) {
     const out = [], malas = [], av = { total: 0, devueltas: 0 }, prods = {}, v = (r, k) => k in m ? r[m[k]] : undefined, txt = x => String(x ?? '').trim();
@@ -209,9 +221,10 @@
       if ('fecha' in m && !fe && !hereda) { malo('la fecha no se entiende'); continue; }
       const hh = 'hora' in m ? leerHora(v(r, 'hora')) : -1;
       if (!hereda) ant = { f: f || 'fila' + (n + 1), d: fe ? fe.d : '', h: hh >= 0 ? hh : fe ? fe.h : -1, c: txt(v(r, 'cedula')), n: txt(v(r, 'cliente')), m: metodoPago(v(r, 'metodo')) };
-      const div = esBs(txt(v(r, 'moneda')), !!op.bs) ? op.tasa : 1, s = cod || llano(nom);
+      const enBs = esBs(txt(v(r, 'moneda')), !!op.bs), ta = tasaFila(cifra(v(r, 'tasa')), ant.d, op), div = enBs ? ta : 1, s = cod || llano(nom);
       if (q < 0 || t < 0) av.devueltas++;
-      out.push({ ...ant, s, q, t: cent(t / div) });
+      // Doble registro: monto original, tasa de esa fecha y su equivalente en USD, que ya no cambia.
+      out.push({ ...ant, z: txt(v(r, 'zona')), s, q, t: cent(t / div), o: cent(t), mo: enBs ? 'Bs' : 'USD', ta });
       const co = cifra(v(r, 'costo')), P = prods[s] ??= { sku: s, nombre: nom || cod, cat: txt(v(r, 'categoria')) || 'Sin categoría' };
       P.precio = Math.abs(t / q) / div; if (co > 0) P.costo = co / div;
     }
@@ -228,6 +241,34 @@
     }
     return { productos: out, malas };
   }
+  // Recorre las filas con datos de un reporte administrativo y aparta las que fallan.
+  function recorrer(filas, desde, m, op, f) {
+    const out = [], malas = [], mp = 'fecha' in m && esMesPrimero(filas.slice(desde).map(r => r[m.fecha])), txt = x => String(x ?? '').trim();
+    for (let n = desde; n < filas.length; n++) {
+      const r = filas[n]; if (!r || !r.some(x => txt(x)) || r.some(x => /^(sub)?total/i.test(txt(x)))) continue;
+      const v = k => k in m ? r[m[k]] : undefined, d = leerFecha(v('fecha'), mp)?.d || '', ta = tasaFila(cifra(v('tasa')), d, op), enBs = esBs(txt(v('moneda')), !!op.bs);
+      const x = f({ v, t: k => txt(v(k)), $: k => dinero(v(k)), n: k => cifra(v(k)), d, ta, div: enBs ? ta : 1, enBs, fecha: k => leerFecha(v(k), mp)?.d || '' });
+      typeof x === 'string' ? malas.push({ fila: n + 1, motivo: x }) : out.push(x);
+    }
+    return { filas: out, malas };
+  }
+  const leerCompras = (filas, desde, m, op = {}) => recorrer(filas, desde, m, op, r => {
+    const nom = r.t('producto') || r.t('sku'), q = r.n('cant'); let pu = r.$('costo'), t = r.$('total'); if (!(pu > 0)) pu = r.$('precio');
+    if (!nom) return 'no dice qué se compró'; if (!(q > 0)) return 'la cantidad no es un número válido'; if (!(t > 0) && !(pu > 0)) return 'no tiene costo ni total';
+    if (!r.d) return 'la fecha no se entiende'; if (!(t > 0)) t = pu * q; if (!(pu > 0)) pu = t / q;
+    return { d: r.d, prov: r.t('proveedor') || 'Sin proveedor', f: r.t('factura'), nom, uni: r.t('unidad'), q, pu: pu / r.div, t: cent(t / r.div), o: cent(t), mo: r.enBs ? 'Bs' : 'USD', ta: r.ta };
+  });
+  // Cuentas por cobrar y por pagar.
+  const leerCuentas = (filas, desde, m, op = {}) => recorrer(filas, desde, m, op, r => {
+    const n = r.t(op.pagar ? 'proveedor' : 'cliente') || r.t('cliente') || r.t('proveedor') || r.t('cedula'), s = isNaN(r.$('saldo')) ? r.$('total') : r.$('saldo');
+    if (!n) return 'no dice de quién es la cuenta'; if (isNaN(s)) return 'el saldo no es un número';
+    return { n, c: r.t('cedula'), f: r.t('factura'), d: r.d, v: r.fecha('vence') || r.d, s: cent(s / r.div), o: cent(s), mo: r.enBs ? 'Bs' : 'USD', ta: r.ta };
+  });
+  const leerBancos = (filas, desde, m, op = {}) => recorrer(filas, desde, m, op, r => {
+    let e = r.$('entra') || 0, x = Math.abs(r.$('sale') || 0); if (!e && !x) { const t = r.$('total'); if (t > 0) e = t; else x = -t || 0; }
+    if (!r.d) return 'la fecha no se entiende'; if (!e && !x) return 'no tiene monto';
+    const c = [r.t('producto'), r.t('ref'), r.t('metodo')].filter(Boolean).join(' '); return { d: r.d, c, m: metodoPago(c), e: cent(e / r.div), x: cent(x / r.div), o: cent(e || -x), mo: r.enBs ? 'Bs' : 'USD', ta: r.ta };
+  });
   // Une el listado con lo vendido: por código y, si no coincide, por nombre.
   function unirProductos(base, nuevos) {
     const o = Object.fromEntries(Object.entries(base).map(([k, p]) => [k, { ...p }])), nom = {}; for (const k in o) nom[llano(o[k].nombre)] = k;
@@ -256,6 +297,50 @@
     r.tickets = tk.size; r.gana = Math.round(r.gana); r.cobertura = r.total ? r.conCosto / r.total : 0; return r;
   }
 
+  // ---------- Costos desde Compras ----------
+  // Propone, nunca aplica. Un salto grande suele ser un error de unidad (caja contra kilo).
+  function proponerCosto(compra, insumo, tasa) {
+    const hoy = insumo.moneda === 'Bs' ? insumo.precio / tasa : insumo.precio, base = compra.pu * insumo.contenido, r = compra.pu / hoy, rb = base / hoy;
+    const cerca = x => x > .6 && x < 1.6; return { hoy, nuevo: compra.pu, cambio: r - 1, porBase: base, cambioBase: rb - 1, dudoso: !cerca(r), pareceBase: !cerca(r) && cerca(rb) };
+  }
+  const redondeado = c => c > 0 && cent(c) % 50 === 0 && Math.abs(c * 100 - cent(c)) < .01;
+  const lineaNegocio = cat => { const c = llano(cat || ''); return /helado/.test(c) ? 'Helado duro' : /bebida|refresco|jugo|malta|cafeteria|golosina|confiteria/.test(c) ? 'Reventa y cafetería' : /delivery|extra/.test(c) ? 'Delivery' : 'Producción propia'; };
+  // Orientativo: la cédula solo aproxima una generación.
+  const cohorte = ced => { const n = Number(cedula(ced)); return !n ? null : n < 1e7 ? 'Menos de 10M' : n < 1.6e7 ? '10M a 15M' : n < 2.3e7 ? '16M a 22M' : n <= 3e7 ? '23M a 30M' : 'Más de 30M'; };
+
+  // ---------- Dirección financiera ----------
+  // Agrupa ventas por mes una sola vez; las pantallas leen este resumen y no las facturas.
+  function porMes(filas, prods) {
+    const o = {}, tk = {};
+    for (const f of filas) {
+      if (!f.d) continue; const k = f.d.slice(0, 7), P = prods[f.s] || {}, cat = P.cat || 'Sin categoría', x = o[k] ??= { ym: k, t: 0, bs: 0, conCosto: 0, costo: 0, tk: 0, prods: {}, cats: {}, metodos: {}, zonas: {}, dias: {} };
+      const c = P.costo > 0 ? P.costo * f.q * 100 : 0; x.t += f.t; x.bs += f.t * (f.ta || 0); if (c) { x.conCosto += f.t; x.costo += c; }
+      const p = x.prods[f.s] ??= { q: 0, t: 0, g: 0, c: 0 }; p.q += f.q; p.t += f.t; if (P.costo > 0) { p.g += f.t - c; p.c = 1; }
+      x.cats[cat] = (x.cats[cat] || 0) + f.t; x.metodos[f.m] = (x.metodos[f.m] || 0) + f.t; x.dias[f.d] = 1;
+      if (f.z) { const z = x.zonas[f.z] ??= { t: 0, g: 0 }; z.t += f.t; if (c) z.g += f.t - c; }
+      const id = f.d + '|' + f.f; if (!(tk[k] ??= new Set()).has(id)) { tk[k].add(id); x.tk++; }
+    }
+    return o;
+  }
+  // Estado de resultados gerencial, en centavos de USD.
+  function resultado(m, { merma = 0, gastos = 0 } = {}) {
+    const ventas = Math.round(m.t), costo = Math.round(m.costo), bruta = ventas - costo, neta = bruta - merma - gastos;
+    return { ventas, costo, bruta, merma, gastos, neta, mb: ventas ? bruta / ventas : 0, mn: ventas ? neta / ventas : 0, cobertura: ventas ? m.conCosto / m.t : 0 };
+  }
+  const mesMas = (ym, n) => { const [a, m] = ym.split('-').map(Number), x = a * 12 + m - 1 + n; return Math.floor(x / 12) + '-' + dos(x % 12 + 1); };
+  const diasMes = ym => { const [a, m] = ym.split('-').map(Number); return new Date(a, m, 0).getDate(); };
+  const variacion = (a, b) => b ? (a - b) / Math.abs(b) : null;
+  function sumaMeses(ms) { const r = { t: 0, bs: 0, conCosto: 0, costo: 0, tk: 0, prods: {}, cats: {}, zonas: {} }; for (const m of ms) { for (const k of ['t', 'bs', 'conCosto', 'costo', 'tk']) r[k] += m[k]; for (const c in m.cats) r.cats[c] = (r.cats[c] || 0) + m.cats[c]; for (const p in m.prods) { const x = r.prods[p] ??= { q: 0, t: 0, g: 0, c: 0 }; x.q += m.prods[p].q; x.t += m.prods[p].t; x.g += m.prods[p].g; x.c ||= m.prods[p].c; } } return r; }
+  // Clientes del mes anterior que volvieron este mes.
+  function retencion(filas, ym) { const a = new Set(), b = new Set(), ant = mesMas(ym, -1); for (const f of filas) { const c = cedula(f.c); if (!c) continue; if (f.d.startsWith(ant)) a.add(c); else if (f.d.startsWith(ym)) b.add(c); } return a.size ? { antes: a.size, volvieron: [...a].filter(c => b.has(c)).length } : null; }
+  // Índice de precios de insumos en Bs contra la tasa, base 100 en el primer mes. Encadena solo insumos presentes en ambos meses.
+  function inflacion(compras) {
+    const o = {}; for (const c of compras) { const m = o[c.d.slice(0, 7)] ??= { p: {}, ta: [] }; (m.p[llano(c.nom)] ??= []).push(c.pu * c.ta); m.ta.push(c.ta); }
+    const med = a => a.reduce((x, y) => x + y, 0) / a.length, ms = Object.keys(o).sort(); let i = 100; const t0 = ms.length ? med(o[ms[0]].ta) : 1;
+    return ms.map((k, n) => { if (n) { const a = o[ms[n - 1]].p, b = o[k].p, com = Object.keys(b).filter(x => a[x]); if (com.length) i *= Math.exp(med(com.map(x => Math.log(med(b[x]) / med(a[x]))))); } return { ym: k, insumos: i, bcv: med(o[k].ta) / t0 * 100 }; });
+  }
+  function presupuesto(r, e) { const ventas = Math.round(r.ventas * (1 + e.ventas)), costo = Math.round(r.costo * (1 + e.ventas) * (1 + e.costos)), gastos = Math.round(r.gastos * (1 + e.gastos)), merma = Math.round(r.merma * (1 + e.ventas)); return { ventas, costo, gastos, merma, neta: ventas - costo - gastos - merma }; }
+
   // ---------- Cola sin internet ----------
   // Cada operación lleva id. Si se envía dos veces, el servidor la guarda una sola vez.
   function sincronizar(cola, recibidas) {
@@ -264,6 +349,6 @@
     return { recibidas: [...r], cola: [], nuevas };
   }
 
-  const L = { cent, numero, elegirTasa, costoInsumo, costoReceta, margen, semaforo, precioSugerido, leerCSV, importarVentas, METODOS, cierre, pronostico, merma, matriz, combos, cedula, segmento, sincronizar, emparejar, hallarCabecera, tipoArchivo, leerFecha, metodoPago, leerVentas, leerProductos, unirProductos, masDias, diaSem, analizar };
+  const L = { cent, numero, elegirTasa, costoInsumo, costoReceta, margen, semaforo, precioSugerido, leerCSV, importarVentas, METODOS, cierre, pronostico, merma, matriz, combos, cedula, segmento, sincronizar, emparejar, hallarCabecera, tipoArchivo, leerFecha, metodoPago, leerVentas, leerProductos, unirProductos, masDias, diaSem, analizar, llano, leerCompras, leerCuentas, leerBancos, proponerCosto, redondeado, lineaNegocio, cohorte, porMes, resultado, mesMas, diasMes, variacion, sumaMeses, retencion, inflacion, presupuesto };
   if (typeof module !== 'undefined') module.exports = L; else raiz.L = L;
 })(globalThis);
