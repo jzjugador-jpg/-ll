@@ -7,7 +7,7 @@ edad: 6-15
 duracion: 50
 personaje: Curi
 serie: ¡Me duele! La salud
-mecanicas: cuento animado, unir columnas, fábrica, semáforo de buenas ideas, lluvia de verbos, camino, caza la trampa, ruleta de consejos
+mecanicas: cuento animado, unir columnas, fábrica, semáforo de buenas ideas, lluvia de verbos, camino, caza la trampa, ruleta de consejos, máquina de disparates
 tarea_pdf: no
 -->
 <!DOCTYPE html>
@@ -19,7 +19,7 @@ tarea_pdf: no
 <script src="../assets/puntos.js"></script><script src="../assets/motor.js"></script>
 <script>
 CLASE({
- titulo:'¿Qué tengo que hacer?', ruta:'La salud', unidad:'salud', n:3, color:'#8FD8F7', sello:'maletin',
+ titulo:'¿Qué tengo que hacer?', ruta:'La salud', unidad:'salud', n:3, voz:'salud-3', color:'#8FD8F7', sello:'maletin',
  intro:{peque:'Curi necesita un ayudante. ¿Sabes dar buenos consejos?', teen:'Todo el mundo da consejos. Los tuyos, además, van a estar bien dichos.'},
  saludo:'Hoy eres mi ayudante. ¡Danos consejos!', saludoEn:'Today you are my assistant. Give us good advice!',
  puede:'Puede dar consejos de salud: «Tienes que descansar», «Hay que beber agua».',
@@ -27,19 +27,19 @@ CLASE({
  deber:{peque:'Haz un cartel para tu casa con tres normas: «Hay que…». Ponle dibujos.', teen:'Haz un vídeo o un audio de 40 segundos: «Cinco cosas que hay que hacer para estar bien». Usa «hay que» y «tienes que».'},
  antes:'El alumno ya dice «me duele», «tengo» y «estoy». Empieza tú con teatro: «¡Tengo fiebre! ¿Qué hago?» y acepta cualquier respuesta. Hoy la mejoramos.',
  edad:'En <b>Peque</b> se trabaja tengo / tienes que y pocas acciones. En <b>Teen</b> se añade «hay que» frente a «tienes que», más personas y consejos sobre pantallas, sueño y deporte.',
- corto:'Haz las actividades 1, 2, 4 y 8.',
+ corto:'Haz las actividades 1, 2, 4 y 8. Y si os queda un minuto, tirad de la máquina: es el postre.',
  acts:[
  {tipo:'cuento',ico:'maletin',t:'El puente QUE',d:'Sin puente no se pasa',min:6,orden:'Mira y escucha',pose:'hola',bo:'Entre «tengo» y el verbo hay un puente. Se llama QUE.',en:'The bridge QUE joins TENGO with the action verb: tengo QUE dormir.',
   nota:'<b>Objetivo:</b> <i>tener + que + verbo sin cambiar</i>. Haz el puente con los brazos cada vez que digas «que». <q>Tengo… ¡puente!… dormir.</q> <b>Criterio:</b> si dice «tengo dormir», no corrijas con palabras: haz el gesto del puente y espera.',
   peque:{fin:'¡Has cruzado el puente!',items:[
-   {img:['nico:mal','c_fiebre'],t:'Nico tiene fiebre. ¿Qué hace?',b:'¡Hay un problema! Necesitamos un consejo.'},
-   {img:['nico:mal','cama'],t:'{Tienes} [que] dormir, Nico.',b:'Mira: tienes, puente QUE, dormir.'},
+   {img:['nico:mal','c_fiebre'],q:'curi',cae:'termometro',t:'Nico tiene fiebre. ¿Qué hace?',b:'¡Hay un problema! Necesitamos un consejo.'},
+   {img:['nico:mal','cama'],q:'curi',t:'{Tienes} [que] dormir, Nico.',b:'Mira: tienes, puente QUE, dormir.'},
    {img:['curi-piensa','agua'],t:'{Tienes} ___ beber agua.',b:'¡El puente se ha roto! ¿Qué palabra falta?',op:['[que]','de','a'],ay:'El puente se llama QUE.',ok:'Tienes que beber agua.'},
    {img:['leo:mal','jarabe'],t:'{Tengo} [que] ___ el jarabe.',b:'Después del puente, el verbo no cambia.',op:['tomar','tomo','toma'],ay:'Termina en -ar, -er o -ir.',ok:'Tengo que tomar el jarabe.'},
    {img:['nico:feliz','ana:feliz'],t:'{Hay que} lavarse las manos. ¡Todos!',b:'¿Es para todo el mundo? Entonces: «Hay que».'}]},
   teen:{fin:'Puente construido',items:[
-   {img:['sara:mal','ahora'],t:'Sara duerme cuatro horas y juega hasta las tres.',b:'Sara necesita un consejo. Con cariño.'},
-   {img:['sara:mal','cama'],t:'{Tienes} [que] dormir más.',x:'tener + que + infinitivo',b:'Un consejo directo para una persona.'},
+   {img:['sara:mal','ahora'],q:'curi',cae:'ahora',t:'Sara duerme cuatro horas y juega hasta las tres.',b:'Sara necesita un consejo. Con cariño.'},
+   {img:['sara:mal','cama'],q:'curi',t:'{Tienes} [que] dormir más.',x:'tener + que + infinitivo',b:'Un consejo directo para una persona.'},
    {img:['curi-piensa'],t:'Mañana ___ estudiar.',b:'Yo, mañana, obligación. ¿Cuál es?',op:['{tengo} [que]','tengo','tengo de'],ay:'Falta el puente QUE.',ok:'Tengo que estudiar.'},
    {img:['jabon','agua'],t:'{Hay que} beber agua cuando hace calor.',b:'¿Es para todo el mundo? «Hay que». No cambia nunca.'},
    {img:['colegio'],t:'En esta clase ___ hablar español.',b:'Es una norma para todos.',op:['{hay que}','hay de','tiene'],ay:'Es para todos, no para una persona.',ok:'Hay que hablar español. ¡Y lo haces!'}]}},
@@ -73,6 +73,10 @@ CLASE({
  {tipo:'ruleta',ico:'condicional',t:'Doctor Consejo',d:'Gira y aconseja',min:8,orden:'Da un consejo',pose:'feliz',bo:'Ahora el médico eres tú. ¡Danos un consejo!',en:'You\'re the doctor. Spin and give advice.',
   nota:'<b>Objetivo:</b> dar consejos de verdad. Tú haces de paciente y te quejas mucho. <q>¡Ay, doctor, tengo un hambre…! ¿Qué tengo que hacer?</q> <b>Criterio:</b> «¡Lo dijo!» solo si aparece «tienes que» + infinitivo. Si da dos consejos, celébralo.',
   peque:{n:6,fin:'¡Título de doctor Consejo!',items:[['c_fiebre','«Tengo fiebre.»','Tienes [que] descansar y beber agua.'],['c_frio','«Tengo mucho frío.»','Tienes [que] ponerte un gorro.'],['c_hambre','«Tengo hambre.»','Tienes [que] comer fruta.'],['c_cansado','«Estoy cansado.»','Tienes [que] dormir.'],['c_mocos','«Tengo mocos.»','Tienes [que] usar un pañuelo.'],['c_tos','«Tengo tos.»','Tienes [que] tomar el jarabe.']]},
-  teen:{n:7,fin:'Consulta llena mañana',items:[['ahora','«Juego hasta las tres y no me despierto.» Dos consejos.','Tienes [que] apagar la consola y tienes [que] dormir más.'],['colegio','«Me duele la espalda.» Un consejo.','Tienes [que] llevar menos peso.'],['c_cansado','«Mañana tengo un examen y estoy agotada.»','Tienes [que] descansar esta noche.'],['balon','«Quiero entrar en el equipo.» Dos consejos.','Tienes [que] entrenar mucho y hay [que] comer bien.'],['sopa','«Solo como patatas fritas.»','Tienes [que] comer fruta y verdura.'],['medijo','Tres normas para usar bien el móvil: «Hay que…»','Hay [que] apagarlo por la noche.'],['curi-piensa','Pide tú un consejo a tu profe.','¿Qué tengo [que] hacer para…?']]}}
+  teen:{n:7,fin:'Consulta llena mañana',items:[['ahora','«Juego hasta las tres y no me despierto.» Dos consejos.','Tienes [que] apagar la consola y tienes [que] dormir más.'],['colegio','«Me duele la espalda.» Un consejo.','Tienes [que] llevar menos peso.'],['c_cansado','«Mañana tengo un examen y estoy agotada.»','Tienes [que] descansar esta noche.'],['balon','«Quiero entrar en el equipo.» Dos consejos.','Tienes [que] entrenar mucho y hay [que] comer bien.'],['sopa','«Solo como patatas fritas.»','Tienes [que] comer fruta y verdura.'],['medijo','Tres normas para usar bien el móvil: «Hay que…»','Hay [que] apagarlo por la noche.'],['curi-piensa','Pide tú un consejo a tu profe.','¿Qué tengo [que] hacer para…?']]}},
+ {tipo:'maquina',ico:'pulpo',t:'Máquina de disparates',d:'Los peores consejos del mundo',min:5,orden:'Da un consejo loco',pose:'gafas',bo:'¡Tira de la palanca! Sale una frase loquísima.',en:'Pull the lever, say the silly sentence, then invent your own ending.',
+  nota:'<b>Objetivo:</b> hablar riendo. El alumno dice la frase entera con la voz que pide la pantalla. <q>Dame el consejo muy serio, como un médico famoso.</q> En las dos últimas falta el final y <b>lo inventa él</b>: cuanto más raro, mejor. <b>Criterio:</b> solo cuenta que se entienda. Exagera tú primero para que pierda la vergüenza.',
+  peque:{fin:'¡Qué risa!',tiras:[[['Si tienes tos,','c_tos'],['Si tienes sueño,','c_cansado'],['Si tienes frío,','c_frio'],['Si tienes hambre,','c_hambre'],['Si estás mareado,','c_mareado']],[['tienes [que] bailar','curi-baile1'],['tienes [que] dormir','cama'],['tienes [que] cantar','opinar'],['tienes [que] saltar','balon'],['tienes [que] correr','viajes']],[['con un pulpo.','pulpo'],['dentro de la nevera.','nevera'],['con un calcetín en la cabeza.','calcetin'],['con mi abuela.','abuela'],['como un pingüino.','pinguino']]]},
+  teen:{fin:'Guion para una serie',tiras:[[['Si tienes un examen,','colegio'],['Si te duele la espalda,','c_cansado'],['Para dormir bien,','cama'],['Si tu dragón está resfriado,','dragon'],['Para ser famoso,','deseos']],[['hay [que] pedir perdón','hola'],['hay [que] escribir una canción','opinar'],['hay [que] hacer yoga','curi-baile2'],['hay [que] comer sopa','sopa'],['hay [que] bailar tango','curi-baile1']],[['con un vampiro simpático.','vampiro'],['delante de una nevera abierta.','nevera'],['abrazando un cactus.','cactus'],['con un plátano en cada oreja.','platano'],['a las tres de la mañana.','ahora']]]}}
  ]});
 </script></body></html>

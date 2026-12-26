@@ -1,0 +1,27 @@
+body.gala{--fuerte:#fff;--sobre:#E2E6FF;background:radial-gradient(120% 90% at 50% 0,#5B4BC4 0,#2B2F75 55%,#171B45 100%) no-repeat #171B45;overflow-x:hidden}
+.gala main{width:min(1500px,100%);padding:6px 20px 24px}
+.sala{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:26px;align-items:center;transition:opacity .4s}
+/* el diploma: A4 apaisado; todo se mide en su propio ancho para que en papel salga igual */
+.dip{container-type:inline-size;width:min(100%,calc((100vh - 104px)*1.414));margin:0 auto;aspect-ratio:1.414;position:relative;border-radius:14px;background:#FFFBEF;color:#1B2547;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.dip .in{position:absolute;inset:1.6cqw;border:.65cqw solid var(--n);border-radius:1.2cqw;display:grid;grid-template-rows:auto auto auto 1fr auto auto;justify-items:center;text-align:center;padding:2.2cqw 4cqw 1.8cqw}
+.dip .in:before{content:"";position:absolute;inset:.65cqw;border:.2cqw solid #1B2547;border-radius:.6cqw;pointer-events:none}
+.dip .esq{position:absolute;width:8.5cqw;height:8.5cqw;object-fit:contain}.dip .esq:nth-of-type(1){left:2.4cqw;top:2cqw}.dip .esq:nth-of-type(2){right:2.4cqw;top:2cqw}
+.dip h1{font-size:4.3cqw;letter-spacing:-.01em}.dip h1 small{display:block;font:700 1.7cqw Nunito;margin-bottom:.4cqw}
+.dip .otor{font:700 1.65cqw Nunito;margin-top:.9cqw}
+.dip .nom{margin-top:.6cqw;font:600 7.2cqw/1.05 Fredoka;color:#1B2547;border:0;background:none;text-align:center;width:80cqw;padding:0;border-bottom:.3cqw dotted #A9B4CE}
+.dip .nom::placeholder{color:#C4CCDD}
+.dip .por{font:700 2.25cqw/1.4 Nunito;max-width:74cqw;align-self:center;text-wrap:balance}
+.sellos{align-items:start;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw;width:100%}
+.hue{padding:0;position:relative;text-align:center}.hue .aro{display:block;width:12.4cqw;height:12.4cqw;border-radius:50%;border:.35cqw dashed #A9B4CE;margin:0 auto .5cqw;font:600 4.4cqw/11.6cqw Fredoka;color:#A9B4CE}
+.hue b{display:block;font:600 1.75cqw/1.1 Fredoka}.hue span{display:block;font:700 1.28cqw/1.25 Nunito;margin-top:.35cqw}
+.hue svg{position:absolute;left:50%;top:-.4cqw;width:13.6cqw;margin-left:-6.8cqw;display:none}.hue.ya svg{display:block}.hue.ya .aro{visibility:hidden}
+.pie{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4cqw;width:100%;margin-top:1.1cqw;align-items:end}.pie div{font:700 1.3cqw Nunito;border-top:.2cqw solid #1B2547;padding-top:.3cqw}.pie input{display:block;width:100%;border:0;background:none;text-align:center;font:600 1.9cqw Fredoka;color:#1B2547;padding:0 0 .2cqw}
+/* a la derecha: el presentador */
+.pres{display:flex;flex-direction:column;gap:16px;align-items:center}.pres .globo:before{left:46%;top:auto;bottom:-9px;transform:rotate(45deg)}
+/* telón */
+.telon{position:fixed;inset:0;z-index:6;pointer-events:none}.telon i{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#8E1626 0 3%,#C92A3B 7%,#E8485A 10%,#A81C2D 14%);will-change:transform;transition:transform 1.9s cubic-bezier(.6,0,.25,1)}.telon i:nth-child(1){left:0;transform-origin:0 0}.telon i:nth-child(2){right:0;transform-origin:100% 0}.telon.abre i:nth-child(1){transform:translateX(-102%)}.telon.abre i:nth-child(2){transform:translateX(102%)}
+.telon:before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:78px;background:radial-gradient(60px 74px at 60px 0,#E8485A 96%,transparent) 0 0/120px 78px,#8E1626;-webkit-mask:radial-gradient(60px 76px at 60px 0,#000 97%,transparent) 0 0/120px 78px;mask:radial-gradient(60px 76px at 60px 0,#000 97%,transparent) 0 0/120px 78px;transition:transform .9s 1.2s}.telon.abre:before{transform:translateY(-100%)}
+.inv{position:fixed;inset:0;z-index:7;display:grid;place-items:center;text-align:center;color:#fff}.inv h1{font-size:clamp(38px,5.6vw,78px);text-shadow:0 5px 0 rgba(60,0,10,.35)}.inv p{font:700 23px Nunito;margin:10px 0 20px}.inv input{font:700 26px Nunito;border:0;border-radius:18px;padding:13px 20px;text-align:center;width:320px;max-width:90vw;margin-bottom:18px}
+.foto{position:fixed;left:50%;bottom:0;width:min(1050px,96vw);z-index:5;translate:-50% 0;pointer-events:none}
+@media(max-width:1000px){.sala{grid-template-columns:1fr}.pres{flex-direction:row-reverse}.pres #act{height:120px}.pres .globo:before{left:-9px;bottom:45%}}
+@media print{@page{size:A4 landscape;margin:0}.gala .barra,.pres,.telon,.inv,.foto{display:none!important}body.gala,.gala main{background:#fff!important;padding:0;margin:0;width:auto;display:block}.sala{display:block}.dip{width:297mm;height:209.5mm;aspect-ratio:auto;box-shadow:none;border-radius:0;transform:none!important}.dip *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.dip input::placeholder{color:transparent}}

@@ -7,7 +7,7 @@ edad: 6-15
 duracion: 50
 personaje: Curi
 serie: ¡Me duele! La salud
-mecanicas: cuento animado, memoria, dos mochilas, escucha y elige, camino, conversación, duelo contra el profe, ruleta de mímica
+mecanicas: cuento animado, memoria, dos mochilas, escucha y elige, camino, conversación, duelo contra el profe, ruleta de mímica, máquina de disparates
 tarea_pdf: no
 -->
 <!DOCTYPE html>
@@ -19,7 +19,7 @@ tarea_pdf: no
 <script src="../assets/puntos.js"></script><script src="../assets/motor.js"></script>
 <script>
 CLASE({
- titulo:'¿Qué te pasa?', ruta:'La salud', unidad:'salud', n:2, color:'#FF9DB6', sello:'c_fiebre',
+ titulo:'¿Qué te pasa?', ruta:'La salud', unidad:'salud', n:2, voz:'salud-2', color:'#FF9DB6', sello:'c_fiebre',
  intro:{peque:'Las caras de Curi están muy raras hoy. ¿Qué les pasa?', teen:'«No voy a clase, estoy fatal». Vale, pero… ¿qué te pasa exactamente?'},
  saludo:'Mira estas caras. ¿Qué les pasa?', saludoEn:'Look at these faces. What\'s wrong with them?',
  puede:'Puede explicar cómo se encuentra con «tengo» y «estoy», y preguntar a otra persona qué le pasa.',
@@ -27,18 +27,18 @@ CLASE({
  deber:{peque:'Dibuja tres caras y escribe debajo: «Tengo…» o «Estoy…». En la próxima clase, tu profe adivina.', teen:'Escribe un mensaje a tu profe: no puedes ir a clase. Di qué te pasa con dos «tengo», un «estoy» y un «me duele».'},
  antes:'El alumno viene de «¡Me duele!». Empieza pidiéndole dos cosas que le duelen. Si no salen, haz un minuto de la ruleta de la clase 1.',
  edad:'En <b>Peque</b> hay seis parejas de cartas y diálogos cortos. En <b>Teen</b> hay siete, más matices (tengo ganas de, estoy resfriado, estoy agotada) y mensajes de móvil.',
- corto:'Haz las actividades 1, 3, 6 y 8.',
+ corto:'Haz las actividades 1, 3, 6 y 8. Y si os queda un minuto, tirad de la máquina: es el postre.',
  acts:[
  {tipo:'cuento',ico:'colegio',t:'Las dos mochilas',d:'¿Tengo o estoy?',min:6,orden:'Mira y escucha',pose:'hola',bo:'Tengo dos mochilas: una roja y una azul.',en:'Two backpacks: things you HAVE (tengo) and how you ARE (estoy).',
   nota:'<b>Objetivo:</b> separar <i>tengo + cosa</i> de <i>estoy + cómo</i>. Ojo con el inglés: «I am hungry» es <b>tengo</b> hambre. <q>La fiebre es una cosa: la tengo. Cansado es cómo estoy.</q> <b>Criterio:</b> si acierta las dos preguntas del cuento, sigue. Si no, repite solo las escenas 2 y 3.',
   peque:{fin:'¡Mochilas listas!',items:[
-   {img:['nico:mal'],fx:'duele',t:'—¿Qué te pasa, Nico? —¡Uf!',b:'Cuando alguien está mal, preguntamos: «¿Qué te pasa?».'},
+   {img:['nico:mal'],q:'curi',cae:'calcetin',t:'¿Qué te pasa, Nico?',b:'Cuando alguien está mal, preguntamos: «¿Qué te pasa?».'},
    {img:['c_fiebre','c_tos','c_mocos'],t:'{Tengo} fiebre. {Tengo} tos. {Tengo} mocos.',b:'Mochila roja: cosas que tengo.'},
    {img:['c_cansado','c_mareado'],t:'[Estoy] cansado. [Estoy] mareado.',b:'Mochila azul: cómo estoy.'},
    {img:['c_hambre'],t:'___ hambre',b:'¡Cuidado con esta! ¿Roja o azul?',op:['{Tengo}','[Estoy]'],ay:'El hambre va en la mochila roja.',ok:'Tengo hambre. Tengo sed. Tengo frío.'},
    {img:['ana:mal'],t:'Ana dice: «Estoy…»',b:'Ana es una chica. ¿Qué dice?',op:['[cansada]','[cansado]'],ay:'Ana es una chica: -a.',ok:'Chico, cansado. Chica, cansada.'}]},
   teen:{fin:'Dos mochilas, cero dudas',items:[
-   {img:['nico:mal'],t:'—¿Qué te pasa? —No sé, me encuentro fatal.',b:'Para preguntar: «¿Qué te pasa?». Más formal: «¿Qué le pasa?».'},
+   {img:['nico:mal'],cae:'colegio',t:'No sé qué me pasa. Me encuentro fatal.',b:'Para preguntar: «¿Qué te pasa?». Más formal: «¿Qué le pasa?».'},
    {img:['c_fiebre','c_tos','c_frio'],t:'{Tengo} + cosa',x:'fiebre, tos, frío, calor, sueño, náuseas, gripe',b:'Tengo: síntomas y sensaciones. Son nombres.'},
    {img:['c_cansado','c_mareado'],t:'[Estoy] + cómo',x:'cansado, mareada, enfermo, resfriada, agotado',b:'Estoy: adjetivos. Cambian con chico o chica.'},
    {img:['c_sed'],t:'I am thirsty = ___ sed',b:'Aquí el inglés te hace trampa.',op:['{tengo}','[estoy]','soy'],ay:'«Sed» es un nombre, no un adjetivo.',ok:'Tengo sed, tengo hambre, tengo sueño.'},
@@ -53,7 +53,7 @@ CLASE({
   peque:{items:[['fiebre',0,'c_fiebre','{Tengo} fiebre.'],['cansado',1,'c_cansado','[Estoy] cansado.'],['tos',0,'c_tos','{Tengo} tos.'],['mareada',1,'c_mareado','[Estoy] mareada.'],['hambre',0,'c_hambre','{Tengo} hambre.'],['enfermo',1,'nico:mal','[Estoy] enfermo.'],['sed',0,'c_sed','{Tengo} sed.'],['bien',1,'c_bien','[Estoy] bien.'],['frío',0,'c_frio','{Tengo} frío.']]},
   teen:{items:[['fiebre',0,'c_fiebre','{Tengo} fiebre.'],['agotada',1,'c_cansado','[Estoy] agotada.'],['sueño',0,'cama','{Tengo} sueño.'],['resfriado',1,'c_mocos','[Estoy] resfriado.'],['náuseas',0,'c_mareado','{Tengo} náuseas.'],['mejor',1,'c_bien','[Estoy] mejor.'],['hambre',0,'c_hambre','{Tengo} hambre.'],['nerviosa',1,'sara:mal','[Estoy] nerviosa.'],['frío',0,'c_frio','{Tengo} frío.'],['enfermo',1,'nico:mal','[Estoy] enfermo.'],['gripe',0,'panuelos','{Tengo} gripe.']]}},
  {tipo:'oye',ico:'opinar',t:'¿Quién habla?',d:'Escucha y elige la cara',min:5,orden:'Escucha y elige',bo:'Una cara está hablando. ¿Cuál es?',en:'Listen and choose the right face.',
-  nota:'<b>Objetivo:</b> comprensión de oído. <q>Shhh… escucha. ¿Quién habla?</q> Si no hay voz en tu ordenador, lee tú la frase con «Leer» sin enseñarla. <b>Criterio:</b> después de cada acierto, que el alumno imite la voz de esa cara.',
+  nota:'<b>Objetivo:</b> comprensión de oído. <q>Shhh… escucha. ¿Quién habla?</q> <b>Criterio:</b> después de cada acierto, que el alumno imite la voz de esa cara.',
   datos:{fin:'¡Qué buen oído!'},
   peque:{items:[['{Tengo} fiebre. ¡Qué calor!','c_fiebre'],['{Tengo} mucho frío.','c_frio'],['{Tengo} hambre. ¡Quiero comer!','c_hambre'],['[Estoy] mareado. Todo gira.','c_mareado'],['[Estoy] cansado. Quiero dormir.','c_cansado'],['{Tengo} mocos. Necesito un pañuelo.','c_mocos'],['[Estoy] muy bien. ¡A jugar!','c_bien']]},
   teen:{items:[['El termómetro dice treinta y nueve.','c_fiebre'],['He bajado del autobús y todo me da vueltas.','c_mareado'],['Anoche dormí tres horas.','c_cansado'],['No he desayunado y son las dos.','c_hambre'],['Llevo toda la mañana estornudando.','c_mocos'],['He corrido una hora sin beber nada.','c_sed'],['Me he dejado el abrigo en casa.','c_frio'],['Ya se me ha pasado todo.','c_bien']]}},
@@ -74,6 +74,10 @@ CLASE({
  {tipo:'ruleta',ico:'deseos',t:'Mímica loca',d:'Actúa y adivina',min:7,orden:'Actúa y habla',pose:'feliz',bo:'Gira, haz teatro y di qué te pasa.',en:'Spin, act it out and say what\'s wrong.',
   nota:'<b>Objetivo:</b> producir con el cuerpo y la voz. Primero mímica sin hablar; tú preguntas <q>¿Qué te pasa?</q> y contesta con la frase. Cambiad los papeles en una ronda y que pregunte él. <b>Criterio:</b> vale si la frase lleva «tengo» o «estoy» correcto.',
   peque:{n:6,fin:'¡Vaya actor!',items:[['c_fiebre','Haz la cara con fiebre. ¿Qué te pasa?','{Tengo} fiebre.'],['c_mareado','Gira y gira. ¿Qué te pasa?','[Estoy] mareado / mareada.'],['c_frio','¡Brrr! ¿Qué te pasa?','{Tengo} frío.'],['c_sed','Estás en el desierto. ¿Qué te pasa?','{Tengo} sed.'],['c_cansado','Bosteza muy grande. ¿Qué te pasa?','[Estoy] cansado / cansada.'],['c_hambre','Tu barriga hace ruido. ¿Qué te pasa?','{Tengo} hambre.']]},
-  teen:{n:7,fin:'Premio al mejor drama',items:[['c_fiebre','Llama a tu madre desde el colegio: tienes fiebre.','Mamá, {tengo} fiebre y me duele la cabeza.'],['c_cansado','Lunes, siete de la mañana. ¿Qué te pasa?','{Tengo} sueño y [estoy] cansado.'],['c_mareado','Acabas de bajar de la montaña rusa.','[Estoy] mareado y {tengo} náuseas.'],['ahora','Pon una excusa para no jugar hoy.','No puedo, me [duelen] los ojos y {tengo} sueño.'],['c_mocos','Escribe en voz alta un mensaje: no vas a la fiesta.','No voy a la fiesta, [estoy] resfriada y {tengo} tos.'],['c_hambre','Convence a tu familia para cenar ya.','{Tengo} mucha hambre. ¿Cenamos ya?'],['curi-piensa','Tu profe tiene mala cara. Pregúntale dos cosas.','¿Qué te pasa? ¿{Tienes} fiebre?']]}}
+  teen:{n:7,fin:'Premio al mejor drama',items:[['c_fiebre','Llama a tu madre desde el colegio: tienes fiebre.','Mamá, {tengo} fiebre y me duele la cabeza.'],['c_cansado','Lunes, siete de la mañana. ¿Qué te pasa?','{Tengo} sueño y [estoy] cansado.'],['c_mareado','Acabas de bajar de la montaña rusa.','[Estoy] mareado y {tengo} náuseas.'],['ahora','Pon una excusa para no jugar hoy.','No puedo, me [duelen] los ojos y {tengo} sueño.'],['c_mocos','Escribe en voz alta un mensaje: no vas a la fiesta.','No voy a la fiesta, [estoy] resfriada y {tengo} tos.'],['c_hambre','Convence a tu familia para cenar ya.','{Tengo} mucha hambre. ¿Cenamos ya?'],['curi-piensa','Tu profe tiene mala cara. Pregúntale dos cosas.','¿Qué te pasa? ¿{Tienes} fiebre?']]}},
+ {tipo:'maquina',ico:'robot',t:'Máquina de disparates',d:'Frases locas para reír',min:5,orden:'Di la frase loca',pose:'gafas',bo:'¡Tira de la palanca! Sale una frase loquísima.',en:'Pull the lever, say the silly sentence, then invent your own ending.',
+  nota:'<b>Objetivo:</b> hablar riendo. El alumno dice la frase entera con la voz que pide la pantalla. <q>¿Un robot con mocos? ¿De qué color son?</q> En las dos últimas falta el final y <b>lo inventa él</b>: cuanto más raro, mejor. <b>Criterio:</b> solo cuenta que se entienda. Exagera tú primero para que pierda la vergüenza.',
+  peque:{fin:'¡Qué risa!',tiras:[[['Mi robot','robot'],['El pulpo','pulpo'],['Mi dragón','dragon'],['El pingüino','pinguino'],['Mi gato','gato']],[['{tiene} mocos','c_mocos'],['[está] mareado','c_mareado'],['{tiene} mucha hambre','c_hambre'],['[está] cansado','c_cansado'],['{tiene} frío','c_frio']],[['y se come la nevera.','nevera'],['y llora con un plátano.','platano'],['y duerme en un calcetín.','calcetin'],['y baila con mi abuela.','abuela'],['y habla con un queso.','queso']]]},
+  teen:{fin:'Guion para una serie',tiras:[[['Mi profesor de gimnasia','balon'],['Un vampiro vegetariano','vampiro'],['El pulpo de la portería','pulpo'],['Mi robot aspirador','robot'],['Un dragón friolero','dragon']],[['{tiene} náuseas','c_mareado'],['[está] agotado','c_cansado'],['{tiene} un hambre terrible','c_hambre'],['[está] resfriado','c_mocos'],['{tiene} fiebre','c_fiebre']],[['desde que vive con mi abuela.','abuela'],['desde que sale con un cactus.','cactus'],['y se ha escondido en la nevera.','nevera'],['y solo quiere hablar con un queso.','queso'],['y culpa de todo a un pingüino.','pinguino']]]}}
  ]});
 </script></body></html>

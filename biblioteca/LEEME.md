@@ -8,16 +8,25 @@ Son 144 clases, más una evaluación con certificado por nivel (pendientes). Adu
 
 - `mapa.json`: el programa completo. Es el único sitio donde se decide qué clase va en cada hueco.
 - `clases/`: las clases. `tareas/` y `material/`: los PDF.
-- `assets/motor.js` y `motor.css`: los 16 juegos que comparten las clases nuevas. Un arreglo aquí mejora todas.
+- `assets/motor.js` y `motor.css`: los 17 juegos que comparten las clases nuevas. Un arreglo aquí mejora todas.
 - `assets/img/`: dibujos hechos en Blender y exportados a 2D.
 - `plantilla.html`: el diseño de la portada. `index.html` se genera, no se edita a mano.
-- `blender/` y `_fuente/`: los modelos y los generadores antiguos. No hace falta publicarlos.
+- `blender/`, `_fuente/`, `voces.py` y `voces_lineas.js`: herramientas. No hace falta publicarlas.
 
 ## Añadir una clase
 1. Copia `clases/salud-1-me-duele.html` con otro nombre y cambia el contenido de `CLASE({...})`.
    Cada actividad lleva una versión `peque` y otra `teen`. En los textos, `{así}` sale en rojo y `[así]` en azul.
 2. En `mapa.json`, cambia el título del hueco por el nombre del archivo sin `.html`.
 3. Ejecuta `python3 construir.py`.
+
+## Voces
+Están grabadas dentro de `assets/voz/`, una por frase, así que suenan igual en cualquier navegador y sin internet.
+Si cambias una frase de una clase nueva, hay que volver a grabarla:
+`node voces_lineas.js lineas.json` y después `python voces.py` (las instrucciones están al principio del archivo).
+
+## Certificados
+Cada clase tiene el suyo. Al terminar la unidad se abre `certificado.html`: el alumno demuestra cuatro cosas hablando
+y tú le pones cuatro sellos. Se imprime en A4 horizontal o se guarda en PDF.
 
 ## Dibujos nuevos
 `python blender/iconos.py assets/img nombre` (necesita `pip install bpy` con Python 3.13).

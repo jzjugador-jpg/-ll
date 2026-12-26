@@ -27,5 +27,16 @@ for f in sorted((A / 'clases').glob('*.html')):
     if f.stem not in usadas: print('Sin sitio en mapa.json:', f.stem)
 t = (A / 'plantilla.html').read_text('utf-8').replace('/*DATOS*/', json.dumps(m, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 (A / 'index.html').write_text(t, 'utf-8')
+# datos para el certificado de cada unidad
+us = [(n, u) for n in m['niveles'] for u in n['unidades']]
+d = {u['id']: {'t': u['titulo'], 'n': n['id'], 'c': n['color'], 'i': u['icono'], 'p': u['puede'], 'l': [x['titulo'] for x in u['clases']], 's': us[k + 1][1]['titulo'] if k + 1 < len(us) else ''} for k, (n, u) in enumerate(us)}
+r = {}
+for f in (A / 'clases').glob('*.html'):
+    h = f.read_text('utf-8')
+    if (q := re.search(r"unidad:'([^']+)', n:(\d)", h)): r.setdefault(q[1], {})[int(q[2]) - 1] = re.search(r"puede:'([^']+)'", h)[1]
+for k, v in r.items(): d[k]['r'] = [v.get(i, d[k]['l'][i]) for i in range(4)]
+(A / 'assets/unidades.js').write_text('window.UNIDADES=' + json.dumps(d, ensure_ascii=False) + ';', 'utf-8')
+mt = A / 'assets/motor.js'; ims = ' '.join(sorted(f.stem for f in (A / 'assets/img').glob('*.webp')))
+mt.write_text(re.sub(r"DIBUJOS = new Set\('[^']*'", f"DIBUJOS = new Set('{ims}'", mt.read_text('utf-8')), 'utf-8')
 c = [x for n in m['niveles'] for u in n['unidades'] for x in u['clases']]
 print(f"index.html listo: {sum('archivo' in x for x in c)} de {len(c)} clases del mapa publicadas.")

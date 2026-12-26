@@ -1,0 +1,35 @@
+/* Gala de final de unidad: telón, foto de grupo y cuatro sellos que se ganan hablando. */
+const Q = new URLSearchParams(location.hash.slice(1)), U = UNIDADES[Q.get('u')] || UNIDADES.salud; S.modo = Q.get('m') === 'teen' ? 'teen' : 'peque'; S.nombre = Q.get('n') || '';
+document.title = 'Certificado · ' + U.t; document.documentElement.style.setProperty('--ac', '#FFC933');
+const R = U.r || U.l, TINTAS = ['#D93A45', '#2F6FE4', '#1F9D63', '#8B3FD1'];
+/* tampón de goma dibujado con SVG */
+const sello = (c, t, g) => `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c${c.slice(1)}" d="M100 100m-70 0a70 70 0 1 1 140 0a70 70 0 1 1-140 0"/></defs><g fill="none" stroke="${c}" transform="rotate(${g} 100 100)"><circle cx="100" cy="100" r="93" stroke-width="7"/><circle cx="100" cy="100" r="58" stroke-width="3.5"/><text fill="${c}" stroke="none" font-family="Fredoka" font-weight="600" font-size="19"><textPath href="#c${c.slice(1)}" textLength="432">★ LO DIJO EN ESPAÑOL ★ NIVEL ${U.n} </textPath></text><text x="100" y="113" text-anchor="middle" fill="${c}" stroke="none" font-family="Fredoka" font-weight="700" font-size="${t.length > 6 ? 27 : 34}">${t}</text></g></svg>`;
+const hoy = new Date().toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' });
+document.body.innerHTML = `<header class="barra"><a class="bt barro" href="index.html#/u/${Q.get('u') || 'salud'}">← Biblioteca</a><div class="n">${U.t}<small>Final de la unidad · ${U.n}</small></div><label class="vol barro"><span>Volumen</span><input type="range" id="vo" min="0" max="100" value="${S.vol * 100}"></label><button class="bt barro" id="ot">Repetir la gala</button><button class="bt barro" id="im" style="--c:#FFC933">Imprimir o guardar en PDF</button></header>
+<main><div class="sala"><div class="dip" style="--n:${U.c}"><div class="in"><img class="esq" src="${src(U.i)}" alt=""><img class="esq" src="${src('medalla')}" alt=""><h1><small>Biblioteca de español · Nivel ${U.n}</small>Certificado de español</h1><p class="otor">Este certificado es para</p><input class="nom" id="nom" maxlength="22" aria-label="Nombre del alumno" placeholder="Nombre" value=""><p class="por">por terminar la unidad <b>«${U.t}»</b>. ${U.p}</p>
+<div class="sellos">${R.map((r, k) => `<button class="hue" data-k="${k}"><span class="aro">${k + 1}</span>${sello(TINTAS[k], ['¡BIEN!', '¡OLÉ!', '¡BRAVO!', '¡TOP!'][k], [-14, 9, -7, 12][k])}<b>${U.l[k]}</b><span>${r === U.l[k] ? '' : r}</span></button>`).join('')}</div>
+<div class="pie"><div><input aria-label="Fecha" value="${hoy}">Fecha</div><div><input aria-label="Firma del alumno">Firma del alumno</div><div><input aria-label="Nombre del profe">Tu profe</div></div></div></div>
+<aside class="pres"><div class="globo"><div id="cu"></div></div><button id="act" aria-label="Tocar a Curi">${im('curi-hola')}</button></aside></div></main>`;
+$('#nom').value = S.nombre; $('#vo').oninput = e => volumen(e.target.value / 100); $('#vo').onchange = () => FX.ok(); $('#im').onclick = () => print(); $('#act').onclick = () => gag('toca');
+const RETO = R.map((r, k) => `Prueba ${k + 1}: «${U.l[k]}». ¡Demuéstralo hablando! Si convences a tu profe, sello.`); let ya = 0;
+function reto() { const h = $$('.hue').findIndex(b => !b.classList.contains('ya')); di(h < 0 ? 'Cuatro de cuatro. ¡Este certificado es tuyo!' : RETO[h]); }
+$$('.hue').forEach(b => b.onclick = async () => {
+  if (b.classList.contains('ya')) { b.classList.remove('ya'); ya--; reto(); return; }
+  const r = b.getBoundingClientRect(), t = new Image(); t.src = src('tampon'); t.className = 'cae'; const w = r.width * .8; t.style.cssText = `width:${w}px;left:${r.left + r.width / 2 - w / 2}px;top:${r.top - w * .25}px`; document.body.append(t); FX.sube();
+  await mueve(t, [{ transform: 'translate(160px,-420px) rotate(30deg)' }, { transform: 'translate(0,-150px) rotate(-8deg)', offset: .7 }, { transform: 'none' }], { duration: 620, easing: 'ease-in' }).finished; FX.plof(); b.classList.add('ya'); ya++;
+  mueve($('.dip'), [{ transform: 'none' }, { transform: 'translateY(9px) rotate(.7deg)' }, { transform: 'translateY(-5px) rotate(-.5deg)' }, { transform: 'none' }], { duration: 340 }); chispas(b, 16); mueve(t, [{ transform: 'none' }, { transform: 'translate(-200px,-520px) rotate(-60deg)' }], { duration: 420, delay: 140, easing: 'ease-in', fill: 'forwards' }).finished.then(() => t.remove()); T(() => t.remove(), 700);
+  T(() => { if (ya === R.length) final(); else { gag('bien'); T(reto, 900); } }, 500);
+});
+/* foto de familia: todos salen de abajo gritando */
+async function final() {
+  di('Cuatro de cuatro. ¡Este certificado es tuyo!'); FX.redoble(1.1); await espera(1150); FX.tachan(); confeti(190); const f = new Image(); f.src = src('fiesta'); f.className = 'foto'; f.alt = ''; document.body.append(f); if (f.decode) await f.decode().catch(() => { });
+  mueve(f, [{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 900, easing: MUELLE }); mueve(f, [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => ({ transform: `translateY(${i % 2 ? -26 : 0}px)` })), { duration: 3600, delay: 900 });
+  const G = [['¡Bravo, bravo!', 'sara'], ['¡Eres genial!', 'ana'], ['¡Enhorabuena!', 'leo'], ['¡Lo has conseguido!', 'nico']]; for (const [t, q] of G) { habla(t, q); await espera(500); while (HAB) await espera(80); }
+  await mueve(f, [{ transform: 'none' }, { transform: 'translateY(110%)' }], { duration: 600, easing: 'ease-in', fill: 'forwards' }).finished; f.remove(); actua('gafas'); habla('¡Y el certificado es para ti!', 'curi');
+}
+function gala() {
+  limpiaT(); ya = 0; $$('.hue').forEach(b => b.classList.remove('ya')); $$('.telon,.inv,.foto').forEach(e => e.remove()); POSE = 'hola'; pose('hola'); $('#cu').textContent = '';
+  document.body.insertAdjacentHTML('beforeend', `<div class="telon"><i></i><i></i></div><form class="inv"><div><h1>Gran final de «${U.t}»</h1><p>¿A quién llamamos al escenario?</p><input id="n2" maxlength="22" autocomplete="off" placeholder="Nombre" aria-label="Nombre del alumno"><br><button class="gr barro">¡Que se abra el telón!</button></div></form>`); $('#n2').value = $('#nom').value;
+  $('.inv').onsubmit = async e => { e.preventDefault(); $('#nom').value = S.nombre = $('#n2').value.trim(); $('.inv').remove(); FX.redoble(1.5); mueve($('.telon'), [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => ({ transform: `translateX(${i % 2 ? 5 : -5}px)` })), { duration: 1400 }); await espera(1450); $('.telon').classList.add('abre'); FX.tachan(); mueve($('.dip'), [{ transform: 'translateY(-105vh) rotate(-9deg)' }, { transform: 'none' }], { duration: 1500, delay: 500, easing: MUELLE, fill: 'backwards' }); mueve(act(), [{ transform: 'translateX(420px) rotate(20deg)' }, { transform: 'none' }], { duration: 1000, delay: 1100, easing: MUELLE, fill: 'backwards' }); confeti(120); T(() => { const t = $('.telon'); if (t) t.remove(); di('Señoras y señores… ¡un aplauso enorme!'); habla('Señoras y señores… ¡un aplauso enorme!', 'curi'); sigue(reto, 1500); }, 2100); };
+}
+$('#ot').onclick = gala; gala();
