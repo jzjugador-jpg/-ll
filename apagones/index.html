@@ -4,52 +4,60 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mapa de apagones de Venezuela</title>
-<meta name="claude:search" content="Mapa interactivo de los apagones reportados en Venezuela en diciembre de 2026. Se toca un día del calendario o un estado y el mapa amarillo se apaga donde se fue la luz; también se puede reproducir el mes. Es un historial de reportes de prensa, no una predicción.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap">
+<meta name="claude:search" content="Mapa interactivo de los apagones reportados en Venezuela en diciembre de 2026. Se toca un estado para ampliarlo y ver sus ciudades, o se arrastra el dedo por el mes para ver qué días y horas se fue la luz en Zulia y en otros estados. Fondo verde petróleo con cortes en coral. Es un historial de reportes, no una predicción.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..900&display=swap">
 <style>
-:root{color-scheme:light;--bg:#ffcc12;--ink:#17130a;--land:#fff4c2;--part:#a8791a}
+:root{color-scheme:dark;--bg:#063f49;--land:#13606c;--txt:#fff3ea;--soft:#b9d9d8;--hot:#ff6b47;--l1:#81504f;--l2:#b9503f;--l3:#f0603f;--l4:#ffb491;--dark:#04262d}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 Archivo,"Arial Narrow",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.35 Rubik,"Trebuchet MS",sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-main{min-height:100%;max-width:560px;margin:auto;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
-header{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:12px;align-items:center;min-height:112px}
-h1{margin:0;font-size:clamp(34px,10vw,46px);line-height:1;font-weight:850;font-stretch:80%}
-#sub{margin:6px 0 0;font-size:19px;font-weight:600;min-height:26px}
-#bulb{width:64px;display:block}#bulb .g{fill:none;transition:fill .3s}#bulb.b .g{fill:var(--part)}#bulb.off .g{fill:var(--ink)}
-.mapbox{position:relative}
-#map{width:100%;height:auto;display:block;overflow:visible}
-#map path{fill:var(--land);stroke:var(--bg);stroke-width:3;stroke-linejoin:round;cursor:pointer;transition:fill .25s}
-#map path.b{fill:var(--part)}#map path.s{fill:var(--ink)}
-#map path:focus{outline:0}#map path.on,#map path:focus-visible{stroke:#fff;stroke-width:9;paint-order:stroke}
-#map .hit{animation:flick .7s steps(1)}
-@keyframes flick{0%{fill:#fff}18%{fill:var(--ink)}30%{fill:#fff}42%{fill:var(--ink)}60%{fill:var(--land)}}
-#none{position:absolute;right:0;top:0;font-weight:700;font-size:15px;background:var(--ink);color:var(--bg);padding:4px 10px;border-radius:4px}
-.key{display:flex;gap:14px;font-size:14px;font-weight:600;flex-wrap:wrap}.key span{display:flex;gap:6px;align-items:center}.key i{width:16px;height:16px;border-radius:3px}
-.bar{display:flex;gap:8px}
-.bar button{height:48px;border:2px solid var(--ink);border-radius:6px;font-weight:750;flex:1}
-.bar button.fill,.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#info{flex:0 0 48px!important}
-#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-#cal small{text-align:center;font-size:13px;font-weight:600}
-#cal button{height:44px;border-radius:6px;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;border:2px solid #17130a59}
-#cal button.b{background:var(--part)}#cal button.s{background:var(--ink);color:var(--bg)}#cal button.b,#cal button.s{border-color:transparent}
-#cal button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px #fff}
-#cal button:disabled{opacity:.3;cursor:default}
-dialog{border:0;border-radius:8px;background:#fff;color:var(--ink);max-width:420px;width:calc(100% - 32px);padding:20px}
-dialog::backdrop{background:#17130acc}dialog h2{margin:0 0 10px;font-size:24px;line-height:1.1}dialog p,dialog ul{margin:0 0 12px}dialog ul{padding-left:18px}dialog li{margin:4px 0}dialog a{color:inherit}
-dialog button{background:var(--ink);color:var(--bg);height:48px;width:100%;border-radius:6px;font-weight:750}
-@media(min-width:900px){main{max-width:1160px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:16px 40px;padding:32px;align-content:center}
- .mapbox{grid-column:1;grid-row:1/5;align-self:center}header,.key,.bar,#cal{grid-column:2}#cal{align-content:start;gap:8px 6px}h1{font-size:44px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:focus-visible{outline:3px solid var(--txt);outline-offset:2px}
+main{min-height:100%;max-width:560px;margin:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr 48px;gap:6px}
+.seg button{height:46px;border-radius:23px;background:var(--dark);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--txt);color:var(--dark)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:76px}
+h1{margin:0;font-size:clamp(28px,8.4vw,40px);line-height:1.05;font-weight:800}
+#sub{margin:4px 0 0;color:var(--soft);font-size:17px}
+#back{flex:none;height:46px;padding:0 18px;border-radius:23px;background:var(--hot);color:var(--dark);font-weight:700}
+.mapbox{position:relative;flex:1 0 auto;display:grid;align-items:center}
+#map{width:100%;height:auto;display:block;border-radius:16px}
+#map path{fill:var(--land);stroke:var(--bg);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill .3s,opacity .3s}
+#map path.l1{fill:var(--l1)}#map path.l2{fill:var(--l2)}#map path.l3{fill:var(--l3)}#map path.l4{fill:var(--l4)}
+#map path.s{fill:var(--hot)}#map path.b{fill:var(--l1)}
+#map path.dim{opacity:.22}#map path.zoom{fill:var(--land)}
+#map path:hover,#map path.on,#map path:focus-visible{stroke:var(--txt);stroke-width:3;outline:0}
+#map path.hit{animation:fl .6s steps(1)}@keyframes fl{0%{fill:#fff}20%{fill:var(--land)}35%{fill:#fff}50%{fill:var(--land)}70%{fill:var(--hot)}}
+#map circle{fill:var(--hot);fill-opacity:.85;stroke:var(--txt);stroke-width:1.5;vector-effect:non-scaling-stroke;cursor:pointer;transform-box:fill-box;transform-origin:center;animation:pop .45s backwards}
+#map circle.on{fill:var(--txt);stroke:var(--hot);stroke-width:4}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.2)}}
+#map text{pointer-events:none;fill:var(--txt);font-weight:700;text-anchor:middle;paint-order:stroke;stroke:var(--dark);stroke-linejoin:round}
+#only{position:absolute;right:0;top:0;background:var(--dark);padding:5px 12px;border-radius:14px;font-size:14px}
+#list{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 0 8px;scrollbar-width:none}
+#list button{flex:none;scroll-snap-align:start;background:var(--dark);border-radius:14px;padding:10px 14px;text-align:left;min-width:112px;font-size:14px;color:var(--soft)}
+#list b{display:block;font-size:26px;line-height:1.1;color:var(--txt);font-weight:800;font-variant-numeric:tabular-nums}
+#list button.on{background:var(--txt);color:var(--dark)}#list button.on b{color:var(--dark)}
+.key{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}.key i{height:12px;width:34px;display:block}.key span{display:flex;gap:2px}.key i.dot{width:14px;border-radius:7px;margin-left:8px}
+#grid{position:relative;touch-action:none;cursor:ew-resize;display:grid;grid-template-columns:40px repeat(25,minmax(0,1fr));height:190px;user-select:none;-webkit-user-select:none}
+#grid .h{display:flex;flex-direction:column;justify-content:space-between;font-size:13px;color:var(--soft);line-height:1;padding-bottom:22px}
+#grid .d{position:relative;margin:0 1px 22px;background:var(--dark);border-radius:3px}
+#grid .d i{position:absolute;left:0;right:0;background:var(--hot);border-radius:3px;opacity:.75}
+#grid .d small{position:absolute;bottom:-20px;left:-6px;right:-6px;text-align:center;font-size:13px;color:var(--soft)}
+#grid .d.on{background:var(--txt)}#grid .d.on i{opacity:1}#grid .d.on small{color:var(--txt);font-weight:800;font-size:15px;background:var(--bg);z-index:1}
+.play{display:flex;gap:12px;align-items:center}.play button{flex:none;width:52px;height:52px;border-radius:26px;background:var(--hot);color:var(--dark);font-size:20px}
+.play p{margin:0;font-size:16px;font-weight:600}
+[hidden]{display:none!important}
+dialog{border:0;border-radius:18px;background:var(--txt);color:var(--dark);max-width:440px;width:calc(100% - 32px);max-height:86vh;overflow:auto;padding:22px}dialog::backdrop{background:#04262dcc}
+dialog h2{margin:0 0 10px;font-size:24px}dialog p{margin:0 0 12px}dialog a{color:inherit}dialog button{background:var(--dark);color:var(--txt);width:100%;height:48px;border-radius:24px;font-weight:700}
+@media(min-width:900px){main{max-width:1180px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:18px 40px;padding:32px}.mapbox{grid-column:1;grid-row:1/5}.seg,header,.panel{grid-column:2}#list{flex-wrap:wrap;overflow:visible}#list button{flex:1 0 30%}h1{font-size:38px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-  <header aria-live="polite"><div><h1 id="h"></h1><p id="sub"></p></div>
-    <svg id="bulb" viewBox="6 8 52 62" aria-hidden="true"><path class="g" d="M32 13a19 19 0 0 0-11 34c2 2 3 4 3 7h16c0-3 1-5 3-7a19 19 0 0 0-11-34z" stroke="#17130a" stroke-width="3"/><path d="M25 59h14M27 65h10" stroke="#17130a" stroke-width="4" stroke-linecap="round"/></svg>
-  </header>
+  <div class="seg"><button id="mA" type="button">Mapa</button><button id="mB" type="button">Día a día</button><button id="info" type="button" aria-label="Fuentes y límites">i</button></div>
+  <header><div aria-live="polite"><h1 id="h"></h1><p id="sub"></p></div><button id="back" type="button" hidden>Volver</button></header>
   <div class="mapbox"><svg id="map" viewBox="0 0 1000 853" role="group" aria-label="Mapa de Venezuela por estados">
 <path id="Y" data-n="Delta Amacuro" d="M 961.1 320.2 941.4 320.5 936.9 322.5 922.6 332.2 912.2 320.2 906 318.8 890.1 326.2 884.6 327.6 879.1 323.4 863.5 305.8 861.3 300.9 861.6 293.5 817 291.5 812.3 290.3 791.5 281.7 796.7 276.9 803.3 276.9 812.4 271.1 817.6 270.8 821.5 265 828.7 261.5 834.1 252 828.9 245.4 831.2 238 824 234.2 820.3 236.2 812.8 227 811.7 215.2 806.9 210.8 803 201.7 811.3 188.7 813.9 187.6 817.3 179.6 816.3 172.6 820.7 166.6 833.2 171.2 844 181 850.3 180.5 864.7 184.1 865.4 177.4 873.2 182.6 875.8 181.4 883.2 189.2 898.3 199.4 903.9 198.8 910.7 201.9 909.9 204.6 917.8 207.9 923.5 216.6 920.8 221.4 913.7 223.9 909 229.1 907.3 237.8 900.5 244.3 898.6 254.9 894.7 260.7 892.6 270 887.6 271.4 882.4 269.9 869.7 270.9 871.4 275.4 876.2 279.5 882.4 279.4 887.1 285.4 894.6 278.4 908.4 277 908.9 272.8 930.2 270.3 936.5 274.2 947 275.4 953.5 268 966.2 268.9 979 273.7 994 293.4 991.6 297.8 985 299.2 981.1 302.2 979.2 310.1 971.2 312.4 961.1 320.2 Z M 906.6 269.9 904.8 276.6 888.1 276.9 891.2 272.7 897 274.7 900.6 270.4 906.6 269.9 Z M 913.6 239.3 918.7 243.5 912.6 249.8 906.6 250.1 913.6 239.3 Z M 879.4 272 884.9 272.7 885.8 276.8 876.2 276.9 879.4 272 Z M 926.4 261.9 935.6 267.9 921.8 268.2 926.4 261.9 Z M 911.3 254 917.9 250.9 926.9 251.1 930.6 256.8 924.6 260.3 919 267.9 901 268.2 894.9 270.3 895.6 263.4 903.4 256.1 911.3 254 Z"/>
 <path id="F" data-n="Bolívar" d="M 791.5 281.7 812.3 290.3 817 291.5 861.6 293.5 861.3 300.9 863.5 305.8 879.1 323.4 884.6 327.6 890.1 326.2 906 318.8 912.2 320.2 922.6 332.2 936.9 322.5 941.4 320.5 961.1 320.2 953.3 327.3 944 327.5 938.2 333.7 936.8 341.2 927.4 349.1 936.8 363.3 933.8 371.3 940.7 378.2 946 373.7 953.5 374.8 959.3 379.7 957.8 384.5 949.9 391.6 940.6 397.4 935.4 398.6 928.1 404.9 922.8 402.4 912.6 406.9 898.4 408.1 892.9 416.8 897.7 429.3 896.1 435.3 899.6 441.7 899 446.6 888.2 452.4 880.2 467 926.7 518.1 932.2 520.4 937 533 936 540 931.1 546 925 550.6 914.8 554.6 911.6 563.7 906.9 567.7 896.8 569.6 886.2 567.3 883.5 574.6 874.5 574.9 870.2 578.1 868.4 586.2 861.2 587.8 855.5 586.9 847.3 592.5 840 594.7 832.5 593.7 826.9 597.7 821 598.4 807.1 592.7 801.3 592.6 795.9 596.2 794.2 602.6 786.2 602.1 779.3 603.8 777.6 612.6 780.5 621 780.5 629.9 777.1 634.5 770.3 637.1 762.5 634.4 752.7 622.5 748.2 619.3 741.4 611 731.3 607.6 728.1 614.9 725.1 615.9 716.9 610 708 610.4 698.5 609 689.7 614 684.8 611.7 680.4 598.9 672 595 662.9 594.3 646.5 596.7 642.3 590.2 643.7 584.4 641.4 566 638.4 562.7 620.9 560 610.5 547.4 603.3 532.8 600.5 522.3 595.7 514.7 598 512 606.8 510.2 607.5 504.8 603.9 502.2 607 495.5 598.3 487.1 597.3 476.6 582.4 477 577.5 482.1 572.4 480.9 570.2 470.8 574.5 454.3 570.6 449.4 559.7 450.2 556.5 452.1 544.4 475 535.4 475.8 527.9 479.7 523.9 476 522.4 468.8 518.8 465.8 504.9 478.1 493.3 482 484.4 482.4 472.8 487.6 468.5 486.9 464.4 480.6 456.6 481 456.4 476 460.3 466.7 460.6 462 457.3 452.1 442.3 451.1 437.9 446.1 438.3 445.8 447.7 440.3 451.1 433.4 458.7 428.9 463.6 409.1 467.5 405.2 466.6 398.2 468.6 393.7 464.6 382.6 471.5 376 476.1 375 486.1 368.5 500.6 362.6 511.9 345.1 519.9 340.1 528.2 340.6 534.4 337.5 548.3 337.9 556 332.2 562.4 325.1 569.5 321.8 577.2 321.8 582.2 324.2 590.7 324 594.4 323.5 609.1 326.6 617 331.2 627.1 339.3 629.8 338.8 644.3 330.9 651.4 331 654.4 325.9 649.7 322 651.4 314.7 663.8 313.8 668.9 308.5 672.6 309.2 679.4 316.3 692.3 316.4 698.4 312.5 701.1 306.4 712.5 302.9 726.5 303.8 732 298.9 738.2 298.8 742.5 294.7 749.5 291.6 763.9 291.9 771 294.4 779.9 286.7 785.1 286.3 791.5 281.7 Z"/>
@@ -75,54 +83,78 @@ dialog button{background:var(--ink);color:var(--bg);height:48px;width:100%;borde
 <path id="E" data-n="Barinas" d="M 118.8 351.3 118.6 348.7 131.4 347.5 152.1 351.7 152.5 349.2 144.3 341.5 144.8 337.5 146.4 331.3 162.4 319.3 173.4 309.5 179.1 299.4 174.4 287 182.1 275.9 181.8 272.2 186.6 268.9 191.8 261.4 196.8 257.4 210.8 251.8 213.9 244.6 221.7 239.7 239.5 240.8 252.5 252.6 265.9 259.6 274.2 261.6 279.4 258 291.6 265.5 304.7 267.8 312.8 277.9 316.3 288.8 326.6 297 329.3 300.9 337.1 306.2 341.4 290.2 349 285.8 354.4 277.9 356.6 268 367.6 270.4 387.7 270.3 395.7 275.1 414.9 296.7 421.8 299.2 425.8 307.4 428.9 309.6 431.5 317.5 427.1 314.5 406.7 312.5 401.7 310.5 394.4 310.9 379.7 317.6 370.2 315.1 364.8 318.3 351 316.9 345.2 320.6 333.8 320.9 327.7 314.5 321.6 315.9 310.1 308.9 301.5 309.9 293.5 309.2 283.6 318 272.2 325.8 261.7 328.8 256.5 332.4 251.8 332.4 246.5 335.6 243.1 341.5 231 344.4 226 354.6 219.3 356.6 212.9 363.1 204.2 366.4 194.9 364.4 190.4 366.3 183.9 364.9 178.6 361 166.2 357.9 161.9 354.3 145.6 353.7 133.5 355.9 118.8 351.3 Z"/>
 <path id="K" data-n="Lara" d="M 204.7 175.1 194.1 169.2 190.6 164.8 191.1 160.7 201.1 153.8 204.9 145.7 213.8 141.4 216.9 135.2 222.6 132.5 228.8 127 234.8 127 241.3 120.2 249.3 120.6 255 117.3 268.1 116.5 277.2 111.8 286.5 113.5 290 117 294.6 115.7 319.4 118 331.1 116.8 333.9 119.6 332.8 124.1 323.2 128.5 320.6 136.8 323.2 141.1 324.5 149.8 317 153.2 315.5 156.7 309 160 314.9 167.1 315.3 172.1 327.1 167.3 331 173.1 327.2 178.5 327 184 320.7 189.3 310.1 190.8 301 185 298 193.2 294.2 195.2 282.5 196.1 280.1 199.7 279.9 210.1 274.1 212.4 263.6 211.2 263 207.5 268 201.9 264.4 199.8 256.9 200 250.4 209.8 244.8 203.5 243.3 195.6 251.2 189.3 246.5 184.9 240.6 183.3 236.9 179.3 223.5 173.8 219.7 175.7 214.2 172.5 211.6 165.8 208.5 165.7 204.6 171.3 204.7 175.1 Z"/>
 <path id="P" data-n="Portuguesa" d="M 239.5 240.8 244.5 239.1 248.2 230.8 248.5 224 243.2 221.2 250.4 209.8 256.9 200 264.4 199.8 268 201.9 263 207.5 263.6 211.2 274.1 212.4 279.9 210.1 280.1 199.7 282.5 196.1 294.2 195.2 298 193.2 301 185 310.1 190.8 320.7 189.3 327 184 327.4 189.3 334.9 209.2 338.6 210.6 353.9 223.5 354.2 228.3 351 244.6 355.3 251 347.6 258.8 348.5 261.9 356.6 268 354.4 277.9 349 285.8 341.4 290.2 337.1 306.2 329.3 300.9 326.6 297 316.3 288.8 312.8 277.9 304.7 267.8 291.6 265.5 279.4 258 274.2 261.6 265.9 259.6 252.5 252.6 239.5 240.8 Z"/>
-</svg><div id="none" hidden>Día sin datos</div></div>
-  <div class="key"><span><i style="background:var(--ink)"></i>Se fue la luz</span><span><i style="background:var(--part)"></i>Bajón o falla</span><span><i style="background:var(--land)"></i>Sin reportes</span></div>
-  <div class="bar"><button id="play" class="fill" type="button">▶ Ver</button><button id="week" type="button">Semana</button><button id="month" type="button">Mes</button><button id="info" type="button" aria-label="Fuentes y límites">i</button></div>
-  <div id="cal" role="group" aria-label="Diciembre de 2026"></div>
+</svg><div id="only" hidden>Este día: solo datos de Zulia</div></div>
+  <div class="panel" id="pA"><div class="key" id="key">Menos<span><i style="background:var(--l1)"></i><i style="background:var(--l2)"></i><i style="background:var(--l3)"></i><i style="background:var(--l4)"></i></span>Más reportes</div><div id="list"></div></div>
+  <div class="panel" id="pB" hidden>
+    <div class="play"><button id="play" type="button" aria-label="Reproducir el mes">▶</button><p id="z"></p></div>
+    <div id="grid" role="slider" tabindex="0" aria-label="Día de diciembre" aria-valuemin="1" aria-valuemax="25" style="margin-top:12px"></div>
+  </div>
 </main>
-<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">De dónde sale</h2><ul id="src"></ul><p>Son reportes de prensa y de usuarios, no mediciones. Un estado claro no significa que hubo luz: significa que no encontramos reportes. Los cortes diarios de cada zona faltan.</p><button id="close" type="button">Entendido</button></dialog>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">De dónde sale</h2>
+<p><b>Mapa:</b> reportes "sin luz" de vecinos en 30 días, publicados por <a href="https://sefuelaluz.app/luz">sefuelaluz.app</a> y leídos el 26 de diciembre. Se suman hasta ocho ciudades por estado. Donde más gente usa la app hay más reportes: no es un ranking de quién está peor.</p>
+<p><b>Horas de Zulia:</b> registro ciudadano de <a href="https://corposhit.vercel.app/">CorpoShit</a>, hasta el 25 de diciembre. Muestra los cortes que anotaron, no los de todo el estado.</p>
+<p><b>Otros estados por día:</b> prensa. <span id="src"></span></p>
+<p>Un estado sin color no significa que tuvo luz. Nada de esto es una medición oficial ni una predicción.</p>
+<button id="close" type="button">Entendido</button></dialog>
 <script>
 {
-// Un registro por día. s = se fue la luz, b = bajón o falla. {código de estado: detalle corto}
+// R: por estado, [ciudad, reportes, "sin luz", x, y] · Z: por día, cortes en Zulia [inicio, fin] en horas
+const {R,Z}={"Z":{"1":[[18.02,19.45]],"2":[[18.35,23.43]],"3":[[7.95,12.92]],"4":[[23.87,24]],"5":[[0.0,4.18],[18.07,23.02]],"6":[[21.98,24]],"7":[[0.0,2.83],[15.28,20.35]],"8":[[23.05,24]],"9":[[0.0,4.03],[18.87,24]],"10":[[0.0,0.82],[17.73,22.72]],"11":[[9.77,14.77]],"12":[[18.42,23.0]],"13":[[20.02,24]],"14":[[0.0,1.05],[14.7,19.83]],"15":[[11.15,16.1]],"16":[[23.92,24]],"17":[[0.0,1.65],[18.83,23.52]],"18":[[14.25,19.2]],"19":[[9.12,14.1]],"20":[[18.48,23.38]],"21":[[20.1,24]],"22":[[0.0,1.03],[18.45,23.47]],"23":[[8.77,13.52]],"24":[[15.68,20.33]],"25":[]},"R":{"Z":[["Puerto Ayacucho",6,4,429,488]],"B":[["Barcelona",17,10,639,159],["Puerto La Cruz",13,10,643,153],["Anaco",9,5,656,211],["Lechería",9,7,639,155],["El Tigre",7,5,671,251],["Putucual",4,2,0,0],["El Rincón",3,2,0,0],["San José de Guanipa",3,1,677,251]],"C":[["Guasdualito",5,2,200,372],["Elorza",4,2,289,385],["Villa de San Fernando del Paso Real de apure",4,3,437,325],["El Recreo",2,1,0,0],["Biruaca",1,0,434,328],["Guacas de Rivera",1,1,0,0],["Biruaquita",1,0,0,0],["El Amparo",1,1,0,0]],"D":[["Maracay",97,53,428,151],["Turmero",64,21,437,152],["Cagua",24,14,438,155],["San Casimiro",22,12,470,169],["El Limón",14,14,425,146],["El Cambur",14,9,0,0],["Sabaneta",12,9,0,0],["La Victoria",10,5,447,152]],"E":[["Barinas",8,5,236,271],["Barinitas",8,3,223,260],["El Charal",3,1,0,0],["Socopó",3,1,193,300],["La Yuca",2,1,240,263],["San Silvestre",2,2,245,296],["Arismendi",2,0,371,281],["Ciudad Bolivia",2,2,211,291]],"F":[["Ciudad Bolívar",6,5,722,307],["El Callao",1,1,848,364],["Los Pijiguaos",1,1,0,0]],"G":[["Valencia",114,78,398,157],["Los Guayos",41,33,403,155],["San Joaquín",29,21,413,150],["Guacara",27,15,407,152],["Tocuyito",9,6,393,161],["Mariara",9,4,419,147],["La Entrada",5,3,0,0],["Bejuma",4,1,380,156]],"H":[["San Carlos",8,6,356,194],["Tinaquillo",3,1,376,175],["Apartaderos Cojedes",2,1,0,0],["Las Vegas",2,1,352,203],["El Socorro",2,1,0,0],["Aroíta",2,1,0,0],["Caño de Indio",1,1,0,0],["Tinaco",1,1,367,191]],"Y":[],"A":[["Caracas",93,80,480,133]],"I":[["Coro",23,14,276,65],["Punto Fijo",15,12,238,44],["Tucacas",5,2,375,111],["Puerto Cumarebo",3,1,300,59],["Villa Marina",2,1,0,0],["Pueblo Nuevo Falcón",2,2,258,25],["Puente de Piedra",2,1,0,0],["Dabajuro",2,1,203,93]],"J":[["San Juan de Los Morros",14,11,445,176],["Calabozo",4,4,440,248],["Altagracia de Orituco",1,1,516,179]],"K":[["Barquisimeto",94,60,300,164],["Carora",18,10,247,156],["Parroquia Tamaca",17,11,0,0],["Cabudare",17,8,307,167],["Las Veritas",5,3,0,0],["El Tocuyo",3,2,268,185],["Sanare",3,0,278,187],["Villa Rosa",2,1,0,0]],"L":[["Ejido",12,7,162,276],["Mérida",5,5,168,274],["Tovar",4,3,125,292],["El Vigía",3,1,132,271],["La Blanca",3,2,0,0],["Tabáy",3,3,174,270],["Santo Domingo",3,1,202,253],["Lagunillas Mérida",3,2,152,279]],"M":[["Caracas",31,26,480,133],["Los Teques",12,10,468,143],["Guatire",7,6,504,134],["San Antonio de Los Altos",4,3,475,140],["La Virginia",2,1,0,0],["Paracotos",2,2,0,0],["Charallave",2,0,482,151],["San Francisco de Yare",2,1,490,156]],"N":[["Maturín",30,18,749,188],["Punta de Mata",6,4,718,192],["Caripe",4,2,726,156],["Caicara de Maturín",1,0,0,0],["Teresen",1,1,0,0],["Boquerón",1,1,0,0],["Buena Vista",1,0,0,0],["Santa Bárbara",1,0,718,198]],"O":[["Porlamar",12,12,699,98],["Juangriego",4,4,692,89],["Altagracia",4,2,0,0],["Pampatar",3,3,705,95],["La Mira",2,2,0,0],["Boca de Pozo",2,1,0,0],["San Juan Bautista",2,2,694,94],["Los Robles",2,1,0,0]],"P":[["Guanare",17,11,272,240],["Araure",10,7,308,200],["Acarigua",7,5,311,202],["Turén",4,1,0,0],["Guanarito",3,2,310,265],["Mesa de Cavacas",3,2,0,0],["Píritu de Portuguesa",2,2,310,216],["Ospino",2,2,293,221]],"R":[["Cumaná",49,25,676,135],["Carúpano",16,9,744,120],["Cumanacoa",2,2,695,151],["Río Caribe",2,0,754,117],["Tunapuy",2,2,754,127],["Mariguitar",2,1,697,136],["Arenas",1,1,694,148],["Los Cedros",1,1,0,0]],"S":[["San Antonio del Tachira",13,8,75,330],["San Cristobal",11,8,90,334],["Rubio",6,5,81,338],["Coloncito",5,4,101,292],["El Llanito",4,3,0,0],["Colón",4,3,88,314],["Loma de Pánaga",3,2,0,0],["Caneyes",3,2,0,0]],"T":[["Valera",40,31,209,219],["Flor de Patria",4,4,0,0],["Pampán",3,2,218,210],["Jalisco",2,2,0,0],["Motatán",2,2,210,214],["La Mesa de Esnujaque",2,2,0,0],["Agua Negra Abajo",2,1,0,0],["Las Cocuizas",1,0,0,0]],"X":[["La Guaira",1,0,476,125]],"U":[["Platanales",5,3,0,0],["Yaritagua",4,3,317,163],["San Felipe",3,3,344,144],["El Ceibal",3,3,0,0],["Chivacoa",2,2,333,157],["Boraure",1,1,342,151],["Urachiche",1,1,325,157],["Marín",1,1,0,0]],"V":[["San Francisco",22,18,129,128],["Villa Rosario",18,15,84,145],["Ciudad Ojeda",17,10,157,154],["Puertos de Altagracia",14,12,142,116],["Machiques",14,9,67,165],["Maracaibo",11,8,136,122],["Lagunillas",8,4,161,159],["Municipio La Guajira",7,6,0,0]]}};
+// Prensa por día: s = se fue la luz, b = bajón o falla
 const D={
-5:{s:{S:'De 2 a 4 cortes al día',M:'Reportes sin luz'},b:{I:'Fuerte bajón',G:'Bajón en Naguanagua'},f:[['El Nacional','https://www.elnacional.com/2026/12/usuarios-reportaron-apagones-y-fuertes-bajones-electricos-en-varios-estados-de-venezuela-durante-este-sabado/'],['La Nación','https://lanacionweb.com/regional/tachirenses-padecen-otra-vez-hasta-cuatro-apagones-diarios/']]},
-6:{s:{},b:{N:'Fuerte bajón',B:'Bajón, 11:45 a. m.'},f:[['El Oriental','https://diarioeloriental.com/monagas-y-otros-estados-registran-fuerte-fluctuacion-electrica-este-domingo-6-de-diciembre/']]},
-8:{s:{},b:{D:'Protesta por cortes en Maracay'},f:[['El Pitazo','https://elpitazo.net/regiones/protestas-por-apagones-coinciden-con-el-nombramiento-de-un-nuevo-ministro-de-energia-electrica/']]},
-24:{s:{V:'Desde las 7:15 p. m.',S:'Más de 12 horas, en tandas',L:'Más de 12 horas, en tandas',E:'Más de 12 horas, en tandas',T:'',I:'',K:'Al menos 6 horas',P:'',G:'De noche',D:'De noche',J:'',B:'',N:'',Z:''},b:{},f:[['TalCual','https://talcualdigital.com/noticias/al-menos-10-estados-sin-luz-en-nochebuena-politicos-condenan-incapacidad-gubernamental/'],['Runrun.es','https://runrun.es/noticias/628621/sin-luz-en-nochebuena-al-menos-13-estados-en-venezuela-celebraron-la-navidad-sin-electricidad/'],['Caraota Digital','https://caraotadigital.net/venezuela/una-nochebuena-marcada-por-apagones-empano-celebraciones-en-varios-estados-el-24dic/']]},
-25:{s:{L:'Desde las 9:00 a. m.',S:'Desde las 9:40 a. m.',V:'Cortes en Maracaibo',M:'',D:''},b:{A:'Bajón en La Candelaria',R:''},f:[['El Pitazo','https://elpitazo.net/regiones/fallas-electricas-en-plena-navidad-ciudadanos-reportan-apagones-y-bajones-en-venezuela-este-25dic/']]}
-};
-const HOY=26,LUN=21,$=i=>document.getElementById(i),P=[...document.querySelectorAll('#map path')],N={};P.forEach(p=>N[p.id]=p.dataset.n);
-const K=(d,i)=>!D[d]?'':i in D[d].s?'s':i in D[d].b?'b':'';
-let r=[24,24],st=null,timer=0; // r = rango de días mostrado
-const days=()=>Object.keys(D).map(Number).filter(d=>d>=r[0]&&d<=r[1]);
-const best=i=>{const k=days().map(d=>K(d,i));return k.includes('s')?'s':k.includes('b')?'b':''};
-const pl=(n,a,b)=>`${n} ${n==1?a:b}`;
+5:{s:'S M',b:'I G',f:[['El Nacional','https://www.elnacional.com/2026/12/usuarios-reportaron-apagones-y-fuertes-bajones-electricos-en-varios-estados-de-venezuela-durante-este-sabado/'],['La Nación','https://lanacionweb.com/regional/tachirenses-padecen-otra-vez-hasta-cuatro-apagones-diarios/']]},
+6:{s:'',b:'N B',f:[['El Oriental','https://diarioeloriental.com/monagas-y-otros-estados-registran-fuerte-fluctuacion-electrica-este-domingo-6-de-diciembre/']]},
+8:{s:'',b:'D',f:[['El Pitazo','https://elpitazo.net/regiones/protestas-por-apagones-coinciden-con-el-nombramiento-de-un-nuevo-ministro-de-energia-electrica/']]},
+24:{s:'V S L E T I K P G D J B N Z',b:'',f:[['TalCual','https://talcualdigital.com/noticias/al-menos-10-estados-sin-luz-en-nochebuena-politicos-condenan-incapacidad-gubernamental/'],['Runrun.es','https://runrun.es/noticias/628621/sin-luz-en-nochebuena-al-menos-13-estados-en-venezuela-celebraron-la-navidad-sin-electricidad/'],['Caraota Digital','https://caraotadigital.net/venezuela/una-nochebuena-marcada-por-apagones-empano-celebraciones-en-varios-estados-el-24dic/'],['GeoBlackout','https://geoblackout.com/ve/live/corte-de-luz-zulia-2026-12-24']]},
+25:{s:'L S V M D',b:'A R',f:[['El Pitazo','https://elpitazo.net/regiones/fallas-electricas-en-plena-navidad-ciudadanos-reportan-apagones-y-bajones-en-venezuela-este-25dic/']]}};
+const $=i=>document.getElementById(i),svg=$('map'),P=[...svg.querySelectorAll('path')],N={};P.forEach(p=>N[p.id]=p.dataset.n);
+const NS='http://www.w3.org/2000/svg',layer=svg.appendChild(document.createElementNS(NS,'g')),VB=svg.getAttribute('viewBox').split(' ').map(Number);
+const tot=i=>R[i].reduce((a,c)=>a+c[2],0),O=Object.keys(N).sort((a,b)=>tot(b)-tot(a)),lv=n=>!n?'':n<20?'l1':n<40?'l2':n<80?'l3':'l4';
+const pl=(n,a,b)=>`${n} ${n==1?a:b}`,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let mode='A',st=null,city=-1,day=24,pick=null,timer=0,raf=0,view=[...VB];
+const has=(d,k,i)=>D[d]&&D[d][k].split(' ').includes(i);
+const cls=i=>i=='V'&&Z[day].length||has(day,'s',i)?'s':has(day,'b',i)?'b':'';
+const hm=t=>{let m=Math.round(t*60)%1440,h=m/60|0;return `${h%12||12}:${String(m%60).padStart(2,'0')} ${h<12?'a. m.':'p. m.'}`};
+function fly(to){cancelAnimationFrame(raf);const from=[...view],t0=performance.now(),T=calm?1:650;
+ const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/T)),e=1-(1-k)**3;view=from.map((a,i)=>a+(to[i]-a)*e);svg.setAttribute('viewBox',view.join(' '));if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function box(i){const b=$(i).getBBox(),r=VB[2]/VB[3];let w=b.width*1.35,h=b.height*1.35;if(w/h<r)w=h*r;else h=w/r;return [b.x+b.width/2-w/2,b.y+b.height/2-h/2,w,h]}
+function cities(){layer.replaceChildren();if(!st)return;const u=box(st)[2]/svg.clientWidth,mx=Math.max(...R[st].map(c=>c[2]),1),used=[],T=[];
+ R[st].map((c,j)=>[c,j]).sort((a,b)=>(b[1]==city)-(a[1]==city)).forEach(([c,j])=>{if(!c[3]||!c[2])return;const r=(7+19*Math.sqrt(c[2]/mx))*u,o=document.createElementNS(NS,'circle');
+  o.setAttribute('cx',c[3]);o.setAttribute('cy',c[4]);o.setAttribute('r',r);o.style.animationDelay=j*60+250+'ms';if(j==city)o.setAttribute('class','on');o.onclick=()=>{city=city==j?-1:j;draw()};layer.append(o);
+  const z=14*u,w=c[0].length*z*.6,x=c[3],y=c[4]-r-5*u,B=[x-w/2,y-z,x+w/2,y];
+  if(used.some(q=>B[0]<q[2]&&B[2]>q[0]&&B[1]<q[3]&&B[3]>q[1]))return;used.push(B);
+  const t=document.createElementNS(NS,'text');t.textContent=c[0];t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('font-size',z);t.setAttribute('stroke-width',4*u);T.push(t)});layer.append(...T)}
 function draw(fx){
- const one=r[0]==r[1],hit=P.filter(p=>best(p.id));
- P.forEach(p=>{const k=best(p.id);p.setAttribute('class',[k,p.id==st?'on':'',fx&&k=='s'?'hit':''].join(' ').trim());p.setAttribute('aria-label',`${N[p.id]}: ${k=='s'?'se fue la luz':k?'bajón o falla':'sin reportes'}`)});
- if(fx)P.forEach(p=>{if(p.classList.contains('hit')){p.style.animation='none';p.getBoundingClientRect();p.style.animation=''}});
- if(st)$('map').append($(st));
- const when=one?`${r[0]} de diciembre`:r[0]==1?'Diciembre':'Esta semana';
- if(st){const k=best(st),L=days().filter(d=>K(d,st));$('h').textContent=N[st];
-  $('sub').textContent=one?(k?({...D[r[0]].s,...D[r[0]].b}[st]||(k=='s'?'Se fue la luz':'Bajón o falla')):'Sin reportes')+` · ${r[0]} dic`:L.length?`${pl(L.length,'día','días')} con reportes`:'Sin reportes';
-  $('bulb').setAttribute('class',k=='s'?'off':k)}
- else{$('h').textContent=when;$('sub').textContent=one&&!D[r[0]]?'No encontramos reportes':`${pl(hit.length,'estado','estados')} con cortes o fallas`;$('bulb').setAttribute('class',hit.some(p=>best(p.id)=='s')?'off':hit.length?'b':'')}
- $('none').hidden=!(one&&!D[r[0]]);
- [...$('cal').querySelectorAll('button')].forEach((b,i)=>{const d=i+1,k=st?K(d,st):D[d]?Object.keys(D[d].s).length?'s':'b':'';b.className=k;b.setAttribute('aria-pressed',d>=r[0]&&d<=r[1]&&one)});
- $('week').setAttribute('aria-pressed',r[0]==LUN&&!one);$('month').setAttribute('aria-pressed',r[0]==1&&!one);
+ $('mA').setAttribute('aria-pressed',mode=='A');$('mB').setAttribute('aria-pressed',mode=='B');$('pA').hidden=mode!='A';$('pB').hidden=mode!='B';
+ $('back').hidden=!(mode=='A'&&st);$('only').hidden=!(mode=='B'&&!D[day]);$('key').hidden=!!st;
+ P.forEach(p=>{const i=p.id,k=mode=='A'?st?(i==st?'zoom':'dim'):lv(tot(i)):cls(i);p.setAttribute('class',[k,mode=='B'&&i==pick?'on':'',fx&&k=='s'?'hit':''].join(' ').trim());
+  p.setAttribute('aria-label',N[i]+': '+(mode=='A'?pl(tot(i),'reporte sin luz','reportes sin luz'):k=='s'?'se fue la luz':k?'bajón o falla':'sin reportes'))});
+ if(mode=='A'){
+  if(!st){$('h').textContent='¿Dónde se va la luz?';$('sub').textContent='Toca tu estado'}
+  else{const c=R[st][city];$('h').textContent=c?c[0]:N[st];const n=c?c[2]:tot(st);$('sub').textContent=n?`${pl(n,'reporte','reportes')} sin luz en 30 días`:'Sin reportes en 30 días'}
+  cities();
+  const L=st?R[st].map((c,j)=>[c[2],c[0],j]):O.map(i=>[tot(i),N[i],i]);
+  $('list').replaceChildren(...L.map(([n,t,k])=>{const b=document.createElement('button'),q=document.createElement('b');b.type='button';q.textContent=n;b.append(q,t);if(st&&k===city)b.className='on';b.onclick=()=>{if(st){city=city===k?-1:k;const s=$('list').scrollLeft;draw();$('list').scrollLeft=s}else open_(k)};return b}));
+ }else{layer.replaceChildren();
+  const n=P.filter(p=>cls(p.id)).length,z=Z[day];$('h').textContent=`${day} de diciembre`;
+  $('sub').textContent=pick?`${N[pick]}: ${{s:'se fue la luz',b:'bajón o falla','':'sin reportes'}[cls(pick)]}`:n?`${pl(n,'estado','estados')} con cortes o fallas`:'Sin cortes anotados';
+  const s=z.reduce((a,c)=>a+c[1]-c[0],0);$('z').textContent=z.length?`Un registro en Zulia: ${s.toFixed(1).replace('.',',')} horas sin luz. ${z.map(c=>`${hm(c[0])} a ${c[1]==24?'medianoche':hm(c[1])}`).join(' y ')}`:'El registro de Zulia no anotó cortes este día';
+  [...$('grid').querySelectorAll('.d')].forEach((e,i)=>e.classList.toggle('on',i+1==day));$('grid').setAttribute('aria-valuenow',day);$('grid').setAttribute('aria-valuetext',`${day} de diciembre. ${$('z').textContent}`)}
 }
-function stop(){clearInterval(timer);timer=0;$('play').textContent='▶ Ver'}
-const go=(a,b)=>{stop();r=[a,b];draw(1)};
-// 1 de diciembre de 2026 = martes
-$('cal').innerHTML=['L','M','M','J','V','S','D'].map(x=>`<small aria-hidden="true">${x}</small>`).join('')+'<span></span>'+Array.from({length:31},(_,i)=>`<button type="button" aria-label="${i+1} de diciembre" ${i+1>HOY?'disabled':''}>${i+1}</button>`).join('');
-$('cal').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.textContent,+b.textContent)};
-$('week').onclick=()=>go(LUN,HOY);$('month').onclick=()=>go(1,HOY);
-$('play').onclick=()=>{if(timer)return stop();st=null;let d=1;r=[1,1];draw(1);$('play').textContent='Pausa';
- const step=()=>{if(++d>HOY){r=[1,HOY];stop();return draw(1)}r=[d,d];draw(1);if(timer){clearTimeout(timer);timer=setTimeout(step,D[d]?1500:220)}};timer=setTimeout(step,300)};
-P.forEach(p=>{p.setAttribute('tabindex',0);p.setAttribute('role','button');p.onclick=()=>{stop();st=st==p.id?null:p.id;draw()};p.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();p.onclick();p.focus()}}});
-$('src').innerHTML=Object.entries(D).map(([d,e])=>`<li><b>${d} dic:</b> ${e.f.map(([n,u])=>`<a href="${u}">${n}</a>`).join(', ')}</li>`).join('');
+function open_(i){st=i;city=-1;draw();$('list').scrollLeft=0;fly(box(i))}
+function home(){st=null;city=-1;draw();fly(VB)}
+function stop(){clearTimeout(timer);timer=0;$('play').textContent='▶';$('play').setAttribute('aria-label','Reproducir el mes')}
+const setDay=d=>{d=Math.max(1,Math.min(25,d));if(d!=day){day=d;draw(1)}};
+$('mA').onclick=()=>{stop();mode='A';home()};$('mB').onclick=()=>{mode='B';st=null;pick=null;fly(VB);draw(1)};$('back').onclick=home;
+P.forEach(p=>{p.setAttribute('tabindex',0);p.setAttribute('role','button');p.onclick=()=>{if(mode=='A')p.id==st?home():open_(p.id);else{pick=pick==p.id?null:p.id;draw()}};p.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();p.onclick()}}});
+$('grid').innerHTML='<div class="h"><span>12 a.m.</span><span>6</span><span>12 p.m.</span><span>6</span><span>12</span></div>'.replace(/ (a|p)\.m\./g,'$1m')+Array.from({length:25},(_,i)=>`<div class="d">${Z[i+1].map(c=>`<i style="top:${c[0]/.24}%;height:${Math.max(1,(c[1]-c[0])/.24)}%"></i>`).join('')}<small>${[1,5,10,15,20,25].includes(i+1)?i+1:''}</small></div>`).join('');
+const g=$('grid'),at=e=>{const a=g.querySelector('.d').getBoundingClientRect(),b=g.lastChild.getBoundingClientRect();setDay(1+Math.floor((e.clientX-a.left)/(b.right-a.left)*25))};
+g.onpointerdown=e=>{stop();g.setPointerCapture(e.pointerId);at(e)};g.onpointermove=e=>{if(g.hasPointerCapture(e.pointerId))at(e)};
+g.onkeydown=e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(k){e.preventDefault();stop();setDay(day+k)}};
+$('play').onclick=()=>{if(timer)return stop();pick=null;day=0;$('play').textContent='❚❚';$('play').setAttribute('aria-label','Pausar');const go=()=>{setDay(day+1);timer=day<25?setTimeout(go,D[day]?1300:420):0;if(!timer)stop()};go()};
+$('src').innerHTML=Object.entries(D).map(([d,e])=>`${d} dic: ${e.f.map(([n,u])=>`<a href="${u}">${n}</a>`).join(', ')}`).join('. ')+'.';
 $('info').onclick=()=>$('dlg').showModal();$('close').onclick=()=>$('dlg').close();
-draw(1);
+draw();const ro=new ResizeObserver(()=>st&&cities());ro.observe(svg);
 }
 </script>
 </body>
