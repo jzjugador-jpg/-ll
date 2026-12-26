@@ -8,7 +8,7 @@ const tiene = k => !!MIO && (k === 'ventas' ? MIO.filas.length > 0 : k === 'prod
 const suma = (l, k) => l.reduce((s, x) => s + x[k], 0), dias = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);
 const zona = c => Object.entries(c.zs).sort((x, y) => y[1] - x[1])[0]?.[0] || '';
 const debe = (b, c) => suma(b.cxc.filter(x => (L.cedula(x.c) && L.cedula(x.c) === c.id) || L.llano(x.n) === L.llano(c.n)), 's');
-const falta = (t, l, corto) => `<section class="card"><h2>${t}</h2><p>Expórtalos desde Informes en Chrystal Ultra Plus:</p><ul class="li">${l.map(([k, d]) => `<li><span class="ico ${tiene(k) && !(corto && k === 'ventas') ? 'verde' : 'azul'}">${ic(tiene(k) && !(corto && k === 'ventas') ? 'si' : 'arch')}</span><div><b>${TIPOS[k][0]}</b><div class="sub">${d}</div></div></li>`).join('')}</ul><a class="bt pri" href="#cargar" style="margin-top:8px">${ic('sube')}Cargar reportes</a></section>`;
+const falta = (t, l, corto) => `<section class="card"><h2>${t}</h2><p>Expórtalos desde Informes en Chrystal Ultra Plus:</p><ul class="li">${l.map(([k, d]) => `<li><span class="ico ${tiene(k) && !(corto && k === 'ventas') ? 'verde' : 'azul'}">${ic(tiene(k) && !(corto && k === 'ventas') ? 'si' : 'arch')}</span><div><b>${TIPOS[k][0]}</b><div class="sub">${d}</div></div></li>`).join('')}</ul>${botonCarga('Cargar reportes')}</section>`;
 const abrirD = (id, t, h) => h ? `<details class="card" id="${id}"><summary>${t}</summary>${h}</details>` : '';
 const pdfx = (k) => `<p class="soloimp">${MIO ? 'Minion OS' : 'Ejemplo con datos inventados'}, ${HOY.toLocaleDateString('es-VE')}</p><div class="f noimp"><button data-a="pdf">${ic('baja')}PDF</button><button data-a="${k}">${ic('baja')}Excel</button></div>`;
 

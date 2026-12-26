@@ -341,6 +341,22 @@
   }
   function presupuesto(r, e) { const ventas = Math.round(r.ventas * (1 + e.ventas)), costo = Math.round(r.costo * (1 + e.ventas) * (1 + e.costos)), gastos = Math.round(r.gastos * (1 + e.gastos)), merma = Math.round(r.merma * (1 + e.ventas)); return { ventas, costo, gastos, merma, neta: ventas - costo - gastos - merma }; }
 
+  // ---------- Claves ----------
+  // SHA-256 en JavaScript puro: funciona también al abrir el archivo sin servidor. Protege poco por sí solo; es una demo.
+  const K256 = [], H256 = []; for (let n = 2, i = 0; i < 64; n++) { let p = true; for (let d = 2; d * d <= n; d++) if (n % d === 0) { p = false; break; } if (p) { const f = x => (x - Math.floor(x)) * 4294967296 | 0; if (i < 8) H256.push(f(Math.sqrt(n))); K256.push(f(Math.cbrt(n))); i++; } }
+  function sha256(t) {
+    const b = [...new TextEncoder().encode(t)], bits = b.length * 8; b.push(128); while (b.length % 64 !== 56) b.push(0); b.push(0, 0, 0, 0, bits >>> 24, bits >>> 16 & 255, bits >>> 8 & 255, bits & 255);
+    const h = H256.slice(), w = new Int32Array(64), r = (x, n) => x >>> n | x << 32 - n;
+    for (let o = 0; o < b.length; o += 64) {
+      for (let i = 0; i < 64; i++) w[i] = i < 16 ? b[o + i * 4] << 24 | b[o + i * 4 + 1] << 16 | b[o + i * 4 + 2] << 8 | b[o + i * 4 + 3] : (r(w[i - 2], 17) ^ r(w[i - 2], 19) ^ w[i - 2] >>> 10) + w[i - 7] + (r(w[i - 15], 7) ^ r(w[i - 15], 18) ^ w[i - 15] >>> 3) + w[i - 16];
+      let [A, B, C, D, E, F, G, H] = h;
+      for (let i = 0; i < 64; i++) { const x = H + (r(E, 6) ^ r(E, 11) ^ r(E, 25)) + (E & F ^ ~E & G) + K256[i] + w[i] | 0, y = (r(A, 2) ^ r(A, 13) ^ r(A, 22)) + (A & B ^ A & C ^ B & C) | 0; H = G; G = F; F = E; E = D + x | 0; D = C; C = B; B = A; A = x + y | 0; }
+      [A, B, C, D, E, F, G, H].forEach((x, i) => h[i] = h[i] + x | 0);
+    }
+    return h.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+  }
+  const huella = (clave, sal) => { let x = sal + '|' + clave; for (let i = 0; i < 1500; i++) x = sha256(x + sal); return x; };
+
   // ---------- Cola sin internet ----------
   // Cada operación lleva id. Si se envía dos veces, el servidor la guarda una sola vez.
   function sincronizar(cola, recibidas) {
@@ -349,6 +365,6 @@
     return { recibidas: [...r], cola: [], nuevas };
   }
 
-  const L = { cent, numero, elegirTasa, costoInsumo, costoReceta, margen, semaforo, precioSugerido, leerCSV, importarVentas, METODOS, cierre, pronostico, merma, matriz, combos, cedula, segmento, sincronizar, emparejar, hallarCabecera, tipoArchivo, leerFecha, metodoPago, leerVentas, leerProductos, unirProductos, masDias, diaSem, analizar, llano, leerCompras, leerCuentas, leerBancos, proponerCosto, redondeado, lineaNegocio, cohorte, porMes, resultado, mesMas, diasMes, variacion, sumaMeses, retencion, inflacion, presupuesto };
+  const L = { cent, numero, elegirTasa, costoInsumo, costoReceta, margen, semaforo, precioSugerido, leerCSV, importarVentas, METODOS, cierre, pronostico, merma, matriz, combos, cedula, segmento, sincronizar, emparejar, hallarCabecera, tipoArchivo, leerFecha, metodoPago, leerVentas, leerProductos, unirProductos, masDias, diaSem, analizar, llano, leerCompras, leerCuentas, leerBancos, proponerCosto, redondeado, lineaNegocio, cohorte, porMes, resultado, mesMas, diasMes, variacion, sumaMeses, retencion, inflacion, presupuesto, sha256, huella };
   if (typeof module !== 'undefined') module.exports = L; else raiz.L = L;
 })(globalThis);
