@@ -1,0 +1,720 @@
+<!--META
+titulo: Pasaporte A1 · siete sellos
+tema: conversación de adultos en A1 (viajes, aficiones, comida y cultura de Venezuela) con gustos, quiero ir a y quedarse hablando sin bloquearse
+objetivo: Habla treinta de los cincuenta minutos: dice qué le gusta y cuánto, cuenta un viaje, resuelve tres situaciones reales y se rescata solo cuando se bloquea.
+nivel: A1
+edad: adulto
+duracion: 50
+ruta: Adultos desde cero
+ruta_objetivo: apañarse solo en español los tres primeros días
+orden: 0 de 5
+tipo: clase
+requisitos: ninguno; sirve también de primera clase y de prueba de nivel
+salida: consigue los siete sellos y el profesor sale con su nivel situado en una escala de 14 puntos
+personaje: ninguno
+serie: Adultos desde cero (0 de 5)
+mecanicas: consola de clase, cronometro con presets, cartas que giran, termometro de gustos, fotos opcionales, role play, juego con puntos, kit de rescate, pasaporte de sellos
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasaporte A1 · siete sellos · adultos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Karla:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#10212B; --noche2:#16303C; --noche3:#1E4352;
+  --linea:rgba(255,255,255,.14);
+  --menta:#6FD8C3; --sol:#FFC145; --coral:#F0776E; --lila:#B39BEE;
+  --claro:#E7F2F0; --tenue:#95AEB4;
+  --tit:'Bricolage Grotesque',system-ui,sans-serif;
+  --txt:'Karla',system-ui,sans-serif;
+  --mono:'DM Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--txt);background:var(--noche);color:var(--claro);line-height:1.5;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(46vw 46vw at 12% 8%, rgba(111,216,195,.20), transparent 62%),
+    radial-gradient(40vw 40vw at 88% 18%, rgba(255,193,69,.16), transparent 62%),
+    radial-gradient(48vw 48vw at 70% 92%, rgba(179,155,238,.16), transparent 62%);
+  animation:flota 26s ease-in-out infinite alternate}
+@keyframes flota{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(3%,3%,0) scale(1.08)}}
+button{font-family:var(--tit);cursor:pointer;border:none;color:inherit;background:none}
+:focus-visible{outline:3px solid var(--menta);outline-offset:3px;border-radius:10px}
+
+/* ── barra ── */
+.bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  padding:12px 22px;background:rgba(16,33,43,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.brand{font-family:var(--tit);font-weight:800;font-size:19px;line-height:1.1}
+.brand span{display:block;font-family:var(--mono);font-size:12px;color:var(--tenue);letter-spacing:.08em}
+.bar .sep{flex:1}
+.presets{display:flex;gap:5px}
+.presets button{font-family:var(--mono);font-size:12px;padding:6px 10px;border:1px solid var(--linea);
+  border-radius:8px;color:var(--tenue)}
+.presets button:hover{color:var(--claro);border-color:var(--menta)}
+.clock{font-family:var(--mono);font-size:30px;font-weight:500;min-width:120px;text-align:center;
+  color:var(--sol);letter-spacing:.02em}
+.clock.poco{color:var(--coral);animation:late 1s steps(2) infinite}
+@keyframes late{50%{opacity:.35}}
+.tbtn{font-size:14px;font-weight:600;padding:9px 16px;border-radius:10px;border:1px solid var(--linea)}
+.tbtn.go{background:var(--menta);color:#08202A;border-color:transparent}
+.sellos{display:flex;gap:5px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--tenue)}
+.sellos i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--linea);display:inline-block}
+.sellos i.on{background:var(--sol);border-color:var(--sol);animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.2) rotate(-25deg)}100%{transform:none}}
+
+/* ── estructura ── */
+.main{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 66px)}
+.rail{border-right:1px solid var(--linea);padding:18px 12px 90px;position:sticky;top:66px;height:calc(100vh - 66px);overflow-y:auto}
+.rail-t{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue);padding:0 10px 10px}
+.step{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 12px;border-radius:12px;
+  font-family:var(--tit);font-size:14px;color:var(--tenue);transition:background .2s,color .2s}
+.step:hover{background:rgba(255,255,255,.06);color:var(--claro)}
+.step.on{background:linear-gradient(90deg,rgba(111,216,195,.22),transparent);color:var(--claro)}
+.step.on .num{background:var(--menta);color:#08202A}
+.step .num{width:24px;height:24px;flex:none;border-radius:8px;border:1px solid var(--linea);
+  display:grid;place-items:center;font-family:var(--mono);font-size:12px}
+.step .mins{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--tenue)}
+.stage{padding:36px 40px 110px;max-width:1040px}
+.slide{display:none}
+.slide.on{display:block;animation:entra .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--menta);margin-bottom:12px}
+h1{font-family:var(--tit);font-weight:800;font-size:clamp(30px,4.6vw,52px);line-height:1.06;letter-spacing:-.02em;margin-bottom:14px}
+h2{font-family:var(--tit);font-weight:800;font-size:clamp(21px,2.6vw,28px);margin:28px 0 14px}
+.lede{font-size:clamp(16px,1.9vw,19px);color:var(--tenue);max-width:60ch;margin-bottom:22px}
+.es{font-family:var(--tit);font-weight:800}
+
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:rgba(255,255,255,.05);border:1px solid var(--linea);border-radius:18px;padding:18px}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sol);margin-bottom:8px}
+.big-btn{background:var(--menta);color:#08202A;font-size:16px;font-weight:700;padding:13px 26px;border-radius:14px;
+  transition:transform .15s}
+.big-btn:hover{transform:translateY(-2px)}
+.ghost{border:1px solid var(--linea);font-size:15px;font-weight:600;padding:12px 20px;border-radius:14px;color:var(--claro)}
+.ghost:hover{border-color:var(--menta)}
+.fila{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+
+/* ── foto opcional ── */
+.foto{position:relative;width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;
+  background:linear-gradient(150deg,var(--noche3),var(--noche2));display:grid;place-items:center;
+  border:1px solid var(--linea)}
+.foto .emo{font-size:clamp(46px,7vw,74px);filter:saturate(1.1)}
+.foto img.fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(16px) saturate(1.3);opacity:.55}
+.foto img.real{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:2}
+.lbl-foto{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:11px;color:var(--tenue);cursor:pointer}
+.lbl-foto:hover{color:var(--menta)}
+.lbl-foto input{display:none}
+
+/* ── calentamiento / role play ── */
+.roll{background:linear-gradient(160deg,rgba(111,216,195,.14),rgba(255,255,255,.04));
+  border:1px solid var(--linea);border-radius:22px;padding:28px}
+.roll h3{font-family:var(--tit);font-size:clamp(24px,3.6vw,40px);font-weight:800;line-height:1.12;min-height:1.2em}
+.roll h3.cambia{animation:flip .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes flip{from{opacity:0;transform:translateY(18px) rotateX(-14deg)}to{opacity:1;transform:none}}
+.row{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--linea);font-size:16px}
+.row b{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);padding-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-family:var(--mono);font-size:13px;padding:7px 13px;border-radius:999px;
+  border:1px solid var(--linea);background:rgba(255,255,255,.05);opacity:0;transform:translateY(6px)}
+.chip.ver{opacity:1;transform:none;transition:.3s}
+
+/* ── maleta: tarjetas que giran ── */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--linea);color:var(--tenue)}
+.tabs button.on{background:var(--sol);color:#231703;border-color:transparent}
+.mazo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.vc{perspective:900px;height:150px;cursor:pointer}
+.vc .in{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.3,.9,.3,1);transform-style:preserve-3d}
+.vc.flip .in{transform:rotateY(180deg)}
+.vc .ca,.vc .cb{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;border:1px solid var(--linea);
+  display:grid;place-items:center;text-align:center;padding:12px;gap:4px}
+.vc .ca{background:rgba(255,255,255,.06)}
+.vc .cb{background:linear-gradient(160deg,var(--menta),#49b9a4);color:#08202A;transform:rotateY(180deg)}
+.vc .em{font-size:38px}
+.vc .pa{font-family:var(--tit);font-weight:800;font-size:19px}
+.vc .fr{font-size:15px;font-weight:600;line-height:1.3}
+
+/* ── termómetro ── */
+.term{background:rgba(255,255,255,.05);border:1px solid var(--linea);border-radius:22px;padding:26px}
+.term .frase{font-family:var(--tit);font-weight:800;font-size:clamp(24px,3.8vw,42px);line-height:1.15;min-height:2.2em;
+  display:flex;align-items:center}
+.term .frase em{font-style:normal;color:var(--sol)}
+.term .frase.cambia{animation:flip .35s ease}
+.mercurio{height:18px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:16px 0 8px}
+.mercurio i{display:block;height:100%;width:20%;border-radius:99px;
+  background:linear-gradient(90deg,var(--lila),var(--menta),var(--sol),var(--coral));
+  transition:width .5s cubic-bezier(.2,.9,.2,1)}
+input[type=range]{width:100%;accent-color:var(--menta);height:30px}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--tenue)}
+
+/* ── juego ── */
+.op{display:block;width:100%;text-align:left;border:1px solid var(--linea);border-radius:14px;padding:14px 18px;
+  margin-bottom:10px;font-family:var(--txt);font-size:17px;background:rgba(255,255,255,.04);transition:.18s}
+.op:hover{border-color:var(--menta);transform:translateX(4px)}
+.op.bien{border-color:var(--menta);background:rgba(111,216,195,.2);animation:pop .4s}
+.op.mal{border-color:var(--coral);background:rgba(240,119,110,.18);opacity:.6}
+.fb{font-size:16px;color:var(--tenue);min-height:1.6em;margin:6px 0 14px}
+.score{font-family:var(--mono);font-size:13px;color:var(--sol)}
+
+/* ── sello ── */
+.sello-btn{border:2px dashed var(--linea);border-radius:14px;padding:11px 20px;font-size:14px;font-weight:700;color:var(--tenue)}
+.sello-btn:hover{border-color:var(--sol);color:var(--sol)}
+.sello-btn.hecho{border-style:solid;border-color:var(--sol);color:var(--sol);animation:sella .5s cubic-bezier(.2,1.7,.4,1)}
+@keyframes sella{0%{transform:scale(1.7) rotate(-14deg);opacity:0}100%{transform:none;opacity:1}}
+
+/* ── pasaporte final ── */
+.pass{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin:18px 0}
+.pass div{aspect-ratio:1;border-radius:14px;border:1.5px dashed var(--linea);display:grid;place-items:center;
+  font-size:26px;opacity:.35}
+.pass div.on{border-style:solid;border-color:var(--sol);opacity:1;background:rgba(255,193,69,.14)}
+
+/* ── kit ── */
+.kit{position:fixed;top:0;right:0;bottom:0;width:min(400px,90vw);z-index:60;background:var(--noche2);
+  border-left:1px solid var(--linea);padding:26px;transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.9,.2,1);overflow-y:auto}
+.kit.open{transform:none}
+.kit h3{font-family:var(--tit);font-size:23px;margin-bottom:6px}
+.kit .sub{color:var(--tenue);font-size:15px;margin-bottom:18px}
+.kit li{list-style:none;border-top:1px solid var(--linea);padding:12px 0}
+.kit li b{font-family:var(--tit);font-size:18px;display:block}
+.kit li span{color:var(--tenue);font-size:14px}
+.kit .close{position:absolute;top:14px;right:16px;font-size:26px;color:var(--tenue)}
+
+/* ── nav ── */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:12px;justify-content:center;align-items:center;
+  padding:12px;background:rgba(16,33,43,.93);border-top:1px solid var(--linea);backdrop-filter:blur(8px)}
+.dots{display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--linea);transition:.25s}
+.dots i.on{background:var(--menta);width:22px;border-radius:99px}
+.kit-btn{background:var(--sol);color:#231703;font-weight:700;padding:11px 18px;border-radius:12px;font-size:14px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:900px){
+  .main{grid-template-columns:1fr}
+  .rail{position:static;height:auto;display:flex;gap:6px;overflow-x:auto;border-right:none;border-bottom:1px solid var(--linea);padding:10px}
+  .rail-t{display:none}
+  .step{width:auto;white-space:nowrap}.step .mins{display:none}
+  .stage{padding:24px 18px 100px}
+  .g2,.g3,.g5,.mazo{grid-template-columns:1fr 1fr}
+  .clock{font-size:24px;min-width:92px}
+}
+@media(max-width:560px){.g2,.g3,.g5,.mazo{grid-template-columns:1fr}.pass{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand">Pasaporte A1<span>adultos · 50 min</span></div>
+  <div class="sep"></div>
+  <div class="sellos" id="sellos" title="Sellos conseguidos"></div>
+  <div class="presets">
+    <button data-set="30">30s</button>
+    <button data-set="60">1m</button>
+    <button data-set="120">2m</button>
+    <button data-set="300">5m</button>
+  </div>
+  <div class="clock" id="clock">00:00</div>
+  <button class="tbtn go" id="toggle">Empezar</button>
+  <button class="tbtn" id="reset">Reiniciar</button>
+</header>
+
+<div class="main">
+  <nav class="rail" id="rail"><div class="rail-t">Ruta de la clase</div></nav>
+
+  <div class="stage" id="stage">
+
+  <!-- 0 ─────────────────────────────── -->
+  <section class="slide on" data-title="Embarque" data-mins="3" data-time="180">
+    <div class="grid g2" style="align-items:center">
+      <div>
+        <div class="eyebrow">Clase 00 · Adultos</div>
+        <h1>Tú hablas 30 minutos.<br>Yo, veinte.</h1>
+        <p class="lede">Hoy no hay gramática en la pizarra. Hay siete actividades, un cronómetro y un pasaporte: cada actividad, un sello. Al final sabes dos cosas: de qué puedes hablar ya, y qué te falta.</p>
+        <button class="big-btn" onclick="go(1)">Empezar</button>
+      </div>
+      <div>
+        <div class="foto" data-k="portada" data-e="🛫"></div>
+        <label class="lbl-foto">Cambiar la imagen (opcional)<input type="file" accept="image/*"></label>
+      </div>
+    </div>
+    <div class="grid g3" style="margin-top:26px">
+      <div class="card"><div class="tag">Sello 1 a 3</div><p>Qué te gusta, qué haces y adónde quieres ir.</p></div>
+      <div class="card"><div class="tag">Sello 4 y 5</div><p>Venezuela en cinco fotos y tú contestando.</p></div>
+      <div class="card"><div class="tag">Sello 6 y 7</div><p>Tres situaciones reales y un juego con puntos.</p></div>
+    </div>
+  </section>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="slide" data-title="60 segundos" data-mins="6" data-time="60">
+    <div class="eyebrow">Sello 1 · Calentamiento</div>
+    <h1>Un minuto. Sin parar.</h1>
+    <p class="lede">Nadie corrige nada. Lo único que cuenta es no quedarse en silencio.</p>
+    <div class="roll">
+      <div class="tag">Pregunta</div>
+      <h3 id="wQ">Pulsa «Otra pregunta»</h3>
+      <div class="chips" id="wChips"></div>
+      <div class="fila">
+        <button class="big-btn" onclick="warm()">Otra pregunta</button>
+        <button class="ghost" onclick="setTimer(60,true)">Cronómetro 60s</button>
+        <button class="sello-btn" data-sello="0">Poner el sello</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="slide" data-title="La maleta" data-mins="8" data-time="480">
+    <div class="eyebrow">Sello 2 · Vocabulario</div>
+    <h1>Veinticuatro palabras y una frase debajo.</h1>
+    <p class="lede">Di la palabra en voz alta, adivina la frase y luego gira la tarjeta.</p>
+    <div class="tabs" id="mTabs"></div>
+    <div class="mazo" id="mazo"></div>
+    <div class="fila"><button class="sello-btn" data-sello="1">Poner el sello</button></div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="slide" data-title="Termómetro" data-mins="7" data-time="420">
+    <div class="eyebrow">Sello 3 · El invento del día</div>
+    <h1>El termómetro de los gustos</h1>
+    <p class="lede">Elige un tema, mueve el termómetro y di la frase entera en voz alta. Cinco temperaturas, la misma estructura.</p>
+    <div class="tabs" id="tTabs"></div>
+    <div class="term">
+      <div class="frase" id="tFrase"></div>
+      <div class="mercurio"><i id="tBar"></i></div>
+      <input type="range" min="0" max="4" step="1" value="2" id="tRange" aria-label="Cuánto me gusta">
+      <div class="ticks"><span>nada</span><span>poco</span><span>normal</span><span>mucho</span><span>me encanta</span></div>
+      <div class="row" style="margin-top:14px"><b>Regla</b><div id="tRegla"></div></div>
+    </div>
+    <div class="fila">
+      <button class="ghost" onclick="setTimer(120,true)">2 min hablando</button>
+      <button class="sello-btn" data-sello="2">Poner el sello</button>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="slide" data-title="Venezuela" data-mins="8" data-time="480">
+    <div class="eyebrow">Sello 4 · Cultura</div>
+    <h1>Venezuela en cinco fotos</h1>
+    <p class="lede">Una línea cada una. Después contestas tú: esa es la parte larga.</p>
+    <div class="grid g5" id="venez"></div>
+    <div class="fila"><button class="sello-btn" data-sello="3">Poner el sello</button></div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="slide" data-title="Tu ciudad" data-mins="6" data-time="360">
+    <div class="eyebrow">Sello 5 · Tu turno</div>
+    <h1>Ahora enséñame tú la tuya.</h1>
+    <p class="lede">Sube una foto de tu ciudad, de tu comida o de tus vacaciones y háblame de ella. Tres frases mínimo.</p>
+    <div class="grid g2">
+      <div>
+        <div class="foto" data-k="alumno" data-e="📷"></div>
+        <label class="lbl-foto">Subir mi foto (o arrástrala aquí)<input type="file" accept="image/*"></label>
+      </div>
+      <div class="card">
+        <div class="tag">Te sirve esto</div>
+        <p class="es" style="font-size:20px;margin-bottom:8px">Esto es… · Aquí hay… · Me gusta porque…</p>
+        <p style="color:var(--tenue);font-size:15px">Y si no sabes una palabra: <b style="color:var(--menta)">¿cómo se dice…?</b> Nunca en tu idioma, nunca en silencio.</p>
+        <div class="chips" id="cChips"></div>
+      </div>
+    </div>
+    <div class="fila">
+      <button class="ghost" onclick="setTimer(120,true)">2 min</button>
+      <button class="sello-btn" data-sello="4">Poner el sello</button>
+    </div>
+  </section>
+
+  <!-- 6 ─────────────────────────────── -->
+  <section class="slide" data-title="Situaciones" data-mins="7" data-time="120">
+    <div class="eyebrow">Sello 6 · Role play</div>
+    <h1>Te toca resolverlo.</h1>
+    <p class="lede">Saca una tarjeta y habla dos minutos conmigo. Yo hago de la otra persona.</p>
+    <div class="roll">
+      <div class="tag" id="rTag">Tarjeta</div>
+      <h3 id="rTitle">Pulsa «Sacar tarjeta»</h3>
+      <div class="row"><b>Dónde</b><div id="rSit">—</div></div>
+      <div class="row"><b>Tú quieres</b><div id="rGoal">—</div></div>
+      <div class="chips" id="rChips"></div>
+      <div class="fila">
+        <button class="big-btn" onclick="roll()">Sacar tarjeta</button>
+        <button class="ghost" onclick="setTimer(120,true)">Cronómetro 2 min</button>
+        <button class="sello-btn" data-sello="5">Poner el sello</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 ─────────────────────────────── -->
+  <section class="slide" data-title="Juego" data-mins="6" data-time="20">
+    <div class="eyebrow">Sello 7 · Juego</div>
+    <h1>¿Cuál se dice?</h1>
+    <p class="lede">Veinte segundos por frase. Di tu respuesta en voz alta antes de tocar.</p>
+    <div class="card" style="padding:24px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div class="tag" id="gCount">Pregunta 1 de 8</div>
+        <div class="score" id="gScore">Aciertos: 0</div>
+      </div>
+      <p class="es" id="gQ" style="font-size:clamp(20px,3vw,30px);min-height:1.6em">—</p>
+      <div id="gOpts" style="margin-top:16px"></div>
+      <div class="fb" id="gFb"></div>
+      <div class="fila" style="margin-top:0">
+        <button class="big-btn" id="gNext" onclick="gameNext()">Empezar juego</button>
+        <button class="ghost" onclick="gameReset()">Reiniciar</button>
+        <button class="sello-btn" data-sello="6">Poner el sello</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 ─────────────────────────────── -->
+  <section class="slide" data-title="Cierre" data-mins="5" data-time="300">
+    <div class="eyebrow">Cierre</div>
+    <h1>Tu pasaporte de hoy</h1>
+    <div class="pass" id="pass"></div>
+    <p class="lede" id="passTxt">Pon los sellos según vayas haciendo las actividades.</p>
+    <div class="grid g3">
+      <div class="card"><div class="tag">Se va contigo</div><p class="es" style="font-size:21px">Me gusta mucho…</p></div>
+      <div class="card"><div class="tag">Se va contigo</div><p class="es" style="font-size:21px">Quiero ir a…</p></div>
+      <div class="card"><div class="tag">Se va contigo</div><p class="es" style="font-size:21px">¿Cómo se dice…?</p></div>
+    </div>
+    <h2>Para la semana</h2>
+    <div class="grid g3">
+      <div class="card"><div class="tag">01</div><p>Grábate 60 segundos hablando de tu fin de semana. Escúchate una vez.</p></div>
+      <div class="card"><div class="tag">02</div><p>Haz cinco fotos del móvil y escribe una frase con <b>me gusta</b> debajo de cada una.</p></div>
+      <div class="card"><div class="tag">03</div><p>Busca qué es una <b>hallaca</b> y cuéntamelo en tres frases la próxima clase.</p></div>
+    </div>
+  </section>
+
+  </div>
+</div>
+
+<footer class="nav">
+  <button class="ghost" onclick="go(idx-1)">← Anterior</button>
+  <div class="dots" id="dots"></div>
+  <button class="kit-btn" onclick="openKit()">Kit de rescate</button>
+  <button class="ghost" onclick="go(idx+1)">Siguiente →</button>
+</footer>
+
+<aside class="kit" id="kit" aria-label="Kit de rescate">
+  <button class="close" onclick="closeKit()" aria-label="Cerrar">×</button>
+  <h3>Kit de rescate</h3>
+  <p class="sub">Cuando te bloqueas, esto se dice en español. Bloquearse vale; callarse, no.</p>
+  <ul id="kitList"></ul>
+</aside>
+
+<script>
+"use strict";
+var CARPETA = "fotos/pasaporte-a1/";
+
+/* ═══ DATOS ═══ */
+var WARM = [
+  ["¿Qué haces los domingos?",["normalmente…","con mi familia","nada especial"]],
+  ["¿Qué país quieres conocer?",["quiero ir a…","porque…","el año próximo"]],
+  ["¿Qué comes por la mañana?",["desayuno…","café con…","nunca como…"]],
+  ["¿Prefieres la playa o la montaña?",["prefiero…","porque me gusta…","las dos"]],
+  ["¿Por qué estudias español?",["porque…","para viajar","por trabajo"]],
+  ["¿Qué música te gusta?",["me gusta…","escucho…","no me gusta nada…"]],
+  ["¿Cómo es tu ciudad?",["es grande","hay…","me gusta porque…"]],
+  ["¿Qué haces después de esta clase?",["después…","voy a…","primero… y luego…"]]
+];
+
+var MALETA = [
+  {t:"Viajes", k:"viajes", c:[["✈️","el avión","Mi avión sale a las ocho."],["🎒","la maleta","Mi maleta es pequeña."],["🏨","el hotel","El hotel está en el centro."],["🗺️","el mapa","¿Tienes un mapa?"],["🏖️","la playa","Prefiero la playa."],["⛰️","la montaña","En mi país hay montañas."]]},
+  {t:"Aficiones", k:"aficiones", c:[["🎬","el cine","Voy al cine los viernes."],["🎸","la música","Me gusta la música en vivo."],["🍳","cocinar","Me gusta cocinar los domingos."],["🏃","correr","Corro tres días por semana."],["📚","leer","Leo antes de dormir."],["📷","las fotos","Hago muchas fotos."]]},
+  {t:"Comida", k:"comida", c:[["☕","el café","Un café con leche, por favor."],["🫓","la arepa","Quiero probar una arepa."],["🍚","el arroz","Como arroz casi todos los días."],["🐟","el pescado","No me gusta mucho el pescado."],["🍫","el chocolate","El chocolate venezolano es famoso."],["🍺","la cerveza","Una cerveza bien fría."]]},
+  {t:"Gente", k:"gente", c:[["👋","¿qué tal?","¿Qué tal? ¿Todo bien?"],["😄","simpático","Mi vecino es muy simpático."],["🤝","el amigo","Viajo con un amigo."],["👨‍👩‍👧","la familia","Mi familia vive lejos."],["💼","el trabajo","Trabajo en una oficina."],["🗣️","chévere","En Venezuela, chévere es bueno."]]}
+];
+
+var TEMAS = [
+  {t:"el café", g:"el café", pl:false},
+  {t:"los aviones", g:"los aviones", pl:true},
+  {t:"cocinar", g:"cocinar", pl:false, verbo:true},
+  {t:"las ciudades grandes", g:"las ciudades grandes", pl:true},
+  {t:"el fútbol", g:"el fútbol", pl:false},
+  {t:"viajar solo", g:"viajar solo", pl:false, verbo:true}
+];
+var GRADOS = [
+  ["No me GUSTA nada", "😖"],
+  ["No me GUSTA mucho", "😐"],
+  ["Me GUSTA", "🙂"],
+  ["Me GUSTA mucho", "😃"],
+  ["Me ENCANTA", "🤩"]
+];
+
+var VENEZ = [
+  {k:"arepa", e:"🫓", t:"La arepa", d:"Pan de maíz, abierto y relleno. Se come por la mañana y por la noche.", q:"¿Qué pan se come en tu país?"},
+  {k:"marron", e:"☕", t:"Un marrón", d:"En Caracas, un café con leche. El café flojo es un guayoyo.", q:"¿Cómo tomas tú el café?"},
+  {k:"salto-angel", e:"💧", t:"El Salto Ángel", d:"La cascada más alta del mundo: 979 metros.", q:"¿Quieres ir? ¿Por qué?"},
+  {k:"merida", e:"🚡", t:"Mérida", d:"Montaña y el teleférico más alto y largo del mundo.", q:"¿Playa o montaña?"},
+  {k:"margarita", e:"🏝️", t:"Margarita", d:"Una isla con playas y mucho sol todo el año.", q:"¿Cuál es tu playa favorita?"}
+];
+
+var ROLES = [
+  ["En el aeropuerto","Llegas a Caracas y tu maleta no está.","Explicar el problema y dar tu hotel.",["mi maleta no está","es azul, pequeña","mi hotel es…"]],
+  ["En la cafetería","Son las ocho de la mañana y tienes hambre.","Pedir desayuno y preguntar el precio.",["quiero…","¿cuánto es?","con leche, por favor"]],
+  ["En el taxi","Vas del aeropuerto al centro.","Decir adónde vas y cuánto cuesta.",["voy a…","¿cuánto cuesta?","aquí, por favor"]],
+  ["En el hotel","Tu habitación no tiene agua caliente.","Quejarte con calma y pedir una solución.",["perdone…","hay un problema","¿puede…?"]],
+  ["En el mercado","Quieres comprar fruta y chocolate.","Preguntar precios y comprar dos cosas.",["¿cuánto vale?","quiero dos…","es muy caro"]],
+  ["En una fiesta","Conoces a alguien nuevo en Caracas.","Presentarte y hacer tres preguntas.",["me llamo…","¿y tú?","¿de dónde eres?"]]
+];
+
+var GAME = [
+  ["Me ___ los aviones.",["gusta","gustan"],1,"Los aviones son varios: gustan."],
+  ["Me ___ cocinar los domingos.",["gusta","gustan"],0,"Detrás hay un verbo: siempre gusta."],
+  ["___ de Italia, pero vivo aquí.",["Soy","Estoy"],0,"El origen es SER."],
+  ["El hotel ___ en el centro.",["es","está"],1,"El lugar es ESTAR."],
+  ["Quiero ___ a Venezuela.",["ir","voy"],0,"Después de quiero, el verbo no se conjuga."],
+  ["¿Dónde ___ ?",["tú vives","vives"],1,"No se mete el sujeto entre la pregunta y el verbo."],
+  ["¿___ un café, por favor?",["Me das","Tú das"],0,"«Me das» es lo que se dice de verdad."],
+  ["Hoy ___ cansado.",["soy","estoy"],1,"Un estado de hoy es ESTAR."]
+];
+
+var KIT = [
+  ["¿Cómo se dice… ?","Cuando no sabes la palabra."],
+  ["Más despacio, por favor.","Siempre funciona. Nadie se ofende."],
+  ["¿Puede repetir?","Mejor que asentir sin entender."],
+  ["No entiendo.","Dos palabras que valen oro."],
+  ["Un momento…","Gana tiempo mientras piensas."],
+  ["¿Qué significa… ?","Para preguntar por una palabra que oyes."],
+  ["Más o menos.","La respuesta más útil del español."]
+];
+
+/* ═══ NAVEGACIÓN ═══ */
+var slides = [].slice.call(document.querySelectorAll(".slide"));
+var rail = document.getElementById("rail"), dots = document.getElementById("dots");
+var idx = 0;
+slides.forEach(function(s,i){
+  var b = document.createElement("button");
+  b.className = "step" + (i===0?" on":"");
+  b.innerHTML = '<span class="num">'+i+'</span><span>'+s.dataset.title+'</span><span class="mins">'+s.dataset.mins+'′</span>';
+  b.onclick = function(){ go(i); };
+  rail.appendChild(b);
+  var d = document.createElement("i"); if(i===0) d.className="on"; dots.appendChild(d);
+});
+function go(n){
+  if(n<0 || n>=slides.length) return;
+  idx = n;
+  slides.forEach(function(s,i){ s.classList.toggle("on", i===n); });
+  [].forEach.call(rail.querySelectorAll(".step"), function(b,i){ b.classList.toggle("on", i===n); });
+  [].forEach.call(dots.children, function(d,i){ d.classList.toggle("on", i===n); });
+  setTimer(+slides[n].dataset.time, false);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+document.addEventListener("keydown", function(e){
+  if(e.target.tagName==="INPUT") return;
+  if(e.key==="ArrowRight") go(idx+1);
+  if(e.key==="ArrowLeft") go(idx-1);
+});
+
+/* ═══ CRONÓMETRO ═══ */
+var clock = document.getElementById("clock"), tgl = document.getElementById("toggle");
+var left = 180, tick = null, running = false;
+function paint(){
+  var m = Math.floor(left/60), s = left%60;
+  clock.textContent = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+  clock.classList.toggle("poco", left<=10 && left>0);
+}
+function setTimer(sec, start){
+  clearInterval(tick); tick=null; running=false;
+  left = sec || 60; paint(); tgl.textContent="Empezar"; tgl.classList.add("go");
+  if(start) toggleTimer();
+}
+function toggleTimer(){
+  if(running){ clearInterval(tick); tick=null; running=false; tgl.textContent="Seguir"; tgl.classList.add("go"); return; }
+  running = true; tgl.textContent="Pausa"; tgl.classList.remove("go");
+  tick = setInterval(function(){
+    left--; paint();
+    if(left<=0){ clearInterval(tick); tick=null; running=false; tgl.textContent="Empezar"; tgl.classList.add("go"); }
+  },1000);
+}
+tgl.onclick = toggleTimer;
+document.getElementById("reset").onclick = function(){ setTimer(+slides[idx].dataset.time,false); };
+[].forEach.call(document.querySelectorAll(".presets button"), function(b){
+  b.onclick = function(){ setTimer(+b.dataset.set, true); };
+});
+paint();
+
+/* ═══ FOTOS OPCIONALES ═══ */
+var fotos = {};
+function montaFoto(caja){
+  var k = caja.dataset.k, emo = caja.dataset.e || "🖼️";
+  function pinta(){
+    var src = fotos[k] || (CARPETA + k + ".jpg");
+    caja.innerHTML = '<span class="emo">'+emo+'</span>'
+      + '<img class="fondo" src="'+src+'" alt="" aria-hidden="true" onerror="this.remove()">'
+      + '<img class="real" src="'+src+'" alt="" onerror="this.remove()">';
+  }
+  pinta();
+  var wrap = caja.parentNode.querySelector("input[type=file]");
+  if(wrap) wrap.addEventListener("change", function(){
+    var f = this.files && this.files[0];
+    if(f){ fotos[k] = URL.createObjectURL(f); pinta(); }
+  });
+  caja.addEventListener("dragover", function(e){ e.preventDefault(); caja.style.outline="3px dashed var(--sol)"; });
+  caja.addEventListener("dragleave", function(){ caja.style.outline="none"; });
+  caja.addEventListener("drop", function(e){
+    e.preventDefault(); caja.style.outline="none";
+    var f = [].slice.call(e.dataTransfer.files).filter(function(x){ return /^image\//.test(x.type); })[0];
+    if(f){ fotos[k] = URL.createObjectURL(f); pinta(); }
+  });
+}
+
+/* ═══ SELLOS ═══ */
+var sellos = [false,false,false,false,false,false,false];
+var zs = document.getElementById("sellos");
+zs.innerHTML = "<span>Sellos</span>" + sellos.map(function(){ return "<i></i>"; }).join("");
+var zp = document.getElementById("pass");
+var ICONOS = ["⏱️","🧳","🌡️","🇻🇪","📷","🎭","🎯"];
+zp.innerHTML = ICONOS.map(function(e){ return "<div>"+e+"</div>"; }).join("");
+[].forEach.call(document.querySelectorAll("[data-sello]"), function(b){
+  b.onclick = function(){
+    var i = +b.dataset.sello;
+    if(sellos[i]) return;
+    sellos[i] = true;
+    b.classList.add("hecho"); b.textContent = "Sello puesto ✓";
+    zs.querySelectorAll("i")[i].classList.add("on");
+    zp.children[i].classList.add("on");
+    var n = sellos.filter(Boolean).length;
+    document.getElementById("passTxt").textContent = n===7
+      ? "Siete de siete. Ha hablado en las siete actividades: eso es un A1 que ya se defiende."
+      : n+" de 7 sellos. Falta hablar en "+(7-n)+" actividad"+(7-n>1?"es":"")+".";
+  };
+});
+
+/* ═══ 1 · CALENTAMIENTO ═══ */
+var wi = -1;
+function warm(){
+  wi = (wi+1) % WARM.length;
+  var q = document.getElementById("wQ");
+  q.textContent = WARM[wi][0];
+  q.classList.remove("cambia"); void q.offsetWidth; q.classList.add("cambia");
+  var z = document.getElementById("wChips");
+  z.innerHTML = WARM[wi][1].map(function(c){ return '<span class="chip">'+c+'</span>'; }).join("");
+  [].forEach.call(z.children, function(c,i){ setTimeout(function(){ c.classList.add("ver"); }, 90*i+120); });
+}
+
+/* ═══ 2 · MALETA ═══ */
+var mt = document.getElementById("mTabs"), mz = document.getElementById("mazo");
+mt.innerHTML = MALETA.map(function(g,i){ return '<button'+(i===0?' class="on"':'')+'>'+g.t+'</button>'; }).join("");
+function pintaMazo(i){
+  [].forEach.call(mt.children, function(b,j){ b.classList.toggle("on", i===j); });
+  mz.innerHTML = MALETA[i].c.map(function(c){
+    return '<div class="vc"><div class="in">'
+      + '<div class="ca"><span class="em">'+c[0]+'</span><span class="pa">'+c[1]+'</span></div>'
+      + '<div class="cb"><span class="fr">'+c[2]+'</span></div></div></div>';
+  }).join("");
+  [].forEach.call(mz.children, function(v,j){
+    v.style.opacity = 0;
+    setTimeout(function(){ v.style.transition="opacity .3s,transform .3s"; v.style.opacity=1; }, j*60);
+    v.onclick = function(){ v.classList.toggle("flip"); };
+  });
+}
+[].forEach.call(mt.children, function(b,i){ b.onclick = function(){ pintaMazo(i); }; });
+pintaMazo(0);
+
+/* ═══ 3 · TERMÓMETRO ═══ */
+var tt = document.getElementById("tTabs"), ti = 0;
+tt.innerHTML = TEMAS.map(function(t,i){ return '<button'+(i===0?' class="on"':'')+'>'+t.t+'</button>'; }).join("");
+[].forEach.call(tt.children, function(b,i){ b.onclick = function(){ ti=i; [].forEach.call(tt.children,function(x,j){x.classList.toggle("on",i===j);}); pintaTerm(); }; });
+document.getElementById("tRange").oninput = pintaTerm;
+function pintaTerm(){
+  var v = +document.getElementById("tRange").value;
+  var tema = TEMAS[ti], g = GRADOS[v][0];
+  var verbo = (tema.pl && !tema.verbo)
+    ? g.replace("GUSTA","gustan").replace("ENCANTA","encantan")
+    : g.replace("GUSTA","gusta").replace("ENCANTA","encanta");
+  var f = document.getElementById("tFrase");
+  f.innerHTML = GRADOS[v][1] + "  " + verbo.replace(/(gustan|gusta|encantan|encanta)/,"<em>$1</em>") + " " + tema.g + ".";
+  f.classList.remove("cambia"); void f.offsetWidth; f.classList.add("cambia");
+  document.getElementById("tBar").style.width = ((v+1)*20)+"%";
+  document.getElementById("tRegla").textContent = tema.verbo
+    ? "Detrás hay un verbo: siempre en singular, gusta."
+    : (tema.pl ? "Varias cosas: gustan, en plural." : "Una cosa: gusta, en singular.");
+}
+pintaTerm();
+
+/* ═══ 4 · VENEZUELA ═══ */
+document.getElementById("venez").innerHTML = VENEZ.map(function(v){
+  return '<div class="card" style="padding:12px">'
+    + '<div class="foto" data-k="'+v.k+'" data-e="'+v.e+'"></div>'
+    + '<label class="lbl-foto">Cambiar la imagen<input type="file" accept="image/*"></label>'
+    + '<p class="es" style="font-size:18px;margin-top:6px">'+v.t+'</p>'
+    + '<p style="font-size:14px;color:var(--tenue);margin:4px 0 8px">'+v.d+'</p>'
+    + '<p style="font-size:15px;color:var(--sol)">'+v.q+'</p></div>';
+}).join("");
+
+/* monta todas las cajas de foto de la página */
+[].forEach.call(document.querySelectorAll(".foto"), montaFoto);
+
+/* chips de la foto del alumno */
+var cz = document.getElementById("cChips");
+cz.innerHTML = ["aquí","cerca de","muy bonito","hay mucha gente","normalmente voy"].map(function(c){ return '<span class="chip ver">'+c+'</span>'; }).join("");
+
+/* ═══ 6 · ROLE PLAY ═══ */
+var usados = [];
+function roll(){
+  if(usados.length === ROLES.length) usados = [];
+  var i; do { i = Math.floor(Math.random()*ROLES.length); } while(usados.indexOf(i)>-1);
+  usados.push(i);
+  var r = ROLES[i];
+  document.getElementById("rTag").textContent = "Tarjeta "+usados.length+" de "+ROLES.length;
+  var h = document.getElementById("rTitle");
+  h.textContent = r[0];
+  h.classList.remove("cambia"); void h.offsetWidth; h.classList.add("cambia");
+  document.getElementById("rSit").textContent = r[1];
+  document.getElementById("rGoal").textContent = r[2];
+  var z = document.getElementById("rChips");
+  z.innerHTML = r[3].map(function(c){ return '<span class="chip">'+c+'</span>'; }).join("");
+  [].forEach.call(z.children, function(c,j){ setTimeout(function(){ c.classList.add("ver"); }, 90*j+120); });
+}
+
+/* ═══ 7 · JUEGO ═══ */
+var gi = -1, gs = 0, bloqueado = false;
+function gameNext(){
+  if(gi >= GAME.length-1){
+    document.getElementById("gQ").textContent = "Fin del juego: "+gs+" de "+GAME.length+".";
+    document.getElementById("gOpts").innerHTML = "";
+    document.getElementById("gFb").textContent = gs>=6 ? "Esto ya no es principiante." : "Lo que fallaste es exactamente lo de la próxima clase.";
+    document.getElementById("gNext").textContent = "Terminado";
+    return;
+  }
+  gi++; bloqueado = false;
+  var g = GAME[gi];
+  document.getElementById("gCount").textContent = "Pregunta "+(gi+1)+" de "+GAME.length;
+  document.getElementById("gQ").textContent = g[0];
+  document.getElementById("gFb").textContent = "";
+  document.getElementById("gNext").textContent = "Siguiente →";
+  var z = document.getElementById("gOpts");
+  z.innerHTML = g[1].map(function(o,i){ return '<button class="op" data-i="'+i+'">'+o+'</button>'; }).join("");
+  [].forEach.call(z.children, function(b){ b.onclick = function(){ answer(+b.dataset.i); }; });
+  setTimer(20, true);
+}
+function answer(i){
+  if(bloqueado) return;
+  bloqueado = true;
+  var g = GAME[gi], z = document.getElementById("gOpts");
+  [].forEach.call(z.children, function(b,j){ b.classList.add(j===g[2] ? "bien" : "mal"); });
+  if(i===g[2]) gs++;
+  document.getElementById("gScore").textContent = "Aciertos: "+gs;
+  document.getElementById("gFb").textContent = (i===g[2] ? "✓ " : "✗ ") + g[3];
+}
+function gameReset(){ gi=-1; gs=0; document.getElementById("gScore").textContent="Aciertos: 0"; document.getElementById("gNext").textContent="Empezar juego"; document.getElementById("gOpts").innerHTML=""; document.getElementById("gQ").textContent="—"; document.getElementById("gFb").textContent=""; document.getElementById("gCount").textContent="Pregunta 1 de "+GAME.length; }
+
+/* ═══ KIT ═══ */
+document.getElementById("kitList").innerHTML = KIT.map(function(k){
+  return "<li><b>"+k[0]+"</b><span>"+k[1]+"</span></li>";
+}).join("");
+function openKit(){ document.getElementById("kit").classList.add("open"); }
+function closeKit(){ document.getElementById("kit").classList.remove("open"); }
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeKit(); });
+
+warm();
+</script>
+</body>
+</html>

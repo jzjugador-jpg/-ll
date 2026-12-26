@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi camino a mayo</title>
+<meta name="description" content="Spanish ab initio SL · plan, clases y resultados de un alumno de DP2 hasta el examen de mayo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Caveat:wght@600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFBF8; --ink:#16202B; --ink-soft:#5D6E7C; --rule:#DDE4EA; --card:#FFFFFF;
+  --mark:#1B8256; --mark-soft:#E8F3ED; --gain:#B5651D; --gain-soft:#FAEFE3;
+  --no:#B03A2E; --no-soft:#FBEBE9; --cool:#2C5F8A; --cool-soft:#E7EFF6;
+  --hero:#16202B; --hero-ink:#F4F1EA; --hero-soft:#AFC0CE;
+  --head:"Bricolage Grotesque",system-ui,sans-serif; --body:"Literata",Georgia,serif; --hand:"Caveat",cursive;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#11171E; --ink:#E9EEF2; --ink-soft:#9AAAB8; --rule:#26313C; --card:#18212A;
+  --mark:#4CC08A; --mark-soft:#16302A; --gain:#E39A57; --gain-soft:#33261B;
+  --no:#E57366; --no-soft:#3A1F1C; --cool:#73A8D8; --cool-soft:#182A3A;
+  --hero:#0B1015; --hero-ink:#F4F1EA; --hero-soft:#8FA3B5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#11171E; --ink:#E9EEF2; --ink-soft:#9AAAB8; --rule:#26313C; --card:#18212A;
+  --mark:#4CC08A; --mark-soft:#16302A; --gain:#E39A57; --gain-soft:#33261B;
+  --no:#E57366; --no-soft:#3A1F1C; --cool:#73A8D8; --cool-soft:#182A3A;
+  --hero:#0B1015; --hero-ink:#F4F1EA; --hero-soft:#8FA3B5; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cool);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:700px){.wrap{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.02em;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(30px,4.4vw,48px);font-weight:800}
+h3{font-size:21px;font-weight:700}
+.kicker{font-family:var(--head);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px}
+.en{font-family:var(--head);font-size:.82em;color:var(--cool);font-weight:500}
+.muted{color:var(--ink-soft)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:var(--paper)}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;gap:6px;align-items:center;height:56px;overflow-x:auto;scrollbar-width:none}
+nav.top b{font-family:var(--head);margin-right:auto;white-space:nowrap;font-size:15px}
+nav.top a{font-family:var(--head);font-size:14px;font-weight:600;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap;color:var(--ink-soft)}
+nav.top a:hover{background:var(--rule);color:var(--ink)}
+.theme{border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 10px;font-family:var(--head);font-size:13px;cursor:pointer}
+header.hero{background:var(--hero);color:var(--hero-ink);padding:64px 0 56px;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:56px solid rgba(181,101,29,.18)}
+.hero .kicker{color:var(--hero-soft)}
+.hero h1{font-size:clamp(42px,7vw,88px);font-weight:800;max-width:14ch}
+.hero h1 em{font-style:normal;color:#E9A867}
+.hero p.lead{font-size:clamp(18px,2vw,23px);max-width:46ch;color:#D9E1E8}
+.hero .en{color:var(--hero-soft)}
+.count{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px;position:relative;z-index:1}
+.count div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px 22px;min-width:150px}
+.count b{display:block;font-family:var(--head);font-size:clamp(38px,5vw,56px);line-height:1;font-weight:800}
+.count span{font-family:var(--head);font-size:14px;color:var(--hero-soft)}
+section{padding:64px 0;border-bottom:1px solid var(--rule)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px 22px}
+.card.cool{background:var(--cool-soft);border-color:transparent}.card.gain{background:var(--gain-soft);border-color:transparent}.card.mark{background:var(--mark-soft);border-color:transparent}
+.bar{display:flex;border-radius:12px;overflow:hidden;font-family:var(--head);font-weight:700;color:#fff;font-size:15px;margin:22px 0 10px;min-height:64px}
+.bar div{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;line-height:1.15}
+@media (max-width:620px){.bar{flex-direction:column}.bar div{min-height:44px}}
+.tag{display:inline-block;font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:3px 8px;background:var(--rule)}
+.tag.mark{background:var(--mark);color:#fff}.tag.gain{background:var(--gain);color:#fff}.tag.cool{background:var(--cool);color:#fff}
+/* Plan */
+.phases{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:28px}
+.phase{border-top:5px solid var(--cool);padding-top:14px}
+.phase.p2{border-color:var(--gain)}.phase.p3{border-color:var(--mark)}
+.phase small{font-family:var(--head);font-weight:700;color:var(--ink-soft);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.sess{display:grid;gap:10px}
+.s{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 18px}
+.s .n{font-family:var(--head);font-weight:800;font-size:26px;color:var(--ink-soft);text-align:center}
+.s.ready{border-color:var(--ink)}
+.s.ready .n{color:var(--ink)}
+.s h3{margin:0;font-size:18px}
+.s p{margin:2px 0 0;font-size:15px;color:var(--ink-soft)}
+.s .go{font-family:var(--head);font-weight:700;font-size:14px;text-decoration:none;background:var(--ink);color:var(--paper);padding:9px 14px;border-radius:10px;white-space:nowrap}
+.s .soon{font-family:var(--head);font-size:13px;color:var(--ink-soft);white-space:nowrap}
+@media (max-width:620px){.s{grid-template-columns:40px 1fr}.s .go,.s .soon{grid-column:2}}
+/* Tipos de pregunta */
+details.q{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:0}
+details.q summary{cursor:pointer;list-style:none;padding:16px 20px;display:flex;gap:14px;align-items:baseline}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary b{font-family:var(--head);font-size:18px}
+details.q summary .num{font-family:var(--head);font-weight:800;color:var(--cool);min-width:24px}
+details.q summary::after{content:"+";margin-left:auto;font-family:var(--head);font-size:22px;color:var(--ink-soft)}
+details.q[open] summary::after{content:"–"}
+details.q .body{padding:0 20px 18px 58px}
+@media (max-width:620px){details.q .body{padding-left:20px}}
+td,th{font-variant-numeric:tabular-nums}
+h1,h2{text-wrap:balance}
+details.q .ex{border-left:4px solid var(--cool);background:var(--cool-soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0;font-size:16px}
+.hand{font-family:var(--hand);font-size:1.5em;color:var(--no);line-height:1.1}
+/* Esqueletos */
+.sk{font-size:16px}
+.sk ul{margin:6px 0 0;padding-left:18px}
+.sk .reg{font-family:var(--head);font-size:13px;color:var(--ink-soft);margin-top:8px}
+/* Resultados */
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--head);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.meter{height:10px;background:var(--rule);border-radius:6px;overflow:hidden;min-width:90px}
+.meter i{display:block;height:100%;background:var(--cool);border-radius:6px}
+.empty{border:1.5px dashed var(--rule);border-radius:14px;padding:22px;text-align:center;color:var(--ink-soft)}
+/* Práctica */
+.pr{max-width:760px}
+.pr .src{color:var(--ink-soft);font-size:16px}
+.pr .st{font-family:var(--head);font-weight:700;font-size:22px;margin:8px 0 14px;line-height:1.2}
+.pr .two{display:flex;gap:10px;flex-wrap:wrap}
+.pr button{font-family:var(--head);font-weight:700;font-size:16px;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 22px;cursor:pointer}
+.pr button.right{background:var(--mark);border-color:var(--mark);color:#fff}
+.pr button.wrong{background:var(--no);border-color:var(--no);color:#fff}
+.pr .fb{margin-top:12px;min-height:26px;font-size:16px}
+mark.trap{background:var(--gain-soft);color:var(--gain);font-weight:700;padding:0 3px;border-radius:3px}
+footer{padding:40px 0 60px;color:var(--ink-soft);font-size:15px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Secciones"><div class="wrap">
+  <b>Spanish ab initio SL</b>
+  <a href="#examen">Examen</a><a href="#plan">Plan</a><a href="#paper2">Paper 2</a><a href="#paper1">Paper 1</a><a href="#resultados">Resultados</a><a href="#practica">Práctica</a>
+  <button class="theme" id="theme" aria-label="Cambiar tema">◐</button>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <p class="kicker">DP2 · Spanish ab initio · Standard Level</p>
+  <h1>Mi camino a <em>mayo</em>.</h1>
+  <p class="lead">Una meta concreta: en mayo, abrir el Paper 1 y el Paper 2 y saber qué hacer con cada pregunta.</p>
+  <p class="en">One clear goal: by May, open Paper 1 and Paper 2 and know exactly what to do with every question.</p>
+  <div class="count">
+    <div><b id="weeks">–</b><span>semanas hasta mayo · weeks to go</span></div>
+    <div><b id="classes">3</b><span>clases preparadas · classes ready</span></div>
+    <div><b id="target">–</b><span>nota objetivo · target grade</span></div>
+  </div>
+</div></header>
+
+<main>
+<section id="examen"><div class="wrap">
+  <p class="kicker">Tu examen por dentro · how your grade is made</p>
+  <h2>No es un ensayo. Son cuatro partes iguales.</h2>
+  <p class="muted" style="max-width:62ch">Leer y escuchar son la mitad de la nota. Y lo mejor: en lectura casi todas las respuestas ya están escritas en el texto. Solo hay que saber encontrarlas y copiarlas.</p>
+  <p class="en">Reading and listening are half your grade — and in reading, almost every answer is already in the text.</p>
+  <div class="bar">
+    <div style="flex:1;background:#2C5F8A">Paper 2 · Leer · 25 %</div>
+    <div style="flex:1;background:#4A7FAE">Paper 2 · Escuchar · 25 %</div>
+    <div style="flex:1;background:#B5651D">Paper 1 · Escribir · 25 %</div>
+    <div style="flex:1;background:#5D6E7C">Oral interno · 25 %</div>
+  </div>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card cool"><span class="tag cool">Paper 2 · Lectura</span><h3 style="margin-top:12px">3 textos · 1 hora · 40 puntos</h3><p class="muted" style="margin:0">Respuestas cortas: buscar palabras, verdadero o falso con justificación, completar, emparejar.</p></div>
+    <div class="card cool"><span class="tag cool">Paper 2 · Escucha</span><h3 style="margin-top:12px">3 audios · 45 minutos · 25 puntos</h3><p class="muted" style="margin:0">Cada audio se escucha dos veces. Lo trabajamos a partir de enero.</p></div>
+    <div class="card gain"><span class="tag gain">Paper 1 · Escritura</span><h3 style="margin-top:12px">2 textos · 1 hora · 30 puntos</h3><p class="muted" style="margin:0">De 70 a 150 palabras cada uno. Eliges una tarea de tres en cada sección.</p></div>
+  </div>
+</div></section>
+
+<section id="plan"><div class="wrap">
+  <p class="kicker">El plan · the plan</p>
+  <h2>Tres fases. Primero la técnica, después el vocabulario, al final el reloj.</h2>
+  <div class="phases" style="margin-top:26px">
+    <div class="phase"><small>Octubre – diciembre</small><h3>Técnica</h3><p class="muted">Cómo se contesta cada tipo de pregunta y cómo se construye cada tipo de texto. Es lo que más nota sube en menos tiempo.</p></div>
+    <div class="phase p2"><small>Enero – marzo</small><h3>Vocabulario y escucha</h3><p class="muted">Las palabras de los cinco temas que salen siempre, y el método para los audios.</p></div>
+    <div class="phase p3"><small>Abril – mayo</small><h3>Con reloj</h3><p class="muted">Exámenes enteros con tiempo real, corregidos con el esquema oficial.</p></div>
+  </div>
+  <div class="sess" id="sess"></div>
+</div></section>
+
+<section id="paper2"><div class="wrap">
+  <p class="kicker">Paper 2 · Lectura · the question types</p>
+  <h2>Siete tipos de pregunta. Siempre los mismos.</h2>
+  <p class="muted" style="max-width:62ch">El examen cambia los textos, no las preguntas. Si sabes qué hacer con cada tipo, ya tienes medio examen ganado.</p>
+  <div class="grid" style="margin-top:22px" id="qtypes"></div>
+  <p class="hand" style="margin-top:22px">Regla de oro: las respuestas ya están en el texto. Se copian, no se traducen.</p>
+</div></section>
+
+<section id="paper1"><div class="wrap">
+  <p class="kicker">Paper 1 · Escritura · how each text is marked</p>
+  <h2>Tres criterios. Dos se aprenden en una clase.</h2>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card"><span class="tag">A · 6 puntos</span><h3 style="margin-top:12px">Lengua</h3><p class="muted" style="margin:0">Vocabulario y gramática. Sube despacio, con práctica.</p><p class="en">Language. Improves slowly.</p></div>
+    <div class="card gain"><span class="tag gain">B · 6 puntos</span><h3 style="margin-top:12px">Mensaje</h3><p class="muted" style="margin:0">Los tres puntos de la tarea, en tres párrafos, con detalles y un <b>porque</b>. Si falta un punto: máximo 4.</p><p class="en">Answer every task point. Missing one caps you at 4/6.</p></div>
+    <div class="card cool"><span class="tag cool">C · 3 puntos</span><h3 style="margin-top:12px">Tipo de texto</h3><p class="muted" style="margin:0">El tipo de texto correcto, su esqueleto y el registro: tú o usted.</p><p class="en">Right text type, its layout, right register.</p></div>
+  </div>
+  <h3 style="margin-top:40px">Los esqueletos, de memoria</h3>
+  <p class="en" style="margin-top:-6px">Learn these by heart: they're almost free marks in criterion C.</p>
+  <div class="grid g3 sk" id="skel" style="margin-top:14px"></div>
+</div></section>
+
+<section id="resultados"><div class="wrap">
+  <p class="kicker">Mis resultados · my results</p>
+  <h2>Lo que se mide, sube.</h2>
+  <p class="muted" style="max-width:62ch">Después de cada clase, tu profe apunta aquí los números. Así ves el progreso, no solo lo sientes.</p>
+  <div id="results" style="margin-top:18px"></div>
+</div></section>
+
+<section id="practica"><div class="wrap">
+  <p class="kicker">Práctica de dos minutos · quick practice</p>
+  <h2>¿Verdadero o falso? Busca la pieza cambiada.</h2>
+  <p class="muted">El examinador copia una frase del texto y cambia una pieza: solo, todos, siempre, nunca, más, antes, un número…</p>
+  <div class="card pr" style="margin-top:18px">
+    <div class="src" id="psrc"></div>
+    <div class="st" id="pst"></div>
+    <div class="two"><button id="pv">Verdadero</button><button id="pf">Falso</button><button id="pn" style="margin-left:auto">Otra →</button></div>
+    <div class="fb" id="pfb"></div>
+    <div class="muted" style="font-family:var(--head);font-size:14px" id="pscore"></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">Clases preparadas con textos originales en el formato del examen. Para practicar con exámenes reales, usa los que te da tu colegio.</div></footer>
+
+<script>
+/* ===== Datos que actualiza el profe ===== */
+const ALUMNO = { objetivo: "5" };
+const SESIONES = [
+  {n:0, titulo:"Clase de prueba: desde dónde sales", que:"Lectura adaptativa y un primer texto de Paper 1, puntuado sobre 15.", en:"Diagnostic: adaptive reading + first writing task.", archivo:"clases/ib-abinitio-papers-0-clase-de-prueba.html"},
+  {n:1, titulo:"Una palabra decide", que:"Paper 2 · verdadero o falso con justificación: la pieza cambiada y copiar lo mínimo.", en:"True/false with evidence.", archivo:"clases/ib-abinitio-papers-1-una-palabra-decide.html"},
+  {n:2, titulo:"Tres puntos, tres párrafos", que:"Paper 1 · la tarea como plan, tipo de texto, tú o usted, el esqueleto del correo.", en:"Writing: task points, text type, register.", archivo:"clases/ib-abinitio-papers-2-tres-puntos-tres-parrafos.html"},
+  {n:3, titulo:"Emparejar y completar", que:"Paper 2 · elegir el final de la frase, la pregunta de la entrevista y la palabra de la lista."},
+  {n:4, titulo:"Blog, folleto y redes", que:"Paper 1 · tres esqueletos más y cuándo usar cada uno."},
+  {n:5, titulo:"Escuchar sin perderse", que:"Paper 2 · qué apuntar en la primera escucha y qué en la segunda."},
+  {n:6, titulo:"El texto formal", que:"Paper 1 · usted, solicitudes y propuestas al director."},
+  {n:7, titulo:"Las palabras que siempre salen", que:"Paper 2 · sinónimos de los cinco temas: conocida = famosa, vienen = llegan…"},
+  {n:8, titulo:"Contar lo que pasó", que:"Paper 1 · fui, hice, vi, comí: el pasado que piden las tareas."},
+  {n:9, titulo:"Escuchar números, horas y lugares", que:"Paper 2 · la información concreta que más puntúa en los audios."},
+  {n:10, titulo:"Dos textos en 60 minutos", que:"Paper 1 · secciones A y B con el reloj puesto."},
+  {n:11, titulo:"Simulacro Paper 2", que:"Lectura completa con tiempo real y esquema de corrección."},
+  {n:12, titulo:"Simulacro Paper 1 y plan final", que:"Escritura completa y las tres cosas que repasar la última semana."}
+];
+/* Resultados: el profe añade una fila después de cada clase. p2 = puntos de lectura sobre el total; p1 = puntuación sobre 15. */
+const RESULTADOS = [
+  // {fecha:"2026-10-30", clase:"Clase de prueba", p2:[6,8], nivel:"Estándar", p1:{A:2,B:3,C:1}, nota:"Lee mejor de lo que cree."},
+];
+
+/* ===== Render ===== */
+const $=s=>document.querySelector(s);
+const wk=Math.max(0,Math.round((new Date(2027,4,1)-new Date())/6048e5));$("#weeks").textContent=wk;
+$("#target").textContent=ALUMNO.objetivo;
+$("#classes").textContent=SESIONES.filter(s=>s.archivo).length;
+$("#sess").innerHTML=SESIONES.map(s=>`<div class="s ${s.archivo?"ready":""}"><div class="n">${s.n}</div><div><h3>${s.n===0?"":"Sesión "+s.n+" · "}${s.titulo}</h3><p>${s.que}</p>${s.en?`<p class="en">${s.en}</p>`:""}</div>${s.archivo?`<a class="go" href="${s.archivo}">Abrir clase →</a>`:`<span class="soon">Próximamente</span>`}</div>`).join("");
+
+const QT=[
+ ["Encuentra la palabra que signifique…","Find the word that means…","Busca un sinónimo en las líneas indicadas. Copia solo esa palabra o expresión, igual que en el texto.","«conocida» → en el texto: <b>famosa</b>"],
+ ["Verdadero o falso + justificación","True/false + evidence","Busca la pieza cambiada (solo, todos, nunca, más, un número…). Después copia las palabras exactas que lo prueban. Sin justificación = 0.","«Diego toca la guitarra solo los fines de semana.» → F · <b>todas las noches</b>"],
+ ["Contesta a las preguntas","Answer the questions","La respuesta es un trozo del texto. Copia lo mínimo: si añades información que no se pide, pierdes el punto.","¿Dónde vive Lucía? → <b>en Madrid</b>"],
+ ["Elige las frases verdaderas","Choose the true sentences","Vale un punto cada una. Descarta primero las que tienen una pieza imposible: «el más grande», «todos», «siempre».","Elige tres de seis: tres puntos posibles."],
+ ["Completa con palabras del texto","Complete with words from the text","La frase empieza con otras palabras, pero el final está copiado del texto. Busca el verbo o la idea clave.","«Todas las noches, los chicos pueden…» → <b>llamar a tu familia</b>"],
+ ["Empareja: final de frase, palabra o pregunta","Match endings, words or questions","Lee primero las opciones. En entrevistas, la respuesta te dice cuál era la pregunta: busca la misma palabra en las dos.","«Me levanto a las cinco y media y entreno…» → la pregunta era <b>¿Cómo es un día normal para ti?</b>"],
+ ["Propósito, tipo de texto y tono","Purpose, text type, tone","Mira el texto entero, no una línea. ¿Quién escribe, para quién y para qué? Un blog invita a comentar; un folleto da consejos; una entrevista tiene preguntas.","«¡Escribidme en los comentarios!» → <b>blog</b>"]
+];
+$("#qtypes").innerHTML=QT.map((q,i)=>`<details class="q"${i===1?" open":""}><summary><span class="num">${i+1}</span><span><b>${q[0]}</b><br><span class="en">${q[1]}</span></span></summary><div class="body"><p style="margin:0">${q[2]}</p><div class="ex">${q[3]}</div></div></details>`).join("");
+
+const SK=[
+ ["Correo electrónico",["Asunto","Saludo: ¡Hola, Marta! / Estimada señora:","Tres párrafos (los tres puntos)","Despedida: Un abrazo, / Atentamente,","Nombre"],"tú con amigos · usted con desconocidos"],
+ ["Blog",["Nombre del blog y título de la entrada","Fecha","Saludo a los lectores: ¡Hola a todos!","Cierre: ¡Escribidme en los comentarios!"],"informal · tú / vosotros"],
+ ["Folleto",["Título grande","Subtítulos: ¿Cuándo? ¿Dónde? ¿Qué hacer?","Frases cortas o listas","Contacto o web al final"],"informativo · tú / vosotros"],
+ ["Mensaje o nota",["Nombre del destinatario","Fecha","Texto breve","Despedida y firma"],"informal · tú"],
+ ["Invitación",["Quién invita","Saludo y destinatario","Qué, cuándo, dónde","Despedida: ¡Te esperamos!"],"tú o usted, según el invitado"],
+ ["Publicación en redes",["Título de la entrada o usuario","Fecha y hora","Saludo","Despedida o firma"],"informal · vosotros"],
+ ["Artículo",["Título","Autor","Fecha","Párrafos con una idea cada uno"],"neutro o formal"],
+ ["Presentación",["Título","Saludo: Buenos días a todos","Despedida: Muchas gracias por escuchar"],"formal o semiformal"],
+ ["Postal",["Destinatario y remitente","Saludo","Texto corto","Despedida y firma"],"informal · tú"]
+];
+$("#skel").innerHTML=SK.map(s=>`<div class="card"><h3 style="font-size:18px">${s[0]}</h3><ul>${s[1].map(x=>`<li>${x}</li>`).join("")}</ul><div class="reg">${s[2]}</div></div>`).join("");
+
+const R=$("#results");
+if(!RESULTADOS.length){R.innerHTML=`<div class="empty">Aún no hay resultados. Después de la clase de prueba aparece aquí tu punto de partida.<br><span class="en">No results yet. Your starting point appears here after the first class.</span></div>`}
+else{R.innerHTML=`<div style="overflow-x:auto"><table><thead><tr><th>Fecha</th><th>Clase</th><th>Lectura</th><th>Nivel</th><th>Escritura /15</th><th>Nota</th></tr></thead><tbody>${RESULTADOS.map(r=>{const p=r.p2?Math.round(r.p2[0]/r.p2[1]*100):null;const t=r.p1?r.p1.A+r.p1.B+r.p1.C:null;return`<tr><td>${r.fecha}</td><td>${r.clase}</td><td>${p===null?"–":`${r.p2[0]}/${r.p2[1]}<div class="meter"><i style="width:${p}%"></i></div>`}</td><td>${r.nivel||"–"}</td><td>${t===null?"–":`<b>${t}</b> <span class="muted">(A ${r.p1.A} · B ${r.p1.B} · C ${r.p1.C})</span>`}</td><td>${r.nota||""}</td></tr>`}).join("")}</tbody></table></div>`}
+
+const P=[
+ ["El museo abre todos los días excepto los lunes.","El museo abre siempre.",false,"siempre|excepto"],
+ ["Muchos estudiantes vienen al colegio en autobús.","Todos los estudiantes vienen en autobús.",false,"Muchos|Todos"],
+ ["La clase empieza a las nueve, pero hay que llegar diez minutos antes.","Hay que estar allí a las nueve menos diez.",true,"diez minutos antes|nueve menos diez"],
+ ["Antes vivía en México; ahora vive en Chile.","Actualmente vive en Chile.",true,"ahora|Actualmente"],
+ ["Mi hermano casi nunca come verdura.","Mi hermano come verdura todos los días.",false,"casi nunca|todos los días"],
+ ["La entrada es gratis para los menores de doce años.","Un niño de diez años no paga.",true,"gratis|no paga"],
+ ["Solo hay clases de surf por la mañana.","Hay clases de surf por la tarde.",false,"Solo|por la tarde"],
+ ["El hotel está a cinco minutos de la playa.","El hotel está lejos de la playa.",false,"cinco minutos|lejos"],
+ ["Ana prefiere el té al café.","A Ana le gusta más el café.",false,"prefiere el té|más el café"],
+ ["El festival dura tres días: viernes, sábado y domingo.","El festival termina el domingo.",true,"domingo"]
+];
+let pi=-1,ok=0,tot=0,lock=false,order=[];
+const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+function nextP(){if(!order.length)order=sh([...P.keys()]);pi=order.pop();lock=false;const p=P[pi];$("#psrc").textContent="Texto: «"+p[0]+"»";$("#pst").textContent=p[1];$("#pfb").textContent="";["#pv","#pf"].forEach(s=>$(s).className="")}
+function mk(t,re){return t.replace(new RegExp("("+re+")","gi"),'<mark class="trap">$1</mark>')}
+function ans(v){if(lock)return;lock=true;tot++;const p=P[pi];const r=v===p[2];if(r)ok++;$(v?"#pv":"#pf").className=r?"right":"wrong";if(!r)$(p[2]?"#pv":"#pf").className="right";$("#psrc").innerHTML="Texto: «"+mk(p[0],p[3])+"»";$("#pst").innerHTML=mk(p[1],p[3]);$("#pfb").textContent=r?"Bien. Mira la pieza marcada.":"La pieza marcada lo decide.";$("#pscore").textContent=ok+" de "+tot+" bien"}
+$("#pv").onclick=()=>ans(true);$("#pf").onclick=()=>ans(false);$("#pn").onclick=nextP;nextP();
+
+/* Tema claro/oscuro */
+$("#theme").onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"};
+</script>
+</body>
+</html>

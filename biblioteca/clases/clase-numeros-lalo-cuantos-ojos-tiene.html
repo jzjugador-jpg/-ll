@@ -1,0 +1,800 @@
+<!--META
+titulo: Los monstruos de Lalo · ¿Cuántos ojos tiene?
+tema: «Tiene + número + parte» con los números del uno al seis y el plural en -s (un ojo / tres ojos, una cabeza / dos cabezas) (repaso: el cuerpo y «Mueve…» de la clase 2, los colores de la clase 1)
+objetivo: Describe un monstruo diciendo cuántas partes tiene: «Tiene dos cabezas. Tiene cinco ojos. Tiene tres piernas.».
+nivel: A1
+edad: 6-8
+duracion: 45
+ruta: El taller de Lalo
+orden: 3 de 4
+tipo: clase
+personaje: Lalo (un camaleón que cambia de color) y sus amigos monstruos
+serie: El taller de Lalo (3)
+mecanicas: dados que cuentan bichos, contar partes del monstruo, uno o muchos (dos botones), la máquina de monstruos (escucha y construye), ¿cuál es? entre tres monstruos, monstruos que se escapan por el prado, dibujo a ciegas (el alumno describe, el profe construye), el dado loco (de pie), crea y presenta tu monstruo
+requisitos: el cuerpo y «Mueve + parte» (clase 2); los colores (clase 1)
+salida: presenta su monstruo con cuatro frases «Tiene + número + parte», las dos últimas sin mirar
+tarea_pdf: si
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los monstruos de Lalo — ¿Cuántos ojos tiene? (45 min)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --tinta:#2B2340; --crema:#FFF8EC; --sol:#FFD60A; --ok:#22C55E; --mal:#FF4D4D;
+  --sombra:0 7px 0 var(--tinta);
+  /* un color fijo por parte de la cara */
+  --c-cara:#9B6BFF; --c-pelo:#FFC300; --c-ojos:#3EA0FF; --c-nariz:#FF9F1C; --c-boca:#FF5A5F; --c-orejas:#FF6FB5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Nunito',system-ui,sans-serif;font-weight:800;color:var(--tinta);min-height:100vh;overflow-x:hidden;
+  background:
+    radial-gradient(520px 380px at 6% 8%, #FFE1EF 0%, transparent 62%),
+    radial-gradient(560px 400px at 96% 6%, #D9F2FF 0%, transparent 60%),
+    radial-gradient(520px 420px at 92% 92%, #E3FBD9 0%, transparent 62%),
+    radial-gradient(520px 380px at 8% 94%, #FFF0C9 0%, transparent 62%),
+    var(--crema);
+  background-attachment:fixed}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;font-weight:800;margin:0;line-height:1}
+button{font-family:inherit;cursor:pointer;border:none;color:inherit}
+:focus-visible{outline:5px solid #2F7BFF;outline-offset:4px;border-radius:14px}
+
+/* manchas de pintura que flotan */
+.mancha{position:fixed;z-index:0;pointer-events:none;border-radius:46% 54% 40% 60% / 55% 40% 60% 45%;opacity:.22;animation:flotar 14s ease-in-out infinite}
+@keyframes flotar{50%{transform:translateY(-30px) rotate(20deg) scale(1.08)}}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:12px 16px 100px}
+
+/* cabecera */
+header.top{position:sticky;top:8px;z-index:30;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,.9);
+  border:4px solid var(--tinta);border-radius:22px;padding:8px 12px;box-shadow:0 5px 0 var(--tinta)}
+.marca{display:flex;align-items:center;gap:8px;margin-right:auto;font-family:'Baloo 2';font-size:1.35rem}
+.marca .mini{width:58px;height:44px}
+.chip{background:var(--sol);border:4px solid var(--tinta);border-radius:99px;padding:4px 14px;font-family:'Baloo 2';font-size:1.3rem}
+.chip.salta{animation:salta .6s}
+@keyframes salta{40%{transform:scale(1.4) rotate(-8deg)}}
+.hbtn{background:#fff;border:3px solid var(--tinta);padding:7px 13px;border-radius:14px;font-weight:900;font-size:.95rem}
+.hbtn[aria-pressed="true"]{background:var(--sol)}
+
+.pant{display:none}
+.pant.on{display:block;animation:entra .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes entra{from{opacity:0;transform:translateY(24px) scale(.97)}}
+
+/* Lalo */
+.lalo{width:100%;height:auto;overflow:visible;display:block}
+.lalo .piel{fill:var(--piel,#22C55E);transition:fill .7s ease}
+.lalo .piel-s{stroke:var(--piel,#22C55E);transition:stroke .7s ease}
+.lalo .todo{animation:respira 2.4s ease-in-out infinite;transform-origin:130px 160px}
+@keyframes respira{50%{transform:translateY(-5px)}}
+.lalo .pupila{animation:mira 5s ease-in-out infinite}
+@keyframes mira{0%,100%{transform:translate(0,0)}25%{transform:translate(5px,-3px)}50%{transform:translate(-5px,2px)}75%{transform:translate(3px,4px)}}
+.lalo .cola{transform-origin:62px 112px;animation:cola 3s ease-in-out infinite}
+@keyframes cola{50%{transform:rotate(-8deg)}}
+.lalo .lengua{transform-origin:222px 112px;transform:scaleX(0)}
+.lalo.lengua-fuera .lengua{animation:lengua .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes lengua{40%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.lalo.salta .todo{animation:brinco .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes brinco{40%{transform:translateY(-34px) rotate(-6deg)}}
+.lalo.no .todo{animation:niega .5s}
+@keyframes niega{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+
+.charla{display:flex;align-items:center;gap:12px;margin:12px 0 8px}
+.charla .cara-lalo{flex:0 0 auto;width:clamp(96px,14vw,130px)}
+.bocadillo{position:relative;flex:1;background:#fff;border:5px solid var(--tinta);border-radius:26px;padding:12px 20px;font-family:'Baloo 2';font-size:clamp(22px,3.2vw,30px);line-height:1.15;box-shadow:var(--sombra)}
+.bocadillo:before{content:"";position:absolute;left:-18px;top:50%;margin-top:-12px;border:12px solid transparent;border-right:16px solid var(--tinta);border-left:0}
+.bocadillo.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.8)}}
+.en{display:none;font-family:'Nunito';font-size:.6em;color:#7A7193;margin-top:2px}
+body.en-on .en{display:block}
+
+/* inicio */
+.inicio{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;min-height:74vh}
+@media (max-width:820px){.inicio{grid-template-columns:1fr}}
+.titulo{font-family:'Baloo 2';font-size:clamp(48px,9vw,100px);line-height:.92}
+.titulo span{display:inline-block;-webkit-text-stroke:3px var(--tinta);paint-order:stroke fill;text-shadow:0 6px 0 var(--tinta);animation:letra 2.4s ease-in-out infinite}
+@keyframes letra{50%{transform:translateY(-8px) rotate(-3deg)}}
+.subt{font-family:'Baloo 2';font-size:clamp(24px,3.4vw,34px);margin:8px 0 14px}
+.nombre-in{font-family:'Baloo 2';font-size:clamp(24px,3.4vw,32px);padding:10px 18px;border-radius:20px;border:5px solid var(--tinta);width:100%;max-width:420px;box-shadow:var(--sombra)}
+.fila{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+.big{font-family:'Baloo 2';font-weight:800;font-size:clamp(22px,3.4vw,30px);padding:14px 40px;border-radius:24px;border:5px solid var(--tinta);background:var(--sol);box-shadow:var(--sombra);transition:transform .12s}
+.big:hover{transform:translateY(-3px) rotate(-1deg)}
+.big:active{transform:translateY(4px);box-shadow:0 3px 0 var(--tinta)}
+.big.blanco{background:#fff}.big.verde{background:var(--ok);color:#fff}.big.rojo{background:var(--mal);color:#fff}
+
+/* menú */
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:14px}
+.tarjeta{position:relative;text-align:left;border-radius:30px;padding:16px 18px;border:6px solid var(--tinta);box-shadow:var(--sombra);min-height:170px;display:flex;flex-direction:column;gap:2px;transition:transform .15s;animation:aparece .5s backwards}
+.tarjeta:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.tarjeta .e{font-size:clamp(56px,8vw,72px);line-height:1;display:inline-block;animation:bota 2.4s ease-in-out infinite}
+@keyframes bota{50%{transform:translateY(-6px)}}
+.tarjeta b{font-family:'Baloo 2';font-size:clamp(23px,2.8vw,28px);line-height:1}
+.tarjeta .d{font-size:1.02rem}
+.tarjeta .min{position:absolute;top:12px;right:14px;font-size:.8rem;background:rgba(255,255,255,.75);padding:2px 9px;border-radius:99px}
+.tarjeta.hecha{filter:grayscale(.95);opacity:.55}
+.tarjeta.hecha:after{content:"✓";position:absolute;right:16px;bottom:4px;font-family:'Baloo 2';font-size:60px}
+.tarjeta.candado{background:#E8E3F5!important}
+.tarjeta.especial{background:#fff}
+@keyframes aparece{from{opacity:0;transform:translateY(30px) scale(.9)}}
+
+/* barra de actividad */
+.actbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 4px}
+.volver{font-family:'Baloo 2';font-size:clamp(19px,2.6vw,23px);padding:6px 18px;border-radius:16px;background:#fff;border:4px solid var(--tinta);box-shadow:0 4px 0 var(--tinta)}
+.actbar h2{font-size:clamp(24px,3.4vw,34px);margin-right:auto}
+.prog{display:flex;align-items:center;gap:10px;font-family:'Baloo 2';font-size:1.3rem}
+.prog .pista{width:clamp(110px,22vw,200px);height:20px;border-radius:99px;background:#fff;border:4px solid var(--tinta);overflow:hidden}
+.prog .pista i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FF3B3B,#FF8A1C,#FFD60A,#22C55E,#2F7BFF,#9B5DE5);transition:width .4s}
+.orden{font-family:'Baloo 2';font-size:clamp(30px,6vw,50px);text-align:center;margin:6px 0 12px}
+
+/* escenario y la cara para colorear */
+.lab{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.lab{grid-template-columns:1fr}}
+.stage{position:relative;background:#fff;border:6px solid var(--tinta);border-radius:34px;box-shadow:var(--sombra);padding:10px;overflow:hidden}
+.panel{background:#fff;border:6px solid var(--tinta);border-radius:32px;box-shadow:var(--sombra);padding:clamp(14px,2.4vw,24px);text-align:center}
+.carabox svg{display:block;width:100%;max-width:440px;margin:0 auto;height:auto}
+.carabox [data-f]{transition:fill .6s ease}
+.carabox .parte{cursor:pointer;transform-box:fill-box;transform-origin:50% 50%}
+.parte.menea{animation:menea .7s ease-in-out}
+@keyframes menea{20%{transform:rotate(-9deg) scale(1.12)}45%{transform:rotate(7deg) scale(1.06)}70%{transform:rotate(-4deg)}}
+.parte.brilla{animation:brilla 1s}
+@keyframes brilla{40%{filter:drop-shadow(0 0 14px #FFD60A) brightness(1.1)}}
+.parte.sel{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 10px #2F7BFF)}
+.carabox .blink{transform-box:fill-box;transform-origin:50% 50%;animation:parpadea 4s infinite}
+@keyframes parpadea{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+
+/* palabras */
+.w{display:inline-block;padding:0 .25em;border-radius:.3em;border:4px solid var(--tinta);color:var(--tinta);margin:.06em 0}
+.col{display:inline-block;padding:0 .25em;border-radius:.3em;background:#fff;border:4px solid var(--tinta);border-bottom:10px solid var(--h);margin:.06em 0}
+.pinta{display:inline-block;padding:0 .25em;border-radius:.3em;background:var(--tinta);color:#fff}
+.frase{font-family:'Baloo 2';font-size:clamp(28px,5vw,46px);line-height:1.2}
+.etiqueta{display:inline-flex;align-items:center;gap:10px;font-family:'Baloo 2';font-size:clamp(34px,6vw,56px);padding:6px 26px;border-radius:24px;border:6px solid var(--tinta);box-shadow:var(--sombra);animation:pop .5s cubic-bezier(.2,1.8,.4,1)}
+.palabras{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.pal{font-family:'Baloo 2';font-size:clamp(20px,2.6vw,25px);padding:4px 14px;border-radius:14px;border:4px dashed #CFC6E6;color:#B4AACB;background:#FAF7FF}
+.pal.si{color:var(--tinta);border-style:solid;border-color:var(--tinta);transform:rotate(-2deg)}
+
+/* gotas de color */
+.gotas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
+.gota{min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;padding:4px;border-radius:20px;transition:transform .15s}
+.gota:hover{transform:translateY(-5px) scale(1.05)}
+.gota i{display:block;width:clamp(44px,9vw,88px);aspect-ratio:1;background:var(--h);border:5px solid var(--tinta);border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:3px 5px 0 var(--tinta)}
+.gota b{font-family:'Baloo 2';font-size:clamp(16px,2.6vw,25px);max-width:100%;overflow-wrap:anywhere}
+.gota.vista i{outline:5px solid var(--sol);outline-offset:4px}
+.gota.sel i{animation:late .8s infinite}
+@keyframes late{50%{transform:rotate(-45deg) scale(1.15)}}
+
+.msg{min-height:1.4em;font-family:'Baloo 2';font-size:clamp(23px,3.4vw,32px);margin-top:10px;text-align:center}
+.ops{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:14px}
+.op{font-family:'Baloo 2';font-size:clamp(24px,3.8vw,34px);padding:10px 28px;border-radius:22px;background:#fff;border:5px solid var(--tinta);box-shadow:var(--sombra)}
+.op.verde{background:var(--ok);color:#fff}
+.escuchar{display:block;margin:0 auto;font-size:clamp(50px,8vw,72px);width:clamp(120px,16vw,150px);aspect-ratio:1;border-radius:50%;border:6px solid var(--tinta);background:#D9F2FF;box-shadow:var(--sombra);animation:latido 1.6s infinite}
+@keyframes latido{50%{transform:scale(1.07)}}
+.botones-partes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pbtn{font-family:'Baloo 2';font-size:clamp(19px,2.4vw,23px);padding:4px 14px;border-radius:16px;border:4px solid var(--tinta);box-shadow:0 4px 0 var(--tinta)}
+.pbtn[aria-pressed="true"]{outline:5px solid #2F7BFF;transform:translateY(-4px)}
+
+/* la lengua de Lalo */
+.campo{position:relative;height:clamp(400px,56vh,520px);border:6px solid var(--tinta);border-radius:34px;overflow:hidden;box-shadow:var(--sombra);
+  background:linear-gradient(180deg,#BDEBFF 0%,#E4F9FF 55%,#9BE38A 56%,#5CC85A 100%)}
+.campo .lalo-campo{position:absolute;left:2%;bottom:4%;width:clamp(170px,26vw,260px);z-index:3}
+.bicho{position:absolute;width:clamp(64px,8vw,84px);aspect-ratio:1.2;border:5px solid var(--tinta);border-radius:50%;background:var(--h);box-shadow:0 4px 0 var(--tinta);will-change:transform;z-index:2}
+.bicho:before,.bicho:after{content:"";position:absolute;top:-22px;width:46%;height:60%;background:rgba(255,255,255,.75);border:4px solid var(--tinta);border-radius:50%;animation:aletea .12s infinite alternate}
+.bicho:before{left:-2px;transform-origin:100% 100%}.bicho:after{right:-2px;transform-origin:0 100%}
+@keyframes aletea{to{transform:scaleY(.4)}}
+.bicho .ojito{position:absolute;top:28%;width:22%;aspect-ratio:1;background:#fff;border:3px solid var(--tinta);border-radius:50%}
+.bicho.atrapado{transition:transform .45s cubic-bezier(.5,0,.8,.5),opacity .45s;opacity:0}
+
+/* el escondite */
+.escondite{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px;margin:0 auto}
+.zona{position:relative;aspect-ratio:1.5;border:6px solid var(--tinta);border-radius:30px;background:var(--h);box-shadow:var(--sombra);overflow:hidden}
+.zona .hoja{position:absolute;font-size:44px;opacity:.35}
+.zona .escondido{position:absolute;width:46%;opacity:.95}
+.zona .escondido .lalo .linea{stroke:rgba(0,0,0,.18)}
+.zona.mal{animation:temblor .4s}
+@keyframes temblor{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* Lalo dice */
+.dice{font-family:'Baloo 2';font-size:clamp(36px,7vw,64px);line-height:1.05;text-align:center}
+.dice small{display:block;font-size:.5em;color:#22C55E}
+.dice.sin small{color:#FF4D4D}
+.dice .emo{display:block;font-size:clamp(90px,16vw,150px);animation:bota 1.2s ease-in-out infinite}
+
+/* tarjetas para presentar */
+.pres{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:12px}
+.prescard{border:5px solid var(--tinta);border-radius:22px;padding:10px;font-family:'Baloo 2';font-size:1.35rem;box-shadow:0 5px 0 var(--tinta);background:#fff}
+.prescard.ok{opacity:.5}
+.prescard.ahora{outline:6px solid #2F7BFF;outline-offset:3px;animation:bota 1.2s infinite}
+
+/* efectos */
+.confeti{position:fixed;z-index:90;font-size:32px;pointer-events:none}
+.elogio{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:95;font-family:'Baloo 2';font-size:clamp(56px,12vw,120px);pointer-events:none;-webkit-text-stroke:4px var(--tinta);paint-order:stroke fill;animation:elogio 1.4s forwards;white-space:nowrap}
+@keyframes elogio{0%{transform:translate(-50%,-50%) scale(.3) rotate(-10deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15) rotate(3deg);opacity:1}75%{opacity:1}100%{transform:translate(-50%,-80%);opacity:0}}
+
+/* Modo profe */
+.profe{display:none;border:4px dashed #C49A00;background:#FFF6C9;border-radius:20px;padding:12px 16px;margin:18px 0 6px;font-family:'Nunito';font-weight:700;font-size:1rem;line-height:1.55}
+body.profe-on .profe{display:block}
+.profe .guion{display:block;background:#fff;border-radius:12px;padding:8px 12px;margin:6px 0;font-style:italic;border:2px solid #E7D27A}
+
+/* certificado y plan */
+.cert{background:#fff;border:12px double #FF5A5F;outline:6px solid #FFD60A;outline-offset:6px;border-radius:16px;padding:clamp(18px,4vw,38px);max-width:900px;margin:18px auto;text-align:center}
+.cert .t{font-size:.85rem;letter-spacing:.2em;color:#7A7193;text-transform:uppercase}
+.cert h2{font-size:clamp(34px,5.4vw,54px);color:#9B5DE5;margin:4px 0}
+.cert .nom{font-family:'Baloo 2';font-size:clamp(46px,8vw,76px);color:#FF5A5F;border-bottom:5px dotted #FFC300;display:inline-block;padding:0 22px;margin:4px 0 8px}
+.cert .lista{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.cert .lista span{font-family:'Baloo 2';font-size:1.3rem;padding:2px 14px;border-radius:14px;border:4px solid var(--tinta)}
+.cert .obra{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:center;text-align:left;background:#FAF7FF;border-radius:20px;padding:10px 16px;margin:12px 0}
+@media (max-width:600px){.cert .obra{grid-template-columns:1fr;text-align:center}}
+.cert .obra svg{width:100%;max-width:220px;height:auto}
+.cert .deber{background:#FFF6C9;border-radius:16px;padding:12px 16px;text-align:left;font-size:1.05rem}
+.plan{background:#fff;border:5px solid var(--tinta);border-radius:26px;padding:clamp(16px,3vw,28px);font-family:'Nunito';font-weight:700;line-height:1.55}
+.plan h3{color:#9B5DE5;margin:16px 0 6px;font-size:1.6rem}
+.plan table{width:100%;border-collapse:collapse}
+.plan td,.plan th{padding:8px;border-bottom:2px solid #EFE9FA;text-align:left;vertical-align:top}
+.plan th{font-size:.75rem;text-transform:uppercase;color:#7A7193}
+@media print{
+  body{background:#fff}
+  .mancha,header.top,.actbar,.profe,.noimp{display:none!important}
+  .pant{display:none!important}
+  #p-cert{display:block!important}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* ═══ esta clase ═══ */
+.monstruo{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;overflow:visible}
+.monstruo .todo{transform-box:fill-box;transform-origin:50% 100%;animation:botaM 1.6s ease-in-out infinite}
+@keyframes botaM{50%{transform:translateY(-6px) scaleY(1.02)}}
+.monstruo .brazo{transform-box:fill-box;animation:saludaM 1.2s ease-in-out infinite}
+.monstruo .brazo.i{transform-origin:100% 50%}.monstruo .brazo.d{transform-origin:0% 50%}
+@keyframes saludaM{50%{transform:rotate(-14deg)}}
+.monstruo .brazo.d{animation-name:saludaD}
+@keyframes saludaD{50%{transform:rotate(14deg)}}
+.monstruo .ojo{transform-box:fill-box;transform-origin:50% 50%;animation:parpadea 3.6s infinite}
+.monstruo .pierna{transform-box:fill-box;transform-origin:50% 0%}
+.mini-m .monstruo{max-width:170px}
+.cuenta-num{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}
+@media (max-width:560px){.cuenta-num{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.num{font-family:'Baloo 2';font-size:clamp(30px,6vw,52px);line-height:1;padding:8px 0 4px;border-radius:20px;border:5px solid var(--tinta);box-shadow:0 5px 0 var(--tinta);background:#fff}
+.num small{display:block;font-size:clamp(14px,2vw,18px)}
+.num.bien{background:#C9F7D8}.num.malo{animation:temblor .4s;background:#FFD0D0}
+.dado-cara{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media (max-width:560px){.dado-cara{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dado{aspect-ratio:1;border:5px solid var(--tinta);border-radius:22px;background:#fff;box-shadow:0 5px 0 var(--tinta);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:10%;gap:4%}
+.dado i{border-radius:50%;background:var(--tinta);visibility:hidden}
+.dado.visto{background:#FFF3B0}
+.dado.gira{animation:giraD .6s}
+@keyframes giraD{50%{transform:rotate(180deg) scale(.8)}}
+.bichos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-height:90px;font-size:clamp(44px,8vw,70px)}
+.bichos span{animation:pop .35s backwards}
+.unomuchos{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:640px;margin:12px auto 0}
+.unomuchos button{font-family:'Baloo 2';font-size:clamp(30px,6vw,52px);padding:16px 8px;border-radius:28px;border:6px solid var(--tinta);box-shadow:var(--sombra);background:#fff}
+.unomuchos button.bien{background:#C9F7D8}.unomuchos button.malo{animation:temblor .4s;background:#FFD0D0}
+.grande-n{font-family:'Baloo 2';font-size:clamp(70px,16vw,140px);line-height:1;text-align:center}
+.contador{display:grid;grid-template-columns:auto 1fr auto auto auto;align-items:center;gap:8px;margin:6px 0;font-family:'Baloo 2';font-size:clamp(20px,2.8vw,26px)}
+.contador .ic{font-size:34px}
+.contador button{width:52px;height:52px;border-radius:16px;border:4px solid var(--tinta);background:#fff;font-size:28px;box-shadow:0 4px 0 var(--tinta);font-family:'Baloo 2'}
+.contador b{min-width:44px;text-align:center;font-size:1.3em}
+.tres-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tres-m button{background:#fff;border:6px solid var(--tinta);border-radius:28px;box-shadow:var(--sombra);padding:6px}
+.tres-m button.bien{background:#C9F7D8}.tres-m button.malo{animation:temblor .4s;background:#FFD0D0}
+.prado{position:relative;height:clamp(360px,52vh,460px);border:6px solid var(--tinta);border-radius:34px;overflow:hidden;box-shadow:var(--sombra);background:linear-gradient(#BDEBFF 0 45%,#8EE07A 45% 100%)}
+.prado .camina{position:absolute;left:0;width:130px;border:none;background:none;padding:0}
+.prado .camina.pillado{animation:pillado .6s forwards}
+@keyframes pillado{to{transform:translateY(-300px) scale(.4);opacity:0}}
+.pista-g{font-family:'Baloo 2';font-size:clamp(24px,4vw,36px);text-align:center;background:#fff;border:5px solid var(--tinta);border-radius:22px;padding:6px 14px;box-shadow:0 5px 0 var(--tinta);display:inline-block}
+.dados2{display:flex;justify-content:center;gap:16px;align-items:center;flex-wrap:wrap}
+.dados2 .dd{width:clamp(110px,22vw,150px);aspect-ratio:1;border:6px solid var(--tinta);border-radius:26px;background:#fff;box-shadow:var(--sombra);display:grid;place-items:center;font-family:'Baloo 2';font-size:clamp(50px,10vw,80px);line-height:1;text-align:center}
+.dados2 .dd small{display:block;font-size:clamp(15px,2.4vw,20px)}
+.dados2 .dd.gira{animation:giraD .5s 2}
+.carta-sec{position:relative}
+.carta-sec .tapa{position:absolute;inset:0;background:repeating-linear-gradient(45deg,#9B5DE5 0 16px,#8B4FD6 16px 32px);border-radius:28px;display:grid;place-items:center;color:#fff;font-family:'Baloo 2';font-size:1.6rem;cursor:pointer;z-index:2}
+.carta-sec.abierta .tapa{display:none}
+.frases-m{display:flex;flex-direction:column;gap:6px;margin-top:10px;font-family:'Baloo 2';font-size:clamp(18px,2.6vw,24px)}
+.frases-m div{background:#fff;border:4px solid var(--tinta);border-radius:16px;padding:4px 12px;animation:pop .3s}
+@media (max-width:820px){.monstruo{max-width:210px}}
+</style>
+</head>
+<body>
+<div class="mancha" style="width:180px;height:150px;background:#FF3B3B;top:12%;left:-40px"></div>
+<div class="mancha" style="width:220px;height:180px;background:#2F7BFF;top:55%;right:-60px;animation-delay:-4s"></div>
+<div class="mancha" style="width:160px;height:140px;background:#FFD60A;bottom:4%;left:8%;animation-delay:-8s"></div>
+<div class="mancha" style="width:140px;height:120px;background:#22C55E;top:6%;right:18%;animation-delay:-2s"></div>
+<div class="wrap">
+<header class="top">
+  <div class="marca"><span class="mini" id="lalo-mini"></span> Los monstruos de Lalo</div>
+  <div class="chip" id="chip">⭐ <span id="est">0</span> / <span id="est-tot">9</span></div>
+  <button class="hbtn" id="b-son" aria-pressed="true" title="Sonido">🔊</button>
+  <button class="hbtn" id="b-en" aria-pressed="false">English</button>
+  <button class="hbtn" id="b-profe" aria-pressed="false">Modo profe</button>
+</header>
+<section class="pant on" id="p-inicio">
+  <div class="inicio">
+    <div class="stage" style="background:linear-gradient(180deg,#E4F9FF,#FFF8EC)"><div id="inicio-escena" style="max-width:460px;margin:0 auto"></div></div>
+    <div>
+      <h1 class="titulo" id="titulo">Los monstruos de Lalo</h1>
+      <div class="subt">¿Cuántos ojos tiene? 👀</div>
+      <div class="bocadillo pop">¡Hola! Soy Lalo. Hoy vienen mis amigos monstruos… ¡tienen muchos ojos!<span class="en">Hi! I'm Lalo. My monster friends are coming today… they have lots of eyes!</span></div>
+      <p style="font-family:'Baloo 2';font-size:1.5rem;margin:18px 0 6px">¿Cómo te llamas?</p>
+      <input class="nombre-in" id="nombre" placeholder="Tu nombre" aria-label="Nombre del alumno">
+      <div class="fila"><button class="big" id="b-vamos">¡Vamos! 👾</button><button class="big blanco" id="b-probar">🔊 Probar</button></div>
+    </div>
+  </div>
+  <div class="profe"><b>Inicio (2 min): el deber de la clase 2.</b> Que te enseñe su baile o que te dé tres órdenes: <q>¡Mueve los brazos!</q> (y tú las haces).<span class="guion">"¡Qué bien te mueves! Hoy vienen los amigos de Lalo… ¡son monstruos! Vamos a contar sus ojos."</span>Prueba el sonido con 🔊 Probar.</div>
+</section>
+<section class="pant" id="p-menu">
+  <div class="charla"><div class="cara-lalo" id="lalo-menu"></div><div class="bocadillo" id="bm"></div></div>
+  <div class="menu" id="menu"></div>
+  <div class="profe"><b>Cómo va la clase:</b> 9 juegos cortos, cada uno se cierra solo y da una estrella. La frase de hoy: <b>«Tiene + tres + ojos»</b>. Con uno es <i>un ojo / una cabeza</i>; con más, la <b>-s</b>.<span class="guion">"Nueve juegos, nueve estrellas… ¡y certificado de cazamonstruos!"</span><b>Criterio general:</b> a los 7 años la atención dura unos 5 minutos: no alargues ningún juego. Si se cansa, ve al 8 (el dado loco, de pie). Se pueden saltar el 3 y el 5.</div>
+</section>
+<section class="pant" id="p-act"></section>
+<section class="pant" id="p-cert">
+  <div class="actbar noimp"><button class="volver" onclick="ir('menu')">← Menú</button><h2>Certificado</h2></div>
+  <div class="cert" id="cert-caja"></div>
+  <div class="profe"><b>Cierre:</b> que presente su monstruo una vez más, sin mirar, y tú lo dibujas en un papel delante de la cámara. ¿Sale igual?<span class="guion">"¡Eres un cazamonstruos! En casa, juega al monstruo misterioso."</span><div style="margin-top:8px"><button class="hbtn" id="c-forzar">Abrir el certificado sin todas las ⭐</button></div></div>
+</section>
+<section class="pant" id="p-plan">
+  <div class="actbar"><button class="volver" onclick="ir('menu')">← Menú</button><h2>Plan de clase</h2></div>
+  <div class="plan" id="plan-caja"></div>
+</section>
+</div>
+<script>
+(function(){
+"use strict";
+
+const $ = s => document.querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const azar = a => a[Math.floor(Math.random() * a.length)];
+const baraja = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ════════ LENGUA ════════ */
+const P = {
+  cara:   { t: 'la cara',    e: '🙂', c: '#9B6BFF', n: 's', en: 'face' },
+  pelo:   { t: 'el pelo',    e: '💇', c: '#FFC300', n: 's', en: 'hair' },
+  ojos:   { t: 'los ojos',   e: '👀', c: '#3EA0FF', n: 'p', en: 'eyes' },
+  nariz:  { t: 'la nariz',   e: '👃', c: '#FF9F1C', n: 's', en: 'nose' },
+  boca:   { t: 'la boca',    e: '👄', c: '#FF5A5F', n: 's', en: 'mouth' },
+  orejas: { t: 'las orejas', e: '👂', c: '#FF6FB5', n: 'p', en: 'ears' }
+};
+const ORDEN = Object.keys(P);
+const COL = {
+  rojo:     { h: '#FF3B3B', en: 'red' },    azul:   { h: '#2F7BFF', en: 'blue' },
+  verde:    { h: '#22C55E', en: 'green' },  amarillo: { h: '#FFD60A', en: 'yellow' },
+  rosa:     { h: '#FF7EC4', en: 'pink' },   naranja:  { h: '#FF8A1C', en: 'orange' },
+  morado:   { h: '#9B5DE5', en: 'purple' }, negro:    { h: '#2A2A3E', en: 'black' }
+};
+const COLS = Object.keys(COL);
+const palabra = k => '<span class="w" style="background:' + P[k].c + '">' + P[k].t + '</span>';
+const colw = c => '<span class="col" style="--h:' + COL[c].h + '">' + c + '</span>';
+const orden = (k, c) => '<span class="pinta">Pinta</span> ' + palabra(k) + ' de ' + colw(c);
+const ordenTxt = (k, c) => 'Pinta ' + P[k].t + ' de ' + c;
+const tuParte = k => ({ cara: 'tu cara', pelo: 'tu pelo', ojos: 'tus ojos', nariz: 'tu nariz', boca: 'tu boca', orejas: 'tus orejas' })[k];
+
+/* ════════ ESTADO ════════ */
+const S = { nombre: '', est: 0, hechas: {}, sonido: true, forzado: false, obra: null, obraNombre: '', ordenes: [] };
+
+/* ════════ SONIDO ════════ */
+let AC = null;
+function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (AC.state === 'suspended') AC.resume(); return AC; }
+function tono(f1, f2, dur, tipo, vol, t0) {
+  if (!S.sonido) return; const a = ac(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + (t0 || 0);
+  o.type = tipo || 'sine'; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2 || f1, t + dur);
+  g.gain.setValueAtTime(vol || .18, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + .02);
+}
+const sOk = () => { tono(523, 523, .12, 'triangle', .2); tono(659, 659, .12, 'triangle', .2, .1); tono(784, 1046, .25, 'triangle', .2, .2); };
+const sMal = () => tono(220, 130, .3, 'sawtooth', .09);
+const sPop = () => tono(900, 300, .12, 'square', .09);
+const sPinta = () => { tono(300, 900, .18, 'sine', .18); tono(900, 1300, .1, 'triangle', .1, .12); };
+const sLengua = () => tono(1400, 200, .25, 'sawtooth', .08);
+const sEstrella = () => [523, 659, 784, 1046, 1318].forEach((f, i) => tono(f, f, .18, 'triangle', .18, i * .09));
+let VOZ = null;
+function cargaVoces() { if (!window.speechSynthesis) return; const vs = speechSynthesis.getVoices(); VOZ = vs.find(v => /^es[-_](ES|MX|US)/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null; }
+if (window.speechSynthesis) { cargaVoces(); speechSynthesis.onvoiceschanged = cargaVoces; }
+const limpia = t => String(t).replace(/<[^>]+>/g, ' ').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
+function habla(t) {
+  if (!window.speechSynthesis || !S.sonido) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(limpia(t)); u.lang = VOZ ? VOZ.lang : 'es-ES'; if (VOZ) u.voice = VOZ; u.pitch = 1.3; u.rate = .82; speechSynthesis.speak(u); } catch (e) {}
+}
+
+/* ════════ EFECTOS ════════ */
+const ELOGIOS = ['¡Muy bien!', '¡Bravo!', '¡Genial!', '¡Súper!', '¡Olé!', '¡Eso es!'];
+const ARCO = ['#FF3B3B', '#FF8A1C', '#FFD60A', '#22C55E', '#2F7BFF', '#9B5DE5', '#FF7EC4'];
+function elogio(t) {
+  const d = document.createElement('div'); d.className = 'elogio';
+  d.innerHTML = Array.from(t || azar(ELOGIOS)).map((l, i) => '<span style="color:' + ARCO[i % ARCO.length] + '">' + (l === ' ' ? '&nbsp;' : l) + '</span>').join('');
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1500);
+}
+function confeti(n, em) {
+  if (REDUCE) return;
+  em = em || ['⭐', '🎨', '🖍️', '🦎', '🎉', '💧'];
+  for (let i = 0; i < (n || 18); i++) {
+    const s = document.createElement('span'); s.className = 'confeti'; s.textContent = azar(em);
+    s.style.left = (Math.random() * 100) + 'vw'; s.style.top = '-50px'; document.body.appendChild(s);
+    s.animate([{ transform: 'translateY(0) rotate(0)' }, { transform: 'translateY(' + (innerHeight + 100) + 'px) rotate(' + (Math.random() * 720 - 360) + 'deg)' }],
+      { duration: 1600 + Math.random() * 1300, easing: 'cubic-bezier(.3,.6,.6,1)', delay: Math.random() * 300 }).onfinish = () => s.remove();
+  }
+}
+
+/* ════════ LALO, EL CAMALEÓN ════════ */
+const L = 'stroke="#2B2340" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+function laloSVG(color) {
+  return '<svg class="lalo" viewBox="0 0 280 200" style="--piel:' + (color || '#22C55E') + '" role="img" aria-label="Lalo, el camaleón"><g class="todo">' +
+    '<g class="cola"><path class="piel-s linea" d="M76 116 Q20 124 20 86 Q22 54 52 56 Q76 60 72 84 Q68 102 50 96 Q38 90 46 80" fill="none" stroke-width="22" stroke-linecap="round"/>' +
+      '<path d="M76 116 Q20 124 20 86 Q22 54 52 56 Q76 60 72 84 Q68 102 50 96 Q38 90 46 80" fill="none" stroke="#2B2340" stroke-width="3" stroke-dasharray="2 10" opacity=".35"/></g>' +
+    '<path class="piel linea" d="M96 150 L86 182 L104 182 M168 150 L172 182 L190 182" fill="none" stroke="#2B2340" stroke-width="6"/>' +
+    '<ellipse class="piel linea" cx="132" cy="118" rx="66" ry="42" ' + L + '/>' +
+    '<path d="M86 104 Q132 88 178 104" fill="none" stroke="#fff" stroke-width="6" opacity=".35" stroke-linecap="round"/>' +
+    '<path class="piel linea" d="M84 84 L94 66 L104 80 L114 62 L124 78 L134 60 L144 78 L154 62 L162 82" ' + L + '/>' +
+    '<path class="lengua" d="M222 112 L272 112" stroke="#FF5A8A" stroke-width="9" stroke-linecap="round"/><circle class="lengua" cx="272" cy="112" r="9" fill="#FF5A8A"/>' +
+    '<path class="piel linea" d="M170 90 Q214 70 238 104 Q232 128 196 132 Q172 130 166 112 Z" ' + L + '/>' +
+    '<path d="M206 118 Q222 120 234 112" fill="none" stroke="#2B2340" stroke-width="4" stroke-linecap="round"/>' +
+    '<circle class="piel linea" cx="200" cy="92" r="21" ' + L + '/><circle cx="200" cy="92" r="12" fill="#fff" stroke="#2B2340" stroke-width="4"/>' +
+    '<g class="pupila"><circle cx="203" cy="92" r="6" fill="#2B2340"/><circle cx="205" cy="90" r="2" fill="#fff"/></g>' +
+    '<circle cx="186" cy="118" r="6" fill="#FF8FB1" opacity=".55"/>' +
+  '</g></svg>';
+}
+function lalo(cont, color) {
+  cont.innerHTML = laloSVG(color); const svg = cont.querySelector('svg');
+  return {
+    svg,
+    color(c) { svg.style.setProperty('--piel', c in COL ? COL[c].h : c); },
+    accion(cls, ms) { svg.classList.remove(cls); void svg.getBoundingClientRect(); svg.classList.add(cls); setTimeout(() => svg.classList.remove(cls), ms || 800); }
+  };
+}
+/* caras de Lalo en los bocadillos: cada una con un color distinto */
+$$('.charla .cara-lalo').forEach((c, i) => { c.innerHTML = laloSVG(COL[COLS[i % COLS.length]].h); });
+
+/* ════════ LA CARA PARA COLOREAR ════════ */
+const T = 'stroke="#2B2340" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"';
+function caraSVG() {
+  const B = '#FFFFFF';
+  return '<svg viewBox="0 0 320 340" role="img" aria-label="una cara para colorear" style="overflow:visible">' +
+    '<g class="parte" data-parte="orejas"><ellipse data-f="orejas" cx="40" cy="196" rx="32" ry="42" fill="' + B + '" ' + T + '/><path d="M30 178 Q48 196 30 214" fill="none" stroke="#2B2340" stroke-width="4"/>' +
+      '<ellipse data-f="orejas" cx="280" cy="196" rx="32" ry="42" fill="' + B + '" ' + T + '/><path d="M290 178 Q272 196 290 214" fill="none" stroke="#2B2340" stroke-width="4"/></g>' +
+    '<g class="parte" data-parte="cara"><ellipse data-f="cara" cx="160" cy="196" rx="108" ry="122" fill="' + B + '" ' + T + '/></g>' +
+    '<g class="parte" data-parte="pelo"><path data-f="pelo" d="M50 160 Q36 66 108 54 Q116 14 160 40 Q204 10 214 56 Q288 66 270 160 Q246 104 204 110 Q182 72 160 108 Q134 74 116 110 Q76 100 50 160 Z" fill="' + B + '" ' + T + '/></g>' +
+    '<g class="parte" data-parte="ojos"><g class="blink"><ellipse cx="116" cy="186" rx="26" ry="30" fill="#fff" ' + T + '/><circle data-f="ojos" cx="118" cy="190" r="14" fill="' + B + '" ' + T + '/><circle cx="120" cy="192" r="6" fill="#2B2340"/><circle cx="114" cy="185" r="4" fill="#fff"/></g>' +
+      '<g class="blink"><ellipse cx="204" cy="186" rx="26" ry="30" fill="#fff" ' + T + '/><circle data-f="ojos" cx="202" cy="190" r="14" fill="' + B + '" ' + T + '/><circle cx="204" cy="192" r="6" fill="#2B2340"/><circle cx="198" cy="185" r="4" fill="#fff"/></g></g>' +
+    '<g class="parte" data-parte="nariz"><path data-f="nariz" d="M160 206 Q146 240 150 246 Q160 252 170 246 Q174 240 160 206 Z" fill="' + B + '" ' + T + '/></g>' +
+    '<g class="parte" data-parte="boca"><path data-f="boca" d="M106 266 Q160 326 214 266 Q160 284 106 266 Z" fill="' + B + '" ' + T + '/><path d="M146 292 Q160 304 174 292" fill="none" stroke="#2B2340" stroke-width="4" stroke-linecap="round"/></g>' +
+  '</svg>';
+}
+function crearCara(cont) {
+  cont.innerHTML = caraSVG(); const svg = cont.querySelector('svg'), col = {};
+  return {
+    svg, col,
+    pinta(k, c, mudo) { if (c) col[k] = c; else delete col[k]; $$('[data-f="' + k + '"]', svg).forEach(e => e.setAttribute('fill', c ? COL[c].h : '#FFFFFF')); if (!mudo) { sPinta(); this.efecto(k, 'brilla'); } },
+    borra() { ORDEN.forEach(k => this.pinta(k, null, true)); },
+    colores(o) { this.borra(); Object.keys(o).forEach(k => this.pinta(k, o[k], true)); },
+    efecto(k, cls) { const g = svg.querySelector('[data-parte="' + k + '"]'); if (!g) return; g.classList.remove('menea', 'brilla'); void g.getBoundingClientRect(); g.classList.add(cls); setTimeout(() => g.classList.remove(cls), 1000); },
+    sel(k) { $$('.parte', svg).forEach(g => g.classList.toggle('sel', g.dataset.parte === k)); },
+    onTap(fn) { svg.addEventListener('click', e => { const g = e.target.closest('.parte'); if (g) fn(g.dataset.parte); }); }
+  };
+}
+const igual = (a, b) => { const ks = new Set(Object.keys(a).concat(Object.keys(b))); for (const k of ks) if (a[k] !== b[k]) return false; return true; };
+function gotas(cont, alTocar, cols) {
+  cont.innerHTML = (cols || COLS).map(c => '<button class="gota" data-c="' + c + '" style="--h:' + COL[c].h + '"><i></i><b>' + c + '</b></button>').join('');
+  $$('.gota', cont).forEach(b => b.onclick = () => alTocar(b.dataset.c, b));
+}
+function botonesPartes(cont, alTocar) {
+  cont.innerHTML = ORDEN.map(k => '<button class="pbtn" data-k="' + k + '" style="background:' + P[k].c + '" aria-pressed="false">' + P[k].e + ' ' + P[k].t + '</button>').join('');
+  $$('.pbtn', cont).forEach(b => b.onclick = () => { $$('.pbtn', cont).forEach(x => x.setAttribute('aria-pressed', x === b)); sPop(); alTocar(b.dataset.k); });
+}
+
+
+/* ════════════════════════════════════════════════════════════════
+   EL TALLER DE LALO · 3 · ¿CUÁNTOS OJOS TIENE?   (tiene + número + parte)
+   ════════════════════════════════════════════════════════════════ */
+const MENU_HOLA = '¡Mis amigos monstruos han venido a verme! ¿Contamos sus ojos? 👀';
+const CONFE = ['⭐', '👀', '👾', '🦎', '🎉', '🔢'];
+const G = {};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const NUM = ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis'];
+const NC = ['#999', '#FF3B3B', '#FF8A1C', '#FFD60A', '#22C55E', '#2F7BFF', '#9B5DE5'];   // un color por número
+const M = {
+  cabezas: { s: 'cabeza', p: 'cabezas', f: true,  e: '🙂', c: '#B79BFF', max: 3, en: 'head' },
+  ojos:    { s: 'ojo',    p: 'ojos',    f: false, e: '👁️', c: '#3EA0FF', max: 6, en: 'eye' },
+  brazos:  { s: 'brazo',  p: 'brazos',  f: false, e: '💪', c: '#2EC4B6', max: 6, en: 'arm' },
+  piernas: { s: 'pierna', p: 'piernas', f: true,  e: '🦵', c: '#4D7CFE', max: 4, en: 'leg' }
+};
+const MK = Object.keys(M);
+/* «una cabeza», «un ojo», «tres ojos» */
+const cuantos = (k, n) => n === 1 ? (M[k].f ? 'una ' : 'un ') + M[k].s : NUM[n] + ' ' + M[k].p;
+const cuantosHTML = (k, n) => '<span class="w" style="background:' + NC[n] + ';color:' + (n === 3 ? 'var(--tinta)' : '#fff') + '">' + (n === 1 ? (M[k].f ? 'una' : 'un') : NUM[n]) + '</span> <span class="w" style="background:' + M[k].c + '">' + (n === 1 ? M[k].s : M[k].p) + '</span>';
+const tieneHTML = (k, n) => '<span class="pinta">Tiene</span> ' + cuantosHTML(k, n);
+const describeM = (m, ks) => (ks || MK).map(k => 'Tiene ' + cuantos(k, m[k]) + '.').join(' ');
+
+/* ── el monstruo, dibujado a partir de sus números ── */
+const KM = 'stroke="#2B2340" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+function monstruoSVG(m) {
+  const col = COL[m.color] ? COL[m.color].h : (m.color || '#22C55E');
+  const H = { 1: [[130, 82, 40]], 2: [[92, 88, 34], [168, 88, 34]], 3: [[70, 100, 29], [130, 72, 29], [190, 100, 29]] }[m.cabezas];
+  let s = '<svg class="monstruo" viewBox="0 0 260 300" role="img" aria-label="un monstruo"><ellipse cx="130" cy="290" rx="78" ry="8" fill="rgba(0,0,0,.14)"/><g class="todo">';
+  /* piernas */
+  for (let i = 0; i < m.piernas; i++) { const x = 130 + (i - (m.piernas - 1) / 2) * 32; s += '<g class="pierna"><rect x="' + (x - 11) + '" y="222" width="22" height="52" rx="10" fill="' + col + '" ' + KM + '/><ellipse cx="' + x + '" cy="278" rx="17" ry="9" fill="' + col + '" ' + KM + '/></g>'; }
+  /* brazos */
+  for (let i = 0; i < m.brazos; i++) { const d = i % 2, nivel = Math.floor(i / 2), y = 150 + nivel * 26, x0 = d ? 192 : 68, x1 = d ? 238 : 22;
+    s += '<g class="brazo ' + (d ? 'd' : 'i') + '" style="animation-delay:-' + (i * .2) + 's"><path d="M' + x0 + ' ' + y + ' Q' + ((x0 + x1) / 2) + ' ' + (y - 14) + ' ' + x1 + ' ' + (y - 6) + '" fill="none" stroke="#2B2340" stroke-width="15" stroke-linecap="round"/><path d="M' + x0 + ' ' + y + ' Q' + ((x0 + x1) / 2) + ' ' + (y - 14) + ' ' + x1 + ' ' + (y - 6) + '" fill="none" stroke="' + col + '" stroke-width="8" stroke-linecap="round"/><circle cx="' + x1 + '" cy="' + (y - 6) + '" r="9" fill="' + col + '" ' + KM + '/></g>'; }
+  /* cuerpo */
+  s += '<ellipse cx="130" cy="172" rx="68" ry="64" fill="' + col + '" ' + KM + '/><ellipse cx="130" cy="186" rx="38" ry="30" fill="#fff" opacity=".35"/>';
+  /* cabezas con sus ojos y su boca */
+  const porCab = H.map((_, j) => Math.floor(m.ojos / m.cabezas) + (j < m.ojos % m.cabezas ? 1 : 0));
+  H.forEach(([hx, hy, r], j) => {
+    s += '<circle cx="' + hx + '" cy="' + hy + '" r="' + r + '" fill="' + col + '" ' + KM + '/>';
+    const e = porCab[j], er = e > 2 ? r * .22 : r * .3;
+    for (let q = 0; q < e; q++) { const ex = hx + (q - (e - 1) / 2) * (er * 2.3), ey = hy - r * .15 - (e > 3 && q % 2 ? er * 1.4 : 0);
+      s += '<g class="ojo" style="animation-delay:-' + (Math.random() * 3).toFixed(2) + 's"><circle cx="' + ex + '" cy="' + ey + '" r="' + er + '" fill="#fff" stroke="#2B2340" stroke-width="3"/><circle cx="' + (ex + er * .2) + '" cy="' + (ey + er * .15) + '" r="' + (er * .5) + '" fill="#2B2340"/></g>'; }
+    s += '<path d="M' + (hx - r * .4) + ' ' + (hy + r * .42) + ' Q' + hx + ' ' + (hy + r * .78) + ' ' + (hx + r * .4) + ' ' + (hy + r * .42) + '" fill="#fff" stroke="#2B2340" stroke-width="3.5" stroke-linejoin="round"/>';
+  });
+  return s + '</g></svg>';
+}
+const COLS_M = ['rojo', 'azul', 'verde', 'amarillo', 'rosa', 'naranja', 'morado'];
+function monstruoAzar() { return { cabezas: azar([1, 1, 1, 2, 2, 3]), ojos: 1 + Math.floor(Math.random() * 6), brazos: 1 + Math.floor(Math.random() * 6), piernas: 1 + Math.floor(Math.random() * 4), color: azar(COLS_M) }; }
+const igualM = (a, b) => MK.every(k => a[k] === b[k]);
+function monstruosDistintos(n, clave) {
+  const out = []; let t = 0;
+  while (out.length < n && t++ < 500) { const m = monstruoAzar(); if (out.every(o => clave ? o[clave] !== m[clave] : !igualM(o, m))) out.push(m); }
+  return out;
+}
+/* la máquina de monstruos: − n + para cada parte */
+function maquinaM(cont, m, alCambiar) {
+  cont.innerHTML = MK.map(k => '<div class="contador"><span class="ic">' + M[k].e + '</span><span>' + M[k].p + '</span><button data-k="' + k + '" data-d="-1">−</button><b id="mq-' + k + '">' + m[k] + '</b><button data-k="' + k + '" data-d="1">+</button></div>').join('');
+  $$('button', cont).forEach(b => b.onclick = () => { const k = b.dataset.k, v = m[k] + (+b.dataset.d); if (v < 1 || v > M[k].max) { sMal(); return; } m[k] = v; $('#mq-' + k).textContent = v; tono(400 + v * 90, 400 + v * 90, .1, 'triangle', .12); alCambiar(m, k); });
+}
+const dadoHTML = n => { const P_ = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] }[n]; return Array.from({ length: 9 }, (_, i) => '<i style="visibility:' + (P_.includes(i) ? 'visible' : 'hidden') + '"></i>').join(''); };
+/* el cuerpo de la clase 2, para el dado loco */
+const B2 = { cabeza: ['la cabeza', '🙆'], brazos: ['los brazos', '💪'], manos: ['las manos', '👐'], barriga: ['la barriga', '🍩'], piernas: ['las piernas', '🦵'], pies: ['los pies', '🦶'] };
+
+const ACTS = [
+/* ─── 1 · LOS NÚMEROS ─── */
+{ id: 'numeros', e: '🎲', t: 'Los números', d: 'Del uno al seis', min: 4, c: '#FFE7A3', n: 6,
+  bo: '¡Toca un dado! Cuento los bichos.', boEn: 'Tap a dice! I count the bugs.', orden: 'Toca y cuenta',
+  nota: '<b>Objetivo:</b> repasar (o aprender) los números del uno al seis, que hoy van dentro de la frase. Cada número tiene su color y lo conserva toda la clase.<span class="guion">"Toca el tres… ¡uno, dos, tres bichos! Cuenta conmigo con los dedos."</span><b>Criterio:</b> que cuente en voz alta con los dedos. Si ya los sabe, hazlo en dos minutos y pasa al 2.',
+  init(z) {
+    const vistos = new Set();
+    z.innerHTML = '<div class="panel"><div class="grande-n" id="nn">🎲</div><div class="bichos" id="nb"></div><div class="dado-cara" id="nd">' + [1, 2, 3, 4, 5, 6].map(n => '<button class="dado" data-n="' + n + '" style="border-color:' + NC[n] + '">' + dadoHTML(n) + '</button>').join('') + '</div></div>';
+    $$('#nd .dado').forEach(b => b.onclick = () => {
+      const n = +b.dataset.n; b.classList.remove('gira'); void b.offsetWidth; b.classList.add('gira', 'visto'); $('#nn').innerHTML = '<span style="color:' + NC[n] + '">' + n + '</span> ' + NUM[n];
+      $('#nb').innerHTML = ''; const bi = azar(['🐞', '🪰', '🦋', '🐛', '🐝']); (z._t || []).forEach(clearTimeout); z._t = [];
+      for (let i = 0; i < n; i++) { const t = setTimeout(() => { $('#nb').insertAdjacentHTML('beforeend', '<span>' + bi + '</span>'); tono(500 + i * 80, 500 + i * 80, .1, 'triangle', .14); }, i * 350); z._t.push(t); TIMERS.push(t); }
+      TIMERS.push(setTimeout(() => habla(Array.from({ length: n }, (_, i) => NUM[i + 1]).join(', ') + '. ¡' + NUM[n] + '!'), 200));
+      vistos.add(n); prog(vistos.size); if (vistos.size === 6 && !z.dataset.fin) { z.dataset.fin = 1; TIMERS.push(setTimeout(() => cerrar('¡Del uno al seis!'), 4200)); }
+    });
+    window._num = n => $('#nd .dado[data-n="' + n + '"]').click();
+  } },
+
+/* ─── 2 · ¿CUÁNTOS? ─── */
+{ id: 'cuantos', e: '👀', t: '¿Cuántos ojos?', d: 'Cuenta y toca', min: 5, c: '#BFE6FF', n: 8,
+  bo: '¡Mi amigo monstruo! Cuenta… ¿cuántos tiene?', boEn: 'My monster friend! Count… how many?', orden: '¿Cuántos?',
+  nota: '<b>Objetivo:</b> contar las partes del monstruo y oír la frase de hoy: <b>Tiene tres ojos</b>.<span class="guion">"¿Cuántos ojos tiene? Cuenta con el dedo… ¡Tiene tres ojos!"</span>Después de tocar, que repita la frase entera con Lalo.<b>Criterio:</b> si falla al contar, que toque cada ojo en la pantalla con el dedo mientras cuenta.',
+  init(z) {
+    let i = 0, bloq, m, k;
+    z.innerHTML = '<div class="lab"><div class="stage" id="cm"></div><div class="panel"><div class="frase" id="cq"></div><div class="cuenta-num" id="cn">' + [1, 2, 3, 4, 5, 6].map(n => '<button class="num" data-n="' + n + '" style="color:' + NC[n] + '">' + n + '<small>' + NUM[n] + '</small></button>').join('') + '</div><div class="msg" id="cr"></div></div></div>';
+    const ronda = () => { bloq = false; m = monstruoAzar(); k = MK[i % 4]; if (k === 'cabezas' && m.cabezas === 1 && Math.random() < .6) m.cabezas = 2; $('#cm').innerHTML = monstruoSVG(m);
+      const q = M[k].f ? '¿Cuántas ' : '¿Cuántos '; $('#cq').innerHTML = q + '<span class="w" style="background:' + M[k].c + '">' + M[k].p + '</span> tiene?'; $('#cr').textContent = ''; $$('#cn .num').forEach(b => b.className = 'num'); habla(q + M[k].p + ' tiene?'); };
+    $$('#cn .num').forEach(b => b.onclick = () => {
+      if (bloq) return; const n = +b.dataset.n;
+      if (n !== m[k]) { sMal(); b.classList.add('malo'); setTimeout(() => b.classList.remove('malo'), 450); return; }
+      bloq = true; b.classList.add('bien'); sOk(); $('#cr').innerHTML = tieneHTML(k, n) + '.'; habla('¡Tiene ' + cuantos(k, n) + '!');
+      i++; prog(i); if (i < 8) TIMERS.push(setTimeout(ronda, 2000)); else TIMERS.push(setTimeout(() => cerrar('¡Gran contador!'), 1700));
+    });
+    window._cuantos = () => m[k];
+    ronda();
+  } },
+
+/* ─── 3 · ¿UNO O MUCHOS? ─── */
+{ id: 'unomuchos', e: '☝️', t: '¿Uno o muchos?', d: 'ojo u ojos', min: 4, c: '#D9C8FF', n: 10,
+  bo: '¿Uno o muchos? ¡Mira el número!', boEn: 'One or many? Look at the number!', orden: '¿Ojo u ojos?',
+  nota: '<b>Objetivo:</b> la <b>-s</b> de muchos: <i>un ojo / dos ojos</i>, <i>una pierna / tres piernas</i>. Solo hay que mirar el número.<span class="guion">"Dos… ¿ojo u ojos? ¡Ojos! Con dos, la ese."</span>Exagera la <b>-s</b> al decirlo: <q>ojossss</q>.<b>Criterio:</b> 8 de 10 o más, sigue. Si falla con «una», no es la -s: es el «un / una», y hoy no se corrige.',
+  init(z) {
+    const IT = baraja(Array.from({ length: 10 }, (_, j) => { const k = azar(MK), n = j % 3 === 0 ? 1 : 2 + Math.floor(Math.random() * (M[k].max - 1)); return { k, n }; }));
+    let i = 0, bloq;
+    z.innerHTML = '<div class="panel"><div class="grande-n" id="ug"></div><div class="bichos" id="ub"></div><div class="unomuchos" id="uo"></div><div class="msg" id="um"></div></div>';
+    const ronda = () => { bloq = false; const { k, n } = IT[i]; $('#ug').innerHTML = '<span style="color:' + NC[n] + '">' + (n === 1 ? (M[k].f ? 'una' : 'un') : NUM[n]) + '</span> …';
+      $('#ub').innerHTML = Array.from({ length: n }, () => '<span>' + M[k].e + '</span>').join(''); $('#um').textContent = '';
+      const ops = baraja([M[k].s, M[k].p]); $('#uo').innerHTML = ops.map(o => '<button data-o="' + o + '">' + o + '</button>').join('');
+      $$('#uo button').forEach(b => b.onclick = () => {
+        if (bloq) return; const bien = n === 1 ? M[k].s : M[k].p;
+        if (b.dataset.o !== bien) { sMal(); b.classList.add('malo'); setTimeout(() => b.classList.remove('malo'), 450); return; }
+        bloq = true; b.classList.add('bien'); sOk(); $('#um').innerHTML = cuantosHTML(k, n); habla(cuantos(k, n));
+        i++; prog(i); if (i < 10) TIMERS.push(setTimeout(ronda, 1500)); else TIMERS.push(setTimeout(() => cerrar('¡Uno o muchos!'), 1300));
+      }); };
+    window._um = () => { const { k, n } = IT[i]; return n === 1 ? M[k].s : M[k].p; };
+    ronda();
+  } },
+
+/* ─── 4 · LA MÁQUINA DE MONSTRUOS ─── */
+{ id: 'maquina', e: '🏭', t: 'La máquina de monstruos', d: 'Escucha y construye', min: 6, c: '#C8F7E6', n: 4,
+  bo: 'Te digo cómo es mi amigo. ¡Constrúyelo con la máquina!', boEn: 'I tell you what my friend looks like. Build it with the machine!', orden: 'Escucha y construye',
+  nota: '<b>Objetivo:</b> entender la descripción entera (cuatro frases con <i>tiene</i>) y construir el monstruo. La ronda se cierra sola cuando es igual.<span class="guion">"Escucha a Lalo: tiene dos cabezas… ¿cuántas cabezas? ¡Dos! Pulsa más."</span>🔊 repite; 📝 enseña el texto (úsalo solo si se atasca).<b>Criterio:</b> que diga cada número en voz alta al pulsarlo.',
+  init(z) {
+    let r = 0, meta, m, hecho;
+    z.innerHTML = '<div class="lab"><div class="stage" id="qv"></div><div class="panel"><div class="ops"><button class="op" id="qo">🔊</button><button class="op" id="qt">📝</button></div><div class="msg" id="qx" style="font-size:1.2rem"></div><div id="qc"></div></div></div>';
+    const pinta = () => { $('#qv').innerHTML = monstruoSVG(m); if (!hecho && igualM(m, meta)) { hecho = true; r++; prog(r); sOk(); confeti(16, CONFE); bo('¡Es igual! ¡Hola, amigo!', 'Same! Hello, friend!'); if (r >= 4) TIMERS.push(setTimeout(() => cerrar('¡Cuatro monstruos!'), 1600)); else TIMERS.push(setTimeout(nueva, 2400)); } };
+    const nueva = () => { hecho = false; do { meta = monstruoAzar(); } while (meta.cabezas === 1 && meta.ojos === 1 && meta.brazos === 1 && meta.piernas === 1); m = { cabezas: 1, ojos: 1, brazos: 1, piernas: 1, color: meta.color }; window._meta = meta;
+      $('#qx').textContent = ''; maquinaM($('#qc'), m, pinta); pinta(); TIMERS.push(setTimeout(() => habla(describeM(meta)), 500)); };
+    $('#qo').onclick = () => habla(describeM(meta)); $('#qt').onclick = () => $('#qx').innerHTML = MK.map(k => tieneHTML(k, meta[k])).join('<br>');
+    nueva();
+  } },
+
+/* ─── 5 · ¿CUÁL ES? ─── */
+{ id: 'cual', e: '🔍', t: '¿Cuál es?', d: 'Escucha y toca', min: 5, c: '#FFD3E8', n: 6,
+  bo: 'Tres monstruos. Escucha la pista: ¿cuál es?', boEn: 'Three monsters. Listen to the clue: which one?', orden: 'Escucha y toca',
+  nota: '<b>Objetivo:</b> entender una frase con <i>tiene</i> y encontrar el monstruo. Los tres se diferencian solo en lo que dice la pista.<span class="guion">"Tiene cinco brazos… ¡cuenta los brazos de cada uno!"</span><b>Criterio:</b> después de tocar, que diga la frase de otro monstruo: <q>Este tiene dos brazos.</q>',
+  init(z) {
+    let i = 0, bloq, ms, obj, k;
+    z.innerHTML = '<div class="panel" style="margin-bottom:12px"><div class="frase" id="wq"></div><div class="ops"><button class="op" id="wo">🔊</button></div></div><div class="tres-m" id="wm"></div><div class="msg" id="wr"></div>';
+    const ronda = () => { bloq = false; k = MK[i % 4]; ms = monstruosDistintos(3, k); obj = azar([0, 1, 2]);
+      $('#wm').innerHTML = ms.map((m, j) => '<button data-j="' + j + '" class="mini-m">' + monstruoSVG(m) + '</button>').join(''); $('#wq').innerHTML = tieneHTML(k, ms[obj][k]) + '.'; $('#wr').textContent = '';
+      habla('Tiene ' + cuantos(k, ms[obj][k]) + '. ¿Cuál es?');
+      $$('#wm button').forEach(b => b.onclick = () => { if (bloq) return; if (+b.dataset.j !== obj) { sMal(); b.classList.add('malo'); setTimeout(() => b.classList.remove('malo'), 450); return; }
+        bloq = true; b.classList.add('bien'); sOk(); elogio(); i++; prog(i); if (i < 6) TIMERS.push(setTimeout(ronda, 1800)); else TIMERS.push(setTimeout(() => cerrar('¡Buen detective!'), 1400)); }); };
+    $('#wo').onclick = () => habla('Tiene ' + cuantos(k, ms[obj][k]) + '.');
+    window._cual = () => $('#wm button[data-j="' + obj + '"]').click();
+    ronda();
+  } },
+
+/* ─── 6 · LOS MONSTRUOS SE ESCAPAN ─── */
+{ id: 'escapan', e: '🏃', t: '¡Se escapan!', d: 'Atrapa al monstruo', min: 5, c: '#FFC9B8', n: 8,
+  bo: '¡Mis amigos se escapan del taller! Atrapa al que digo.', boEn: 'My friends are escaping! Catch the one I say.', orden: '¡Atrápalo!',
+  nota: '<b>Objetivo:</b> reconocer la frase deprisa, con movimiento: los monstruos cruzan el prado y hay que tocar el bueno antes de que se vaya.<span class="guion">"¡El de cuatro piernas! ¡Rápido, que se va!"</span><b>Criterio:</b> que diga la frase al atraparlo: <q>¡Tiene cuatro piernas!</q> Si le cuesta, pulsa 🐢.<div style="margin-top:6px"><button class="hbtn" onclick="window.PRADO_LENTO=true">🐢 Lento</button> <button class="hbtn" onclick="window.PRADO_LENTO=false">🏃 Normal</button></div>',
+  init(z) {
+    let n = 0, meta = null, anims = [], gen = null;
+    z.innerHTML = '<div style="text-align:center;margin-bottom:10px"><span class="pista-g" id="ep"></span> <button class="op" id="eo">🔊</button></div><div class="prado" id="ed"></div><div class="msg" id="er"></div>';
+    const nuevaMeta = () => { const k = azar(['ojos', 'brazos', 'piernas', 'cabezas']); const v = 1 + Math.floor(Math.random() * M[k].max); meta = { k, v }; $('#ep').innerHTML = tieneHTML(k, v); habla('¡El que tiene ' + cuantos(k, v) + '!'); };
+    const suelta = forzar => {
+      const W = $('#ed').clientWidth, H = $('#ed').clientHeight; let m = monstruoAzar();
+      if (forzar) m[meta.k] = meta.v; else while (m[meta.k] === meta.v) m = monstruoAzar();
+      const b = document.createElement('button'); b.className = 'camina'; b.innerHTML = monstruoSVG(m); b.style.top = (H * .32 + Math.random() * (H * .38)) + 'px'; b._m = m; $('#ed').appendChild(b);
+      if (REDUCE) { b.style.left = Math.random() * (W - 130) + 'px'; } else { const izq = Math.random() < .5, a = b.animate([{ transform: 'translateX(' + (izq ? -140 : W + 10) + 'px)' }, { transform: 'translateX(' + (izq ? W + 10 : -140) + 'px)' }], { duration: window.PRADO_LENTO ? 11000 : 7000, easing: 'linear' }); anims.push(a); a.onfinish = () => b.remove(); }
+      b.onclick = () => { if (b.classList.contains('pillado')) return;
+        if (m[meta.k] !== meta.v) { sMal(); b.style.filter = 'grayscale(1)'; setTimeout(() => b.style.filter = '', 400); return; }
+        b.getAnimations().forEach(a => a.pause()); b.classList.add('pillado'); sOk(); $('#er').innerHTML = '🥅 ¡' + tieneHTML(meta.k, meta.v) + '!'; n++; prog(n);
+        if (n >= 8) { clearInterval(gen); TIMERS.push(setTimeout(() => cerrar('¡Todos atrapados!'), 1000)); } else TIMERS.push(setTimeout(() => { nuevaMeta(); suelta(true); }, 800)); };
+    };
+    $('#eo').onclick = () => { if (meta) habla('¡El que tiene ' + cuantos(meta.k, meta.v) + '!'); };
+    gen = setInterval(() => suelta(Math.random() < .4), 1500); TIMERS.push(gen);
+    SALIR = () => anims.forEach(a => { try { a.cancel(); } catch (e) {} });
+    nuevaMeta(); suelta(true);
+    window._escapa = () => { const ok = x => x._m[meta.k] === meta.v && !x.classList.contains('pillado'); let b = $$('#ed .camina').find(ok); if (!b) { suelta(true); b = $$('#ed .camina').filter(ok).pop(); } b.click(); };
+  } },
+
+/* ─── 7 · DIBUJO A CIEGAS ─── */
+{ id: 'ciegas', e: '🙈', t: 'Dibujo a ciegas', d: 'Tú describes, el profe construye', min: 7, c: '#E6F99B', n: 3,
+  bo: '¡El profe no mira! Abre la carta y descríbele el monstruo.', boEn: "Your teacher doesn't look! Open the card and describe the monster.", orden: '¡Tú describes!',
+  nota: '<b>Objetivo: ganar hablando.</b> Él abre la carta (tú <b>miras a otro lado</b>) y te dicta el monstruo: <q>Tiene dos cabezas. Tiene cinco ojos…</q> Tú lo construyes con la máquina. La ronda se cierra sola cuando es igual.<span class="guion">"No veo nada… ¿Cuántas cabezas tiene?"</span><b>Pulsa solo lo que diga.</b> Si dice «cinco» sin la parte, pregunta: <q>¿Cinco qué?</q><b>Criterio:</b> frases con «tiene» + número + parte. El color no hace falta.',
+  init(z) {
+    let r = 0, meta, m, hecho;
+    z.innerHTML = '<div class="lab"><div><div class="carta-sec" id="sc"><div class="stage" id="sm"></div><div class="tapa" id="st">🙈 Toca para abrir<br><small>(¡el profe no mira!)</small></div></div><div class="stage" id="sv" style="margin-top:12px"></div></div><div class="panel" id="sq"></div></div>';
+    const pinta = () => { $('#sv').innerHTML = monstruoSVG(m); if (!hecho && igualM(m, meta)) { hecho = true; r++; prog(r); sOk(); confeti(20, CONFE); $('#sc').classList.add('abierta'); bo('¡Igual! ¡Lo has descrito genial!', 'Same! Great description!'); if (r >= 3) TIMERS.push(setTimeout(() => cerrar('¡Tres monstruos a ciegas!'), 1800)); else TIMERS.push(setTimeout(nueva, 2600)); } };
+    const nueva = () => { hecho = false; do { meta = monstruoAzar(); } while (meta.ojos + meta.brazos + meta.piernas < 6); m = { cabezas: 1, ojos: 1, brazos: 1, piernas: 1, color: meta.color }; window._meta = meta;
+      $('#sm').innerHTML = monstruoSVG(meta); $('#sc').classList.remove('abierta'); maquinaM($('#sq'), m, pinta); pinta(); };
+    $('#st').onclick = () => { $('#sc').classList.add('abierta'); sPop(); };
+    nueva();
+  } },
+
+/* ─── 8 · EL DADO LOCO ─── */
+{ id: 'dado', e: '🎲', t: 'El dado loco', d: '¡De pie! Mueve y cuenta', min: 4, c: '#FFB8D9', n: 6,
+  bo: '¡De pie! Tiro dos dados: ¿qué mueves y cuántas veces?', boEn: 'Stand up! I roll two dice: what do you move and how many times?', orden: '¡De pie!',
+  nota: '<b>Objetivo:</b> <b>repaso de la clase 2</b> (el cuerpo y «Mueve…») con los números de hoy: <q>¡Mueve los brazos tres veces!</q>. Él lo hace contando en voz alta.<span class="guion">"¡Los pies… cuatro veces! Uno, dos, tres, cuatro."</span>Hazlo tú con él. Pulsa ✓ si cuenta bien en español. Al final, que tire él y lo hagas tú.<b>Criterio:</b> diversión y contar sin inglés.',
+  init(z) {
+    let n = 0, gir = false, ok = false;
+    z.innerHTML = '<div class="dados2"><div class="dd" id="d1">🎲</div><div class="dd" id="d2">🎲</div></div><div class="frase" id="df" style="margin-top:14px;min-height:1.3em"></div><div class="ops"><button class="big" id="dt">🎲 ¡Tira!</button><button class="op verde" id="dok">✓ ¡Lo hizo!</button></div>';
+    $('#dt').onclick = () => {
+      if (gir || n >= 6) return; gir = true; ok = false; const num = 2 + Math.floor(Math.random() * 5), k = azar(Object.keys(B2));
+      ['#d1', '#d2'].forEach(s => { $(s).classList.remove('gira'); void $(s).offsetWidth; $(s).classList.add('gira'); }); tono(300, 900, .5, 'square', .05);
+      TIMERS.push(setTimeout(() => { $('#d1').innerHTML = '<span style="color:' + NC[num] + '">' + num + '<small>' + NUM[num] + '</small></span>'; $('#d2').innerHTML = B2[k][1] + '<small>' + B2[k][0] + '</small>';
+        $('#df').innerHTML = '¡<span class="pinta">Mueve</span> ' + B2[k][0] + ' <span class="w" style="background:' + NC[num] + ';color:#fff">' + NUM[num] + '</span> veces!'; habla('¡Mueve ' + B2[k][0] + ' ' + NUM[num] + ' veces!'); gir = false; ok = true; }, REDUCE ? 50 : 1000));
+    };
+    $('#dok').onclick = () => { if (!ok || n >= 6) return; ok = false; n++; prog(n); sOk(); elogio(); if (n >= 6) TIMERS.push(setTimeout(() => cerrar('¡Qué ejercicio!'), 1000)); };
+  } },
+
+/* ─── 9 · MI MONSTRUO ─── */
+{ id: 'mimonstruo', e: '👾', t: 'Mi monstruo', d: 'Créalo y preséntalo', min: 7, c: '#B8F2C9', n: 4,
+  bo: '¡Ahora inventa tu monstruo! Después me lo presentas.', boEn: 'Now invent your monster! Then introduce it to me.', orden: '¡Crea y presenta!',
+  nota: '<b>Objetivo: la salida de la clase.</b> Construye su monstruo, le pone nombre y lo presenta con <b>cuatro frases con «tiene»</b> (una por parte), sin mirar la máquina.<span class="guion">"¿Cómo se llama tu monstruo? ¿Cuántos ojos tiene?"</span>Pulsa ✓ por cada frase bien dicha (número + parte). Las frases quedan escritas debajo. El monstruo va al certificado.<b>Criterio de salida:</b> las dos últimas frases sin mirar.',
+  init(z) {
+    const m = { cabezas: 1, ojos: 2, brazos: 2, piernas: 2, color: 'verde' }; let n = 0; const dichas = new Set();
+    z.innerHTML = '<div class="lab"><div><input class="nombre-in" id="yn" placeholder="¿Cómo se llama?" style="font-size:1.5rem;margin-bottom:8px"><div class="stage" id="yv"></div><div class="frases-m" id="yf"></div></div>' +
+      '<div class="panel"><div id="yq"></div><div class="gotas" id="yc" style="margin-top:8px"></div><div class="ops"><button class="op verde" id="yok">✓ ¡Frase buena!</button></div><div class="msg" id="ym"></div></div></div>';
+    const pinta = () => { $('#yv').innerHTML = monstruoSVG(m); };
+    maquinaM($('#yq'), m, pinta); gotas($('#yc'), c => { m.color = c; sPinta(); pinta(); }, COLS_M);
+    $('#yok').onclick = () => { if (n >= 4) return; const k = MK.find(x => !dichas.has(x)); dichas.add(k); n++; prog(n); sOk();
+      $('#yf').insertAdjacentHTML('beforeend', '<div>' + tieneHTML(k, m[k]) + '.</div>');
+      if (n >= 4) { G.monstruo = Object.assign({}, m); G.nombre = $('#yn').value.trim() || 'Mi monstruo'; confeti(40, CONFE); TIMERS.push(setTimeout(() => cerrar('¡' + G.nombre + ' es genial!'), 1000)); } };
+    pinta();
+  } }
+];
+
+function planHTML() { return '<p><b>Ruta:</b> El taller de Lalo · <b>clase 3</b> · A1 · 6-8 años (pensada para un niño de 7) · <b>45 min</b> · personaje: Lalo y sus amigos monstruos.</p>' +
+  '<p><b>Objetivo (can-do):</b> describe un monstruo diciendo cuántas partes tiene: «Tiene dos cabezas. Tiene cinco ojos.».</p>' +
+  '<p><b>Salida:</b> presenta su monstruo con cuatro frases «Tiene + número + parte», las dos últimas sin mirar.</p>' +
+  '<table><tr><th>Min</th><th>Juego</th><th>Para qué</th></tr>' +
+  [['0-2', 'Inicio: su baile', 'El deber de la clase 2 (Lalo entrenador)'], ['2-6', '1 · Los números', 'Del uno al seis'], ['6-11', '2 · ¿Cuántos ojos?', 'Contar y oír «tiene tres ojos»'],
+   ['11-15', '3 · ¿Uno o muchos?', 'La -s de muchos (se puede saltar)'], ['15-21', '4 · La máquina de monstruos', 'Entender la descripción entera'], ['21-26', '5 · ¿Cuál es?', 'Escuchar y elegir (se puede saltar)'],
+   ['26-31', '6 · ¡Se escapan!', 'Juego de movimiento'], ['31-38', '7 · Dibujo a ciegas', 'Ganar hablando: él describe'], ['38-40', '8 · El dado loco', 'De pie: repaso de la clase 2'],
+   ['40-45', '9 · Mi monstruo + certificado', 'Producción final']].map(r => '<tr><td>' + r.join('</td><td>') + '</td></tr>').join('') + '</table>' +
+  '<h3>El punto de lengua</h3><p><b>Tiene + número + parte.</b> Con dos o más, la parte lleva <b>-s</b> (ojo → ojos). Con uno, va <i>un ojo / una cabeza</i>: se aprende pegado, no se explica.</p>' +
+  '<h3>Las palabras de hoy</h3><p>uno, dos, tres, cuatro, cinco, seis · la cabeza, el ojo, el brazo, la pierna (y sus plurales) · tiene. Repaso: el cuerpo y «Mueve…» (clase 2), los colores (clase 1).</p>' +
+  '<h3>Lo que NO se corrige hoy</h3><p><i>un / una</i> (si dice «uno ojo», vale) ni la concordancia del color. Se corrige solo que diga el número y la parte, y la -s cuando son muchos.</p>' +
+  '<h3>Sistemas</h3><p>Estrellas (9) y certificado. Sin sistema extra. Los monstruos salen al azar cada vez: la clase nunca es igual.</p>' +
+  '<h3>Deber</h3><p>La tarea en PDF: contar y unir, la -s, y dibujar su monstruo con cuatro frases. Juego de casa: «el monstruo misterioso».</p>'; }
+function pintaCert() {
+  const m = G.monstruo;
+  $('#cert-caja').innerHTML = '<div class="t">El taller de Lalo · clase 3 · A1 · 6-8 años</div><h2>Certificado de cazamonstruos</h2><div>Este certificado es para</div><div class="nom">' + esc(S.nombre || '________') + '</div>' +
+    '<div style="font-size:1.15rem;max-width:60ch;margin:0 auto">que ya cuenta hasta seis y describe monstruos: <i>Tiene dos cabezas y cinco ojos.</i></div>' +
+    '<div class="lista">' + [1, 2, 3, 4, 5, 6].map(n => '<span style="background:' + NC[n] + ';color:' + (n === 3 ? 'var(--tinta)' : '#fff') + '">' + n + ' ' + NUM[n] + '</span>').join('') + '</div>' +
+    '<div class="lista">' + MK.map(k => '<span style="background:' + M[k].c + '">' + M[k].e + ' ' + M[k].s + ' · ' + M[k].p + '</span>').join('') + '</div>' +
+    '<div class="lista">' + Object.keys(B2).map(k => '<span style="background:#fff">' + B2[k][1] + ' ' + B2[k][0] + '</span>').join('') + '</div>' +
+    (m ? '<div class="obra"><div style="max-width:220px;margin:0 auto">' + monstruoSVG(m) + '</div><div><b style="font-family:\'Baloo 2\';font-size:1.6rem">' + esc(G.nombre) + '</b><br>' + MK.map(k => tieneHTML(k, m[k])).join('<br>') + '</div></div>' : '') +
+    '<div style="font-family:\'Baloo 2\';font-size:1.5rem">⭐ ' + S.est + ' / ' + N() + ' estrellas</div>' +
+    '<div class="deber"><b>📝 Deber para la próxima clase</b><br>Haz la tarea en PDF: ¡dibuja tu monstruo! Y juega en casa a <b>«el monstruo misterioso»</b>: alguien dibuja un monstruo en secreto y tú preguntas «¿Cuántos ojos tiene?».<br><i>At home: someone draws a secret monster and your child asks «¿Cuántos ojos tiene?».</i></div>' +
+    '<div class="noimp" style="margin-top:16px"><button class="big" onclick="window.print()">Imprimir 🖨️</button></div>';
+}
+/* portada: Lalo y dos amigos monstruos */
+(function () { const a = monstruoAzar(), b = monstruoAzar(); a.cabezas = 2; b.ojos = 1; b.cabezas = 1;
+  $('#inicio-escena').innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:4px"><div>' + monstruoSVG(a) + '</div><div>' + laloSVG('#22C55E') + '</div><div>' + monstruoSVG(b) + '</div></div>'; })();
+
+/* ════════ NAVEGACIÓN COMÚN (serie Lalo) ════════ */
+let SALIR = null, TIMERS = [], ACT = null;
+const N = () => ACTS.length;
+function paraTodo() { TIMERS.forEach(t => { clearTimeout(t); clearInterval(t); }); TIMERS = []; if (SALIR) { try { SALIR(); } catch (e) {} SALIR = null; } }
+function ir(id) {
+  paraTodo(); try { speechSynthesis.cancel(); } catch (e) {}
+  $$('.pant').forEach(s => s.classList.remove('on')); $('#p-' + id).classList.add('on'); scrollTo({ top: 0, behavior: REDUCE ? 'auto' : 'smooth' });
+  if (id === 'menu') pintaMenu(); if (id === 'cert') pintaCert(); if (id === 'plan') $('#plan-caja').innerHTML = planHTML();
+}
+function abrir(id) {
+  const a = ACTS.find(x => x.id === id); if (!a) return; ir('act'); const s = $('#p-act'), i = ACTS.indexOf(a);
+  s.innerHTML = '<div class="actbar"><button class="volver" onclick="ir(\'menu\')">← Menú</button><h2>' + (i + 1) + ' · ' + a.t + '</h2><div class="prog"><span class="cuenta">0 / ' + a.n + '</span><span class="pista"><i></i></span></div></div>' +
+    '<div class="charla"><div class="cara-lalo">' + laloSVG(COL[COLS[i % COLS.length]].h) + '</div><div class="bocadillo" id="bo">' + a.bo + '<span class="en">' + a.boEn + '</span></div></div>' +
+    (a.orden ? '<div class="orden">' + a.orden + '</div>' : '') + '<div id="zona"></div><div class="profe">' + a.nota + '</div>';
+  ACT = a; a.init($('#zona'));
+}
+window.ir = ir; window.abrir = abrir;
+function prog(n) { const s = $('#p-act'); s.querySelector('.cuenta').textContent = n + ' / ' + ACT.n; s.querySelector('.pista i').style.width = Math.min(100, n / ACT.n * 100) + '%'; }
+function cerrar(msg) {
+  const id = ACT.id; sEstrella(); confeti(28, typeof CONFE !== 'undefined' ? CONFE : undefined); elogio('¡Estrella!');
+  if (!S.hechas[id]) { S.hechas[id] = true; S.est++; $('#est').textContent = S.est; const ch = $('#chip'); ch.classList.remove('salta'); void ch.offsetWidth; ch.classList.add('salta'); }
+  if (msg) { const d = document.createElement('div'); d.className = 'msg'; d.textContent = '⭐ ' + msg; $('#zona').appendChild(d); }
+  TIMERS.push(setTimeout(() => { if ($('#p-act').classList.contains('on')) ir('menu'); }, 2300));
+}
+function bo(es, en, voz) { const b = $('#bo'); if (!b) return; b.innerHTML = es + '<span class="en">' + (en || '') + '</span>'; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); if (voz !== false) habla(es); }
+function pintaMenu() {
+  const m = $('#menu'); m.innerHTML = '';
+  ACTS.forEach((a, i) => {
+    const b = document.createElement('button'); b.className = 'tarjeta' + (S.hechas[a.id] ? ' hecha' : ''); b.style.background = a.c; b.style.animationDelay = (i * .05) + 's';
+    b.innerHTML = '<span class="min">' + a.min + ' min</span><span class="e" style="animation-delay:' + (i * .2) + 's">' + a.e + '</span><b>' + (i + 1) + '. ' + a.t + '</b><span class="d">' + a.d + '</span>';
+    b.onclick = () => { sPop(); abrir(a.id); }; m.appendChild(b);
+  });
+  const ab = S.est >= N() || S.forzado;
+  const c = document.createElement('button'); c.className = 'tarjeta especial' + (ab ? '' : ' candado');
+  c.innerHTML = '<span class="e">' + (ab ? '🏆' : '🔒') + '</span><b>Certificado</b><span class="d">' + (ab ? '¡Ya puedes abrirlo!' : 'Se abre con ' + N() + ' ⭐') + '</span>';
+  c.onclick = () => { if (S.est >= N() || S.forzado) ir('cert'); else { sMal(); habla('Te faltan ' + (N() - S.est) + ' estrellas'); } }; m.appendChild(c);
+  const p = document.createElement('button'); p.className = 'tarjeta especial'; p.innerHTML = '<span class="e">📋</span><b>Plan de clase</b><span class="d">Para el profe</span>'; p.onclick = () => ir('plan'); m.appendChild(p);
+  const n = S.est;
+  $('#bm').innerHTML = (n === 0 ? MENU_HOLA : n < N() ? '¡Llevas ' + n + ' estrella' + (n > 1 ? 's' : '') + '! ¿Seguimos?' : '¡Todas! ¡Abre tu certificado! 🏆') + '<span class="en">' + (n === 0 ? 'Pick a game!' : n < N() ? 'Shall we go on?' : 'Open your certificate!') + '</span>';
+}
+$('#est-tot').textContent = N();
+$('#lalo-mini').innerHTML = laloSVG('#22C55E'); $('#lalo-menu').innerHTML = laloSVG('#2F7BFF');
+$('#b-profe').onclick = function () { const on = document.body.classList.toggle('profe-on'); this.setAttribute('aria-pressed', on); };
+$('#b-en').onclick = function () { const on = document.body.classList.toggle('en-on'); this.setAttribute('aria-pressed', on); };
+$('#b-son').onclick = function () { S.sonido = !S.sonido; this.setAttribute('aria-pressed', S.sonido); this.textContent = S.sonido ? '🔊' : '🔇'; };
+$('#nombre').addEventListener('input', e => S.nombre = e.target.value.trim());
+$('#c-forzar').onclick = () => { S.forzado = true; ir('cert'); };
+$('#b-probar').onclick = () => { ac(); habla('¡Hola! Soy Lalo.'); };
+$('#b-vamos').onclick = () => { ac(); habla(S.nombre ? '¡Hola, ' + S.nombre + '!' : '¡Vamos!'); ir('menu'); };
+(function () { const t = $('#titulo'), txt = t.textContent; t.innerHTML = ''; let i = 0;
+  txt.split(' ').forEach(w => { const pw = document.createElement('span'); pw.style.cssText = 'display:inline-block;white-space:nowrap;margin-right:.25em;animation:none';
+    Array.from(w).forEach(l => { const s = document.createElement('span'); s.textContent = l; s.style.color = ARCO[i % ARCO.length]; s.style.animationDelay = (i++ * .08) + 's'; pw.appendChild(s); }); t.appendChild(pw); }); })();
+pintaMenu();
+
+})();
+</script>
+</body>
+</html>

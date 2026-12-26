@@ -1,0 +1,81 @@
+<!--META
+titulo: ¡Me duele!
+tema: me duele / me duelen y las partes del cuerpo
+objetivo: Dice qué le duele a él y a otra persona, eligiendo bien entre «duele» y «duelen».
+nivel: A2
+edad: 6-15
+duracion: 50
+personaje: Curi
+serie: ¡Me duele! La salud
+mecanicas: cuento animado, puntos en el cuerpo, semáforo, fábrica, lluvia, caza la trampa, ruleta
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¡Me duele!</title>
+<link rel="icon" href="../assets/img/salud.webp">
+<link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/motor.css">
+</head><body>
+<script src="../assets/puntos.js"></script><script src="../assets/motor.js"></script>
+<script>
+CLASE({
+ titulo:'¡Me duele!', ruta:'La salud', unidad:'salud', n:1, color:'#FFC933', sello:'salud',
+ intro:{peque:'Curi es una tirita y hoy tiene mucho trabajo. ¿La ayudas a curar a Leo y a Ana?', teen:'Partido, gimnasio, seis horas de pantalla… Algo duele. Hoy lo dices en español.'},
+ saludo:'Elige un juego y curamos a todos.', saludoEn:'Pick a game and let\'s heal everybody.',
+ puede:'Puede decir qué le duele y preguntar qué le duele a otra persona.',
+ palabras:[['me duele','c_fiebre'],['me duelen','c_mareado'],['la cabeza','c_cansado'],['la mano','cuerpo'],['la garganta','c_tos'],['las muelas','rutina'],['los pies','balon'],['¿Qué te duele?','salud']],
+ deber:{peque:'Dibuja un monstruo con tres tiritas y escribe qué le duele: «Le duele la…, le duelen los…».', teen:'Graba un audio de 30 segundos: eres un deportista después de un partido. Di cuatro cosas que te duelen y por qué.'},
+ antes:'El alumno conoce las partes del cuerpo y «me gusta / me gustan». Si duda con el cuerpo, haz primero «Toca y repite». Tú compartes pantalla y haces clic; el alumno señala y habla.',
+ edad:'La gramática es la misma. En <b>Peque</b> salen frases cortas, me / te / le y más tiempo. En <b>Teen</b> los personajes son mayores, hay más vocabulario, aparecen nos y les, y el reloj corre más. Cambia cuando quieras con el botón de arriba.',
+ corto:'Haz las actividades 1, 2, 4 y 8. Con esas cuatro el objetivo queda cubierto.',
+ acts:[
+ {tipo:'cuento',ico:'salud',t:'El secreto de Curi',d:'Una historia y una regla',min:6,orden:'Mira y escucha',pose:'hola',bo:'¡Hola! Soy Curi. Te cuento mi secreto.',en:'Curi explains: one thing hurts = duele. Many things hurt = duelen.',
+  nota:'<b>Objetivo:</b> descubrir la regla: una cosa, <i>duele</i>; muchas cosas, <i>duelen</i>. <q>Mira a Leo. ¿Cuántas cabezas tiene? Una. Entonces… ¿duele o duelen?</q> <b>Criterio:</b> si en la escena 4 acierta a la primera, no expliques más y pasa a la 2.',
+  peque:{fin:'¡Ya sabes el secreto!',items:[
+   {img:['leo:mal'],fx:'duele',t:'¡Ay! Me {duele} la cabeza.',b:'Este es Leo. ¡Pobre Leo!'},
+   {img:['leo:mal'],t:'{Una} cabeza → me {duele}',b:'Leo tiene una cabeza. Una cosa: duele.'},
+   {img:['ana:mal'],fx:'duele',t:'¡Ay, ay! Me [duelen] los pies.',b:'Esta es Ana. Mira sus pies. ¿Cuántos son?'},
+   {img:['ana:mal'],t:'[Dos] pies → me…',b:'Dos pies. ¿Qué dice Ana?',op:['me [duelen]','me {duele}'],ay:'Hay dos pies. ¡Muchos!',ok:'Muchos: duelen.'},
+   {img:['curi-senala'],t:'Me {gusta} el helado. Me {duele} la barriga.',x:'Me [gustan] los helados. Me [duelen] los pies.',b:'Es igual que «me gusta». ¡Ya lo conoces!'},
+   {img:['leo:mal','ana:mal'],t:'{Me} duele a mí. {Te} duele a ti. {Le} duele a Leo.',b:'¿A quién le duele? Cambia la palabra pequeña.'}]},
+  teen:{fin:'Regla desbloqueada',items:[
+   {img:['leo:mal'],fx:'duele',t:'Uf… Me {duele} la espalda.',b:'Leo ha jugado tres partidos hoy. Normal.'},
+   {img:['ana:mal'],fx:'duele',t:'Pues a mí me [duelen] las piernas.',b:'Ana ha corrido diez kilómetros.'},
+   {img:['leo:mal','ana:mal'],t:'la espalda → {duele}',x:'las piernas → [duelen]',b:'El verbo no mira a la persona. Mira lo que duele.'},
+   {img:['sara:mal'],t:'A Sara le ___ los ojos.',b:'Sara lleva seis horas con el móvil. ¿Qué falta?',op:['[duelen]','{duele}'],ay:'«Los ojos» es plural.',ok:'Los ojos, plural: duelen.'},
+   {img:['curi-senala'],t:'Me {gusta} esa canción. Me {duele} el oído.',x:'Me [gustan] los conciertos. Me [duelen] los oídos.',b:'Funciona igual que «gustar». No digas «yo duelo».'},
+   {img:['nico:mal','sara:mal'],t:'me · te · le · nos · les',x:'{Nos} duele la cabeza. {Les} duelen los pies.',b:'Y esto dice a quién le duele.'}]}},
+ {tipo:'cuerpo',ico:'cuerpo',t:'Toca y repite',d:'Puntos rojos en el cuerpo',min:6,orden:'Toca y repite',bo:'A Leo le duele todo. Toca los puntos y repite.',en:'Tap each red dot, listen and repeat.',
+  nota:'<b>Objetivo:</b> la frase entera, no la palabra suelta. <q>Toca el punto. Ahora tú eres Leo: ¡ay, me duele…!</q> Pídele que se toque esa parte y ponga cara de dolor. <b>Criterio:</b> si dice solo «cabeza», repite tú la frase entera y que la copie. A la tercera ya sale sola.',
+  datos:{quien:'leo',fin:'¡Leo ya está mejor!'},
+  peque:{items:[['cabeza','la cabeza','Me {duele} la cabeza.'],['ojos','los ojos','Me [duelen] los ojos.'],['muelas','las muelas','Me [duelen] las muelas.'],['garganta','la garganta','Me {duele} la garganta.'],['barriga','la barriga','Me {duele} la barriga.'],['mano','la mano','Me {duele} la mano.'],['pierna','la pierna','Me {duele} la pierna.'],['pies','los pies','Me [duelen] los pies.']]},
+  teen:{items:[['cabeza','la cabeza','Me {duele} la cabeza de tanto estudiar.'],['ojos','los ojos','Me [duelen] los ojos de mirar el móvil.'],['oido','el oído','Me {duele} el oído izquierdo.'],['muelas','las muelas','Me [duelen] las muelas.'],['garganta','la garganta','Me {duele} la garganta de gritar.'],['barriga','el estómago','Me {duele} el estómago.'],['brazo','el brazo','Me {duele} el brazo de jugar al tenis.'],['pierna','la rodilla','Me {duele} la rodilla.'],['pies','los pies','Me [duelen] los pies.']]}},
+ {tipo:'cuerpo',ico:'c_tos',t:'¿Dónde le duele?',d:'Escucha y busca',min:6,orden:'Escucha y toca',bo:'Ana habla. Escucha y busca dónde le duele.',en:'Listen and tap where it hurts.',
+  nota:'<b>Objetivo:</b> entender de oído. Quita la lectura: el botón «Leer» es solo para emergencias. <q>Cierra los ojos, escucha… ¿dónde le duele?</q> Si tu ordenador no tiene voz en español, lee tú la frase con «Leer». <b>Criterio:</b> si falla dos veces la misma, díselo tú tocándote esa parte.',
+  datos:{quien:'ana',oye:true,fin:'¡Ana ya puede saltar!'},
+  peque:{items:[['cabeza','la cabeza','Me {duele} la cabeza.'],['muelas','las muelas','Me [duelen] las muelas.'],['oido','el oído','Me {duele} el oído.'],['barriga','la barriga','Me {duele} mucho la barriga.'],['mano','la mano','¡Ay! Me {duele} la mano.'],['pies','los pies','Me [duelen] los pies.']]},
+  teen:{items:[['cabeza','la cabeza','No puedo estudiar: me {duele} la cabeza.'],['ojos','los ojos','Apaga la luz, me [duelen] los ojos.'],['garganta','la garganta','No puedo cantar. Me {duele} la garganta.'],['barriga','el estómago','He comido tres hamburguesas y me {duele} el estómago.'],['brazo','el brazo','No puedo jugar al tenis. Me {duele} el brazo.'],['pierna','la rodilla','No puedo correr, me {duele} la rodilla.'],['pies','los pies','Estos zapatos son pequeños. Me [duelen] los pies.']]}},
+ {tipo:'dos',ico:'comparar',t:'¿Duele o duelen?',d:'Dos botones y un reloj',min:5,orden:'¿Duele o duelen?',bo:'¿Una cosa o muchas? ¡Rápido!',en:'One thing: duele. Many: duelen. Beat the clock!',
+  nota:'<b>Objetivo:</b> automatizar. El alumno <b>grita</b> la respuesta y tú pulsas. <q>¡Las orejas! ¿Duele o duelen?</q> El reloj solo quita la racha, nunca castiga. <b>Criterio:</b> si falla tres, pregúntale antes de cada una: «¿una o muchas?».',
+  datos:{bot:['duele','duelen'],ay:'Mira: ¿es una cosa o son muchas?',fin:'¡Qué reflejos!'},
+  peque:{seg:9,items:[['la cabeza',0,,'Me {duele} la cabeza.'],['los pies',1,,'Me [duelen] los pies.'],['la barriga',0,,'Me {duele} la barriga.'],['las manos',1,,'Me [duelen] las manos.'],['el dedo',0,,'Me {duele} el dedo.'],['los ojos',1,,'Me [duelen] los ojos.'],['la nariz',0,,'Me {duele} la nariz.'],['las orejas',1,,'Me [duelen] las orejas.'],['la garganta',0,,'Me {duele} la garganta.'],['las muelas',1,,'Me [duelen] las muelas.']]},
+  teen:{seg:4.5,items:[['a mí / la espalda',0,,'Me {duele} la espalda.'],['a ti / los hombros',1,,'Te [duelen] los hombros.'],['a Leo / el tobillo',0,,'A Leo le {duele} el tobillo.'],['a Sara / las rodillas',1,,'A Sara le [duelen] las rodillas.'],['a nosotros / la cabeza',0,,'Nos {duele} la cabeza.'],['a mí / los oídos',1,,'Me [duelen] los oídos.'],['a ellos / los pies',1,,'Les [duelen] los pies.'],['a ti / el cuello',0,,'Te {duele} el cuello.'],['a Ana / la muela',0,,'A Ana le {duele} la muela.'],['a mí / todo el cuerpo',0,,'Me {duele} todo el cuerpo.'],['a ella / los dedos',1,,'Le [duelen] los dedos.'],['a mí / las piernas',1,,'Me [duelen] las piernas.']]}},
+ {tipo:'fabrica',ico:'frases',t:'Monta la frase',d:'Palabras en orden',min:6,orden:'Ordena la frase',bo:'¡Se han caído las palabras! Ponlas en orden.',en:'Tap the words in the right order.',
+  nota:'<b>Objetivo:</b> el orden <i>me + duele + la cabeza</i>. El alumno te dicta las palabras y tú las pulsas. <q>¿Cuál va primero? ¿Y después?</q> <b>Criterio:</b> si dice «mi cabeza», sonríe y señala: en español decimos <b>la</b> cabeza, porque «me» ya dice que es tuya.',
+  peque:{fin:'¡Frases reparadas!',items:[['Me|duele|la cabeza','leo:mal'],['Me|duelen|los pies','ana:mal'],['Te|duele|la barriga','nico:mal'],['A Leo|le|duele|la mano','leo:mal'],['¿Te|duelen|las muelas?','curi-piensa'],['No|me|duele|nada','c_bien']]},
+  teen:{fin:'Montaje perfecto',items:[['A Sara|le|duelen|los ojos','sara:mal'],['¿Qué|te|duele|hoy?','curi-piensa'],['No|me|duele|la rodilla','balon'],['Nos|duele|mucho|la cabeza','c_cansado'],['A mis padres|les|duele|la espalda','cama'],['Me|duelen|las piernas|porque|he corrido','ana:mal']]}},
+ {tipo:'atrapa',ico:'gorro',t:'Lluvia de palabras',d:'Atrapa las buenas',min:5,orden:'Atrapa las buenas',bo:'¡Llueven palabras! Atrapa solo las que van bien.',en:'Tap only the words that fit the sentence.',
+  nota:'<b>Objetivo:</b> unir el verbo con singular o plural sin pensar. El alumno señala o dice la palabra; tú haces clic. <q>Me duelen… ¡los ojos! ¡Esa, esa!</q> <b>Criterio:</b> si se agobia, juega tú la primera ronda y que te mande él.',
+  datos:{ay:'Esa no va con el verbo.',fin:'¡Ha parado de llover!'},
+  peque:{seg:9,cada:1300,items:[{busca:'Me {duele}…',n:5,si:['la cabeza','la mano','el pie','la barriga','la nariz','el dedo'],no:['los pies','las manos','los ojos','las orejas','los dedos']},{busca:'Me [duelen]…',n:5,si:['los pies','las manos','los ojos','las muelas','las orejas','los dedos'],no:['la cabeza','la nariz','el dedo','la barriga','el pie']}]},
+  teen:{seg:6,cada:900,items:[{busca:'Me {duele}…',n:6,si:['el cuello','la espalda','el tobillo','la rodilla','el estómago','todo el cuerpo','el hombro'],no:['los hombros','las rodillas','los tobillos','las muelas','los oídos','los brazos']},{busca:'Nos [duelen]…',n:6,si:['los hombros','las rodillas','los oídos','los tobillos','las piernas','los brazos','las muelas'],no:['el cuello','la espalda','la garganta','el estómago','el codo','la rodilla']}]}},
+ {tipo:'trampa',ico:'describir',t:'Caza la trampa',d:'Una palabra está mal',min:5,orden:'Busca la trampa',pose:'piensa',bo:'Alguien ha escrito esto mal. ¿Dónde está la trampa?',en:'One word is wrong. Find it!',
+  nota:'<b>Objetivo:</b> los tres errores típicos: duele / duelen, «yo duelo» y «mi cabeza». Deja que lea la frase en voz alta antes de tocar. <q>Léela. ¿Te suena rara? ¿Qué palabra?</q> <b>Criterio:</b> no expliques antes; la pantalla da la razón cuando acierta. Que repita la frase buena.',
+  peque:{fin:'¡Ninguna trampa se escapa!',items:[['Me|duele*|los|pies','Me [duelen] los pies.','Dos pies: duelen.'],['Me|duelen*|la|cabeza','Me {duele} la cabeza.','Una cabeza: duele.'],['Me|duele|mi*|mano','Me duele {la} mano.','Decimos «la mano». «Me» ya dice que es tuya.'],['Yo*|duele|la|barriga','{Me} duele la barriga.','Nunca «yo duele»: me duele.'],['A Ana|me*|duele|la|nariz','A Ana {le} duele la nariz.','A Ana: le duele.']]},
+  teen:{fin:'Ojo de detective',items:[['Me|duele*|las|rodillas','Me [duelen] las rodillas.','Las rodillas, plural: duelen.'],['Yo|duelo*|la|espalda','Me {duele} la espalda.','«Doler» funciona como «gustar»: me duele.'],['Me|duele|mi*|cabeza','Me duele {la} cabeza.','Con «me duele» usamos el, la, los, las.'],['A Nico|se*|duele|el|tobillo','A Nico {le} duele el tobillo.','A él o a ella: le.'],['A mis amigos|le*|duelen|los|pies','A mis amigos {les} duelen los pies.','A ellos: les.'],['Hoy|estoy*|duele|la|garganta','Hoy {me} duele la garganta.','«Estoy» no va con «duele».']]}},
+ {tipo:'ruleta',ico:'hola',t:'La ruleta del ¡ay!',d:'Gira y habla',min:8,orden:'Gira y habla',pose:'feliz',bo:'Ahora hablas tú. Y tu profe decide si vale.',en:'Spin, then say the sentence out loud. Your teacher decides.',
+  nota:'<b>Objetivo:</b> producir sin modelo delante. Aquí decides tú: pulsa «¡Lo dijo!» solo si la frase sale entera. <q>¡Te ha tocado! Pon cara de dolor y dímelo.</q> <b>Criterio:</b> no corrijas la pronunciación. Si falta el «me», pulsa «Otra vez». Con «Ayuda» sale el modelo.',
+  peque:{n:6,fin:'¡Qué bien hablas!',items:[['balon','Has jugado mucho al fútbol. ¿Qué te duele?','Me [duelen] los pies.'],['comida','Has comido diez manzanas. ¿Qué te duele?','Me {duele} la barriga.'],['cama','Te has caído de la cama. ¿Qué te duele?','Me {duele} la cabeza.'],['c_tos','Has gritado mucho. ¿Qué te duele?','Me {duele} la garganta.'],['ahora','Has jugado cinco horas. ¿Qué te duele?','Me [duelen] los ojos.'],['curi-piensa','Pregunta a tu profe qué le duele.','¿Qué te {duele}?']]},
+  teen:{n:7,fin:'Hablas como en la vida real',items:[['ahora','Has jugado seis horas seguidas. ¿Qué te duele y por qué?','Me [duelen] los ojos porque he jugado mucho.'],['colegio','Tu mochila pesa diez kilos. ¿Qué te duele?','Me {duele} la espalda.'],['opinar','Ayer fuiste a un concierto. ¿Qué te duele?','Me [duelen] los oídos y me {duele} la garganta.'],['balon','Tu amigo no puede jugar. ¿Qué le duele?','Le {duele} el tobillo.'],['frases','Tú y tu familia habéis andado todo el día. ¿Qué os duele?','Nos [duelen] las piernas.'],['sopa','Era demasiado picante. ¿Qué te duele?','Me {duele} el estómago.'],['curi-piensa','Haz tres preguntas a tu profe con «doler».','¿Te {duele} la cabeza? ¿Te [duelen] los ojos? ¿Qué te {duele}?']]}}
+ ]});
+</script></body></html>

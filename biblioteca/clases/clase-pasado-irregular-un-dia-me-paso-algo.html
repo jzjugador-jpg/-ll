@@ -1,0 +1,876 @@
+<!--META
+titulo: Un día me pasó algo · El cómic de Boli
+tema: el pretérito indefinido irregular más frecuente en yo y él/ella: fui / fue, hice / hizo, tuve / tuvo, estuve / estuvo, dije / dijo (repaso: los regulares jugué / comió de La Cápsula del Sábado y el imperfecto era / iba de El Álbum de Ulo)
+objetivo: Cuenta una anécdota de un día concreto con los verbos irregulares sin regularizarlos ni ponerles tilde: «El sábado fui a la playa. Hice un castillo. Tuve mucho calor y dije: ¡al agua!».
+nivel: A2
+edad: 9-11
+duracion: 75
+ruta: Cuento lo que pasó
+orden: 3 de 6
+tipo: clase
+personaje: Boli (un lápiz que dibuja cómics)
+serie: ninguna
+ruta_objetivo: contar en pasado lo que hice y cómo era todo, sin mezclar los dos tiempos
+requisitos: cuenta en pasado con verbos regulares (jugué, comí, salió) y distingue antes (era, iba) de un día concreto
+salida: cuenta una anécdota de cuatro viñetas con cuatro verbos irregulares distintos, sin «hací», «tení», «yo fue» ni «hizó»
+mecanicas: viñetas que se dibujan solas, semáforo yo / él, fábrica de verbos con cinta transportadora, caza la trampa con racha, pesca de verbos, el audio de Boli (escucha y elige), cómic desordenado, torre del pasado, ruleta loca de tres rodillos, entrevista de ida y vuelta, dos verdades y una mentira, mi anécdota en cómic
+tarea_pdf: si
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un día me pasó algo — El cómic de Boli (75 min)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#121626;--tinta:#141826;--blanco:#FFFDF6;--sol:#FFD23F;--cian:#3EE0E8;--rosa:#FF6FB5;--ok:#22C55E;--mal:#EF4444;--lila:#9B6BFF;--sombra:7px 7px 0 #000;
+  --ir:#FF5A5F;--hacer:#FFB020;--tener:#3EA0FF;--estar:#2BC48A;--decir:#C56BFF}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--blanco);min-height:100vh;overflow-x:hidden;background:var(--bg);
+  background-image:radial-gradient(circle at 12% 18%,rgba(255,90,95,.28),transparent 34%),radial-gradient(circle at 88% 12%,rgba(62,224,232,.22),transparent 32%),
+  radial-gradient(circle at 70% 88%,rgba(197,107,255,.25),transparent 36%),radial-gradient(circle at 20% 85%,rgba(255,176,32,.2),transparent 32%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.07) 1.4px,transparent 1.6px);background-size:14px 14px;z-index:0}
+button{font-family:inherit;cursor:pointer;border:none;color:inherit}
+button:focus-visible,input:focus-visible{outline:5px solid var(--cian);outline-offset:3px}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:12px 16px 60px}
+/* cabecera */
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.15);border-radius:22px;padding:8px 12px;margin-bottom:16px}
+.marca{font-family:'Fredoka';font-size:1.15rem;flex:1;min-width:150px}
+.chip-est{font-family:'Fredoka';background:var(--sol);color:var(--tinta);border-radius:14px;padding:4px 14px;font-size:1.1rem;border:3px solid #000}
+.chip-est.salta{animation:salta .6s}
+.hbtn{font-family:'Fredoka';background:var(--blanco);color:var(--tinta);border:3px solid #000;border-radius:14px;padding:6px 12px;font-size:1rem;box-shadow:3px 3px 0 #000}
+.hbtn[aria-pressed="true"]{background:var(--cian)}
+@keyframes salta{40%{transform:scale(1.35) rotate(-6deg)}}
+/* pantallas */
+.pant{display:none}.pant.on{display:block;animation:entra .45s}
+@keyframes entra{from{opacity:0;transform:translateY(20px)}}
+/* inicio */
+.inicio{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:center}
+@media (max-width:820px){.inicio{grid-template-columns:1fr}}
+.boli-grande{max-width:300px;margin:0 auto}
+.titulo{font-family:'Fredoka';font-size:clamp(38px,6vw,70px);line-height:1.02;margin-bottom:8px}
+.titulo span{display:inline-block;animation:letra 2.4s ease-in-out infinite}
+@keyframes letra{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.subt{font-family:'Space Mono';font-size:clamp(14px,1.8vw,18px);color:var(--cian);margin-bottom:14px;text-transform:uppercase;letter-spacing:.05em}
+.bocadillo{position:relative;background:var(--blanco);color:var(--tinta);border:5px solid #000;border-radius:26px;padding:12px 18px;font-weight:800;font-size:clamp(18px,2.3vw,23px);box-shadow:var(--sombra)}
+.bocadillo.pop{animation:pop .4s}
+@keyframes pop{from{transform:scale(.85)}to{transform:none}}
+.en{display:none;font-style:italic;color:#6B7280;font-size:.85em;font-weight:700;margin-top:4px}
+body.en-on .en{display:block}
+.nombre-in{font-family:'Fredoka';font-size:clamp(20px,3vw,26px);padding:10px 18px;border-radius:18px;border:5px solid #000;width:100%;max-width:380px;box-shadow:4px 4px 0 #000}
+.big{font-family:'Fredoka';font-size:clamp(20px,3.2vw,28px);padding:14px 36px;border-radius:22px;background:var(--sol);color:var(--tinta);border:5px solid #000;box-shadow:var(--sombra);transition:transform .1s}
+.big:active{transform:translate(4px,4px);box-shadow:3px 3px 0 #000}
+.fila{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+/* menú */
+.charla{display:flex;gap:12px;align-items:center;margin:4px 0 14px}
+.charla .cara{width:clamp(64px,10vw,96px);flex:none}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.tarjeta{position:relative;text-align:left;border:5px solid #000;border-radius:24px;padding:14px;color:var(--tinta);box-shadow:var(--sombra);min-height:150px;display:flex;flex-direction:column;gap:4px;transition:transform .15s;animation:entra .5s backwards}
+.tarjeta:hover{transform:translateY(-4px) rotate(-1deg)}
+.tarjeta .e{font-size:clamp(40px,6vw,56px);line-height:1;animation:letra 3s ease-in-out infinite}
+.tarjeta b{font-family:'Fredoka';font-size:clamp(18px,2.2vw,22px);line-height:1.1}
+.tarjeta .d{font-size:.95rem;font-weight:700;opacity:.85}
+.tarjeta .min{position:absolute;top:10px;right:12px;font-family:'Space Mono';font-size:.75rem;background:rgba(0,0,0,.12);border-radius:8px;padding:2px 6px}
+.tarjeta.hecha::after{content:"⭐";position:absolute;bottom:8px;right:12px;font-size:32px;animation:pop .5s}
+.tarjeta.especial{background:var(--blanco)}
+.tarjeta.candado{background:#3A4058;color:#C9CFE0}
+/* actividad */
+.actbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.actbar h2{font-family:'Fredoka';font-size:clamp(20px,3vw,30px);flex:1;min-width:180px}
+.volver{font-family:'Fredoka';background:var(--blanco);color:var(--tinta);border:4px solid #000;border-radius:14px;padding:6px 14px;font-size:1.05rem;box-shadow:3px 3px 0 #000}
+.prog{display:flex;align-items:center;gap:8px;font-family:'Space Mono'}
+.prog .pista{width:120px;height:14px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden;border:2px solid rgba(255,255,255,.3)}
+.prog .pista i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cian),var(--sol));transition:width .4s}
+.orden{font-family:'Fredoka';font-size:clamp(28px,5vw,46px);text-align:center;margin:4px 0 14px;text-shadow:3px 3px 0 #000}
+.panel{background:var(--blanco);color:var(--tinta);border:5px solid #000;border-radius:26px;padding:14px;box-shadow:var(--sombra)}
+.ops{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.op{font-family:'Fredoka';font-size:clamp(19px,2.8vw,26px);padding:10px 24px;border-radius:18px;background:var(--blanco);color:var(--tinta);border:4px solid #000;box-shadow:4px 4px 0 #000;transition:transform .1s}
+.op:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.op.si{background:var(--ok);color:#fff}.op.no{background:var(--mal);color:#fff}
+.op.sel{background:var(--sol)}
+.msg{font-family:'Fredoka';font-size:clamp(19px,2.6vw,25px);text-align:center;min-height:1.4em;margin-top:10px}
+.frase{font-family:'Fredoka';font-size:clamp(22px,3.4vw,32px);line-height:1.35;text-align:center}
+.nota-en{display:none;margin-top:12px;background:rgba(62,224,232,.12);border:2px dashed var(--cian);border-radius:14px;padding:8px 12px;font-style:italic}
+body.en-on .nota-en{display:block}
+.profe{display:none;margin-top:16px;background:#FFF3B0;color:#3B2F00;border:4px solid #000;border-radius:18px;padding:12px 14px;font-size:1rem;line-height:1.5;box-shadow:5px 5px 0 #000}
+body.profe-on .profe{display:block}
+.profe b{display:block;margin-top:6px}.profe b:first-child{margin-top:0}
+.profe .guion{display:block;margin:6px 0;padding:6px 10px;background:#fff;border-left:6px solid #F59E0B;border-radius:8px;font-style:italic}
+.profe q{font-style:italic}
+.mini-btn{font-family:'Fredoka';font-size:.95rem;padding:3px 10px;border-radius:10px;border:3px solid #000;background:#fff;color:var(--tinta);margin:4px 4px 0 0}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+@media (max-width:820px){.duo{grid-template-columns:1fr}}
+/* verbos */
+.vb{display:inline-block;border-radius:.3em;padding:0 .18em;color:#fff;font-weight:900;border:2px solid #000;line-height:1.15;text-shadow:1px 1px 0 rgba(0,0,0,.35)}
+.vb .tr{background:#fff;color:#000;border-radius:.2em;padding:0 .08em;margin-left:.04em;text-shadow:none}
+.ley{font-family:'Fredoka';font-size:1rem;padding:3px 10px;border-radius:12px;border:3px solid #000;color:#fff;box-shadow:2px 2px 0 #000}
+/* Boli */
+.boli{display:block;width:100%;height:auto;overflow:visible}
+.boli .cuerpo{transform-origin:60px 190px;animation:boliFlota 3s ease-in-out infinite}
+@keyframes boliFlota{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-8px)}}
+.boli .ojos{transform-box:fill-box;transform-origin:50% 50%;animation:parpadea 4.2s infinite}
+@keyframes parpadea{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.boli .brazo{transform-box:fill-box;transform-origin:0% 0%;animation:saluda 1.4s ease-in-out infinite}
+@keyframes saluda{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
+.boli.dibuja .cuerpo{animation:garabato .35s linear infinite}
+@keyframes garabato{0%{transform:rotate(-14deg) translate(-4px,0)}50%{transform:rotate(-2deg) translate(6px,-4px)}100%{transform:rotate(-14deg) translate(-4px,0)}}
+/* viñeta */
+.vineta{position:relative;aspect-ratio:3/2;background:var(--c,#FFE3E3);border-radius:6px;overflow:hidden;color:var(--tinta);container-type:inline-size}
+.vineta::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.13) 1.2px,transparent 1.5px);background-size:9px 9px}
+.vineta .marco{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.vineta .marco rect{fill:none;stroke:#000;stroke-width:9;stroke-dasharray:1100;stroke-dashoffset:1100;animation:traza .9s ease-out forwards}
+@keyframes traza{to{stroke-dashoffset:0}}
+.vineta .cap{position:absolute;top:5%;left:5%;z-index:4;background:var(--sol);border:.6cqw solid #000;font-family:'Space Mono';font-size:4.2cqw;padding:.4cqw 2cqw;opacity:0;animation:aparece .3s .5s forwards}
+.vineta .escena-v{position:absolute;inset:14% 6% 26% 6%;display:flex;align-items:center;justify-content:center;gap:4cqw;z-index:2}
+.vineta .em{font-size:24cqw;line-height:1;opacity:0;transform:scale(.2) rotate(-20deg);animation:emoji .5s cubic-bezier(.34,1.7,.5,1) forwards}
+.vineta .em.e2{font-size:17cqw;animation-delay:.9s}.vineta .em.e1{animation-delay:.6s}
+@keyframes emoji{to{opacity:1;transform:none}}
+@keyframes aparece{to{opacity:1}}
+.vineta .ono{position:absolute;top:6%;right:4%;z-index:4;font-family:'Fredoka';font-size:7cqw;color:#fff;-webkit-text-stroke:.5cqw #000;paint-order:stroke;transform:rotate(10deg) scale(0);animation:ono .4s 1.1s cubic-bezier(.34,1.8,.5,1) forwards;
+  background:var(--sol);clip-path:polygon(50% 0,61% 22%,85% 10%,78% 36%,100% 50%,78% 63%,86% 90%,61% 78%,50% 100%,39% 78%,14% 90%,22% 63%,0 50%,22% 36%,15% 10%,39% 22%);padding:5cqw 6cqw}
+@keyframes ono{to{transform:rotate(10deg) scale(1)}}
+.vineta .globo{position:absolute;top:10%;left:44%;right:5%;z-index:4;background:#fff;border:.7cqw solid #000;border-radius:50%;padding:3cqw 2cqw;font-family:'Fredoka';font-size:5cqw;text-align:center;opacity:0;animation:aparece .3s 1.2s forwards}
+.vineta .pie{position:absolute;left:0;right:0;bottom:0;z-index:4;background:#fff;border-top:.8cqw solid #000;padding:1.6cqw 3cqw;font-family:'Fredoka';font-size:5.4cqw;text-align:center;line-height:1.25}
+.vineta.mini .pie{font-size:6cqw}
+.vineta.estatica .marco rect{animation:none;stroke-dashoffset:0}.vineta.estatica .em,.vineta.estatica .cap,.vineta.estatica .ono,.vineta.estatica .globo{animation-duration:.01s;animation-delay:0s}
+.comic-grande{max-width:560px;margin:0 auto;border:6px solid #000;border-radius:10px;box-shadow:var(--sombra);background:#000;padding:0}
+.miniaturas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+@media (max-width:560px){.miniaturas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mini-b{border:4px solid #000;border-radius:14px;padding:6px 2px;font-family:'Fredoka';font-size:clamp(17px,2.4vw,22px);color:#fff;box-shadow:3px 3px 0 #000;text-shadow:1px 1px 0 #000}
+.mini-b .e{display:block;font-size:clamp(26px,4vw,36px)}
+.mini-b.visto{outline:4px solid var(--sol);outline-offset:2px}
+.regla{margin-top:14px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media (max-width:700px){.regla{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.regla div{border:4px solid #000;border-radius:16px;padding:8px;text-align:center;color:#fff;font-family:'Fredoka';font-size:1.1rem;box-shadow:4px 4px 0 #000;animation:pop .5s backwards}
+.regla small{display:block;font-family:'Space Mono';font-size:.8rem;opacity:.9}
+/* semáforo */
+.forma-grande{font-family:'Fredoka';font-size:clamp(56px,13vw,110px);text-align:center;line-height:1.1;text-shadow:5px 5px 0 #000}
+.semaforo{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:620px;margin:10px auto 0}
+.semaforo button{font-family:'Fredoka';font-size:clamp(24px,4.5vw,40px);padding:18px 10px;border-radius:26px;border:6px solid #000;box-shadow:var(--sombra);color:#fff}
+.semaforo .yo{background:linear-gradient(160deg,#FF8A5B,#E2492F)}.semaforo .el{background:linear-gradient(160deg,#5BB8FF,#2563EB)}
+.semaforo .e{display:block;font-size:clamp(44px,8vw,70px)}
+.velo{height:12px;border-radius:9px;background:rgba(255,255,255,.15);max-width:620px;margin:10px auto 0;overflow:hidden}
+.velo i{display:block;height:100%;background:var(--sol);width:100%}
+/* fábrica */
+.fabrica{position:relative;background:#2A3047;border:5px solid #000;border-radius:24px;padding:14px;box-shadow:var(--sombra);overflow:hidden}
+.cinta{position:relative;height:120px;border-radius:14px;background:repeating-linear-gradient(90deg,#3B4262 0 26px,#2E3452 26px 52px);border:4px solid #000;overflow:hidden;animation:cinta 1.2s linear infinite;background-size:52px 100%}
+@keyframes cinta{to{background-position:52px 0}}
+.ticket{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--blanco);color:var(--tinta);border:4px solid #000;border-radius:12px;padding:8px 18px;font-family:'Fredoka';font-size:clamp(20px,3.4vw,30px);white-space:nowrap;box-shadow:4px 4px 0 #000}
+.ticket.entra{animation:ticketIn .7s cubic-bezier(.3,1.4,.5,1)}
+.ticket.sale{animation:ticketOut .7s ease-in forwards}
+@keyframes ticketIn{from{transform:translateX(-160%)}}
+@keyframes ticketOut{to{transform:translateX(160%) rotate(8deg)}}
+.prensa{font-size:40px;position:absolute;top:-6px;left:50%;transform:translateX(-50%);transition:transform .2s}
+.prensa.golpe{animation:golpe .45s}
+@keyframes golpe{50%{transform:translate(-50%,46px)}}
+.monta{display:flex;justify-content:center;align-items:center;gap:6px;min-height:70px;margin:12px 0}
+.monta span{font-family:'Fredoka';font-size:clamp(28px,5vw,44px);border:4px dashed #8C93B4;border-radius:14px;padding:2px 16px;min-width:80px;text-align:center;background:#1C2135}
+.monta span.lleno{border-style:solid;border-color:#000;background:var(--blanco);color:var(--tinta);animation:pop .3s}
+.piezas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.pieza{font-family:'Fredoka';font-size:clamp(18px,2.8vw,24px);padding:6px 14px;border-radius:12px;border:4px solid #000;background:var(--blanco);color:var(--tinta);box-shadow:3px 3px 0 #000}
+.pieza.raiz{background:#FFE7A3}.pieza.fin{background:#BDF4FF}
+.etq{font-family:'Space Mono';font-size:.85rem;color:#C9CFE0;text-align:center;margin-top:10px}
+/* caza la trampa */
+.racha{display:flex;justify-content:center;align-items:center;gap:10px;font-family:'Fredoka';font-size:clamp(22px,3.4vw,32px);margin-bottom:8px}
+.racha .fuego{font-size:clamp(34px,6vw,56px);transition:transform .3s}
+.burbujas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.burbujas{grid-template-columns:1fr}}
+.burbuja{position:relative;background:var(--blanco);color:var(--tinta);border:5px solid #000;border-radius:30px;padding:16px 18px;font-family:'Fredoka';font-size:clamp(19px,2.8vw,25px);box-shadow:var(--sombra);text-align:left;animation:flotaB 3s ease-in-out infinite}
+.burbuja:nth-child(2){animation-delay:-.8s}.burbuja:nth-child(3){animation-delay:-1.6s}.burbuja:nth-child(4){animation-delay:-2.3s}
+@keyframes flotaB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.burbuja.cazada{background:#FFD0D0;animation:explota .5s forwards}
+@keyframes explota{50%{transform:scale(1.12)}100%{transform:scale(1)}}
+.burbuja.mal{animation:fallo .4s}
+@keyframes fallo{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.burbuja .bien{display:block;color:#15803D;font-size:.9em;margin-top:4px}
+/* pesca */
+.acuario{position:relative;height:330px;border:6px solid #000;border-radius:26px;overflow:hidden;box-shadow:var(--sombra);background:linear-gradient(#5EC8F2,#1E6FB8 60%,#123E79)}
+.acuario::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:repeating-radial-gradient(circle at 20% 120%,#E8C77A 0 20px,#D9B25E 20px 40px)}
+.burbujita{position:absolute;bottom:-20px;width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:subeB 5s linear infinite}
+@keyframes subeB{to{transform:translateY(-360px)}}
+.pez{position:absolute;left:0;display:flex;align-items:center;gap:4px;font-family:'Fredoka';font-size:clamp(18px,2.8vw,24px);background:var(--blanco);color:var(--tinta);border:4px solid #000;border-radius:999px 30px 30px 999px;padding:4px 14px 4px 8px;box-shadow:3px 3px 0 #000;white-space:nowrap;z-index:2}
+.pez .p{font-size:1.4em}
+.pez.pescado{animation:pescado .7s forwards}
+@keyframes pescado{to{transform:translateY(-360px) rotate(-30deg);opacity:0}}
+.cebo{display:flex;justify-content:center;gap:12px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.cebo .q{font-family:'Fredoka';font-size:clamp(22px,3.6vw,34px);background:var(--blanco);color:var(--tinta);border:5px solid #000;border-radius:18px;padding:6px 18px;box-shadow:5px 5px 0 #000}
+/* audio de Boli */
+.radio{display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap}
+.onda{display:flex;gap:5px;align-items:center;height:60px}
+.onda i{width:9px;border-radius:5px;background:var(--cian);height:20%;animation:onda .8s ease-in-out infinite}
+.onda.parada i{animation:none}
+@keyframes onda{50%{height:100%}}
+.elige{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.elige button{background:var(--blanco);color:var(--tinta);border:5px solid #000;border-radius:22px;padding:10px 6px;box-shadow:5px 5px 0 #000;font-family:'Fredoka';font-size:clamp(15px,2.2vw,20px)}
+.elige .e{display:block;font-size:clamp(46px,9vw,80px);line-height:1.1}
+.elige button.bien{background:#C9F7D8}.elige button.malo{background:#FFD0D0;animation:fallo .4s}
+.transcripcion{background:#FFF7D6;color:var(--tinta);border-radius:14px;padding:8px 12px;margin-top:10px;font-size:1.05rem;display:none}
+/* cómic desordenado */
+.tira{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:#000;border:6px solid #000;border-radius:10px;box-shadow:var(--sombra)}
+@media (max-width:700px){.tira{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hueco-v{aspect-ratio:3/2.4;border:4px dashed #6B7280;border-radius:6px;background:#1C2135;display:grid;place-items:center;font-family:'Fredoka';font-size:2rem;color:#6B7280}
+.cartas-v{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media (max-width:700px){.cartas-v{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.carta-v{background:var(--blanco);color:var(--tinta);border:4px solid #000;border-radius:14px;padding:6px;box-shadow:4px 4px 0 #000;font-family:'Fredoka';font-size:clamp(14px,1.9vw,18px);line-height:1.2}
+.carta-v .e{display:block;font-size:clamp(34px,5.5vw,52px);text-align:center}
+.carta-v.usada{opacity:.25;pointer-events:none}
+.puesta{background:var(--blanco);color:var(--tinta);border-radius:6px;padding:6px;font-family:'Fredoka';font-size:clamp(13px,1.8vw,17px);line-height:1.2;animation:pop .3s}
+.puesta .e{display:block;font-size:clamp(30px,5vw,46px);text-align:center}
+.puesta.mal{background:#FFD0D0}.puesta.ok{background:#C9F7D8}
+/* torre */
+.torre-zona{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;align-items:end}
+@media (max-width:760px){.torre-zona{grid-template-columns:1fr}}
+.torre{position:relative;height:380px;border:5px solid #000;border-radius:24px;background:linear-gradient(#273055,#151A2E);box-shadow:var(--sombra);display:flex;flex-direction:column-reverse;align-items:center;padding:10px 10px 0;overflow:hidden}
+.torre.tiembla{animation:tiembla .5s}
+@keyframes tiembla{20%{transform:rotate(-2deg)}40%{transform:rotate(2deg)}60%{transform:rotate(-1.5deg)}80%{transform:rotate(1deg)}}
+.bloque{width:min(90%,260px);height:26px;margin-top:2px;border:3px solid #000;border-radius:8px;font-family:'Fredoka';font-size:1.05rem;color:#fff;text-align:center;line-height:20px;text-shadow:1px 1px 0 #000;animation:cae .55s cubic-bezier(.4,1.6,.6,1)}
+@keyframes cae{from{transform:translateY(-380px)}}
+.suelo-t{width:100%;height:14px;background:#7ED957;border-top:3px solid #000;flex:none}
+/* ruleta loca */
+.rodillos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.rodillos{grid-template-columns:1fr}}
+.rodillo{background:var(--blanco);color:var(--tinta);border:5px solid #000;border-radius:20px;box-shadow:5px 5px 0 #000;padding:10px;text-align:center;min-height:130px;display:flex;flex-direction:column;justify-content:center}
+.rodillo .lbl{font-family:'Space Mono';font-size:.8rem;color:#6B7280}
+.rodillo .v{font-family:'Fredoka';font-size:clamp(20px,3vw,28px);line-height:1.15}
+.rodillo .e{font-size:clamp(34px,6vw,50px);line-height:1.1}
+.rodillo.gira .v,.rodillo.gira .e{filter:blur(1.5px)}
+/* tarjetas de turno */
+.carta-t{max-width:600px;margin:0 auto;border:6px solid #000;border-radius:26px;box-shadow:var(--sombra);padding:16px;text-align:center;color:#fff;animation:pop .4s}
+.carta-t.yo{background:linear-gradient(160deg,#FF8A5B,#E2492F)}.carta-t.pr{background:linear-gradient(160deg,#5BB8FF,#2563EB)}
+.carta-t .quien{font-family:'Fredoka';font-size:1.3rem;margin-bottom:6px}
+.carta-t .frase{color:#fff;text-shadow:2px 2px 0 #000}
+.ayuda{background:rgba(0,0,0,.25);border-radius:12px;padding:6px 10px;margin-top:8px;font-size:1.05rem}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+@media (max-width:640px){.tres{grid-template-columns:1fr}}
+.tres button{background:var(--blanco);color:var(--tinta);border:5px solid #000;border-radius:20px;padding:12px;box-shadow:5px 5px 0 #000;font-family:'Fredoka';font-size:clamp(20px,3vw,28px)}
+.tres button.marcada{background:var(--sol)}
+/* mi anécdota */
+.mi-comic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:#000;border:6px solid #000;border-radius:10px;box-shadow:var(--sombra)}
+@media (max-width:700px){.mi-comic{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mi-v{position:relative;aspect-ratio:3/3.2;background:var(--blanco);border-radius:6px;color:var(--tinta);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;text-align:center}
+.mi-v.activa{outline:5px solid var(--sol);outline-offset:-5px}
+.mi-v .n{position:absolute;top:4px;left:8px;font-family:'Space Mono';font-size:.8rem;color:#6B7280}
+.mi-v .e{font-size:clamp(36px,7vw,64px);line-height:1.1;min-height:1.1em}
+.pegatinas{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.pegatinas button{font-size:clamp(26px,4vw,34px);background:var(--blanco);border:3px solid #000;border-radius:12px;padding:2px 8px;box-shadow:2px 2px 0 #000}
+.verbos-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.verbos-b button{font-family:'Fredoka';font-size:clamp(18px,2.6vw,24px);color:#fff;border:4px solid #000;border-radius:14px;padding:6px 14px;box-shadow:3px 3px 0 #000;text-shadow:1px 1px 0 #000}
+.verbos-b button.usado{opacity:.3;pointer-events:none}.verbos-b button.on{outline:4px solid var(--sol);outline-offset:2px}
+/* certificado y plan */
+.cert{background:var(--blanco);color:var(--tinta);border:10px double #000;outline:6px solid var(--sol);outline-offset:-22px;border-radius:24px;padding:34px 24px;text-align:center;display:flex;flex-direction:column;gap:12px;box-shadow:var(--sombra)}
+.cert h2{font-family:'Fredoka';font-size:clamp(28px,5vw,46px);color:#7C2D12}
+.cert .nom{font-family:'Fredoka';font-size:clamp(36px,7vw,64px);color:var(--ir)}
+.cert .t{font-family:'Space Mono';font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;color:#6B7280}
+.cert .lista{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cert .lista span{border:3px solid #000;border-radius:12px;padding:4px 10px;font-weight:800}
+.deber{background:#FFF3B0;border:4px solid #000;border-radius:18px;padding:12px;text-align:left;line-height:1.5}
+.plan{background:var(--blanco);color:var(--tinta);border:5px solid #000;border-radius:24px;padding:20px;line-height:1.55;box-shadow:var(--sombra)}
+.plan h3{font-family:'Fredoka';margin:14px 0 4px;color:#7C2D12}
+.plan table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+.plan td,.plan th{border-bottom:1px solid #ddd;padding:5px;text-align:left;vertical-align:top}
+.elogio{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);font-family:'Fredoka';font-size:clamp(50px,11vw,110px);z-index:99;pointer-events:none;-webkit-text-stroke:3px #000;paint-order:stroke;animation:elogio 1.4s forwards}
+@keyframes elogio{0%{transform:translate(-50%,-50%) scale(.3) rotate(-10deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15) rotate(3deg);opacity:1}75%{opacity:1}100%{transform:translate(-50%,-80%);opacity:0}}
+.confeti{position:fixed;font-size:30px;z-index:98;pointer-events:none}
+@media print{body{background:#fff}body::before,.top,.noimp,.profe{display:none!important}.cert{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="marca">✏️ Cuento lo que pasó · 3</div>
+  <div class="chip-est" id="chip">⭐ <span id="est">0</span> / <span id="est-tot">12</span></div>
+  <button class="hbtn" id="b-son" aria-pressed="true" title="Sonido">🔊</button>
+  <button class="hbtn" id="b-en" aria-pressed="false">English</button>
+  <button class="hbtn" id="b-profe" aria-pressed="false">Modo profe</button>
+</header>
+
+<section class="pant on" id="p-inicio">
+  <div class="inicio">
+    <div class="boli-grande" id="boli-inicio"></div>
+    <div>
+      <h1 class="titulo" id="titulo">Un día me pasó algo</h1>
+      <div class="subt">El cómic de Boli · fui, hice, tuve, estuve, dije</div>
+      <div class="bocadillo pop">¡Hola! Soy Boli, un lápiz que dibuja cómics. Yo dibujo historias de verdad… ¡y hoy dibujamos la tuya!<span class="en">Hi! I'm Boli, a pencil that draws comics. I draw true stories… and today we draw yours!</span></div>
+      <p style="font-family:'Fredoka';font-size:1.3rem;margin:18px 0 8px">¿Cómo te llamas?</p>
+      <input class="nombre-in" id="nombre" placeholder="Tu nombre" aria-label="Nombre del alumno">
+      <div class="fila"><button class="big" id="b-vamos">¡Empezamos! ✏️</button></div>
+    </div>
+  </div>
+  <div class="profe"><b>Inicio (3 min): el deber de El Álbum de Ulo.</b> Escucha su audio de 30 segundos o que lea dos frases de «Antes…» y dos de «Ahora…». No corrijas: escucha si mezcla los tiempos.<span class="guion">"Antes eras pequeño… ¡vale! Hoy no hablamos de antes: hoy hablamos de UN día. Un día que te pasó algo."</span>Pregunta rápida para enganchar: <q>¿Te pasó algo raro o divertido alguna vez?</q> Lo que cuente (aunque sea en inglés) es la historia que dibujará en la actividad 12.<b>Clase de 75 min, 12 juegos.</b> Si tienes 50, haz 1, 2, 3, 4, 6, 9, 10 y 12 (mira el Plan de clase).</div>
+</section>
+
+<section class="pant" id="p-menu">
+  <div class="charla"><div class="cara" id="cara-menu"></div><div class="bocadillo" id="bm"></div></div>
+  <div class="leyenda" id="leyenda"></div>
+  <div class="menu" id="menu"></div>
+  <div class="profe"><b>Orden recomendado:</b> 1 → 12. Primero ver las formas (1-3), luego cazarlas (4-6), contar (7-9) y hablar de verdad (10-12).<b>Salida de la clase:</b> la 12, su anécdota en cuatro viñetas con cuatro verbos irregulares distintos.</div>
+</section>
+
+<section class="pant" id="p-act"></section>
+
+<section class="pant" id="p-cert">
+  <div class="actbar noimp"><button class="volver" onclick="ir('menu')">← Menú</button><h2>Certificado</h2></div>
+  <div class="cert" id="cert-caja"></div>
+  <div class="profe">El certificado enseña el cómic de la actividad 12. Lee con él el deber: la tarea en PDF tiene la chuleta de los cinco verbos.<div style="margin-top:8px"><button class="hbtn" id="c-forzar">Abrir el certificado sin todas las ⭐</button></div></div>
+</section>
+
+<section class="pant" id="p-plan">
+  <div class="actbar"><button class="volver" onclick="ir('menu')">← Menú</button><h2>Plan de clase</h2></div>
+  <div class="plan" id="plan-caja"></div>
+</section>
+</div>
+<script>
+(function(){
+"use strict";
+
+/* ════════ AYUDAS ════════ */
+const $ = (s, c) => (c || document).querySelector(s);
+const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
+const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const azar = a => a[Math.floor(Math.random() * a.length)];
+const baraja = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ════════ ESTADO (solo en memoria) ════════ */
+const S = { nombre: '', est: 0, hechas: {}, sonido: true, forzado: false };
+const G = {};
+
+/* ════════ SONIDO Y VOZ ════════ */
+let AC = null;
+function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (AC.state === 'suspended') AC.resume(); return AC; }
+function tono(f1, f2, dur, tipo, vol, t0) {
+  if (!S.sonido) return; const a = ac(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + (t0 || 0);
+  o.type = tipo || 'sine'; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2 || f1, t + dur);
+  g.gain.setValueAtTime(vol || .18, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + .02);
+}
+const sOk = () => { tono(523, 523, .12, 'triangle', .2); tono(659, 659, .12, 'triangle', .2, .1); tono(784, 1046, .25, 'triangle', .2, .2); };
+const sMal = () => tono(200, 120, .3, 'sawtooth', .1);
+const sPop = () => tono(900, 300, .12, 'square', .08);
+const sLapiz = () => { for (let i = 0; i < 6; i++) tono(1800 + Math.random() * 900, 900, .05, 'sawtooth', .025, i * .09); };
+const sEstrella = () => [523, 659, 784, 1046, 1318].forEach((f, i) => tono(f, f, .18, 'triangle', .18, i * .09));
+let VOZ = null;
+function cargaVoces() { if (!window.speechSynthesis) return; const vs = speechSynthesis.getVoices(); VOZ = vs.find(v => /^es[-_]ES/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null; }
+if (window.speechSynthesis) { cargaVoces(); speechSynthesis.onvoiceschanged = cargaVoces; }
+const sinMarcas = t => String(t).replace(/<[^>]+>/g, ' ').replace(/[{}]/g, '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
+function habla(t, rate) {
+  if (!window.speechSynthesis || !S.sonido) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(sinMarcas(t)); u.lang = 'es-ES'; if (VOZ) u.voice = VOZ; u.pitch = 1.15; u.rate = rate || .9; speechSynthesis.speak(u); } catch (e) {}
+}
+
+/* ════════ EFECTOS ════════ */
+const PAL = ['#FF5A5F', '#FFB020', '#FFD23F', '#2BC48A', '#3EE0E8', '#3EA0FF', '#C56BFF', '#FF6FB5'];
+const ELOGIOS = ['¡Genial!', '¡Bravo!', '¡Crack!', '¡Súper!', '¡Toma ya!', '¡Exacto!', '¡Brutal!'];
+function elogio(t) {
+  const d = document.createElement('div'); d.className = 'elogio';
+  d.innerHTML = Array.from(t || azar(ELOGIOS)).map((l, i) => '<span style="color:' + PAL[i % PAL.length] + '">' + (l === ' ' ? '&nbsp;' : l) + '</span>').join('');
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1450);
+}
+function confeti(n, em) {
+  if (REDUCE) return; em = em || ['⭐', '✏️', '💥', '📖', '✨', '🖍️'];
+  for (let i = 0; i < (n || 18); i++) {
+    const s = document.createElement('span'); s.className = 'confeti'; s.textContent = azar(em); s.style.left = (Math.random() * 100) + 'vw'; s.style.top = '-50px'; document.body.appendChild(s);
+    s.animate([{ transform: 'translateY(0) rotate(0)' }, { transform: 'translateY(' + (innerHeight + 100) + 'px) rotate(' + (Math.random() * 720 - 360) + 'deg)' }], { duration: 1600 + Math.random() * 1200, easing: 'cubic-bezier(.3,.6,.6,1)', delay: Math.random() * 300 }).onfinish = () => s.remove();
+  }
+}
+
+/* ════════ BOLI, EL LÁPIZ ════════ */
+function boliSVG() {
+  const K = 'stroke="#0B0E18" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+  return '<svg class="boli" viewBox="0 0 120 210" role="img" aria-label="Boli, el lápiz"><g class="cuerpo">' +
+    '<path class="brazo" d="M30 112 L10 130" ' + K + ' fill="none"/><circle cx="9" cy="131" r="5" fill="#FFD23F" ' + K + '/>' +
+    '<g class="brazo" style="animation-delay:-.7s"><path d="M90 108 L110 90" ' + K + ' fill="none"/><circle cx="111" cy="88" r="5" fill="#FFD23F" ' + K + '/></g>' +
+    '<rect x="32" y="8" width="56" height="34" rx="12" fill="#FF8FB1" ' + K + '/>' +
+    '<rect x="30" y="40" width="60" height="18" fill="#C0C7D6" ' + K + '/><path d="M30 46 H90 M30 52 H90" stroke="#8C93B4" stroke-width="2"/>' +
+    '<rect x="30" y="56" width="60" height="96" fill="#FFD23F" ' + K + '/><rect x="52" y="58" width="16" height="92" fill="#FFB020"/>' +
+    '<path d="M30 150 L60 198 L90 150 Z" fill="#F6C89F" ' + K + '/><path d="M51 184 L60 199 L69 184 Z" fill="#2A2A3E" ' + K + '/>' +
+    '<g class="ojos"><ellipse cx="47" cy="92" rx="8" ry="10" fill="#fff" ' + K + '/><ellipse cx="73" cy="92" rx="8" ry="10" fill="#fff" ' + K + '/>' +
+    '<circle cx="49" cy="94" r="4" fill="#0B0E18"/><circle cx="75" cy="94" r="4" fill="#0B0E18"/><circle cx="50.5" cy="92" r="1.4" fill="#fff"/><circle cx="76.5" cy="92" r="1.4" fill="#fff"/></g>' +
+    '<circle cx="40" cy="110" r="5" fill="#FF8FB1" opacity=".8"/><circle cx="80" cy="110" r="5" fill="#FF8FB1" opacity=".8"/>' +
+    '<path d="M50 112 Q60 122 70 112" ' + K + ' fill="none"/></g></svg>';
+}
+function boliDibuja(ms) { $$('.charla .boli').forEach(b => { b.classList.add('dibuja'); setTimeout(() => b.classList.remove('dibuja'), ms || 900); }); sLapiz(); }
+
+/* ════════ LOS CINCO VERBOS ════════ */
+const V = {
+  ir:    { yo: 'fui',    el: 'fue',    c: '#FF5A5F', e: '🚶', en: 'to go',   raiz: 'fu-' },
+  hacer: { yo: 'hice',   el: 'hizo',   c: '#FFB020', e: '🛠️', en: 'to do / make', raiz: 'hic- / hiz-' },
+  tener: { yo: 'tuve',   el: 'tuvo',   c: '#3EA0FF', e: '🎒', en: 'to have', raiz: 'tuv-' },
+  estar: { yo: 'estuve', el: 'estuvo', c: '#2BC48A', e: '📍', en: 'to be (somewhere)', raiz: 'estuv-' },
+  decir: { yo: 'dije',   el: 'dijo',   c: '#C56BFF', e: '💬', en: 'to say',  raiz: 'dij-' }
+};
+const VK = Object.keys(V);
+const REG = { jugar: { yo: 'jugué', el: 'jugó', c: '#6B7280' }, comer: { yo: 'comí', el: 'comió', c: '#6B7280' }, salir: { yo: 'salí', el: 'salió', c: '#6B7280' }, bailar: { yo: 'bailé', el: 'bailó', c: '#6B7280' } };
+const verboDe = f => { for (const k of VK) if (V[k].yo === f || V[k].el === f) return k; return null; };
+const colorDe = f => { const k = verboDe(f); return k ? V[k].c : '#6B7280'; };
+/* pinta la forma: raíz de color + terminación en blanco */
+const vb = f => '<span class="vb" style="background:' + colorDe(f) + '">' + f.slice(0, -1) + '<span class="tr">' + f.slice(-1) + '</span></span>';
+/* {fui} dentro de una frase → forma pintada */
+const marca = t => esc(t).replace(/\{([^}]+)\}/g, (m, f) => vb(f));
+const limpio = t => t.replace(/[{}]/g, '');
+
+/* las diez viñetas de la clase */
+const VINETAS = [
+  { v: 'ir', p: 'yo', t: 'El sábado {fui} a la playa.', e: ['🏖️', '🧒'], ono: '¡SPLASH!', cap: 'EL SÁBADO…', c: '#BDEBFF', en: 'On Saturday I went to the beach.' },
+  { v: 'ir', p: 'el', t: 'Mi hermana {fue} al cine.', e: ['🎬', '🍿'], ono: '¡CHAN!', cap: 'EL DOMINGO…', c: '#FFD6D6', en: 'My sister went to the cinema.' },
+  { v: 'hacer', p: 'yo', t: '{Hice} un pastel enorme.', e: ['🎂', '👩‍🍳'], ono: '¡ÑAM!', cap: 'AYER…', c: '#FFF0C2', en: 'I made a huge cake.' },
+  { v: 'hacer', p: 'el', t: 'Mi padre {hizo} una pizza.', e: ['🍕', '👨'], ono: '¡MMM!', cap: 'ANOCHE…', c: '#FFE2C2', en: 'My dad made a pizza.' },
+  { v: 'tener', p: 'yo', t: '{Tuve} mucho miedo.', e: ['😱', '👻'], ono: '¡BUU!', cap: 'ESA NOCHE…', c: '#D9DEFF', en: 'I was really scared.' },
+  { v: 'tener', p: 'el', t: 'Mi amigo {tuvo} una idea genial.', e: ['💡', '🧒'], ono: '¡TIN!', cap: 'EN EL RECREO…', c: '#D6EEFF', en: 'My friend had a great idea.' },
+  { v: 'estar', p: 'yo', t: '{Estuve} en casa de mi abuela.', e: ['👵', '🏠'], ono: '¡HOLA!', cap: 'EL LUNES…', c: '#D2F7E6', en: 'I was at my grandma\'s house.' },
+  { v: 'estar', p: 'el', t: 'Mi perro {estuvo} enfermo.', e: ['🐶', '🤒'], ono: '¡AUU!', cap: 'LA SEMANA PASADA…', c: '#E3F9D9', en: 'My dog was ill.' },
+  { v: 'decir', p: 'yo', t: '{Dije}: «¡Socorro!»', e: ['🙀'], globo: '¡Socorro!', cap: 'DE REPENTE…', c: '#F1DEFF', en: 'I said: "Help!"' },
+  { v: 'decir', p: 'el', t: 'La profe {dijo}: «¡Silencio!»', e: ['👩‍🏫'], globo: '¡Silencio!', cap: 'EN CLASE…', c: '#FFE1F2', en: 'The teacher said: "Quiet!"' }
+];
+function vineta(x, o) {
+  o = o || {};
+  return '<div class="vineta' + (o.estatica ? ' estatica' : '') + (o.mini ? ' mini' : '') + '" style="--c:' + (x.c || '#FFF0C2') + '"><svg class="marco" viewBox="0 0 300 200" preserveAspectRatio="none"><rect x="4.5" y="4.5" width="291" height="191" rx="6"/></svg>' +
+    (x.cap ? '<div class="cap">' + esc(x.cap) + '</div>' : '') +
+    '<div class="escena-v">' + (x.e || []).map((e, i) => '<span class="em e' + (i + 1) + '">' + e + '</span>').join('') + '</div>' +
+    (x.ono ? '<div class="ono">' + esc(x.ono) + '</div>' : '') + (x.globo ? '<div class="globo">' + esc(x.globo) + '</div>' : '') +
+    (o.sinPie ? '' : '<div class="pie">' + marca(x.t) + '</div>') + '</div>';
+}
+
+/* ════════ NAVEGACIÓN ════════ */
+let SALIR = null, TIMERS = [], ACT = null;
+const N = () => ACTS.length;
+function paraTodo() { TIMERS.forEach(t => { clearTimeout(t); clearInterval(t); }); TIMERS = []; if (SALIR) { try { SALIR(); } catch (e) {} SALIR = null; } }
+function ir(id) {
+  paraTodo(); try { speechSynthesis.cancel(); } catch (e) {}
+  $$('.pant').forEach(s => s.classList.remove('on')); $('#p-' + id).classList.add('on'); scrollTo({ top: 0, behavior: REDUCE ? 'auto' : 'smooth' });
+  if (id === 'menu') pintaMenu(); if (id === 'cert') pintaCert(); if (id === 'plan') $('#plan-caja').innerHTML = planHTML();
+}
+function abrir(id) {
+  const a = ACTS.find(x => x.id === id); if (!a) return; ir('act'); const s = $('#p-act');
+  s.innerHTML = '<div class="actbar"><button class="volver" onclick="ir(\'menu\')">← Menú</button><h2>' + (ACTS.indexOf(a) + 1) + ' · ' + a.t + '</h2><div class="prog"><span class="cuenta">0 / ' + a.n + '</span><span class="pista"><i></i></span></div></div>' +
+    '<div class="charla"><div class="cara">' + boliSVG() + '</div><div class="bocadillo" id="bo">' + a.bo + '<span class="en">' + a.boEn + '</span></div></div>' +
+    (a.orden ? '<div class="orden">' + a.orden + '</div>' : '') + '<div id="zona"></div><div class="nota-en">' + (a.en || '') + '</div><div class="profe">' + a.nota + '</div>';
+  ACT = a; a.init($('#zona'));
+}
+window.ir = ir; window.abrir = abrir;
+function prog(n) { const s = $('#p-act'); s.querySelector('.cuenta').textContent = n + ' / ' + ACT.n; s.querySelector('.pista i').style.width = Math.min(100, n / ACT.n * 100) + '%'; }
+function cerrar(msg) {
+  const id = ACT.id; sEstrella(); confeti(28); elogio('¡Estrella!');
+  if (!S.hechas[id]) { S.hechas[id] = true; S.est++; $('#est').textContent = S.est; const ch = $('#chip'); ch.classList.remove('salta'); void ch.offsetWidth; ch.classList.add('salta'); }
+  if (msg) { const d = document.createElement('div'); d.className = 'msg'; d.style.fontSize = 'clamp(26px,4vw,40px)'; d.textContent = '⭐ ' + msg; $('#zona').appendChild(d); }
+  TIMERS.push(setTimeout(() => { if ($('#p-act').classList.contains('on')) ir('menu'); }, 2400));
+}
+function bo(es, en, voz) { const b = $('#bo'); if (!b) return; b.innerHTML = es + '<span class="en">' + (en || '') + '</span>'; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); if (voz !== false) habla(es); }
+const COLS_T = ['#FFB4A2', '#9AD8FF', '#FFD166', '#C7A8FF', '#7CE3B1', '#FF9BB0', '#FFA46B', '#68E0D8', '#F0F07A', '#B5F0C8', '#FFC9E8', '#BFD4FF'];
+function pintaMenu() {
+  const m = $('#menu'); m.innerHTML = '';
+  ACTS.forEach((a, i) => {
+    const b = document.createElement('button'); b.className = 'tarjeta' + (S.hechas[a.id] ? ' hecha' : ''); b.style.background = COLS_T[i % COLS_T.length]; b.style.animationDelay = (i * .04) + 's';
+    b.innerHTML = '<span class="min">' + a.min + ' min</span><span class="e" style="animation-delay:' + (i * .2) + 's">' + a.e + '</span><b>' + (i + 1) + '. ' + a.t + '</b><span class="d">' + a.d + '</span>';
+    b.onclick = () => { sPop(); abrir(a.id); }; m.appendChild(b);
+  });
+  const ab = S.est >= N() || S.forzado;
+  const c = document.createElement('button'); c.className = 'tarjeta especial' + (ab ? '' : ' candado');
+  c.innerHTML = '<span class="e">' + (ab ? '🏆' : '🔒') + '</span><b>Certificado</b><span class="d">' + (ab ? '¡Ya puedes abrirlo!' : 'Se abre con ' + N() + ' ⭐') + '</span>';
+  c.onclick = () => { if (S.est >= N() || S.forzado) ir('cert'); else { sMal(); habla('Te faltan ' + (N() - S.est) + ' estrellas'); } }; m.appendChild(c);
+  const p = document.createElement('button'); p.className = 'tarjeta especial'; p.innerHTML = '<span class="e">🗂️</span><b>Plan de clase</b><span class="d">Para el profe</span>'; p.onclick = () => ir('plan'); m.appendChild(p);
+  const n = S.est;
+  $('#bm').innerHTML = (n === 0 ? '¡Mi cuaderno está vacío! Elige un juego y lo llenamos de historias. ✏️' : n < N() ? '¡Llevas ' + n + ' estrella' + (n > 1 ? 's' : '') + '! ¿Seguimos?' : '¡Todas! Abre tu certificado 🏆') +
+    '<span class="en">' + (n === 0 ? 'My notebook is empty! Pick a game.' : n < N() ? 'Shall we go on?' : 'Open your certificate!') + '</span>';
+}
+
+/* ════════════════════════════════════════════════════════════════
+   LAS 12 ACTIVIDADES
+   ════════════════════════════════════════════════════════════════ */
+const P_TXT = { yo: '🙋 yo', el: '👉 él / ella' };
+const SI = 'style="background:var(--ok);color:#fff"';
+
+const ACTS = [
+/* ─── 1 · BOLI DIBUJA ─── */
+{ id: 'dibuja', e: '✏️', t: 'Boli dibuja', d: 'Toca, mira y repite', min: 8, n: 10,
+  bo: '¡Toca un verbo y yo dibujo la viñeta!', boEn: 'Tap a verb and I\'ll draw the comic panel!', orden: 'Toca y repite',
+  en: 'Tap each verb. Boli draws a comic panel. Repeat the sentence out loud.',
+  nota: '<b>Objetivo:</b> ver y oír las diez formas antes de explicar nada. Cada verbo tiene su color (ir rojo, hacer naranja, tener azul, estar verde, decir morado) y <b>la última letra sale en blanco</b>: es la pista de quién lo hace.<span class="guion">"Mira: fui… fue. ¿Quién fue al cine? ¡Su hermana! Repite: mi hermana fue al cine."</span>Al terminar sale la regla. Pregunta: <q>¿Ves alguna tilde?</q> (¡ninguna! En los regulares sí: comí, jugó).<b>Criterio:</b> que repita las diez; desde la sexta, que la lea él antes de que hable Boli.',
+  init(z) {
+    const vistos = new Set();
+    z.innerHTML = '<div class="comic-grande" id="dg">' + vineta({ t: '¿Qué dibujo?', e: ['✏️'], c: '#FFF7D6', cap: 'BOLI DIBUJA…' }, { estatica: true }) + '</div><div class="nota-en" id="de" style="display:none"></div>' +
+      '<div class="miniaturas" id="dm"></div><div id="dr"></div>';
+    $('#dm').innerHTML = VINETAS.map((x, i) => { const f = V[x.v][x.p]; return '<button class="mini-b" data-i="' + i + '" style="background:' + V[x.v].c + '"><span class="e">' + x.e[0] + '</span>' + f + '</button>'; }).join('');
+    $$('#dm .mini-b').forEach(b => b.onclick = () => {
+      const x = VINETAS[+b.dataset.i]; $('#dg').innerHTML = vineta(x); boliDibuja(1100); b.classList.add('visto');
+      TIMERS.push(setTimeout(() => habla(limpio(x.t)), 600));
+      if (document.body.classList.contains('en-on')) { $('#de').style.display = 'block'; $('#de').textContent = x.en; }
+      vistos.add(b.dataset.i); prog(vistos.size);
+      if (vistos.size === 10 && !$('#dr').innerHTML) TIMERS.push(setTimeout(() => {
+        $('#dr').innerHTML = '<div class="regla">' + VK.map((k, i) => '<div style="background:' + V[k].c + ';animation-delay:' + (i * .12) + 's">' + k + '<br>' + vb(V[k].yo) + ' ' + vb(V[k].el) + '<small>' + V[k].raiz + '</small></div>').join('') + '</div>' +
+          '<div class="panel" style="margin-top:12px;text-align:center"><div class="frase">🙋 yo → <b>-e</b> &nbsp; 👉 él / ella → <b>-o</b></div><div class="msg">¡Sin tilde! · ⚠️ ir es el raro: <b>fui / fue</b></div></div>';
+        habla('Yo: hice, tuve, estuve, dije. Él: hizo, tuvo, estuvo, dijo. ¡Sin tilde!'); TIMERS.push(setTimeout(() => cerrar('¡Diez viñetas!'), 6500));
+      }, 2600));
+    });
+  } },
+
+/* ─── 2 · ¿YO O ÉL? ─── */
+{ id: 'semaforo', e: '🚦', t: '¿Yo o él?', d: 'Dos botones, ¡rápido!', min: 5, n: 12,
+  bo: 'Mira la última letra. ¿Lo hice yo o lo hizo él?', boEn: 'Look at the last letter. Did I do it, or did he/she?', orden: '¿Yo o él?',
+  en: 'Who did it? Tap YO (me) or ÉL / ELLA (he / she). Look at the last letter!',
+  nota: '<b>Objetivo:</b> que la última letra le diga quién: <b>-e → yo</b>, <b>-o → él/ella</b>. Se cuelan cuatro regulares de La Cápsula (jugué, comió…): ahí la pista es la tilde (-é / -í yo, -ó / -ió él).<span class="guion">"¿Tuvo? ¿Yo o él? ¡Él! Dilo: él tuvo."</span>La barra amarilla se gasta: si llega a cero cuenta como fallo, pero sigue.<b>Criterio:</b> 10 de 12 o más, sigue. Si confunde fui / fue, vuelve a la viñeta de la playa (actividad 1).',
+  init(z) {
+    const forms = baraja(VK.flatMap(k => [[V[k].yo, 'yo'], [V[k].el, 'el']]).concat(baraja([['jugué', 'yo'], ['comió', 'el'], ['salí', 'yo'], ['bailó', 'el']]).slice(0, 2))).slice(0, 12);
+    let i = 0, ok = 0, bloq, raf;
+    z.innerHTML = '<div class="forma-grande" id="sf"></div><div class="velo"><i id="sv"></i></div><div class="semaforo"><button class="yo" data-p="yo"><span class="e">🙋</span>YO</button><button class="el" data-p="el"><span class="e">👉</span>ÉL / ELLA</button></div><div class="msg" id="sm"></div>';
+    const ronda = () => {
+      bloq = false; const f = forms[i][0]; $('#sf').innerHTML = vb(f); $('#sm').textContent = ''; habla(f);
+      const t0 = performance.now(), D = 6000;
+      const tick = now => { const k = Math.max(0, 1 - (now - t0) / D); const b = $('#sv'); if (!b) return; b.style.width = k * 100 + '%'; if (k <= 0) resp(null); else raf = requestAnimationFrame(tick); };
+      raf = requestAnimationFrame(tick);
+    };
+    const resp = p => {
+      if (bloq) return; bloq = true; cancelAnimationFrame(raf); const [f, q] = forms[i];
+      const quien = q === 'yo' ? 'Yo' : azar(['Él', 'Ella', 'Mi amigo', 'Mi madre']);
+      if (p === q) { ok++; sOk(); $('#sm').innerHTML = '✅ ' + quien + ' ' + vb(f); } else { sMal(); $('#sm').innerHTML = (p === null ? '⏰ ' : '🙈 ') + quien + ' ' + vb(f); }
+      habla(quien + ' ' + f); i++; prog(i);
+      if (i < forms.length) TIMERS.push(setTimeout(ronda, 1500)); else TIMERS.push(setTimeout(() => cerrar(ok + ' de 12'), 1500));
+    };
+    $$('.semaforo button').forEach(b => b.onclick = () => resp(b.dataset.p));
+    window._sem = () => forms[i] && forms[i][1];
+    SALIR = () => cancelAnimationFrame(raf);
+    ronda();
+  } },
+
+/* ─── 3 · LA FÁBRICA DE VERBOS ─── */
+{ id: 'fabrica', e: '🏭', t: 'La fábrica de verbos', d: 'Raíz + final = verbo', min: 7, n: 10,
+  bo: '¡Llega un pedido! Elige la raíz y el final.', boEn: 'An order is coming! Choose the stem and the ending.', orden: 'Raíz + final',
+  en: 'Build the verb: first the stem (yellow), then the ending (blue). Careful: irregular verbs have NO accent.',
+  nota: '<b>Objetivo:</b> que vea que el verbo irregular <b>cambia por dentro</b> (ten → tuv, dec → dij) y que el final es <b>-e / -o sin tilde</b>. Hay dos pedidos regulares (comer, jugar) para que compare: ahí sí hay tilde.<span class="guion">"Tener, yo… ¿la raíz es ten? ¡No! Es tuv. Tuv… más e: tuve."</span>Ojo con <b>hacer</b>: hic- para yo (hice) y hiz- para él (hizo), para que suene igual.<b>Criterio:</b> si falla dos veces el mismo, enséñale la tabla de la actividad 1 y que la copie en voz alta.',
+  init(z) {
+    const ORD = baraja([['ir', 'yo', 'fu', 'i'], ['ir', 'él', 'fu', 'e'], ['hacer', 'yo', 'hic', 'e'], ['hacer', 'ella', 'hiz', 'o'], ['tener', 'yo', 'tuv', 'e'], ['tener', 'él', 'tuv', 'o'],
+      ['estar', 'yo', 'estuv', 'e'], ['estar', 'ella', 'estuv', 'o'], ['decir', 'yo', 'dij', 'e'], ['decir', 'él', 'dij', 'o']]).slice(0, 8).concat([['comer', 'yo', 'com', 'í'], ['jugar', 'él', 'jug', 'ó']]);
+    const ord = baraja(ORD); let i = 0, raiz = null, fin = null, bloq;
+    const RA = ['fu', 'hic', 'hiz', 'hac', 'tuv', 'ten', 'estuv', 'est', 'dij', 'dec', 'com', 'jug'], FI = ['e', 'o', 'i', 'é', 'ó', 'í', 'ió'];
+    z.innerHTML = '<div class="fabrica"><div class="cinta" id="fc"><span class="prensa" id="fp">🔨</span><div class="ticket" id="ft"></div></div>' +
+      '<div class="monta"><span id="fr">?</span><b style="font-size:2rem">+</b><span id="ff">?</span><b style="font-size:2rem">=</b><span id="fx">?</span></div>' +
+      '<div class="etq">RAÍZ</div><div class="piezas" id="pr">' + RA.map(r => '<button class="pieza raiz" data-r="' + r + '">' + r + '-</button>').join('') + '</div>' +
+      '<div class="etq">FINAL</div><div class="piezas" id="pf">' + FI.map(f => '<button class="pieza fin" data-f="' + f + '">-' + f + '</button>').join('') + '</div></div><div class="msg" id="fm"></div>';
+    const carga = () => { bloq = false; raiz = fin = null; const o = ord[i]; const t = $('#ft'); t.className = 'ticket'; void t.offsetWidth; t.classList.add('entra'); t.innerHTML = '📦 ' + o[0] + ' · ' + (o[1] === 'yo' ? '🙋 yo' : '👉 ' + o[1]);
+      ['#fr', '#ff', '#fx'].forEach(s => { $(s).textContent = '?'; $(s).className = ''; }); $('#fm').textContent = ''; };
+    const prueba = () => {
+      if (!raiz || !fin || bloq) return; const o = ord[i]; const f = raiz + fin; $('#fx').textContent = f; $('#fx').className = 'lleno';
+      const p = $('#fp'); p.classList.remove('golpe'); void p.offsetWidth; p.classList.add('golpe'); tono(140, 80, .2, 'square', .15);
+      if (raiz === o[2] && fin === o[3]) {
+        bloq = true; sOk(); $('#fx').innerHTML = vb(f); $('#fm').innerHTML = '✅ ' + (o[1] === 'yo' ? 'Yo ' : o[1] === 'él' ? 'Él ' : 'Ella ') + vb(f) + (o[0] === 'comer' || o[0] === 'jugar' ? ' <small>(regular: con tilde)</small>' : ' <small>(¡sin tilde!)</small>'); habla(f);
+        TIMERS.push(setTimeout(() => $('#ft').classList.add('sale'), 700)); i++; prog(i);
+        if (i < ord.length) TIMERS.push(setTimeout(carga, 1700)); else TIMERS.push(setTimeout(() => cerrar('¡Pedidos listos!'), 1500));
+      } else {
+        sMal(); $('#fm').textContent = raiz !== o[2] ? '🤔 Esa raíz no es. ' + (o[0] === 'tener' ? '¿ten- o tuv-?' : o[0] === 'decir' ? '¿dec- o dij-?' : o[0] === 'hacer' ? '¿hac-, hic- o hiz-?' : '') : '🤔 El final no es. ' + (['comer', 'jugar'].includes(o[0]) ? 'Regular: ¡con tilde!' : 'Irregular: sin tilde.');
+        TIMERS.push(setTimeout(() => { raiz = fin = null; ['#fr', '#ff', '#fx'].forEach(s => { $(s).textContent = '?'; $(s).className = ''; }); }, 1100));
+      }
+    };
+    $$('#pr .pieza').forEach(b => b.onclick = () => { if (bloq) return; raiz = b.dataset.r; $('#fr').textContent = raiz; $('#fr').className = 'lleno'; sPop(); prueba(); });
+    $$('#pf .pieza').forEach(b => b.onclick = () => { if (bloq) return; fin = b.dataset.f; $('#ff').textContent = fin; $('#ff').className = 'lleno'; sPop(); prueba(); });
+    window._fab = () => ord[i] && [ord[i][2], ord[i][3]];
+    carga();
+  } },
+
+/* ─── 4 · CAZA LA TRAMPA ─── */
+{ id: 'trampa', e: '🪤', t: 'Caza la trampa', d: 'Una frase está mal: ¡pínchala!', min: 6, n: 10,
+  bo: 'Cuatro bocadillos. Uno tiene una trampa. ¡Pínchalo!', boEn: 'Four speech bubbles. One has a mistake. Pop it!', orden: '¿Cuál está mal?',
+  en: 'Pop the bubble with the mistake. Then say it correctly. Keep your streak going! 🔥',
+  nota: '<b>Objetivo:</b> reconocer los errores típicos: <b>hací, tení, estí, decí</b> (regularizar), <b>hizó, tuvó</b> (tilde), <b>yo fue / él fui</b> (persona). <b>Sistema extra de esta clase: la racha 🔥</b> (solo aquí): crece con cada acierto seguido y se apaga si pincha una buena.<span class="guion">"¿Cuál suena raro? ¡Píncha! Y ahora dila bien."</span><b>Criterio:</b> después de cada trampa, que diga la frase buena en voz alta. Racha de 6 o más: ya lo tiene.',
+  init(z) {
+    const MAL = baraja([['Ayer yo hací los deberes.', 'Ayer yo {hice} los deberes.'], ['Mi tía tuvó un gato.', 'Mi tía {tuvo} un gato.'], ['El lunes yo fue al médico.', 'El lunes yo {fui} al médico.'],
+      ['Mi hermano dició «¡Hola!».', 'Mi hermano {dijo} «¡Hola!».'], ['Yo estí en la piscina.', 'Yo {estuve} en la piscina.'], ['Mi madre hizó una tarta.', 'Mi madre {hizo} una tarta.'],
+      ['Anoche yo tení frío.', 'Anoche yo {tuve} frío.'], ['Mi amiga fui a la playa.', 'Mi amiga {fue} a la playa.'], ['Mi abuelo estuvó en Madrid.', 'Mi abuelo {estuvo} en Madrid.'],
+      ['Ayer yo decí la verdad.', 'Ayer yo {dije} la verdad.'], ['El profe hice un examen.', 'El profe {hizo} un examen.'], ['El sábado yo tuvo una idea.', 'El sábado yo {tuve} una idea.']]).slice(0, 10);
+    const BIEN = ['Ayer {fui} al parque.', 'Mi primo {hizo} un dibujo.', '{Tuve} un sueño raro.', 'Mi gato {estuvo} en el jardín.', '{Dije} que no.', 'Mi madre {fue} al trabajo.', '{Hice} la cama.',
+      'Mi amigo {tuvo} fiebre.', '{Estuve} en casa de Ana.', 'La profe {dijo}: «¡Bravo!».', 'Ayer comí pizza.', 'Mi hermana jugó al tenis.', '{Fui} al cine con mi tío.', 'Mi padre {dijo}: «¡A dormir!».'];
+    let i = 0, racha = 0, max = 0, bloq;
+    z.innerHTML = '<div class="racha"><span class="fuego" id="tf">🔥</span> racha: <b id="tr">0</b> <span style="opacity:.6">· récord <b id="tx">0</b></span></div><div class="burbujas" id="tb"></div><div class="msg" id="tm"></div>';
+    const pintaR = () => { $('#tr').textContent = racha; $('#tx').textContent = max; $('#tf').style.transform = 'scale(' + (1 + Math.min(racha, 8) * .12) + ')'; $('#tf').style.filter = racha ? 'none' : 'grayscale(1)'; };
+    const ronda = () => {
+      bloq = false; const m = MAL[i]; const items = baraja([{ t: m[0], mal: true, sol: m[1] }].concat(baraja(BIEN).slice(0, 3).map(t => ({ t: limpio(t), mal: false }))));
+      $('#tb').innerHTML = items.map((x, j) => '<button class="burbuja" data-j="' + j + '">' + esc(x.t) + '</button>').join(''); $('#tm').textContent = '';
+      $$('#tb .burbuja').forEach(b => b.onclick = () => {
+        if (bloq) return; const x = items[+b.dataset.j];
+        if (!x.mal) { racha = 0; pintaR(); sMal(); b.classList.add('mal'); setTimeout(() => b.classList.remove('mal'), 450); $('#tm').textContent = '¡Esa está bien! La racha se apaga… 💨'; return; }
+        bloq = true; racha++; max = Math.max(max, racha); pintaR(); sOk(); tono(300, 1200, .2, 'sawtooth', .08); b.classList.add('cazada'); b.innerHTML = '<s>' + esc(x.t) + '</s><span class="bien">✅ ' + marca(x.sol) + '</span>'; habla(limpio(x.sol));
+        i++; prog(i); if (i < MAL.length) TIMERS.push(setTimeout(ronda, 2300)); else { G.racha = max; TIMERS.push(setTimeout(() => cerrar('Récord de racha: ' + max + ' 🔥'), 1800)); }
+      });
+    };
+    window._trampa = () => { const bs = $$('#tb .burbuja'); return bs.findIndex(b => MAL[i] && b.textContent === MAL[i][0]); };
+    pintaR(); ronda();
+  } },
+
+/* ─── 5 · LA PESCA ─── */
+{ id: 'pesca', e: '🎣', t: 'La pesca de verbos', d: 'Pesca el pez bueno', min: 6, n: 10,
+  bo: '¡A pescar! Pesca el pez con el verbo bueno.', boEn: 'Let\'s fish! Catch the fish with the right verb.', orden: 'Pesca el bueno',
+  en: 'Read the bait: verb + person. Catch the fish with the right form. Watch out for fake fish!',
+  nota: '<b>Objetivo:</b> elegir la forma buena entre peces trampa que nadan (formas inventadas como <i>dició, tení</i>, la otra persona, o el imperfecto <i>iba, tenía</i> de El Álbum de Ulo).<span class="guion">"Decir, él… ¿dijo o dije? ¡Rápido, que se escapa!"</span>Si pesca uno malo, el pez dice por qué. <b>Criterio:</b> que diga la frase con el pez bueno: <q>Él dijo.</q> Si va muy rápido para él, activa el «modo lento» de abajo.<div style="margin-top:6px"><button class="mini-btn" onclick="window.PESCA_LENTA=true">🐢 Modo lento</button><button class="mini-btn" onclick="window.PESCA_LENTA=false">🐟 Normal</button></div>',
+  init(z) {
+    const TRAMPAS = { ir: ['fuí', 'fué', 'iba', 'fuó'], hacer: ['hací', 'hizó', 'hició', 'hacía'], tener: ['tení', 'tuvó', 'tenió', 'tenía'], estar: ['estí', 'estuvó', 'estó', 'estaba'], decir: ['decí', 'dició', 'dijó', 'decía'] };
+    const R = baraja(VK.flatMap(k => [[k, 'yo'], [k, 'el']])).slice(0, 10); let i = 0, anims = [], bloq;
+    z.innerHTML = '<div class="cebo"><span style="font-size:44px">🪝</span><span class="q" id="pq"></span></div><div class="acuario" id="pa">' +
+      Array.from({ length: 8 }, (_, j) => '<i class="burbujita" style="left:' + (8 + j * 12) + '%;animation-delay:-' + j * .7 + 's"></i>').join('') + '</div><div class="msg" id="pm"></div>';
+    const limpiaPeces = () => { anims.forEach(a => { try { a.cancel(); } catch (e) {} }); anims = []; $$('#pa .pez').forEach(p => p.remove()); };
+    const ronda = () => {
+      bloq = false; limpiaPeces(); const [k, p] = R[i], buena = V[k][p], otra = V[k][p === 'yo' ? 'el' : 'yo'];
+      $('#pq').innerHTML = '<span style="color:' + V[k].c + '">' + k + '</span> · ' + (p === 'yo' ? '🙋 yo' : '👉 él / ella'); $('#pm').textContent = '';
+      const opciones = baraja([buena, otra].concat(baraja(TRAMPAS[k]).slice(0, 3)));
+      const W = $('#pa').clientWidth, H = $('#pa').clientHeight - 90;
+      opciones.forEach((f, j) => {
+        const pez = document.createElement('button'); pez.className = 'pez'; pez.innerHTML = '<span class="p">' + azar(['🐟', '🐠', '🐡']) + '</span>' + f; pez.dataset.f = f;
+        pez.style.top = (14 + j * (H / opciones.length)) + 'px'; $('#pa').appendChild(pez);
+        const izq = j % 2 === 0, dur = (window.PESCA_LENTA ? 15000 : 9000) + Math.random() * 3000, w = pez.offsetWidth + 20;
+        if (!izq) pez.querySelector('.p').style.transform = 'scaleX(-1)';
+        if (REDUCE) { pez.style.left = (10 + (j % 3) * 30) + '%'; }
+        else { const a = pez.animate([{ transform: 'translateX(' + (izq ? -w : W + 10) + 'px)' }, { transform: 'translateX(' + (izq ? W + 10 : -w) + 'px)' }], { duration: dur, iterations: Infinity, delay: -Math.random() * dur }); anims.push(a); }
+        pez.onclick = () => {
+          if (bloq) return;
+          if (f === buena) { bloq = true; pez.getAnimations().forEach(a => a.pause()); pez.classList.add('pescado'); sOk(); tono(400, 1600, .3, 'sine', .15);
+            $('#pm').innerHTML = '🎣 ' + (p === 'yo' ? 'Yo ' : azar(['Él ', 'Ella '])) + vb(buena); habla((p === 'yo' ? 'Yo ' : 'Él ') + buena); i++; prog(i);
+            if (i < R.length) TIMERS.push(setTimeout(ronda, 1600)); else TIMERS.push(setTimeout(() => cerrar('¡Diez peces!'), 1400)); }
+          else { sMal(); pez.style.animation = 'fallo .4s'; setTimeout(() => pez.style.animation = '', 450);
+            $('#pm').textContent = f === otra ? '🐟 «' + f + '» es para ' + (p === 'yo' ? 'él / ella' : 'yo') + '.' : /í$|ó$/.test(f) ? '🐟 «' + f + '» no existe: ¡sin tilde y la raíz cambia!' : /ía$|aba$|iba$/.test(f) ? '🐟 «' + f + '» es de «antes» (Ulo). Hoy es UN día.' : '🐟 «' + f + '» no existe.'; }
+        };
+      });
+    };
+    window._pesca = () => { const [k, p] = R[i] || []; return k ? V[k][p] : null; };
+    SALIR = limpiaPeces; ronda();
+  } },
+
+/* ─── 6 · EL AUDIO DE BOLI ─── */
+{ id: 'audio', e: '📻', t: 'El audio de Boli', d: 'Escucha la historia y elige', min: 6, n: 9,
+  bo: 'Te mando tres audios con historias de mis amigos. ¡Escucha!', boEn: 'I\'m sending you three voice messages with stories. Listen!', orden: 'Escucha y elige',
+  en: 'Listen to Boli\'s story about a friend (él / ella). Then answer by tapping the picture.',
+  nota: '<b>Objetivo:</b> entender una historia entera en <b>él / ella</b> (fue, hizo, tuvo, estuvo, dijo). Primero escucha sin texto; el texto (📝) es solo para después.<span class="guion">"Escucha a Boli… ¿Adónde fue Lola? Contesta con frase: Lola fue al zoo."</span><b>Criterio:</b> que conteste cada pregunta con la frase entera antes de tocar. Si falla dos, ponle el 📝 y que lo lea en voz alta.',
+  init(z) {
+    const H = [
+      { t: 'El domingo mi amiga Lola {fue} al zoo. {Hizo} muchas fotos. {Tuvo} hambre y comió un helado. Al final {dijo}: «¡Quiero un pingüino!»',
+        q: [['¿Adónde fue Lola?', [['🦁', 'al zoo'], ['🏖️', 'a la playa'], ['🎬', 'al cine']]], ['¿Qué hizo?', [['📸', 'fotos'], ['🎂', 'un pastel'], ['⚽', 'deporte']]], ['¿Qué dijo?', [['🐧', '«¡Quiero un pingüino!»'], ['🆘', '«¡Socorro!»'], ['🤫', '«¡Silencio!»']]]] },
+      { t: 'El sábado mi primo Leo {estuvo} en casa todo el día. Llovió mucho. {Hizo} una cabaña con mantas y {tuvo} una idea: ¡una fiesta de pijamas! {Dijo}: «¡Esta noche, pelis!»',
+        q: [['¿Dónde estuvo Leo?', [['🏠', 'en casa'], ['🏫', 'en el cole'], ['🏞️', 'en el parque']]], ['¿Qué hizo?', [['⛺', 'una cabaña'], ['🍕', 'una pizza'], ['🖼️', 'un dibujo']]], ['¿Qué idea tuvo?', [['🛌', 'una fiesta de pijamas'], ['🚲', 'ir en bici'], ['🍦', 'comer helado']]]] },
+      { t: 'Ayer mi abuelo {fue} al bosque con su perro Toby. Toby corrió detrás de un conejo. Mi abuelo {tuvo} mucho miedo y {dijo}: «¡Toby, ven aquí!». Al final, Toby {estuvo} en casa todo el tiempo.',
+        q: [['¿Adónde fue el abuelo?', [['🌲', 'al bosque'], ['🏖️', 'a la playa'], ['🏫', 'al cole']]], ['¿Qué tuvo el abuelo?', [['😱', 'miedo'], ['💡', 'una idea'], ['🤒', 'fiebre']]], ['¿Dónde estuvo Toby?', [['🏠', 'en casa'], ['🌲', 'en el bosque'], ['🐰', 'con el conejo']]]] }];
+    let h = 0, q = 0, n = 0, bloq;
+    z.innerHTML = '<div class="panel"><div class="radio"><span style="font-size:58px">📻</span><div class="onda parada" id="ao">' + Array.from({ length: 12 }, (_, j) => '<i style="animation-delay:' + (j * .07) + 's"></i>').join('') + '</div>' +
+      '<button class="op" id="ap">▶ Escuchar</button><button class="op" id="at">📝</button></div><div class="transcripcion" id="ax"></div><div class="frase" id="aq" style="margin-top:12px"></div><div class="elige" id="ae"></div><div class="msg" id="am"></div></div>';
+    const suena = () => { const o = $('#ao'); o.classList.remove('parada'); habla(limpio(H[h].t), .85); TIMERS.push(setTimeout(() => o.classList.add('parada'), 9000)); };
+    const pregunta = () => {
+      bloq = false; const [pq, ops] = H[h].q[q]; $('#aq').textContent = (q + 1) + '. ' + pq; $('#am').textContent = '';
+      const orden = baraja(ops.map((o, j) => [o, j]));
+      $('#ae').innerHTML = orden.map(([o, j]) => '<button data-j="' + j + '"><span class="e">' + o[0] + '</span>' + esc(o[1]) + '</button>').join('');
+      $$('#ae button').forEach(b => b.onclick = () => {
+        if (bloq) return;
+        if (b.dataset.j !== '0') { sMal(); b.classList.add('malo'); setTimeout(() => b.classList.remove('malo'), 450); return; }
+        bloq = true; b.classList.add('bien'); sOk(); n++; prog(n); q++;
+        if (q < 3) TIMERS.push(setTimeout(pregunta, 1200));
+        else { h++; q = 0; if (h < H.length) TIMERS.push(setTimeout(historia, 1500)); else TIMERS.push(setTimeout(() => cerrar('¡Nueve respuestas!'), 1300)); }
+      });
+    };
+    const historia = () => { $('#ax').style.display = 'none'; $('#ax').innerHTML = marca(H[h].t); bo('Audio ' + (h + 1) + ' de 3. ¡Escucha!', 'Voice message ' + (h + 1) + ' of 3.', false); TIMERS.push(setTimeout(suena, 600)); pregunta(); };
+    $('#ap').onclick = suena; $('#at').onclick = () => { const x = $('#ax'); x.style.display = x.style.display === 'block' ? 'none' : 'block'; };
+    SALIR = () => { try { speechSynthesis.cancel(); } catch (e) {} };
+    historia();
+  } },
+
+/* ─── 7 · EL CÓMIC DESORDENADO ─── */
+{ id: 'desorden', e: '🔀', t: 'El cómic desordenado', d: 'Ordena las viñetas', min: 6, n: 4,
+  bo: '¡Se me cayeron las viñetas! ¿En qué orden van?', boEn: 'I dropped my comic panels! What order do they go in?', orden: 'Ordena la historia',
+  en: 'Tap the panels in order: 1, 2, 3, 4. Look at the first word: Primero, Después, Luego, Al final.',
+  nota: '<b>Objetivo:</b> leer una anécdota entera con los cinco verbos. La pista para ordenar son las palabras <b>Primero → Después → Luego → Al final</b>.<span class="guion">"¿Cuál va primero? ¡La que dice primero! Léela."</span>Cuando la tira está completa, <b>que la lea entera en voz alta</b> y pulsa ✓. <b>Criterio:</b> lectura sin parar en los verbos.',
+  init(z) {
+    const C = baraja([
+      ['El día del pastel', [['🛒', 'Primero {fui} al súper.'], ['🎂', 'Después {hice} un pastel.'], ['🐶', 'Luego {tuve} un problema: ¡el perro se lo comió!'], ['😤', 'Al final {dije}: «¡Otro pastel!»']]],
+      ['La tormenta', [['🏞️', 'Primero {estuve} en el parque.'], ['⛈️', 'Después empezó una tormenta.'], ['🥶', 'Luego {tuve} mucho frío.'], ['🏃', 'Al final {fui} a casa corriendo.']]],
+      ['El examen', [['📝', 'Primero {tuve} un examen de mates.'], ['✏️', 'Después {hice} todos los ejercicios.'], ['😬', 'Luego {estuve} muy nervioso.'], ['🔟', 'Al final la profe {dijo}: «¡Un diez!»']]],
+      ['La excursión', [['🏛️', 'Primero {fui} al museo con mi clase.'], ['📸', 'Después {hice} muchas fotos.'], ['🍔', 'Luego mi amigo {tuvo} hambre.'], ['🥪', 'Al final comí un bocadillo en el parque.']]],
+      ['El cumple de Sara', [['🎉', 'Primero {estuve} en el cumple de Sara.'], ['🎮', 'Después {hice} un concurso de baile.'], ['🤕', 'Luego Sara {tuvo} un accidente con la tarta.'], ['😂', 'Al final todos {dijeron}…']]]
+    ]).slice(0, 4).map(c => c[1][3][1].includes('dijeron') ? ['El cumple de Sara', c[1].slice(0, 3).concat([['😂', 'Al final Sara {dijo}: «¡Qué risa!»']])] : c);
+    let k = 0, puestas, bloq;
+    z.innerHTML = '<div class="frase" id="ct" style="margin-bottom:10px"></div><div class="tira" id="cs"></div><div class="cartas-v" id="cc"></div><div class="ops"><button class="op" id="cb">↩️</button><button class="op" id="cok" ' + SI + ' disabled>✓ ¡La leyó!</button></div><div class="msg" id="cm"></div>';
+    const pinta = () => {
+      const st = C[k][1];
+      $('#cs').innerHTML = [0, 1, 2, 3].map(j => puestas[j] !== undefined ? '<div class="puesta" data-j="' + j + '"><span class="e">' + st[puestas[j]][0] + '</span>' + marca(st[puestas[j]][1]) + '</div>' : '<div class="hueco-v">' + (j + 1) + '</div>').join('');
+    };
+    const ronda = () => {
+      bloq = false; puestas = []; const st = C[k][1]; $('#ct').textContent = '📖 ' + C[k][0]; $('#cm').textContent = ''; $('#cok').disabled = true;
+      const orden = baraja([0, 1, 2, 3]);
+      $('#cc').innerHTML = orden.map(j => '<button class="carta-v" data-j="' + j + '"><span class="e">' + st[j][0] + '</span>' + marca(st[j][1]) + '</button>').join('');
+      $$('#cc .carta-v').forEach(b => b.onclick = () => {
+        if (bloq || puestas.length >= 4) return; puestas.push(+b.dataset.j); b.classList.add('usada'); sPop(); pinta();
+        if (puestas.length === 4) {
+          const bien = puestas.every((p, j) => p === j);
+          $$('#cs .puesta').forEach((e, j) => e.classList.add(puestas[j] === j ? 'ok' : 'mal'));
+          if (bien) { sOk(); boliDibuja(); $('#cm').textContent = '✅ ¡Ahora léela entera en voz alta!'; $('#cok').disabled = false; bloq = true; habla(st.map(s => limpio(s[1])).join(' ')); }
+          else { sMal(); $('#cm').textContent = '🤔 Mira la primera palabra de cada viñeta.'; TIMERS.push(setTimeout(ronda, 1800)); }
+        }
+      });
+      pinta();
+    };
+    $('#cb').onclick = () => { if (bloq || !puestas.length) return; const j = puestas.pop(); const c = $('#cc .carta-v[data-j="' + j + '"]'); if (c) c.classList.remove('usada'); pinta(); };
+    $('#cok').onclick = () => { if (!bloq) return; k++; prog(k); elogio(); if (k < 4) TIMERS.push(setTimeout(ronda, 900)); else TIMERS.push(setTimeout(() => cerrar('¡Cuatro cómics!'), 900)); $('#cok').disabled = true; };
+    ronda();
+  } },
+
+/* ─── 8 · LA TORRE DEL PASADO ─── */
+{ id: 'torre', e: '🧱', t: 'La torre del pasado', d: 'Regulares, irregulares… ¡y antes!', min: 5, n: 12,
+  bo: 'Cada verbo bueno es un bloque. ¡Construye la torre más alta!', boEn: 'Each right verb is a block. Build the tallest tower!', orden: '¿Cuál va?',
+  en: 'Choose the right verb. Mix of everything: regular past (jugué), irregular past (hice) and "before" (iba, era).',
+  nota: '<b>Objetivo: repaso de toda la ruta.</b> Se mezclan los regulares de La Cápsula (jugué, comió), los de hoy y el «antes» de El Álbum de Ulo (iba, era). La pista para «antes» es <i>antes, de pequeño, todos los días</i>.<span class="guion">"Antes… todos los días… ¿fui o iba? ¡Iba!"</span><b>Criterio:</b> si falla los de «antes», es normal: es lo que junta la clase 4. Apúntalo.',
+  init(z) {
+    const IT = baraja([['Ayer yo ___ al fútbol.', 'jugar', 'jugué', ['jugé', 'juego']], ['Mi hermano ___ pizza.', 'comer', 'comió', ['comí', 'comío']], ['El sábado yo ___ con mis primos.', 'salir', 'salí', ['salió', 'salé']],
+      ['Mi madre ___ en la fiesta.', 'bailar', 'bailó', ['bailé', 'baila']], ['Ayer yo ___ al cine.', 'ir', 'fui', ['fue', 'iba']], ['Antes yo ___ al parque todos los días.', 'ir', 'iba', ['fui', 'fue']],
+      ['Mi padre ___ la cena.', 'hacer', 'hizo', ['hició', 'hice']], ['Anoche yo ___ un sueño raro.', 'tener', 'tuve', ['tení', 'tuvo']], ['El domingo mi amiga ___ en mi casa.', 'estar', 'estuvo', ['estuvó', 'estuve']],
+      ['De pequeño yo ___ muy bajito.', 'ser', 'era', ['fui', 'soy']], ['Ayer la profe ___: «¡Muy bien!».', 'decir', 'dijo', ['dició', 'dije']], ['El lunes yo ___ un zumo.', 'beber', 'bebí', ['bebió', 'bebé']]]);
+    let i = 0, bloq;
+    z.innerHTML = '<div class="torre-zona"><div class="torre" id="tt"><div class="suelo-t"></div></div><div class="panel"><div class="frase" id="tq"></div><div class="ops" id="to"></div><div class="msg" id="tm"></div></div></div>';
+    const ronda = () => {
+      bloq = false; const it = IT[i]; $('#tq').innerHTML = it[0].replace('___', '<span style="border-bottom:5px dashed #9CA3AF;padding:0 30px"></span>') + ' <small style="color:#6B7280">(' + it[1] + ')</small>'; $('#tm').textContent = '';
+      $('#to').innerHTML = baraja([it[2]].concat(it[3])).map(o => '<button class="op" data-o="' + o + '">' + o + '</button>').join('');
+      $$('#to .op').forEach(b => b.onclick = () => {
+        if (bloq) return;
+        if (b.dataset.o !== it[2]) { sMal(); const t = $('#tt'); t.classList.remove('tiembla'); void t.offsetWidth; t.classList.add('tiembla'); b.classList.add('no'); $('#tm').textContent = /^(Antes|De pequeño)/.test(it[0]) ? '🤔 «Antes»… ¡como en el álbum de Ulo!' : '🤔 ¡Casi!'; return; }
+        bloq = true; sOk(); const bl = document.createElement('div'); bl.className = 'bloque'; bl.style.background = colorDe(it[2]) === '#6B7280' ? azar(['#8B5CF6', '#14B8A6', '#F97316', '#EC4899']) : colorDe(it[2]); bl.textContent = it[2];
+        $('#tt').appendChild(bl); tono(200, 120, .12, 'square', .12, .4);
+        $('#tq').innerHTML = esc(it[0]).replace('___', '<b>' + it[2] + '</b>'); habla(it[0].replace('___', it[2]));
+        i++; prog(i); if (i < IT.length) TIMERS.push(setTimeout(ronda, 1500)); else TIMERS.push(setTimeout(() => cerrar('¡Torre de doce pisos!'), 1500));
+      });
+    };
+    window._torre = () => IT[i] && IT[i][2];
+    ronda();
+  } },
+
+/* ─── 9 · LA RULETA LOCA ─── */
+{ id: 'ruleta', e: '🎰', t: 'La ruleta loca', d: 'Gira y di la frase', min: 6, n: 6,
+  bo: '¡Tres ruedas! ¿Quién? ¿Qué verbo? ¿Qué pasó? ¡Dilo tú!', boEn: 'Three wheels! Who? Which verb? What happened? You say it!', orden: 'Gira y dilo',
+  en: 'Spin the three wheels and make a crazy sentence in the past. Say it out loud!',
+  nota: '<b>Objetivo: ganar hablando.</b> Sale una frase loca y <b>él tiene que conjugar</b>: <q>Mi perro + tener + un sueño raro → Mi perro tuvo un sueño raro.</q><span class="guion">"¡Mi abuela… hacer… magia! ¿Cómo lo dices?"</span><b>Cuenta como ✓:</b> la forma buena (persona y raíz). 💡 enseña la frase si se atasca (entonces no cuenta: que gire otra vez).',
+  init(z) {
+    const QUIEN = [['🙋', 'yo', 'yo'], ['🐶', 'mi perro', 'el'], ['👵', 'mi abuela', 'el'], ['👨‍🏫', 'el profe', 'el'], ['🏴‍☠️', 'un pirata', 'el'], ['🧒', 'mi mejor amigo', 'el'], ['🙋', 'yo', 'yo']];
+    const QUE = { ir: [['🌙', 'a la luna'], ['🦒', 'al zoo'], ['🎸', 'a un concierto']], hacer: [['🍕', 'una pizza gigante'], ['⛄', 'un muñeco de nieve'], ['🪄', 'magia']], tener: [['💭', 'un sueño raro'], ['😱', 'mucho miedo'], ['💡', 'una idea genial']],
+      estar: [['🪐', 'en Marte'], ['🕳️', 'en una cueva'], ['🍳', 'en la cocina']], decir: [['👽', '«¡Hola, extraterrestre!»'], ['🏃', '«¡Me voy!»'], ['🤢', '«¡Qué asco!»']] };
+    let n = 0, gir = false, actual = null;
+    z.innerHTML = '<div class="rodillos"><div class="rodillo" id="r1"><span class="lbl">¿QUIÉN?</span><span class="e">❓</span><span class="v"></span></div><div class="rodillo" id="r2"><span class="lbl">¿QUÉ VERBO?</span><span class="e">❓</span><span class="v"></span></div><div class="rodillo" id="r3"><span class="lbl">¿QUÉ PASÓ?</span><span class="e">❓</span><span class="v"></span></div></div>' +
+      '<div class="ops"><button class="big" id="rg">🎰 ¡Gira!</button></div><div class="msg" id="rh"></div><div class="ops"><button class="op" id="rp">💡</button><button class="op" id="rok" ' + SI + '>✓ ¡Lo dijo!</button></div>';
+    const pon = (id, e, v) => { $(id + ' .e').textContent = e; $(id + ' .v').textContent = v; };
+    $('#rg').onclick = () => {
+      if (gir || n >= 6) return; gir = true; $('#rh').textContent = ''; const q = azar(QUIEN), k = azar(VK), o = azar(QUE[k]); actual = { q, k, o };
+      ['#r1', '#r2', '#r3'].forEach((id, j) => {
+        $(id).classList.add('gira'); const iv = setInterval(() => { if (j === 0) { const x = azar(QUIEN); pon(id, x[0], x[1]); } else if (j === 1) { const x = azar(VK); pon(id, V[x].e, x); } else { const x = azar(QUE[azar(VK)]); pon(id, x[0], x[1]); } tono(600 + j * 200, 600 + j * 200, .03, 'square', .03); }, 80);
+        TIMERS.push(iv);
+        TIMERS.push(setTimeout(() => { clearInterval(iv); $(id).classList.remove('gira'); if (j === 0) pon(id, q[0], q[1]); else if (j === 1) pon(id, V[k].e, k); else pon(id, o[0], o[1]); sPop(); if (j === 2) { gir = false; habla(q[1] + '… ' + k + '… ' + o[1]); } }, REDUCE ? 50 : 900 + j * 500));
+      });
+    };
+    const frase = () => { const { q, k, o } = actual; const f = V[k][q[2]]; return (q[1] === 'yo' ? 'Yo' : q[1].charAt(0).toUpperCase() + q[1].slice(1)) + ' {' + f + '}' + (k === 'decir' ? ': ' : ' ') + o[1] + '.'; };
+    $('#rp').onclick = () => { if (actual && !gir) { $('#rh').innerHTML = '💡 ' + marca(frase()); } };
+    $('#rok').onclick = () => { if (!actual || gir || n >= 6) return; $('#rh').innerHTML = '✅ ' + marca(frase()); habla(limpio(frase())); actual = null; n++; prog(n); sOk(); elogio(); if (n >= 6) TIMERS.push(setTimeout(() => cerrar('¡Seis frases locas!'), 1500)); };
+    window._rul = () => actual;
+  } },
+
+/* ─── 10 · LA ENTREVISTA ─── */
+{ id: 'entrevista', e: '🎤', t: 'La entrevista', d: 'Preguntas de verdad: tú y el profe', min: 7, n: 6,
+  bo: '¡Ahora historias de verdad! Unas veces contestas tú, otras pregunta tú.', boEn: 'Now true stories! Sometimes you answer, sometimes you ask.', orden: '',
+  en: 'Orange card: answer about YOU (fui, hice, tuve…). Blue card: ask your teacher, then tell Boli what your teacher did (fue, hizo, tuvo…).',
+  nota: '<b>Objetivo:</b> conversación real en las dos personas de hoy. <b>Tarjeta naranja 🙋:</b> tú preguntas y él contesta en yo (<i>fui, hice…</i>). <b>Tarjeta azul 👉:</b> él te pregunta (lee la pregunta), tú contestas, y luego <b>él se lo cuenta a Boli</b> en él / ella: <q>El profe fue a Mérida.</q><span class="guion">"¿Adónde fuiste el verano pasado? — Fui a… ¿Y qué hiciste allí?"</span>Las formas <i>fuiste, hiciste</i> solo las lee, no se corrigen (son de la clase de tú). <b>Haz una repregunta en cada tarjeta.</b>',
+  init(z) {
+    const YO = baraja([['☀️', '¿Adónde fuiste el verano pasado?', 'Fui a…'], ['🏫', '¿Qué hiciste ayer después del cole?', 'Ayer hice…'], ['😱', '¿Tuviste miedo alguna vez? ¿Cuándo?', 'Tuve miedo cuando…'],
+      ['📍', '¿Dónde estuviste el domingo?', 'El domingo estuve en…'], ['🎂', '¿Qué hiciste en tu último cumpleaños?', 'En mi cumple hice…'], ['💬', '¿Qué dijiste esta mañana al despertarte?', 'Dije: «…»']]).slice(0, 3);
+    const PR = baraja([['✈️', '¿Adónde fuiste de vacaciones?', 'El profe fue a…'], ['🍳', '¿Qué hiciste el fin de semana?', 'El profe hizo…'], ['🐶', '¿Tuviste un animal de pequeño?', 'El profe tuvo…'],
+      ['🌎', '¿En qué países estuviste?', 'El profe estuvo en…'], ['📞', '¿Qué dijiste en tu primera clase?', 'El profe dijo…']]).slice(0, 3);
+    const T = [YO[0], PR[0], YO[1], PR[1], YO[2], PR[2]]; let i = 0, bloq = false;
+    z.innerHTML = '<div class="carta-t" id="et"></div><div class="ops"><button class="op" id="ep">💡</button><button class="op" id="eok" ' + SI + '>✓ ¡Frase entera!</button></div>';
+    const carga = () => { bloq = false; const yo = i % 2 === 0, c = T[i]; $('#et').className = 'carta-t ' + (yo ? 'yo' : 'pr');
+      $('#et').innerHTML = '<div class="quien">' + (yo ? '🙋 El profe te pregunta' : '👉 Pregunta tú al profe… ¡y cuéntaselo a Boli!') + '</div><div style="font-size:80px;line-height:1">' + c[0] + '</div><div class="frase">' + c[1] + '</div><div class="ayuda" id="eh" style="display:none">💡 ' + c[2] + '</div>'; if (yo) habla(c[1]); };
+    $('#ep').onclick = () => { const h = $('#eh'); if (h) h.style.display = 'block'; };
+    $('#eok').onclick = () => { if (bloq || i >= 6) return; bloq = true; i++; prog(i); sOk(); if (i < 6) TIMERS.push(setTimeout(carga, 900)); else TIMERS.push(setTimeout(() => cerrar('¡Gran entrevista!'), 900)); };
+    carga();
+  } },
+
+/* ─── 11 · DOS VERDADES Y UNA MENTIRA ─── */
+{ id: 'mentira', e: '🤥', t: 'Dos verdades y una mentira', d: '¿Cuál es la mentira?', min: 6, n: 4,
+  bo: 'Di tres cosas que te pasaron. Dos son verdad y una es mentira. ¡A ver si te pillan!', boEn: 'Say three things that happened to you. Two are true, one is a lie!', orden: '¿Cuál es la mentira?',
+  en: 'Your turn: say three sentences about your past (one is a lie). Teacher\'s turn: listen and guess the lie.',
+  nota: '<b>Objetivo:</b> producir tres frases seguidas en pasado y entender las tuyas. Turnos alternos.<b>Turno 🙋 (él):</b> dice tres frases (<i>Fui a Disney. Tuve un hámster. Hice un pastel.</i>); tú tocas el número de la que crees mentira; él dice si acertaste. <b>Turno 👉 (tú):</b> tú dices tres; él toca la mentira y la dice en él: <q>¡El profe no fue a la luna!</q><b>Criterio:</b> ✓ si las tres frases tienen el verbo bien.',
+  init(z) {
+    let i = 0, sel = null;
+    z.innerHTML = '<div class="carta-t" id="mt"></div><div class="tres" id="m3"><button data-n="1">1️⃣</button><button data-n="2">2️⃣</button><button data-n="3">3️⃣</button></div><div class="ops"><button class="op" id="mok" ' + SI + '>✓ ¡Tres frases buenas!</button></div><div class="msg" id="mm"></div>';
+    const carga = () => { sel = null; $$('#m3 button').forEach(b => b.classList.remove('marcada')); const yo = i % 2 === 0; $('#mt').className = 'carta-t ' + (yo ? 'yo' : 'pr'); $('#mm').textContent = '';
+      $('#mt').innerHTML = yo ? '<div class="quien">🙋 Te toca: tres frases sobre ti</div><div class="frase">Dos verdades y una mentira</div><div class="ayuda">' + VK.map(k => vb(V[k].yo)).join(' ') + '</div>'
+        : '<div class="quien">👉 Le toca al profe</div><div class="frase">Escucha… ¿cuál es la mentira?</div><div class="ayuda">¡Dilo así! El profe no ' + vb('fue') + '… / no ' + vb('tuvo') + '…</div>'; };
+    $$('#m3 button').forEach(b => b.onclick = () => { sel = b.dataset.n; $$('#m3 button').forEach(x => x.classList.toggle('marcada', x === b)); sPop(); $('#mm').textContent = '🤔 ¿Es la ' + sel + '?'; });
+    $('#mok').onclick = () => { if (i >= 4) return; i++; prog(i); sOk(); confeti(12, ['🤥', '✅', '❓']); if (i < 4) TIMERS.push(setTimeout(carga, 900)); else TIMERS.push(setTimeout(() => cerrar('¡Grandes mentirosos!'), 900)); };
+    carga();
+  } },
+
+/* ─── 12 · MI ANÉCDOTA ─── */
+{ id: 'anecdota', e: '📖', t: 'Mi anécdota en cómic', d: 'Cuenta tu historia: Boli la dibuja', min: 7, n: 4,
+  bo: '¡Ahora tu historia! Un día te pasó algo… Cuéntamelo y yo lo dibujo.', boEn: 'Now your story! Something happened to you one day… Tell me and I\'ll draw it.', orden: '',
+  en: 'Tell your true story in 4 panels. Each panel: choose a sticker, say the sentence, use a different verb.',
+  nota: '<b>Objetivo: la salida de la clase.</b> Una anécdota de verdad (la del inicio, si la tenía) en cuatro viñetas, con <b>cuatro verbos irregulares distintos</b>.<span class="guion">"Un día… ¿qué te pasó? ¿Adónde fuiste? ¿Qué hiciste? ¿Qué dijiste al final?"</span>Por cada viñeta: él elige una pegatina, la dice en voz alta, y tú tocas el verbo que ha usado (cada verbo solo una vez). Pulsa ✓ cuando la frase esté bien.<b>Cuenta como ✓:</b> verbo bien (raíz, persona, sin tilde). Si dice «hací», repite tú «¿hice?» y que lo vuelva a decir.',
+  init(z) {
+    const PEG = ['🏖️', '🏠', '🏫', '🌲', '🎂', '🍕', '⚽', '🐶', '🐱', '😱', '😂', '🤒', '💡', '🎁', '🚗', '✈️', '🎮', '🌧️', '🥶', '🎉', '👵', '👨‍👩‍👧', '🆘', '🏆'];
+    let j = 0; const vin = [{}, {}, {}, {}], usados = new Set();
+    z.innerHTML = '<input class="nombre-in" id="at" placeholder="Título: Un día…" style="max-width:none;margin-bottom:12px"><div class="mi-comic" id="ac"></div><div class="panel" style="margin-top:14px"><div class="frase" id="aq"></div><div class="pegatinas" id="ap">' + PEG.map(p => '<button>' + p + '</button>').join('') + '</div>' +
+      '<div class="verbos-b" id="av">' + VK.map(k => '<button data-k="' + k + '" style="background:' + V[k].c + '">' + V[k].yo + ' · ' + V[k].el + '</button>').join('') + '</div>' +
+      '<div class="ops"><button class="op" id="aok" ' + SI + '>✓ ¡Viñeta buena!</button></div><div class="msg" id="am"></div></div>';
+    const pinta = () => {
+      $('#ac').innerHTML = vin.map((v, n) => '<div class="mi-v' + (n === j ? ' activa' : '') + '"><span class="n">' + (n + 1) + '</span><span class="e">' + (v.e || '') + '</span>' + (v.k ? vb(V[v.k].yo) + ' / ' + vb(V[v.k].el) : (n === j ? '<span style="color:#9CA3AF">✏️</span>' : '')) + '</div>').join('');
+      $('#aq').textContent = j < 4 ? ['Viñeta 1: ¿Cuándo y dónde? (Un día… / El sábado…)', 'Viñeta 2: ¿Qué hiciste?', 'Viñeta 3: ¿Qué pasó? ¿Qué problema tuviste?', 'Viñeta 4: ¿Cómo terminó? ¿Qué dijiste?'][j] : '¡Tu cómic está listo!';
+      $$('#av button').forEach(b => { b.classList.toggle('usado', usados.has(b.dataset.k)); b.classList.toggle('on', vin[j] && vin[j].k === b.dataset.k); });
+    };
+    $$('#ap button').forEach(b => b.onclick = () => { if (j >= 4) return; vin[j].e = b.textContent; boliDibuja(600); pinta(); });
+    $$('#av button').forEach(b => b.onclick = () => { if (j >= 4) return; vin[j].k = b.dataset.k; sPop(); pinta(); });
+    $('#aok').onclick = () => {
+      if (j >= 4) return; if (!vin[j].e || !vin[j].k) { sMal(); $('#am').textContent = !vin[j].e ? '👆 Elige una pegatina.' : '👆 Toca el verbo que ha usado.'; return; }
+      usados.add(vin[j].k); sOk(); $('#am').textContent = ''; j++; prog(j); pinta();
+      if (j >= 4) { G.comic = { titulo: $('#at').value.trim() || 'Un día me pasó algo', v: vin.map(v => Object.assign({}, v)) }; confeti(40); TIMERS.push(setTimeout(() => cerrar('¡Tu cómic está listo!'), 1000)); }
+    };
+    pinta();
+  } }
+];
+
+/* ════════ PLAN, CERTIFICADO Y ARRANQUE ════════ */
+function planHTML() { return '<p><b>Ruta:</b> Cuento lo que pasó · <b>clase 3 de 6</b> · A2 · 9-11 años · <b>75 min</b>. Va después de <i>La Cápsula del Sábado</i> (regulares) y <i>El Álbum de Ulo</i> (antes / ahora).</p>' +
+  '<p><b>Objetivo (can-do):</b> cuenta una anécdota de un día concreto con los cinco irregulares más frecuentes en yo y él/ella.</p>' +
+  '<p><b>Punto de lengua:</b> ' + VK.map(k => k + ' → ' + vb(V[k].yo) + ' / ' + vb(V[k].el)).join(' · ') + '. Yo <b>-e</b>, él/ella <b>-o</b>, <b>sin tilde</b>; ir es el raro (fui / fue).</p>' +
+  '<p><b>Sale pudiendo:</b> contar su anécdota en cuatro viñetas con cuatro verbos irregulares distintos, sin «hací», «tení», «yo fue» ni «hizó» (actividad 12).</p>' +
+  '<table><tr><th>Min</th><th>Juego</th><th>Para qué</th></tr>' +
+  [['0-3', 'Inicio: el deber de Ulo', 'Escuchar su audio; buscar su anécdota'], ['3-11', '1 · Boli dibuja', 'Ver y oír las diez formas; la regla'], ['11-16', '2 · ¿Yo o él?', 'La última letra dice quién'],
+   ['16-23', '3 · La fábrica de verbos', 'La raíz cambia; sin tilde'], ['23-29', '4 · Caza la trampa', 'Los errores típicos, con racha'], ['29-35', '5 · La pesca de verbos', 'Elegir con movimiento (se puede saltar)'],
+   ['35-41', '6 · El audio de Boli', 'Entender una historia en él/ella'], ['41-47', '7 · El cómic desordenado', 'Leer una anécdota entera (se puede saltar)'], ['47-52', '8 · La torre del pasado', 'Repaso de toda la ruta (se puede saltar)'],
+   ['52-58', '9 · La ruleta loca', 'Ganar hablando: conjugar al vuelo'], ['58-65', '10 · La entrevista', 'Conversación de verdad, yo y él'], ['65-68', '11 · Dos verdades y una mentira', 'Tres frases seguidas (se puede saltar)'],
+   ['68-75', '12 · Mi anécdota + certificado', '<b>Salida</b>']].map(r => '<tr><td>' + r.join('</td><td>') + '</td></tr>').join('') + '</table>' +
+  '<p><b>Si la clase es de 50 minutos:</b> salta la 5, la 7, la 8 y la 11.</p>' +
+  '<h3>Lo que NO se corrige hoy</h3><p>Las formas de <b>tú</b> (fuiste, hiciste): solo las lee en la entrevista. Tampoco la mezcla con el imperfecto en frases largas: eso es la clase 4 (<i>Era de noche y… ¡PUM!</i>). Si aparece «iba» bien usado, ¡felicítalo!</p>' +
+  '<h3>Repaso de la ruta</h3><p>Los regulares (jugué, comió) aparecen en la 2, la 3 y la 8; el imperfecto (iba, era) en la 5 y la 8.</p>' +
+  '<h3>Sistemas</h3><p>Estrellas (12) y certificado. Sistema extra: <b>la racha 🔥</b>, solo en la 4. Todo lo jugable sale al azar.</p>' +
+  '<h3>Deber</h3><p>La tarea en PDF (<i>clase-pasado-irregular-un-dia-me-paso-algo.pdf</i>): chuleta, trampas, código secreto y su anécdota escrita en seis frases. Reto de voz: contar la anécdota en 30-45 segundos sin leer. La clase 4 empieza por ese audio.</p>'; }
+function pintaCert() {
+  const c = G.comic;
+  $('#cert-caja').innerHTML = '<div class="t">Cuento lo que pasó · clase 3 de 6 · A2</div><h2>Certificado de dibujante de historias</h2><div>Este certificado es para</div><div class="nom">' + esc(S.nombre || '________') + '</div>' +
+    '<div style="font-size:1.12rem;max-width:62ch;margin:0 auto">que ya cuenta lo que le pasó un día con los verbos más rebeldes del pasado.</div>' +
+    '<div class="lista">' + VK.map(k => '<span style="background:#fff">' + V[k].e + ' ' + k + ': ' + vb(V[k].yo) + ' ' + vb(V[k].el) + '</span>').join('') + '</div>' +
+    '<div class="lista"><span style="background:#F3F4F6">⚽ jugué · jugó</span><span style="background:#F3F4F6">🍕 comí · comió</span><span style="background:#F3F4F6">🧸 antes iba · era</span></div>' +
+    (c ? '<div style="font-family:Fredoka;font-size:1.3rem">📖 «' + esc(c.titulo) + '»</div><div class="mi-comic" style="max-width:560px;margin:0 auto">' + c.v.map((v, n) => '<div class="mi-v"><span class="n">' + (n + 1) + '</span><span class="e">' + v.e + '</span>' + vb(V[v.k].yo) + '</div>').join('') + '</div>' : '') +
+    (G.racha ? '<div>🔥 Récord de racha cazando trampas: <b>' + G.racha + '</b></div>' : '') +
+    '<div style="font-family:Fredoka;font-size:1.3rem">⭐ ' + S.est + ' / ' + N() + ' estrellas</div>' +
+    '<div class="deber"><b>📝 Deber para la próxima clase</b><br>Haz la tarea en PDF. Al final, escribe <b>tu anécdota en seis frases</b> con los cinco verbos (fui, hice, tuve, estuve, dije) <b>subrayados</b>.<br>🎙️ Grábate contándola en 30-45 segundos <b>sin leer el papel</b> y mándame el audio. En la próxima clase le pintamos el decorado.</div>' +
+    '<div class="noimp" style="margin-top:16px"><button class="big" onclick="window.print()">Imprimir 🖨️</button></div>';
+}
+$('#est-tot').textContent = N();
+$('#boli-inicio').innerHTML = boliSVG(); $('#cara-menu').innerHTML = boliSVG();
+$('#leyenda').innerHTML = VK.map(k => '<span class="ley" style="background:' + V[k].c + '">' + k + ' → ' + V[k].yo + ' / ' + V[k].el + '</span>').join('');
+$('#b-profe').onclick = function () { const on = document.body.classList.toggle('profe-on'); this.setAttribute('aria-pressed', on); };
+$('#b-en').onclick = function () { const on = document.body.classList.toggle('en-on'); this.setAttribute('aria-pressed', on); };
+$('#b-son').onclick = function () { S.sonido = !S.sonido; this.setAttribute('aria-pressed', S.sonido); this.textContent = S.sonido ? '🔊' : '🔇'; if (!S.sonido) try { speechSynthesis.cancel(); } catch (e) {} };
+$('#nombre').addEventListener('input', e => S.nombre = e.target.value.trim());
+$('#c-forzar').onclick = () => { S.forzado = true; ir('cert'); };
+$('#b-vamos').onclick = () => { ac(); habla(S.nombre ? '¡Hola, ' + S.nombre + '! ¡Vamos a dibujar historias!' : '¡Vamos a dibujar historias!'); ir('menu'); };
+(function () { const t = $('#titulo'), txt = t.textContent; t.innerHTML = ''; let i = 0;
+  txt.split(' ').forEach(w => { const pw = document.createElement('span'); pw.style.cssText = 'display:inline-block;white-space:nowrap;margin-right:.25em;animation:none';
+    Array.from(w).forEach(l => { const s = document.createElement('span'); s.textContent = l; s.style.color = PAL[i % PAL.length]; s.style.animationDelay = (i++ * .08) + 's'; pw.appendChild(s); }); t.appendChild(pw); }); })();
+})();
+</script>
+</body>
+</html>

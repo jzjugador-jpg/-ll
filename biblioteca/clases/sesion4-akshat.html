@@ -1,0 +1,373 @@
+<!--META
+titulo: Sesión 4 · La foto y el cronómetro
+tema: el oral individual, describir vs contar, Afirmo-Muestro-Explico en voz alta
+objetivo: Sostiene el oral individual con la estructura Afirmo-Muestro-Explico, sin quedarse en describir.
+nivel: B1
+edad: 16-18
+duracion: 50
+personaje: ninguno
+serie: Akshat IB (4 de 9)
+mecanicas: consola de sesion, drill, cronometro de oral, guia del profe aparte
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sesión 4 — Akshat · La foto y el cronómetro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFBF8; --rule:#DDE4EA; --ink:#16202B; --ink-soft:#5D6E7C;
+  --mark:#1B8256; --mark-soft:#E8F3ED;
+  --gain:#B5651D; --gain-soft:#FAEFE3;
+  --no:#B03A2E; --no-soft:#FBEBE9;
+  --cool:#2C5F8A; --cool-soft:#E7EFF6;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Literata",Georgia,serif;
+  --hand:"Caveat",cursive;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);overflow:hidden;line-height:1.55}
+h1,h2,h3,.d{font-family:var(--display);font-weight:800;letter-spacing:-.02em}
+
+header{display:flex;align-items:baseline;gap:16px;padding:14px 30px;border-bottom:1px solid var(--rule)}
+.paso{font-family:var(--display);font-weight:800;font-size:13px;color:var(--ink-soft);
+  letter-spacing:.14em;text-transform:uppercase}
+#etapa{color:var(--ink)}
+#clock{margin-left:auto;font-family:var(--display);font-weight:800;font-size:17px;
+  background:var(--ink);color:var(--paper);padding:5px 14px;border-radius:7px}
+.hb{border:1px solid var(--rule);background:var(--paper);font-family:var(--display);font-weight:600;
+  font-size:13px;padding:6px 13px;border-radius:7px;cursor:pointer;color:var(--ink)}
+.hb:hover{background:var(--ink);color:var(--paper)}
+
+main{height:calc(100vh - 108px);overflow:auto;padding:34px 30px 50px}
+.s{display:none;max-width:960px;margin:0 auto}
+.s.on{display:block;animation:e .35s ease}
+@keyframes e{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.kicker{font-family:var(--display);font-size:13px;font-weight:600;color:var(--ink-soft);
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(28px,5.2vw,52px);line-height:1.03;margin-bottom:16px}
+h2 em{font-style:normal;color:var(--gain)}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--ink-soft);max-width:70ch;margin-bottom:22px}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.box{border:1px solid var(--rule);border-radius:12px;padding:20px;background:#fff}
+.box h3{font-size:19px;margin-bottom:8px}
+.box.mark{background:var(--mark-soft);border-color:#BFE0D0}
+.box.gain{background:var(--gain-soft);border-color:#EBD3B8}
+.box.no{background:var(--no-soft);border-color:#EFC9C3}
+.box.cool{background:var(--cool-soft);border-color:#C7DBEC}
+.tag{font-family:var(--display);font-size:12px;font-weight:800;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:6px}
+.mano{font-family:var(--hand);font-size:22px;color:var(--no);line-height:1.25}
+.cita{font-size:19px;border-left:4px solid var(--rule);padding-left:18px;margin:14px 0}
+
+/* reloj de estructura */
+.tira{display:flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:18px 0}
+.tira div{padding:14px 10px;text-align:center;font-size:14px;border-right:1px solid var(--rule)}
+.tira div:last-child{border-right:0}
+.tira b{font-family:var(--display);display:block;font-size:20px}
+.t1{background:var(--cool-soft);flex:.5}.t2{background:var(--mark-soft);flex:1}
+.t3{background:var(--gain-soft);flex:1}.t4{background:#F3F4F2;flex:.5}
+
+/* drill */
+.drill{display:grid;gap:10px}
+.item{border:1px solid var(--rule);border-radius:10px;padding:14px 18px;background:#fff;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:17px}
+.op{font-family:var(--display);font-weight:800;border:1px solid var(--rule);background:var(--paper);
+  padding:6px 14px;border-radius:7px;cursor:pointer;font-size:15px;color:var(--ink)}
+.op:hover{border-color:var(--ink)}
+.op.bien{background:var(--mark-soft);border-color:var(--mark);color:var(--mark)}
+.op.mal{background:var(--no-soft);border-color:var(--no);color:var(--no);opacity:.6}
+.por{width:100%;font-size:15px;color:var(--ink-soft);display:none}
+.item.res .por{display:block}
+
+/* foto */
+.foto{border:2px dashed var(--rule);border-radius:14px;padding:30px;text-align:center;background:#fff}
+.foto .ic{font-size:52px}
+.foto p{font-size:19px;margin-top:10px}
+.foto .pie{font-family:var(--hand);font-size:24px;color:var(--cool);margin-top:12px}
+
+/* cronómetro grande */
+#crono{font-family:var(--display);font-weight:800;font-size:clamp(64px,16vw,150px);
+  line-height:1;text-align:center;letter-spacing:-.04em}
+#crono.rojo{color:var(--no)}
+#fase{text-align:center;font-family:var(--display);font-size:20px;color:var(--ink-soft);margin-top:4px}
+.cbtn{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.cb{font-family:var(--display);font-weight:800;font-size:16px;border:1px solid var(--ink);
+  background:var(--ink);color:var(--paper);padding:12px 28px;border-radius:9px;cursor:pointer}
+.cb.s{background:var(--paper);color:var(--ink)}
+
+ul.lista{margin:10px 0 0 20px}ul.lista li{margin-bottom:8px;font-size:17px}
+footer{display:flex;justify-content:space-between;align-items:center;
+  padding:12px 30px;border-top:1px solid var(--rule)}
+.nb{font-family:var(--display);font-weight:600;font-size:14px;border:1px solid var(--rule);
+  background:var(--paper);padding:9px 20px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.nb:hover{background:var(--ink);color:var(--paper)}
+#pos{font-family:var(--display);font-size:13px;color:var(--ink-soft);letter-spacing:.1em}
+@media(max-width:760px){.g2,.g3{grid-template-columns:1fr}.tira{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="paso">Sesión 4 · oral</span>
+  <span class="paso" id="etapa">Recuperar</span>
+  <span id="clock">00:00</span>
+  <button class="hb" id="b-clock">Empezar</button>
+</header>
+
+<main>
+
+<section class="s on">
+  <div class="kicker">Sesión 4 · el componente que te preocupaba</div>
+  <h2>Lo mismo,<br>pero <em>en voz alta</em>.</h2>
+  <p class="lead">Hoy no aprendes nada nuevo. Coges lo que llevas tres sesiones construyendo y lo dices hablando. Traigo una foto y un cronómetro, como prometí.</p>
+  <div class="box cool">
+    <span class="tag">Lo que dijiste en la clase 1</span>
+    <p style="font-size:19px">«Lo que más me preocupa es el oral y la lectura.»</p>
+    <p class="mano" style="color:var(--cool)">Llevas tres clases preparando el oral sin saberlo.</p>
+  </div>
+</section>
+
+<section class="s">
+  <div class="kicker">Sin mirar apuntes · dímelas tú</div>
+  <h2>Las dos preguntas.<br>Y la tercera.</h2>
+  <div class="g3" id="recall"></div>
+  <p class="lead" style="margin-top:18px">Clic en cada tarjeta solo <b>después</b> de que las digas.</p>
+</section>
+
+<section class="s">
+  <div class="kicker">El problema real del oral</div>
+  <h2>A los noventa segundos<br><em>te secas</em>.</h2>
+  <p class="lead">En el oral individual te enseñan una foto y tienes que hablar unos cuatro minutos, sin notas. Casi todo el mundo hace lo mismo: describe lo que ve.</p>
+  <div class="g2">
+    <div class="box no">
+      <span class="tag">Lo que hace todo el mundo</span>
+      <p>«En la foto hay unos estudiantes. Están en un comedor. Hay mesas. Parece la hora del almuerzo. Hay mucha gente…»</p>
+      <p class="mano">Se acaba a los 90 segundos. Quedan dos minutos y medio de silencio.</p>
+    </div>
+    <div class="box mark">
+      <span class="tag">Lo que llena cuatro minutos</span>
+      <p>Describir 30 segundos, y después <b>contar</b>: un recuerdo tuyo que la cámara podría grabar, y qué cambió en ti.</p>
+      <p style="margin-top:10px"><b>Describir se agota. Contar no.</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="kicker">La estructura · cuatro minutos</div>
+  <h2>Tu párrafo,<br>convertido en <em>reloj</em>.</h2>
+  <div class="tira">
+    <div class="t1"><b>30s</b>Describo<br><small>qué veo</small></div>
+    <div class="t2"><b>60s</b>Afirmo + Muestro<br><small>mi recuerdo concreto</small></div>
+    <div class="t3"><b>60s</b>Explico<br><small>qué cambió en mí</small></div>
+    <div class="t4"><b>30s</b>Cierro<br><small>y ahora, en general…</small></div>
+  </div>
+  <p class="lead">Es exactamente lo que ya escribes. Solo que la mano no te frena y el reloj no espera.</p>
+  <div class="box gain">
+    <span class="tag">La bisagra</span>
+    <p style="font-size:20px">Cuando termines de describir, di: <b>«Esto me recuerda a algo que me pasó…»</b> y ya estás dentro de tu terreno.</p>
+  </div>
+</section>
+
+<section class="s">
+  <div class="kicker">Clic para comprobar · ¿describe o cuenta?</div>
+  <h2>Entrena el oído.</h2>
+  <div class="drill" id="drill"></div>
+</section>
+
+<section class="s">
+  <div class="kicker">Foto 1 · dos minutos, en voz alta</div>
+  <h2>Empezamos <em>fácil</em>.</h2>
+  <div class="foto">
+    <div class="ic">🍽️</div>
+    <p><b>Un comedor escolar lleno a la hora del almuerzo.</b> Bandejas, cola en el mostrador, un reloj de pared marcando y media.</p>
+    <p class="pie">30 segundos describiendo · después, tu recuerdo</p>
+  </div>
+  <p class="lead" style="margin-top:18px">Sin notas. Si te trabas, no pares: sigue hablando aunque sea peor.</p>
+</section>
+
+<section class="s">
+  <div class="kicker">Cuando te quedas en blanco</div>
+  <h2>Cuatro frases<br>que te <em>compran tiempo</em>.</h2>
+  <div class="g2">
+    <div class="box"><span class="tag">Para pasar de describir a contar</span>
+      <p>«Esto me recuerda a algo que me pasó…»</p>
+      <p>«Lo que más me llama la atención es…»</p></div>
+    <div class="box"><span class="tag">Para pensar sin callarte</span>
+      <p>«Ahora que lo pienso…»</p>
+      <p>«No sé si es lo habitual, pero en mi caso…»</p></div>
+  </div>
+  <p class="lead" style="margin-top:18px">No son muletillas: son bisagras. Te dan dos segundos de aire y suenan a alguien que piensa, no a alguien que se ha perdido.</p>
+</section>
+
+<section class="s">
+  <div class="kicker">Noventa segundos · la checklist</div>
+  <h2>El fallo caro.</h2>
+  <ul class="lista">
+    <li><b>Quedarte en describir.</b> Si a los 45 segundos sigues diciendo «hay», no has empezado.</li>
+    <li><b>Contar sin fecha.</b> «Una vez…» no graba nada. «El martes pasado…» sí.</li>
+    <li><b>Terminar sin explicar.</b> El examinador espera un cambio en ti, no un resumen.</li>
+    <li><b>Corregirte a media frase.</b> Si te equivocas, sigue. Pararte cuesta más que el error.</li>
+  </ul>
+  <div class="box no" style="margin-top:18px">
+    <p class="mano">Cuando te escuches, busca solo una cosa: ¿en qué segundo dejé de describir?</p>
+  </div>
+</section>
+
+<section class="s">
+  <div class="kicker">Foto 2 · cuatro minutos de verdad</div>
+  <h2>Ahora <em>en serio</em>.</h2>
+  <div class="foto" style="margin-bottom:18px">
+    <div class="ic">🚌</div>
+    <p><b>Una parada de autobús a primera hora de la mañana.</b> Gente esperando, mochilas, alguien mirando el móvil, está lloviendo.</p>
+  </div>
+  <div id="crono">4:00</div>
+  <div id="fase">Pulsa empezar</div>
+  <div class="cbtn">
+    <button class="cb" id="c-go">Empezar</button>
+    <button class="cb s" id="c-reset">Reiniciar</button>
+  </div>
+</section>
+
+<section class="s">
+  <div class="kicker">Se corrige él</div>
+  <h2>Tres preguntas<br>sobre <em>lo que acabas de decir</em>.</h2>
+  <div class="g3">
+    <div class="box mark"><span class="tag">01</span><p>¿En qué segundo dejé de describir y empecé a contar?</p></div>
+    <div class="box gain"><span class="tag">02</span><p>¿Mi ejemplo lo puede grabar una cámara? ¿Dije cuándo pasó?</p></div>
+    <div class="box cool"><span class="tag">03</span><p>¿Terminé con un cambio en mí, o solo repetí la foto?</p></div>
+  </div>
+  <p class="lead" style="margin-top:20px">Son las mismas preguntas de la escritura. No estás aprendiendo destrezas sueltas: estás construyendo una lista de comprobación que sirve para todo.</p>
+</section>
+
+<section class="s">
+  <div class="kicker">Lo que te llevas</div>
+  <h2>Tres cosas.<br>Y lo que viene.</h2>
+  <div class="g3">
+    <div class="box mark"><span class="tag">01</span><p><b>Describir se agota, contar no.</b> Treinta segundos de foto y a tu terreno.</p></div>
+    <div class="box gain"><span class="tag">02</span><p><b>La bisagra:</b> «esto me recuerda a algo que me pasó».</p></div>
+    <div class="box cool"><span class="tag">03</span><p><b>Tu párrafo escrito ya era el guion del oral.</b> No hay dos técnicas.</p></div>
+  </div>
+  <div class="box" style="margin-top:22px">
+    <span class="tag">Tarea</span>
+    <p>Grábate cuatro minutos con una foto que elijas tú. Escúchate una vez y anota <b>el segundo exacto</b> en el que dejaste de describir. Solo ese dato.</p>
+  </div>
+  <div class="box cool" style="margin-top:14px">
+    <span class="tag">Sesión 5</span>
+    <p>La lectura, el otro componente que te preocupaba. Cómo atacar un texto que no entiendes, a contrarreloj.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <button class="nb" id="prev">← Anterior</button>
+  <span id="pos">01 / 11</span>
+  <button class="nb" id="next">Siguiente →</button>
+</footer>
+
+<script>
+/* navegación */
+const S=[...document.querySelectorAll('.s')];
+const ETAPAS=['Recuperar','Recuperar','Diagnóstico','La estructura','Drill','Foto 1','Recursos','Checklist','Habla él','Se corrige él','Cierre'];
+let i=0;
+function ir(n){
+  i=Math.max(0,Math.min(S.length-1,n));
+  S.forEach((s,k)=>s.classList.toggle('on',k===i));
+  document.getElementById('pos').textContent=String(i+1).padStart(2,'0')+' / '+String(S.length).padStart(2,'0');
+  document.getElementById('etapa').textContent=ETAPAS[i]||'';
+  document.querySelector('main').scrollTop=0;
+}
+document.getElementById('next').onclick=()=>ir(i+1);
+document.getElementById('prev').onclick=()=>ir(i-1);
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight')ir(i+1);
+  if(e.key==='ArrowLeft')ir(i-1);
+});
+
+/* reloj de sesión */
+let seg=0,va=false,id=null;
+document.getElementById('b-clock').onclick=function(){
+  va=!va;this.textContent=va?'Pausa':'Seguir';
+  if(va)id=setInterval(()=>{seg++;
+    document.getElementById('clock').textContent=
+      String(Math.floor(seg/60)).padStart(2,'0')+':'+String(seg%60).padStart(2,'0');},1000);
+  else clearInterval(id);
+};
+
+/* recall */
+const REC=[
+  {t:'01 · MUESTRO',q:'¿Cómo sé si mi ejemplo sirve?',a:'¿Lo puede grabar una cámara?'},
+  {t:'02 · EXPLICO',q:'¿Cómo sé si mi final sirve?',a:'¿Alguien podría no estar de acuerdo?'},
+  {t:'03 · TIEMPO',q:'¿Cámara o decorado?',a:'Cámara = pretérito. Decorado = imperfecto.'}
+];
+const cr=document.getElementById('recall');
+REC.forEach(r=>{
+  const d=document.createElement('div');d.className='box';d.style.cursor='pointer';
+  d.innerHTML=`<span class="tag">${r.t}</span><p>${r.q}</p>`;
+  d.onclick=()=>{d.className='box mark';
+    d.innerHTML=`<span class="tag">${r.t}</span><p style="font-size:19px"><b>${r.a}</b></p>`;};
+  cr.appendChild(d);
+});
+
+/* drill */
+const D=[
+  {f:'«En la foto hay muchas personas y parece que es por la mañana.»',ok:'Describe',por:'Solo enumera lo que ve. A los 20 segundos se agota.'},
+  {f:'«El martes pasado perdí ese autobús y llegué tarde al examen.»',ok:'Cuenta',por:'Fecha concreta y hecho que una cámara podría grabar.'},
+  {f:'«Se ve gente esperando, algunos con paraguas.»',ok:'Describe',por:'Sigue en la foto. Todavía no ha entrado en su terreno.'},
+  {f:'«Desde entonces salgo diez minutos antes de casa.»',ok:'Cuenta',por:'Es el cambio en él. Esto es EXPLICO en voz alta.'},
+  {f:'«Normalmente la gente está cansada a esa hora.»',ok:'Describe',por:'Generaliza, no cuenta. Es decorado sin cámara.'},
+  {f:'«Me acuerdo de que aquel día me empapé entero.»',ok:'Cuenta',por:'Momento único y concreto. La cámara está grabando.'}
+];
+const dr=document.getElementById('drill');
+D.forEach(x=>{
+  const d=document.createElement('div');d.className='item';
+  d.innerHTML=`<span style="flex:1;min-width:260px">${x.f}</span>`;
+  ['Describe','Cuenta'].forEach(o=>{
+    const b=document.createElement('button');b.className='op';b.textContent=o;
+    b.onclick=()=>{
+      d.classList.add('res');
+      [...d.querySelectorAll('.op')].forEach(z=>z.className='op'+(z.textContent===x.ok?' bien':' mal'));
+    };
+    d.appendChild(b);
+  });
+  const p=document.createElement('span');p.className='por';p.textContent=x.por;d.appendChild(p);
+  dr.appendChild(d);
+});
+
+/* cronómetro del oral */
+const FASES=[[30,'Describo · qué veo'],[60,'Afirmo + Muestro · mi recuerdo'],[60,'Explico · qué cambió en mí'],[30,'Cierro · en general…']];
+let rest=240,cva=false,cid=null;
+function pintaC(){
+  const m=Math.floor(rest/60),s=rest%60;
+  const el=document.getElementById('crono');
+  el.textContent=m+':'+String(s).padStart(2,'0');
+  el.classList.toggle('rojo',rest<=30);
+  let ac=240,txt='Cierro · en general…';
+  for(const [d,t] of FASES){ if(rest>ac-d){txt=t;break} ac-=d; }
+  document.getElementById('fase').textContent=rest>0?txt:'Tiempo.';
+}
+document.getElementById('c-go').onclick=function(){
+  cva=!cva;this.textContent=cva?'Pausa':'Seguir';
+  if(cva)cid=setInterval(()=>{if(rest>0){rest--;pintaC()}else{clearInterval(cid);cva=false;
+    document.getElementById('c-go').textContent='Empezar'}},1000);
+  else clearInterval(cid);
+};
+document.getElementById('c-reset').onclick=()=>{
+  clearInterval(cid);cva=false;rest=240;pintaC();
+  document.getElementById('c-go').textContent='Empezar';
+};
+pintaC();ir(0);
+</script>
+</body>
+</html>

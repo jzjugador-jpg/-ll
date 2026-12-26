@@ -1,0 +1,48 @@
+</style>
+</head>
+<body>
+<div class="mancha" style="width:180px;height:150px;background:#FF3B3B;top:12%;left:-40px"></div>
+<div class="mancha" style="width:220px;height:180px;background:#2F7BFF;top:55%;right:-60px;animation-delay:-4s"></div>
+<div class="mancha" style="width:160px;height:140px;background:#FFD60A;bottom:4%;left:8%;animation-delay:-8s"></div>
+<div class="mancha" style="width:140px;height:120px;background:#22C55E;top:6%;right:18%;animation-delay:-2s"></div>
+<div class="wrap">
+<header class="top">
+  <div class="marca"><span class="mini" id="lalo-mini"></span> {{MARCA}}</div>
+  <div class="chip" id="chip">⭐ <span id="est">0</span> / <span id="est-tot">9</span></div>
+  <button class="hbtn" id="b-son" aria-pressed="true" title="Sonido">🔊</button>
+  <button class="hbtn" id="b-en" aria-pressed="false">English</button>
+  <button class="hbtn" id="b-profe" aria-pressed="false">Modo profe</button>
+</header>
+<section class="pant on" id="p-inicio">
+  <div class="inicio">
+    <div class="stage" style="background:linear-gradient(180deg,#E4F9FF,#FFF8EC)"><div id="inicio-escena" style="max-width:460px;margin:0 auto"></div></div>
+    <div>
+      <h1 class="titulo" id="titulo">{{TITULO}}</h1>
+      <div class="subt">{{SUBT}}</div>
+      <div class="bocadillo pop">{{HOLA}}<span class="en">{{HOLA_EN}}</span></div>
+      <p style="font-family:'Baloo 2';font-size:1.5rem;margin:18px 0 6px">¿Cómo te llamas?</p>
+      <input class="nombre-in" id="nombre" placeholder="Tu nombre" aria-label="Nombre del alumno">
+      <div class="fila"><button class="big" id="b-vamos">¡Vamos! {{VAMOS}}</button><button class="big blanco" id="b-probar">🔊 Probar</button></div>
+    </div>
+  </div>
+  <div class="profe">{{NOTA_INICIO}}</div>
+</section>
+<section class="pant" id="p-menu">
+  <div class="charla"><div class="cara-lalo" id="lalo-menu"></div><div class="bocadillo" id="bm"></div></div>
+  <div class="menu" id="menu"></div>
+  <div class="profe">{{NOTA_MENU}}</div>
+</section>
+<section class="pant" id="p-act"></section>
+<section class="pant" id="p-cert">
+  <div class="actbar noimp"><button class="volver" onclick="ir('menu')">← Menú</button><h2>Certificado</h2></div>
+  <div class="cert" id="cert-caja"></div>
+  <div class="profe">{{NOTA_CERT}}<div style="margin-top:8px"><button class="hbtn" id="c-forzar">Abrir el certificado sin todas las ⭐</button></div></div>
+</section>
+<section class="pant" id="p-plan">
+  <div class="actbar"><button class="volver" onclick="ir('menu')">← Menú</button><h2>Plan de clase</h2></div>
+  <div class="plan" id="plan-caja"></div>
+</section>
+</div>
+<script>
+(function(){
+"use strict";

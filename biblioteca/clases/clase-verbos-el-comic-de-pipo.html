@@ -1,0 +1,1768 @@
+<!--META
+titulo: ¡Súper Pipo! · El cómic de los verbos
+tema: los ocho verbos básicos y la frase «Yo salto» (responder a «¿Qué haces?»)
+objetivo: Dice qué hace con «Yo salto», «Yo como», «Yo duermo» y responde a la pregunta «¿Qué haces?» usando ocho verbos básicos en primera persona.
+nivel: A1
+edad: 5-7
+duracion: 50
+personaje: Pipo
+serie: ninguna
+mecanicas: panel de poderes, escucha y elige entre dos, cómic que se construye viñeta a viñeta, karaoke con ritmo, máquina de palanca, hazlo y dilo, portada final de cómic
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¡Súper Pipo! · El cómic de los verbos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --tinta:#181227; --papel:#FFFCF2; --blanco:#FFFFFF;
+  --amarillo:#FFF3C4; --amarilloB:#E0A800;
+  --heroe:#3D5AFE; --capa:#FF3D6E; --oro:#FFD43B;
+  --ok:#2FB67C; --no:#FF7A6B;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--tinta);min-height:100vh;overflow-x:hidden;
+  background-color:#FFF6E0;
+  background-image:
+    radial-gradient(circle at 12% 10%, #FFE08A 0%, transparent 34%),
+    radial-gradient(circle at 88% 12%, #9FD7FF 0%, transparent 34%),
+    radial-gradient(circle at 8% 82%, #FFB3C8 0%, transparent 36%),
+    radial-gradient(circle at 92% 86%, #B9F0C4 0%, transparent 34%),
+    radial-gradient(rgba(24,18,39,.11) 1.7px, transparent 1.8px);
+  background-size:auto,auto,auto,auto,16px 16px;
+  background-attachment:fixed;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.tit,.orden,.zas{font-family:'Baloo 2',system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer;border:none;color:inherit;background:none}
+:focus-visible{outline:5px solid #3D5AFE;outline-offset:4px;border-radius:14px}
+.wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 18px 80px}
+
+/* ───────── ESCENARIO: rayos de cómic y estrellas ───────── */
+.escenario{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.rayos-fondo{position:absolute;left:50%;top:8%;width:170vmax;height:170vmax;transform:translate(-50%,-50%);
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.55) 0 7deg,rgba(255,255,255,0) 7deg 16deg);
+  border-radius:50%;animation:giraLento 70s linear infinite;opacity:.75}
+@keyframes giraLento{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.chispa{position:absolute;font-size:26px;opacity:.5;animation:flotaFondo linear infinite}
+@keyframes flotaFondo{0%{transform:translateY(20px) rotate(0)}50%{transform:translateY(-40px) rotate(180deg)}100%{transform:translateY(20px) rotate(360deg)}}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+
+/* ───────── BARRA ───────── */
+.top{position:sticky;top:0;z-index:60;background:var(--tinta);color:#fff;box-shadow:0 6px 0 rgba(24,18,39,.2)}
+.top .in{max-width:1120px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top .marca{font-family:'Baloo 2';font-size:clamp(17px,2.6vw,24px);font-weight:800;margin-right:auto;display:flex;align-items:center;gap:8px}
+.top .marca .mini{display:inline-block;animation:bamboleo 2.2s ease-in-out infinite}
+@keyframes bamboleo{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+.estr{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 16px 4px 6px;
+  font-size:clamp(18px,2.6vw,24px);font-weight:900}
+.estr .gif{width:38px;height:38px}
+.estr.bump{animation:bump .6s cubic-bezier(.3,1.8,.5,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.45) rotate(-8deg)}100%{transform:scale(1)}}
+.top .tb{background:rgba(255,255,255,.14);border-radius:999px;padding:9px 16px;font-size:clamp(14px,2vw,17px);font-weight:800;color:#fff}
+.top .tb[aria-pressed="true"]{background:var(--oro);color:#111}
+
+/* ───────── GIF ───────── */
+.gif{display:inline-grid;place-items:center;line-height:1;vertical-align:middle;container-type:size}
+.gif img{width:100%;height:100%;object-fit:contain;display:block}
+.gif .alt{font-size:78cqh;line-height:1}
+
+/* ───────── BOTONES ───────── */
+.grande{display:inline-flex;align-items:center;gap:10px;background:var(--oro);color:#1c1530;border-radius:999px;padding:16px 40px;
+  font-size:clamp(20px,3.2vw,28px);font-weight:900;border:6px solid var(--tinta);box-shadow:0 7px 0 var(--tinta);
+  transition:transform .12s, box-shadow .12s}
+.grande:hover{transform:translateY(-3px) rotate(-1deg)}
+.grande:active{transform:translateY(5px);box-shadow:0 2px 0 var(--tinta)}
+.grande.verde{background:#51CF66}.grande.rosa{background:#FF8FB1}.grande.azul{background:#74C0FC}.grande.blanco{background:#fff}
+.grande[disabled]{opacity:.4;pointer-events:none}
+.pulso{animation:pulso 1.3s ease-in-out infinite}
+@keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.volver{background:#fff;border:5px solid var(--tinta);border-radius:999px;padding:9px 22px;font-size:clamp(16px,2.3vw,20px);
+  font-weight:900;margin:20px 0 4px;box-shadow:0 5px 0 var(--tinta);transition:transform .15s}
+.volver:hover{transform:translateX(-5px)}
+.oir{width:clamp(58px,9vw,76px);height:clamp(58px,9vw,76px);border-radius:50%;background:var(--oro);border:5px solid var(--tinta);
+  box-shadow:0 5px 0 var(--tinta);font-size:clamp(26px,4.4vw,36px);display:inline-grid;place-items:center;flex:none}
+.oir:active{transform:translateY(4px);box-shadow:0 1px 0 var(--tinta)}
+.oir.suena{animation:pulso .5s ease-in-out infinite}
+
+/* ───────── SECCIONES ───────── */
+.act{display:none}
+.act.on{display:block;animation:entra .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes entra{from{opacity:0;transform:scale(.92) translateY(26px)}to{opacity:1;transform:none}}
+.orden{font-size:clamp(28px,6vw,48px);font-weight:800;text-align:center;margin:10px 0 4px;line-height:1.1;display:flex;
+  justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.orden .l{display:inline-block;animation:letra .6s cubic-bezier(.3,1.9,.5,1) both}
+@keyframes letra{from{opacity:0;transform:translateY(-40px) scale(.4) rotate(-20deg)}to{opacity:1;transform:none}}
+.orden .gif{width:clamp(46px,8vw,70px);height:clamp(46px,8vw,70px)}
+
+/* progreso: el rayo que avanza */
+.prog{max-width:560px;margin:8px auto 18px;display:flex;align-items:center;gap:12px;font-weight:900;font-size:clamp(18px,2.6vw,24px)}
+.prog .pista{position:relative;flex:1;height:26px;background:#fff;border:5px solid var(--tinta);border-radius:999px}
+.prog .rell{position:absolute;left:0;top:0;bottom:0;border-radius:999px;width:0;transition:width .6s cubic-bezier(.3,1.5,.5,1);
+  background:repeating-linear-gradient(-45deg,#FFD43B 0 14px,#FFA94D 14px 28px);background-size:40px 40px;animation:rayas 1s linear infinite}
+@keyframes rayas{to{background-position:40px 0}}
+.prog .corre{position:absolute;top:-34px;left:0;font-size:38px;transition:left .6s cubic-bezier(.3,1.5,.5,1);transform:translateX(-50%)}
+.prog .corre.salta{animation:saltito .5s ease}
+@keyframes saltito{0%,100%{transform:translate(-50%,0)}45%{transform:translate(-50%,-26px) rotate(-18deg)}}
+.prog .num{min-width:64px;text-align:right}
+
+/* ───────── VIÑETAS Y GLOBOS DE CÓMIC ───────── */
+.vineta{position:relative;background:#fff;border:7px solid var(--tinta);border-radius:10px;box-shadow:10px 10px 0 rgba(24,18,39,.85);padding:16px}
+.globo{position:relative;display:inline-block;background:#fff;border:6px solid var(--tinta);border-radius:28px;padding:14px 26px;
+  font-family:'Baloo 2';font-weight:800;font-size:clamp(24px,4.2vw,40px);line-height:1.15;box-shadow:0 6px 0 var(--tinta)}
+.globo::after{content:"";position:absolute;left:36px;bottom:-30px;width:0;height:0;border:14px solid transparent;border-top:26px solid var(--tinta)}
+.globo::before{content:"";position:absolute;left:41px;bottom:-17px;z-index:2;width:0;height:0;border:9px solid transparent;border-top:18px solid #fff}
+.globo.arriba::after,.globo.arriba::before{display:none}
+.zas{position:absolute;z-index:5;display:grid;place-items:center;font-weight:800;color:var(--oro);
+  -webkit-text-stroke:5px var(--tinta);paint-order:stroke fill;font-size:clamp(26px,5vw,46px);
+  width:clamp(130px,22vw,200px);height:clamp(130px,22vw,200px);pointer-events:none;
+  background:var(--capa);clip-path:polygon(50% 0,61% 20%,83% 10%,79% 33%,100% 41%,82% 55%,96% 74%,73% 74%,74% 97%,54% 82%,37% 100%,32% 78%,10% 84%,17% 62%,0 50%,19% 37%,7% 16%,30% 20%,34% 0,50% 14%);
+  animation:zasSale .7s cubic-bezier(.3,1.9,.5,1) both}
+@keyframes zasSale{0%{transform:scale(0) rotate(-60deg);opacity:0}60%{transform:scale(1.15) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(-4deg)}}
+
+/* ───────── PORTADA ───────── */
+.portada{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:18px;align-items:center;padding:30px 0 10px}
+@media (max-width:760px){.portada{grid-template-columns:1fr;text-align:center}}
+.portada .caja-h{position:relative;justify-self:center;width:min(320px,78vw)}
+.portada h1{font-size:clamp(34px,7vw,66px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.portada h1 .l{display:inline-block;animation:letraOla 2.4s ease-in-out infinite}
+@keyframes letraOla{0%,100%{transform:translateY(0)}25%{transform:translateY(-12px)}}
+.portada label{display:block;margin-top:16px;font-size:clamp(18px,2.6vw,22px);font-weight:900}
+.portada input{font-family:inherit;font-size:clamp(20px,3vw,26px);font-weight:900;padding:12px 18px;border:6px solid var(--tinta);
+  border-radius:20px;width:min(340px,100%);margin:8px 0 16px;box-shadow:0 6px 0 var(--tinta)}
+.bocadillo{background:#fff;border:6px solid var(--tinta);border-radius:26px;padding:14px 22px;font-family:'Baloo 2';font-weight:800;
+  font-size:clamp(22px,3.4vw,32px);display:inline-block;min-height:34px;box-shadow:0 6px 0 var(--tinta);margin-top:10px}
+.nube-chispa{position:absolute;right:-10px;top:0;width:88px;height:88px;animation:flota 2.4s ease-in-out infinite}
+
+/* ───────── PIPO (SVG) ───────── */
+svg.pipo{width:100%;height:auto;display:block;overflow:visible}
+svg.pipo .todo,svg.pipo .brazo,svg.pipo .pierna,svg.pipo .cabeza,svg.pipo .capa{transform-box:view-box}
+svg.pipo .brazo.i{transform-origin:70px 150px}
+svg.pipo .brazo.d{transform-origin:130px 150px}
+svg.pipo .pierna.i{transform-origin:86px 214px}
+svg.pipo .pierna.d{transform-origin:114px 214px}
+svg.pipo .cabeza{transform-origin:100px 118px}
+svg.pipo .capa{transform-origin:100px 130px;animation:capaOndea 2.2s ease-in-out infinite}
+@keyframes capaOndea{0%,100%{transform:skewX(0deg) scaleX(1)}50%{transform:skewX(-7deg) scaleX(1.06)}}
+svg.pipo .todo{animation:respira 3s ease-in-out infinite}
+@keyframes respira{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+svg.pipo .parpado{transform-box:view-box;transform-origin:center;transition:transform .12s;transform:scaleY(0)}
+svg.pipo .ojo.pesta .parpado{animation:pesta 4.6s infinite}
+@keyframes pesta{0%,95%,100%{transform:scaleY(0)}97%{transform:scaleY(1)}}
+svg.pipo .boca{transition:d .1s}
+svg.pipo.habla .boca-abre{animation:bocaAbre .28s ease-in-out infinite alternate}
+@keyframes bocaAbre{from{transform:scaleY(.35)}to{transform:scaleY(1.15)}}
+svg.pipo .boca-abre{transform-box:view-box;transform-origin:100px 116px;transform:scaleY(.35)}
+svg.pipo .prop{display:none}
+svg.pipo .lineas{display:none}
+svg.pipo .brazo,svg.pipo .pierna,svg.pipo .todo,svg.pipo .cabeza{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+
+/* poses */
+svg.pipo.p-correr .todo{animation:corriendo .5s ease-in-out infinite}
+@keyframes corriendo{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-9px) rotate(-11deg)}}
+svg.pipo.p-correr .pierna.i{animation:pasoA .34s linear infinite}
+svg.pipo.p-correr .pierna.d{animation:pasoB .34s linear infinite}
+svg.pipo.p-correr .brazo.i{animation:pasoB .34s linear infinite}
+svg.pipo.p-correr .brazo.d{animation:pasoA .34s linear infinite}
+svg.pipo.p-correr .lineas{display:block;animation:lineasVan .3s linear infinite}
+@keyframes pasoA{0%,100%{transform:rotate(38deg)}50%{transform:rotate(-38deg)}}
+@keyframes pasoB{0%,100%{transform:rotate(-38deg)}50%{transform:rotate(38deg)}}
+@keyframes lineasVan{from{opacity:.35;transform:translateX(6px)}to{opacity:1;transform:translateX(-10px)}}
+
+svg.pipo.p-saltar .todo{animation:saltando .72s cubic-bezier(.35,0,.35,1) infinite}
+@keyframes saltando{0%,100%{transform:translateY(0) scaleY(.94) scaleX(1.05)}30%{transform:translateY(-58px) scaleY(1.07) scaleX(.95)}60%{transform:translateY(-44px)}}
+svg.pipo.p-saltar .pierna.i{transform:rotate(26deg)}
+svg.pipo.p-saltar .pierna.d{transform:rotate(-26deg)}
+svg.pipo.p-saltar .brazo.i{transform:rotate(155deg)}
+svg.pipo.p-saltar .brazo.d{transform:rotate(-155deg)}
+
+svg.pipo.p-bailar .todo{animation:bailando .62s ease-in-out infinite}
+@keyframes bailando{0%,100%{transform:rotate(-9deg) translateX(-8px)}50%{transform:rotate(9deg) translateX(8px)}}
+svg.pipo.p-bailar .brazo.i{animation:brazoBaileA .62s ease-in-out infinite}
+svg.pipo.p-bailar .brazo.d{animation:brazoBaileB .62s ease-in-out infinite}
+@keyframes brazoBaileA{0%,100%{transform:rotate(140deg)}50%{transform:rotate(35deg)}}
+@keyframes brazoBaileB{0%,100%{transform:rotate(-35deg)}50%{transform:rotate(-140deg)}}
+svg.pipo.p-bailar .pierna.i{animation:pasoA .62s ease-in-out infinite}
+svg.pipo.p-bailar .pierna.d{animation:pasoB .62s ease-in-out infinite}
+svg.pipo.p-bailar .prop.notas{display:block}
+
+svg.pipo.p-cantar .brazo.d{transform:rotate(-158deg)}
+svg.pipo.p-cantar .prop.micro{display:block}
+svg.pipo.p-cantar .prop.notas{display:block}
+svg.pipo.p-cantar .boca-abre{transform:scaleY(1.2)}
+svg.pipo.p-cantar .cabeza{animation:cantaCabeza .5s ease-in-out infinite}
+@keyframes cantaCabeza{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+
+svg.pipo.p-comer .brazo.d{animation:aBoca .6s ease-in-out infinite}
+@keyframes aBoca{0%,100%{transform:rotate(-120deg)}50%{transform:rotate(-162deg)}}
+svg.pipo.p-comer .prop.pizza{display:block;animation:aBocaProp .6s ease-in-out infinite}
+@keyframes aBocaProp{0%,100%{transform:translate(16px,26px) rotate(-14deg)}50%{transform:translate(0,0) rotate(4deg)}}
+svg.pipo.p-comer .prop{transform-box:view-box;transform-origin:120px 96px}
+svg.pipo.p-comer .boca-abre{animation:bocaAbre .3s ease-in-out infinite alternate}
+
+svg.pipo.p-beber .brazo.d{transform:rotate(-160deg)}
+svg.pipo.p-beber .prop.vaso{display:block}
+svg.pipo.p-beber .cabeza{transform:rotate(-13deg)}
+svg.pipo.p-beber .prop.gotas{display:block}
+
+svg.pipo.p-dormir .todo{animation:duerme 3.4s ease-in-out infinite}
+@keyframes duerme{0%,100%{transform:rotate(-6deg) translateY(0) scale(1)}50%{transform:rotate(-6deg) translateY(4px) scale(1.03)}}
+svg.pipo.p-dormir .parpado{transform:scaleY(1)}
+svg.pipo.p-dormir .ojo.pesta .parpado{animation:none}
+svg.pipo.p-dormir .cabeza{transform:rotate(-16deg)}
+svg.pipo.p-dormir .prop.zzz{display:block}
+svg.pipo.p-dormir .brazo.i{transform:rotate(12deg)}
+svg.pipo.p-dormir .brazo.d{transform:rotate(-12deg)}
+
+svg.pipo.p-leer .brazo.i{transform:rotate(-58deg)}
+svg.pipo.p-leer .brazo.d{transform:rotate(58deg)}
+svg.pipo.p-leer .prop.libro{display:block}
+svg.pipo.p-leer .cabeza{transform:rotate(6deg)}
+svg.pipo.p-leer .pupila{transform:translateY(5px)}
+
+svg.pipo.saluda .brazo.d{animation:saludo .5s ease-in-out 4}
+@keyframes saludo{0%,100%{transform:rotate(-130deg)}50%{transform:rotate(-176deg)}}
+svg.pipo.salta .todo{animation:saltoUno .75s cubic-bezier(.3,1.6,.5,1)}
+@keyframes saltoUno{0%,100%{transform:translateY(0)}40%{transform:translateY(-62px) rotate(-8deg)}}
+svg.pipo .pupila{transition:transform .3s}
+
+/* ───────── MENÚ ───────── */
+.menu-cab{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px;flex-wrap:wrap}
+.menu-cab .pipo-mini{width:120px}
+.menu-cab .bocadillo{margin:0}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:26px}
+.mt{position:relative;border:7px solid var(--tinta);border-radius:28px;padding:18px 18px 16px;text-align:left;
+  box-shadow:9px 9px 0 var(--tinta);animation:tarjetaEntra .6s cubic-bezier(.3,1.7,.5,1) both;transition:transform .18s,filter .2s}
+.mt:hover{filter:brightness(1.07);transform:translate(-3px,-3px)}
+.mt:hover .e{animation:meneo .5s ease-in-out infinite}
+@keyframes tarjetaEntra{from{opacity:0;transform:scale(.3) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes meneo{0%,100%{transform:rotate(-10deg) scale(1.1)}50%{transform:rotate(10deg) scale(1.1)}}
+.mt .e{font-size:clamp(56px,11vw,84px);line-height:1;display:inline-block}
+.mt .e .gif{width:clamp(60px,11vw,88px);height:clamp(60px,11vw,88px)}
+.mt h3{font-size:clamp(22px,3.4vw,29px);font-weight:800;margin:6px 0 2px;line-height:1.1}
+.mt p{font-size:clamp(16px,2.2vw,19px);font-weight:800;opacity:.85}
+.mt .min{display:inline-block;margin-top:8px;background:rgba(24,18,39,.18);border-radius:999px;padding:3px 13px;font-size:15px;font-weight:900}
+.mt .num{position:absolute;left:-12px;top:-14px;width:52px;height:52px;display:grid;place-items:center;background:var(--tinta);color:#fff;
+  border-radius:50%;font-family:'Baloo 2';font-size:28px;font-weight:800}
+.mt .sello{position:absolute;right:10px;top:10px;width:72px;height:72px;border-radius:50%;background:#51CF66;border:5px solid var(--tinta);
+  display:none;place-items:center;font-size:40px;font-weight:900;color:#fff;transform:rotate(-12deg)}
+.mt.hecha{filter:saturate(.5)}
+.mt.hecha .sello{display:grid}
+.mt.sellando .sello{animation:sello .7s cubic-bezier(.3,2,.5,1)}
+@keyframes sello{0%{transform:scale(3) rotate(-40deg);opacity:0}60%{transform:scale(.9) rotate(-8deg);opacity:1}100%{transform:scale(1) rotate(-12deg)}}
+.mt.final{grid-column:1/-1;text-align:center;background:linear-gradient(90deg,#FF6B6B,#FFA94D,#FFD43B,#51CF66,#74C0FC,#C084FC,#FF8FB1);
+  background-size:300% 100%;animation:tarjetaEntra .6s cubic-bezier(.3,1.7,.5,1) both, arcoiris 5s linear infinite}
+.mt.final h3{font-size:clamp(28px,5vw,44px);color:#fff;-webkit-text-stroke:2px var(--tinta);paint-order:stroke fill}
+.mt.final p{color:#fff;opacity:1;text-shadow:0 2px 0 var(--tinta)}
+.mt.final.cerrada{filter:grayscale(.75)}
+.mt.final .candado{font-size:56px;display:inline-block;animation:meneo 1.4s ease-in-out infinite}
+.mt.final.abierta{animation:tarjetaEntra .6s both, arcoiris 2s linear infinite, pulso 1s ease-in-out infinite}
+@keyframes arcoiris{to{background-position:300% 0}}
+.mt.profe{background:var(--amarillo);border-style:dashed;display:none}
+body.profe-on .mt.profe{display:block}
+
+/* ───────── EFECTOS GLOBALES ───────── */
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:95}
+.gifpop{position:fixed;z-index:96;pointer-events:none;width:clamp(120px,20vw,190px);height:clamp(120px,20vw,190px);
+  animation:gifpop 1.7s cubic-bezier(.3,1.6,.5,1) forwards;filter:drop-shadow(0 8px 0 rgba(24,18,39,.2))}
+@keyframes gifpop{0%{transform:scale(0) rotate(-30deg);opacity:0}18%{transform:scale(1.25) rotate(8deg);opacity:1}
+  30%{transform:scale(1) rotate(-4deg)}75%{transform:scale(1) translateY(-10px);opacity:1}100%{transform:scale(.6) translateY(-90px);opacity:0}}
+.elogio{position:fixed;left:50%;top:36%;z-index:97;pointer-events:none;font-family:'Baloo 2';font-weight:800;
+  font-size:clamp(54px,11vw,120px);white-space:nowrap;transform:translate(-50%,-50%);animation:elogioSale 1.6s ease forwards}
+.elogio .l{display:inline-block;-webkit-text-stroke:5px var(--tinta);paint-order:stroke fill;animation:elogioLetra .55s cubic-bezier(.3,2,.5,1) both}
+@keyframes elogioLetra{from{transform:translateY(80px) scale(.2) rotate(30deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes elogioSale{0%,70%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%) scale(1.2)}}
+.volador{position:fixed;z-index:98;pointer-events:none;line-height:1;will-change:transform}
+.pista-luz{animation:pistaLuz 1s ease-in-out infinite !important}
+@keyframes pistaLuz{0%,100%{box-shadow:9px 9px 0 var(--tinta),0 0 0 0 rgba(255,212,59,.9)}50%{box-shadow:9px 9px 0 var(--tinta),0 0 0 18px rgba(255,212,59,0)}}
+
+/* overlay fin de actividad */
+.fin{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(24,18,39,.74);overflow:hidden}
+.fin.on{display:grid;animation:fundido .3s ease}
+@keyframes fundido{from{opacity:0}to{opacity:1}}
+.fin .rayos{position:absolute;left:50%;top:50%;width:190vmax;height:190vmax;transform:translate(-50%,-50%);
+  background:repeating-conic-gradient(from 0deg,rgba(255,212,59,.38) 0 10deg,rgba(255,255,255,0) 10deg 20deg);
+  animation:rayosGira 9s linear infinite;border-radius:50%}
+@keyframes rayosGira{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.fin .caja{position:relative;text-align:center;color:#fff;padding:20px}
+.fin .estrella{width:clamp(180px,34vw,290px);height:clamp(180px,34vw,290px);margin:0 auto;animation:estrellaEntra 1.1s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes estrellaEntra{0%{transform:scale(0) rotate(-540deg)}70%{transform:scale(1.2) rotate(15deg)}100%{transform:scale(1) rotate(0)}}
+.fin .orbita{position:absolute;left:50%;top:clamp(90px,17vw,145px);width:0;height:0;animation:orbita 5s linear infinite}
+.fin .orbita .gif{position:absolute;width:clamp(64px,11vw,100px);height:clamp(64px,11vw,100px);margin:-50px 0 0 -50px}
+@keyframes orbita{to{transform:rotate(360deg)}}
+.fin h2{font-size:clamp(52px,10vw,110px);font-weight:800;line-height:1;margin-top:8px}
+.fin h2 .l{display:inline-block;-webkit-text-stroke:5px var(--tinta);paint-order:stroke fill;animation:letraOla 1.2s ease-in-out infinite}
+.fin .mas{font-family:'Baloo 2';font-size:clamp(34px,6vw,60px);font-weight:800;animation:pulso 1s infinite;margin:4px 0 12px}
+.fin .grande{animation:pulso 1.1s infinite;opacity:0}
+.fin .grande.ya{opacity:1}
+
+/* ───────── 1 · PANEL DE PODERES ───────── */
+.zona-poderes{display:grid;grid-template-columns:minmax(210px,320px) 1fr;gap:22px;align-items:center;margin-top:10px}
+@media (max-width:820px){.zona-poderes{grid-template-columns:1fr}}
+.escena-p{position:relative;background:#fff;border:7px solid var(--tinta);border-radius:26px;box-shadow:9px 9px 0 var(--tinta);
+  padding:14px;overflow:hidden;background-image:repeating-linear-gradient(-45deg,rgba(61,90,254,.07) 0 18px,transparent 18px 36px)}
+.escena-p .suelo{position:absolute;left:0;right:0;bottom:0;height:34px;background:var(--tinta);opacity:.12}
+.mando{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.poder{position:relative;border:7px solid var(--tinta);border-radius:26px;padding:12px 8px 10px;text-align:center;
+  box-shadow:0 8px 0 var(--tinta);transition:transform .12s,box-shadow .12s}
+.poder:active{transform:translateY(6px);box-shadow:0 2px 0 var(--tinta)}
+.poder .e{font-size:clamp(56px,13vw,92px);line-height:1;display:block}
+.poder .e .gif{width:clamp(60px,13vw,96px);height:clamp(60px,13vw,96px)}
+.poder .t{display:block;font-family:'Baloo 2';font-size:clamp(19px,3vw,26px);font-weight:800;margin-top:2px}
+.poder.usado::after{content:"✓";position:absolute;right:6px;top:2px;font-size:30px;font-weight:900;color:var(--ok);-webkit-text-stroke:2px var(--tinta)}
+.poder.activo{animation:pulso .7s ease-in-out infinite}
+.frase-grande{font-family:'Baloo 2';font-size:clamp(34px,7vw,64px);font-weight:800;text-align:center;margin:10px 0 6px;min-height:1.2em}
+.frase-grande .yo{color:var(--heroe)}
+.dilo{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:6px}
+
+/* ───────── 2 · ESCUCHA Y ELIGE ───────── */
+.zona-dos{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:22px;align-items:center;margin-top:6px}
+@media (max-width:820px){.zona-dos{grid-template-columns:1fr}}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.opcion{border:7px solid var(--tinta);border-radius:28px;padding:18px 10px;text-align:center;box-shadow:0 9px 0 var(--tinta);
+  transition:transform .15s;background:#fff}
+.opcion:hover{transform:translateY(-5px) rotate(-1.5deg)}
+.opcion .e{font-size:clamp(56px,13vw,110px);line-height:1;display:block}
+.opcion .e .gif{width:clamp(60px,13vw,110px);height:clamp(60px,13vw,110px)}
+.opcion .t{display:block;font-family:'Baloo 2';font-size:clamp(20px,3.2vw,30px);font-weight:800}
+.opcion.bien{animation:bienBota .6s cubic-bezier(.3,1.9,.5,1)}
+@keyframes bienBota{0%{transform:scale(1)}45%{transform:scale(1.18) rotate(5deg)}100%{transform:scale(1)}}
+.opcion.mal{animation:noNo .5s ease;opacity:.55}
+@keyframes noNo{0%,100%{transform:translateX(0)}20%{transform:translateX(-14px) rotate(-4deg)}40%{transform:translateX(14px) rotate(4deg)}60%{transform:translateX(-9px)}80%{transform:translateX(9px)}}
+.pide{display:flex;justify-content:center;align-items:center;gap:14px;margin:4px 0 16px;flex-wrap:wrap}
+
+/* ───────── 3 · EL CÓMIC ───────── */
+.tira{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 18px}
+@media (max-width:700px){.tira{grid-template-columns:repeat(4,1fr);gap:6px}}
+.tira .cuadro{aspect-ratio:1;border:5px solid var(--tinta);border-radius:8px;background:#fff;display:grid;place-items:center;
+  font-size:clamp(22px,6vw,44px);opacity:.3;transition:opacity .3s,transform .3s}
+.tira .cuadro.ok{opacity:1;animation:cuadroEntra .5s cubic-bezier(.3,1.9,.5,1)}
+@keyframes cuadroEntra{from{transform:scale(0) rotate(-25deg)}to{transform:none}}
+.tira .cuadro .gif{width:80%;height:80%}
+.escena-comic{position:relative;background:#fff;border:7px solid var(--tinta);border-radius:12px;box-shadow:10px 10px 0 var(--tinta);
+  padding:16px;display:grid;grid-template-columns:minmax(180px,270px) 1fr;gap:18px;align-items:center;overflow:hidden;
+  background-image:radial-gradient(rgba(24,18,39,.1) 1.5px,transparent 1.6px);background-size:12px 12px}
+@media (max-width:760px){.escena-comic{grid-template-columns:1fr}}
+.tres{display:grid;gap:12px}
+.palabra-op{border:6px solid var(--tinta);border-radius:26px;padding:12px 16px;font-family:'Baloo 2';font-weight:800;
+  font-size:clamp(24px,4vw,36px);box-shadow:0 7px 0 var(--tinta);background:#fff;text-align:center;transition:transform .15s}
+.palabra-op:hover{transform:translateX(6px)}
+.palabra-op.bien{background:var(--ok);color:#fff;animation:bienBota .6s}
+.palabra-op.mal{animation:noNo .5s ease;opacity:.5}
+
+/* ───────── 4 · KARAOKE ───────── */
+.karaoke{background:#fff;border:7px solid var(--tinta);border-radius:28px;box-shadow:9px 9px 0 var(--tinta);padding:20px;margin-top:8px}
+.verso{font-family:'Baloo 2';font-size:clamp(26px,5vw,46px);font-weight:800;line-height:1.35;text-align:center;opacity:.28;transition:opacity .3s}
+.verso.activo{opacity:1}
+.verso .w{display:inline-block;padding:0 4px;border-radius:10px;transition:transform .15s,background .15s}
+.verso .w.on{background:var(--oro);transform:scale(1.22) rotate(-3deg)}
+.pulso-ritmo{display:flex;gap:10px;justify-content:center;margin:14px 0 4px}
+.pulso-ritmo span{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--tinta)}
+.pulso-ritmo span.on{background:var(--capa);transform:scale(1.3)}
+.zona-canta{display:grid;grid-template-columns:minmax(180px,260px) 1fr;gap:20px;align-items:center}
+@media (max-width:760px){.zona-canta{grid-template-columns:1fr}}
+
+/* ───────── 5 · LA MÁQUINA ───────── */
+.zona-maq{display:grid;grid-template-columns:minmax(190px,280px) 1fr;gap:22px;align-items:center;margin-top:6px}
+@media (max-width:860px){.zona-maq{grid-template-columns:1fr}}
+.maquina{position:relative;background:linear-gradient(180deg,#3D5AFE,#2B3EC9);border:8px solid var(--tinta);border-radius:34px;
+  box-shadow:10px 10px 0 var(--tinta);padding:22px 20px 26px;max-width:560px;margin:6px auto 0}
+.maquina .luces{display:flex;gap:10px;justify-content:center;margin-bottom:12px}
+.maquina .luces i{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--tinta);opacity:.4}
+.maquina.gira .luces i{animation:luz .4s linear infinite}
+.maquina .luces i:nth-child(2){animation-delay:.1s}.maquina .luces i:nth-child(3){animation-delay:.2s}
+.maquina .luces i:nth-child(4){animation-delay:.3s}.maquina .luces i:nth-child(5){animation-delay:.4s}
+@keyframes luz{0%,100%{opacity:.35}50%{opacity:1;background:var(--oro)}}
+.ventana{display:flex;gap:12px;align-items:stretch;justify-content:center}
+.rodillo{flex:1;height:clamp(150px,26vw,200px);background:#fff;border:7px solid var(--tinta);border-radius:22px;overflow:hidden;position:relative}
+.rodillo.fijo{flex:0 0 32%;display:grid;place-items:center;font-family:'Baloo 2';font-size:clamp(38px,8vw,68px);font-weight:800;color:var(--heroe)}
+.rodillo .cinta{position:absolute;left:0;right:0;top:0;will-change:transform}
+.rodillo .celda{height:clamp(150px,26vw,200px);display:grid;place-items:center;gap:0}
+.rodillo .celda .e{font-size:clamp(50px,10vw,86px);line-height:1}
+.rodillo .celda .e .gif{width:clamp(54px,10vw,88px);height:clamp(54px,10vw,88px)}
+.rodillo .celda .t{font-family:'Baloo 2';font-size:clamp(20px,3.4vw,30px);font-weight:800}
+.palanca{position:absolute;right:-26px;top:44%;width:34px;height:120px;transform-origin:bottom center;transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
+.palanca .bola{position:absolute;top:-14px;left:-9px;width:52px;height:52px;border-radius:50%;background:var(--capa);border:6px solid var(--tinta)}
+.palanca .palo{position:absolute;bottom:0;left:8px;width:18px;height:100%;background:#fff;border:5px solid var(--tinta);border-radius:12px}
+.maquina.abajo .palanca{transform:rotate(42deg)}
+@media (max-width:620px){.palanca{right:-14px;transform:scale(.8);transform-origin:bottom center}}
+.premio{text-align:center;margin-top:16px;min-height:2.4em}
+
+/* ───────── 6 · HAZ Y DILO ───────── */
+.zona-haz{display:grid;grid-template-columns:minmax(190px,280px) 1fr;gap:20px;align-items:center}
+@media (max-width:800px){.zona-haz{grid-template-columns:1fr}}
+.carta-haz{position:relative;border:8px solid var(--tinta);border-radius:30px;box-shadow:10px 10px 0 var(--tinta);padding:22px 16px;text-align:center}
+.carta-haz .e{font-size:clamp(80px,20vw,150px);line-height:1;display:block}
+.carta-haz .e .gif{width:clamp(90px,20vw,160px);height:clamp(90px,20vw,160px)}
+.carta-haz .t{font-family:'Baloo 2';font-size:clamp(30px,5.5vw,52px);font-weight:800}
+.carta-haz.gira{animation:cartaGira .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cartaGira{from{transform:rotateY(90deg) scale(.7)}to{transform:none}}
+.jurado{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+
+/* ───────── PORTADA FINAL ───────── */
+.escena-final{position:relative;background:#fff;border:8px solid var(--tinta);border-radius:14px;box-shadow:12px 12px 0 var(--tinta);
+  padding:18px;overflow:hidden;min-height:clamp(380px,62vh,620px);display:grid;place-items:center;
+  background-image:repeating-conic-gradient(from 0deg,rgba(255,212,59,.35) 0 9deg,rgba(255,255,255,0) 9deg 18deg)}
+.escena-final .pipo-final{width:min(320px,62vw);position:relative;z-index:3;pointer-events:none}
+.rejilla-f{position:absolute;inset:14px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:10px;z-index:2}
+.vf{border:5px solid var(--tinta);border-radius:8px;background:rgba(255,255,255,.94);display:grid;place-items:center;font-size:clamp(28px,6vw,54px);
+  box-shadow:0 5px 0 rgba(24,18,39,.5);transition:transform .2s}
+.vf:hover{transform:scale(1.05)}
+.vf .gif{width:70%;height:70%}
+.vf.ya{background:var(--oro);opacity:.55}
+.titulo-final{position:absolute;left:0;right:0;top:38%;z-index:4;text-align:center;pointer-events:none}
+.titulo-final .l{display:inline-block;font-family:'Baloo 2';font-size:clamp(46px,11vw,110px);font-weight:800;
+  -webkit-text-stroke:6px var(--tinta);paint-order:stroke fill;animation:letra .7s cubic-bezier(.3,1.9,.5,1) both,letraOla 1.6s ease-in-out infinite}
+.titulo-final .lema{display:block;margin-top:6px;font-family:'Baloo 2';font-size:clamp(22px,4vw,38px);font-weight:800;background:#fff;
+  border:5px solid var(--tinta);border-radius:999px;padding:6px 20px;display:inline-block}
+.cartel-f{text-align:center;margin-top:16px;min-height:3em;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+.cartel-f .cuenta{background:#fff;border:6px solid var(--tinta);border-radius:999px;padding:8px 22px;font-family:'Baloo 2';
+  font-size:clamp(22px,3.6vw,32px);font-weight:800}
+.cerrada-aviso{text-align:center;padding:40px 10px}
+.cerrada-aviso .estrellas-faltan{font-size:clamp(40px,9vw,72px);letter-spacing:6px}
+
+/* ───────── CERTIFICADO ───────── */
+.cert{background:var(--papel);border:10px double var(--tinta);border-radius:26px;padding:26px 22px;text-align:center;max-width:820px;margin:12px auto 0;
+  box-shadow:10px 10px 0 rgba(24,18,39,.85);position:relative}
+.cert::before{content:"";position:absolute;inset:10px;border:4px solid var(--tinta);border-radius:16px;pointer-events:none}
+.cert h2{font-size:clamp(30px,5.4vw,46px);font-weight:800}
+.cert .sello-cert{width:clamp(80px,16vw,120px);height:clamp(80px,16vw,120px);margin:0 auto 4px}
+.cert .nom{font-family:'Baloo 2';font-size:clamp(40px,8vw,76px);font-weight:800;color:var(--capa);-webkit-text-stroke:3px var(--tinta);
+  paint-order:stroke fill;line-height:1.1;margin:6px 0}
+.cert .ya{font-weight:900;font-size:clamp(18px,2.6vw,22px);margin-top:12px}
+.cert .frase-cert{display:inline-block;background:#fff;border:5px solid var(--tinta);border-radius:999px;padding:8px 18px;margin:6px 5px;
+  font-family:'Baloo 2';font-size:clamp(20px,3.2vw,28px);font-weight:800}
+.cert .pals{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:14px}
+.cert .pals span{border:4px solid var(--tinta);border-radius:18px;padding:6px 14px;font-size:clamp(17px,2.4vw,21px);font-weight:900}
+.cert .sub-c{font-weight:900;opacity:.7;font-size:17px;margin-top:10px}
+.cert .deber{background:var(--amarillo);border:5px solid var(--amarilloB);border-radius:20px;padding:16px 18px;font-size:clamp(18px,2.6vw,22px);
+  font-weight:900;margin-top:16px;text-align:left}
+.cert .estrellas-c{font-size:clamp(34px,6vw,50px);letter-spacing:4px;margin:6px 0}
+.cert .estrellas-c span{display:inline-block;animation:flota 2s ease-in-out infinite}
+.acciones{text-align:center;margin-top:18px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ───────── PROFE ───────── */
+.nota{display:none;background:var(--amarillo);border:5px dashed var(--amarilloB);border-radius:24px;padding:16px 20px;margin:26px auto 0;max-width:880px;
+  font-size:clamp(15px,2.1vw,18px);font-weight:700;line-height:1.5}
+body.profe-on .nota{display:block}
+.nota p{margin-top:7px}
+.nota input{font-family:inherit;font-size:15px;padding:6px 10px;border:3px solid var(--amarilloB);border-radius:10px;width:min(460px,100%)}
+.nota button.mini{background:#fff;border:3px solid var(--amarilloB);border-radius:999px;padding:5px 14px;font-weight:900;margin:4px 4px 0 0}
+.solo-profe{display:none}
+body.profe-on .solo-profe{display:inline-flex}
+.plan{background:var(--amarillo);border:5px dashed var(--amarilloB);border-radius:28px;padding:24px;font-size:clamp(15px,2.1vw,18px);
+  font-weight:700;line-height:1.55;margin-top:14px}
+.plan h4{font-size:22px;font-weight:800;margin:16px 0 6px;font-family:'Baloo 2'}
+.plan table{width:100%;border-collapse:collapse;margin-top:8px}
+.plan td{border-bottom:1px solid rgba(0,0,0,.14);padding:6px 4px}
+.plan td:last-child{text-align:right;font-weight:800}
+
+.en{display:none;font-size:15px;font-weight:800;opacity:.6}
+body.en-on .en{display:block}
+
+@media print{
+  body{background:#fff}
+  .top,.volver,.acciones,.nota,.escenario,#fx,.fin,.gifpop,.elogio{display:none!important}
+  .act{display:none!important}
+  #act-cert{display:block!important;animation:none}
+  .cert{border-color:#000;box-shadow:none}
+  *{animation:none!important}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .escenario .chispa,.rayos-fondo{display:none}
+}
+</style>
+</head>
+<body>
+<div class="escenario" aria-hidden="true">
+  <div class="rayos-fondo"></div>
+  <div id="chispas"></div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="top"><div class="in">
+  <span class="marca"><span class="mini">🦸</span> ¡Súper Pipo!</span>
+  <span class="estr" id="estr" aria-live="polite"><span data-gif="2b50" data-alt="⭐"></span><span id="estr-num">0 / 6</span></span>
+  <button class="tb" id="btn-sonido" aria-pressed="true" title="Sonido">🔊</button>
+  <button class="tb" id="btn-en" aria-pressed="false">English</button>
+  <button class="tb" id="btn-profe" aria-pressed="false">Modo profe</button>
+</div></div>
+
+<!-- overlay de fin de actividad -->
+<div class="fin" id="fin" role="dialog" aria-label="Actividad terminada">
+  <div class="rayos"></div>
+  <div class="caja">
+    <div class="orbita" id="fin-orbita"></div>
+    <div class="estrella" id="fin-estrella"></div>
+    <h2 id="fin-tit"></h2>
+    <div class="mas" id="fin-mas">⭐ +1</div>
+    <button class="grande verde" id="fin-seguir">Seguir ▶</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ═════════ PORTADA ═════════ -->
+<section class="act on" id="portada">
+  <div class="portada">
+    <div class="caja-h">
+      <button id="pipo-portada-btn" aria-label="Toca a Pipo" style="width:100%"><div id="pipo-portada"></div></button>
+      <span class="nube-chispa" data-gif="26a1" data-alt="⚡"></span>
+    </div>
+    <div>
+      <h1 id="titulo-portada">¡Súper Pipo!</h1>
+      <div style="margin-top:6px"><span class="tit" style="font-size:clamp(20px,3.4vw,30px);font-weight:800">El cómic de los verbos</span></div>
+      <div class="bocadillo" id="bocadillo-portada"></div>
+      <label for="in-nombre">¿Cómo te llamas?</label>
+      <input id="in-nombre" placeholder="Tu nombre" autocomplete="off">
+      <br><button class="grande pulso" id="btn-empezar">¡Vamos! ▶</button>
+      <button class="grande blanco" id="btn-probar" style="margin-left:10px">🔊 Probar el sonido</button>
+      <div id="voz-aviso" style="font-weight:900;margin-top:10px"></div>
+    </div>
+  </div>
+  <div class="nota"><b>Objetivo de la clase:</b> Dice qué hace con «Yo salto», «Yo como», «Yo duermo» y responde a «¿Qué haces?» con ocho verbos básicos.
+    <p><b>Di esto:</b> «Este es Pipo. Pipo tiene ocho poderes. ¡Y hoy tú vas a tener los mismos poderes!»</p>
+    <p><b>Cómo funciona:</b> seis juegos en el menú, en el orden que quieras. Cada juego terminado da una estrella ⭐ y sella la tarjeta. Con las seis estrellas se abre <b>la portada del cómic</b> y, al terminarla, el certificado. Si el tiempo no llega, abre la portada tú desde su nota amarilla.</p>
+    <p><b>Una sola estructura en toda la clase:</b> <i>Yo + verbo</i> («Yo salto»). No se explica la conjugación: se copia el bloque entero. La pregunta «¿Qué haces?» solo se escucha y se contesta.</p>
+    <p><b>Muévete tú también:</b> esta clase es de acciones. Cada vez que Pipo hace algo, hazlo tú delante de la cámara. El niño de 6 años copia al adulto antes que a la pantalla.</p>
+    <p><b>Sonido:</b> todo suena por el ordenador. Comparte pantalla <b>con audio</b>. Si el audio no llega, lee tú en voz alta lo que dice Pipo.</p>
+    <p><b>GIFs:</b> los emojis animados se cargan de internet (Google Noto). Sin conexión aparece el emoji normal y no se rompe nada. Para añadir un GIF propio a las celebraciones pega aquí su dirección:<br>
+      <input id="in-gif" placeholder="https://…/mi-gif.gif"> <button class="mini" id="btn-gif">Añadir</button> <span id="gif-ok"></span></p>
+  </div>
+</section>
+
+<!-- ═════════ MENÚ ═════════ -->
+<section class="act" id="menu">
+  <div class="menu-cab">
+    <div class="pipo-mini" id="pipo-menu"></div>
+    <div class="bocadillo" id="bocadillo-menu">¡Elige un poder!</div>
+  </div>
+  <div class="menu" id="menu-tarjetas"></div>
+</section>
+
+<!-- ═════════ 1 · PANEL DE PODERES ═════════ -->
+<section class="act" id="act-0">
+  <button class="volver" data-ir="menu">◀ Menú</button>
+  <div class="orden" data-orden="Toca y repite" data-gif="26a1"></div>
+  <div class="prog" id="prog-0"></div>
+  <div class="zona-poderes">
+    <div class="escena-p">
+      <div class="suelo"></div>
+      <div id="pipo-0"></div>
+    </div>
+    <div>
+      <div class="frase-grande" id="frase-0">👆 ¡Toca un poder!</div>
+      <div class="dilo" id="dilo-0"></div>
+      <div class="mando" id="mando-0" style="margin-top:14px"></div>
+    </div>
+  </div>
+  <div class="nota"><b>Objetivo:</b> Oír y repetir los ocho verbos dentro del bloque «Yo + verbo». Aquí no se falla nunca: solo se toca, se ve y se repite.
+    <p><b>Di esto:</b> «Toca un poder. ¿Qué hace Pipo?… ¡Yo salto! Ahora tú: ¡salta y dilo!»</p>
+    <p><b>Criterio:</b> Pulsa «¡Lo dije!» cuando repita las dos palabras juntas («yo salto»), no solo el verbo. Si dice solo «salto», pulsa 🔊, dilo tú marcando «YO salto» y que lo repita una vez. Una sola vez: el bloque se fija en las actividades 5 y 6.</p>
+    <p><b>Levántate:</b> haz tú la acción a la vez que Pipo en los ocho. Si el niño se mueve, aprende el doble.</p>
+  </div>
+</section>
+
+<!-- ═════════ 2 · ESCUCHA Y ELIGE ═════════ -->
+<section class="act" id="act-1">
+  <button class="volver" data-ir="menu">◀ Menú</button>
+  <div class="orden" data-orden="Escucha y toca" data-gif="1f442"></div>
+  <div class="prog" id="prog-1"></div>
+  <div class="pide"><button class="oir" id="oir-1" aria-label="Escuchar otra vez">🔊</button><span class="bocadillo arriba" id="dice-1">…</span></div>
+  <div class="zona-dos">
+    <div class="escena-p"><div class="suelo"></div><div id="pipo-1"></div></div>
+    <div class="dos" id="dos-1"></div>
+  </div>
+  <div class="nota"><b>Objetivo:</b> Reconocer el verbo solo de oído, sin leer, entre dos opciones. Cero fricción: dos cartas enormes.
+    <p><b>Di esto:</b> «Escucha a Pipo… ¿Qué hace? ¡Tócalo!»</p>
+    <p><b>Criterio:</b> Si falla, la carta buena se ilumina sola y Pipo la hace igualmente: déjale tocarla y sigue, no expliques. Si falla tres veces seguidas, tapa la pantalla, haz tú las dos acciones diciéndolas, y vuelve. Nunca cuentes los fallos en voz alta.</p>
+    <p><b>Pregunta después de cada acierto:</b> «¿Y tú? ¿Saltas?» Vale con que asienta y lo haga.</p>
+  </div>
+</section>
+
+<!-- ═════════ 3 · EL CÓMIC ═════════ -->
+<section class="act" id="act-2">
+  <button class="volver" data-ir="menu">◀ Menú</button>
+  <div class="orden" data-orden="¿Qué dice Pipo?" data-gif="1f4a5"></div>
+  <div class="prog" id="prog-2"></div>
+  <div class="tira" id="tira-2"></div>
+  <div class="escena-comic">
+    <div style="position:relative"><div id="pipo-2"></div><div id="zas-2"></div></div>
+    <div>
+      <div class="globo arriba" style="font-size:clamp(26px,4.6vw,42px)"><span style="color:var(--heroe)">Yo</span> <span id="hueco-2" style="display:inline-block;min-width:3.5em;border-bottom:6px dashed var(--tinta)">&nbsp;</span></div>
+      <div class="tres" id="tres-2" style="margin-top:16px"></div>
+    </div>
+  </div>
+  <div class="nota"><b>Objetivo:</b> Ver la acción y elegir la palabra escrita entre tres. Es el primer paso hacia la lectura, con la imagen siempre delante.
+    <p><b>Di esto:</b> «Mira lo que hace Pipo… ¿Qué dice? ¿Yo corro, yo como o yo leo?» (lee tú las tres opciones en voz alta, siempre).</p>
+    <p><b>Criterio:</b> Lee tú las tres opciones cada ronda. Si no lee todavía, es normal: que elija por el sonido de tu voz. Si falla dos veces seguidas, quédate con dos opciones tapando la tercera con el dedo.</p>
+    <p><b>Al final</b> queda la tira de ocho viñetas completa: señálala y que te cuente el cómic entero, viñeta a viñeta.</p>
+  </div>
+</section>
+
+<!-- ═════════ 4 · KARAOKE ═════════ -->
+<section class="act" id="act-3">
+  <button class="volver" data-ir="menu">◀ Menú</button>
+  <div class="orden" data-orden="Canta con Pipo" data-gif="1f3a4"></div>
+  <div class="prog" id="prog-3"></div>
+  <div class="zona-canta">
+    <div class="escena-p"><div class="suelo"></div><div id="pipo-3"></div></div>
+    <div class="karaoke">
+      <div id="versos-3"></div>
+      <div class="pulso-ritmo" id="ritmo-3"><span></span><span></span><span></span><span></span></div>
+      <div class="dilo" id="dilo-3"></div>
+    </div>
+  </div>
+  <div class="nota"><b>Objetivo:</b> Producir el bloque «Yo + verbo» muchas veces seguidas sin darse cuenta, con ritmo y movimiento.
+    <p><b>Di esto:</b> «¡La canción de Pipo! Primero escuchas. Luego cantas conmigo y haces la acción.»</p>
+    <p><b>Criterio:</b> Canta tú siempre, en voz alta y exagerando. Pulsa «¡Lo cantó!» si dice al menos la mitad de las palabras del verso, aunque no cante afinado ni acabe la frase. Aquí no se corrige nada.</p>
+    <p><b>Si le da vergüenza:</b> canta tú el verso entero y que solo haga la acción con las manos. Cuenta igual.</p>
+  </div>
+</section>
+
+<!-- ═════════ 5 · LA MÁQUINA ═════════ -->
+<section class="act" id="act-4">
+  <button class="volver" data-ir="menu">◀ Menú</button>
+  <div class="orden" data-orden="Tira y dilo" data-gif="1f3b0"></div>
+  <div class="prog" id="prog-4"></div>
+  <div class="zona-maq">
+    <div class="escena-p"><div class="suelo"></div><div id="pipo-4"></div></div>
+    <div class="maquina" id="maq-4">
+      <div class="luces"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ventana">
+        <div class="rodillo fijo">Yo</div>
+        <div class="rodillo"><div class="cinta" id="cinta-4"></div></div>
+      </div>
+      <button class="palanca" id="palanca-4" aria-label="Tira de la palanca"><span class="palo"></span><span class="bola"></span></button>
+    </div>
+  </div>
+  <div class="premio" id="premio-4"></div>
+  <div class="dilo" id="dilo-4"></div>
+  <div class="nota"><b>Objetivo:</b> Decir la frase completa en voz alta, él solo, seis veces. Es la actividad donde de verdad habla.
+    <p><b>Di esto:</b> «¡Tira de la palanca! ¿Qué ha salido?… Dilo tú: ¡Yo bailo!»</p>
+    <p><b>Criterio:</b> Pulsa «Lo dijo ✓» solo si dice las dos palabras («yo bailo»). Si dice solo el verbo, dilo tú entero y pulsa «Otra vez» para que lo repita: la misma casilla vuelve a salir. No aceptes silencio con un gesto: aquí hay que oír la voz.</p>
+    <p><b>Trampa útil:</b> si se atasca con «yo duermo», tira tú de la palanca y dilo tú primero; luego repite él.</p>
+  </div>
+</section>
+
+<!-- ═════════ 6 · HAZ Y DILO ═════════ -->
+<section class="act" id="act-5">
+  <button class="volver" data-ir="menu">◀ Menú</button>
+  <div class="orden" data-orden="Haz y dilo" data-gif="1f938"></div>
+  <div class="prog" id="prog-5"></div>
+  <div class="pide"><button class="oir" id="oir-5" aria-label="Escuchar la pregunta">🔊</button><span class="bocadillo arriba">¿Qué haces?</span></div>
+  <div class="zona-haz">
+    <div class="escena-p"><div class="suelo"></div><div id="pipo-5"></div></div>
+    <div>
+      <div class="carta-haz" id="carta-5"><span class="e">❓</span><span class="t">¡Dale al botón!</span></div>
+      <div class="jurado" id="jurado-5"></div>
+    </div>
+  </div>
+  <div class="nota"><b>Objetivo:</b> Contestar a la pregunta «¿Qué haces?» haciendo la acción con el cuerpo y diciéndola. Producción libre, la meta de la clase.
+    <p><b>Di esto:</b> «Pipo te pregunta: ¿qué haces? Primero lo haces… ¡y luego lo dices!»</p>
+    <p><b>Criterio:</b> Pulsa «Lo dijo ✓» si hace el gesto <i>y</i> dice «yo + verbo». Si solo hace el gesto, pregunta una vez más «¿y cómo se dice?» y luego dáselo tú. Si solo lo dice sin moverse, cuenta igual: la voz manda.</p>
+    <p><b>Remate de la clase:</b> antes del certificado, pregúntale tres veces seguidas «¿Qué haces?» sin pantalla, mientras recogéis. Si contesta, el objetivo está conseguido.</p>
+  </div>
+</section>
+
+<!-- ═════════ PORTADA FINAL ═════════ -->
+<section class="act" id="act-final">
+  <button class="volver" data-ir="menu">◀ Menú</button>
+  <div id="final-cerrada" class="cerrada-aviso">
+    <div class="orden">¡Te faltan estrellas!</div>
+    <div class="estrellas-faltan" id="estrellas-faltan"></div>
+    <div class="bocadillo" id="faltan"></div>
+    <div class="nota"><b>Para el profe:</b> la portada del cómic se abre con seis estrellas. Si el tiempo se acaba, ábrela ahora: nunca termines la clase sin ella.
+      <p><button class="mini" id="abrir-final">🎬 Abrir la portada ahora</button></p>
+    </div>
+  </div>
+  <div id="final-abierta" style="display:none">
+    <div class="escena-final" id="escena-final">
+      <div class="rejilla-f" id="rejilla-f"></div>
+      <div class="pipo-final" id="pipo-final"></div>
+      <div class="titulo-final" id="titulo-final"></div>
+    </div>
+    <div class="cartel-f" id="cartel-f"></div>
+  </div>
+</section>
+
+<!-- ═════════ CERTIFICADO ═════════ -->
+<section class="act" id="act-cert">
+  <button class="volver" data-ir="menu">◀ Menú</button>
+  <div class="cert" id="cert">
+    <div class="sello-cert"><span data-gif="1f3c6" data-alt="🏆"></span></div>
+    <h2>Certificado de español</h2>
+    <div class="nom" id="cert-nombre">________</div>
+    <div class="estrellas-c" id="cert-estrellas"></div>
+    <div class="ya">Ya sé decir:</div>
+    <div><span class="frase-cert">🗣️ Yo salto.</span> <span class="frase-cert">❓ ¿Qué haces?</span></div>
+    <div class="sub-c">Los ocho verbos de Súper Pipo</div>
+    <div class="pals" id="cert-pals"></div>
+    <div class="deber"><b>🏠 Para la próxima clase:</b><br>Cada vez que hagas algo en casa, dilo en español: «Yo como», «Yo leo», «Yo salto». Y pregunta a mamá o papá: «¿Qué haces?»</div>
+  </div>
+  <div class="acciones">
+    <button class="grande" id="btn-imprimir">🖨️ Imprimir</button>
+    <button class="grande rosa" id="btn-otra-final">🎬 Otra vez la portada</button>
+  </div>
+</section>
+
+<!-- ═════════ PLAN ═════════ -->
+<section class="act" id="act-plan">
+  <button class="volver" data-ir="menu">◀ Menú</button>
+  <div class="orden">Plan de clase</div>
+  <div class="plan">
+    <h4>Objetivo único</h4>
+    <p>Dice qué hace con «Yo + verbo» y contesta a «¿Qué haces?». Ocho verbos: correr, saltar, bailar, cantar, comer, beber, dormir, leer. Lo nuevo es el bloque «Yo + verbo»; nada más. No se explica la conjugación ni se pide «tú» ni «él».</p>
+    <h4>Reparto (50 min)</h4>
+    <table>
+      <tr><td>Saludo y nombre</td><td>3</td></tr>
+      <tr><td>1 · Panel de poderes (8 ítems)</td><td>7</td></tr>
+      <tr><td>2 · Escucha y elige (8 ítems)</td><td>7</td></tr>
+      <tr><td>3 · El cómic (8 ítems)</td><td>8</td></tr>
+      <tr><td>4 · La canción (5 versos)</td><td>8</td></tr>
+      <tr><td>5 · La máquina (6 ítems, habla)</td><td>9</td></tr>
+      <tr><td>6 · Haz y dilo (6 ítems, habla)</td><td>8</td></tr>
+      <tr><td><b>Total</b></td><td><b>50</b></td></tr>
+    </table>
+    <p style="margin-top:8px">La portada final y el certificado caben dentro de los últimos minutos de la 6: no son tiempo aparte, son el cierre.</p>
+    <h4>Por qué en este orden</h4>
+    <p>De menos a más exigente: oír la palabra (1), reconocerla de oído (2), leerla con la imagen delante (3), decirla cantando en grupo (4), decirla solo con apoyo visual (5), decirla contestando a una pregunta (6). A los 6 años no hay reloj ni fallo que castigue: equivocarse solo hace que Pipo lo repita.</p>
+    <h4>Qué es nuevo aquí</h4>
+    <p>Pipo no es un emoji: es un dibujo que <i>hace</i> los ocho verbos (corre, salta, duerme con sus zetas, bebe, lee). El verbo se enseña con el movimiento, no con la traducción. Y la clase entera está montada como un cómic: viñetas, globos y onomatopeyas.</p>
+    <h4>Si va lento</h4>
+    <p>Salta la 3 (el cómic) y la 4 (la canción). Nunca saltes la 5 ni la 6: son las dos únicas donde el alumno habla solo. Abre la portada final desde su nota amarilla aunque falten estrellas.</p>
+    <h4>Si va rápido</h4>
+    <p>Repite la 6 con la webcam: tú haces la acción y él dice qué haces tú («¿Qué hago?»). Es el mismo verbo con otra persona y prepara la clase siguiente.</p>
+    <h4>Deberes</h4>
+    <p>Oral: decir en voz alta lo que está haciendo, tres veces al día, en casa. Y preguntar «¿Qué haces?» a alguien de la familia.</p>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const azar = a => a[Math.floor(Math.random() * a.length)];
+const baraja = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const PAL = ['#FF6B6B', '#FFA94D', '#FFD43B', '#51CF66', '#38D9A9', '#5B9BFF', '#C084FC', '#FF8FB1'];
+
+/* ════════ LOS OCHO VERBOS · cada uno con su color fijo toda la clase ════════ */
+const VOC = [
+  { k: 'correr', yo: 'Yo corro',  inf: 'correr', e: '🏃', gif: '1f3c3', en: 'I run',    c: '#FFA94D', s: '#E8590C', zas: '¡FIU!' },
+  { k: 'saltar', yo: 'Yo salto',  inf: 'saltar', e: '🤸', gif: '1f938', en: 'I jump',   c: '#FFD43B', s: '#F08C00', zas: '¡BOING!' },
+  { k: 'bailar', yo: 'Yo bailo',  inf: 'bailar', e: '💃', gif: '1f483', en: 'I dance',  c: '#FF8FB1', s: '#D6336C', zas: '¡CHA-CHÁ!' },
+  { k: 'cantar', yo: 'Yo canto',  inf: 'cantar', e: '🎤', gif: '1f3a4', en: 'I sing',   c: '#C084FC', s: '#7048E8', zas: '¡LA-LA-LA!' },
+  { k: 'comer',  yo: 'Yo como',   inf: 'comer',  e: '🍕', gif: '1f355', en: 'I eat',    c: '#FF6B6B', s: '#C92A2A', zas: '¡ÑAM!' },
+  { k: 'beber',  yo: 'Yo bebo',   inf: 'beber',  e: '🥤', gif: '1f964', en: 'I drink',  c: '#38D9A9', s: '#087F5B', zas: '¡GLU-GLU!' },
+  { k: 'dormir', yo: 'Yo duermo', inf: 'dormir', e: '😴', gif: '1f634', en: 'I sleep',  c: '#74A8FF', s: '#1971C2', zas: '¡ZZZ!' },
+  { k: 'leer',   yo: 'Yo leo',    inf: 'leer',   e: '📖', gif: '1f4d6', en: 'I read',   c: '#69DB7C', s: '#2F9E44', zas: '¡MMM!' }
+];
+const P = {}; VOC.forEach(v => P[v.k] = v);
+
+const estado = { nombre: '', estrellas: 0, hechas: {}, finalProfe: false };
+const TOTAL_ACT = 6;
+
+/* ════════ GIFs animados (Noto Animated Emoji de Google) ════════ */
+const NOTO = 'https://fonts.gstatic.com/s/e/notoemoji/latest/';
+const MIS_GIFS = [];
+function gifHTML(code, alt, estilo) {
+  return '<span class="gif"' + (estilo ? ' style="' + estilo + '"' : '') + '><img alt="" src="' + NOTO + code + '/512.webp" data-code="' + code +
+    '" data-alt="' + (alt || '') + '" onerror="__gifFallo(this)"></span>';
+}
+window.__gifFallo = function (img) {
+  if (!img.dataset.paso) { img.dataset.paso = '1'; img.src = NOTO + img.dataset.code + '/512.gif'; return; }
+  const s = document.createElement('span'); s.className = 'alt'; s.textContent = img.dataset.alt || '';
+  const p = img.parentNode; img.remove(); if (p) p.appendChild(s);
+};
+function hidrata(raiz) {
+  (raiz || document).querySelectorAll('span[data-gif]').forEach(el => {
+    if (el.dataset.h) return; el.dataset.h = '1';
+    el.classList.add('gif');
+    el.innerHTML = '<img alt="" src="' + NOTO + el.dataset.gif + '/512.webp" data-code="' + el.dataset.gif + '" data-alt="' + (el.dataset.alt || '') + '" onerror="__gifFallo(this)">';
+  });
+}
+function precarga(lista) { lista.forEach(c => { const i = new Image(); i.src = NOTO + c + '/512.webp'; }); }
+
+/* ════════ SONIDO (sintetizado) ════════ */
+let AC = null, sonidoOn = true, bufRuido = null;
+function ac() {
+  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+  if (AC.state === 'suspended') AC.resume();
+  return AC;
+}
+const m2f = m => 440 * Math.pow(2, (m - 69) / 12);
+/* los navegadores no dejan sonar nada hasta que el usuario toca algo:
+   en el primer toque despertamos el audio y la voz de una vez */
+let desbloqueado = false;
+function desbloqueaAudio() {
+  if (desbloqueado) return; desbloqueado = true;
+  ac();
+  try {
+    const u = new SpeechSynthesisUtterance(' ');
+    u.lang = 'es-ES'; u.volume = 0;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+document.addEventListener('pointerdown', desbloqueaAudio, true);
+document.addEventListener('click', desbloqueaAudio, true);
+document.addEventListener('keydown', desbloqueaAudio, true);
+function nota(f, t, d, tipo, vol) {
+  const c = ac(); if (!c || !sonidoOn || !f) return;
+  const o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + t;
+  o.type = tipo || 'sine'; o.frequency.setValueAtTime(f, t0);
+  g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol || .15, t0 + .015); g.gain.exponentialRampToValueAtTime(.0001, t0 + d);
+  o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + d + .05);
+}
+function desliza(f1, f2, t, d, tipo, vol) {
+  const c = ac(); if (!c || !sonidoOn) return;
+  const o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + t;
+  o.type = tipo || 'sine'; o.frequency.setValueAtTime(f1, t0); o.frequency.exponentialRampToValueAtTime(f2, t0 + d);
+  g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol || .2, t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + d);
+  o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + d + .05);
+}
+function ruido(t, d, vol, freq, tipoF, q) {
+  const c = ac(); if (!c || !sonidoOn) return;
+  if (!bufRuido) { bufRuido = c.createBuffer(1, c.sampleRate, c.sampleRate); const x = bufRuido.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1; }
+  const s = c.createBufferSource(); s.buffer = bufRuido; s.loop = true;
+  const f = c.createBiquadFilter(); f.type = tipoF || 'bandpass'; f.frequency.value = freq || 1500; f.Q.value = q || 1;
+  const g = c.createGain(), t0 = c.currentTime + t;
+  g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol || .2, t0 + .01); g.gain.exponentialRampToValueAtTime(.0001, t0 + d);
+  s.connect(f); f.connect(g); g.connect(c.destination); s.start(t0, Math.random() * .5); s.stop(t0 + d + .05);
+}
+const SFX = {
+  pop() { desliza(900, 180, 0, .12, 'sine', .25); ruido(0, .06, .18, 2500); },
+  ding() { [76, 80, 83, 88].forEach((m, i) => nota(m2f(m), i * .06, .32, 'triangle', .18)); },
+  boing() { desliza(320, 110, 0, .3, 'sine', .22); desliza(330, 120, .02, .28, 'triangle', .07); },
+  whoosh() { ruido(0, .28, .07, 900, 'bandpass', .8); },
+  zap() { desliza(1800, 220, 0, .18, 'sawtooth', .12); ruido(0, .12, .12, 3200, 'highpass'); },
+  tic() { nota(2400, 0, .025, 'square', .05); },
+  clac() { ruido(0, .05, .25, 700, 'lowpass'); nota(160, 0, .07, 'square', .12); },
+  sello() { ruido(0, .14, .35, 400, 'lowpass'); nota(110, 0, .18, 'sine', .3); },
+  petardo() { ruido(0, .3, .07, 900 + Math.random() * 1500, 'bandpass', .6); },
+  fanfarria() {
+    [[67, 0, .12], [72, .12, .12], [76, .24, .12], [79, .36, .3], [76, .7, .12], [79, .82, .7]].forEach(([m, t, d]) => {
+      nota(m2f(m), t, d + .1, 'square', .06); nota(m2f(m), t, d + .1, 'triangle', .14);
+    });
+    [48, 55, 60].forEach(m => nota(m2f(m), .82, .9, 'sine', .12));
+  },
+  tada() { [60, 64, 67, 72].forEach(m => { nota(m2f(m), 0, .12, 'triangle', .12); nota(m2f(m), .15, 1.2, 'triangle', .12); }); ruido(.15, .7, .08, 5000, 'highpass'); },
+  redoble(dur) { const n = Math.floor(dur / .045); for (let i = 0; i < n; i++) ruido(i * .045, .04, .05 + .18 * i / n, 180 + Math.random() * 80, 'lowpass'); },
+  aplauso(dur) { const n = Math.floor(dur * 30); for (let i = 0; i < n; i++) { const t = Math.random() * dur; ruido(t, .03 + Math.random() * .05, (.06 + Math.random() * .1) * (1 - t / dur * .7), 1500 + Math.random() * 2500, 'bandpass', .9); } },
+  /* cada verbo tiene su sonido propio */
+  verbo(k) {
+    if (k === 'correr') { for (let i = 0; i < 8; i++) ruido(i * .08, .05, .12, 500, 'lowpass'); }
+    else if (k === 'saltar') { desliza(220, 900, 0, .22, 'sine', .2); }
+    else if (k === 'bailar') { [72, 76, 79, 76].forEach((m, i) => nota(m2f(m), i * .11, .16, 'triangle', .14)); }
+    else if (k === 'cantar') { [72, 74, 76, 79].forEach((m, i) => nota(m2f(m), i * .13, .3, 'sine', .13)); }
+    else if (k === 'comer') { for (let i = 0; i < 3; i++) { ruido(i * .17, .09, .22, 600, 'lowpass'); nota(180, i * .17, .1, 'square', .07); } }
+    else if (k === 'beber') { for (let i = 0; i < 4; i++) desliza(400 + i * 60, 200, i * .1, .09, 'sine', .16); }
+    else if (k === 'dormir') { [60, 55].forEach((m, i) => desliza(m2f(m), m2f(m - 4), i * .5, .45, 'sine', .1)); }
+    else if (k === 'leer') { for (let i = 0; i < 3; i++) ruido(i * .18, .08, .13, 2200, 'bandpass', .7); }
+  }
+};
+const Musica = {
+  id: null, paso: 0,
+  mel: [72, 0, 72, 76, 79, 0, 76, 0, 74, 0, 74, 77, 81, 0, 77, 0, 76, 0, 79, 84, 81, 0, 79, 0, 77, 76, 74, 72, 74, 0, 72, 0],
+  bajo: [48, 48, 50, 50, 52, 53, 55, 48],
+  start() {
+    if (this.id || REDUCE) return;
+    this.id = setInterval(() => {
+      if (!sonidoOn) return;
+      const i = this.paso++ % 32;
+      if (this.mel[i]) nota(m2f(this.mel[i]), 0, .17, 'square', .05);
+      if (this.mel[i]) nota(m2f(this.mel[i]), 0, .17, 'triangle', .06);
+      if (i % 4 === 0) nota(m2f(this.bajo[(i / 4) % 8]), 0, .32, 'sine', .13);
+      if (i % 2 === 1) ruido(0, .03, .04, 7000, 'highpass');
+    }, 145);
+  },
+  stop() { clearInterval(this.id); this.id = null; }
+};
+
+/* ════════ VOZ DE PIPO ════════ */
+let VOZ = null, hablaTurno = 0;
+function eligeVoz() {
+  if (!window.speechSynthesis) return;
+  const vs = speechSynthesis.getVoices();
+  VOZ = vs.find(v => /^es[-_]ES/i.test(v.lang) && /google|jorge|pablo|diego|male|hombre/i.test(v.name)) ||
+        vs.find(v => /^es[-_]ES/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null;
+}
+if (window.speechSynthesis) { eligeVoz(); speechSynthesis.onvoiceschanged = eligeVoz; }
+function bocas(on) { document.querySelectorAll('.act.on svg.pipo').forEach(l => l.classList.toggle('habla', on)); }
+function callaPipo() { hablaTurno++; try { speechSynthesis.cancel(); } catch (e) {} bocas(false); }
+function habla(txt, o) {
+  o = o || {};
+  return new Promise(res => {
+    const turno = ++hablaTurno;
+    const acaba = () => { if (turno === hablaTurno) bocas(false); res(); };
+    const estimado = Math.max(700, txt.length * 80 / (o.rate || .9));
+    bocas(true);
+    if (!window.speechSynthesis) { setTimeout(acaba, estimado); return; }
+    try {
+      const ss = speechSynthesis;
+      ss.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = 'es-ES'; if (VOZ) u.voice = VOZ;
+      u.rate = o.rate || .9; u.pitch = o.pitch || 1.15;
+      let hecho = false; const f = () => { if (!hecho) { hecho = true; acaba(); } };
+      u.onend = f; u.onerror = f; setTimeout(f, estimado + 2500);
+      ss.speak(u); ss.resume();
+      /* Chrome se queda mudo a veces justo después de cancel(): si a los 300 ms
+         no ha empezado a hablar, se lo pedimos otra vez */
+      setTimeout(() => {
+        if (!hecho && turno === hablaTurno && !ss.speaking && !ss.pending) { try { ss.resume(); ss.speak(u); } catch (e) {} }
+      }, 300);
+    } catch (e) { setTimeout(acaba, estimado); }
+  });
+}
+
+/* ════════ PIPO EN SVG · hace los ocho verbos ════════ */
+const POSES = ['correr', 'saltar', 'bailar', 'cantar', 'comer', 'beber', 'dormir', 'leer'];
+function pipoSVG() {
+  const T = '#181227', PIEL = '#F8C99B', TRAJE = '#3D5AFE', TRAJE2 = '#2942C7', CAPA = '#FF3D6E', PELO = '#3B2416';
+  const brazo = (cls, sx, sy, hx, hy) => `
+    <g class="brazo ${cls}">
+      <line x1="${sx}" y1="${sy}" x2="${hx}" y2="${hy}" stroke="${T}" stroke-width="30" stroke-linecap="round"/>
+      <line x1="${sx}" y1="${sy}" x2="${hx}" y2="${hy}" stroke="${TRAJE}" stroke-width="21" stroke-linecap="round"/>
+      <circle cx="${hx}" cy="${hy + 4}" r="14" fill="${PIEL}" stroke="${T}" stroke-width="5"/>
+    </g>`;
+  const pierna = cls => {
+    const x = cls === 'i' ? 86 : 114;
+    return `<g class="pierna ${cls}">
+      <line x1="${x}" y1="206" x2="${x}" y2="278" stroke="${T}" stroke-width="32" stroke-linecap="round"/>
+      <line x1="${x}" y1="206" x2="${x}" y2="278" stroke="${TRAJE2}" stroke-width="23" stroke-linecap="round"/>
+      <ellipse cx="${x}" cy="288" rx="21" ry="13" fill="${CAPA}" stroke="${T}" stroke-width="5"/>
+    </g>`;
+  };
+  const ojo = x => `<g class="ojo pesta">
+      <circle cx="${x}" cy="94" r="13" fill="#fff" stroke="${T}" stroke-width="4"/>
+      <circle class="pupila" cx="${x}" cy="95" r="6" fill="${T}"/>
+      <rect class="parpado" x="${x - 15}" y="80" width="30" height="30" rx="6" fill="${TRAJE}" transform="scale(1,0)"/>
+    </g>`;
+  return `<svg class="pipo" viewBox="-14 -16 228 334" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipo">
+  <g class="lineas" stroke="${T}" stroke-width="7" stroke-linecap="round" opacity=".8">
+    <line x1="172" y1="120" x2="222" y2="120"/><line x1="182" y1="160" x2="236" y2="160"/><line x1="176" y1="200" x2="220" y2="200"/>
+  </g>
+  <g class="todo">
+    <path class="capa" d="M70,136 L130,136 L160,268 Q100,238 40,268 Z" fill="${CAPA}" stroke="${T}" stroke-width="5" stroke-linejoin="round"/>
+    ${pierna('i')}${pierna('d')}
+    ${brazo('i', 70, 150, 46, 206)}
+    <rect x="62" y="128" width="76" height="88" rx="30" fill="${TRAJE}" stroke="${T}" stroke-width="5"/>
+    <circle cx="100" cy="166" r="21" fill="#FFD43B" stroke="${T}" stroke-width="5"/>
+    <path d="M100,153 l4.6,9.7 10.4,1.6 -7.6,7.6 1.9,10.8 -9.3,-5.2 -9.3,5.2 1.9,-10.8 -7.6,-7.6 10.4,-1.6 Z" fill="${T}"/>
+    <rect x="60" y="200" width="80" height="16" rx="7" fill="${T}"/>
+    <rect x="90" y="198" width="20" height="20" rx="5" fill="#FFD43B" stroke="${T}" stroke-width="4"/>
+    <g class="cabeza">
+      <path d="M62,64 Q70,26 100,26 Q130,26 138,64 Z" fill="${PELO}" stroke="${T}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M96,30 Q104,8 122,16 Q108,22 108,36 Z" fill="${PELO}" stroke="${T}" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="58" y="54" width="84" height="78" rx="32" fill="${PIEL}" stroke="${T}" stroke-width="5"/>
+      <path d="M56,78 L144,78 L144,98 Q144,112 128,110 L72,110 Q56,112 56,98 Z" fill="${TRAJE}" stroke="${T}" stroke-width="5" stroke-linejoin="round"/>
+      ${ojo(80)}${ojo(120)}
+      <circle cx="68" cy="118" r="8" fill="#FF8FB1" opacity=".75"/>
+      <circle cx="132" cy="118" r="8" fill="#FF8FB1" opacity=".75"/>
+      <ellipse class="boca-abre" cx="100" cy="125" rx="14" ry="9" fill="#7A2340" stroke="${T}" stroke-width="4"/>
+      <g class="prop zzz"><text x="146" y="34" font-size="34">💤</text></g>
+      <g class="prop notas"><text x="146" y="70" font-size="30">🎵</text><text x="16" y="52" font-size="26">🎶</text></g>
+      <g class="prop gotas"><text x="140" y="140" font-size="22">💧</text></g>
+    </g>
+    ${brazo('d', 130, 150, 154, 206)}
+    <g class="prop pizza"><text x="104" y="112" font-size="40">🍕</text></g>
+    <g class="prop vaso"><text x="106" y="116" font-size="38">🥤</text></g>
+    <g class="prop micro"><text x="112" y="116" font-size="36">🎤</text></g>
+    <g class="prop libro"><text x="62" y="196" font-size="72">📖</text></g>
+  </g>
+</svg>`;
+}
+const PIPO_NULO = { svg: null, pose() {}, quieto() {}, saluda() {}, salta() {} };
+function montaPipo(id, pose) {
+  const cont = $(id); if (!cont) return PIPO_NULO;
+  cont.innerHTML = pipoSVG();
+  const svg = cont.querySelector('svg');
+  const api = {
+    svg,
+    pose(k) { POSES.forEach(p => svg.classList.toggle('p-' + p, p === k)); },
+    quieto() { POSES.forEach(p => svg.classList.remove('p-' + p)); },
+    saluda() { svg.classList.remove('saluda'); void svg.getBoundingClientRect(); svg.classList.add('saluda'); setTimeout(() => svg.classList.remove('saluda'), 2100); },
+    salta() { svg.classList.remove('salta'); void svg.getBoundingClientRect(); svg.classList.add('salta'); setTimeout(() => svg.classList.remove('salta'), 800); }
+  };
+  return api;
+}
+
+/* ════════ EFECTOS: confeti, cañones, lluvia y fuegos ════════ */
+const FX = (() => {
+  const cv = $('fx'), cx = cv.getContext('2d');
+  let W = 0, H = 0, parts = [], cohetes = [], corriendo = false, fuegos = false, ultimo = 0;
+  function tam() { const d = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+  tam(); addEventListener('resize', tam);
+  function p(x, y, vx, vy, o) {
+    o = o || {};
+    const vida = o.vida || 90 + Math.random() * 40;
+    parts.push({ x, y, vx, vy, g: o.g != null ? o.g : .28, vida, max: vida, t: o.tam || 7 + Math.random() * 9, col: o.col || azar(PAL),
+      f: o.forma || azar(['r', 'r', 'c', 'e']), rot: Math.random() * 6, vr: (Math.random() - .5) * .45, arr: o.arr || .985 });
+  }
+  function estrella(t) {
+    cx.beginPath();
+    for (let i = 0; i < 10; i++) { const r = i % 2 ? t * .22 : t * .55, a = i * Math.PI / 5 - Math.PI / 2; cx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+    cx.closePath(); cx.fill();
+  }
+  function paso(ts) {
+    cx.clearRect(0, 0, W, H);
+    if (fuegos && ts - ultimo > 480) { ultimo = ts; cohetes.push({ x: W * (.12 + Math.random() * .76), y: H + 10, vx: (Math.random() - .5) * 2, vy: -(12 + Math.random() * 5), col: azar(PAL), alto: H * (.12 + Math.random() * .3) }); }
+    cohetes = cohetes.filter(c => {
+      c.x += c.vx; c.y += c.vy; c.vy += .13;
+      cx.globalAlpha = 1; cx.fillStyle = '#FFF3BF'; cx.beginPath(); cx.arc(c.x, c.y, 4, 0, 7); cx.fill();
+      p(c.x, c.y, (Math.random() - .5), 1.5, { g: 0, vida: 18, tam: 4, col: '#FFD43B', forma: 'c' });
+      if (c.y <= c.alto || c.vy >= -1) {
+        const n = REDUCE ? 10 : 80;
+        for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, v = 2.5 + Math.random() * 5.5; p(c.x, c.y, Math.cos(a) * v, Math.sin(a) * v, { g: .07, vida: 60 + Math.random() * 40, col: Math.random() < .75 ? c.col : '#fff', forma: Math.random() < .3 ? 'e' : 'c', tam: 4 + Math.random() * 5, arr: .965 }); }
+        SFX.petardo(); return false;
+      }
+      return true;
+    });
+    parts = parts.filter(q => {
+      q.vx *= q.arr; q.vy = q.vy * q.arr + q.g; q.x += q.vx; q.y += q.vy; q.rot += q.vr; q.vida--;
+      cx.globalAlpha = Math.max(0, Math.min(1, q.vida / q.max * 1.8)); cx.fillStyle = q.col;
+      cx.save(); cx.translate(q.x, q.y); cx.rotate(q.rot);
+      if (q.f === 'r') cx.fillRect(-q.t / 2, -q.t / 4, q.t, q.t / 2);
+      else if (q.f === 'c') { cx.beginPath(); cx.arc(0, 0, q.t / 2, 0, 7); cx.fill(); }
+      else estrella(q.t * 1.6);
+      cx.restore();
+      return q.vida > 0 && q.y < H + 60;
+    });
+    cx.globalAlpha = 1;
+    if (parts.length || cohetes.length || fuegos) requestAnimationFrame(paso);
+    else { corriendo = false; cx.clearRect(0, 0, W, H); }
+  }
+  function arranca() { if (!corriendo) { corriendo = true; requestAnimationFrame(paso); } }
+  return {
+    estallido(x, y, n, fuerza) { n = REDUCE ? 8 : (n || 60); fuerza = fuerza || 12; for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = fuerza * (.3 + Math.random() * .8); p(x, y, Math.cos(a) * v, Math.sin(a) * v - 5); } arranca(); },
+    canones(n) { n = REDUCE ? 10 : (n || 140); for (let i = 0; i < n; i++) { const izq = i % 2 === 0; p(izq ? -10 : W + 10, H * .95, (izq ? 1 : -1) * (7 + Math.random() * 11), -(15 + Math.random() * 13)); } arranca(); },
+    lluvia(n) { n = REDUCE ? 10 : (n || 150); for (let i = 0; i < n; i++) p(Math.random() * W, -20 - Math.random() * H * .6, (Math.random() - .5) * 2, 1.5 + Math.random() * 3, { g: .04, vida: 300, arr: .995 }); arranca(); },
+    fuegosOn() { if (REDUCE) return; fuegos = true; arranca(); },
+    fuegosOff() { fuegos = false; },
+    limpia() { parts = []; cohetes = []; fuegos = false; }
+  };
+})();
+
+/* ════════ AYUDAS DE ANIMACIÓN ════════ */
+function letras(t, paso, o) {
+  o = o || {};
+  return Array.from(t).map((ch, i) => {
+    if (ch === ' ') return '<span class="l">&nbsp;</span>';
+    const d = o.doble ? `${i * paso}ms, ${i * paso + o.doble}ms` : `${i * paso}ms`;
+    return `<span class="l" style="animation-delay:${d}${o.color ? ';color:' + PAL[i % PAL.length] : ''}">${esc(ch)}</span>`;
+  }).join('');
+}
+function rectDe(x) { return x && x.getBoundingClientRect ? x.getBoundingClientRect() : x; }
+function volar(desde, hasta, html, o) {
+  o = o || {};
+  const a = rectDe(desde), b = rectDe(hasta);
+  if (REDUCE || !a || !b) return Promise.resolve();
+  const d = document.createElement('div'); d.className = 'volador'; d.innerHTML = html; d.style.fontSize = (o.tam || 80) + 'px';
+  d.style.left = '0px'; d.style.top = '0px'; document.body.appendChild(d);
+  if (!d.animate) { setTimeout(() => d.remove(), 400); return Promise.resolve(); }
+  const w = d.offsetWidth, h = d.offsetHeight;
+  const x0 = a.left + a.width / 2 - w / 2, y0 = a.top + a.height / 2 - h / 2, x1 = b.left + b.width / 2 - w / 2, y1 = b.top + b.height / 2 - h / 2;
+  const giro = o.giro != null ? o.giro : 180;
+  const an = d.animate([
+    { transform: `translate(${x0}px,${y0}px) scale(${o.ini || 1}) rotate(0deg)` },
+    { transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) + (o.arco != null ? o.arco : -140)}px) scale(${o.medio || 1.35}) rotate(${giro}deg)` },
+    { transform: `translate(${x1}px,${y1}px) scale(${o.fin || .6}) rotate(${giro * 2}deg)` }
+  ], { duration: o.dur || 850, easing: 'cubic-bezier(.45,0,.35,1)' });
+  return an.finished.then(() => d.remove(), () => d.remove());
+}
+function menea(el) { if (el && el.animate && !REDUCE) el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-16px) rotate(-5deg)' }, { transform: 'translateX(16px) rotate(5deg)' }, { transform: 'translateX(-10px)' }, { transform: 'translateX(0)' }], { duration: 480 }); }
+
+/* ════════ ¡ZAS! la onomatopeya de cómic ════════ */
+function zas(cont, texto, col) {
+  if (!cont) return;
+  const d = document.createElement('div'); d.className = 'zas'; d.textContent = texto;
+  if (col) d.style.background = col;
+  d.style.left = (8 + Math.random() * 22) + '%'; d.style.top = (2 + Math.random() * 18) + '%';
+  cont.appendChild(d); setTimeout(() => d.remove(), 1400);
+}
+
+/* ════════ CELEBRACIONES ════════ */
+const GIFS_ACIERTO = [['1f973', '🥳'], ['1f929', '🤩'], ['1f44f', '👏'], ['1f389', '🎉'], ['1f64c', '🙌'], ['1f31f', '🌟'], ['1f4a5', '💥'], ['1f483', '💃'], ['1f4af', '💯'], ['26a1', '⚡'], ['2728', '✨'], ['1f44d', '👍'], ['1f38a', '🎊'], ['1f60e', '😎']];
+const ELOGIOS = ['¡Muy bien!', '¡Genial!', '¡Súper!', '¡Bravo!', '¡Olé!', '¡Guau!', '¡Toma!', '¡Crack!'];
+function gifPop() {
+  const d = document.createElement('div'); d.className = 'gifpop';
+  if (MIS_GIFS.length && Math.random() < .5) d.innerHTML = '<span class="gif" style="width:100%;height:100%"><img src="' + esc(azar(MIS_GIFS)) + '" alt="" onerror="this.remove()"></span>';
+  else { const g = azar(GIFS_ACIERTO); d.innerHTML = gifHTML(g[0], g[1], 'width:100%;height:100%'); }
+  if (Math.random() < .5) d.style.left = (3 + Math.random() * 14) + 'vw'; else d.style.right = (3 + Math.random() * 14) + 'vw';
+  d.style.top = (16 + Math.random() * 34) + 'vh';
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1800);
+}
+function elogio(txt) {
+  const e = document.createElement('div'); e.className = 'elogio'; e.setAttribute('aria-hidden', 'true');
+  e.innerHTML = letras(txt, 45, { color: true });
+  document.body.appendChild(e); setTimeout(() => e.remove(), 1700);
+}
+function acierto(el, o) {
+  o = o || {};
+  const r = el ? el.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+  FX.estallido(r.left + r.width / 2, r.top + r.height / 2, o.n || 70);
+  SFX.ding(); gifPop();
+  if (o.texto !== false) elogio(o.texto || azar(ELOGIOS));
+  document.querySelectorAll('.act.on svg.pipo').forEach(l => { l.classList.remove('salta'); void l.getBoundingClientRect(); l.classList.add('salta'); setTimeout(() => l.classList.remove('salta'), 800); });
+}
+function fallo(el) { SFX.boing(); menea(el); }
+
+/* barra de progreso: el rayo que avanza */
+function Prog(ai, total) {
+  const el = $('prog-' + ai);
+  el.innerHTML = '<div class="pista"><div class="rell"></div><span class="corre">⚡</span></div><div class="num">0 / ' + total + '</div>';
+  const rell = el.querySelector('.rell'), corre = el.querySelector('.corre'), num = el.querySelector('.num');
+  return { set(i) { const pc = i / total * 100; rell.style.width = pc + '%'; corre.style.left = pc + '%'; corre.classList.remove('salta'); void corre.offsetWidth; corre.classList.add('salta'); num.textContent = i + ' / ' + total; } };
+}
+
+/* ════════ NAVEGACIÓN ════════ */
+const HOOKS = {};
+let actual = 'portada';
+function ir(id) {
+  if (HOOKS[actual] && HOOKS[actual].sale) HOOKS[actual].sale();
+  callaPipo();
+  document.querySelectorAll('.act').forEach(s => s.classList.toggle('on', s.id === id));
+  actual = id;
+  window.scrollTo({ top: 0, behavior: REDUCE ? 'auto' : 'smooth' });
+  $(id).querySelectorAll('.orden[data-orden]').forEach(o => {
+    o.setAttribute('aria-label', o.dataset.orden);
+    o.innerHTML = '<span>' + letras(o.dataset.orden, 45) + '</span>' + (o.dataset.gif ? gifHTML(o.dataset.gif, '') : '');
+  });
+  SFX.whoosh();
+  if (HOOKS[id] && HOOKS[id].entra) HOOKS[id].entra();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) ir(b.dataset.ir); });
+
+function pintaEstrellas() {
+  const n = Object.keys(estado.hechas).length; estado.estrellas = n;
+  $('estr-num').textContent = n + ' / ' + TOTAL_ACT;
+  const e = $('estr'); e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump');
+  pintaTarjetaFinal();
+}
+
+/* ════════ FIN DE ACTIVIDAD ════════ */
+function terminar(ai) {
+  const nueva = !estado.hechas[ai];
+  if (nueva) { estado.hechas[ai] = true; estado.estrellas = Object.keys(estado.hechas).length; }
+  const fin = $('fin');
+  $('fin-estrella').innerHTML = gifHTML('2b50', '⭐', 'width:100%;height:100%');
+  $('fin-orbita').innerHTML = [['1f973', '🥳'], ['26a1', '⚡'], ['1f38a', '🎊']].map((g, k) =>
+    `<div style="position:absolute;transform:rotate(${k * 120}deg) translateX(clamp(140px,25vw,230px))">${gifHTML(g[0], g[1])}</div>`).join('');
+  $('fin-tit').innerHTML = letras(nueva ? '¡Lo hiciste!' : '¡Otra vez!', 70, { color: true });
+  $('fin-mas').textContent = nueva ? '⭐ +1' : '⭐ ¡Genial!';
+  const btn = $('fin-seguir'); btn.classList.remove('ya'); btn.style.pointerEvents = 'none';
+  fin.classList.add('on');
+  SFX.fanfarria(); setTimeout(() => SFX.aplauso(2), 700);
+  FX.canones(170); setTimeout(() => FX.lluvia(130), 650);
+  setTimeout(gifPop, 500); setTimeout(gifPop, 1100);
+  const n = estado.nombre ? ', ' + estado.nombre : '';
+  habla(nueva ? '¡Genial' + n + '! ¡Una estrella para ti!' : '¡Muy bien' + n + '!');
+  setTimeout(() => { btn.classList.add('ya'); btn.style.pointerEvents = ''; btn.focus({ preventScroll: true }); }, 1500);
+  btn.onclick = async () => {
+    fin.classList.remove('on'); FX.limpia();
+    ir('menu');
+    if (!nueva) return;
+    await sleep(500);
+    const tarj = $('tarj-' + ai);
+    await volar({ left: innerWidth / 2 - 50, top: innerHeight / 2 - 50, width: 100, height: 100 }, $('estr'), '⭐', { tam: 130, fin: .3, giro: 360, arco: -120, dur: 950 });
+    pintaEstrellas(); SFX.ding();
+    if (tarj) {
+      tarj.classList.add('hecha', 'sellando'); SFX.sello();
+      const r = tarj.getBoundingClientRect(); FX.estallido(r.left + r.width - 50, r.top + 50, 45);
+      setTimeout(() => tarj.classList.remove('sellando'), 800);
+    }
+    if (estado.estrellas === TOTAL_ACT) {
+      await sleep(700);
+      const f = $('tarj-final'); if (f && f.scrollIntoView) f.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'center' });
+      FX.lluvia(200); SFX.tada();
+      habla('¡Seis estrellas! ¡Tu portada de cómic!');
+    }
+  };
+}
+
+/* ════════ PORTADA ════════ */
+let pipoPortada;
+function escribe(el, txt, ms) {
+  el.textContent = ''; let i = 0;
+  const t = setInterval(() => { el.textContent = txt.slice(0, ++i); if (i >= txt.length) clearInterval(t); }, ms);
+}
+function montaPortada() {
+  pipoPortada = montaPipo('pipo-portada');
+  $('titulo-portada').innerHTML = Array.from('¡Súper Pipo!').map((ch, i) => ch === ' ' ? ' ' :
+    `<span class="l" style="animation-delay:${i * 90}ms;color:${PAL[i % PAL.length]};-webkit-text-stroke:4px #181227;paint-order:stroke fill">${ch}</span>`).join('');
+  escribe($('bocadillo-portada'), '¡Hola! Soy Pipo. ¡Tengo ocho poderes! ⚡', 55);
+  setTimeout(() => pipoPortada.saluda(), 600);
+  let iPose = 0;
+  $('pipo-portada-btn').onclick = () => {
+    const k = POSES[iPose++ % POSES.length];
+    pipoPortada.pose(k); SFX.verbo(k); habla(P[k].yo, { rate: .85 });
+    setTimeout(() => pipoPortada.quieto(), 2600);
+  };
+  $('btn-probar').onclick = () => {
+    desbloqueaAudio(); SFX.ding(); pipoPortada.salta();
+    habla('¡Hola! Soy Pipo. ¿Me oyes?', { rate: .85 });
+    const av = $('voz-aviso');
+    setTimeout(() => {
+      if (!window.speechSynthesis) { av.textContent = '⚠️ Este navegador no tiene voz. Lee tú en voz alta lo que dice Pipo.'; return; }
+      if (!VOZ) eligeVoz();
+      av.textContent = VOZ ? '✓ Voz en español lista (' + VOZ.name + ')'
+        : '⚠️ No hay voz en español instalada: los sonidos suenan, pero Pipo no habla. Lee tú sus frases.';
+    }, 900);
+  };
+  const empezar = () => {
+    estado.nombre = $('in-nombre').value.trim().slice(0, 24);
+    ir('menu');
+    habla('¡Vamos' + (estado.nombre ? ', ' + estado.nombre : '') + '! ¡Elige un poder!');
+  };
+  $('btn-empezar').onclick = empezar;
+  $('in-nombre').addEventListener('keydown', e => { if (e.key === 'Enter') empezar(); });
+}
+
+/* ════════ MENÚ ════════ */
+const ACTS = [
+  { gif: ['26a1', '⚡'], t: 'Panel de poderes', p: 'Toca y repite', min: 7, col: '#FFD43B' },
+  { gif: ['1f442', '👂'], t: 'Escucha y elige', p: 'Dos cartas', min: 7, col: '#74C0FC' },
+  { gif: ['1f4a5', '💥'], t: 'El cómic', p: '¿Qué dice Pipo?', min: 8, col: '#FF8FB1' },
+  { gif: ['1f3a4', '🎤'], t: 'La canción', p: 'Canta con Pipo', min: 8, col: '#C084FC' },
+  { gif: ['1f3b0', '🎰'], t: 'La máquina', p: 'Tira y dilo', min: 9, col: '#69DB7C' },
+  { gif: ['1f938', '🤸'], t: '¿Qué haces?', p: 'Haz y dilo', min: 8, col: '#FFA94D' }
+];
+let pipoMenu;
+function montaMenu() {
+  const m = $('menu-tarjetas');
+  m.innerHTML = ACTS.map((a, i) => `
+    <button class="mt" id="tarj-${i}" data-ir="act-${i}" style="background:${a.col};animation-delay:${i * 90}ms">
+      <span class="num">${i + 1}</span><span class="sello">✓</span>
+      <span class="e">${a.gif ? gifHTML(a.gif[0], a.gif[1]) : a.e}</span>
+      <h3>${a.t}</h3><p>${a.p}</p><span class="min">${a.min} min</span>
+    </button>`).join('') + `
+    <button class="mt final cerrada" id="tarj-final" data-ir="act-final" style="animation-delay:600ms">
+      <span class="candado" id="candado">🔒</span>
+      <h3>¡Tu portada de cómic!</h3><p id="final-p">Consigue las 6 ⭐</p><span class="min">5 min</span>
+    </button>
+    <button class="mt profe" data-ir="act-plan"><span class="e">🗂️</span><h3>Plan de clase</h3><p>Solo para el profe</p><span class="min">50 min</span></button>`;
+  pipoMenu = montaPipo('pipo-menu');
+}
+function pintaTarjetaFinal() {
+  const f = $('tarj-final'); if (!f) return;
+  const abierta = estado.estrellas >= TOTAL_ACT || estado.finalProfe;
+  f.classList.toggle('cerrada', !abierta); f.classList.toggle('abierta', abierta);
+  $('candado').innerHTML = abierta ? gifHTML('1f3ac', '🎬', 'width:72px;height:72px') : '🔒';
+  $('final-p').textContent = abierta ? '¡Ya puedes entrar!' : 'Consigue las 6 ⭐ (' + estado.estrellas + ' / ' + TOTAL_ACT + ')';
+}
+HOOKS.menu = {
+  entra() { pintaTarjetaFinal(); setTimeout(() => { if (pipoMenu) { pipoMenu.saluda(); } }, 300); }
+};
+
+/* ════════ 1 · PANEL DE PODERES ════════ */
+HOOKS['act-0'] = (() => {
+  let pipo, prog, usados, ocupado, gen = 0;
+  const escena = document.querySelector('#act-0 .escena-p');
+  function pinta() {
+    $('mando-0').innerHTML = VOC.map(v => `
+      <button class="poder" data-k="${v.k}" style="background:${v.c}">
+        <span class="e">${gifHTML(v.gif, v.e)}</span>
+        <span class="t">${v.inf}</span>
+        <span class="en">${v.en}</span>
+      </button>`).join('');
+    $('mando-0').querySelectorAll('.poder').forEach(b => b.onclick = () => toca(b));
+  }
+  async function toca(b) {
+    if (ocupado) return;
+    const g = ++gen, v = P[b.dataset.k];
+    ocupado = true;
+    $('mando-0').querySelectorAll('.poder').forEach(x => x.classList.remove('activo'));
+    b.classList.add('activo');
+    pipo.pose(v.k); SFX.verbo(v.k);
+    zas(escena, v.zas, v.c);
+    $('frase-0').innerHTML = '<span class="yo">Yo</span> ' + letras(v.yo.slice(3), 60);
+    $('dilo-0').innerHTML = '';
+    await habla(v.yo, { rate: .8 });
+    if (g !== gen) return;
+    await sleep(150); if (g !== gen) return;
+    await habla(v.yo, { rate: .72 });
+    if (g !== gen) return;
+    $('dilo-0').innerHTML = `<button class="oir" id="oir-0" aria-label="Escuchar otra vez">🔊</button>
+      <button class="grande verde" id="dije-0">🗣️ ¡Lo dije!</button>`;
+    $('oir-0').onclick = () => { pipo.pose(v.k); SFX.verbo(v.k); habla(v.yo, { rate: .72 }); };
+    $('dije-0').onclick = () => {
+      if (!usados[v.k]) {
+        usados[v.k] = true;
+        b.classList.add('usado');
+        prog.set(Object.keys(usados).length);
+      }
+      acierto(b, { n: 50 });
+      $('dilo-0').innerHTML = '';
+      $('frase-0').innerHTML = '👆 ¡Otro poder!';
+      pipo.quieto(); ocupado = false;
+      if (Object.keys(usados).length === VOC.length) setTimeout(() => terminar(0), 900);
+    };
+    ocupado = false;
+  }
+  return {
+    entra() {
+      gen++; usados = {}; ocupado = false;
+      pipo = montaPipo('pipo-0');
+      pinta(); hidrata($('act-0'));
+      prog = Prog(0, VOC.length); prog.set(0);
+      $('frase-0').innerHTML = '👆 ¡Toca un poder!';
+      $('dilo-0').innerHTML = '';
+      setTimeout(() => { if (actual === 'act-0') habla('¡Toca un poder!'); }, 350);
+    },
+    sale() { gen++; }
+  };
+})();
+
+/* ════════ 2 · ESCUCHA Y ELIGE ════════ */
+HOOKS['act-1'] = (() => {
+  let pipo, prog, orden, i, ocupado, gen = 0;
+  const escena = document.querySelector('#act-1 .escena-p');
+  function ronda() {
+    const g = gen, v = orden[i];
+    const otro = azar(VOC.filter(x => x.k !== v.k));
+    const par = baraja([v, otro]);
+    $('dice-1').textContent = '…';
+    $('dos-1').innerHTML = par.map(x => `
+      <button class="opcion" data-k="${x.k}" style="background:${x.c}">
+        <span class="e">${gifHTML(x.gif, x.e)}</span>
+        <span class="t">${x.inf}</span>
+        <span class="en">${x.en}</span>
+      </button>`).join('');
+    $('dos-1').querySelectorAll('.opcion').forEach(b => b.onclick = () => elige(b, v));
+    hidrata($('act-1'));
+    ocupado = false;
+    setTimeout(() => { if (g === gen) dilo(v); }, 420);
+  }
+  function dilo(v) { SFX.verbo(v.k); habla(v.yo, { rate: .82 }); }
+  async function elige(b, v) {
+    if (ocupado) return;
+    const g = gen;
+    const bien = b.dataset.k === v.k;
+    if (!bien) {
+      ocupado = true;
+      b.classList.add('mal'); fallo(b);
+      const bueno = $('dos-1').querySelector(`[data-k="${v.k}"]`);
+      if (bueno) bueno.classList.add('pista-luz');
+      await habla('Mira… ' + v.yo, { rate: .78 });
+      ocupado = false;
+      return;
+    }
+    ocupado = true;
+    b.classList.add('bien');
+    $('dice-1').innerHTML = '<span style="color:var(--heroe)">Yo</span> ' + v.yo.slice(3);
+    pipo.pose(v.k); SFX.verbo(v.k);
+    zas(escena, v.zas, v.c);
+    acierto(b);
+    prog.set(i + 1);
+    await sleep(1500); if (g !== gen) return;
+    pipo.quieto();
+    i++;
+    if (i >= orden.length) { terminar(1); return; }
+    ronda();
+  }
+  $('oir-1').onclick = () => { if (orden && orden[i]) dilo(orden[i]); };
+  return {
+    entra() {
+      gen++; pipo = montaPipo('pipo-1');
+      orden = baraja(VOC); i = 0;
+      prog = Prog(1, orden.length); prog.set(0);
+      ronda();
+    },
+    sale() { gen++; }
+  };
+})();
+
+/* ════════ 3 · EL CÓMIC (se construye viñeta a viñeta) ════════ */
+HOOKS['act-2'] = (() => {
+  let pipo, prog, orden, i, ocupado, gen = 0;
+  const escena = document.querySelector('#act-2 .escena-comic');
+  function pintaTira() {
+    $('tira-2').innerHTML = VOC.map((v, k) => `<div class="cuadro" id="cua-${k}">❔</div>`).join('');
+  }
+  function ronda() {
+    const g = gen, v = orden[i];
+    $('hueco-2').innerHTML = '&nbsp;';
+    pipo.pose(v.k); SFX.verbo(v.k);
+    const otros = baraja(VOC.filter(x => x.k !== v.k)).slice(0, 2);
+    const tres = baraja([v].concat(otros));
+    $('tres-2').innerHTML = tres.map(x => `<button class="palabra-op" data-k="${x.k}">${x.yo}</button>`).join('');
+    $('tres-2').querySelectorAll('.palabra-op').forEach(b => b.onclick = () => elige(b, v));
+    ocupado = false;
+    setTimeout(() => { if (g === gen) habla('¿Qué hago?', { rate: .85 }); }, 400);
+  }
+  async function elige(b, v) {
+    if (ocupado) return;
+    const g = gen;
+    if (b.dataset.k !== v.k) { b.classList.add('mal'); fallo(b); return; }
+    ocupado = true;
+    b.classList.add('bien');
+    $('hueco-2').innerHTML = '<span style="color:' + v.s + '">' + v.yo.slice(3) + '</span>';
+    zas(escena, v.zas, v.c);
+    acierto(b);
+    const cua = $('cua-' + VOC.indexOf(v));
+    if (cua) { cua.innerHTML = gifHTML(v.gif, v.e); cua.style.background = v.c; cua.classList.add('ok'); hidrata(cua); }
+    await habla(v.yo, { rate: .78 });
+    if (g !== gen) return;
+    prog.set(i + 1);
+    await sleep(600); if (g !== gen) return;
+    pipo.quieto();
+    i++;
+    if (i >= orden.length) {
+      $('tres-2').innerHTML = '';
+      $('hueco-2').innerHTML = '⭐';
+      await sleep(400); if (g !== gen) return;
+      terminar(2); return;
+    }
+    ronda();
+  }
+  return {
+    entra() {
+      gen++; pipo = montaPipo('pipo-2');
+      orden = baraja(VOC); i = 0;
+      pintaTira();
+      prog = Prog(2, orden.length); prog.set(0);
+      ronda();
+    },
+    sale() { gen++; }
+  };
+})();
+
+/* ════════ 4 · LA CANCIÓN DE PIPO (karaoke con ritmo) ════════ */
+const CANCION = [
+  { k: 'correr', w: ['Yo', 'corro,', 'corro,', 'corro,', '¡yo', 'corro', 'sin', 'parar!'] },
+  { k: 'saltar', w: ['Yo', 'salto,', 'salto,', 'salto,', '¡yo', 'salto', 'sin', 'parar!'] },
+  { k: 'bailar', w: ['Yo', 'bailo,', 'bailo,', 'bailo,', '¡yo', 'bailo', 'sin', 'parar!'] },
+  { k: 'cantar', w: ['Yo', 'canto,', 'canto,', 'canto,', '¡yo', 'canto', 'sin', 'parar!'] },
+  { k: 'comer', k2: 'dormir', corte: 5, w: ['Yo', 'como,', 'yo', 'bebo,', 'yo', 'leo…', 'y', 'ahora', '¡a', 'dormir!'] }
+];
+HOOKS['act-3'] = (() => {
+  let pipo, prog, i, ocupado, gen = 0;
+  function pinta() {
+    $('versos-3').innerHTML = CANCION.map((v, k) =>
+      `<div class="verso" id="verso-${k}" style="color:${P[v.k].s}">${v.w.map((w, j) => `<span class="w" id="w-${k}-${j}">${w}</span>`).join(' ')}</div>`).join('');
+  }
+  function ritmo(on) { $('ritmo-3').querySelectorAll('span').forEach((s, k) => s.classList.toggle('on', on === k)); }
+  async function toca(k) {
+    const g = ++gen, v = CANCION[k];
+    ocupado = true;
+    $('dilo-3').innerHTML = '';
+    $('versos-3').querySelectorAll('.verso').forEach((d, j) => d.classList.toggle('activo', j === k));
+    pipo.pose(v.k);
+    habla(v.w.join(' ').replace(/¡|!/g, ''), { rate: .8, pitch: 1.3 });
+    const paso = 460;
+    for (let j = 0; j < v.w.length; j++) {
+      if (g !== gen) return;
+      if (v.corte && j === v.corte) pipo.pose(v.k2 || v.k);
+      $('versos-3').querySelectorAll('.w.on').forEach(w => w.classList.remove('on'));
+      const w = $('w-' + k + '-' + j); if (w) w.classList.add('on');
+      ritmo(j % 4); SFX.tic();
+      nota(m2f([72, 76, 79, 76][j % 4]), 0, .18, 'triangle', .1);
+      await sleep(paso);
+    }
+    if (g !== gen) return;
+    ritmo(-1);
+    $('versos-3').querySelectorAll('.w.on').forEach(w => w.classList.remove('on'));
+    pipo.quieto();
+    $('dilo-3').innerHTML = `<button class="grande blanco" id="otra-3">🔁 Otra vez</button>
+      <button class="grande verde" id="canto-3">🎤 ¡Lo cantó!</button>`;
+    $('otra-3').onclick = () => toca(k);
+    $('canto-3').onclick = () => {
+      acierto($('verso-' + k), { texto: '¡Bravo!' });
+      prog.set(k + 1);
+      i = k + 1;
+      $('dilo-3').innerHTML = '';
+      if (i >= CANCION.length) { setTimeout(() => terminar(3), 800); return; }
+      setTimeout(() => toca(i), 700);
+    };
+    ocupado = false;
+  }
+  return {
+    entra() {
+      gen++; pipo = montaPipo('pipo-3');
+      pinta(); i = 0;
+      prog = Prog(3, CANCION.length); prog.set(0);
+      Musica.stop();
+      $('dilo-3').innerHTML = '<button class="grande pulso" id="empieza-3">🎵 ¡Empieza la canción!</button>';
+      $('empieza-3').onclick = () => toca(0);
+    },
+    sale() { gen++; ritmo(-1); }
+  };
+})();
+
+/* ════════ 5 · LA MÁQUINA DE PODERES (tira y dilo) ════════ */
+HOOKS['act-4'] = (() => {
+  let pipo, prog, cola, hechos, girando, actualV, gen = 0;
+  const RONDAS = 6;
+  const maq = $('maq-4');
+  function pintaCinta() {
+    const veces = 7;
+    let h = '';
+    for (let r = 0; r < veces; r++) VOC.forEach(v => {
+      h += `<div class="celda" style="background:${v.c}"><span class="e">${gifHTML(v.gif, v.e)}</span><span class="t">${v.inf}</span></div>`;
+    });
+    $('cinta-4').innerHTML = h;
+    hidrata($('act-4'));
+  }
+  function girar() {
+    if (girando || hechos >= RONDAS) return;
+    girando = true;
+    const g = ++gen;
+    const v = cola[hechos];
+    $('premio-4').innerHTML = '';
+    $('dilo-4').innerHTML = '';
+    maq.classList.add('gira', 'abajo');
+    setTimeout(() => maq.classList.remove('abajo'), 320);
+    SFX.clac();
+    const cinta = $('cinta-4');
+    const celda = cinta.querySelector('.celda');
+    const alto = celda ? celda.offsetHeight : 170;
+    const destino = (VOC.length * 5 + VOC.indexOf(v)) * alto;
+    const desde = 0;
+    const dur = REDUCE ? 300 : 2400;
+    const t0 = performance.now();
+    let ultimoTic = 0;
+    function paso(t) {
+      if (g !== gen) return;
+      const p = Math.min(1, (t - t0) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      const y = desde + (destino - desde) * e;
+      cinta.style.transform = 'translateY(' + (-y) + 'px)';
+      if (y - ultimoTic > alto) { ultimoTic = y; SFX.tic(); }
+      if (p < 1) requestAnimationFrame(paso); else aterriza(v, g);
+    }
+    requestAnimationFrame(paso);
+  }
+  async function aterriza(v, g) {
+    if (g !== gen) return;
+    maq.classList.remove('gira');
+    girando = false; actualV = v;
+    SFX.clac(); SFX.verbo(v.k);
+    pipo.pose(v.k);
+    const r = maq.getBoundingClientRect();
+    FX.estallido(r.left + r.width / 2, r.top + r.height / 2, 50);
+    $('premio-4').innerHTML = '<div class="frase-grande"><span class="yo">Yo</span> ' + letras(v.yo.slice(3), 60) + '</div>';
+    await habla('¿Y ahora?', { rate: .9 });
+    if (g !== gen) return;
+    $('dilo-4').innerHTML = `<button class="oir" id="oir-4" aria-label="Escuchar">🔊</button>
+      <button class="grande blanco" id="otra-4">🔁 Otra vez</button>
+      <button class="grande verde" id="dijo-4">✓ Lo dijo</button>`;
+    $('oir-4').onclick = () => { pipo.pose(v.k); SFX.verbo(v.k); habla(v.yo, { rate: .72 }); };
+    $('otra-4').onclick = () => { habla(v.yo, { rate: .7 }); };
+    $('dijo-4').onclick = () => {
+      hechos++;
+      prog.set(hechos);
+      acierto($('premio-4'));
+      $('dilo-4').innerHTML = '';
+      $('premio-4').innerHTML = '';
+      pipo.quieto();
+      if (hechos >= RONDAS) { setTimeout(() => terminar(4), 900); return; }
+      setTimeout(() => { if (actual === 'act-4') habla('¡Otra vez! ¡Tira!'); }, 300);
+    };
+  }
+  $('palanca-4').onclick = girar;
+  return {
+    entra() {
+      gen++; pipo = montaPipo('pipo-4');
+      cola = baraja(VOC).slice(0, RONDAS); hechos = 0; girando = false;
+      pintaCinta();
+      $('cinta-4').style.transform = 'translateY(0)';
+      prog = Prog(4, RONDAS); prog.set(0);
+      $('premio-4').innerHTML = '<div class="bocadillo arriba">👉 ¡Tira de la palanca!</div>';
+      $('dilo-4').innerHTML = '';
+      setTimeout(() => { if (actual === 'act-4') habla('¡Tira de la palanca!'); }, 400);
+    },
+    sale() { gen++; girando = false; }
+  };
+})();
+
+/* ════════ 6 · HAZ Y DILO ════════ */
+HOOKS['act-5'] = (() => {
+  let pipo, prog, cola, hechos, ocupado, gen = 0;
+  const RONDAS = 6;
+  const carta = $('carta-5');
+  async function saca() {
+    if (ocupado || hechos >= RONDAS) return;
+    const g = ++gen, v = cola[hechos];
+    ocupado = true;
+    $('jurado-5').innerHTML = '';
+    carta.style.background = v.c;
+    carta.innerHTML = `<span class="e">${gifHTML(v.gif, v.e)}</span><span class="t">${v.yo}</span>`;
+    hidrata(carta);
+    carta.classList.remove('gira'); void carta.offsetWidth; carta.classList.add('gira');
+    SFX.pop();
+    await habla('¿Qué haces?', { rate: .88 });
+    if (g !== gen) return;
+    await sleep(200); if (g !== gen) return;
+    pipo.pose(v.k); SFX.verbo(v.k);
+    $('jurado-5').innerHTML = `<button class="oir" id="oir-pista-5" aria-label="Escuchar la respuesta">🔊</button>
+      <button class="grande blanco" id="otra-5">🔁 Otra vez</button>
+      <button class="grande verde" id="dijo-5">✓ Lo dijo</button>`;
+    $('oir-pista-5').onclick = () => { pipo.pose(v.k); habla(v.yo, { rate: .72 }); };
+    $('otra-5').onclick = () => habla('¿Qué haces?', { rate: .85 });
+    $('dijo-5').onclick = () => {
+      hechos++; prog.set(hechos);
+      acierto(carta);
+      zas(document.querySelector('#act-5 .escena-p'), v.zas, v.c);
+      $('jurado-5').innerHTML = '';
+      pipo.quieto();
+      ocupado = false;
+      if (hechos >= RONDAS) {
+        carta.style.background = '#fff';
+        carta.innerHTML = '<span class="e">⭐</span><span class="t">¡Lo dijiste todo!</span>';
+        setTimeout(() => terminar(5), 900); return;
+      }
+      setTimeout(saca, 700);
+    };
+    ocupado = false;
+  }
+  $('oir-5').onclick = () => habla('¿Qué haces?', { rate: .85 });
+  carta.onclick = () => { if (!ocupado && hechos < RONDAS && !$('jurado-5').innerHTML) saca(); };
+  return {
+    entra() {
+      gen++; pipo = montaPipo('pipo-5');
+      cola = baraja(VOC).slice(0, RONDAS); hechos = 0; ocupado = false;
+      prog = Prog(5, RONDAS); prog.set(0);
+      carta.style.background = '#fff';
+      carta.innerHTML = '<span class="e">❓</span><span class="t">¡Toca la carta!</span>';
+      $('jurado-5').innerHTML = '<button class="grande pulso" id="empieza-5">🎬 ¡Empezar!</button>';
+      $('empieza-5').onclick = saca;
+      setTimeout(() => { if (actual === 'act-5') habla('Yo te pregunto y tú contestas. ¿Vale?'); }, 400);
+    },
+    sale() { gen++; }
+  };
+})();
+
+/* ════════ LA PORTADA DEL CÓMIC (final) ════════ */
+HOOKS['act-final'] = (() => {
+  let pipo, tocados, gen = 0, ciclo = null;
+  const escena = $('escena-final');
+  function limpia() { clearInterval(ciclo); ciclo = null; FX.fuegosOff(); Musica.stop(); }
+  function pintaRejilla() {
+    $('rejilla-f').innerHTML = VOC.map(v => `<button class="vf" data-k="${v.k}" style="background:${v.c}">${gifHTML(v.gif, v.e)}</button>`).join('');
+    hidrata($('rejilla-f'));
+    $('rejilla-f').querySelectorAll('.vf').forEach(b => b.onclick = () => toca(b));
+  }
+  async function toca(b) {
+    const v = P[b.dataset.k];
+    pipo.pose(v.k); SFX.verbo(v.k);
+    zas(escena, v.zas, v.c);
+    habla(v.yo, { rate: .8 });
+    const r = b.getBoundingClientRect();
+    FX.estallido(r.left + r.width / 2, r.top + r.height / 2, 40);
+    if (!tocados[v.k]) {
+      tocados[v.k] = true;
+      b.classList.add('ya');
+      const n = Object.keys(tocados).length;
+      const c = $('cuenta-f'); if (c) c.textContent = n + ' / 8';
+      if (n === VOC.length) { const g = gen; await sleep(1200); if (g === gen) final(); }
+    }
+  }
+  async function final() {
+    const g = gen;
+    SFX.redoble(1.3); await sleep(1300); if (g !== gen) return;
+    $('rejilla-f').innerHTML = '';
+    escena.insertAdjacentHTML('beforeend', gifHTML('1f3c6', '🏆', 'position:absolute;right:6%;top:8%;width:clamp(80px,16vw,140px);height:clamp(80px,16vw,140px);z-index:5'));
+    SFX.fanfarria(); SFX.aplauso(3.5); FX.canones(240); setTimeout(() => FX.lluvia(220), 500);
+    pipo.pose('bailar');
+    setTimeout(gifPop, 300); setTimeout(gifPop, 900); setTimeout(gifPop, 1500);
+    habla('¡Lo hiciste' + (estado.nombre ? ', ' + estado.nombre : '') + '! ¡Tu certificado!');
+    await sleep(1800); if (g !== gen) return;
+    $('cartel-f').innerHTML = '<button class="grande pulso" id="ir-cert" style="font-size:clamp(24px,4vw,36px)">📜 ¡Mi certificado!</button>';
+    $('ir-cert').onclick = () => ir('act-cert');
+  }
+  async function show() {
+    const g = ++gen;
+    tocados = {};
+    escena.querySelectorAll('.gif[style*="absolute"]').forEach(x => x.remove());
+    $('titulo-final').innerHTML = ''; $('cartel-f').innerHTML = '';
+    pipo = montaPipo('pipo-final');
+    Musica.start(); FX.fuegosOn(); SFX.tada();
+    await sleep(500); if (g !== gen) return;
+    const titulo = estado.nombre ? '¡SÚPER ' + estado.nombre.toUpperCase() + '!' : '¡SÚPER HÉROE!';
+    $('titulo-final').innerHTML = '<div>' + letras(titulo, 80, { color: true }) + '</div><span class="lema">⚡ ¡Ocho poderes! ⚡</span>';
+    habla((estado.nombre ? '¡Súper ' + estado.nombre + '!' : '¡Súper héroe!') + ' ¡Tienes ocho poderes!');
+    let p = 0;
+    ciclo = setInterval(() => { pipo.pose(POSES[p++ % POSES.length]); }, 1800);
+    await sleep(3400); if (g !== gen) return;
+    pintaRejilla();
+    $('cartel-f').innerHTML = '<span class="cuenta">💥 ¡Toca los ocho!</span><span class="cuenta" id="cuenta-f">0 / 8</span>' +
+      '<button class="grande blanco solo-profe" id="saltar-f" style="padding:8px 22px">Saltar ▶</button>';
+    $('saltar-f').onclick = () => { clearInterval(ciclo); ciclo = null; final(); };
+    habla('¡Toca los ocho poderes!');
+  }
+  $('abrir-final').onclick = () => { estado.finalProfe = true; pintaTarjetaFinal(); ir('act-final'); };
+  return {
+    entra() {
+      gen++; limpia();
+      const abierta = estado.estrellas >= TOTAL_ACT || estado.finalProfe;
+      $('final-cerrada').style.display = abierta ? 'none' : 'block';
+      $('final-abierta').style.display = abierta ? 'block' : 'none';
+      if (!abierta) {
+        const f = TOTAL_ACT - estado.estrellas;
+        $('faltan').textContent = '¡Te faltan ' + f + '!';
+        $('estrellas-faltan').innerHTML = '⭐'.repeat(estado.estrellas) + '<span style="opacity:.25">' + '⭐'.repeat(f) + '</span>';
+        setTimeout(() => { if (actual === 'act-final') habla('¡Juega más!'); }, 400);
+        return;
+      }
+      show();
+    },
+    sale() { gen++; limpia(); FX.limpia(); }
+  };
+})();
+
+/* ════════ CERTIFICADO ════════ */
+HOOKS['act-cert'] = {
+  entra() {
+    $('cert-nombre').textContent = estado.nombre || '________';
+    const n = Math.max(estado.estrellas, 0);
+    $('cert-estrellas').innerHTML = Array.from({ length: TOTAL_ACT }, (_, k) => `<span style="animation-delay:${-k * .3}s;${k < n ? '' : 'opacity:.2'}">⭐</span>`).join('');
+    $('cert-pals').innerHTML = VOC.map(v => `<span style="background:${v.c}">${v.e} ${v.yo}</span>`).join('');
+    hidrata($('act-cert'));
+    SFX.tada(); FX.lluvia(160); Musica.start();
+    setTimeout(() => { if (actual === 'act-cert') habla('¡Tu certificado' + (estado.nombre ? ', ' + estado.nombre : '') + '!'); }, 300);
+  },
+  sale() { Musica.stop(); }
+};
+$('btn-imprimir').onclick = () => window.print();
+$('btn-otra-final').onclick = () => ir('act-final');
+
+/* ════════ BARRA SUPERIOR ════════ */
+$('btn-profe').onclick = function () { const on = document.body.classList.toggle('profe-on'); this.setAttribute('aria-pressed', on); };
+$('btn-en').onclick = function () { const on = document.body.classList.toggle('en-on'); this.setAttribute('aria-pressed', on); };
+$('btn-sonido').onclick = function () {
+  sonidoOn = !sonidoOn; this.setAttribute('aria-pressed', sonidoOn); this.textContent = sonidoOn ? '🔊' : '🔇';
+  if (!sonidoOn) { Musica.stop(); callaPipo(); }
+};
+$('btn-gif').onclick = () => {
+  const u = $('in-gif').value.trim();
+  if (/^https?:\/\/\S+$/i.test(u)) { MIS_GIFS.push(u); $('in-gif').value = ''; $('gif-ok').textContent = '✓ ' + MIS_GIFS.length + ' GIF(s) en las celebraciones'; gifPop(); }
+  else $('gif-ok').textContent = 'Pega una dirección que empiece por https://';
+};
+
+/* ════════ ARRANQUE ════════ */
+(function () {
+  const ch = $('chispas');
+  if (!REDUCE) ['⚡', '💥', '⭐', '✨', '💫', '⚡', '⭐'].forEach((c, k) => {
+    ch.insertAdjacentHTML('beforeend', `<span class="chispa" style="left:${4 + Math.random() * 92}%;top:${6 + Math.random() * 84}%;animation-duration:${9 + Math.random() * 10}s;animation-delay:${-Math.random() * 12}s">${c}</span>`);
+  });
+  hidrata();
+  montaPortada();
+  montaMenu();
+  precarga(['2b50', '1f973', '1f929', '1f44f', '1f389', '1f4a5', '26a1', '1f3c6'].concat(VOC.map(v => v.gif)));
+})();
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1227 @@
+<!--META
+titulo: Plim cambia de forma · El cuerpo y cómo es
+tema: las partes del cuerpo + grande / pequeño, largo / corto («Plim tiene las orejas grandes»)
+objetivo: Señala y nombra diez partes del cuerpo y dice cómo son con grande, pequeño, largo y corto: «Tiene las orejas grandes y los brazos cortos».
+nivel: A0
+edad: 9-11
+duracion: 50
+ruta: Te lo describo
+ruta_objetivo: describir cómo es una persona, un animal o un monstruo, y presentarse a sí mismo
+orden: 1 de 13
+tipo: clase
+requisitos: ninguno: es su primera clase de español
+salida: nombra diez partes del cuerpo y describe un monstruo con «tiene + parte + grande / pequeño / largo / corto»
+personaje: Plim
+serie: Te lo describo (Plim)
+mecanicas: alienígena que se toca, escucha y toca, alienígena que cambia de forma, burbujas que suben, sí o no contra el reloj, los primos de Plim, la máquina que manda el alumno, Plim dice, crea y presenta tu monstruo
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plim cambia de forma — el cuerpo y cómo es (50 min)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#1D2A35;
+  --noche:#120E33;
+  --sol:#FFD23F;
+  --ok:#22C55E;
+  --mal:#FF4D4D;
+  --torso:#C8B6FF;
+  /* un color fijo por parte del cuerpo, en todas las actividades */
+  --c-cabeza:#9B6BFF; --c-ojos:#3EA0FF; --c-nariz:#FF9F1C; --c-boca:#FF5A5F; --c-orejas:#FF6FB5;
+  --c-pelo:#FFD23F; --c-brazos:#2EC4B6; --c-manos:#7ED957; --c-piernas:#4D7CFE; --c-pies:#FF7A45;
+  --sombra:0 8px 0 var(--tinta);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Nunito',system-ui,sans-serif;font-weight:800;color:#fff;min-height:100vh;overflow-x:hidden;
+  background:
+    radial-gradient(800px 520px at 8% 0%, #5B2A9E 0%, transparent 60%),
+    radial-gradient(760px 520px at 100% 10%, #0E6B8C 0%, transparent 58%),
+    radial-gradient(700px 480px at 20% 100%, #A2296B 0%, transparent 60%),
+    radial-gradient(640px 420px at 90% 95%, #1E7A4E 0%, transparent 60%),
+    var(--noche);
+  background-attachment:fixed;
+}
+h1,h2,h3{font-family:'Fredoka',sans-serif;font-weight:700;margin:0;letter-spacing:-.01em}
+button{font-family:inherit;cursor:pointer;border:none}
+:focus-visible{outline:5px solid var(--sol);outline-offset:3px;border-radius:12px}
+
+/* ---------- el espacio se mueve ---------- */
+#cielo{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#cielo i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:brilla 3s ease-in-out infinite}
+@keyframes brilla{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.3)}}
+.astro{position:fixed;font-size:64px;pointer-events:none;z-index:0;opacity:.85;filter:drop-shadow(0 6px 0 rgba(0,0,0,.25))}
+.astro.a1{top:14%;left:3%;animation:flota 9s ease-in-out infinite}
+.astro.a2{bottom:8%;right:4%;font-size:84px;animation:flota 12s ease-in-out infinite reverse}
+.astro.a3{top:58%;left:1%;font-size:44px;animation:flota 7s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-26px) rotate(8deg)}}
+.fugaz{position:fixed;width:120px;height:3px;border-radius:3px;background:linear-gradient(90deg,#fff,transparent);z-index:0;pointer-events:none}
+
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:12px 16px 110px}
+
+/* ---------- cabecera ---------- */
+header.top{position:sticky;top:8px;z-index:30;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  background:rgba(18,14,51,.82);border:3px solid rgba(255,255,255,.18);border-radius:20px;padding:8px 12px;backdrop-filter:blur(8px)}
+.marca{display:flex;align-items:center;gap:8px;margin-right:auto;font-family:'Fredoka';font-size:1.2rem}
+.marca .mini-plim{font-size:1.6rem;display:inline-block;animation:bota 1.6s ease-in-out infinite}
+@keyframes bota{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.chip-est{background:var(--sol);color:var(--tinta);border-radius:99px;padding:7px 14px;font-family:'Fredoka';font-size:1.15rem;box-shadow:0 4px 0 var(--tinta)}
+.chip-est.salta{animation:salta .6s}
+@keyframes salta{40%{transform:scale(1.35) rotate(-6deg)}}
+.hbtn{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.28);padding:8px 13px;border-radius:13px;font-weight:900;font-size:.9rem}
+.hbtn:hover{background:rgba(255,255,255,.26)}
+.hbtn[aria-pressed="true"]{background:var(--sol);color:var(--tinta);border-color:var(--sol)}
+
+/* ---------- pantallas ---------- */
+.pant{display:none}
+.pant.on{display:block;animation:entra .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes entra{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+
+/* ---------- inicio ---------- */
+.inicio{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:center;min-height:76vh}
+@media (max-width:800px){.inicio{grid-template-columns:1fr}}
+.titulo{font-family:'Fredoka';font-weight:700;font-size:clamp(46px,8.5vw,96px);line-height:.95;margin:0 0 8px}
+.titulo span{display:inline-block;-webkit-text-stroke:3px var(--tinta);paint-order:stroke fill;text-shadow:0 6px 0 var(--tinta);animation:letra 2.4s ease-in-out infinite}
+@keyframes letra{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.subt{font-family:'Fredoka';font-size:clamp(22px,3.2vw,30px);color:#E6DDFF;margin-bottom:14px}
+.nombre-in{font-family:'Fredoka';font-size:clamp(22px,3.4vw,30px);padding:12px 18px;border-radius:18px;border:5px solid var(--tinta);width:100%;max-width:420px;color:var(--tinta);box-shadow:var(--sombra)}
+.fila{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+
+/* ---------- botones grandes ---------- */
+.big{font-family:'Fredoka';font-weight:700;font-size:clamp(20px,3.2vw,28px);padding:16px 40px;border-radius:22px;border:5px solid var(--tinta);color:var(--tinta);background:var(--sol);box-shadow:var(--sombra);transition:transform .12s}
+.big:hover{transform:translateY(-3px) rotate(-1deg)}
+.big:active{transform:translateY(4px);box-shadow:0 3px 0 var(--tinta)}
+.big.blanco{background:#fff}.big.verde{background:var(--ok);color:#fff}.big.rojo{background:var(--mal);color:#fff}.big.lila{background:#9B6BFF;color:#fff}
+
+/* ---------- Plim habla ---------- */
+.charla{display:flex;align-items:center;gap:12px;margin:10px 0 8px}
+.charla .cara{flex:0 0 auto;width:clamp(64px,10vw,84px);aspect-ratio:1;border-radius:50%;background:#fff;border:5px solid var(--tinta);display:grid;place-items:center;overflow:hidden;box-shadow:0 5px 0 var(--tinta);animation:bota 2s ease-in-out infinite}
+.charla .cara svg{width:150%;margin-top:30%}
+.bocadillo{position:relative;background:#fff;color:var(--tinta);border:5px solid var(--tinta);border-radius:24px;padding:12px 18px;font-family:'Fredoka';font-size:clamp(20px,3vw,27px);line-height:1.2;box-shadow:0 6px 0 var(--tinta)}
+.bocadillo.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.8)}to{transform:none}}
+.en{display:none;font-family:'Nunito';font-size:.62em;color:#6B6F9A;font-weight:800;margin-top:3px}
+body.en-on .en{display:block}
+.nota-en{display:none;color:#D9CCFF;font-size:.95rem;text-align:center;margin-top:8px}
+body.en-on .nota-en{display:block}
+
+/* ---------- menú ---------- */
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:14px}
+.tarjeta{position:relative;text-align:left;border-radius:28px;padding:16px 18px;border:5px solid var(--tinta);box-shadow:var(--sombra);color:var(--tinta);min-height:160px;display:flex;flex-direction:column;gap:3px;transition:transform .15s;animation:aparece .5s backwards}
+.tarjeta:hover{transform:translateY(-6px) rotate(-1.2deg)}
+.tarjeta .e{font-size:clamp(48px,7vw,64px);line-height:1;display:inline-block;animation:bota 2.4s ease-in-out infinite}
+.tarjeta b{font-family:'Fredoka';font-size:clamp(21px,2.6vw,26px);line-height:1.05}
+.tarjeta span.d{font-size:.98rem;opacity:.85}
+.tarjeta .min{position:absolute;top:12px;right:14px;font-family:'Space Mono';font-size:.72rem;background:rgba(255,255,255,.7);padding:3px 9px;border-radius:99px}
+.tarjeta.hecha{filter:grayscale(.95);opacity:.55}
+.tarjeta.hecha:after{content:"✓";position:absolute;right:16px;bottom:6px;font-family:'Fredoka';font-size:52px}
+.tarjeta.candado{background:#3B3570!important;color:#C9C3F3}
+.tarjeta.especial{background:#fff}
+@keyframes aparece{from{opacity:0;transform:translateY(30px) scale(.9)}}
+
+/* ---------- barra de actividad ---------- */
+.actbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 4px}
+.volver{font-family:'Fredoka';font-size:clamp(17px,2.4vw,21px);padding:9px 18px;border-radius:15px;background:#fff;color:var(--tinta);border:4px solid var(--tinta);box-shadow:0 4px 0 var(--tinta)}
+.actbar h2{font-size:clamp(21px,3vw,29px);margin-right:auto}
+.prog{display:flex;align-items:center;gap:10px;font-family:'Space Mono';font-size:1.05rem}
+.prog .pista{width:clamp(110px,22vw,210px);height:16px;border-radius:99px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.3);overflow:hidden}
+.prog .pista i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFD23F,#FF6FB5,#9B6BFF);transition:width .4s}
+.orden{font-family:'Fredoka';font-weight:700;font-size:clamp(28px,6vw,48px);text-align:center;margin:6px 0 12px;text-shadow:0 4px 0 rgba(0,0,0,.35)}
+
+/* ---------- escenario ---------- */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:820px){.lab{grid-template-columns:1fr}}
+.stage{position:relative;background:radial-gradient(circle at 50% 30%,#FFFFFF 0%,#EDE6FF 55%,#D7F4EE 100%);border:5px solid var(--tinta);border-radius:32px;box-shadow:var(--sombra);padding:10px;color:var(--tinta);overflow:hidden}
+.stage.solo{max-width:560px;margin:0 auto}
+.panel{background:#fff;color:var(--tinta);border:5px solid var(--tinta);border-radius:30px;box-shadow:var(--sombra);padding:clamp(14px,2.4vw,24px);text-align:center}
+.plim-box{width:100%;max-width:440px;margin:0 auto;animation:flotaPlim 3s ease-in-out infinite}
+@keyframes flotaPlim{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.plim-box svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* las piezas de Plim */
+svg .part{transform-box:fill-box;transform-origin:50% 50%;cursor:pointer}
+svg .sc{transform-box:fill-box;transition:transform .75s cubic-bezier(.34,1.7,.5,1)}
+svg .blink{transform-box:fill-box;transform-origin:50% 50%;animation:parpadea 4.2s infinite}
+@keyframes parpadea{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+svg .part.wig{animation:menea .7s ease-in-out}
+@keyframes menea{20%{transform:rotate(-9deg) scale(1.1)}45%{transform:rotate(7deg) scale(1.06)}70%{transform:rotate(-4deg)}}
+svg .part.brillo{animation:brillo 1.1s ease-in-out}
+@keyframes brillo{0%,100%{filter:none}40%{filter:drop-shadow(0 0 14px #FFD23F) drop-shadow(0 0 6px #fff) brightness(1.15)}}
+svg .part.fallo{animation:fallo .5s}
+@keyframes fallo{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+svg .pelo-sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 2.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+
+/* etiqueta que salta */
+.etiqueta{display:inline-flex;align-items:center;gap:10px;font-family:'Fredoka';font-size:clamp(30px,5.6vw,50px);padding:8px 24px;border-radius:22px;border:5px solid var(--tinta);color:var(--tinta);box-shadow:var(--sombra)}
+.etiqueta.pop{animation:pop .5s cubic-bezier(.2,1.8,.4,1)}
+.palabras{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:14px}
+.pal{font-family:'Fredoka';font-size:clamp(17px,2.2vw,21px);padding:7px 13px;border-radius:14px;border:3px solid #CFC8EE;color:#A59DCB;background:#F5F2FF}
+.pal.si{color:var(--tinta);border-color:var(--tinta);transform:rotate(-2deg)}
+
+/* opciones */
+.ops{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:14px}
+.op{font-family:'Fredoka';font-weight:700;font-size:clamp(24px,4vw,36px);padding:14px 30px;border-radius:22px;background:#fff;color:var(--tinta);border:5px solid var(--tinta);box-shadow:var(--sombra);min-width:150px;transition:transform .1s}
+.op:hover{transform:translateY(-3px) scale(1.03)}
+.op.bien{background:var(--ok);color:#fff}
+.op.malo{background:var(--mal);color:#fff;animation:fallo .4s}
+.msg{min-height:1.5em;font-family:'Fredoka';font-size:clamp(20px,3vw,27px);margin-top:12px}
+.frase{font-family:'Fredoka';font-size:clamp(24px,4.4vw,40px);line-height:1.25}
+.w{display:inline-block;padding:0 .2em;border-radius:.3em;border:3px solid var(--tinta);margin:.08em 0}
+.adj{display:inline-block;padding:0 .2em;border-radius:.3em;background:var(--tinta);color:#fff}
+
+/* adjetivos */
+.adjs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.adjcard{font-family:'Fredoka';font-size:clamp(22px,3.4vw,32px);padding:14px 10px;border-radius:22px;border:5px solid var(--tinta);box-shadow:var(--sombra);color:var(--tinta);display:flex;flex-direction:column;align-items:center;gap:6px}
+.adjcard .vis{height:56px;display:flex;align-items:flex-end;justify-content:center;gap:6px}
+.adjcard .vis i{display:block;background:var(--tinta);border-radius:8px}
+.adjcard.visto{outline:5px solid var(--sol);outline-offset:3px}
+
+/* burbujas */
+.cielo-burbujas{position:relative;height:clamp(380px,56vh,520px);border:5px solid var(--tinta);border-radius:32px;overflow:hidden;box-shadow:var(--sombra);
+  background:linear-gradient(180deg,#2B1B6B 0%,#4B2C9E 50%,#1B7A8C 100%)}
+.burbuja{position:absolute;bottom:-150px;width:clamp(100px,15vw,138px);aspect-ratio:1;border-radius:50%;border:5px solid #fff;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 10%,rgba(255,255,255,.25) 11% 45%,rgba(255,255,255,.08) 46%);
+  display:grid;place-items:center;font-size:clamp(46px,7vw,66px);box-shadow:0 0 0 6px var(--bc,#fff) inset}
+.burbuja.boom{animation:boom .35s forwards}
+@keyframes boom{to{transform:scale(1.8);opacity:0}}
+.objetivo{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+
+/* reloj */
+.reloj{height:18px;border-radius:99px;background:#E7E2FA;border:3px solid var(--tinta);overflow:hidden;margin:4px auto 10px;max-width:520px}
+.reloj i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--ok),var(--sol),var(--mal))}
+
+/* primos */
+.primos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.primo{background:radial-gradient(circle at 50% 30%,#fff,#EDE6FF);border:5px solid var(--tinta);border-radius:26px;box-shadow:var(--sombra);padding:6px;transition:transform .15s}
+.primo:hover{transform:translateY(-5px) rotate(-1deg)}
+.primo svg{width:100%;height:auto;display:block}
+.primo.bien{background:#C9F7D8}.primo.malo{background:#FFD0D0;animation:fallo .4s}
+
+/* mandos */
+.mandos .partes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.mandos .pbtn{font-family:'Fredoka';font-size:clamp(16px,2vw,19px);padding:8px 12px;border-radius:14px;border:4px solid var(--tinta);color:var(--tinta);box-shadow:0 4px 0 var(--tinta)}
+.mandos .pbtn[aria-pressed="true"]{transform:translateY(-4px) scale(1.06);outline:4px solid var(--sol)}
+.mandos .abtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.mandos .abtn{font-family:'Fredoka';font-size:clamp(20px,2.8vw,26px);padding:10px 20px;border-radius:16px;border:4px solid var(--tinta);background:#fff;color:var(--tinta);box-shadow:0 5px 0 var(--tinta)}
+.mandos .abtn:disabled{opacity:.3;cursor:not-allowed}
+.objetivo-card{background:#FFF7D6;border:5px dashed var(--tinta);border-radius:26px;padding:8px;color:var(--tinta);text-align:center}
+.objetivo-card svg{width:100%;max-width:260px;height:auto}
+.marcador{display:flex;gap:16px;justify-content:center;font-family:'Fredoka';font-size:1.4rem;margin-top:8px}
+
+/* Plim dice */
+.orden-dice{font-family:'Fredoka';font-size:clamp(34px,7vw,62px);line-height:1.05}
+.orden-dice small{display:block;font-size:.55em;color:#9B6BFF}
+.orden-dice .emo{display:block;font-size:clamp(80px,16vw,140px);animation:bota 1.2s ease-in-out infinite}
+.sin-dice small{color:#FF4D4D}
+
+/* tarjetas para presentar */
+.pres{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}
+.prescard{border:5px solid var(--tinta);border-radius:22px;padding:10px;color:var(--tinta);font-family:'Fredoka';font-size:1.3rem;box-shadow:0 5px 0 var(--tinta)}
+.prescard.ok{opacity:.45}
+.prescard.ahora{outline:5px solid var(--sol);outline-offset:3px;animation:bota 1.2s infinite}
+
+/* efectos */
+.confeti{position:fixed;z-index:90;font-size:30px;pointer-events:none}
+.elogio{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:95;font-family:'Fredoka';font-weight:700;font-size:clamp(50px,11vw,110px);pointer-events:none;-webkit-text-stroke:4px var(--tinta);paint-order:stroke fill;animation:elogio 1.4s forwards;white-space:nowrap}
+@keyframes elogio{0%{transform:translate(-50%,-50%) scale(.3) rotate(-10deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15) rotate(3deg);opacity:1}75%{opacity:1}100%{transform:translate(-50%,-80%) scale(1);opacity:0}}
+
+/* Modo profe */
+.profe{display:none;border-left:7px solid var(--sol);background:rgba(255,210,63,.13);color:#FFE7A0;border-radius:0 16px 16px 0;padding:12px 15px;margin:18px 0 6px;font-family:'Nunito';font-weight:700;font-size:.98rem;line-height:1.55}
+body.profe-on .profe{display:block}
+.profe b{color:#fff}
+.profe .guion{display:block;background:rgba(0,0,0,.3);border-radius:10px;padding:8px 11px;margin:6px 0;color:#fff;font-style:italic}
+
+/* certificado */
+.cert{background:#fff;color:var(--tinta);border:10px double #9B6BFF;outline:6px solid #FF6FB5;outline-offset:6px;border-radius:14px;padding:clamp(18px,4vw,38px);max-width:900px;margin:18px auto;text-align:center}
+.cert .t{font-family:'Space Mono';font-size:.78rem;letter-spacing:.2em;color:#7B76A8;text-transform:uppercase}
+.cert h2{font-size:clamp(30px,5vw,48px);color:#5B2A9E;margin:4px 0}
+.cert .nom{font-family:'Fredoka';font-size:clamp(40px,7vw,66px);color:#FF5A5F;border-bottom:5px solid #E7E2FA;display:inline-block;padding:0 22px;margin:4px 0 8px}
+.cert .lista{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.cert .lista span{font-family:'Fredoka';font-size:1.2rem;padding:6px 13px;border-radius:13px;border:3px solid var(--tinta)}
+.cert .monstruo{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center;text-align:left;background:#F5F2FF;border-radius:18px;padding:10px 14px;margin:12px 0}
+@media (max-width:600px){.cert .monstruo{grid-template-columns:1fr;text-align:center}}
+.cert .monstruo svg{width:100%;max-width:200px;height:auto}
+.cert .deber{background:#FFF7D6;border-radius:14px;padding:12px 16px;text-align:left}
+@media print{
+  body{background:#fff}
+  #cielo,.astro,header.top,.actbar,.profe,.noimp{display:none!important}
+  .pant{display:none!important}
+  #p-cert{display:block!important}
+}
+
+/* plan */
+.plan{background:#fff;color:var(--tinta);border:5px solid var(--tinta);border-radius:26px;padding:clamp(16px,3vw,28px);font-family:'Nunito';font-weight:700;line-height:1.55}
+.plan h3{color:#5B2A9E;margin:16px 0 6px}
+.plan table{width:100%;border-collapse:collapse}
+.plan td,.plan th{padding:8px;border-bottom:2px solid #EDE6FF;text-align:left;vertical-align:top}
+.plan th{font-family:'Space Mono';font-size:.72rem;text-transform:uppercase;color:#7B76A8}
+
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="cielo" aria-hidden="true"></div>
+<div class="astro a1" aria-hidden="true">🪐</div>
+<div class="astro a2" aria-hidden="true">🌍</div>
+<div class="astro a3" aria-hidden="true">🚀</div>
+
+<div class="wrap">
+<header class="top">
+  <div class="marca"><span class="mini-plim">👾</span> Plim cambia de forma</div>
+  <div class="chip-est" id="chip">⭐ <span id="est">0</span> / 9</div>
+  <button class="hbtn" id="b-son" aria-pressed="true" title="Sonido">🔊</button>
+  <button class="hbtn" id="b-en" aria-pressed="false">English</button>
+  <button class="hbtn" id="b-profe" aria-pressed="false">Modo profe</button>
+</header>
+
+<!-- ═══════ INICIO ═══════ -->
+<section class="pant on" id="p-inicio">
+  <div class="inicio">
+    <div class="stage"><div class="plim-box" id="plim-inicio"></div></div>
+    <div>
+      <h1 class="titulo" id="titulo">Plim cambia de forma</h1>
+      <div class="subt">El cuerpo y cómo es</div>
+      <div class="bocadillo pop" id="hola">¡Hola! Soy Plim. ¡Mi cuerpo cambia! 👽<span class="en">Hi! I'm Plim. My body changes shape!</span></div>
+      <p style="font-family:'Fredoka';font-size:1.3rem;margin:18px 0 8px">¿Cómo te llamas?</p>
+      <input class="nombre-in" id="nombre" placeholder="Tu nombre" aria-label="Nombre del alumno">
+      <div class="fila">
+        <button class="big" id="b-vamos">¡Vamos! 🚀</button>
+        <button class="big blanco" id="b-probar">🔊 Probar el sonido</button>
+      </div>
+    </div>
+  </div>
+  <div class="profe">
+    <b>Antes de empezar:</b> comprueba el sonido con «Probar el sonido». Plim habla con la voz del navegador; si no suena, lee tú en voz alta lo que dice el bocadillo.
+    <span class="guion">"Este es Plim. Es un extraterrestre y puede cambiar su cuerpo. Hoy aprendes las partes del cuerpo en español. ¿Cómo te llamas?"</span>
+    <b>Criterio:</b> si el alumno no ha visto nunca español, dile que hoy no tiene que hablar mucho al principio: primero escucha y toca. A partir de la actividad 4, habla él.
+  </div>
+</section>
+
+<!-- ═══════ MENÚ ═══════ -->
+<section class="pant" id="p-menu">
+  <div class="charla"><div class="cara" id="cara-menu"></div><div class="bocadillo" id="bm">¡Elige un juego! Cada juego es una estrella ⭐<span class="en">Pick a game! Each game is one star.</span></div></div>
+  <div class="menu" id="menu"></div>
+  <div class="profe">
+    <b>Cómo va la clase:</b> es un menú. El orden recomendado es el de los números (de escuchar a hablar), pero cada juego funciona solo. Cada juego tiene un número fijo de rondas, se cierra solo y da una estrella. Con las 9 se abre el certificado.
+    <span class="guion">"Nueve juegos, nueve estrellas. Con las nueve, ¡certificado! Empezamos por el 1."</span>
+    <b>Criterio general:</b> si a los 25 minutos no habéis llegado al 6, salta al 7 (la máquina) y al 9 (tu monstruo): son los que le hacen hablar a él. El 4 y el 6 son los que se pueden saltar.
+  </div>
+</section>
+
+<!-- ═══════ 1 · CONOCE A PLIM ═══════ -->
+<section class="pant" id="p-a1" data-t="1 · Conoce a Plim" data-n="10">
+  <div class="charla"><div class="cara"></div><div class="bocadillo">¡Toca mi cuerpo! Escucha cada palabra.<span class="en">Touch my body! Listen to each word.</span></div></div>
+  <div class="orden">Toca y escucha</div>
+  <div class="lab">
+    <div class="stage"><div class="plim-box" id="plim-a1"></div></div>
+    <div class="panel">
+      <div id="a1-etq" style="min-height:96px;display:grid;place-items:center"><span style="font-family:'Fredoka';font-size:1.4rem;color:#7B76A8">👆 Toca una parte de Plim</span></div>
+      <div class="palabras" id="a1-pals"></div>
+    </div>
+  </div>
+  <div class="nota-en">Tap every part of Plim's body. Listen and repeat each word.</div>
+  <div class="profe">
+    <b>Objetivo:</b> que oiga las diez palabras con su referente delante. Todavía no tiene que producir nada.
+    <span class="guion">"Toca y repite conmigo: la nariz… ¡la nariz! Ahora tú: toca y repite."</span>
+    <b>Criterio:</b> que repita en voz alta cada palabra después de Plim. Cuando lleve cinco, señala tu propia nariz y pregunta "¿Qué es?". Si contesta "nose", sonríe y di "la nariz" sin corregir más. Pasa a la 2 cuando haya tocado las diez, aunque no las recuerde todas.
+  </div>
+</section>
+
+<!-- ═══════ 2 · ESCUCHA Y TOCA ═══════ -->
+<section class="pant" id="p-a2" data-t="2 · Escucha y toca" data-n="10">
+  <div class="charla"><div class="cara"></div><div class="bocadillo" id="a2-bo">Escucha. ¿Dónde está?<span class="en">Listen. Where is it?</span></div></div>
+  <div class="orden">Escucha y toca</div>
+  <div class="lab">
+    <div class="stage"><div class="plim-box" id="plim-a2"></div></div>
+    <div class="panel">
+      <button class="big lila" id="a2-oir" style="font-size:clamp(26px,4vw,36px)">🔊 Otra vez</button>
+      <div style="margin-top:16px"><button class="hbtn" id="a2-ver" style="color:var(--tinta);background:#F0ECFF;border-color:#CFC8EE">👀 Ver la palabra</button></div>
+      <div class="frase" id="a2-pal" style="min-height:1.6em;margin-top:10px;visibility:hidden"></div>
+      <div class="msg" id="a2-msg"></div>
+    </div>
+  </div>
+  <div class="nota-en">Listen to the word and tap that part of Plim. Only look at the word if you need to.</div>
+  <div class="profe">
+    <b>Objetivo:</b> reconocer la palabra solo de oído.
+    <span class="guion">"Ahora no te digo dónde. Escucha a Plim y toca."</span>
+    <b>Criterio:</b> no pulses «Ver la palabra» las primeras cinco rondas. Si falla la misma palabra dos veces, vuelve un momento a la 1 y que la toque allí. Si acierta las diez sin mirar, la 4 (burbujas) se puede saltar.
+  </div>
+</section>
+
+<!-- ═══════ 3 · ¿CÓMO ES? ═══════ -->
+<section class="pant" id="p-a3" data-t="3 · Grande, pequeño, largo, corto" data-n="8">
+  <div class="charla"><div class="cara"></div><div class="bocadillo" id="a3-bo">¡Mira! Mi cuerpo cambia.<span class="en">Look! My body changes.</span></div></div>
+  <div class="orden" id="a3-orden">Toca y mira</div>
+  <div class="lab">
+    <div class="stage"><div class="plim-box" id="plim-a3"></div></div>
+    <div class="panel">
+      <div id="a3-intro">
+        <div class="adjs" id="a3-adjs"></div>
+        <button class="big" id="a3-jugar" style="margin-top:18px">¡A jugar! ▶</button>
+      </div>
+      <div id="a3-juego" style="display:none">
+        <div class="frase" id="a3-preg"></div>
+        <div class="ops" id="a3-ops"></div>
+        <div class="msg" id="a3-msg"></div>
+      </div>
+    </div>
+  </div>
+  <div class="nota-en">grande = big · pequeño = small · largo = long · corto = short. Watch Plim change, then choose.</div>
+  <div class="profe">
+    <b>Objetivo:</b> los cuatro adjetivos, en dos parejas de opuestos. Primero los ve (toca las cuatro tarjetas), después juega.
+    <span class="guion">"Grande… ¡grande! (abre los brazos). Pequeño… pequeño (junta los dedos). Repite y haz el gesto conmigo."</span>
+    <b>Ojo con la concordancia:</b> la pantalla escribe siempre la forma buena (<i>la nariz pequeña, los ojos pequeños</i>), pero hoy <b>no la corrijas</b> si él dice «nariz pequeño». La concordancia es la clase 2 de la ruta.
+    <b>Criterio:</b> si confunde largo y grande, haz el gesto: grande con las dos manos en círculo, largo con las manos separadas en línea. Si falla tres seguidas, vuelve a la parte de las tarjetas.
+  </div>
+</section>
+
+<!-- ═══════ 4 · BURBUJAS ═══════ -->
+<section class="pant" id="p-a4" data-t="4 · Burbujas" data-n="10">
+  <div class="charla"><div class="cara"></div><div class="bocadillo">¡Explota la burbuja buena antes de que se escape!<span class="en">Pop the right bubble before it flies away!</span></div></div>
+  <div class="orden">¡Explota la burbuja!</div>
+  <div class="objetivo" id="a4-obj"></div>
+  <div class="cielo-burbujas" id="a4-cielo">
+    <div id="a4-start" style="position:absolute;inset:0;display:grid;place-items:center"><button class="big" id="a4-go">¡Empezar! 🫧</button></div>
+  </div>
+  <div class="msg" id="a4-msg" style="text-align:center"></div>
+  <div class="nota-en">Read and listen to the word. Pop the bubble with that body part.</div>
+  <div class="profe">
+    <b>Objetivo:</b> unir la palabra escrita y oída con el dibujo, con prisa. Aquí el reto es la velocidad, no el idioma.
+    <span class="guion">"¡Rápido! Cuando la explotes, di la palabra en voz alta."</span>
+    <b>Criterio:</b> exige que diga la palabra al explotarla. Si se le escapan tres burbujas seguidas, no es velocidad: no reconoce la palabra. Vuelve a la 1 un minuto.
+  </div>
+</section>
+
+<!-- ═══════ 5 · ¿SÍ O NO? ═══════ -->
+<section class="pant" id="p-a5" data-t="5 · ¿Sí o no?" data-n="10">
+  <div class="charla"><div class="cara"></div><div class="bocadillo">¿Es verdad? ¡Rápido!<span class="en">Is it true? Quick!</span></div></div>
+  <div class="orden">¿Sí o no?</div>
+  <div class="lab">
+    <div class="stage"><div class="plim-box" id="plim-a5"></div></div>
+    <div class="panel">
+      <div id="a5-inicio"><div class="frase">10 frases · 7 segundos</div><div class="msg">Para la estrella: 7 de 10.</div><button class="big verde" id="a5-go" style="margin-top:10px">¡Ya! ⏱️</button></div>
+      <div id="a5-juego" style="display:none">
+        <div class="reloj"><i id="a5-reloj"></i></div>
+        <div class="frase" id="a5-frase"></div>
+        <div class="ops">
+          <button class="op" id="a5-si">✅ Sí</button>
+          <button class="op" id="a5-no">❌ No</button>
+        </div>
+        <div class="msg" id="a5-msg"></div>
+      </div>
+    </div>
+  </div>
+  <div class="nota-en">Look at Plim. Is the sentence true? You need 7 out of 10.</div>
+  <div class="profe">
+    <b>Objetivo:</b> entender la frase entera «Plim tiene + parte + adjetivo». Es la primera vez que todo va junto.
+    <span class="guion">"Lee la frase en voz alta y mira a Plim. ¿Sí o no?"</span>
+    <b>Criterio:</b> si no llega a 7 dos veces, no le hagas repetir una tercera: pasa a la 6, que va sin reloj, y vuelve aquí al final. Cuando diga «No», pídele la buena: "¿Cómo son, entonces?".
+  </div>
+</section>
+
+<!-- ═══════ 6 · LOS PRIMOS ═══════ -->
+<section class="pant" id="p-a6" data-t="6 · Los primos de Plim" data-n="8">
+  <div class="charla"><div class="cara"></div><div class="bocadillo">Tengo muchos primos. ¿Cuál es?<span class="en">I have lots of cousins. Which one is it?</span></div></div>
+  <div class="orden">¿Cuál es mi primo?</div>
+  <div class="panel">
+    <div class="frase" id="a6-frase"></div>
+    <div style="margin-top:8px"><button class="hbtn" id="a6-oir" style="color:var(--tinta);background:#F0ECFF;border-color:#CFC8EE">🔊 Otra vez</button></div>
+    <div class="primos" id="a6-primos"></div>
+    <div class="msg" id="a6-msg"></div>
+  </div>
+  <div class="nota-en">Listen to Plim describe his cousin. Tap the right one.</div>
+  <div class="profe">
+    <b>Objetivo:</b> entender dos rasgos seguidos («tiene… y…»), que es lo que va a hacer él en la 7.
+    <span class="guion">"Escucha a Plim. Dos cosas. ¿Cuál es su primo?"</span>
+    <b>Criterio:</b> si elige uno que cumple solo un rasgo, señala el otro rasgo en la frase y pregunta "¿Y las orejas?". Cuando acierte, que repita la frase entera en voz alta: ya es la frase que va a decir él.
+  </div>
+</section>
+
+<!-- ═══════ 7 · LA MÁQUINA ═══════ -->
+<section class="pant" id="p-a7" data-t="7 · La máquina de Plim" data-n="4">
+  <div class="charla"><div class="cara"></div><div class="bocadillo">¡Tú mandas! Dile al profe cómo es.<span class="en">You're the boss! Tell your teacher what to change.</span></div></div>
+  <div class="orden">Díselo al profe</div>
+  <div class="lab">
+    <div>
+      <div class="objetivo-card"><div style="font-family:'Fredoka';font-size:1.4rem">🎯 Haz este Plim</div><div id="a7-meta"></div></div>
+    </div>
+    <div>
+      <div class="stage"><div class="plim-box" id="plim-a7" style="max-width:340px"></div></div>
+      <div class="panel mandos" style="margin-top:14px" id="a7-mandos"></div>
+      <div class="msg" id="a7-msg" style="text-align:center"></div>
+    </div>
+  </div>
+  <div class="nota-en">Tell your teacher which part to change and how: "las orejas grandes". The teacher presses the buttons.</div>
+  <div class="profe">
+    <b>Objetivo:</b> ganar hablando. <b>Él dice, tú pulsas.</b> Los botones son tuyos: no pulses nada que no haya dicho.
+    <span class="guion">"Mira el Plim del cartel. Yo no veo bien… ¡Dime qué cambio! Por ejemplo: las orejas grandes."</span>
+    <b>Cuenta como bueno:</b> la parte del cuerpo + el adjetivo, aunque falle el artículo o la concordancia ("orejas grande" vale hoy). <b>No cuenta:</b> señalar la pantalla, decirlo en inglés o decir solo "grande".
+    <b>Criterio:</b> si se atasca, pulsa tú una parte equivocada a propósito ("¿la nariz?") para que te corrija: es la forma más rápida de que hable. Dale la frase entera ("Tiene las orejas grandes") cuando el Plim esté terminado y que la repita.
+  </div>
+</section>
+
+<!-- ═══════ 8 · PLIM DICE ═══════ -->
+<section class="pant" id="p-a8" data-t="8 · Plim dice" data-n="10">
+  <div class="charla"><div class="cara"></div><div class="bocadillo">Haz lo que dice Plim. ¡Pero solo si dice «Plim dice»!<span class="en">Do what Plim says. But only if he says "Plim dice"!</span></div></div>
+  <div class="orden">¡Muévete!</div>
+  <div class="lab">
+    <div class="stage"><div class="plim-box" id="plim-a8"></div></div>
+    <div class="panel">
+      <div id="a8-inicio"><div class="frase">¡Levántate de la silla! 🧍</div><button class="big" id="a8-go" style="margin-top:14px">¡Empezar!</button></div>
+      <div id="a8-juego" style="display:none">
+        <div class="orden-dice" id="a8-orden"></div>
+        <div class="ops">
+          <button class="op" id="a8-bien">✓ ¡Bien!</button>
+          <button class="op" id="a8-pillado">😜 ¡Pillado!</button>
+        </div>
+        <div class="marcador"><span>✓ <b id="a8-pb">0</b></span><span>😜 <b id="a8-pp">0</b></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="nota-en">Do what Plim says with your own body, but only when he says "Plim dice". Your teacher decides.</div>
+  <div class="profe">
+    <b>Objetivo:</b> la parte del cuerpo en el cuerpo de verdad. Es el descanso físico de la clase: que se levante.
+    <span class="guion">"Plim dice… ¡toca tu nariz! Si no digo «Plim dice», ¡no te muevas!"</span>
+    <b>Los botones los pulsas tú:</b> «¡Bien!» si hizo lo correcto (incluido <i>no</i> moverse en una trampa), «¡Pillado!» si se equivocó. La estrella se gana igual: el marcador solo es para reírse.
+    <b>Criterio:</b> al terminar, cambiad los papeles 1 minuto sin pantalla: él dice "Plim dice: toca tu…" y tú obedeces. Equivócate a propósito una vez para que te pille.
+  </div>
+</section>
+
+<!-- ═══════ 9 · TU MONSTRUO ═══════ -->
+<section class="pant" id="p-a9" data-t="9 · Tu monstruo" data-n="4">
+  <div class="charla"><div class="cara"></div><div class="bocadillo" id="a9-bo">¡Crea tu monstruo! Cambia cuatro partes o más.<span class="en">Create your monster! Change four parts or more.</span></div></div>
+  <div class="orden" id="a9-orden">Crea tu monstruo</div>
+  <div class="lab">
+    <div class="stage"><div class="plim-box" id="plim-a9"></div></div>
+    <div>
+      <div id="a9-crear">
+        <div class="panel mandos" id="a9-mandos"></div>
+        <div class="panel" style="margin-top:14px">
+          <input class="nombre-in" id="a9-nombre" placeholder="Mi monstruo se llama…" style="max-width:100%;box-shadow:none">
+          <div style="margin-top:12px"><button class="big verde" id="a9-listo">¡Listo! Preséntalo 🎤</button></div>
+          <div class="msg" id="a9-msg"></div>
+        </div>
+      </div>
+      <div id="a9-presenta" style="display:none" class="panel">
+        <div class="frase">Mi monstruo tiene…</div>
+        <div class="pres" id="a9-cards"></div>
+        <div class="ops">
+          <button class="op" id="a9-ok" style="background:var(--ok);color:#fff">Lo dijo ✓</button>
+          <button class="op" id="a9-otra">Otra vez</button>
+        </div>
+        <div class="msg" id="a9-pmsg"></div>
+      </div>
+    </div>
+  </div>
+  <div class="nota-en">Build your own monster. Then present it: "Mi monstruo tiene los pies grandes…"</div>
+  <div class="profe">
+    <b>Objetivo:</b> la producción final de la clase. Cuatro frases suyas con «tiene + parte + adjetivo».
+    <span class="guion">"Ahora el monstruo es tuyo. Tú eliges. Después me lo presentas: «Mi monstruo tiene…»."</span>
+    <b>Quién pulsa:</b> en la parte de crear puede pulsar él (si comparte control) o te lo dicta a ti como en la 7. En la parte de presentar, los botones son tuyos.
+    <b>Cuenta como ✓:</b> "(Mi monstruo) tiene + parte + adjetivo" sobre la tarjeta que brilla. Sin corregir concordancia. <b>Otra vez:</b> si dice solo la palabra suelta.
+    <b>Criterio:</b> después de cada ✓, haz una pregunta trampa: "¿Tiene las orejas pequeñas?" para que conteste "No, grandes". Si la clase va muy bien, pídele una quinta frase sobre una parte que no haya cambiado.
+  </div>
+</section>
+
+<!-- ═══════ CERTIFICADO ═══════ -->
+<section class="pant" id="p-cert">
+  <div class="actbar noimp"><button class="volver">← Menú</button><h2>Certificado</h2></div>
+  <div class="cert">
+    <div class="t">Te lo describo · clase 1 de 13 · A0</div>
+    <h2>Certificado de explorador espacial</h2>
+    <div>Este certificado es para</div>
+    <div class="nom" id="c-nom">________</div>
+    <div style="font-size:1.12rem;max-width:62ch;margin:0 auto">que ya sabe nombrar <b>diez partes del cuerpo</b> en español y decir cómo son.</div>
+    <div class="lista" id="c-partes"></div>
+    <div class="lista" id="c-adjs"></div>
+    <div class="monstruo" id="c-mons"></div>
+    <div style="font-family:'Fredoka';font-size:1.3rem">⭐ <span id="c-est">0</span> / 9 estrellas</div>
+    <div class="deber">
+      <b>📝 Deber para la próxima clase</b><br>
+      Dibuja <b>un monstruo tuyo</b> en un papel y escribe <b>cuatro frases</b>: <i>Mi monstruo tiene la nariz grande…</i><br>
+      Tráelo a la clase 2: ¡le vamos a poner colores!
+    </div>
+    <div class="noimp" style="margin-top:16px"><button class="big" onclick="window.print()">Imprimir 🖨️</button></div>
+  </div>
+  <div class="profe">
+    <b>Cierre:</b> lee la lista de palabras del certificado señalándote el cuerpo, y que él las diga contigo.
+    <span class="guion">"Muy bien. La próxima clase traes tu monstruo dibujado y le ponemos colores: ojos azules, pelo verde…"</span>
+    <b>Criterio:</b> si no llegáis a 9 estrellas, abre el certificado igualmente con el botón de abajo y apunta qué juego faltó para abrir con él la clase 2.
+    <div style="margin-top:8px"><button class="hbtn" id="c-forzar">Abrir el certificado sin las 9 ⭐</button></div>
+  </div>
+</section>
+
+<!-- ═══════ PLAN ═══════ -->
+<section class="pant" id="p-plan">
+  <div class="actbar"><button class="volver">← Menú</button><h2>Plan de clase</h2></div>
+  <div class="plan">
+    <p><b>Ruta:</b> Te lo describo · del cero al A1 · <b>clase 1 de 13</b> · A0 · 9-11 años · 50 min.</p>
+    <p><b>Objetivo (can-do):</b> señala y nombra diez partes del cuerpo y dice cómo son con <i>grande, pequeño, largo, corto</i>: «Tiene las orejas grandes y los brazos cortos».</p>
+    <p><b>Entra sabiendo:</b> nada. Es su primera clase de español.<br><b>Sale pudiendo:</b> describir un monstruo con «tiene + parte + adjetivo» en cuatro frases.</p>
+    <table>
+      <tr><th>Min</th><th>Juego</th><th>Para qué</th></tr>
+      <tr><td>0-5</td><td>1 · Conoce a Plim</td><td>Las 10 palabras con su referente (solo escuchar y repetir)</td></tr>
+      <tr><td>5-10</td><td>2 · Escucha y toca</td><td>Reconocer de oído</td></tr>
+      <tr><td>10-16</td><td>3 · Grande, pequeño, largo, corto</td><td>Los 4 adjetivos en dos parejas de opuestos</td></tr>
+      <tr><td>16-20</td><td>4 · Burbujas</td><td>Velocidad palabra-dibujo (se puede saltar)</td></tr>
+      <tr><td>20-25</td><td>5 · ¿Sí o no?</td><td>Entender la frase entera, con reloj</td></tr>
+      <tr><td>25-29</td><td>6 · Los primos</td><td>Entender dos rasgos seguidos (se puede saltar)</td></tr>
+      <tr><td>29-36</td><td>7 · La máquina</td><td>Ganar hablando: él dicta, el profe pulsa</td></tr>
+      <tr><td>36-41</td><td>8 · Plim dice</td><td>El cuerpo de verdad, de pie: descanso activo</td></tr>
+      <tr><td>41-48</td><td>9 · Tu monstruo</td><td>Producción final: cuatro frases suyas</td></tr>
+      <tr><td>48-50</td><td>Certificado</td><td>Cierre y deber</td></tr>
+    </table>
+    <h3>Las palabras de hoy</h3>
+    <p>la cabeza, los ojos, la nariz, la boca, las orejas, el pelo, los brazos, las manos, las piernas, los pies · grande, pequeño, largo, corto · <i>tiene</i> (solo como fórmula, no se conjuga).</p>
+    <h3>Lo que NO se corrige hoy</h3>
+    <p>La concordancia (<i>la nariz pequeño</i>) y los artículos. Se ve escrita bien en pantalla todo el rato, y es el punto de lengua de la clase 2.</p>
+    <h3>Sistemas</h3>
+    <p>Estrellas (9) y certificado. Sistema extra de esta clase: <b>el reloj</b>, solo en el juego 5. Personaje: <b>Plim</b>, que vuelve en toda la ruta.</p>
+    <h3>Lo que prepara para la clase 2</h3>
+    <p>El deber es dibujar un monstruo con cuatro frases. En la clase 2 (<i>Ojos azules, pelo verde</i>) ese dibujo se colorea y aparece la concordancia: pequeñ<b>o</b> / pequeñ<b>a</b> / pequeñ<b>os</b> / pequeñ<b>as</b>.</p>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const azar = a => a[Math.floor(Math.random() * a.length)];
+const baraja = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ════════ LENGUA ════════ */
+const P = {
+  cabeza:  { t: 'la cabeza',   g: 'f', n: 's', e: '🙂', c: '#9B6BFF', tipo: 'tam' },
+  ojos:    { t: 'los ojos',    g: 'm', n: 'p', e: '👀', c: '#3EA0FF', tipo: 'tam' },
+  nariz:   { t: 'la nariz',    g: 'f', n: 's', e: '👃', c: '#FF9F1C', tipo: 'tam' },
+  boca:    { t: 'la boca',     g: 'f', n: 's', e: '👄', c: '#FF5A5F', tipo: 'tam' },
+  orejas:  { t: 'las orejas',  g: 'f', n: 'p', e: '👂', c: '#FF6FB5', tipo: 'tam' },
+  pelo:    { t: 'el pelo',     g: 'm', n: 's', e: '💇', c: '#FFD23F', tipo: 'len' },
+  brazos:  { t: 'los brazos',  g: 'm', n: 'p', e: '💪', c: '#2EC4B6', tipo: 'len' },
+  manos:   { t: 'las manos',   g: 'f', n: 'p', e: '✋', c: '#7ED957', tipo: 'tam' },
+  piernas: { t: 'las piernas', g: 'f', n: 'p', e: '🦵', c: '#4D7CFE', tipo: 'len' },
+  pies:    { t: 'los pies',    g: 'm', n: 'p', e: '🦶', c: '#FF7A45', tipo: 'tam' }
+};
+const ORDEN = Object.keys(P);
+const ADJ = {
+  grande:  ['grande', 'grande', 'grandes', 'grandes'],
+  pequeño: ['pequeño', 'pequeña', 'pequeños', 'pequeñas'],
+  largo:   ['largo', 'larga', 'largos', 'largas'],
+  corto:   ['corto', 'corta', 'cortos', 'cortas']
+};
+const OPUESTO = { grande: 'pequeño', pequeño: 'grande', largo: 'corto', corto: 'largo' };
+const ADJ_DE = { tam: ['grande', 'pequeño'], len: ['largo', 'corto'] };
+const forma = (parte, adj) => { const p = P[parte]; return ADJ[adj][(p.n === 'p' ? 2 : 0) + (p.g === 'f' ? 1 : 0)]; };
+const palabra = parte => '<span class="w" style="background:' + P[parte].c + '">' + P[parte].t + '</span>';
+const frase = (parte, adj) => palabra(parte) + ' <span class="adj">' + forma(parte, adj) + '</span>';
+const texto = (parte, adj) => P[parte].t + ' ' + forma(parte, adj);
+const sinArt = parte => P[parte].t.split(' ')[1];
+const esta = parte => P[parte].n === 'p' ? '¿Dónde están ' + P[parte].t + '?' : '¿Dónde está ' + P[parte].t + '?';
+
+/* ════════ ESTADO ════════ */
+const S = { nombre: '', est: 0, hechas: {}, sonido: true, forzado: false, monstruo: null, monsNombre: '' };
+
+/* ════════ SONIDO ════════ */
+let AC = null;
+function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (AC.state === 'suspended') AC.resume(); return AC; }
+function tono(f1, f2, dur, tipo, vol, t0) {
+  if (!S.sonido) return; const a = ac(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + (t0 || 0);
+  o.type = tipo || 'sine'; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2 || f1, t + dur);
+  g.gain.setValueAtTime(vol || .18, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + .02);
+}
+const sOk = () => { tono(523, 523, .12, 'triangle', .2); tono(659, 659, .12, 'triangle', .2, .1); tono(784, 1046, .25, 'triangle', .2, .2); };
+const sMal = () => { tono(200, 120, .3, 'sawtooth', .1); };
+const sPop = () => { tono(900, 300, .12, 'square', .1); };
+const sBoing = up => { tono(up ? 180 : 700, up ? 720 : 160, .45, 'sine', .22); };
+const sTic = () => tono(1200, 1200, .03, 'square', .05);
+const sEstrella = () => { [523, 659, 784, 1046, 1318].forEach((f, i) => tono(f, f, .18, 'triangle', .18, i * .09)); };
+
+let VOZ = null;
+function cargaVoces() { if (!window.speechSynthesis) return; const vs = speechSynthesis.getVoices(); VOZ = vs.find(v => /^es[-_]ES/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null; }
+if (window.speechSynthesis) { cargaVoces(); speechSynthesis.onvoiceschanged = cargaVoces; }
+const limpia = t => String(t).replace(/<[^>]+>/g, ' ').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
+function habla(t, pitch) {
+  if (!window.speechSynthesis || !S.sonido) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(limpia(t)); u.lang = 'es-ES'; if (VOZ) u.voice = VOZ; u.pitch = pitch || 1.45; u.rate = .88; speechSynthesis.speak(u); } catch (e) {}
+}
+
+/* ════════ EFECTOS ════════ */
+const ELOGIOS = ['¡Genial!', '¡Bravo!', '¡Crack!', '¡Súper!', '¡Toma ya!', '¡Exacto!', '¡Brutal!'];
+const PAL = ['#FF5A5F', '#FF9F1C', '#FFD23F', '#7ED957', '#2EC4B6', '#3EA0FF', '#9B6BFF', '#FF6FB5'];
+function elogio(t) {
+  const d = document.createElement('div'); d.className = 'elogio';
+  d.innerHTML = Array.from(t || azar(ELOGIOS)).map((l, i) => '<span style="color:' + PAL[i % PAL.length] + '">' + (l === ' ' ? '&nbsp;' : l) + '</span>').join('');
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1500);
+}
+function confeti(n, em) {
+  if (REDUCE) return;
+  em = em || ['⭐', '✨', '🪐', '👽', '🎉', '💫'];
+  for (let i = 0; i < (n || 18); i++) {
+    const s = document.createElement('span'); s.className = 'confeti'; s.textContent = azar(em);
+    s.style.left = (Math.random() * 100) + 'vw'; s.style.top = '-50px'; document.body.appendChild(s);
+    const a = s.animate([{ transform: 'translateY(0) rotate(0)' }, { transform: 'translateY(' + (innerHeight + 100) + 'px) rotate(' + (Math.random() * 720 - 360) + 'deg)' }],
+      { duration: 1600 + Math.random() * 1300, easing: 'cubic-bezier(.3,.6,.6,1)', delay: Math.random() * 300 });
+    a.onfinish = () => s.remove();
+  }
+}
+/* cielo con estrellas y estrellas fugaces */
+(function () {
+  const c = $('#cielo');
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement('i'); s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = (Math.random() * 3) + 's'; s.style.animationDuration = (2 + Math.random() * 3) + 's';
+    if (Math.random() < .2) { s.style.width = s.style.height = '5px'; } c.appendChild(s);
+  }
+  if (REDUCE) return;
+  setInterval(() => {
+    const f = document.createElement('div'); f.className = 'fugaz';
+    const y = Math.random() * 40; f.style.top = y + 'vh'; f.style.left = '-130px'; document.body.appendChild(f);
+    f.animate([{ transform: 'translate(0,0) rotate(18deg)', opacity: 1 }, { transform: 'translate(' + (innerWidth + 260) + 'px,' + (innerWidth * .32) + 'px) rotate(18deg)', opacity: 0 }], { duration: 1500, easing: 'ease-in' }).onfinish = () => f.remove();
+  }, 5200);
+})();
+
+/* ════════ PLIM ════════ */
+const O = 'stroke="#1D2A35" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"';
+function plimSVG(torso) {
+  const C = k => P[k].c;
+  const ojo = x => '<g class="sc" data-sc="ojos"><g class="blink"><circle cx="' + x + '" cy="140" r="25" fill="#fff" ' + O + '/>' +
+    '<circle cx="' + x + '" cy="142" r="13" fill="' + C('ojos') + '"/><circle cx="' + x + '" cy="143" r="6.5" fill="#1D2A35"/>' +
+    '<circle cx="' + (x - 6) + '" cy="135" r="4.5" fill="#fff"/></g></g>';
+  const oreja = (x, side) => '<g class="sc" data-sc="orejas" data-side="' + side + '"><ellipse cx="' + x + '" cy="152" rx="23" ry="37" fill="' + C('orejas') + '" ' + O + '/>' +
+    '<ellipse cx="' + x + '" cy="154" rx="9" ry="19" fill="#fff" opacity=".45"/></g>';
+  return '<svg viewBox="-50 -95 500 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plim, el extraterrestre">' +
+    /* piernas y pies */
+    '<g class="part" data-part="piernas">' +
+      '<g class="sc" data-sc="piernas"><rect x="158" y="335" width="30" height="74" rx="14" fill="' + C('piernas') + '" ' + O + '/></g>' +
+      '<g class="sc" data-sc="piernas"><rect x="212" y="335" width="30" height="74" rx="14" fill="' + C('piernas') + '" ' + O + '/></g></g>' +
+    '<g class="part" data-part="pies">' +
+      '<g class="sc" data-sc="pies"><ellipse cx="164" cy="414" rx="33" ry="17" fill="' + C('pies') + '" ' + O + '/></g>' +
+      '<g class="sc" data-sc="pies"><ellipse cx="236" cy="414" rx="33" ry="17" fill="' + C('pies') + '" ' + O + '/></g></g>' +
+    /* brazos y manos */
+    '<g class="part" data-part="brazos">' +
+      '<g class="sc" data-sc="brazos" data-side="-1"><rect x="54" y="266" width="82" height="26" rx="13" fill="' + C('brazos') + '" ' + O + '/></g>' +
+      '<g class="sc" data-sc="brazos" data-side="1"><rect x="264" y="266" width="82" height="26" rx="13" fill="' + C('brazos') + '" ' + O + '/></g></g>' +
+    '<g class="part" data-part="manos">' +
+      '<g class="sc" data-sc="manos" data-side="-1"><circle cx="48" cy="279" r="21" fill="' + C('manos') + '" ' + O + '/><circle cx="40" cy="258" r="8" fill="' + C('manos') + '" ' + O + '/></g>' +
+      '<g class="sc" data-sc="manos" data-side="1"><circle cx="352" cy="279" r="21" fill="' + C('manos') + '" ' + O + '/><circle cx="360" cy="258" r="8" fill="' + C('manos') + '" ' + O + '/></g></g>' +
+    /* tronco */
+    '<ellipse class="torso" cx="200" cy="300" rx="78" ry="68" fill="' + (torso || 'var(--torso)') + '" ' + O + '/>' +
+    '<ellipse cx="200" cy="312" rx="38" ry="30" fill="#fff" opacity=".45"/>' +
+    /* cabeza con todo dentro */
+    '<g class="part" data-part="cabeza"><g class="sc" data-sc="cabeza">' +
+      '<g class="part" data-part="orejas">' + oreja(110, -1) + oreja(290, 1) + '</g>' +
+      '<circle cx="200" cy="150" r="90" fill="' + C('cabeza') + '" ' + O + '/>' +
+      '<g class="part" data-part="pelo"><g class="sc" data-sc="pelo"><g class="pelo-sway"><path d="M152 82 Q150 26 178 66 Q186 4 206 62 Q226 10 234 68 Q258 28 250 86 Q200 66 152 82 Z" fill="' + C('pelo') + '" ' + O + '/></g></g></g>' +
+      '<g class="part" data-part="ojos">' + ojo(160) + ojo(240) + '</g>' +
+      '<circle cx="138" cy="186" r="12" fill="#FF8FB1" opacity=".55"/><circle cx="262" cy="186" r="12" fill="#FF8FB1" opacity=".55"/>' +
+      '<g class="part" data-part="nariz"><g class="sc" data-sc="nariz"><ellipse cx="200" cy="176" rx="17" ry="13" fill="' + C('nariz') + '" ' + O + '/></g></g>' +
+      '<g class="part" data-part="boca"><g class="sc" data-sc="boca"><path d="M164 202 Q200 246 236 202 Q200 214 164 202 Z" fill="' + C('boca') + '" ' + O + '/>' +
+        '<path d="M186 222 Q200 234 214 222" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></g></g>' +
+    '</g></g>' +
+  '</svg>';
+}
+const TAM = { grande: 1.45, pequeño: .55 }, TAM_CAB = { grande: 1.28, pequeño: .72 };
+const LEN = { brazos: { largo: 1.9, corto: .45 }, piernas: { largo: 1.9, corto: .4 }, pelo: { largo: 2.3, corto: .35 } };
+const BRAZO = 82, PIERNA = 74;
+function aplica(svg, st) {
+  $$('.sc', svg).forEach(el => {
+    const p = el.dataset.sc, side = +(el.dataset.side || 0);
+    let tx = 0, ty = 0, sx = 1, sy = 1, org = '50% 50%';
+    if (p === 'brazos') { sx = LEN.brazos[st.brazos] || 1; org = side < 0 ? '100% 50%' : '0% 50%'; }
+    else if (p === 'manos') { const k = LEN.brazos[st.brazos] || 1; tx = side * BRAZO * (k - 1); sx = sy = TAM[st.manos] || 1; }
+    else if (p === 'piernas') { sy = LEN.piernas[st.piernas] || 1; org = '50% 0%'; }
+    else if (p === 'pies') { const k = LEN.piernas[st.piernas] || 1; ty = PIERNA * (k - 1); sx = sy = TAM[st.pies] || 1; }
+    else if (p === 'pelo') { sy = LEN.pelo[st.pelo] || 1; sx = st.pelo === 'largo' ? 1.1 : 1; org = '50% 100%'; }
+    else if (p === 'cabeza') { sx = sy = TAM_CAB[st.cabeza] || 1; org = '50% 100%'; }
+    else if (p === 'orejas') { sx = sy = TAM[st.orejas] || 1; org = side < 0 ? '80% 50%' : '20% 50%'; }
+    else { sx = sy = TAM[st[p]] || 1; }
+    el.style.transformOrigin = org;
+    el.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + sx + ',' + sy + ')';
+  });
+}
+function crearPlim(cont, opts) {
+  opts = opts || {};
+  cont.innerHTML = plimSVG(opts.torso);
+  const svg = cont.querySelector('svg'), st = {};
+  const api = {
+    svg, st,
+    set(p, a, mudo) { if (a) st[p] = a; else delete st[p]; aplica(svg, st); if (!mudo) sBoing(a === 'grande' || a === 'largo'); },
+    reset() { Object.keys(st).forEach(k => delete st[k]); aplica(svg, st); },
+    cfg(obj) { Object.keys(st).forEach(k => delete st[k]); Object.assign(st, obj); aplica(svg, st); },
+    efecto(p, cls) { const g = svg.querySelector('.part[data-part="' + p + '"]'); if (!g) return; g.classList.remove('wig', 'brillo', 'fallo'); void g.getBoundingClientRect(); g.classList.add(cls); setTimeout(() => g.classList.remove(cls), 1100); },
+    onTap(fn) { svg.addEventListener('click', e => { const g = e.target.closest('.part'); if (g) fn(g.dataset.part); }); }
+  };
+  if (opts.estatico) cont.classList.remove('plim-box');
+  aplica(svg, st);
+  return api;
+}
+function iguales(a, b) { const ks = new Set(Object.keys(a).concat(Object.keys(b))); for (const k of ks) if ((a[k] || null) !== (b[k] || null)) return false; return true; }
+function cfgAzar(n, evitar) {
+  const partes = baraja(ORDEN.filter(p => !(evitar || []).includes(p))).slice(0, n), c = {};
+  partes.forEach(p => c[p] = azar(ADJ_DE[P[p].tipo])); return c;
+}
+
+/* caras pequeñas de Plim en los bocadillos */
+$$('.charla .cara').forEach(c => { c.innerHTML = plimSVG(); });
+
+/* ════════ NAVEGACIÓN ════════ */
+const ACTS = [
+  { id: 'a1', e: '👽', t: 'Conoce a Plim', d: 'Toca y escucha', min: 5, c: '#C8B6FF' },
+  { id: 'a2', e: '👂', t: 'Escucha y toca', d: '¿Dónde está?', min: 5, c: '#FF6FB5' },
+  { id: 'a3', e: '📏', t: 'Grande, pequeño, largo, corto', d: 'Plim cambia', min: 6, c: '#FFD23F' },
+  { id: 'a4', e: '🫧', t: 'Burbujas', d: 'Explota la buena', min: 4, c: '#3EA0FF' },
+  { id: 'a5', e: '⏱️', t: '¿Sí o no?', d: 'Contra el reloj', min: 5, c: '#FF9F1C' },
+  { id: 'a6', e: '👨‍👩‍👦', t: 'Los primos de Plim', d: '¿Cuál es?', min: 4, c: '#2EC4B6' },
+  { id: 'a7', e: '🕹️', t: 'La máquina', d: 'Tú mandas, el profe pulsa', min: 7, c: '#7ED957' },
+  { id: 'a8', e: '🙋', t: 'Plim dice', d: '¡Muévete!', min: 5, c: '#FF7A45' },
+  { id: 'a9', e: '🎨', t: 'Tu monstruo', d: 'Créalo y preséntalo', min: 7, c: '#9B6BFF' }
+];
+const INIT = {};
+let salir = null; // limpieza de la actividad abierta (timers)
+function ir(id) {
+  if (salir) { salir(); salir = null; }
+  try { speechSynthesis.cancel(); } catch (e) {}
+  $$('.pant').forEach(s => s.classList.remove('on'));
+  $('#p-' + id).classList.add('on');
+  scrollTo({ top: 0, behavior: REDUCE ? 'auto' : 'smooth' });
+  if (id === 'menu') pintaMenu();
+  if (id === 'cert') pintaCert();
+  if (INIT[id] && !S.hechas[id]) INIT[id]();
+}
+/* barra de cada actividad */
+$$('.pant[data-t]').forEach(s => {
+  const b = document.createElement('div'); b.className = 'actbar';
+  b.innerHTML = '<button class="volver">← Menú</button><h2>' + s.dataset.t + '</h2><div class="prog"><span class="cuenta">0 / ' + s.dataset.n + '</span><span class="pista"><i></i></span></div>';
+  s.prepend(b);
+});
+$$('.volver').forEach(b => b.onclick = () => ir('menu'));
+function prog(id, n) {
+  const s = $('#p-' + id), tot = +s.dataset.n;
+  s.querySelector('.cuenta').textContent = n + ' / ' + tot;
+  s.querySelector('.pista i').style.width = (n / tot * 100) + '%';
+}
+function cerrar(id) {
+  if (S.hechas[id]) return;
+  S.hechas[id] = true; S.est++;
+  $('#est').textContent = S.est;
+  const ch = $('#chip'); ch.classList.remove('salta'); void ch.offsetWidth; ch.classList.add('salta');
+  sEstrella(); confeti(28); elogio('¡Estrella!');
+  setTimeout(() => { if ($('#p-' + id).classList.contains('on')) ir('menu'); }, 2000);
+}
+function pintaMenu() {
+  const m = $('#menu'); m.innerHTML = '';
+  ACTS.forEach((a, i) => {
+    const b = document.createElement('button');
+    b.className = 'tarjeta' + (S.hechas[a.id] ? ' hecha' : ''); b.style.background = a.c; b.style.animationDelay = (i * .05) + 's';
+    b.innerHTML = '<span class="min">' + a.min + ' min</span><span class="e" style="animation-delay:' + (i * .2) + 's">' + a.e + '</span><b>' + (i + 1) + '. ' + a.t + '</b><span class="d">' + a.d + '</span>';
+    b.onclick = () => { sPop(); ir(a.id); };
+    m.appendChild(b);
+  });
+  const abierto = S.est >= 9 || S.forzado;
+  const c = document.createElement('button'); c.className = 'tarjeta especial' + (abierto ? '' : ' candado');
+  c.innerHTML = '<span class="e">' + (abierto ? '🏆' : '🔒') + '</span><b>Certificado</b><span class="d">' + (abierto ? '¡Ya puedes abrirlo!' : 'Se abre con 9 ⭐') + '</span>';
+  c.onclick = () => { if (abierto) ir('cert'); else { sMal(); habla('Te faltan ' + (9 - S.est) + ' estrellas'); } };
+  m.appendChild(c);
+  const p = document.createElement('button'); p.className = 'tarjeta especial';
+  p.innerHTML = '<span class="e">📋</span><b>Plan de clase</b><span class="d">Para el profe</span>';
+  p.onclick = () => ir('plan'); m.appendChild(p);
+  $('#bm').classList.remove('pop'); void $('#bm').offsetWidth; $('#bm').classList.add('pop');
+}
+
+/* ════════ CABECERA ════════ */
+$('#b-profe').onclick = function () { const on = document.body.classList.toggle('profe-on'); this.setAttribute('aria-pressed', on); };
+$('#b-en').onclick = function () { const on = document.body.classList.toggle('en-on'); this.setAttribute('aria-pressed', on); };
+$('#b-son').onclick = function () { S.sonido = !S.sonido; this.setAttribute('aria-pressed', S.sonido); this.textContent = S.sonido ? '🔊' : '🔇'; };
+$('#nombre').addEventListener('input', e => S.nombre = e.target.value.trim());
+$('#c-forzar').onclick = () => { S.forzado = true; ir('cert'); };
+
+/* ════════ INICIO ════════ */
+(function () {
+  const t = $('#titulo'), txt = t.textContent; t.innerHTML = '';
+  Array.from(txt).forEach((l, i) => { const s = document.createElement('span'); s.textContent = l === ' ' ? ' ' : l; s.style.color = PAL[i % PAL.length]; s.style.animationDelay = (i * .08) + 's'; if (l === ' ') s.style.width = '.3em'; t.appendChild(s); });
+  const pl = crearPlim($('#plim-inicio'));
+  let k = 0;
+  const show = setInterval(() => {
+    if (!$('#p-inicio').classList.contains('on')) return;
+    k++;
+    if (k % 4 === 0) { pl.reset(); return; }
+    const p = azar(ORDEN); pl.set(p, azar(ADJ_DE[P[p].tipo]), true); pl.efecto(p, 'wig');
+  }, 1300);
+  pl.onTap(p => { pl.efecto(p, 'wig'); habla(P[p].t); });
+  $('#b-probar').onclick = () => { sOk(); habla('¡Hola! Soy Plim. ¡Mi cuerpo cambia!'); };
+  $('#b-vamos').onclick = () => { ac(); habla(S.nombre ? '¡Hola, ' + S.nombre + '! ¡Vamos!' : '¡Vamos!'); ir('menu'); };
+  $('#cara-menu').innerHTML = plimSVG();
+})();
+
+/* ════════ 1 · CONOCE A PLIM ════════ */
+INIT.a1 = function () {
+  const pl = crearPlim($('#plim-a1')), vistos = new Set();
+  const pals = $('#a1-pals'); pals.innerHTML = '';
+  ORDEN.forEach(p => { const s = document.createElement('span'); s.className = 'pal'; s.dataset.p = p; s.textContent = P[p].e + ' ' + P[p].t; pals.appendChild(s); });
+  $('#a1-etq').innerHTML = '<span style="font-family:Fredoka;font-size:1.4rem;color:#7B76A8">👆 Toca una parte de Plim</span>';
+  prog('a1', 0);
+  pl.onTap(p => {
+    pl.efecto(p, 'wig'); sPop(); habla(P[p].t);
+    $('#a1-etq').innerHTML = '<span class="etiqueta pop" style="background:' + P[p].c + '">' + P[p].e + ' ' + P[p].t + '</span>';
+    const s = pals.querySelector('[data-p="' + p + '"]'); s.classList.add('si'); s.style.background = P[p].c;
+    if (!vistos.has(p)) { vistos.add(p); prog('a1', vistos.size); if (vistos.size === 10) setTimeout(() => cerrar('a1'), 1200); }
+  });
+};
+
+/* ════════ 2 · ESCUCHA Y TOCA ════════ */
+INIT.a2 = function () {
+  const pl = crearPlim($('#plim-a2')), cola = baraja(ORDEN);
+  let i = 0, bloq = false;
+  prog('a2', 0);
+  const pide = () => { const p = cola[i]; $('#a2-pal').innerHTML = palabra(p); $('#a2-pal').style.visibility = 'hidden'; $('#a2-msg').textContent = ''; habla(esta(p)); };
+  $('#a2-oir').onclick = () => habla(esta(cola[i] || cola[0]));
+  $('#a2-ver').onclick = () => { $('#a2-pal').style.visibility = 'visible'; };
+  pl.onTap(p => {
+    if (bloq || i >= cola.length) return;
+    if (p === cola[i]) {
+      bloq = true; pl.efecto(p, 'brillo'); sOk(); confeti(8);
+      $('#a2-pal').style.visibility = 'visible'; $('#a2-msg').textContent = '¡Sí! ' + P[p].e + ' ' + P[p].t;
+      i++; prog('a2', i);
+      setTimeout(() => { bloq = false; if (i >= cola.length) cerrar('a2'); else pide(); }, 1300);
+    } else { pl.efecto(p, 'fallo'); sMal(); $('#a2-msg').textContent = 'Eso es ' + P[p].t + '. ¡Otra!'; }
+  });
+  setTimeout(pide, 500);
+};
+
+/* ════════ 3 · GRANDE, PEQUEÑO, LARGO, CORTO ════════ */
+INIT.a3 = function () {
+  const pl = crearPlim($('#plim-a3'));
+  $('#a3-intro').style.display = ''; $('#a3-juego').style.display = 'none'; $('#a3-orden').textContent = 'Toca y mira';
+  prog('a3', 0);
+  const DEMO = [
+    { a: 'grande', p: 'cabeza', c: '#FF9F1C', vis: '<i style="width:50px;height:50px;border-radius:50%"></i>', en: 'big' },
+    { a: 'pequeño', p: 'cabeza', c: '#7ED957', vis: '<i style="width:18px;height:18px;border-radius:50%"></i>', en: 'small' },
+    { a: 'largo', p: 'brazos', c: '#3EA0FF', vis: '<i style="width:110px;height:14px"></i>', en: 'long' },
+    { a: 'corto', p: 'brazos', c: '#FF6FB5', vis: '<i style="width:30px;height:14px"></i>', en: 'short' }
+  ];
+  const vistos = new Set(), box = $('#a3-adjs'); box.innerHTML = '';
+  DEMO.forEach(d => {
+    const b = document.createElement('button'); b.className = 'adjcard'; b.style.background = d.c;
+    b.innerHTML = '<span class="vis">' + d.vis + '</span>' + d.a + '<span class="en" style="font-size:.6em">' + d.en + '</span>';
+    b.onclick = () => {
+      pl.reset(); setTimeout(() => { pl.set(d.p, d.a); pl.efecto(d.p, 'brillo'); }, 120);
+      habla('¡' + d.a + '! Plim tiene ' + texto(d.p, d.a));
+      $('#a3-bo').innerHTML = 'Tengo ' + frase(d.p, d.a) + '<span class="en">I have ' + d.en + ' ' + d.p + '</span>';
+      vistos.add(d.a); b.classList.add('visto');
+    };
+    box.appendChild(b);
+  });
+  /* el juego: 8 rondas equilibradas */
+  const rondas = [];
+  ['grande', 'pequeño', 'grande', 'pequeño', 'largo', 'corto', 'largo', 'corto'].forEach(a => {
+    const tipo = (a === 'grande' || a === 'pequeño') ? 'tam' : 'len';
+    let p; do { p = azar(ORDEN.filter(x => P[x].tipo === tipo)); } while (rondas.length && rondas[rondas.length - 1].p === p);
+    rondas.push({ p, a });
+  });
+  const cola = baraja(rondas); let i = 0, bloq = false;
+  function ronda() {
+    const r = cola[i]; bloq = false;
+    pl.reset(); $('#a3-msg').textContent = ''; $('#a3-ops').innerHTML = '';
+    $('#a3-preg').innerHTML = '¿Cómo ' + (P[r.p].n === 'p' ? 'son' : 'es') + ' ' + palabra(r.p) + '?';
+    setTimeout(() => {
+      pl.set(r.p, r.a); pl.efecto(r.p, 'brillo');
+      $('#a3-bo').innerHTML = '¡Mira ' + (P[r.p].n === 'p' ? 'mis ' : 'mi ') + sinArt(r.p) + '!<span class="en">Look at my ' + r.p + '!</span>';
+      habla('¡Mira! ¿Cómo ' + (P[r.p].n === 'p' ? 'son ' : 'es ') + P[r.p].t + '?');
+      baraja([r.a, OPUESTO[r.a]]).forEach(a => {
+        const b = document.createElement('button'); b.className = 'op'; b.textContent = forma(r.p, a);
+        b.onclick = () => {
+          if (bloq) return;
+          if (a === r.a) {
+            bloq = true; b.classList.add('bien'); sOk(); confeti(8);
+            $('#a3-msg').innerHTML = 'Plim tiene ' + frase(r.p, r.a); habla('Plim tiene ' + texto(r.p, r.a));
+            i++; prog('a3', i);
+            setTimeout(() => { if (i >= cola.length) cerrar('a3'); else ronda(); }, 2000);
+          } else { b.classList.add('malo'); sMal(); $('#a3-msg').textContent = '¡Mira bien a Plim!'; }
+        };
+        $('#a3-ops').appendChild(b);
+      });
+    }, 500);
+  }
+  $('#a3-jugar').onclick = () => { $('#a3-intro').style.display = 'none'; $('#a3-juego').style.display = ''; $('#a3-orden').textContent = '¿Cómo es?'; ronda(); };
+};
+
+/* ════════ 4 · BURBUJAS ════════ */
+INIT.a4 = function () {
+  const cielo = $('#a4-cielo'); let i = 0, vivas = [], activo = false, timers = [];
+  const cola = baraja(ORDEN);
+  prog('a4', 0); $('#a4-obj').innerHTML = ''; $('#a4-msg').textContent = '';
+  $$('.burbuja', cielo).forEach(b => b.remove()); $('#a4-start').style.display = 'grid';
+  const limpia = () => { vivas.forEach(v => { try { v.a.cancel(); } catch (e) {} v.el.remove(); }); vivas = []; timers.forEach(clearTimeout); timers = []; };
+  salir = () => { activo = false; limpia(); };
+  function ronda() {
+    limpia(); activo = true;
+    const p = cola[i];
+    $('#a4-obj').innerHTML = '<span class="etiqueta pop" style="background:' + P[p].c + '">' + P[p].t + '</span><button class="hbtn" id="a4-oir">🔊</button>';
+    $('#a4-oir').onclick = () => habla(P[p].t);
+    habla(P[p].t);
+    const opciones = baraja([p].concat(baraja(ORDEN.filter(x => x !== p)).slice(0, 3)));
+    const W = cielo.clientWidth, H = cielo.clientHeight;
+    const carriles = baraja([0, 1, 2, 3]);
+    opciones.forEach((q, k) => {
+      const el = document.createElement('button'); el.className = 'burbuja'; el.textContent = P[q].e;
+      el.style.setProperty('--bc', P[q].c); el.setAttribute('aria-label', P[q].t);
+      el.style.left = (carriles[k] * (W / 4) + (W / 4 - 130) / 2 + (Math.random() * 20 - 10)) + 'px';
+      cielo.appendChild(el);
+      const dur = REDUCE ? 20000 : 6500 + Math.random() * 1800;
+      const a = el.animate([
+        { transform: 'translate(0,0)' },
+        { transform: 'translate(' + (Math.random() * 60 - 30) + 'px,' + (-(H + 170) / 2) + 'px)' },
+        { transform: 'translate(' + (Math.random() * 60 - 30) + 'px,' + (-(H + 300)) + 'px)' }
+      ], { duration: dur, delay: k * 450, easing: 'linear', fill: 'both' });
+      const v = { el, a, q }; vivas.push(v);
+      a.onfinish = () => {
+        el.remove(); vivas = vivas.filter(x => x !== v);
+        if (q === p && activo) { sMal(); $('#a4-msg').textContent = '¡Se escapó! Otra vez.'; timers.push(setTimeout(ronda, 900)); }
+      };
+      el.onclick = () => {
+        if (!activo) return;
+        if (q === p) {
+          activo = false; sPop(); sOk(); el.classList.add('boom'); confeti(10, ['🫧', '✨', P[p].e]);
+          $('#a4-msg').textContent = '¡Pum! ' + P[p].t; habla(P[p].t);
+          i++; prog('a4', i);
+          timers.push(setTimeout(() => { limpia(); if (i >= cola.length) cerrar('a4'); else ronda(); }, 1100));
+        } else { sMal(); el.animate([{ filter: 'none' }, { filter: 'brightness(.5)' }, { filter: 'none' }], { duration: 400 }); $('#a4-msg').textContent = 'Esa es ' + P[q].t; }
+      };
+    });
+  }
+  $('#a4-go').onclick = () => { $('#a4-start').style.display = 'none'; ronda(); };
+};
+
+/* ════════ 5 · ¿SÍ O NO? ════════ */
+INIT.a5 = function () {
+  const pl = crearPlim($('#plim-a5')); let i = 0, ok = 0, t = null, bloq = true, actual = null;
+  const T = 7000;
+  prog('a5', 0); $('#a5-inicio').style.display = ''; $('#a5-juego').style.display = 'none';
+  $('#a5-inicio').querySelector('.frase').textContent = '10 frases · 7 segundos'; $('#a5-go').style.display = '';
+  salir = () => { clearTimeout(t); };
+  function ronda() {
+    pl.reset(); bloq = true;
+    const p = azar(ORDEN), a = azar(ADJ_DE[P[p].tipo]), verdad = Math.random() < .5;
+    actual = { p, a, verdad, dice: verdad ? a : OPUESTO[a] };
+    $('#a5-frase').innerHTML = '…'; $('#a5-msg').textContent = 'Aciertos: ' + ok + ' / ' + i;
+    $('#a5-si').className = 'op'; $('#a5-no').className = 'op';
+    setTimeout(() => {
+      pl.set(p, a); pl.efecto(p, 'brillo');
+      $('#a5-frase').innerHTML = 'Plim tiene ' + frase(p, actual.dice) + '.';
+      habla('Plim tiene ' + texto(p, actual.dice));
+      bloq = false;
+      const r = $('#a5-reloj'); r.style.transition = 'none'; r.style.width = '100%'; void r.offsetWidth;
+      r.style.transition = 'width ' + (T / 1000) + 's linear'; r.style.width = '0%';
+      clearTimeout(t); t = setTimeout(() => responde(null), T);
+    }, 450);
+  }
+  function responde(dijo, btn) {
+    if (bloq) return; bloq = true; clearTimeout(t);
+    const r = $('#a5-reloj'); r.style.width = getComputedStyle(r).width; r.style.transition = 'none';
+    const bien = dijo === actual.verdad;
+    if (bien) { ok++; btn.classList.add('bien'); sOk(); $('#a5-msg').innerHTML = '¡Sí! Plim tiene ' + frase(actual.p, actual.a) + '.'; }
+    else { if (btn) btn.classList.add('malo'); sMal(); $('#a5-msg').innerHTML = (dijo === null ? '¡Tiempo! ' : '¡Uy! ') + 'Plim tiene ' + frase(actual.p, actual.a) + '.'; }
+    i++; prog('a5', i);
+    setTimeout(() => {
+      if (i < 10) { ronda(); return; }
+      $('#a5-juego').style.display = 'none'; $('#a5-inicio').style.display = '';
+      if (ok >= 7) { $('#a5-inicio').querySelector('.frase').textContent = ok + ' de 10. ¡Lo tienes!'; $('#a5-go').style.display = 'none'; cerrar('a5'); }
+      else { $('#a5-inicio').querySelector('.frase').textContent = ok + ' de 10. ¡Casi! Otra vuelta.'; i = 0; ok = 0; prog('a5', 0); }
+    }, 1900);
+  }
+  $('#a5-si').onclick = function () { responde(true, this); };
+  $('#a5-no').onclick = function () { responde(false, this); };
+  $('#a5-go').onclick = () => { i = 0; ok = 0; prog('a5', 0); $('#a5-inicio').style.display = 'none'; $('#a5-juego').style.display = ''; ronda(); };
+};
+
+/* ════════ 6 · LOS PRIMOS ════════ */
+INIT.a6 = function () {
+  let i = 0, bloq = false, desc = '';
+  prog('a6', 0);
+  const TORSOS = ['#C8B6FF', '#B8F2E6', '#FFD6A5', '#FFC6E2', '#CDEBFF'];
+  function ronda() {
+    bloq = false; $('#a6-msg').textContent = '';
+    const meta = cfgAzar(2), ks = Object.keys(meta);
+    /* dos primos casi iguales: cada uno cambia uno de los dos rasgos */
+    const d1 = Object.assign({}, meta); d1[ks[0]] = OPUESTO[meta[ks[0]]];
+    const d2 = Object.assign({}, meta); d2[ks[1]] = OPUESTO[meta[ks[1]]];
+    if (Math.random() < .4) { const otra = azar(ORDEN.filter(x => !ks.includes(x))); delete d2[ks[1]]; d2[otra] = azar(ADJ_DE[P[otra].tipo]); }
+    desc = 'Mi primo tiene ' + texto(ks[0], meta[ks[0]]) + ' y ' + texto(ks[1], meta[ks[1]]);
+    $('#a6-frase').innerHTML = 'Mi primo tiene ' + frase(ks[0], meta[ks[0]]) + ' y ' + frase(ks[1], meta[ks[1]]) + '.';
+    habla(desc);
+    const box = $('#a6-primos'); box.innerHTML = '';
+    const torsos = baraja(TORSOS);
+    baraja([{ c: meta, ok: true }, { c: d1 }, { c: d2 }]).forEach((o, k) => {
+      const b = document.createElement('button'); b.className = 'primo'; b.style.animation = 'aparece .4s ' + (k * .1) + 's backwards';
+      const d = document.createElement('div'); b.appendChild(d);
+      const mini = crearPlim(d, { torso: torsos[k], estatico: true }); mini.cfg(o.c);
+      b.onclick = () => {
+        if (bloq) return;
+        if (o.ok) { bloq = true; b.classList.add('bien'); sOk(); confeti(10); $('#a6-msg').textContent = '¡Sí! ¡Es mi primo!'; i++; prog('a6', i); setTimeout(() => { if (i >= 8) cerrar('a6'); else ronda(); }, 1600); }
+        else { b.classList.add('malo'); sMal(); $('#a6-msg').textContent = 'No… ¡escucha otra vez!'; setTimeout(() => b.classList.remove('malo'), 500); }
+      };
+      box.appendChild(b);
+    });
+  }
+  $('#a6-oir').onclick = () => habla(desc);
+  ronda();
+};
+
+/* ════════ mandos (7 y 9) ════════ */
+function montaMandos(cont, pl, alCambiar) {
+  let sel = null;
+  cont.innerHTML = '<div class="partes"></div><div class="abtns"></div><div style="margin-top:12px"><button class="hbtn rs" style="color:var(--tinta);background:#F0ECFF;border-color:#CFC8EE">🔄 Empezar de nuevo</button></div>';
+  const partes = cont.querySelector('.partes'), abtns = cont.querySelector('.abtns');
+  ORDEN.forEach(p => {
+    const b = document.createElement('button'); b.className = 'pbtn'; b.style.background = P[p].c; b.textContent = P[p].e + ' ' + sinArt(p);
+    b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => { sel = p; $$('.pbtn', partes).forEach(x => x.setAttribute('aria-pressed', x === b)); pl.efecto(p, 'wig'); sPop(); pinta(); };
+    partes.appendChild(b);
+  });
+  const ADJS = ['grande', 'pequeño', 'largo', 'corto'];
+  function pinta() {
+    abtns.innerHTML = '';
+    ADJS.forEach(a => {
+      const b = document.createElement('button'); b.className = 'abtn';
+      b.textContent = sel ? forma(sel, a) : a; b.disabled = !sel || !ADJ_DE[P[sel].tipo].includes(a);
+      b.onclick = () => { pl.set(sel, pl.st[sel] === a ? null : a); pl.efecto(sel, 'brillo'); alCambiar(sel, a); };
+      abtns.appendChild(b);
+    });
+  }
+  pinta();
+  cont.querySelector('.rs').onclick = () => { pl.reset(); sBoing(false); alCambiar(null); };
+}
+
+/* ════════ 7 · LA MÁQUINA ════════ */
+INIT.a7 = function () {
+  const pl = crearPlim($('#plim-a7'));
+  const METAS = [
+    { orejas: 'grande', nariz: 'pequeño' },
+    { pelo: 'largo', ojos: 'grande', pies: 'grande' },
+    { brazos: 'largo', manos: 'pequeño', boca: 'grande' },
+    { piernas: 'corto', cabeza: 'grande', orejas: 'pequeño', pelo: 'corto' }
+  ];
+  let i = 0, bloq = false;
+  prog('a7', 0);
+  function pintaMeta() {
+    const d = $('#a7-meta'); d.innerHTML = '';
+    const mini = crearPlim(d, { estatico: true, torso: '#FFE58F' }); mini.cfg(METAS[i]);
+    $('#a7-msg').textContent = 'Plim ' + (i + 1) + ' de 4';
+  }
+  montaMandos($('#a7-mandos'), pl, () => {
+    if (bloq || !iguales(pl.st, METAS[i])) return;
+    bloq = true; sOk(); confeti(22); elogio();
+    const m = METAS[i], ks = Object.keys(m);
+    const f = 'Tiene ' + ks.map(k => texto(k, m[k])).join(', ').replace(/, ([^,]*)$/, ' y $1');
+    $('#a7-msg').innerHTML = 'Tiene ' + ks.map(k => frase(k, m[k])).join(', ').replace(/, ([^,]*)$/, ' y $1') + '.';
+    habla('¡Sí! ' + f);
+    i++; prog('a7', i);
+    setTimeout(() => { bloq = false; if (i >= METAS.length) { cerrar('a7'); return; } pl.reset(); pintaMeta(); }, 3200);
+  });
+  pintaMeta();
+};
+
+/* ════════ 8 · PLIM DICE ════════ */
+INIT.a8 = function () {
+  const pl = crearPlim($('#plim-a8'));
+  const ORD = [
+    { p: 'cabeza', t: 'Toca tu cabeza', e: '🙂' }, { p: 'nariz', t: 'Toca tu nariz', e: '👃' },
+    { p: 'orejas', t: 'Toca tus orejas', e: '👂' }, { p: 'ojos', t: 'Cierra los ojos', e: '😌' },
+    { p: 'boca', t: 'Abre la boca', e: '😮' }, { p: 'brazos', t: 'Levanta los brazos', e: '🙌' },
+    { p: 'manos', t: 'Mueve las manos', e: '👋' }, { p: 'piernas', t: 'Toca tus piernas', e: '🦵' },
+    { p: 'pies', t: 'Mueve los pies', e: '🦶' }, { p: 'pelo', t: 'Toca tu pelo', e: '💇' }
+  ];
+  const trampas = new Set(baraja([2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3));
+  const cola = baraja(ORD).map((o, k) => Object.assign({ dice: !trampas.has(k) }, o));
+  let i = 0, pb = 0, pp = 0, bloq = false;
+  prog('a8', 0); $('#a8-inicio').style.display = ''; $('#a8-juego').style.display = 'none';
+  function ronda() {
+    const o = cola[i]; bloq = false;
+    $('#a8-orden').className = 'orden-dice' + (o.dice ? '' : ' sin-dice');
+    $('#a8-orden').innerHTML = '<span class="emo">' + o.e + '</span><small>' + (o.dice ? 'Plim dice:' : '¿…?') + '</small>' + o.t;
+    pl.reset(); pl.efecto(o.p, 'wig'); setTimeout(() => pl.efecto(o.p, 'brillo'), 300);
+    habla((o.dice ? 'Plim dice: ' : '') + o.t, 1.5);
+  }
+  function marca(bien) {
+    if (bloq) return; bloq = true;
+    if (bien) { pb++; sOk(); confeti(8, ['🙌', '✨', '⭐']); } else { pp++; sMal(); elogio('¡Pillado!'); }
+    $('#a8-pb').textContent = pb; $('#a8-pp').textContent = pp;
+    i++; prog('a8', i);
+    setTimeout(() => { if (i >= cola.length) { $('#a8-orden').innerHTML = '<span class="emo">🏆</span>' + pb + ' de 10'; cerrar('a8'); } else ronda(); }, 1200);
+  }
+  $('#a8-bien').onclick = () => marca(true);
+  $('#a8-pillado').onclick = () => marca(false);
+  $('#a8-go').onclick = () => { $('#a8-inicio').style.display = 'none'; $('#a8-juego').style.display = ''; ronda(); };
+};
+
+/* ════════ 9 · TU MONSTRUO ════════ */
+INIT.a9 = function () {
+  const pl = crearPlim($('#plim-a9'));
+  $('#a9-crear').style.display = ''; $('#a9-presenta').style.display = 'none'; $('#a9-orden').textContent = 'Crea tu monstruo';
+  prog('a9', 0); $('#a9-msg').textContent = '';
+  montaMandos($('#a9-mandos'), pl, () => { const n = Object.keys(pl.st).length; $('#a9-msg').textContent = n + ' ' + (n === 1 ? 'parte cambiada' : 'partes cambiadas') + (n < 4 ? ' · faltan ' + (4 - n) : ' ✓'); });
+  let cards = [], j = 0;
+  $('#a9-listo').onclick = () => {
+    const ks = ORDEN.filter(k => pl.st[k]);
+    if (ks.length < 4) { sMal(); $('#a9-msg').textContent = '¡Cambia ' + (4 - ks.length) + ' más!'; return; }
+    S.monstruo = Object.assign({}, pl.st); S.monsNombre = $('#a9-nombre').value.trim();
+    $('#a9-crear').style.display = 'none'; $('#a9-presenta').style.display = '';
+    $('#a9-orden').textContent = '¡Preséntalo!';
+    $('#a9-bo').innerHTML = (S.monsNombre ? '¡Hola, ' + S.monsNombre + '! ' : '¡Qué monstruo! ') + 'Dilo: «Mi monstruo tiene…»<span class="en">Say it: "My monster has…"</span>';
+    habla('Mi monstruo tiene…');
+    cards = ks.slice(0, 6); j = 0;
+    const c = $('#a9-cards'); c.innerHTML = '';
+    cards.forEach((k, n) => {
+      const d = document.createElement('div'); d.className = 'prescard'; d.style.background = P[k].c;
+      d.innerHTML = '<div style="font-size:2.2rem">' + P[k].e + '</div>' + P[k].t + ' <b>…?</b>';
+      d.dataset.k = k; c.appendChild(d);
+    });
+    $('#p-a9').dataset.n = Math.min(cards.length, 6); prog('a9', 0);
+    marcaAhora();
+  };
+  function marcaAhora() { $$('.prescard').forEach((d, n) => { d.classList.toggle('ahora', n === j); d.classList.toggle('ok', n < j); }); $('#a9-pmsg').textContent = ''; }
+  $('#a9-ok').onclick = () => {
+    if (j >= cards.length) return;
+    const k = cards[j], d = $$('.prescard')[j];
+    d.innerHTML = '<div style="font-size:2.2rem">' + P[k].e + '</div>' + texto(k, S.monstruo[k]) + ' ✓';
+    sOk(); confeti(8); pl.efecto(k, 'wig'); j++; prog('a9', j); marcaAhora();
+    if (j >= cards.length) { $('#a9-pmsg').textContent = '¡Qué monstruo tan bonito!'; cerrar('a9'); }
+  };
+  $('#a9-otra').onclick = () => { sMal(); $('#a9-pmsg').textContent = 'Otra vez: «Mi monstruo tiene…»'; };
+};
+
+/* ════════ CERTIFICADO ════════ */
+function pintaCert() {
+  $('#c-nom').textContent = S.nombre || '________';
+  $('#c-est').textContent = S.est;
+  $('#c-partes').innerHTML = ORDEN.map(p => '<span style="background:' + P[p].c + '">' + P[p].e + ' ' + P[p].t + '</span>').join('');
+  $('#c-adjs').innerHTML = [['📏 grande', '#FFE58F'], ['🤏 pequeño', '#C9F7D8'], ['↔️ largo', '#CDEBFF'], ['🔹 corto', '#FFC6E2']].map(a => '<span style="background:' + a[1] + '">' + a[0] + '</span>').join('');
+  const m = $('#c-mons');
+  if (S.monstruo) {
+    const ks = ORDEN.filter(k => S.monstruo[k]);
+    m.innerHTML = '<div id="c-svg"></div><div><b style="font-family:Fredoka;font-size:1.4rem">' + (S.monsNombre || 'Mi monstruo') + '</b><br>Tiene ' +
+      ks.map(k => frase(k, S.monstruo[k])).join(', ').replace(/, ([^,]*)$/, ' y $1') + '.</div>';
+    crearPlim($('#c-svg'), { estatico: true }).cfg(S.monstruo);
+    m.style.display = '';
+  } else m.style.display = 'none';
+}
+
+pintaMenu();
+})();
+</script>
+</body>
+</html>

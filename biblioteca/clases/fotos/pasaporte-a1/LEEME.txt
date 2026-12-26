@@ -1,0 +1,30 @@
+FOTOS DE "PASAPORTE A1" (clase 0 de la ruta Adultos desde cero)
+===============================================================
+
+La clase FUNCIONA SIN NINGUNA FOTO. Si un archivo no esta, sale el
+emoji y no se rompe nada.
+
+Las fotos son OPCIONALES y hay dos formas de ponerlas:
+
+  a) FIJAS, para todos los alumnos: mete los archivos en esta misma
+     carpeta con estos nombres exactos, en .jpg
+
+        portada.jpg        avion, aeropuerto, maleta
+        arepa.jpg          una arepa abierta y rellena
+        marron.jpg         un cafe con leche
+        salto-angel.jpg    el Salto Angel
+        merida.jpg         Merida o el teleferico
+        margarita.jpg      una playa de la isla de Margarita
+        alumno.jpg         (dejalo vacio: es el hueco del alumno)
+
+  b) SOLO PARA UNA CLASE: debajo de cada imagen hay un boton
+     "Cambiar la imagen", y tambien se puede arrastrar una foto
+     encima del hueco. Esas imagenes se pierden al cerrar la pagina
+     y no afectan a nadie mas.
+
+El hueco "alumno" de la actividad 5 esta pensado para (b): el alumno
+sube una foto suya de su ciudad, su comida o sus vacaciones y habla
+de ella. Es la actividad que mas frases produce de toda la clase.
+
+Da igual el tamano y la orientacion: la imagen se ve entera y el
+hueco lo rellena una copia desenfocada de ella misma.

@@ -1,0 +1,762 @@
+<!--META
+titulo: La Bota · presente irregular
+tema: presente de indicativo irregular (e>ie, o>ue, e>i)
+objetivo: Dice qué hace cada día con verbos irregulares frecuentes, sin regularizarlos.
+nivel: A2
+edad: 11-13
+duracion: 50
+ruta: Mi día y mis razones
+ruta_objetivo: contar mi rutina y explicar mis razones
+orden: 1 de 5
+tipo: clase
+requisitos: conjuga el presente regular y usa tener, poder y hacer en primera persona
+salida: usa 12 verbos irregulares en presente sin regularizarlos al hablar
+personaje: ninguno
+serie: ninguna
+mecanicas: bota interactiva, tarjetas que giran, alineacion por lineas, cronica con huecos, marcador contra el profe, ganar hablando
+tarea_pdf: si
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Bota — presente irregular (clase de 50 min)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#0B1226;
+  --violeta:#2B2A6E;
+  --cesped:#12B76A;
+  --cesped-osc:#0B7C48;
+  --naranja:#FF7A2F;     /* familia e > ie */
+  --azul:#3EA0FF;        /* familia o > ue */
+  --rosa:#FF5C8A;        /* familia e > i  */
+  --sol:#FFC93C;
+  --nube:#F3F5FF;
+  --tinta:#141737;
+  --gris:#7178AC;
+  --sombra:0 12px 0 rgba(0,0,0,.16);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Nunito',system-ui,sans-serif;
+  background:
+    radial-gradient(900px 460px at 6% -6%, #14523A 0%, transparent 60%),
+    radial-gradient(900px 500px at 97% 0%, #1B3A78 0%, transparent 58%),
+    radial-gradient(700px 400px at 50% 100%, #3A1E5E 0%, transparent 62%),
+    var(--noche);
+  color:var(--nube);min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:'Fredoka',sans-serif;font-weight:600;letter-spacing:-.01em;margin:0}
+.mono{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.1em;font-size:.68rem}
+button{font-family:inherit;cursor:pointer;border:none}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1000px;margin:0 auto;padding:16px 16px 130px}
+
+header.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:8px;z-index:40;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:10px 14px;backdrop-filter:blur(8px)}
+.marca{display:flex;align-items:center;gap:10px;margin-right:auto}
+.bota-logo{font-size:1.6rem;line-height:1}
+.marca b{font-family:'Fredoka';font-size:1.02rem;display:block;line-height:1.1}
+.marca span{font-size:.7rem;color:#9FD9BE;opacity:.9}
+.chip{display:flex;align-items:center;gap:6px;background:rgba(255,201,60,.15);border:1px solid rgba(255,201,60,.5);color:var(--sol);padding:6px 12px;border-radius:99px;font-weight:900}
+.mini{background:rgba(255,255,255,.12);color:var(--nube);border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:11px;font-weight:700;font-size:.8rem}
+.mini:hover{background:rgba(255,255,255,.22)}
+.mini[aria-pressed="true"]{background:var(--sol);color:var(--tinta);border-color:var(--sol)}
+
+.ruta{display:flex;gap:5px;margin:14px 0 20px;flex-wrap:wrap}
+.ruta button{flex:1 1 74px;min-width:74px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  color:#B9C4FF;border-radius:12px;padding:7px 3px;text-align:center}
+.ruta button b{display:block;font-family:'Fredoka';font-size:.95rem;color:#fff}
+.ruta button small{font-size:.56rem;letter-spacing:.03em;text-transform:uppercase;opacity:.85}
+.ruta button:hover{background:rgba(255,255,255,.16)}
+.ruta button[aria-current="true"]{background:var(--cesped);border-color:var(--cesped);color:#062;}
+.ruta button[aria-current="true"] b{color:#04231a}
+.ruta button.opc{border-style:dashed;opacity:.75}
+.barra{position:fixed;left:0;top:0;height:4px;background:var(--cesped);width:0;z-index:60;transition:width .4s}
+
+section.paso{display:none}
+section.paso.on{display:block;animation:sube .4s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes sube{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.eyebrow{display:flex;align-items:center;gap:9px;margin-bottom:6px;flex-wrap:wrap}
+.eyebrow .n{font-family:'Space Mono';font-size:.66rem;color:#9FD9BE;letter-spacing:.14em}
+.eyebrow .m{background:var(--violeta);color:#fff;border-radius:99px;padding:3px 10px;font-family:'Space Mono';font-size:.64rem;font-weight:700}
+h2{font-size:clamp(1.6rem,4.6vw,2.4rem);line-height:1.05;margin-bottom:6px}
+.orden{font-family:'Fredoka';font-size:clamp(28px,6vw,44px);line-height:1.1;margin:2px 0 12px}
+.intro{color:#B9C4FF;max-width:62ch;margin:0 0 18px;font-size:1rem}
+
+.card{background:var(--nube);color:var(--tinta);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:var(--sombra)}
+.card h3{font-size:1.1rem;color:var(--violeta);margin-bottom:8px}
+.card p{margin:0 0 9px;line-height:1.55}
+.card.dark{background:rgba(255,255,255,.07);color:var(--nube);border:1px solid rgba(255,255,255,.18);box-shadow:none}
+.card.dark h3{color:var(--sol)}
+
+.profe{display:none;border-left:5px solid var(--sol);background:rgba(255,201,60,.11);color:#FFD873;border-radius:0 12px 12px 0;padding:11px 13px;margin:12px 0;font-size:.9rem;line-height:1.55}
+body.profe-on .profe{display:block}
+.profe b{color:#fff}
+.profe .guion{display:block;background:rgba(0,0,0,.25);border-radius:8px;padding:7px 9px;margin-top:6px;color:#fff;font-style:italic}
+.en{display:none;color:var(--gris);font-size:.86em;font-style:italic}
+body.en-on .en{display:block}
+.card.dark .en{color:#9FA8DA}
+
+/* ---------- FIRMA: la bota ---------- */
+.bota{background:#fff;color:var(--tinta);border-radius:20px;padding:18px;box-shadow:var(--sombra)}
+.selv{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.selv button{background:var(--violeta);color:#fff;padding:10px 16px;border-radius:12px;font-family:'Fredoka';font-size:clamp(19px,3vw,24px)}
+.selv button[aria-pressed="true"]{background:var(--cesped)}
+.tabla{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:620px;margin:0 auto;position:relative}
+.celda{background:#EEF1FF;border:4px solid #DDE3FF;border-radius:16px;padding:12px 10px;text-align:center;transition:.35s}
+.celda .p{font-family:'Space Mono';font-size:.66rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gris)}
+.celda .f{font-family:'Fredoka';font-size:clamp(19px,3.4vw,28px);color:var(--tinta)}
+.celda.dentro{border-color:var(--cesped);background:#E4FBF0;box-shadow:0 0 0 5px rgba(18,183,106,.14)}
+.celda.dentro .f{color:var(--cesped-osc)}
+.celda.dentro .f mark{background:var(--sol);border-radius:6px;padding:0 3px}
+.leyenda{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:.92rem;color:var(--gris)}
+.leyenda i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:5px;vertical-align:-2px}
+
+/* ---------- tarjetas que giran ---------- */
+.familias{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.flip{perspective:1000px;min-height:230px;cursor:pointer;background:none}
+.flip .in{position:relative;width:100%;height:100%;min-height:230px;transition:transform .55s;transform-style:preserve-3d}
+.flip[aria-pressed="true"] .in{transform:rotateY(180deg)}
+.flip .ca,.flip .cb{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.flip .cb{transform:rotateY(180deg);background:var(--nube);color:var(--tinta)}
+.flip .ca{color:#fff}
+.flip .ca .cambio{font-family:'Fredoka';font-size:clamp(30px,7vw,48px)}
+.flip .ca .ej{font-size:clamp(19px,3vw,24px);margin-top:8px;opacity:.95}
+.flip .cb b{font-family:'Fredoka';font-size:1.2rem;display:block;margin-bottom:8px}
+.flip .cb ul{margin:0;padding-left:0;list-style:none;font-size:clamp(17px,2.6vw,20px);line-height:1.7}
+.f-ie .ca{background:var(--naranja)} .f-ue .ca{background:var(--azul)} .f-i .ca{background:var(--rosa)}
+.f-ie .cb b{color:var(--naranja)} .f-ue .cb b{color:var(--azul)} .f-i .cb b{color:var(--rosa)}
+
+/* ---------- alineación ---------- */
+.banquillo{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;min-height:56px}
+.jug{background:var(--nube);color:var(--tinta);border:4px solid #C9D2FF;border-radius:14px;padding:10px 16px;font-family:'Fredoka';font-size:clamp(19px,3vw,24px)}
+.jug[aria-pressed="true"]{border-color:var(--sol);background:var(--sol)}
+.lineas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.linea-z{border:4px dashed rgba(255,255,255,.3);border-radius:18px;padding:12px;min-height:150px;background:rgba(255,255,255,.05);cursor:pointer}
+.linea-z h4{margin:0 0 8px;font-family:'Fredoka';font-size:1.15rem}
+.linea-z.z-ie{border-color:var(--naranja)} .linea-z.z-ue{border-color:var(--azul)} .linea-z.z-i{border-color:var(--rosa)}
+.linea-z .puestos{display:flex;flex-wrap:wrap;gap:6px}
+.linea-z .puestos span{background:rgba(255,255,255,.14);border-radius:10px;padding:6px 12px;font-size:clamp(17px,2.5vw,20px);font-weight:700}
+.racha{font-family:'Space Mono';font-size:1rem;color:var(--sol)}
+
+/* ---------- crónica ---------- */
+.cronica{font-size:clamp(19px,2.9vw,23px);line-height:2.1}
+.hueco{display:inline-flex;gap:5px;vertical-align:middle}
+.hueco button{background:#DDE3FF;color:var(--tinta);border-radius:10px;padding:5px 11px;font-weight:900;font-size:clamp(16px,2.4vw,19px)}
+.hueco button.ok{background:var(--cesped);color:#fff}
+.hueco button.no{background:#FFC9D6;color:#8A1E3C;text-decoration:line-through}
+.hueco.resuelto button:not(.ok){opacity:.35}
+
+/* ---------- duelo ---------- */
+.marcador{display:flex;gap:12px;justify-content:center;margin-bottom:14px}
+.marcador div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:10px 22px;text-align:center;min-width:120px}
+.marcador b{font-family:'Fredoka';font-size:2.1rem;display:block;line-height:1}
+.marcador small{font-family:'Space Mono';font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#B9C4FF}
+.marcador .yo b{color:var(--cesped)} .marcador .pf b{color:var(--naranja)}
+.frase-duelo{font-family:'Fredoka';font-size:clamp(24px,5vw,38px);text-align:center;margin:18px 0;min-height:1.6em}
+.dosbot{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.dosbot button{padding:16px 40px;border-radius:16px;font-family:'Fredoka';font-size:clamp(20px,3.2vw,28px);color:#fff}
+.dosbot .si{background:var(--cesped)} .dosbot .no{background:var(--rosa)}
+.veredicto{text-align:center;font-size:1.05rem;margin-top:14px;min-height:3.2em;color:var(--sol)}
+
+/* ---------- hablar ---------- */
+.reto{background:var(--nube);color:var(--tinta);border-radius:20px;padding:20px;box-shadow:var(--sombra);text-align:center}
+.reto .pide{font-family:'Fredoka';font-size:clamp(24px,5vw,40px);margin-bottom:6px}
+.reto .pista{color:var(--gris);font-size:1rem}
+.jueces{display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.jueces button{padding:14px 32px;border-radius:14px;font-family:'Fredoka';font-size:clamp(19px,3vw,24px);color:#fff}
+.jueces .ok{background:var(--cesped)} .jueces .otra{background:var(--gris)}
+
+/* ---------- cultura ---------- */
+.fichas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.ficha{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:16px}
+.ficha .bandera{font-size:2.4rem}
+.ficha b{font-family:'Fredoka';font-size:1.15rem;display:block;margin:6px 0 4px}
+.ficha .dato{font-size:1rem;line-height:1.5;color:#DDE3FF}
+.ficha .preg{margin-top:10px;color:var(--sol);font-weight:700;font-size:1rem}
+
+/* ---------- certificado ---------- */
+.cert{background:#fff;color:var(--tinta);border-radius:22px;padding:26px;box-shadow:var(--sombra);border:10px solid var(--cesped);outline:4px solid #fff;outline-offset:-16px}
+.cert h3{text-align:center;font-size:1.05rem;color:var(--gris);letter-spacing:.14em;text-transform:uppercase;font-family:'Space Mono'}
+.cert .nom{text-align:center;font-family:'Fredoka';font-size:clamp(30px,7vw,52px);color:var(--cesped-osc);margin:8px 0 4px}
+.cert .lista{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.cert .lista span{border-radius:12px;padding:8px 14px;font-weight:900;color:#fff;font-size:clamp(16px,2.4vw,19px)}
+.cert .deber{background:#FFF6DC;border-radius:14px;padding:14px;margin-top:12px;font-size:1.02rem}
+.pasos-ruta{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.pasos-ruta span{font-family:'Space Mono';font-size:.7rem;padding:6px 10px;border-radius:99px;background:#EEF1FF;color:var(--gris)}
+.pasos-ruta span.hecho{background:var(--cesped);color:#fff}
+
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(11,18,38,.94);border-top:1px solid rgba(255,255,255,.14);padding:10px 16px;display:flex;gap:10px;justify-content:center;backdrop-filter:blur(8px)}
+.nav button{background:var(--cesped);color:#04231a;padding:14px 34px;border-radius:14px;font-family:'Fredoka';font-size:clamp(19px,3vw,25px)}
+.nav button.sec{background:rgba(255,255,255,.13);color:var(--nube)}
+.tabla-min{width:100%;border-collapse:collapse;font-size:.95rem}
+.tabla-min td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.14)}
+.tabla-min td:last-child{text-align:right;font-family:'Space Mono';color:var(--sol)}
+@media print{.nav,.ruta,header.top,.barra{display:none}section.paso{display:none}section.paso.on{display:block}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="barra" id="barra"></div>
+<div class="wrap">
+
+<header class="top">
+  <div class="marca">
+    <span class="bota-logo">👟</span>
+    <span><b>La Bota</b><span>Presente irregular · clase 1 de 5</span></span>
+  </div>
+  <div class="chip">⭐ <span id="estrellas">0</span></div>
+  <button class="mini" id="btn-en" aria-pressed="false">English</button>
+  <button class="mini" id="btn-audio">🔊</button>
+  <button class="mini" id="btn-profe" aria-pressed="false">Modo profe</button>
+</header>
+
+<nav class="ruta" id="nav-ruta"></nav>
+
+<!-- 1 ───────────────────────────────── -->
+<section class="paso on" data-t="Saque" data-min="5">
+  <div class="eyebrow"><span class="n">ACTIVIDAD 01</span><span class="m">5 MIN</span></div>
+  <h2>Antes de empezar</h2>
+  <p class="intro">Escribe tu nombre y hablamos un minuto. Todavía no hay gramática.</p>
+
+  <div class="card">
+    <h3>¿Cómo te llamas?</h3>
+    <input id="nombre" placeholder="Escribe tu nombre" style="font-family:Fredoka;font-size:clamp(20px,3.4vw,28px);padding:12px 16px;border-radius:14px;border:4px solid #DDE3FF;width:100%;max-width:420px">
+  </div>
+
+  <div class="card dark">
+    <h3>Habla tú</h3>
+    <ul style="font-size:clamp(19px,3vw,24px);line-height:1.9;margin:0;padding-left:22px">
+      <li>¿Qué haces los sábados?</li>
+      <li>¿Qué equipo tienes en el corazón?</li>
+      <li>¿Puedes jugar al fútbol esta semana?</li>
+    </ul>
+    <span class="en">Warm-up only. You already know <i>tener</i>, <i>poder</i> and <i>hacer</i>.</span>
+  </div>
+
+  <div class="profe">
+    <b>Objetivo de esta actividad:</b> reactivar <i>tener / poder / hacer</i> de la clase de fútbol y oírle hablar antes de corregir nada. Cero correcciones aquí.
+    <span class="guion">"Antes de nada: cuéntame tu sábado. No te voy a corregir, solo quiero oírte."</span>
+    <b>Criterio:</b> si contesta con una sola palabra dos veces seguidas, pregúntale por su equipo favorito y deja que se extienda. Si a los 5 minutos sigue hablando, córtalo: hay juego después.
+  </div>
+</section>
+
+<!-- 2 ───────────────────────────────── -->
+<section class="paso" data-t="La bota" data-min="7">
+  <div class="eyebrow"><span class="n">ACTIVIDAD 02</span><span class="m">7 MIN</span></div>
+  <h2>Los verbos también tienen bota</h2>
+  <p class="intro">Toca un verbo y mira <b>dónde</b> cambia. No leas ninguna regla todavía.</p>
+
+  <div class="bota">
+    <div class="selv" id="selv"></div>
+    <div class="tabla" id="tabla-bota"></div>
+    <div class="leyenda">
+      <span><i style="background:var(--cesped)"></i>dentro de la bota: cambia</span>
+      <span><i style="background:#DDE3FF"></i>fuera de la bota: normal</span>
+    </div>
+  </div>
+  <p class="intro" style="margin-top:14px">Cuatro casillas cambian y dos no. Las dos que no cambian son siempre las mismas: <b>nosotros</b> y <b>vosotros</b>.</p>
+  <span class="en">The four highlighted forms are the "boot". <i>Nosotros</i> and <i>vosotros</i> always stay regular.</span>
+
+  <div class="profe">
+    <b>Objetivo:</b> que vea el patrón antes de que nadie se lo nombre.
+    <span class="guion">"Mira las tres tablas y dime: ¿qué dos casillas nunca cambian?"</span>
+    <b>Criterio:</b> déjale mirar los tres verbos antes de preguntar. Si no lo ve solo después de los tres, señala con el ratón <i>nosotros</i> y <i>vosotros</i> y pregunta "¿y estas?". No des la palabra "bota" tú: si él dice que la forma parece una bota o una L, úsala.
+  </div>
+</section>
+
+<!-- 3 ───────────────────────────────── -->
+<section class="paso" data-t="Familias" data-min="6">
+  <div class="eyebrow"><span class="n">ACTIVIDAD 03</span><span class="m">6 MIN</span></div>
+  <h2>Tres familias, tres cambios</h2>
+  <p class="intro">Toca cada tarjeta para darle la vuelta.</p>
+
+  <div class="familias" id="familias"></div>
+
+  <div class="profe">
+    <b>Objetivo:</b> nombrar lo que ya ha visto. Tres familias, ni una más.
+    <span class="guion">"Cada familia cambia una vocal. Solo una. ¿Cuál es la de <i>jugar</i>?"</span>
+    <b>Criterio:</b> <i>jugar</i> es el único u&gt;ue del español. Dilo una vez y no vuelvas a mencionarlo: si insistes, lo trata como una familia entera. Si pregunta por <i>tengo</i> o <i>hago</i>, contesta "esos cambian solo en <i>yo</i>, ya los sabes" y sigue.
+  </div>
+</section>
+
+<!-- 4 ───────────────────────────────── -->
+<section class="paso" data-t="Alineación" data-min="8">
+  <div class="eyebrow"><span class="n">ACTIVIDAD 04</span><span class="m">8 MIN</span></div>
+  <h2 class="orden">Cada verbo a su línea</h2>
+  <p class="intro">Toca un verbo del banquillo y después toca su línea. <span class="racha">Racha: <b id="racha">0</b></span></p>
+
+  <div class="banquillo" id="banquillo"></div>
+  <div class="lineas">
+    <div class="linea-z z-ie" data-fam="ie" role="button" tabindex="0"><h4 style="color:var(--naranja)">e → ie</h4><div class="puestos"></div></div>
+    <div class="linea-z z-ue" data-fam="ue" role="button" tabindex="0"><h4 style="color:var(--azul)">o → ue</h4><div class="puestos"></div></div>
+    <div class="linea-z z-i" data-fam="i" role="button" tabindex="0"><h4 style="color:var(--rosa)">e → i</h4><div class="puestos"></div></div>
+  </div>
+  <p class="intro" id="msg-alin" style="margin-top:14px">&nbsp;</p>
+  <span class="en">Tap a verb, then tap its family. A streak of 5 gives you a bonus star.</span>
+
+  <div class="profe">
+    <b>Objetivo:</b> clasificar 12 verbos sin conjugarlos todavía.
+    <span class="guion">"No lo pienses en inglés. Di el verbo en voz alta con <i>yo</i> y la vocal te lo dice."</span>
+    <b>Criterio:</b> si falla dos veces el mismo verbo, dilo tú conjugado en <i>yo</i> ("yo pido") y que lo coloque. Si termina en menos de 5 minutos, ve a la actividad 05 sin comentarlo.
+  </div>
+</section>
+
+<!-- 5 ───────────────────────────────── -->
+<section class="paso" data-t="Crónica" data-min="7">
+  <div class="eyebrow"><span class="n">ACTIVIDAD 05</span><span class="m">7 MIN</span></div>
+  <h2 class="orden">Elige la forma correcta</h2>
+  <p class="intro">La crónica del partido de ayer. Ocho huecos.</p>
+
+  <div class="card">
+    <div class="cronica" id="cronica"></div>
+  </div>
+  <p class="intro" id="msg-cron">&nbsp;</p>
+
+  <div class="profe">
+    <b>Objetivo:</b> reconocer la forma correcta dentro de un texto seguido, no en frases sueltas.
+    <span class="guion">"Léelo en voz alta hasta el hueco. Casi siempre el oído acierta antes que la cabeza."</span>
+    <b>Criterio:</b> obligatorio leer en voz alta cada frase resuelta. Si falla más de tres huecos, vuelve a la actividad 02 y repasad la bota de <i>pedir</i>; no sigas a la 06.
+  </div>
+</section>
+
+<!-- 6 ───────────────────────────────── -->
+<section class="paso" data-t="Duelo" data-min="8">
+  <div class="eyebrow"><span class="n">ACTIVIDAD 06</span><span class="m">8 MIN</span></div>
+  <h2 class="orden">¿Está bien dicho?</h2>
+  <p class="intro">Diez frases. Si aciertas, punto para ti. Si fallas, punto para el profe.</p>
+
+  <div class="marcador">
+    <div class="yo"><b id="p-yo">0</b><small id="et-yo">Tú</small></div>
+    <div class="pf"><b id="p-pf">0</b><small>Profe</small></div>
+  </div>
+
+  <div class="card">
+    <div class="frase-duelo" id="frase-duelo">Pulsa empezar</div>
+    <div class="dosbot">
+      <button class="si" id="d-si">Bien ✅</button>
+      <button class="no" id="d-no">Mal ❌</button>
+    </div>
+    <div class="veredicto" id="veredicto">&nbsp;</div>
+  </div>
+
+  <div class="profe">
+    <b>Objetivo:</b> detectar la forma regularizada, que es el error que arrastra del inglés.
+    <span class="guion">"Voy ganando yo, ¿eh? A ver si me remontas."</span>
+    <b>Criterio:</b> cuando falle, no expliques la regla: pídele que diga la frase bien y sigue. La explicación larga mata el ritmo del duelo. Si va perdiendo por más de tres, cuenta mal a propósito una a tu favor y déjale protestar en español: es producción gratis.
+  </div>
+</section>
+
+<!-- 7 ───────────────────────────────── -->
+<section class="paso" data-t="Habla" data-min="6">
+  <div class="eyebrow"><span class="n">ACTIVIDAD 07</span><span class="m">6 MIN</span></div>
+  <h2 class="orden">Dilo en voz alta</h2>
+  <p class="intro">Aquí no decide la pantalla. Decide el profe.</p>
+
+  <div class="reto">
+    <div class="pide" id="reto-pide">—</div>
+    <div class="pista" id="reto-pista">—</div>
+    <div class="jueces">
+      <button class="ok" id="j-ok">Lo dijo ✓</button>
+      <button class="otra" id="j-otra">Otra vez</button>
+    </div>
+  </div>
+  <p class="intro" id="msg-habla" style="margin-top:12px">&nbsp;</p>
+
+  <div class="profe">
+    <b>Objetivo:</b> producción oral con verbo irregular obligatorio. Es la actividad que más pesa de la clase.
+    <span class="guion">"No vale contestar sí o no. Tienes que usar el verbo."</span>
+    <b>Criterio:</b> pulsa "Lo dijo" solo si el verbo sale conjugado y correcto. Si regulariza ("yo pedo", "yo duermo→dormo"), pulsa "Otra vez" sin explicar y repite la pregunta igual. A la tercera, dale tú la forma y que la repita.
+  </div>
+</section>
+
+<!-- 8 ───────────────────────────────── -->
+<section class="paso" data-t="Cierre" data-min="3">
+  <div class="eyebrow"><span class="n">ACTIVIDAD 08</span><span class="m">3 MIN</span></div>
+  <h2>Certificado de clase</h2>
+
+  <div class="cert" id="cert">
+    <h3>Ruta · Mi día y mis razones</h3>
+    <div class="nom" id="cert-nom">—</div>
+    <p style="text-align:center;color:var(--gris);margin:0">ha completado la clase 1: <b>el presente irregular</b></p>
+    <div class="pasos-ruta">
+      <span class="hecho">1 · Irregulares</span><span>2 · Reflexivos</span><span>3 · Por y para</span><span>4 · Un día en mi vida</span><span>5 · Evaluación</span>
+    </div>
+    <div class="lista" id="cert-lista"></div>
+    <div class="deber">
+      <b>Deber:</b> escribe <b>cinco frases</b> sobre tu domingo usando cinco verbos distintos de la lista. Una tiene que hablar de fútbol y otra de un país de Latinoamérica.
+    </div>
+    <p style="text-align:center;margin:14px 0 0;color:var(--gris)">Estrellas: <b id="cert-estrellas">0</b></p>
+  </div>
+  <div style="text-align:center;margin-top:16px">
+    <button class="mini" onclick="window.print()">🖨️ Imprimir</button>
+  </div>
+
+  <div class="profe">
+    <b>Cierre:</b> lee el deber en voz alta con él y que te diga la primera frase ya, antes de colgar. Si la dice bien, la semana siguiente empieza sin repaso y vais directos a los reflexivos.
+    <span class="guion">"Dime ya la primera, para saber que lo tienes."</span>
+  </div>
+</section>
+
+<!-- 9 ───────────────────────────────── OPCIONAL -->
+<section class="paso" data-t="Extra" data-min="0" data-opc="1">
+  <div class="eyebrow"><span class="n">EXTRA</span><span class="m">SOLO SI SOBRA TIEMPO · 15 MIN</span></div>
+  <h2>Fútbol y países</h2>
+  <p class="intro">Misma gramática, contenido nuevo. Abre esto solo si la clase ha ido rápida.</p>
+
+  <div class="fichas" id="fichas"></div>
+
+  <div class="profe">
+    <b>Cuándo abrir esto:</b> si llegas a la actividad 07 con más de 12 minutos por delante. No es relleno: cada ficha obliga a usar un irregular distinto.
+    <span class="guion">"Te cuento algo que no sabes de este país y me contestas con el verbo."</span>
+    <b>Criterio:</b> una ficha, una respuesta hablada, siguiente. No te quedes explicando cultura: el contenido cultural es la excusa para que hable.
+  </div>
+</section>
+
+<!-- 10 ──────────────────────────────── PROFE -->
+<section class="paso" data-t="Plan" data-min="0" data-opc="1">
+  <div class="eyebrow"><span class="n">PARA EL PROFESOR</span><span class="m">NO COMPARTIR</span></div>
+  <h2>Plan de clase</h2>
+
+  <div class="card dark">
+    <h3>Objetivo único</h3>
+    <p>Al terminar, el alumno usa 12 verbos irregulares en presente sin regularizarlos <b>al hablar</b>, no solo al elegir opciones.</p>
+  </div>
+
+  <div class="card dark">
+    <h3>Reparto</h3>
+    <table class="tabla-min">
+      <tr><td>01 · Saque, hablar libre</td><td>5</td></tr>
+      <tr><td>02 · La bota (descubrimiento)</td><td>7</td></tr>
+      <tr><td>03 · Tres familias</td><td>6</td></tr>
+      <tr><td>04 · Alineación</td><td>8</td></tr>
+      <tr><td>05 · Crónica</td><td>7</td></tr>
+      <tr><td>06 · Duelo contra el profe</td><td>8</td></tr>
+      <tr><td>07 · Dilo en voz alta</td><td>6</td></tr>
+      <tr><td>08 · Certificado</td><td>3</td></tr>
+      <tr><td><b>Total</b></td><td><b>50</b></td></tr>
+      <tr><td>Extra cultural (opcional)</td><td>+15</td></tr>
+    </table>
+  </div>
+
+  <div class="card dark">
+    <h3>Lugar en la ruta</h3>
+    <p><b>Entra sabiendo:</b> presente regular y <i>tener / poder / hacer</i> en primera persona.</p>
+    <p><b>Sale pudiendo:</b> decir qué hace cada día con verbos irregulares frecuentes.</p>
+    <p><b>Enlaza con la clase 2</b> (reflexivos): los verbos <i>dormir</i>, <i>volver</i> y <i>vestir</i> vuelven allí en su forma reflexiva. Si esta clase no está sólida, el contraste <i>duermo / me duermo</i> no se ve.</p>
+  </div>
+
+  <div class="card dark">
+    <h3>Si algo falla</h3>
+    <p>Mezcla las tres familias en la actividad 04 → vuelve a la 02 y haced la bota verbo por verbo en voz alta.</p>
+    <p>Acierta todo pero no habla → salta la 05 entera y alarga la 07 con las fichas del Extra.</p>
+    <p>Se queda corto de tiempo → lo prescindible es la 05. La 06 y la 07 no se saltan nunca.</p>
+  </div>
+</section>
+
+</div>
+
+<div class="nav">
+  <button class="sec" id="btn-atras">◀ Atrás</button>
+  <button id="btn-sig">Siguiente ▶</button>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ══ datos ══ */
+var BOTA = {
+  querer:{fam:"ie", formas:["qu<mark>ie</mark>ro","qu<mark>ie</mark>res","qu<mark>ie</mark>re","queremos","queréis","qu<mark>ie</mark>ren"], plano:["quiero","quieres","quiere","queremos","queréis","quieren"]},
+  poder:{fam:"ue", formas:["p<mark>ue</mark>do","p<mark>ue</mark>des","p<mark>ue</mark>de","podemos","podéis","p<mark>ue</mark>den"], plano:["puedo","puedes","puede","podemos","podéis","pueden"]},
+  pedir:{fam:"i", formas:["p<mark>i</mark>do","p<mark>i</mark>des","p<mark>i</mark>de","pedimos","pedís","p<mark>i</mark>den"], plano:["pido","pides","pide","pedimos","pedís","piden"]}
+};
+var PERS = ["yo","nosotros","tú","vosotros","él / ella","ellos / ellas"];
+var DENTRO = [true,false,true,false,true,true];
+
+var FAMILIAS = [
+  {k:"ie", cls:"f-ie", cambio:"e → ie", ej:"quiero", regla:"La e se convierte en ie dentro de la bota.", verbos:["querer → quiero","empezar → empiezo","pensar → pienso","entender → entiendo","preferir → prefiero"]},
+  {k:"ue", cls:"f-ue", cambio:"o → ue", ej:"puedo", regla:"La o se convierte en ue. Jugar es el único con u → ue.", verbos:["poder → puedo","volver → vuelvo","dormir → duermo","contar → cuento","jugar → juego"]},
+  {k:"i",  cls:"f-i",  cambio:"e → i",  ej:"pido",  regla:"La e se convierte en i. Casi todos terminan en -ir.", verbos:["pedir → pido","decir → digo","seguir → sigo","repetir → repito","vestir → visto"]}
+];
+
+var PLANTILLA = [
+  {v:"querer",f:"ie"},{v:"empezar",f:"ie"},{v:"pensar",f:"ie"},{v:"entender",f:"ie"},
+  {v:"poder",f:"ue"},{v:"volver",f:"ue"},{v:"dormir",f:"ue"},{v:"jugar",f:"ue"},
+  {v:"pedir",f:"i"},{v:"decir",f:"i"},{v:"seguir",f:"i"},{v:"repetir",f:"i"}
+];
+
+var CRONICA = [
+  {t:"El partido "},{h:["empieza","empeza","empienza"],ok:0},{t:" a las nueve. Marta "},
+  {h:["quiere","quere","quiero"],ok:0},{t:" ganar y "},{h:["juega","juga","jugua"],ok:0},
+  {t:" de delantera. En el minuto veinte "},{h:["pide","pede","pido"],ok:0},
+  {t:" el balón y "},{h:["sigue","segue","sige"],ok:0},{t:" hasta el área. El portero no "},
+  {h:["puede","pode","puedo"],ok:0},{t:" hacer nada. Después del gol, Marta "},
+  {h:["vuelve","volve","vuelvo"],ok:0},{t:" a su campo y el árbitro "},
+  {h:["dice","dece","digo"],ok:0},{t:" que el gol es válido."}
+];
+
+var DUELO = [
+  {f:"Yo empiezo a las ocho.", ok:true},
+  {f:"Nosotros podemos jugar.", ok:true},
+  {f:"Ella pede el balón.", ok:false},
+  {f:"Tú duermes mucho.", ok:true},
+  {f:"Yo jugo al fútbol.", ok:false},
+  {f:"Vosotros queréis ganar.", ok:true},
+  {f:"Ellos siguen el partido.", ok:true},
+  {f:"Nosotros puedemos ir.", ok:false},
+  {f:"Yo prefiero el domingo.", ok:true},
+  {f:"Ella repite la jugada.", ok:false}
+];
+
+var HABLA = [
+  {p:"¿A qué hora empiezas el colegio?", pi:"Usa empezar en yo"},
+  {p:"¿Qué prefieres, jugar o ver el partido?", pi:"Usa preferir en yo"},
+  {p:"¿Cuántas horas duermes el sábado?", pi:"Usa dormir en yo"},
+  {p:"¿Qué pides cuando vas a un restaurante?", pi:"Usa pedir en yo"},
+  {p:"¿Qué dice tu familia de tu equipo?", pi:"Usa decir en él o ellos"},
+  {p:"¿A qué hora vuelves a casa los viernes?", pi:"Usa volver en yo"}
+];
+
+var FICHAS = [
+  {b:"🇦🇷",t:"Argentina",d:"El partido entre Boca y River se llama el Superclásico. Media ciudad juega contra la otra media.",p:"¿Tú prefieres a Boca o a River? ¿Por qué?"},
+  {b:"🇪🇸",t:"España",d:"En España mucha gente cena a las diez de la noche y después vuelve a la calle.",p:"¿A qué hora cenas tú? ¿Vuelves a salir después?"},
+  {b:"🇲🇽",t:"México",d:"La afición mexicana canta durante todo el partido, aunque su equipo pierde.",p:"¿Qué haces tú cuando tu equipo pierde?"},
+  {b:"🇧🇷",t:"Brasil",d:"En Brasil los niños empiezan a jugar en la calle o en la playa, sin porterías.",p:"¿Dónde empiezas tú a jugar normalmente?"},
+  {b:"🇨🇴",t:"Colombia",d:"En Colombia mucha gente sigue el ciclismo tanto como el fútbol.",p:"¿Qué deporte sigues tú, además del fútbol?"},
+  {b:"🇺🇾",t:"Uruguay",d:"Uruguay tiene tres millones de habitantes y dos Mundiales. Nadie entiende cómo.",p:"¿Tú entiendes cómo un país tan pequeño gana tanto?"}
+];
+
+/* ══ estado ══ */
+var estrellas = 0, nombre = "";
+function suma(n){ estrellas += n; document.getElementById("estrellas").textContent = estrellas; }
+function hablar(t){ try{ var u = new SpeechSynthesisUtterance(t); u.lang="es-ES"; u.rate=.9; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
+
+/* ══ navegación ══ */
+var secs = [].slice.call(document.querySelectorAll("section.paso"));
+var nav = document.getElementById("nav-ruta"), actual = 0;
+secs.forEach(function(s,i){
+  var b = document.createElement("button");
+  b.innerHTML = "<b>"+(i+1)+"</b><small>"+s.dataset.t+"</small>";
+  if(s.dataset.opc) b.className = "opc";
+  b.onclick = function(){ ir(i); };
+  nav.appendChild(b);
+});
+function ir(i){
+  actual = Math.max(0, Math.min(secs.length-1, i));
+  secs.forEach(function(s,j){ s.classList.toggle("on", j===actual); });
+  [].slice.call(nav.children).forEach(function(b,j){ b.setAttribute("aria-current", j===actual ? "true":"false"); });
+  document.getElementById("barra").style.width = ((actual+1)/secs.length*100)+"%";
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(actual===7) pintaCert();
+}
+document.getElementById("btn-sig").onclick = function(){ ir(actual+1); };
+document.getElementById("btn-atras").onclick = function(){ ir(actual-1); };
+ir(0);
+
+/* ══ botones cabecera ══ */
+document.getElementById("btn-profe").onclick = function(){
+  var on = document.body.classList.toggle("profe-on");
+  this.setAttribute("aria-pressed", on?"true":"false");
+};
+document.getElementById("btn-en").onclick = function(){
+  var on = document.body.classList.toggle("en-on");
+  this.setAttribute("aria-pressed", on?"true":"false");
+};
+document.getElementById("btn-audio").onclick = function(){ hablar("Yo quiero, yo puedo, yo pido"); };
+
+document.getElementById("nombre").addEventListener("input", function(){
+  nombre = this.value.trim();
+  document.getElementById("et-yo").textContent = nombre || "Tú";
+});
+
+/* ══ 02 · la bota ══ */
+var selv = document.getElementById("selv"), tabla = document.getElementById("tabla-bota");
+Object.keys(BOTA).forEach(function(v,i){
+  var b = document.createElement("button");
+  b.textContent = v;
+  b.setAttribute("aria-pressed", i===0?"true":"false");
+  b.onclick = function(){
+    [].slice.call(selv.children).forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    b.setAttribute("aria-pressed","true");
+    pintaBota(v);
+  };
+  selv.appendChild(b);
+});
+function pintaBota(v){
+  tabla.innerHTML = "";
+  BOTA[v].formas.forEach(function(f,i){
+    var d = document.createElement("div");
+    d.className = "celda" + (DENTRO[i] ? " dentro" : "");
+    d.innerHTML = '<div class="p">'+PERS[i]+'</div><div class="f">'+f+'</div>';
+    d.onclick = function(){ hablar(BOTA[v].plano[i]); };
+    tabla.appendChild(d);
+  });
+}
+pintaBota("querer");
+
+/* ══ 03 · familias ══ */
+var cf = document.getElementById("familias");
+FAMILIAS.forEach(function(f){
+  var b = document.createElement("button");
+  b.className = "flip " + f.cls;
+  b.setAttribute("aria-pressed","false");
+  b.innerHTML = '<div class="in"><div class="ca"><div class="cambio">'+f.cambio+'</div><div class="ej">yo '+f.ej+'</div></div>'+
+    '<div class="cb"><b>'+f.regla+'</b><ul><li>'+f.verbos.join("</li><li>")+'</li></ul></div></div>';
+  b.onclick = function(){
+    var on = b.getAttribute("aria-pressed")==="true";
+    b.setAttribute("aria-pressed", on?"false":"true");
+    if(!on) hablar("yo "+f.ej);
+  };
+  cf.appendChild(b);
+});
+
+/* ══ 04 · alineación ══ */
+var banq = document.getElementById("banquillo"), sel = null, racha = 0, colocados = 0;
+var mezcla = PLANTILLA.slice().sort(function(){ return Math.random()-.5; });
+mezcla.forEach(function(o){
+  var b = document.createElement("button");
+  b.className = "jug"; b.textContent = o.v; b.dataset.fam = o.f;
+  b.setAttribute("aria-pressed","false");
+  b.onclick = function(){
+    [].slice.call(banq.children).forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    b.setAttribute("aria-pressed","true"); sel = b;
+  };
+  banq.appendChild(b);
+});
+function soltar(zona){
+  if(!sel) return;
+  var msg = document.getElementById("msg-alin");
+  if(sel.dataset.fam === zona.dataset.fam){
+    var s = document.createElement("span"); s.textContent = sel.textContent;
+    zona.querySelector(".puestos").appendChild(s);
+    sel.remove(); sel = null; colocados++; racha++;
+    suma(1);
+    if(racha % 5 === 0){ suma(2); msg.textContent = "¡Racha de "+racha+"! Dos estrellas extra."; }
+    else msg.textContent = "Bien.";
+    if(colocados === PLANTILLA.length){ msg.textContent = "Alineación completa. Los once y uno más."; suma(3); }
+  } else {
+    racha = 0; msg.textContent = "Esa no. Dilo en voz alta con yo y escucha la vocal.";
+  }
+  document.getElementById("racha").textContent = racha;
+}
+[].slice.call(document.querySelectorAll(".linea-z")).forEach(function(z){
+  z.onclick = function(){ soltar(z); };
+  z.onkeydown = function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); soltar(z); } };
+});
+
+/* ══ 05 · crónica ══ */
+var cr = document.getElementById("cronica"), resueltos = 0, totalHuecos = 0;
+CRONICA.forEach(function(p){
+  if(p.t){ cr.appendChild(document.createTextNode(p.t)); return; }
+  totalHuecos++;
+  var sp = document.createElement("span"); sp.className = "hueco";
+  var ops = p.h.map(function(x,i){ return {x:x,i:i}; }).sort(function(){ return Math.random()-.5; });
+  ops.forEach(function(o){
+    var b = document.createElement("button"); b.textContent = o.x;
+    b.onclick = function(){
+      if(sp.classList.contains("resuelto")) return;
+      if(o.i === p.ok){
+        b.className = "ok"; sp.classList.add("resuelto"); resueltos++; suma(1); hablar(o.x);
+        document.getElementById("msg-cron").textContent = resueltos === totalHuecos
+          ? "Crónica completa. Léela entera en voz alta." : "Correcto. Lee la frase entera en voz alta.";
+      } else {
+        b.className = "no";
+        document.getElementById("msg-cron").textContent = "No. ¿Qué familia es ese verbo?";
+      }
+    };
+    sp.appendChild(b);
+  });
+  cr.appendChild(sp);
+});
+
+/* ══ 06 · duelo ══ */
+var dOrden = DUELO.slice().sort(function(){ return Math.random()-.5; }), dI = -1, pYo = 0, pPf = 0;
+function sigDuelo(){
+  dI++;
+  if(dI >= dOrden.length){
+    document.getElementById("frase-duelo").textContent = pYo > pPf ? "Ganas tú ⭐" : (pYo === pPf ? "Empate" : "Gana el profe");
+    document.getElementById("veredicto").textContent = "Marcador final: " + pYo + " – " + pPf;
+    if(pYo > pPf) suma(3);
+    return;
+  }
+  document.getElementById("frase-duelo").textContent = dOrden[dI].f;
+  document.getElementById("veredicto").innerHTML = "&nbsp;";
+}
+function responde(r){
+  if(dI < 0){ sigDuelo(); return; }
+  if(dI >= dOrden.length) return;
+  var it = dOrden[dI];
+  if(r === it.ok){ pYo++; suma(1); document.getElementById("veredicto").textContent = "Punto para ti."; }
+  else {
+    pPf++;
+    document.getElementById("veredicto").textContent = it.ok
+      ? "Estaba bien dicha. Punto para el profe."
+      : "Estaba mal. Dila bien y sigue.";
+  }
+  document.getElementById("p-yo").textContent = pYo;
+  document.getElementById("p-pf").textContent = pPf;
+  setTimeout(sigDuelo, 1400);
+}
+document.getElementById("d-si").onclick = function(){ if(dI<0){sigDuelo();return;} responde(true); };
+document.getElementById("d-no").onclick = function(){ if(dI<0){sigDuelo();return;} responde(false); };
+
+/* ══ 07 · hablar ══ */
+var hI = 0, dichos = 0;
+function pintaHabla(){
+  if(hI >= HABLA.length){
+    document.getElementById("reto-pide").textContent = "Terminado";
+    document.getElementById("reto-pista").textContent = "Lo dijo bien " + dichos + " de " + HABLA.length;
+    return;
+  }
+  document.getElementById("reto-pide").textContent = HABLA[hI].p;
+  document.getElementById("reto-pista").textContent = HABLA[hI].pi;
+}
+document.getElementById("j-ok").onclick = function(){
+  if(hI >= HABLA.length) return;
+  dichos++; suma(2); hI++;
+  document.getElementById("msg-habla").textContent = "Bien. Dos estrellas.";
+  pintaHabla();
+};
+document.getElementById("j-otra").onclick = function(){
+  if(hI >= HABLA.length) return;
+  document.getElementById("msg-habla").textContent = "Otra vez, con el verbo entero.";
+};
+pintaHabla();
+
+/* ══ 09 · fichas ══ */
+var cfi = document.getElementById("fichas");
+FICHAS.forEach(function(f){
+  var d = document.createElement("div"); d.className = "ficha";
+  d.innerHTML = '<div class="bandera">'+f.b+'</div><b>'+f.t+'</b><div class="dato">'+f.d+'</div><div class="preg">'+f.p+'</div>';
+  cfi.appendChild(d);
+});
+
+/* ══ 08 · certificado ══ */
+var COLOR = {ie:"var(--naranja)", ue:"var(--azul)", i:"var(--rosa)"};
+function pintaCert(){
+  document.getElementById("cert-nom").textContent = nombre || "________";
+  document.getElementById("cert-estrellas").textContent = estrellas;
+  var l = document.getElementById("cert-lista");
+  l.innerHTML = "";
+  PLANTILLA.forEach(function(o){
+    var s = document.createElement("span");
+    s.textContent = o.v; s.style.background = COLOR[o.f];
+    l.appendChild(s);
+  });
+  ["tener","poder","hacer"].forEach(function(v){
+    var s = document.createElement("span");
+    s.textContent = v + " ✓"; s.style.background = "var(--gris)";
+    l.appendChild(s);
+  });
+}
+})();
+</script>
+</body>
+</html>

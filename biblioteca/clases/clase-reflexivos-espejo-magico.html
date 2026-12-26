@@ -1,0 +1,700 @@
+<!--META
+titulo: El Espejo Mágico · verbos reflexivos
+tema: los verbos reflexivos
+objetivo: Cuenta su rutina diaria colocando bien me, te, se y nos delante del verbo.
+nivel: A2
+edad: 10-13
+duracion: 50
+ruta: Mi día y mis razones
+ruta_objetivo: contar mi rutina y explicar mis razones
+orden: 2 de 5
+tipo: clase
+requisitos: conjuga el presente irregular (clase 1 de la ruta, La Bota)
+salida: encadena su rutina completa colocando bien el pronombre reflexivo
+personaje: ninguno
+serie: ninguna
+mecanicas: espejo interactivo, mazo de cartas, caza al intruso
+tarea_pdf: si
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Espejo Mágico — Clase de verbos reflexivos (50 min)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,700;0,900;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#12143A;
+  --noche2:#1E2059;
+  --violeta:#3A2E7A;
+  --espejo:#BFD0FF;
+  --menta:#3DE0B0;
+  --coral:#FF6B5B;
+  --sol:#FFC93C;
+  --nube:#F4F6FF;
+  --tinta:#171A3C;
+  --gris:#6E74A8;
+  --radio:22px;
+  --sombra:0 14px 0 rgba(0,0,0,.14);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Nunito',system-ui,sans-serif;
+  background:
+    radial-gradient(1100px 520px at 15% -8%, #3A2E7A 0%, transparent 60%),
+    radial-gradient(900px 480px at 92% 4%, #16407A 0%, transparent 58%),
+    var(--noche);
+  color:var(--nube);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.fredoka{font-family:'Fredoka',sans-serif;font-weight:600;letter-spacing:-.01em}
+.mono{font-family:'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;font-size:.7rem}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:8px}
+
+/* ---------- ESTRUCTURA ---------- */
+.wrap{max-width:960px;margin:0 auto;padding:18px 16px 120px}
+
+header.top{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(191,208,255,.18);
+  border-radius:20px;padding:12px 16px;
+  backdrop-filter:blur(6px);
+  position:sticky;top:10px;z-index:40;
+}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo .glass{
+  width:38px;height:46px;border-radius:19px 19px 8px 8px;
+  background:linear-gradient(150deg,#fff 0%,var(--espejo) 42%,#8FA8F0 100%);
+  box-shadow:inset 0 0 0 3px var(--noche), 0 0 22px rgba(191,208,255,.5);
+  position:relative;flex:none;
+}
+.logo .glass::after{content:"";position:absolute;left:8px;top:7px;width:7px;height:18px;background:rgba(255,255,255,.85);border-radius:6px;transform:rotate(12deg)}
+.logo b{font-family:'Fredoka';font-size:1.05rem;display:block;line-height:1.1}
+.logo span{font-size:.72rem;color:var(--espejo);opacity:.85}
+
+.chip-count{display:flex;align-items:center;gap:6px;background:rgba(255,201,60,.16);border:1px solid rgba(255,201,60,.5);color:var(--sol);padding:7px 13px;border-radius:999px;font-weight:900;font-size:.95rem}
+.reloj{display:flex;align-items:center;gap:8px}
+.reloj output{font-family:'Space Mono';font-size:1.1rem;font-weight:700;color:var(--menta);min-width:64px;text-align:center}
+button{font-family:inherit;cursor:pointer;border:none}
+.btn-mini{background:rgba(255,255,255,.12);color:var(--nube);border:1px solid rgba(191,208,255,.28);padding:7px 12px;border-radius:12px;font-weight:700;font-size:.8rem}
+.btn-mini:hover{background:rgba(255,255,255,.22)}
+.btn-mini[aria-pressed="true"]{background:var(--menta);color:var(--tinta);border-color:var(--menta)}
+
+/* barra de estaciones */
+.ruta{display:flex;gap:6px;margin:16px 0 22px;flex-wrap:wrap}
+.ruta button{
+  flex:1 1 68px;min-width:68px;background:rgba(255,255,255,.07);border:1px solid rgba(191,208,255,.16);
+  color:var(--espejo);border-radius:13px;padding:8px 4px;text-align:center;transition:.18s;
+}
+.ruta button b{display:block;font-family:'Fredoka';font-size:1rem;color:#fff}
+.ruta button small{font-size:.6rem;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+.ruta button:hover{background:rgba(255,255,255,.16)}
+.ruta button[aria-current="true"]{background:var(--menta);border-color:var(--menta);color:var(--tinta)}
+.ruta button[aria-current="true"] b{color:var(--tinta)}
+.ruta button.hecha{border-color:var(--menta)}
+
+section.paso{display:none;animation:sube .45s cubic-bezier(.2,.9,.3,1.2)}
+section.paso.on{display:block}
+@keyframes sube{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.eyebrow{display:inline-flex;align-items:center;gap:9px;margin-bottom:8px}
+.eyebrow .min{background:var(--coral);color:#fff;border-radius:999px;padding:4px 11px;font-family:'Space Mono';font-size:.68rem;font-weight:700}
+.eyebrow .num{font-family:'Space Mono';font-size:.68rem;color:var(--espejo);letter-spacing:.14em}
+h2{font-size:clamp(1.6rem,4.6vw,2.5rem);margin:0 0 6px;line-height:1.05}
+.intro{color:var(--espejo);font-size:1.02rem;max-width:60ch;margin:0 0 20px}
+
+.tarjeta{background:var(--nube);color:var(--tinta);border-radius:var(--radio);padding:20px;margin-bottom:16px;box-shadow:var(--sombra)}
+.tarjeta h3{margin:0 0 10px;font-size:1.15rem;color:var(--violeta)}
+.tarjeta p{margin:0 0 10px;line-height:1.55}
+.tarjeta.oscura{background:rgba(255,255,255,.07);color:var(--nube);border:1px solid rgba(191,208,255,.2);box-shadow:none}
+.tarjeta.oscura h3{color:var(--menta)}
+
+/* nota del profe */
+.profe{display:none;border-left:5px solid var(--sol);background:rgba(255,201,60,.12);color:var(--sol);
+  border-radius:0 14px 14px 0;padding:12px 14px;margin:12px 0;font-size:.9rem;line-height:1.5}
+body.modo-profe .profe{display:block}
+.profe b{color:#fff}
+
+/* ---------- ESPEJO (elemento firma) ---------- */
+.espejo{display:grid;grid-template-columns:1fr 14px 1fr;gap:0;align-items:stretch;border-radius:20px;overflow:hidden;background:#fff}
+.espejo .lado{padding:18px 16px;min-height:130px;display:flex;flex-direction:column;justify-content:center;gap:8px;text-align:center}
+.espejo .barra{background:linear-gradient(180deg,#fff,var(--espejo),#8FA8F0);box-shadow:0 0 20px rgba(191,208,255,.9)}
+.espejo .frase{font-family:'Fredoka';font-size:1.25rem;color:var(--tinta)}
+.espejo .reflejo{background:#E8EDFF;color:var(--violeta)}
+.espejo .reflejo .frase{transform:scaleX(-1);opacity:.35;transition:.4s}
+.espejo.activo .reflejo{background:#D7FFF1}
+.espejo.activo .reflejo .frase{transform:none;opacity:1;color:#0E7A5C}
+.veredicto{font-weight:900;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase}
+
+.selector-verbos{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.selector-verbos button{background:var(--violeta);color:#fff;padding:10px 15px;border-radius:14px;font-family:'Fredoka';font-size:1rem;transition:.16s}
+.selector-verbos button:hover{transform:translateY(-2px)}
+.selector-verbos button.sel{background:var(--menta);color:var(--tinta)}
+
+/* pronombres */
+.pron-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px}
+.pron{background:#fff;border:3px solid #E1E6FF;border-radius:18px;padding:14px 10px;text-align:center;transition:.18s;color:var(--tinta)}
+.pron:hover{border-color:var(--menta);transform:translateY(-3px)}
+.pron .quien{font-size:.78rem;color:var(--gris);font-weight:700}
+.pron .p{font-family:'Fredoka';font-size:1.7rem;color:var(--coral);line-height:1.1}
+.pron .ej{font-size:.86rem;color:var(--violeta);font-weight:700;margin-top:4px}
+.pron.bota .p{animation:bote .6s}
+@keyframes bote{0%{transform:translateX(0)}30%{transform:translateX(26px) scaleX(-1)}60%{transform:translateX(-10px)}100%{transform:none}}
+
+/* juegos */
+.q{background:#fff;color:var(--tinta);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.q .texto{font-size:1.08rem;font-weight:700;margin-bottom:10px;line-height:1.5}
+.hueco{display:inline-block;min-width:62px;border-bottom:3px dashed var(--coral);text-align:center;color:var(--coral);font-family:'Fredoka'}
+.hueco.ok{border-bottom-color:var(--menta);color:#0E7A5C}
+.ops{display:flex;gap:8px;flex-wrap:wrap}
+.ops button{background:#EEF1FF;color:var(--violeta);border:2px solid #DDE3FF;border-radius:12px;padding:9px 16px;font-weight:900;font-size:.98rem;transition:.15s}
+.ops button:hover:not(:disabled){background:var(--violeta);color:#fff}
+.ops button.bien{background:var(--menta);border-color:var(--menta);color:#0A3D2E}
+.ops button.mal{background:#FFD9D4;border-color:var(--coral);color:#8E2A1D;opacity:.65}
+.ops button:disabled{cursor:default}
+.pista{font-size:.85rem;color:var(--gris);margin-top:8px;min-height:1.1em;font-weight:700}
+.pista.ok{color:#0E7A5C}
+
+/* mazo de conversación */
+.mazo{perspective:1200px;text-align:center}
+.carta{
+  background:linear-gradient(155deg,#fff 0%,#EAF0FF 100%);
+  color:var(--tinta);border-radius:24px;padding:30px 22px;min-height:190px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  box-shadow:0 16px 0 rgba(0,0,0,.18);transition:transform .5s;
+}
+.carta.gira{transform:rotateY(180deg)}
+.carta .pregunta{font-family:'Fredoka';font-size:clamp(1.2rem,3.6vw,1.8rem);line-height:1.2;color:var(--violeta)}
+.carta .ayuda{font-size:.92rem;color:var(--gris);max-width:44ch}
+.carta .num-carta{font-family:'Space Mono';font-size:.68rem;color:var(--coral);letter-spacing:.14em}
+.fila-btn{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.btn{background:var(--coral);color:#fff;padding:13px 24px;border-radius:16px;font-family:'Fredoka';font-size:1.05rem;box-shadow:0 6px 0 #C43F31;transition:.12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 #C43F31}
+.btn.verde{background:var(--menta);color:#0A3D2E;box-shadow:0 6px 0 #21A47E}
+.btn.verde:hover{box-shadow:0 4px 0 #21A47E}
+.btn.fantasma{background:transparent;color:var(--espejo);border:2px solid rgba(191,208,255,.4);box-shadow:none}
+
+/* detective */
+.det{background:#fff;color:var(--tinta);border-radius:18px;padding:14px 16px;margin-bottom:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.det .fr{flex:1 1 220px;font-weight:700;font-size:1.05rem}
+.det .dos{display:flex;gap:8px}
+.det .dos button{border-radius:12px;padding:9px 14px;font-weight:900;background:#EEF1FF;color:var(--violeta);border:2px solid #DDE3FF}
+.det .dos button.bien{background:var(--menta);border-color:var(--menta);color:#0A3D2E}
+.det .dos button.mal{background:#FFD9D4;border-color:var(--coral);color:#8E2A1D}
+
+/* flip cards significado */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.flip{perspective:900px;height:170px;background:none;padding:0;text-align:left}
+.flip .cara{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.abierta .cara{transform:rotateY(180deg)}
+.flip .a,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.flip .a{background:#fff;color:var(--tinta);box-shadow:var(--sombra)}
+.flip .b{background:var(--violeta);color:#fff;transform:rotateY(180deg)}
+.flip .par{font-family:'Fredoka';font-size:1.3rem;color:var(--coral)}
+.flip .b .l{font-size:.95rem;line-height:1.4}
+.flip .b .l span{color:var(--menta);font-weight:900}
+.flip .toca{font-family:'Space Mono';font-size:.62rem;color:var(--gris);letter-spacing:.12em}
+
+/* reto final */
+.crono{font-family:'Space Mono';font-size:3rem;font-weight:700;color:var(--sol);text-align:center;line-height:1}
+.checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:14px}
+.checklist button{background:rgba(255,255,255,.08);border:2px solid rgba(191,208,255,.25);color:var(--nube);border-radius:14px;padding:11px;font-weight:800;text-align:left;transition:.15s}
+.checklist button[aria-pressed="true"]{background:var(--menta);border-color:var(--menta);color:#0A3D2E}
+.checklist button[aria-pressed="true"]::before{content:"✓ "}
+
+.diploma{background:linear-gradient(155deg,#fff,#E9F0FF);color:var(--tinta);border-radius:26px;padding:26px;text-align:center;border:6px double var(--violeta)}
+.diploma .estrellas{font-size:2.2rem;letter-spacing:6px}
+.diploma h3{font-size:1.6rem;color:var(--violeta);margin:6px 0}
+
+/* navegación inferior */
+.nav-bajo{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(18,20,58,0),rgba(18,20,58,.96) 40%);padding:22px 16px 16px;display:flex;gap:10px;justify-content:center;z-index:50}
+.barra-prog{position:fixed;left:0;top:0;height:4px;background:var(--menta);width:0;z-index:60;transition:width .4s}
+
+ul.lista{margin:0;padding-left:20px;line-height:1.7}
+ul.lista li{margin-bottom:6px}
+.destacado{background:var(--sol);color:var(--tinta);padding:1px 7px;border-radius:7px;font-weight:900}
+.subrayado{border-bottom:3px solid var(--menta)}
+@media (max-width:560px){
+  .espejo{grid-template-columns:1fr;}
+  .espejo .barra{height:12px;width:100%}
+  .espejo .reflejo .frase{transform:scaleY(-1)}
+  .ruta button small{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="barra-prog" id="prog"></div>
+<div class="wrap">
+
+<header class="top">
+  <div class="logo">
+    <div class="glass" aria-hidden="true"></div>
+    <div>
+      <b>El Espejo Mágico</b>
+      <span>Verbos reflexivos · 50 minutos</span>
+    </div>
+  </div>
+  <div class="chip-count">⭐ <span id="marcador">0</span></div>
+  <div class="reloj">
+    <output id="reloj">50:00</output>
+    <button class="btn-mini" id="btnReloj">Empezar</button>
+  </div>
+  <button class="btn-mini" id="btnProfe" aria-pressed="false">Modo profe</button>
+</header>
+
+<nav class="ruta" id="ruta" aria-label="Estaciones de la clase"></nav>
+
+<!-- ============ 1 ============ -->
+<section class="paso on" data-titulo="Saludo" data-min="4">
+  <div class="eyebrow"><span class="num">ESTACIÓN 1</span><span class="min">4 min</span></div>
+  <h2>El robot que no sabe despertarse</h2>
+  <p class="intro">Antes de la gramática: hablar. Nada de explicaciones todavía.</p>
+
+  <div class="tarjeta">
+    <h3>🤖 Juego de apertura: yo soy un robot roto</h3>
+    <p>Tu profe es un robot que hace las cosas <b>mal</b>. Tú tienes que darle órdenes para arreglar su mañana. El robot solo entiende órdenes muy claras.</p>
+    <ul class="lista">
+      <li>El robot se lava… ¡los pies con el cepillo de dientes! → tú lo corriges.</li>
+      <li>El robot se pone… ¡los calcetines en las manos! → tú lo corriges.</li>
+      <li>El robot se peina… ¡con un tenedor! → tú lo corriges.</li>
+    </ul>
+    <p><b>Tu misión:</b> decirle al robot qué hace mal y qué debe hacer.</p>
+  </div>
+
+  <div class="profe"><b>Para ti, profe:</b> exagera todo. El objetivo no es que el niño produzca reflexivos correctos todavía — es que los <b>escuche</b> 15 veces antes de que se los expliques. Repite mucho "me lavo / te lavas / se lava" mientras actúas. Si él dice "lavas los dientes" sin pronombre, no corrijas: repite tú la frase bien y sigue jugando.</div>
+
+  <div class="tarjeta oscura">
+    <h3>🔁 Vuelve La Bota (clase anterior)</h3>
+    <p>Ping-pong de 60 segundos. El profe dice el infinitivo, tú disparas la forma de <b>yo</b>. Sin frase, solo el verbo.</p>
+    <p style="font-weight:900;font-size:1.15rem">dormir → · volver → · vestir → · empezar → · jugar → · pedir →</p>
+    <p style="opacity:.85">Estos seis verbos vuelven hoy, pero con una palabrita delante. Fíjate en lo que cambia:<br>
+      <b>duermo</b> ≠ <b>me duermo</b> · <b>visto</b> ≠ <b>me visto</b> · <b>vuelvo</b> ≠ <b>me vuelvo</b></p>
+  </div>
+
+  <div class="profe"><b>Para ti, profe:</b> este ping-pong es el puente con la clase 1 de la ruta y no se salta. La clase de hoy se apoya en que esos seis verbos ya salgan solos.
+    <span class="guion">"Antes de nada, los verbos de la bota. Yo digo el infinitivo, tú disparas. ¿Listo? Dormir..."</span>
+    <b>Criterio:</b> si falla tres o más de los seis, para y repasa la bota antes de seguir. Si sigues, el contraste <i>duermo / me duermo</i> no se ve y la clase entera se vuelve teórica.</div>
+
+  <div class="tarjeta oscura">
+    <h3>💬 Tres preguntas para calentar</h3>
+    <ul class="lista">
+      <li>¿A qué hora te levantas para ir al colegio?</li>
+      <li>¿Qué prefieres hacer primero: desayunar o ducharte?</li>
+      <li>¿Cuánto tiempo puedes dormir los sábados?</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="paso" data-titulo="El espejo" data-min="6">
+  <div class="eyebrow"><span class="num">ESTACIÓN 2</span><span class="min">6 min</span></div>
+  <h2>La regla del espejo</h2>
+  <p class="intro">Un verbo es reflexivo cuando la acción <b>rebota</b> y vuelve a la misma persona que la hace. Pulsa cada frase y mira qué pasa en el espejo.</p>
+
+  <div class="selector-verbos" id="selVerbos" role="group" aria-label="Elige una frase"></div>
+
+  <div class="espejo" id="espejo">
+    <div class="lado">
+      <div class="mono" style="color:var(--gris)">Lo que digo</div>
+      <div class="frase" id="fraseIzq">Elige una frase ↑</div>
+    </div>
+    <div class="barra" aria-hidden="true"></div>
+    <div class="lado reflejo">
+      <div class="mono">¿Vuelve a mí?</div>
+      <div class="frase" id="fraseDer">…</div>
+      <div class="veredicto" id="veredicto"></div>
+    </div>
+  </div>
+
+  <div class="tarjeta" style="margin-top:16px">
+    <h3>🔑 La pregunta mágica</h3>
+    <p style="font-size:1.15rem"><b>¿A quién le pasa la acción?</b></p>
+    <p>Si la respuesta es <span class="destacado">a mí mismo</span> → verbo reflexivo, necesitas un pronombre (<b>me, te, se…</b>).<br>
+    Si la respuesta es <b>a otra cosa o a otra persona</b> → verbo normal, sin pronombre.</p>
+  </div>
+
+  <div class="profe"><b>Para ti, profe:</b> haz que él invente 2 pares nuevos con este molde ("Peino a mi hermana / Me peino"). Si lo inventa él, se le queda. No uses la palabra "pronombre reflexivo" todavía: di "la palabrita que rebota".</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="paso" data-titulo="Las 6 palabritas" data-min="6">
+  <div class="eyebrow"><span class="num">ESTACIÓN 3</span><span class="min">6 min</span></div>
+  <h2>Las palabritas que rebotan</h2>
+  <p class="intro">Cada persona tiene su propia palabrita. Pulsa cada tarjeta para verla rebotar.</p>
+
+  <div class="pron-grid" id="pronGrid"></div>
+
+  <div class="tarjeta" style="margin-top:16px">
+    <h3>📍 ¿Dónde se pone la palabrita?</h3>
+    <p><b>Casi siempre: delante del verbo.</b> <span class="subrayado">Me</span> ducho. <span class="subrayado">Te</span> peinas. <span class="subrayado">Se</span> lava.</p>
+    <p><b>Truco extra (nivel experto):</b> con dos verbos juntos, puede ir delante o pegada al final:<br>
+    <b>Me</b> voy a duchar. = Voy a ducha<b>rme</b>. ¡Las dos están bien!</p>
+  </div>
+
+  <div class="profe"><b>Para ti, profe:</b> ejercicio oral rápido de 90 segundos — tú dices un sujeto ("mi hermano", "tú y yo", "los perros") y él dispara el pronombre correcto. Sin frase completa, solo la palabrita. Cronométralo: es un reto, no un examen.</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="paso" data-titulo="Cazador" data-min="8">
+  <div class="eyebrow"><span class="num">ESTACIÓN 4</span><span class="min">8 min</span></div>
+  <h2>Cazador de palabritas</h2>
+  <p class="intro">Completa cada frase. Ganas una ⭐ por acierto.</p>
+  <div id="juego1"></div>
+  <div class="profe"><b>Para ti, profe:</b> después de cada acierto, pídele que diga la frase entera en voz alta y que la cambie a <b>él mismo</b> ("Ahora tú: ¿tú a qué hora te acuestas?"). Convertir cada ítem en microconversación es lo que hace que esto valga 8 minutos.</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="paso" data-titulo="Habla" data-min="8">
+  <div class="eyebrow"><span class="num">ESTACIÓN 5</span><span class="min">8 min</span></div>
+  <h2>El mazo de las preguntas locas</h2>
+  <p class="intro">Saca una carta y contesta con una frase completa. El profe también contesta: es una conversación, no un interrogatorio.</p>
+
+  <div class="mazo">
+    <div class="carta" id="carta">
+      <div class="num-carta" id="numCarta">CARTA 0 DE 10</div>
+      <div class="pregunta" id="preguntaCarta">Pulsa "Sacar carta" para empezar</div>
+      <div class="ayuda" id="ayudaCarta">Contesta con frase completa, no solo con una palabra.</div>
+    </div>
+    <div class="fila-btn">
+      <button class="btn" id="btnCarta">Sacar carta</button>
+      <button class="btn verde" id="btnBien">¡Contestó con frase completa! ⭐</button>
+    </div>
+  </div>
+
+  <div class="tarjeta oscura" style="margin-top:16px">
+    <h3>🔁 Regla de oro de esta ronda</h3>
+    <p>Después de cada respuesta, uno de los dos dice: <b>"¡Yo también!"</b> o <b>"¡Yo no!"</b> y explica por qué. Así la conversación no se corta nunca.</p>
+  </div>
+
+  <div class="profe"><b>Para ti, profe:</b> si contesta con una sola palabra ("las siete"), no le digas que está mal — repítele tú la frase completa con entusiasmo ("¡Ah! ¿<b>Te levantas</b> a las siete? ¡Yo <b>me levanto</b> a las nueve!") y vuelve a preguntar. Apunta aquí los verbos nuevos que salgan de sus respuestas para la próxima clase.</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="paso" data-titulo="Detective" data-min="6">
+  <div class="eyebrow"><span class="num">ESTACIÓN 6</span><span class="min">6 min</span></div>
+  <h2>Detective del espejo</h2>
+  <p class="intro">Cuidado: no todos los verbos con "se" son reflexivos, y no todo verbo lleva palabrita. ¿La acción rebota o no?</p>
+  <div id="juego2"></div>
+  <div class="profe"><b>Para ti, profe:</b> el error típico es "me juego al fútbol" o "me como una pizza" (esta última existe, pero es otra cosa). Si aparece, no entres en la explicación gramatical completa: dile "aquí la acción no vuelve a ti, va a la pelota" y sigue.</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="paso" data-titulo="Superpoder" data-min="6">
+  <div class="eyebrow"><span class="num">ESTACIÓN 7</span><span class="min">6 min</span></div>
+  <h2>El superpoder: la palabrita cambia el significado</h2>
+  <p class="intro">A veces la palabrita no significa "a mí mismo": ¡transforma el verbo en otro verbo distinto! Pulsa cada tarjeta para descubrirlo.</p>
+  <div class="flips" id="flips"></div>
+  <div class="profe"><b>Para ti, profe:</b> pídele que actúe la diferencia con el cuerpo (dormir = ojos cerrados tranquilo / dormirse = cabezada de golpe). Esta estación es la que más recuerdan los niños; si vas justo de tiempo, quita ítems del juego 4, no esta.</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="paso" data-titulo="Reto" data-min="6">
+  <div class="eyebrow"><span class="num">ESTACIÓN 8</span><span class="min">6 min</span></div>
+  <h2>Reto final: tu día en 60 segundos</h2>
+  <p class="intro">Cuenta tu día entero, desde que te despiertas hasta que te duermes. Marca cada verbo que consigas usar.</p>
+
+  <div class="tarjeta oscura">
+    <div class="crono" id="crono">01:00</div>
+    <div class="fila-btn">
+      <button class="btn" id="btnCrono">Empezar el reto</button>
+      <button class="btn fantasma" id="btnCronoReset">Reiniciar</button>
+    </div>
+    <div class="checklist" id="checklist"></div>
+  </div>
+
+  <div class="diploma" id="diploma">
+    <div class="estrellas" id="estrellasDip">☆☆☆☆☆</div>
+    <div class="mono" style="color:var(--gris)">Academia del Espejo Mágico</div>
+    <h3>Experto en verbos reflexivos</h3>
+    <p style="margin:0 0 4px"><b id="puntosFin">0</b> estrellas conseguidas hoy</p>
+    <p style="color:var(--gris);font-size:.95rem;margin:0">Deber para casa: graba un audio de 30 segundos contando tu rutina del sábado usando 6 verbos reflexivos.</p>
+    <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:16px 0 0">
+      <span style="font-family:monospace;font-size:.7rem;padding:6px 10px;border-radius:99px;background:#12B76A;color:#fff">1 · Irregulares</span>
+      <span style="font-family:monospace;font-size:.7rem;padding:6px 10px;border-radius:99px;background:#12B76A;color:#fff">2 · Reflexivos</span>
+      <span style="font-family:monospace;font-size:.7rem;padding:6px 10px;border-radius:99px;background:#EEF1FF;color:#7178AC">3 · Por y para</span>
+      <span style="font-family:monospace;font-size:.7rem;padding:6px 10px;border-radius:99px;background:#EEF1FF;color:#7178AC">4 · Un día en mi vida</span>
+      <span style="font-family:monospace;font-size:.7rem;padding:6px 10px;border-radius:99px;background:#EEF1FF;color:#7178AC">5 · Evaluación</span>
+    </div>
+    <p style="color:#7178AC;font-size:.85rem;margin:8px 0 0">Ruta «Mi día y mis razones» · clase 2 de 5</p>
+  </div>
+
+  <div class="profe"><b>Para ti, profe:</b> haz tú el reto primero (con un error escondido a propósito para que él te cace). Cierra la clase preguntándole: ¿qué parte fue la más fácil? ¿y la más difícil? Anota su respuesta: eso decide el calentamiento de la próxima clase.</div>
+</section>
+
+</div>
+
+<div class="nav-bajo">
+  <button class="btn fantasma" id="atras">← Anterior</button>
+  <button class="btn" id="adelante">Siguiente →</button>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $ = s => document.querySelector(s);
+const secciones = [...document.querySelectorAll('.paso')];
+let actual = 0, puntos = 0;
+
+/* ---------- marcador ---------- */
+function sumar(n){ puntos += n; $('#marcador').textContent = puntos; pintarDiploma(); }
+function pintarDiploma(){
+  const max = 24;
+  const e = Math.max(1, Math.min(5, Math.round(puntos/max*5)));
+  $('#estrellasDip').textContent = '★'.repeat(e) + '☆'.repeat(5-e);
+  $('#puntosFin').textContent = puntos;
+}
+
+/* ---------- ruta / navegación ---------- */
+const ruta = $('#ruta');
+secciones.forEach((s,i)=>{
+  const b = document.createElement('button');
+  b.innerHTML = `<b>${i+1}</b><small>${s.dataset.titulo}</small>`;
+  b.addEventListener('click', ()=> ir(i));
+  ruta.appendChild(b);
+});
+function ir(i){
+  actual = Math.max(0, Math.min(secciones.length-1, i));
+  secciones.forEach((s,k)=> s.classList.toggle('on', k===actual));
+  [...ruta.children].forEach((b,k)=>{
+    b.setAttribute('aria-current', k===actual ? 'true':'false');
+    b.classList.toggle('hecha', k<actual);
+  });
+  $('#prog').style.width = ((actual+1)/secciones.length*100)+'%';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+$('#adelante').addEventListener('click', ()=> ir(actual+1));
+$('#atras').addEventListener('click', ()=> ir(actual-1));
+
+/* ---------- modo profe ---------- */
+$('#btnProfe').addEventListener('click', e=>{
+  const on = document.body.classList.toggle('modo-profe');
+  e.currentTarget.setAttribute('aria-pressed', on);
+});
+
+/* ---------- reloj de clase ---------- */
+let queda = 50*60, corriendo = false, tic = null;
+function pintarReloj(){
+  const m = String(Math.floor(queda/60)).padStart(2,'0');
+  const s = String(queda%60).padStart(2,'0');
+  $('#reloj').textContent = `${m}:${s}`;
+}
+$('#btnReloj').addEventListener('click', e=>{
+  corriendo = !corriendo;
+  e.currentTarget.textContent = corriendo ? 'Pausa' : 'Seguir';
+  if(corriendo){ tic = setInterval(()=>{ if(queda>0){queda--; pintarReloj();} }, 1000); }
+  else clearInterval(tic);
+});
+pintarReloj();
+
+/* ---------- ESTACIÓN 2: espejo ---------- */
+const pares = [
+  {f:'Lavo el coche.',    r:false, v:'La acción va al coche', d:'El coche está limpio, yo no.'},
+  {f:'Me lavo las manos.',r:true,  v:'¡Vuelve a mí!',        d:'Yo lavo… ¡mis propias manos!'},
+  {f:'Despierto a mi hermano.', r:false, v:'La acción va a él', d:'Mi hermano se despierta, yo ya estaba despierto.'},
+  {f:'Me despierto a las 7.',   r:true,  v:'¡Vuelve a mí!',   d:'Yo despierto… ¡a mí mismo!'},
+  {f:'Peino a mi perro.', r:false, v:'La acción va al perro', d:'El perro está guapo, yo despeinado.'},
+  {f:'Me peino con gel.', r:true,  v:'¡Vuelve a mí!',         d:'Yo peino… ¡mi propio pelo!'}
+];
+const sel = $('#selVerbos');
+pares.forEach((p,i)=>{
+  const b = document.createElement('button');
+  b.textContent = p.f;
+  b.addEventListener('click', ()=>{
+    [...sel.children].forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');
+    $('#fraseIzq').textContent = p.f;
+    $('#fraseDer').textContent = p.d;
+    $('#veredicto').textContent = p.v;
+    $('#espejo').classList.toggle('activo', p.r);
+  });
+  sel.appendChild(b);
+});
+
+/* ---------- ESTACIÓN 3: pronombres ---------- */
+const prons = [
+  {q:'yo', p:'me', e:'me ducho'},
+  {q:'tú', p:'te', e:'te duchas'},
+  {q:'él / ella', p:'se', e:'se ducha'},
+  {q:'nosotros', p:'nos', e:'nos duchamos'},
+  {q:'vosotros', p:'os', e:'os ducháis'},
+  {q:'ellos / ellas', p:'se', e:'se duchan'}
+];
+const pg = $('#pronGrid');
+prons.forEach(o=>{
+  const b = document.createElement('button');
+  b.className = 'pron';
+  b.innerHTML = `<div class="quien">${o.q}</div><div class="p">${o.p}</div><div class="ej">${o.e}</div>`;
+  b.addEventListener('click', ()=>{
+    b.classList.remove('bota'); void b.offsetWidth; b.classList.add('bota');
+  });
+  pg.appendChild(b);
+});
+
+/* ---------- ESTACIÓN 4: cazador ---------- */
+const items = [
+  {a:'Yo ', b:' levanto a las siete y media.', ok:'me', ops:['me','te','se']},
+  {a:'¿Tú ', b:' duchas por la mañana o por la noche?', ok:'te', ops:['se','te','nos']},
+  {a:'Mi hermana ', b:' peina delante del espejo.', ok:'se', ops:['te','me','se']},
+  {a:'Mi familia y yo ', b:' acostamos muy tarde los sábados.', ok:'nos', ops:['nos','se','me']},
+  {a:'Los gatos ', b:' lavan con la lengua.', ok:'se', ops:['nos','se','te']},
+  {a:'Yo ', b:' llamo Leo. ¿Y tú cómo ', b2:' llamas?', ok:'me', ops:['me','se','os']},
+  {a:'Nosotros ', b:' ponemos el pijama antes de dormir.', ok:'nos', ops:['me','nos','se']},
+  {a:'¿A qué hora ', b:' despierta tu perro?', ok:'se', ops:['se','te','nos']}
+];
+const j1 = $('#juego1');
+items.forEach((it,i)=>{
+  const d = document.createElement('div'); d.className='q';
+  d.innerHTML = `<div class="texto">${i+1}. ${it.a}<span class="hueco" id="h${i}">?</span>${it.b}${it.b2?'<span class="hueco">?</span>'+it.b2:''}</div>
+                 <div class="ops"></div><div class="pista"></div>`;
+  const ops = d.querySelector('.ops');
+  it.ops.forEach(o=>{
+    const b = document.createElement('button'); b.textContent = o;
+    b.addEventListener('click', ()=>{
+      if(b.disabled) return;
+      if(o === it.ok){
+        b.classList.add('bien');
+        [...ops.children].forEach(x=>x.disabled=true);
+        const h = d.querySelector('#h'+i); h.textContent = o; h.classList.add('ok');
+        d.querySelectorAll('.hueco').forEach(x=>{x.textContent=o;x.classList.add('ok');});
+        d.querySelector('.pista').textContent = '¡Bien! Ahora dilo en voz alta y cámbialo a ti.';
+        d.querySelector('.pista').classList.add('ok');
+        sumar(1);
+      } else {
+        b.classList.add('mal'); b.disabled = true;
+        d.querySelector('.pista').textContent = 'Casi. Pregunta: ¿a quién le pasa la acción?';
+      }
+    });
+    ops.appendChild(b);
+  });
+  j1.appendChild(d);
+});
+
+/* ---------- ESTACIÓN 5: mazo ---------- */
+const cartas = [
+  {p:'¿A qué hora te despiertas los domingos?', a:'Usa: me despierto a las…'},
+  {p:'¿Te duchas por la mañana o por la noche? ¿Por qué?', a:'Usa: me ducho por… porque…'},
+  {p:'¿Cuánto tiempo tardas en prepararte para salir?', a:'Usa: me preparo en… minutos'},
+  {p:'¿Quién de tu familia se levanta primero?', a:'Usa: mi… se levanta a las…'},
+  {p:'¿Te aburres alguna vez en clase? ¿En cuál?', a:'Usa: me aburro en…'},
+  {p:'¿Te enfadas con tus hermanos o amigos? ¿Por qué?', a:'Usa: me enfado cuando…'},
+  {p:'¿Cómo te llamas y cómo se llaman tus mejores amigos?', a:'Usa: me llamo… y ellos se llaman…'},
+  {p:'¿Qué te pones cuando hace mucho frío?', a:'Usa: me pongo…'},
+  {p:'¿Te lavas los dientes antes o después del desayuno?', a:'Usa: me lavo los dientes…'},
+  {p:'Si un día no te despiertas a tiempo, ¿qué pasa?', a:'Usa: si no me despierto…, yo…'}
+];
+let orden = [...cartas.keys()].sort(()=>Math.random()-0.5), idx = -1;
+$('#btnCarta').addEventListener('click', ()=>{
+  idx++;
+  if(idx >= orden.length){ orden.sort(()=>Math.random()-0.5); idx = 0; }
+  const c = cartas[orden[idx]];
+  const el = $('#carta');
+  el.style.transform = 'scale(.94) rotate(-1.5deg)';
+  setTimeout(()=>{
+    $('#preguntaCarta').textContent = c.p;
+    $('#ayudaCarta').textContent = c.a;
+    $('#numCarta').textContent = `CARTA ${idx+1} DE ${cartas.length}`;
+    el.style.transform = '';
+  }, 160);
+});
+$('#btnBien').addEventListener('click', ()=> sumar(1));
+
+/* ---------- ESTACIÓN 6: detective ---------- */
+const frases = [
+  {f:'Mi madre se maquilla.', r:true},
+  {f:'Mi madre maquilla a mi tía.', r:false},
+  {f:'Juego al fútbol con mis amigos.', r:false},
+  {f:'Me visto muy rápido.', r:true},
+  {f:'Visto a mi hermano pequeño.', r:false},
+  {f:'Nos sentamos en el sofá.', r:true},
+  {f:'Como pizza los viernes.', r:false},
+  {f:'Te secas el pelo con la toalla.', r:true}
+];
+const j2 = $('#juego2');
+frases.forEach(o=>{
+  const d = document.createElement('div'); d.className='det';
+  d.innerHTML = `<div class="fr">${o.f}</div><div class="dos">
+    <button data-v="1">🪞 Rebota</button><button data-v="0">➡️ No rebota</button></div>`;
+  d.querySelectorAll('button').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      if(b.disabled) return;
+      const eleccion = b.dataset.v === '1';
+      if(eleccion === o.r){
+        b.classList.add('bien');
+        d.querySelectorAll('button').forEach(x=>x.disabled=true);
+        sumar(1);
+      } else { b.classList.add('mal'); b.disabled = true; }
+    });
+  });
+  j2.appendChild(d);
+});
+
+/* ---------- ESTACIÓN 7: flip cards ---------- */
+const cambios = [
+  {par:'ir / irse', a:'Voy al parque <span>= adónde</span>', b:'Me voy <span>= abandono el lugar, ¡adiós!</span>'},
+  {par:'dormir / dormirse', a:'Duermo ocho horas <span>= estar durmiendo</span>', b:'Me duermo en el sofá <span>= empezar a dormir de golpe</span>'},
+  {par:'poner / ponerse', a:'Pongo el vaso en la mesa <span>= colocar</span>', b:'Me pongo el abrigo <span>= vestirme con algo</span>'},
+  {par:'llamar / llamarse', a:'Llamo a mi abuela <span>= telefonear</span>', b:'Me llamo Leo <span>= mi nombre es</span>'},
+  {par:'quedar / quedarse', a:'Quedo con mis amigos <span>= tener una cita</span>', b:'Me quedo en casa <span>= no salir</span>'},
+  {par:'acordar / acordarse', a:'Acordamos un plan <span>= decidir juntos</span>', b:'Me acuerdo de ti <span>= recordar</span>'}
+];
+const fl = $('#flips');
+cambios.forEach(c=>{
+  const b = document.createElement('button');
+  b.className = 'flip';
+  b.innerHTML = `<div class="cara">
+      <div class="a"><div class="par">${c.par}</div><div style="color:var(--gris);font-size:.92rem">¿Significan lo mismo?</div><div class="toca">Pulsa para descubrirlo</div></div>
+      <div class="b"><div class="l">${c.a}</div><div class="l">${c.b}</div></div>
+    </div>`;
+  b.addEventListener('click', ()=> b.classList.toggle('abierta'));
+  fl.appendChild(b);
+});
+
+/* ---------- ESTACIÓN 8: reto ---------- */
+const verbosReto = ['despertarse','levantarse','ducharse','lavarse los dientes','vestirse','peinarse','ponerse el abrigo','irse al colegio','divertirse','acostarse'];
+const cl = $('#checklist');
+verbosReto.forEach(v=>{
+  const b = document.createElement('button');
+  b.textContent = v; b.setAttribute('aria-pressed','false');
+  b.addEventListener('click', ()=>{
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on);
+    sumar(on ? 1 : -1);
+  });
+  cl.appendChild(b);
+});
+let seg = 60, cron = null;
+function pintarCrono(){ $('#crono').textContent = '00:' + String(seg).padStart(2,'0'); }
+$('#btnCrono').addEventListener('click', e=>{
+  if(cron){ clearInterval(cron); cron = null; e.currentTarget.textContent = 'Seguir'; return; }
+  e.currentTarget.textContent = 'Pausa';
+  cron = setInterval(()=>{
+    if(seg > 0){ seg--; pintarCrono(); }
+    else { clearInterval(cron); cron = null; $('#crono').textContent = '¡TIEMPO!'; $('#btnCrono').textContent='Empezar el reto'; }
+  }, 1000);
+});
+$('#btnCronoReset').addEventListener('click', ()=>{
+  clearInterval(cron); cron = null; seg = 60; pintarCrono(); $('#btnCrono').textContent = 'Empezar el reto';
+});
+pintarCrono();
+
+/* ---------- teclado ---------- */
+document.addEventListener('keydown', e=>{
+  if(e.target.tagName === 'BUTTON') return;
+  if(e.key === 'ArrowRight') ir(actual+1);
+  if(e.key === 'ArrowLeft') ir(actual-1);
+});
+
+ir(0); pintarDiploma();
+})();
+</script>
+</body>
+</html>

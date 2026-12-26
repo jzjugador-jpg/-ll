@@ -1,0 +1,1215 @@
+<!--META
+titulo: La Nave de Bip · Si tuviera una nave…
+tema: si + imperfecto de subjuntivo → condicional (si tuviera / fuera / pudiera…, iría / haría…) para imaginar viajes por el sistema solar (repaso: el condicional)
+objetivo: Imagina y cuenta qué haría en el espacio encadenando «si tuviera / fuera / pudiera…» con el condicional, sin decir «si tendría», y aguanta repreguntas sobre sus hipótesis.
+nivel: B1
+edad: 9
+duracion: 60
+personaje: Bip
+serie: ninguna
+mecanicas: sistema solar que se toca, ladrillos de dos colores, muro de ladrillos, cuenta atrás de dos botones, radar de preguntas hablando, misión con decisiones, mazo contra el profe, taller de naves
+requisitos: conjuga el condicional (iría, haría, tendría) y conversa con soltura en presente y pasado
+salida: encadena tres hipótesis seguidas con si + tuviera / fuera / pudiera y el condicional, y responde a «¿Y por qué?»
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Nave de Bip · Si tuviera una nave…</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --tinta:#F1F5FF; --suave:#AEB8DA; --carta:#141A3A; --carta2:#1F2752;
+  --lad:#FACC15; --cian:#22D3EE; --si:#38BDF8; --res:#FB923C;
+  --amarillo:#FFF3C4; --amarilloB:#E0A800; --ok:#22C55E; --no:#F43F5E;
+}
+html{scroll-behavior:smooth;background:#060918}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--tinta);min-height:100vh;overflow-x:hidden;
+  background:
+   radial-gradient(ellipse at 15% 10%, rgba(168,85,247,.30) 0, transparent 45%),
+   radial-gradient(ellipse at 90% 20%, rgba(34,211,238,.22) 0, transparent 40%),
+   radial-gradient(ellipse at 70% 90%, rgba(244,63,94,.20) 0, transparent 45%),
+   radial-gradient(ellipse at 10% 80%, rgba(250,204,21,.10) 0, transparent 40%),
+   linear-gradient(180deg,#0B1030,#060918);
+  background-attachment:fixed}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--amarillo);outline-offset:4px;border-radius:12px}
+
+#cielo{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.brillo{position:absolute;border-radius:50%;background:#fff;opacity:.25;animation:titilar 3s ease-in-out infinite}
+@keyframes titilar{50%{opacity:1;transform:scale(1.8)}}
+.fugaz{position:absolute;width:160px;height:3px;background:linear-gradient(90deg,#fff,transparent);border-radius:3px;transform:rotate(-25deg);opacity:0;animation:fugaz 9s linear infinite}
+@keyframes fugaz{0%{opacity:0;translate:0 0}3%{opacity:1}12%{opacity:0;translate:-600px 280px}100%{opacity:0;translate:-600px 280px}}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:90}
+
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:10px 16px;background:rgba(8,12,34,.85);backdrop-filter:blur(10px);border-bottom:3px solid rgba(34,211,238,.25)}
+.marca{display:flex;align-items:center;gap:8px;font-family:'Fredoka';font-weight:700;font-size:clamp(18px,2.6vw,26px)}
+.marca .bip-slot{width:46px;height:46px}
+.herr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hbtn{font-family:'Space Mono',monospace;font-size:15px;font-weight:700;color:var(--tinta);background:var(--carta2);
+  border:3px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 16px;transition:transform .15s}
+.hbtn:hover{transform:translateY(-2px)}
+.hbtn.on{background:var(--amarilloB);color:#1a1300;border-color:var(--amarillo)}
+#contador{font-family:'Fredoka';font-weight:700;font-size:24px;background:linear-gradient(135deg,#FACC15,#FB923C);color:#2a1600;
+  padding:6px 18px;border-radius:999px;border:3px solid #FFF3C4;min-width:90px;text-align:center}
+#contador.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.35) rotate(-6deg)}}
+.estrella-vuela{position:fixed;z-index:95;font-size:42px;pointer-events:none;transition:left .8s cubic-bezier(.5,-0.4,.6,1),top .8s cubic-bezier(.3,.6,.4,1),transform .8s;transform:translate(-50%,-50%)}
+
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+.pantalla{display:none}
+.pantalla.activa{display:block;animation:entrar .5s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes entrar{from{opacity:0;transform:translateY(24px) scale(.98)}}
+
+/* ── Bip ── */
+.bip-slot svg{width:100%;height:100%;overflow:visible}
+.bip{animation:flotar 2.6s ease-in-out infinite}
+@keyframes flotar{50%{transform:translateY(-7px)}}
+.bip .ojo{transform-box:fill-box;transform-origin:center;animation:parpadeo 4s infinite}
+@keyframes parpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.bip .luz{animation:luz 1.2s steps(2) infinite}
+.bip .luz2{animation:luz 1.2s .4s steps(2) infinite}
+.bip .luz3{animation:luz 1.2s .8s steps(2) infinite}
+@keyframes luz{50%{opacity:.25}}
+.bip .brazo{transform-box:fill-box;transform-origin:50% 10%;animation:saludar 1.6s ease-in-out infinite}
+@keyframes saludar{50%{transform:rotate(-35deg)}}
+.bip-fila{display:flex;align-items:center;gap:14px;margin:12px 0 18px}
+.bip-fila .bip-slot{width:clamp(80px,12vw,112px);height:clamp(80px,12vw,112px);flex:none}
+.burbuja{position:relative;background:#fff;color:#141a3a;border-radius:24px;padding:14px 22px;font-weight:800;
+  font-size:clamp(19px,2.6vw,25px);line-height:1.3;box-shadow:0 8px 0 rgba(0,0,0,.35);min-height:58px;flex:1}
+.burbuja::before{content:"";position:absolute;left:-14px;top:50%;margin-top:-12px;border:12px solid transparent;border-right:16px solid #fff;border-left:0}
+.burbuja .en{color:#5a6285;font-size:.78em;margin-top:4px}
+
+.en{display:none;font-style:italic;font-weight:700;color:var(--suave)}
+body.apoyo .en{display:block}
+.nota{display:none;background:var(--amarillo);color:#3a2c00;border:4px dashed var(--amarilloB);border-radius:22px;padding:16px 20px;margin:12px 0 20px;font-size:17px;line-height:1.5;font-weight:700}
+.nota b{font-weight:900}
+.nota .t{font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px;color:#8a6500}
+.nota q{font-style:italic}
+body.profe .nota{display:block;animation:entrar .3s}
+
+/* ── ladrillos ── */
+.ladrillo{position:relative;display:inline-block;font-family:'Fredoka';font-weight:600;font-size:clamp(20px,3vw,28px);padding:14px 24px 12px;border-radius:8px;
+  background:var(--c,var(--lad));color:#111;border:none;margin-top:12px;
+  box-shadow:inset 0 -7px 0 rgba(0,0,0,.25),inset 0 3px 0 rgba(255,255,255,.4),0 7px 0 rgba(0,0,0,.45);transition:transform .15s}
+.ladrillo::before{content:"";position:absolute;left:10px;right:10px;top:-11px;height:12px;border-radius:4px 4px 0 0;
+  background:radial-gradient(ellipse 10px 8px at 50% 100%,var(--c,var(--lad)) 0 9px,transparent 10px) 0 0/34px 12px repeat-x}
+button.ladrillo:hover{transform:translateY(-4px) rotate(-1.5deg)}
+.ladrillo.mal{background:var(--no)!important;color:#fff}
+.ladrillo.mal::before{display:none}
+
+/* ── inicio ── */
+.inicio{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;min-height:70vh}
+.inicio .bip-slot{width:min(100%,380px);aspect-ratio:1;margin:auto}
+.titulo-gordo{font-family:'Fredoka';font-weight:700;font-size:clamp(46px,8vw,92px);line-height:.95;
+  background:linear-gradient(90deg,#22D3EE,#A855F7 40%,#F43F5E 70%,#FACC15);-webkit-background-clip:text;background-clip:text;color:transparent;
+  background-size:200% 100%;animation:degradar 6s ease-in-out infinite alternate}
+@keyframes degradar{to{background-position:100% 0}}
+.sub{font-family:'Space Mono',monospace;font-size:clamp(16px,2vw,20px);color:var(--cian);margin:14px 0 26px;letter-spacing:.04em}
+.campo{display:block;width:100%;max-width:440px;font-family:'Fredoka';font-size:clamp(24px,3.4vw,32px);padding:14px 22px;border-radius:20px;
+  border:5px solid var(--cian);background:var(--carta);color:var(--tinta);margin:10px 0 18px}
+.lbl{font-family:'Space Mono',monospace;font-size:15px;color:var(--suave);letter-spacing:.06em;text-transform:uppercase}
+
+.btn{font-family:'Fredoka';font-weight:600;font-size:clamp(20px,3.2vw,28px);padding:16px 40px;border-radius:999px;border:5px solid rgba(255,255,255,.85);
+  background:var(--c,#A855F7);color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.4);transition:transform .12s,box-shadow .12s,filter .2s;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.btn.sec{background:var(--carta2)}
+.btn.ok{background:var(--ok)}
+.btn.no{background:var(--no)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.fila-btn{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center;margin:18px 0}
+
+/* ── menú ── */
+.menu-tit{font-family:'Fredoka';font-weight:700;font-size:clamp(32px,5vw,52px);text-align:center}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;margin-top:30px}
+.tarjeta{position:relative;text-align:left;color:var(--tinta);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 32%,var(--carta)) 0%,var(--carta) 70%);
+  border:7px solid var(--c);border-radius:28px;padding:18px 20px 16px;min-height:170px;transition:transform .2s,box-shadow .2s;
+  animation:aparecer .6s cubic-bezier(.2,.9,.3,1.3) backwards}
+.tarjeta::after{content:"";position:absolute;left:24px;top:-15px;width:70px;height:12px;border-radius:5px 5px 0 0;
+  background:radial-gradient(ellipse 11px 8px at 50% 100%,var(--c) 0 10px,transparent 11px) 0 0/35px 12px repeat-x}
+.tarjeta:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 14px 0 color-mix(in srgb,var(--c) 45%,transparent)}
+.tarjeta:hover .tem{animation:menear .6s}
+@keyframes menear{25%{transform:rotate(-14deg) scale(1.1)}75%{transform:rotate(12deg) scale(1.1)}}
+@keyframes aparecer{from{opacity:0;transform:translateY(40px) scale(.8)}}
+.tarjeta .tem{font-size:clamp(46px,7vw,64px);display:inline-block}
+.tarjeta h3{font-family:'Fredoka';font-weight:700;font-size:clamp(22px,2.6vw,28px);margin:4px 0 2px}
+.tarjeta p{font-size:17px;color:var(--suave);font-weight:700}
+.tarjeta .min{position:absolute;top:14px;right:16px;font-family:'Space Mono',monospace;font-size:14px;background:var(--c);color:#111;padding:4px 10px;border-radius:999px}
+.tarjeta .hecho{position:absolute;bottom:12px;right:14px;font-size:28px;display:none}
+.tarjeta.completa .hecho{display:block;animation:bump .6s}
+.tarjeta.profe-card{border-style:dashed}
+
+.act-cab{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.num{font-family:'Space Mono',monospace;font-size:22px;background:var(--c);color:#111;width:54px;height:54px;border-radius:10px;display:grid;place-items:center;flex:none;transform:rotate(-6deg);
+  box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)}
+.orden{font-family:'Fredoka';font-weight:700;font-size:clamp(28px,6vw,48px);line-height:1.05}
+.progreso{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.progreso i{width:22px;height:14px;border-radius:3px;background:rgba(255,255,255,.14);transition:background .3s,transform .3s}
+.progreso i.si{background:var(--lad);transform:scale(1.15)}
+.progreso i.ahora{background:var(--cian);animation:bump 1s infinite}
+.carta{background:var(--carta);border:7px solid var(--c,#fff);border-radius:28px;padding:22px;position:relative}
+.emo-carta{font-size:clamp(56px,13vw,110px);line-height:1.05}
+.emo-grande{font-size:clamp(80px,20vw,150px);line-height:1.05}
+.txt-carta{font-size:clamp(19px,3vw,26px);font-weight:800}
+.altavoz{background:#fff;border:none;border-radius:50%;width:52px;height:52px;font-size:26px;flex:none;box-shadow:0 4px 0 rgba(0,0,0,.35);transition:transform .15s}
+.altavoz:hover{transform:scale(1.12) rotate(-8deg)}
+.sacudir{animation:sacudir .45s}
+@keyframes sacudir{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+.pop{animation:pop .5s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.ficha-vacia{display:grid;place-items:center;text-align:center;min-height:380px;border:6px dashed rgba(255,255,255,.2);border-radius:28px;padding:20px;color:var(--suave);font-size:22px;font-weight:800}
+.ficha-vacia .gran{font-size:90px;animation:flotar 2s infinite}
+.frase-grande{display:flex;align-items:center;gap:12px;margin:10px 0}
+.dato{background:rgba(255,255,255,.07);border-radius:18px;padding:10px 14px;font-weight:700;font-size:18px;margin:8px 0 12px}
+.ayuda{font-family:'Space Mono',monospace;font-size:17px;background:rgba(255,255,255,.08);padding:10px 14px;border-radius:14px;color:var(--cian);display:inline-block;margin-top:6px}
+.fin{text-align:center;padding:30px 10px}
+.fin .emo-grande{animation:bump 1s infinite}
+.fin h3{font-family:'Fredoka';font-size:clamp(30px,5vw,48px)}
+.si-azul{color:var(--si)} .res-nar{color:var(--res)}
+
+/* ── 1 · sistema solar ── */
+.sol-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+.sol-caja{background:radial-gradient(circle at 50% 50%,#1A1446,#0B0F2A 70%);border:7px solid #A855F7;border-radius:30px;padding:6px;position:relative;overflow:hidden}
+#sistema{width:100%;height:auto;display:block}
+.orbita{fill:none;stroke:rgba(255,255,255,.14);stroke-width:2;stroke-dasharray:6 8}
+.planeta{cursor:pointer}
+.planeta .hit{fill:transparent}
+.planeta text{font-family:'Space Mono',monospace;font-size:22px;fill:#fff;paint-order:stroke;stroke:#0B0F2A;stroke-width:6px;font-weight:700;pointer-events:none}
+.planeta:hover .cuerpo,.planeta:focus-visible .cuerpo{filter:brightness(1.35) drop-shadow(0 0 10px #fff)}
+.planeta:focus{outline:none}
+.planeta .marca-v{opacity:0}
+.planeta.visto .marca-v{opacity:1}
+.sol-halo{animation:halo 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes halo{50%{transform:scale(1.12);opacity:.6}}
+.llama{transform-box:fill-box;transform-origin:100% 50%;animation:llama .12s infinite alternate}
+@keyframes llama{to{transform:scaleX(1.45) scaleY(.85)}}
+.planeta-grande svg{width:clamp(140px,22vw,210px);height:clamp(140px,22vw,210px);animation:girarLento 30s linear infinite}
+@keyframes girarLento{to{transform:rotate(360deg)}}
+.pl-cab{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pl-cab h3{font-family:'Fredoka';font-size:clamp(34px,5vw,50px);color:var(--c)}
+.cont-visitas{font-family:'Space Mono',monospace;font-size:16px;color:var(--cian);margin-top:10px;text-align:center}
+
+/* ── 2 · piezas ── */
+.leyenda{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.leyenda .ladrillo{display:block;font-size:clamp(17px,2.3vw,22px);text-align:left}
+.frase-lad{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:flex-end;margin:24px 0}
+.frase-lad .ladrillo{font-size:clamp(22px,3.4vw,32px);padding:18px 26px 14px}
+.hueco{display:inline-block;min-width:4.4em;height:1.2em;vertical-align:middle;border-radius:8px;background:rgba(0,0,0,.35);border:3px dashed rgba(0,0,0,.45);text-align:center}
+.hueco.lleno{background:#fff;border:none;animation:pop .4s;height:auto;padding:0 8px}
+.opciones-lad{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.opciones-lad .ladrillo{--c:#E2E8F0}
+
+/* ── 3 · muro ── */
+.muro{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:flex-end;min-height:110px;margin:10px 0 18px;padding:22px 14px 14px;border-radius:18px;
+  background:linear-gradient(0deg,rgba(255,255,255,.08) 0 10px,transparent 10px);border-bottom:10px solid #475569}
+.ranura{min-width:90px;height:62px;border-radius:8px;border:4px dashed rgba(255,255,255,.25)}
+.caer{animation:caer .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes caer{from{transform:translateY(-240px) rotate(-12deg);opacity:.4}}
+.pila{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.pila .ladrillo.puesta{pointer-events:none}
+
+/* ── 4 · cuenta atrás ── */
+.cohete-grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:stretch}
+.torre{position:relative;background:linear-gradient(180deg,#0B0F2A,#1F2752);border:6px solid #F43F5E;border-radius:26px;min-height:460px;overflow:hidden}
+.torre .fuel{position:absolute;left:16px;bottom:16px;top:16px;width:22px;border-radius:12px;background:rgba(255,255,255,.1);overflow:hidden}
+.torre .fuel i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#F43F5E,#FACC15);transition:height .5s cubic-bezier(.3,1.4,.5,1)}
+.torre .cohete{position:absolute;left:50%;bottom:30px;font-size:80px;transform:translateX(-40%) rotate(-45deg);transition:bottom .6s cubic-bezier(.3,1.4,.5,1)}
+.torre .cohete.despega{animation:despegar 2.2s ease-in forwards}
+@keyframes despegar{0%{transform:translateX(-40%) rotate(-45deg)}15%{transform:translateX(-45%) rotate(-45deg)}20%{transform:translateX(-35%) rotate(-45deg)}100%{bottom:130%;transform:translateX(-40%) rotate(-45deg) scale(.6)}}
+.torre .suelo{position:absolute;bottom:0;left:0;right:0;height:26px;background:#475569}
+.torre .cifra{position:absolute;top:14px;right:16px;font-family:'Space Mono';font-size:34px;color:#FACC15}
+.barra-t{height:18px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0 16px;border:3px solid #fff}
+.barra-t i{display:block;height:100%;background:linear-gradient(90deg,#22D3EE,#A855F7);width:100%}
+.dos-btn{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dos-btn .ladrillo{font-size:clamp(24px,4vw,36px);padding:20px 10px 16px;text-align:center}
+.dos-btn .ladrillo.bien{background:var(--ok)!important;color:#fff}
+
+/* ── 5 · radar ── */
+.radar-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px;align-items:center}
+.radar-caja{max-width:470px;margin:auto;width:100%}
+#radar{width:100%;height:auto;display:block;filter:drop-shadow(0 0 20px rgba(34,197,94,.35))}
+.blip text{font-size:34px}
+.blip.usado{opacity:.25}
+.blip.usado.elegido{opacity:1}
+.blip.elegido circle{animation:latir .8s infinite}
+@keyframes latir{50%{r:36}}
+.pregunta{font-family:'Fredoka';font-weight:600;font-size:clamp(26px,4.2vw,40px);line-height:1.15;margin:10px 0}
+
+/* ── 6 · misión ── */
+.escena{text-align:center;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--c) 30%,#141A3A),#0B0F2A);border:7px solid var(--c);border-radius:30px;padding:24px;position:relative;overflow:hidden}
+.escena .emo-grande{display:inline-block;animation:flotar 3s ease-in-out infinite}
+.escena .narr{font-size:clamp(20px,2.8vw,26px);font-weight:800;max-width:760px;margin:10px auto}
+.elecciones{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.eleccion{font-family:'Fredoka';font-weight:600;font-size:clamp(19px,2.6vw,25px);color:var(--tinta);background:var(--carta2);border:6px solid var(--c);border-radius:24px;padding:16px;display:flex;gap:12px;align-items:center;text-align:left;transition:transform .15s}
+.eleccion:hover{transform:translateY(-4px)}
+.eleccion .e{font-size:48px}
+.alerta{display:inline-block;font-family:'Space Mono';color:#fff;background:#F43F5E;padding:6px 14px;border-radius:999px;animation:alerta 1s steps(2) infinite}
+@keyframes alerta{50%{opacity:.4}}
+
+/* ── 7 · mazo ── */
+.duelo{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.jug{font-family:'Fredoka';font-weight:700;font-size:clamp(20px,3vw,28px);padding:10px 26px;border-radius:24px;border:5px solid rgba(255,255,255,.2);background:var(--carta);transition:all .3s}
+.jug.turno{border-color:var(--amarilloB);background:#3a2e00;transform:scale(1.08);box-shadow:0 0 30px rgba(224,168,0,.5)}
+.jug b{font-size:1.3em;margin-left:10px}
+.mesa{display:grid;grid-template-columns:180px minmax(0,1fr);gap:26px;align-items:center}
+.mazo{position:relative;height:240px}
+.mazo .c{position:absolute;inset:0;border-radius:22px;border:6px solid #fff;background:repeating-linear-gradient(45deg,#6366F1 0 14px,#4F46E5 14px 28px);display:grid;place-items:center;font-size:60px;box-shadow:0 8px 0 rgba(0,0,0,.4)}
+.mazo .c:nth-child(1){transform:translate(8px,8px) rotate(4deg)}
+.mazo .c:nth-child(2){transform:translate(4px,4px) rotate(2deg)}
+.mazo.baraja .c{animation:barajar .5s}
+@keyframes barajar{50%{transform:translateX(40px) rotate(20deg)}}
+.cartaSi{perspective:1200px;min-height:280px}
+.cartaSi .in{position:relative;min-height:280px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.cartaSi .in.vuelta{transform:rotateY(180deg)}
+.cartaSi .cara{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;border:7px solid #6366F1;background:var(--carta);display:grid;place-items:center;text-align:center;padding:16px}
+.cartaSi .frente{transform:rotateY(180deg)}
+.anillo{width:90px;height:90px}
+.anillo circle{fill:none;stroke-width:10}
+.anillo .fondo{stroke:rgba(255,255,255,.15)}
+.anillo .arco{stroke:#FACC15;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1s linear}
+.reloj-txt{font-family:'Space Mono';font-size:26px}
+
+/* ── 8 · taller ── */
+.taller-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start}
+.paso{margin-bottom:14px}
+.paso h4{font-family:'Space Mono';font-size:15px;color:var(--cian);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.elige{display:flex;gap:10px;flex-wrap:wrap}
+.elige .ladrillo{font-size:17px;padding:8px 14px 6px;margin-top:12px;--c:#CBD5E1}
+.elige .ladrillo::before{top:-9px;height:10px;background-size:26px 10px}
+.elige .ladrillo.sel{--c:var(--sc,#FACC15);transform:translateY(-4px) scale(1.06)}
+.hangar{position:sticky;top:90px;background:radial-gradient(circle at 50% 40%,#1F2752,#0B0F2A);border:7px solid #FACC15;border-radius:30px;padding:10px;overflow:hidden}
+#nave{width:100%;height:auto;display:block}
+.encaja{animation:encaja .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes encaja{from{transform:translateY(-120px);opacity:0}}
+.nave-g{transition:transform 1.4s cubic-bezier(.6,-0.3,.7,1)}
+.nave-g.lanzada{transform:translateX(900px)}
+.nave-g.vuelve{transition:none;transform:translateX(-700px)}
+.warp line{stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:0}
+.warp.on line{animation:warp .5s linear infinite}
+@keyframes warp{0%{opacity:0;transform:translateX(200px)}30%{opacity:.8}100%{opacity:0;transform:translateX(-400px)}}
+.ficha-nave{background:#F8FAFC;color:#141a3a;border-radius:18px;padding:16px 20px;margin-top:14px;font-family:'Fredoka';font-size:clamp(17px,2.3vw,22px);line-height:1.5;border:5px solid #22D3EE}
+.ficha-nave div{animation:entrar .4s}
+.nave-nombre{font-family:'Fredoka';font-size:22px;padding:10px 16px;border-radius:14px;border:4px solid #22D3EE;background:var(--carta);color:var(--tinta);width:100%;margin-top:6px}
+
+/* ── certificado ── */
+.cert{background:#F8FAFF;color:#141a3a;border-radius:24px;padding:12px;max-width:900px;margin:auto;box-shadow:0 18px 0 rgba(0,0,0,.4)}
+.cert-in{border:6px double #6366F1;outline:4px solid #FACC15;outline-offset:6px;border-radius:18px;padding:26px 24px;text-align:center;
+  background:radial-gradient(circle at 10% 10%,#E0E7FF,transparent 40%),radial-gradient(circle at 90% 90%,#CFFAFE,transparent 40%)}
+.cert .lbl{color:#6b6fa0}
+.cert h2{font-family:'Fredoka';font-size:clamp(28px,4vw,40px);color:#6366F1}
+.cert .nombre{font-family:'Fredoka';font-weight:700;font-size:clamp(44px,8vw,80px);color:#F43F5E;line-height:1;margin:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 16px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#141a3a;border:4px solid var(--c,#999);border-radius:999px;padding:6px 14px;font-weight:800;font-size:18px}
+.chip svg{width:28px;height:28px}
+.cert h4{font-family:'Space Mono';font-size:14px;color:#6b6fa0;letter-spacing:.08em;text-transform:uppercase;margin-top:10px}
+.deber{background:#FFF3C4;border:4px dashed #E0A800;border-radius:18px;padding:14px 18px;text-align:left;font-weight:700;font-size:18px;margin-top:14px}
+.cert .bip-slot{width:110px;height:110px;margin:0 auto}
+
+.plan{background:var(--carta);border:7px solid var(--amarilloB);border-radius:28px;padding:22px}
+.plan table{width:100%;border-collapse:collapse;font-size:17px;margin-top:12px}
+.plan td,.plan th{padding:10px;border-bottom:2px solid rgba(255,255,255,.1);text-align:left;vertical-align:top}
+.plan th{font-family:'Space Mono';font-size:14px;color:var(--cian);text-transform:uppercase}
+.modal{position:fixed;inset:0;background:rgba(6,9,24,.8);display:none;place-items:center;z-index:80;padding:16px}
+.modal.ver{display:grid;animation:entrar .3s}
+.modal .carta{max-width:620px;width:100%;text-align:center}
+
+@media (max-width:820px){
+  .inicio,.sol-grid,.radar-grid,.taller-grid,.cohete-grid,.mesa{grid-template-columns:1fr}
+  .leyenda,.elecciones{grid-template-columns:1fr}
+  .torre{min-height:220px}
+  .torre .cohete{font-size:60px}
+  .hangar{position:static}
+  .mazo{height:140px;max-width:180px;margin:auto;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{
+  body{background:#fff!important}
+  header,#cielo,#confeti,.no-print,.pantalla:not(#cert){display:none!important}
+  #cert{display:block!important}
+  .cert{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<!-- degradados compartidos por todos los planetas -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <radialGradient id="g-mercurio" cx=".35" cy=".35"><stop offset="0" stop-color="#E7E5E4"/><stop offset="1" stop-color="#78716C"/></radialGradient>
+ <radialGradient id="g-venus" cx=".35" cy=".35"><stop offset="0" stop-color="#FEF3C7"/><stop offset="1" stop-color="#D97706"/></radialGradient>
+ <radialGradient id="g-tierra" cx=".35" cy=".35"><stop offset="0" stop-color="#7DD3FC"/><stop offset="1" stop-color="#1D4ED8"/></radialGradient>
+ <radialGradient id="g-luna" cx=".35" cy=".35"><stop offset="0" stop-color="#F8FAFC"/><stop offset="1" stop-color="#94A3B8"/></radialGradient>
+ <radialGradient id="g-marte" cx=".35" cy=".35"><stop offset="0" stop-color="#FDBA74"/><stop offset="1" stop-color="#B91C1C"/></radialGradient>
+ <linearGradient id="g-jupiter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset=".2" stop-color="#D97706"/><stop offset=".35" stop-color="#FEF3C7"/><stop offset=".5" stop-color="#B45309"/><stop offset=".62" stop-color="#FDE68A"/><stop offset=".8" stop-color="#C2410C"/><stop offset="1" stop-color="#FEF3C7"/></linearGradient>
+ <linearGradient id="g-saturno" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FEF9C3"/><stop offset=".3" stop-color="#EAB308"/><stop offset=".5" stop-color="#FEF3C7"/><stop offset=".72" stop-color="#CA8A04"/><stop offset="1" stop-color="#FEF9C3"/></linearGradient>
+ <radialGradient id="g-urano" cx=".35" cy=".35"><stop offset="0" stop-color="#CCFBF1"/><stop offset="1" stop-color="#0D9488"/></radialGradient>
+ <radialGradient id="g-neptuno" cx=".35" cy=".35"><stop offset="0" stop-color="#93C5FD"/><stop offset="1" stop-color="#1E3A8A"/></radialGradient>
+ <radialGradient id="sombra" cx=".32" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+ <radialGradient id="g-sol"><stop offset="0" stop-color="#FFFBEB"/><stop offset=".45" stop-color="#FDE047"/><stop offset=".8" stop-color="#FB923C"/><stop offset="1" stop-color="#EA580C"/></radialGradient>
+ <radialGradient id="g-halo"><stop offset=".5" stop-color="#FDBA74" stop-opacity=".6"/><stop offset="1" stop-color="#FB923C" stop-opacity="0"/></radialGradient>
+ <linearGradient id="g-radar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22C55E" stop-opacity="0"/><stop offset="1" stop-color="#22C55E" stop-opacity=".55"/></linearGradient>
+</defs></svg>
+
+<div id="cielo"></div>
+<canvas id="confeti"></canvas>
+
+<header>
+  <div class="marca"><div class="bip-slot"></div>La Nave de Bip</div>
+  <div class="herr">
+    <div id="contador" aria-live="polite">⭐ 0</div>
+    <button class="hbtn" onclick="ir('menu')">🏠 Menú</button>
+    <button class="hbtn on" id="bVoz" onclick="alternarVoz()">🔊 Voz</button>
+    <button class="hbtn" id="bEn" onclick="alternar('apoyo','bEn')">🇬🇧 English</button>
+    <button class="hbtn" id="bProfe" onclick="alternar('profe','bProfe')">👩‍🏫 Modo profe</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ═════════ INICIO ═════════ -->
+<section id="inicio" class="pantalla activa">
+  <div class="inicio">
+    <div>
+      <div class="titulo-gordo">La Nave<br>de Bip</div>
+      <div class="sub">🚀 SI TUVIERA UNA NAVE… IRÍA… 🚀</div>
+      <div class="burbuja" style="margin-bottom:20px">¡Bip, bip! Soy Bip, un robot hecho de ladrillos. Si tuviera una piloto, construiríamos una nave y viajaríamos por todo el sistema solar… ¿Serías tú mi piloto?
+        <div class="en">Beep beep! I'm Bip, a robot made of bricks. If I had a pilot, we would build a ship and travel all over the solar system… Would you be my pilot?</div></div>
+      <label class="lbl" for="nombre">Nombre de la piloto</label>
+      <input id="nombre" class="campo" autocomplete="off" placeholder="Tu nombre" maxlength="24">
+      <button class="btn" style="--c:#A855F7" onclick="empezar()">¡Encender motores! 🚀</button>
+      <div class="nota"><span class="t">Modo profe · antes de empezar</span>
+        Escribe su nombre (o que lo escriba ella). Di: <q>Hoy no vamos a hablar de lo que hacemos. Vamos a hablar de lo que <b>haríamos si pudiéramos</b>. ¿Estás lista para despegar?</q>
+        Es B1 avanzado: casi todo lo puede entender sin inglés. Usa <b>🇬🇧 English</b> solo si se bloquea con una palabra. El orden recomendado está en <b>Plan de clase</b>, pero las actividades se pueden jugar sueltas.
+      </div>
+    </div>
+    <div class="bip-slot"></div>
+  </div>
+</section>
+
+<section id="menu" class="pantalla">
+  <h2 class="menu-tit" id="menuTit">¿Qué misión hacemos?</h2>
+  <div class="rejilla" id="rejilla"></div>
+</section>
+
+<!-- ═════════ 1 · SISTEMA SOLAR ═════════ -->
+<section id="a1" class="pantalla" style="--c:#A855F7">
+  <div class="act-cab"><span class="num">1</span><h2 class="orden">Toca un planeta</h2></div>
+  <div class="bip-fila"><div class="bip-slot"></div><div class="burbuja" id="b1"></div></div>
+  <div class="nota"><span class="t">Modo profe · 1 · El sistema solar · 9 min</span>
+    Di: <q>Toca un planeta y vamos volando. Bip te cuenta qué pasaría si vivieras allí.</q> Deja que elija ella.
+    En cada planeta, lee con ella la frase de Bip y señala las dos partes: <q>La parte azul dice <b>si viviera</b>; la naranja dice qué <b>pasaría</b>.</q> Después pregúntale la pregunta de la ficha y pulsa <b>Lo dijo ✓</b> solo si contesta con una frase completa («Si viviera en Marte, <b>haría</b>…»).
+    Repregunta siempre una vez: <q>¿Y qué más?</q>, <q>¿Con quién?</q>
+    <b>Criterio:</b> si a los 9 minutos lleva menos de 5 planetas, pasa a la actividad 2 y vuelve aquí al final. Si dice «si tendría», no la corrijas con teoría: repite tú la frase bien («Ah, si <b>tuviera</b>…») y sigue.
+  </div>
+  <div class="sol-grid">
+    <div>
+      <div class="sol-caja"><svg id="sistema" viewBox="0 0 1000 1000" role="img" aria-label="Sistema solar"></svg></div>
+      <div class="fila-btn" style="margin:10px 0"><button class="hbtn" id="bPausa" onclick="pausarPlanetas()">⏸ Parar planetas</button></div>
+      <div class="cont-visitas" id="visitas">PLANETAS VISITADOS: 0 / 9</div>
+    </div>
+    <div id="ficha"></div>
+  </div>
+</section>
+
+<!-- ═════════ 2 · PIEZAS ═════════ -->
+<section id="a2" class="pantalla" style="--c:#38BDF8">
+  <div class="act-cab"><span class="num">2</span><h2 class="orden">¿Qué pieza falta?</h2></div>
+  <div class="bip-fila"><div class="bip-slot"></div><div class="burbuja" id="b2"></div></div>
+  <div class="nota"><span class="t">Modo profe · 2 · Las piezas de Bip · 6 min</span>
+    Antes de la primera frase, señala los dos ladrillos y di: <q>Toda frase de sueño tiene dos piezas. La azul empieza con <b>si</b> y lleva <b>-ra</b>: tuviera, fuera, pudiera. La naranja dice qué pasaría y lleva <b>-ía</b>: iría, haría, tendría. ¡Nunca «si tendría»!</q>
+    El hueco está en el ladrillo azul o en el naranja: esa es la pista. Después de cada acierto, que lea la frase entera en voz alta.
+    <b>Criterio:</b> si falla 3 seguidas, para y pregunta solo <q>¿Azul o naranja?</q> antes de elegir. Si acierta las 6 primeras sin dudar, pulsa «Siguiente actividad».
+  </div>
+  <div class="leyenda">
+    <div class="ladrillo" style="--c:var(--si)">🟦 SI + tuviera · fuera · pudiera · viviera<div class="en">IF + had · were · could · lived</div></div>
+    <div class="ladrillo" style="--c:var(--res)">🟧 iría · haría · tendría · podría<div class="en">would go · would do · would have · could</div></div>
+  </div>
+  <div class="progreso" id="p2"></div>
+  <div id="z2"></div>
+</section>
+
+<!-- ═════════ 3 · MURO ═════════ -->
+<section id="a3" class="pantalla" style="--c:#FACC15">
+  <div class="act-cab"><span class="num">3</span><h2 class="orden">Construye la frase</h2></div>
+  <div class="bip-fila"><div class="bip-slot"></div><div class="burbuja" id="b3"></div></div>
+  <div class="nota"><span class="t">Modo profe · 3 · El muro de frases · 6 min</span>
+    Hay un ladrillo trampa en cada frase (tengo, soy, podría…). Di: <q>Construye la frase en orden. Cuidado: hay un ladrillo que no encaja.</q>
+    Cuando la termine, que la lea y luego la cambie a su gusto: <q>Si tuviera una nave, viajaría a… ¿adónde irías tú?</q> Esa segunda frase es la importante.
+    <b>Criterio:</b> si coge la trampa dos veces en la misma frase, di tú la frase entera y que la repita. Si hace las 3 primeras sin trampa, salta a la 4.
+  </div>
+  <div class="progreso" id="p3"></div>
+  <div id="z3"></div>
+</section>
+
+<!-- ═════════ 4 · CUENTA ATRÁS ═════════ -->
+<section id="a4" class="pantalla" style="--c:#F43F5E">
+  <div class="act-cab"><span class="num">4</span><h2 class="orden">¡Rápido! ¿Cuál va?</h2></div>
+  <div class="bip-fila"><div class="bip-slot"></div><div class="burbuja" id="b4"></div></div>
+  <div class="nota"><span class="t">Modo profe · 4 · Cuenta atrás · 6 min</span>
+    Di: <q>Cada acierto es combustible. Con 10, ¡el cohete despega! Si fallas o se acaba el tiempo, pierdes uno.</q> El tiempo baja con cada acierto.
+    No pares a explicar durante la carrera: al terminar, elige una frase que falló y pídele que la diga entera.
+    <b>Criterio:</b> si en 15 intentos no llega a 10, vuelve a la actividad 2 dos minutos. Si despega a la primera, pulsa «Otra vez» una sola vez para batir su récord y sigue a la 5.
+  </div>
+  <div class="cohete-grid">
+    <div class="torre" id="torre"><div class="fuel"><i id="fuel"></i></div><div class="cifra" id="cifra">10</div><div class="cohete" id="cohete">🚀</div><div class="suelo"></div></div>
+    <div id="z4"></div>
+  </div>
+</section>
+
+<!-- ═════════ 5 · RADAR ═════════ -->
+<section id="a5" class="pantalla" style="--c:#22C55E">
+  <div class="act-cab"><span class="num">5</span><h2 class="orden">Escanea y responde</h2></div>
+  <div class="bip-fila"><div class="bip-slot"></div><div class="burbuja" id="b5"></div></div>
+  <div class="nota"><span class="t">Modo profe · 5 · El radar de preguntas · 11 min · LA MÁS IMPORTANTE</span>
+    Di: <q>El radar encuentra una pregunta. Contesta con una frase entera. Si das detalles, ganas dos estrellas.</q>
+    <b>Lo dijo ✓</b> = frase completa con la estructura. <b>¡Con detalles! ✓✓</b> = añade «porque», «además» o una segunda hipótesis. Si dice «si tendría», di <q>¿Si tendría o si tuviera?</q> y espera.
+    Haz SIEMPRE una o dos repreguntas antes de escanear otra vez: <q>¿Y por qué?</q>, <q>¿Y si no pudieras?</q>, <q>¿Qué pasaría después?</q>. Esto es la conversación: no corras.
+    Cuando salga 📡 <b>¡Pregúntale al profe!</b>, contesta con una frase larga y equivócate una vez a propósito («si tendría una nave…») para que te corrija.
+    <b>Criterio:</b> si falta tiempo, recorta la 6 o la 7, nunca esta.
+  </div>
+  <div class="radar-grid">
+    <div>
+      <div class="radar-caja"><svg id="radar" viewBox="-220 -220 440 440"></svg></div>
+      <div class="fila-btn"><button class="btn" style="--c:#16A34A" id="bEscanear" onclick="escanear()">📡 ¡Escanear!</button></div>
+    </div>
+    <div id="z5"></div>
+  </div>
+</section>
+
+<!-- ═════════ 6 · MISIÓN ═════════ -->
+<section id="a6" class="pantalla" style="--c:#FB923C">
+  <div class="act-cab"><span class="num">6</span><h2 class="orden">¿Qué harías tú?</h2></div>
+  <div class="bip-fila"><div class="bip-slot"></div><div class="burbuja" id="b6"></div></div>
+  <div class="nota"><span class="t">Modo profe · 6 · Misión SOS · 7 min</span>
+    Lee la escena con ella (o que la lea ella en voz alta). Antes de tocar un botón, tiene que decir qué haría y por qué: <q>Yo <b>iría</b> a ayudar porque…</q> Solo entonces toca la opción.
+    Puede inventar una tercera opción: si lo hace, pulsa la que más se parezca y celébralo.
+    <b>Criterio:</b> si responde con una sola palabra, pregunta <q>¿Qué harías exactamente?</q>. Al final lee con ella el resumen y pregúntale <q>¿Qué harías diferente la próxima vez?</q>
+  </div>
+  <div id="z6"></div>
+</section>
+
+<!-- ═════════ 7 · MAZO ═════════ -->
+<section id="a7" class="pantalla" style="--c:#6366F1">
+  <div class="act-cab"><span class="num">7</span><h2 class="orden">Termina la frase</h2></div>
+  <div class="bip-fila"><div class="bip-slot"></div><div class="burbuja" id="b7"></div></div>
+  <div class="nota"><span class="t">Modo profe · 7 · Duelo de cartas contra el profe · 8 min</span>
+    Di: <q>Duelo. Robas una carta «Si…» y tienes 20 segundos para terminar la frase. Si está bien, punto. Gana quien llegue a 5.</q>
+    En tu turno, <b>ella es la jueza</b>: ella pulsa ✓ o ✗. Equivócate una vez a propósito («Si fuera un robot, <b>como</b> tornillos») y pregúntale <q>¿Vale?</q>
+    <b>Criterio:</b> para darle el punto, la frase tiene que llevar el condicional (-ía) y tener sentido. Si va perdiendo por 3, falla tú alguna. Si pasa de 8 minutos, deja la partida y ve a la 8.
+  </div>
+  <div class="duelo"><div class="jug" id="jA">🧑‍🚀 <span id="nomA">Tú</span><b id="ptA">0</b></div><div class="jug" id="jP">👩‍🏫 Profe<b id="ptP">0</b></div></div>
+  <div class="mesa">
+    <div class="mazo" id="mazo"><div class="c">🃏</div><div class="c">🃏</div><div class="c">🚀</div></div>
+    <div id="z7"></div>
+  </div>
+</section>
+
+<!-- ═════════ 8 · TALLER ═════════ -->
+<section id="a8" class="pantalla" style="--c:#22D3EE">
+  <div class="act-cab"><span class="num">8</span><h2 class="orden">Construye tu nave</h2></div>
+  <div class="bip-fila"><div class="bip-slot"></div><div class="burbuja" id="b8"></div></div>
+  <div class="nota"><span class="t">Modo profe · 8 · El taller de naves · 7 min</span>
+    Mientras elige las piezas, pregúntale por cada una: <q>¿Para qué usarías esas alas?</q> Cuando la nave esté completa, pídele: <q>Preséntame tu nave, como si fuera un anuncio de la tele.</q>
+    Pulsa <b>Lo dijo ✓</b> cuando lea la ficha entera sin ayuda. Luego pídele DOS frases que no estén en la ficha: <q>¿Qué pasaría si se rompiera el motor?</q>, <q>¿A quién llevarías?</q>
+    <b>Criterio:</b> si duda en más de 3 palabras al leer, léela tú primero y que te repita. Si la presenta de corrido, pulsa ¡Despegar! y ve al certificado.
+  </div>
+  <div class="taller-grid">
+    <div id="pasos8"></div>
+    <div class="hangar">
+      <svg id="nave" viewBox="0 0 500 300" aria-label="Tu nave"></svg>
+      <div class="ficha-nave" id="fichaNave"></div>
+      <div class="fila-btn" id="botones8"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ CERTIFICADO ═════════ -->
+<section id="cert" class="pantalla">
+  <div class="nota no-print"><span class="t">Modo profe · Certificado · 2 min</span>
+    Lee con ella el certificado y el deber. Di: <q>La próxima clase me enseñas la foto de tu nave de ladrillos y me la presentas.</q> Pulsa 🖨️ Imprimir o haz captura de pantalla para la familia.
+  </div>
+  <div class="cert">
+    <div class="cert-in">
+      <div class="bip-slot"></div>
+      <div class="lbl">Licencia oficial</div>
+      <h2>Piloto del Sistema Solar</h2>
+      <div class="nombre" id="cNombre">¡Piloto!</div>
+      <div style="font-weight:800;font-size:19px" id="cNave">sabe imaginar y contar qué haría si tuviera una nave.</div>
+      <div style="font-family:'Fredoka';font-size:26px;margin-top:8px" id="cEstrellas">⭐ 0 estrellas</div>
+      <h4>Planetas visitados</h4>
+      <div class="chips" id="cPlanetas"></div>
+      <h4>Las dos piezas</h4>
+      <div class="chips" id="cGram"></div>
+      <h4>Repaso</h4>
+      <div class="chips" id="cRepaso"></div>
+      <div class="deber"><b>📝 Deber:</b> Construye tu nave con tus ladrillos de verdad y hazle una foto. Escribe 6 frases: ¿cómo se llama?, ¿adónde irías?, ¿a quién llevarías?, ¿qué harías si se rompiera el motor? Usa <b>si tuviera / fuera / pudiera</b> tres veces. La próxima clase me la presentas.
+        <div class="en">Homework: Build your ship with real bricks and take a photo. Write 6 sentences using "si tuviera / fuera / pudiera" three times. Next class you'll present it.</div></div>
+      <div class="lbl" style="margin-top:14px" id="cFecha"></div>
+    </div>
+  </div>
+  <div class="fila-btn no-print"><button class="btn" style="--c:#6366F1" onclick="window.print()">🖨️ Imprimir</button></div>
+</section>
+
+<!-- ═════════ PLAN ═════════ -->
+<section id="plan" class="pantalla">
+  <div class="plan">
+    <div class="act-cab"><span class="num" style="--c:var(--amarilloB)">📋</span><h2 class="orden">Plan de clase</h2></div>
+    <p style="font-size:18px;margin:14px 0"><b>Objetivo (can-do):</b> imagina y cuenta qué haría en el espacio encadenando <b>si + tuviera / fuera / pudiera…</b> con el condicional, sin decir «si tendría», y aguanta repreguntas sobre sus hipótesis.</p>
+    <p style="font-size:17px;color:var(--suave)"><b>Alumna:</b> 9 años, B1 avanzado. Le encantan el espacio, las naves y construir con ladrillos. <b>Un solo punto nuevo:</b> el imperfecto de subjuntivo detrás de «si» (tuviera, fuera, pudiera, viviera, hubiera…). <b>Repaso:</b> el condicional (iría, haría, tendría). Código de color fijo en toda la clase: 🟦 azul = parte «si», 🟧 naranja = lo que pasaría.</p>
+    <table>
+      <tr><th>Min</th><th>Actividad</th><th>Para qué</th></tr>
+      <tr><td>0-2</td><td>Inicio · nombre</td><td>Presentar a Bip y la idea: hoy hablamos de lo que haríamos</td></tr>
+      <tr><td>2-11</td><td>1 · El sistema solar</td><td>Input real: 9 hipótesis con datos de verdad. Primeras respuestas completas</td></tr>
+      <tr><td>11-17</td><td>2 · Las piezas de Bip</td><td>La regla de los dos ladrillos: -ra detrás de «si», -ía en el resultado</td></tr>
+      <tr><td>17-23</td><td>3 · El muro de frases</td><td>Orden de la frase y ladrillo trampa (si tengo / si podría)</td></tr>
+      <tr><td>23-29</td><td>4 · Cuenta atrás</td><td>Automatizar la forma con presión de tiempo</td></tr>
+      <tr><td>29-40</td><td>5 · El radar de preguntas</td><td><b>Conversación libre</b> con repreguntas. No se recorta.</td></tr>
+      <tr><td>40-47</td><td>6 · Misión SOS</td><td>Decidir y justificar en condicional dentro de una historia</td></tr>
+      <tr><td>47-54</td><td>7 · Duelo de cartas</td><td>Producción rápida y creativa; ella corrige al profe</td></tr>
+      <tr><td>54-60</td><td>8 · Taller de naves + certificado</td><td>Producción final: presentar su nave con 4-5 hipótesis seguidas</td></tr>
+    </table>
+    <p style="font-size:17px;margin-top:14px"><b>Si sobra tiempo:</b> otra ronda del radar. <b>Si falta:</b> recorta la 6 o la 7. <b>Gancho para la próxima clase:</b> <q>Bip ha recibido un mensaje de otra galaxia… ¿Qué harías si un alien viniera a tu casa?</q> (buen pie para practicar el pasado: «¿Qué pasó cuando…?»).</p>
+    <p style="font-size:15px;color:var(--suave);margin-top:10px">Nota: el universo de la clase es original (Bip, naves y ladrillos genéricos). Si ella habla de sus películas o juguetes favoritos, ¡perfecto! Úsalos en las repreguntas del radar.</p>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="carta" id="modalIn" style="--c:#FACC15"></div></div>
+</main>
+
+<script>
+/* ═══════════════ DATOS ═══════════════ */
+const PLANETAS = [
+ {id:'mercurio',n:'Mercurio',c:'#A3E635',r:9,orb:80,vel:.30,a:.6,
+  si:'Si viviera en Mercurio,',res:'cumpliría años cada tres meses.',en:'If I lived on Mercury, I would have a birthday every three months.',
+  dato:'Un año en Mercurio dura solo 88 días. Es el planeta más pequeño y el más cercano al Sol.',datoEn:'A year on Mercury lasts only 88 days.',
+  q:'¿Qué harías tú si cumplieras años cada tres meses?',qEn:'What would you do if you had a birthday every three months?',ay:'Si cumpliera años cada tres meses, yo…'},
+ {id:'venus',n:'Venus',c:'#FACC15',r:13,orb:120,vel:.22,a:2.4,
+  si:'Si estuviera en Venus,',res:'vería salir el Sol por el oeste.',en:'If I were on Venus, I would see the Sun rise in the west.',
+  dato:'Venus gira al revés que la Tierra. Y es el planeta más caliente, ¡aunque no es el más cercano al Sol!',datoEn:'Venus spins backwards and it is the hottest planet.',
+  q:'Si todo en tu casa fuera al revés, ¿qué pasaría?',qEn:'If everything in your house were backwards, what would happen?',ay:'Si todo fuera al revés, yo…'},
+ {id:'tierra',n:'Tierra',c:'#22D3EE',r:14,orb:170,vel:.17,a:4.2,
+  si:'Si viviera en la Estación Espacial,',res:'vería 16 amaneceres cada día.',en:'If I lived on the Space Station, I would see 16 sunrises every day.',
+  dato:'La Estación Espacial da una vuelta a la Tierra cada hora y media.',datoEn:'The Space Station goes around the Earth every hour and a half.',
+  q:'¿Qué echarías de menos si vivieras en la Estación Espacial?',qEn:'What would you miss if you lived on the Space Station?',ay:'Si viviera allí, echaría de menos…'},
+ {id:'luna',n:'Luna',c:'#C4B5FD',r:6,orb:32,vel:.9,a:0,
+  si:'Si saltara en la Luna,',res:'saltaría seis veces más alto.',en:'If I jumped on the Moon, I would jump six times higher.',
+  dato:'En la Luna no hay viento: las huellas de los astronautas siguen allí.',datoEn:'There is no wind on the Moon: the astronauts\' footprints are still there.',
+  q:'Si pudieras dejar una huella en la Luna, ¿qué dibujarías?',qEn:'If you could leave a footprint on the Moon, what would you draw?',ay:'Si pudiera, dibujaría…'},
+ {id:'marte',n:'Marte',c:'#F43F5E',r:11,orb:225,vel:.13,a:1.2,
+  si:'Si viviera en Marte,',res:'vería atardeceres azules.',en:'If I lived on Mars, I would see blue sunsets.',
+  dato:'Marte es rojo, pero allí los atardeceres son azules. Y tiene dos lunas pequeñas.',datoEn:'Mars is red, but its sunsets are blue. It has two small moons.',
+  q:'¿Qué construirías primero si vivieras en Marte?',qEn:'What would you build first if you lived on Mars?',ay:'Si viviera en Marte, construiría…'},
+ {id:'jupiter',n:'Júpiter',c:'#FB923C',r:30,orb:295,vel:.08,a:3.3,
+  si:'Si fuera a Júpiter,',res:'no podría aterrizar: ¡es de gas!',en:'If I went to Jupiter, I couldn\'t land: it\'s made of gas!',
+  dato:'Júpiter es tan grande que dentro cabrían más de mil Tierras.',datoEn:'Jupiter is so big that more than a thousand Earths would fit inside.',
+  q:'Si no pudieras aterrizar, ¿qué harías con tu nave?',qEn:'If you couldn\'t land, what would you do with your ship?',ay:'Si no pudiera aterrizar, yo…'},
+ {id:'saturno',n:'Saturno',c:'#E879F9',r:24,orb:365,vel:.06,a:5.4,
+  si:'Si tuviera una bañera gigante,',res:'Saturno flotaría en el agua.',en:'If I had a giant bathtub, Saturn would float in the water.',
+  dato:'Saturno es tan ligero que flotaría. Sus anillos son de hielo y roca.',datoEn:'Saturn is so light it would float. Its rings are made of ice and rock.',
+  q:'Si pudieras llevarte un trozo de los anillos, ¿qué harías con él?',qEn:'If you could take a piece of the rings, what would you do with it?',ay:'Si pudiera, haría…'},
+ {id:'urano',n:'Urano',c:'#2DD4BF',r:17,orb:420,vel:.045,a:2.0,
+  si:'Si viviera en Urano,',res:'el verano duraría 21 años.',en:'If I lived on Uranus, summer would last 21 years.',
+  dato:'Urano gira tumbado, como una pelota que rueda. Por eso sus estaciones son larguísimas.',datoEn:'Uranus spins on its side, like a rolling ball.',
+  q:'Si el verano durara 21 años, ¿qué harías todos esos años?',qEn:'If summer lasted 21 years, what would you do all those years?',ay:'Si el verano durara 21 años, yo…'},
+ {id:'neptuno',n:'Neptuno',c:'#6366F1',r:17,orb:470,vel:.035,a:4.9,
+  si:'Si estuviera en Neptuno,',res:'el viento me llevaría volando.',en:'If I were on Neptune, the wind would blow me away.',
+  dato:'En Neptuno hay los vientos más fuertes del sistema solar: ¡más de 2000 km por hora!',datoEn:'Neptune has the strongest winds in the solar system.',
+  q:'Si el viento te llevara volando, ¿adónde te gustaría llegar?',qEn:'If the wind blew you away, where would you like to land?',ay:'Si el viento me llevara, llegaría a…'},
+];
+const PL = Object.fromEntries(PLANETAS.map(p=>[p.id,p]));
+
+const PIEZAS = [
+ {si:'Si ___ una nave,',res:'iría a Marte.',hueco:'si',ok:'tuviera',ops:['tuviera','tengo','tendría'],e:'🚀'},
+ {si:'Si tuviera un robot,',res:'___ mis deberes.',hueco:'res',ok:'haría',ops:['haría','hago','hiciera'],e:'🤖'},
+ {si:'Si ___ astronauta,',res:'flotaría todo el día.',hueco:'si',ok:'fuera',ops:['fuera','soy','sería'],e:'🧑‍🚀'},
+ {si:'Si pudiera volar,',res:'___ a la Luna.',hueco:'res',ok:'iría',ops:['iría','voy','fuera'],e:'🌙'},
+ {si:'Si ___ en Saturno,',res:'vería anillos enormes.',hueco:'si',ok:'viviera',ops:['viviera','vivo','viviría'],e:'🪐'},
+ {si:'Si encontrara un alien,',res:'le ___ su nombre.',hueco:'res',ok:'preguntaría',ops:['preguntaría','pregunto','preguntara'],e:'👽'},
+ {si:'Si ___ construir cualquier cosa,',res:'construiría una base lunar.',hueco:'si',ok:'pudiera',ops:['pudiera','puedo','podría'],e:'🏗️'},
+ {si:'Si no hubiera gravedad,',res:'___ en el techo.',hueco:'res',ok:'dormiría',ops:['dormiría','duermo','durmiera'],e:'🛏️'},
+ {si:'Si me ___ un traje espacial,',res:'saldría de la nave.',hueco:'si',ok:'pusiera',ops:['pusiera','pongo','pondría'],e:'🥽'},
+ {si:'Si fuera la capitana,',res:'___ una regla: ¡postre todos los días!',hueco:'res',ok:'pondría',ops:['pondría','pongo','pusiera'],e:'🍰'},
+];
+
+const MURO = [
+ {si:['Si','tuviera','una nave,'],res:['viajaría','a Júpiter.'],x:'tengo',e:'🚀',en:'If I had a ship, I would travel to Jupiter.'},
+ {si:['Si','fuera','invisible,'],res:['entraría','en la base secreta.'],x:'soy',e:'👻',en:'If I were invisible, I would get into the secret base.'},
+ {si:['Si','pudiera','hablar con un alien,'],res:['le preguntaría','su edad.'],x:'podría',e:'👽',en:'If I could talk to an alien, I would ask its age.'},
+ {si:['Si','viviera','en Marte,'],res:['vería','atardeceres azules.'],x:'vivo',e:'🔴',en:'If I lived on Mars, I would see blue sunsets.'},
+ {si:['Si','no hubiera','gravedad,'],res:['flotaríamos','en la cocina.'],x:'hay',e:'🍳',en:'If there were no gravity, we would float in the kitchen.'},
+ {si:['Si','construyera','un robot,'],res:['lo llamaría','Bip.'],x:'construyo',e:'🤖',en:'If I built a robot, I would call it Bip.'},
+];
+
+const RAPIDO = [
+ {a:'Si ',b:' alas, volaría al colegio.',ok:'tuviera',no:'tendría'},
+ {a:'Si tuviera alas, ',b:' al colegio.',ok:'volaría',no:'volara'},
+ {a:'Si ',b:' un alien, me escondería en la nave.',ok:'viera',no:'vería'},
+ {a:'Si pudiera, ',b:' en una estación espacial.',ok:'viviría',no:'viviera'},
+ {a:'Si ',b:' el camino a Neptuno, te lo diría.',ok:'supiera',no:'sabría'},
+ {a:'Si me lo pidieras, te lo ',b:'.',ok:'diría',no:'dijera'},
+ {a:'Si ',b:' más tiempo, construiría una nave gigante.',ok:'tuviera',no:'tendría'},
+ {a:'Si fuera a Neptuno, ',b:' mucho frío.',ok:'tendría',no:'tuviera'},
+ {a:'Si ',b:' desde la Luna, vería la Tierra azul.',ok:'mirara',no:'miraría'},
+ {a:'Si viera un cometa, ',b:' un deseo.',ok:'pediría',no:'pidiera'},
+ {a:'Si ',b:' ir a Marte, iría mañana.',ok:'pudiera',no:'podría'},
+ {a:'Si no ',b:' clase hoy, jugaría con ladrillos.',ok:'hubiera',no:'habría'},
+ {a:'Si ',b:' un robot, sería muy rápida.',ok:'fuera',no:'sería'},
+ {a:'Si mi perro hablara, me ',b:' secretos.',ok:'contaría',no:'contara'},
+];
+
+const RADAR = [
+ {e:'🚀',q:'Si tuvieras una nave, ¿adónde irías y con quién?',en:'If you had a ship, where would you go and with whom?',a:'Si tuviera una nave, iría a… con…'},
+ {e:'🧱',q:'Si pudieras construir cualquier cosa con ladrillos, ¿qué construirías?',en:'If you could build anything with bricks, what would you build?',a:'Si pudiera, construiría…'},
+ {e:'👽',q:'Si encontraras un extraterrestre, ¿qué le preguntarías?',en:'If you found an alien, what would you ask it?',a:'Si encontrara un alien, le preguntaría…'},
+ {e:'👩‍✈️',q:'Si fueras la capitana de una nave, ¿cuál sería tu primera regla?',en:'If you were a ship captain, what would your first rule be?',a:'Si fuera la capitana, mi regla sería…'},
+ {e:'🪐',q:'Si pudieras vivir en otro planeta, ¿cuál elegirías? ¿Por qué?',en:'If you could live on another planet, which one would you choose? Why?',a:'Si pudiera, elegiría… porque…'},
+ {e:'🤖',q:'Si tuvieras un robot como Bip, ¿qué haría por ti?',en:'If you had a robot like Bip, what would it do for you?',a:'Si tuviera un robot, él…'},
+ {e:'🎒',q:'Si solo pudieras llevar tres cosas al espacio, ¿cuáles llevarías?',en:'If you could only take three things to space, which would you take?',a:'Si solo pudiera llevar tres cosas, llevaría…'},
+ {e:'🫥',q:'Si fueras invisible un día, ¿qué harías?',en:'If you were invisible for a day, what would you do?',a:'Si fuera invisible, yo…'},
+ {e:'🧑‍🚀',q:'Si pudieras hablar con un astronauta, ¿qué le preguntarías?',en:'If you could talk to an astronaut, what would you ask?',a:'Si pudiera hablar con un astronauta, le preguntaría…'},
+ {e:'🎈',q:'Si no hubiera gravedad en tu casa, ¿qué pasaría?',en:'If there were no gravity in your house, what would happen?',a:'Si no hubiera gravedad, …'},
+ {e:'⭐',q:'Si pudieras ponerle nombre a una estrella, ¿qué nombre le pondrías?',en:'If you could name a star, what name would you give it?',a:'Si pudiera, la llamaría… porque…'},
+ {e:'📡',q:'¡Pregúntale al profe!',en:'Ask your teacher!',a:'Si tuvieras… / Si fueras… / Si pudieras…, ¿qué harías?',profe:true},
+];
+
+const MISION = [
+ {e:'🆘',c:'#F43F5E',t:'¡Alarma! Una nave pequeña pide ayuda cerca de Saturno. La señal es muy débil.',tEn:'Alarm! A small ship is calling for help near Saturn.',
+  op:[{e:'🚀',t:'Iría a ayudar ahora mismo.',r:'¡Motores a tope! Bip pone rumbo a Saturno.'},{e:'📞',t:'Primero llamaría a la base.',r:'La base dice: «Buena idea. Vais vosotros, ¡con cuidado!»'}]},
+ {e:'☄️',c:'#FB923C',t:'¡Un campo de asteroides! Si lo cruzáis, llegaréis antes. Si dais la vuelta, tardaréis una hora más.',tEn:'An asteroid field! Crossing it is faster; going around takes an hour longer.',
+  op:[{e:'⚡',t:'Lo cruzaría muy rápido.',r:'¡Uf! Un asteroide pasa rozando… ¡pero lo conseguís!'},{e:'🔄',t:'Daría la vuelta, aunque tardaría más.',r:'Tardáis más, pero la nave llega sin un rasguño.'}]},
+ {e:'👽',c:'#22C55E',t:'Dentro de la nave hay un alien pequeño. Está solo y llora. No habla vuestro idioma.',tEn:'Inside the ship there is a small alien. It is alone and crying.',
+  op:[{e:'🍫',t:'Le daría mi chocolate.',r:'El alien prueba el chocolate… ¡y sonríe con sus tres bocas!'},{e:'🎵',t:'Le pondría música.',r:'El alien empieza a bailar. ¡Baila fatal, pero está feliz!'}]},
+ {e:'🔧',c:'#38BDF8',t:'El motor de la nave pequeña está roto. Tenéis ladrillos en la bodega… y una cuerda larga.',tEn:'The small ship\'s engine is broken. You have bricks and a long rope.',
+  op:[{e:'🧱',t:'Lo arreglaría con ladrillos.',r:'Bip y tú construís un motor nuevo. ¡Brrrum! ¡Funciona!'},{e:'🪢',t:'Remolcaría su nave con la mía.',r:'Atáis las dos naves y viajáis juntos, despacito.'}]},
+ {e:'🎁',c:'#A855F7',t:'¡Llegáis al planeta del alien! Su familia quiere daros un regalo. Podéis elegir uno.',tEn:'You reach the alien\'s planet! Its family wants to give you a present.',
+  op:[{e:'🗺️',t:'Pediría un mapa de la galaxia.',r:'Con el mapa podréis ir a cualquier sitio. ¡Próxima misión: otra galaxia!'},{e:'🐾',t:'Pediría una mascota alienígena.',r:'Tu mascota tiene seis patas y brilla por la noche. Se llama… ¡tú decides!'}]},
+];
+
+const CARTAS_SI = ['Si fueras un robot…','Si tu casa fuera una nave…','Si encontraras una puerta secreta en la Luna…','Si tu mascota pudiera hablar…',
+ 'Si tuvieras un millón de ladrillos…','Si tu colegio estuviera en Marte…','Si fueras tan pequeña como una hormiga…','Si pudieras parar el tiempo…',
+ 'Si un alien viniera a tu cumpleaños…','Si fueras la capitana de la galaxia…','Si pudieras viajar al pasado…','Si tu cama pudiera volar…',
+ 'Si no existieran los colegios…','Si pudieras ser un animal un día…'];
+
+const TALLER = {
+ color:[{id:'roja',t:'Roja',v:'#F43F5E'},{id:'azul',t:'Azul',v:'#38BDF8'},{id:'amarilla',t:'Amarilla',v:'#FACC15'},{id:'verde',t:'Verde',v:'#22C55E'},{id:'morada',t:'Morada',v:'#A855F7'},{id:'naranja',t:'Naranja',v:'#FB923C'}],
+ cabina:[{id:'burbuja',t:'🫧 Burbuja'},{id:'pico',t:'🔺 Pico'},{id:'doble',t:'👀 Doble'}],
+ alas:[{id:'triangulo',t:'📐 Triángulo'},{id:'bloques',t:'🧱 Bloques'},{id:'anillo',t:'⭕ Anillo'}],
+ motor:[{id:'uno',t:'1 turbo',f:'Con un turbo, iría despacio pero segura.'},{id:'tres',t:'3 turbos',f:'Con tres turbos, sería la nave más rápida de la galaxia.'},{id:'gigante',t:'Cohete gigante',f:'Con el cohete gigante, llegaría a Neptuno en un día.'}],
+ extra:[{id:'tobogan',t:'🛝 Tobogán',e:'🛝',f:'Si aterrizara en un planeta, bajaría por el tobogán.'},{id:'jardin',t:'🌻 Jardín',e:'🌻',f:'Si tuviera hambre, cogería fresas del jardín.'},{id:'confeti',t:'🎉 Cañón de confeti',e:'🎉',f:'Si llegara a un planeta nuevo, lo celebraría con confeti.'}],
+};
+
+/* ═══════════════ UTILIDADES ═══════════════ */
+const $ = s => document.querySelector(s);
+const MENOS_MOV = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const barajar = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const jsq = s => esc(s).replace(/'/g,"\\'");
+let nombre='', estrellas=0, vozOn=true; const hechas=new Set();
+
+function bipSVG(){
+ return `<svg class="bip" viewBox="0 0 120 124" aria-hidden="true">
+  <line x1="60" y1="20" x2="60" y2="6" stroke="#CBD5E1" stroke-width="4"/><circle class="luz" cx="60" cy="6" r="6" fill="#F43F5E"/>
+  <rect x="40" y="12" width="14" height="9" rx="3" fill="#EAB308"/><rect x="66" y="12" width="14" height="9" rx="3" fill="#EAB308"/>
+  <rect x="28" y="19" width="64" height="46" rx="8" fill="#FACC15"/><rect x="28" y="55" width="64" height="10" rx="4" fill="#EAB308"/>
+  <rect x="36" y="29" width="48" height="22" rx="11" fill="#1E293B"/>
+  <ellipse class="ojo" cx="50" cy="40" rx="5.5" ry="6" fill="#22D3EE"/><ellipse class="ojo" cx="70" cy="40" rx="5.5" ry="6" fill="#22D3EE"/>
+  <circle cx="52" cy="37.5" r="1.8" fill="#fff"/><circle cx="72" cy="37.5" r="1.8" fill="#fff"/>
+  <ellipse cx="34" cy="50" rx="3.5" ry="2.2" fill="#FB7185" opacity=".8"/><ellipse cx="86" cy="50" rx="3.5" ry="2.2" fill="#FB7185" opacity=".8"/>
+  <rect x="20" y="70" width="13" height="28" rx="6" fill="#FACC15"/>
+  <rect class="brazo" x="87" y="68" width="13" height="28" rx="6" fill="#FACC15"/>
+  <rect x="34" y="67" width="52" height="36" rx="6" fill="#38BDF8"/><rect x="34" y="95" width="52" height="8" rx="3" fill="#0EA5E9"/>
+  <rect x="44" y="74" width="32" height="16" rx="4" fill="#0C4A6E"/>
+  <circle class="luz" cx="52" cy="82" r="3.5" fill="#22C55E"/><circle class="luz2" cx="60" cy="82" r="3.5" fill="#FACC15"/><circle class="luz3" cx="68" cy="82" r="3.5" fill="#F43F5E"/>
+  <rect x="40" y="104" width="16" height="16" rx="3" fill="#6366F1"/><rect x="64" y="104" width="16" height="16" rx="3" fill="#6366F1"/>
+ </svg>`;
+}
+function dibujarPlaneta(p, r){
+ // p = datos del planeta, r = radio. Dibujado centrado en (0,0).
+ let g='';
+ if(p.id==='saturno') g+=`<ellipse cx="0" cy="0" rx="${r*2.1}" ry="${r*.62}" fill="none" stroke="#E9D5A0" stroke-width="${r*.32}" opacity=".85" transform="rotate(-18)"/>`;
+ g+=`<circle class="cuerpo" r="${r}" fill="url(#g-${p.id})"/>`;
+ if(p.id==='tierra') g+=`<ellipse cx="${-r*.3}" cy="${-r*.2}" rx="${r*.35}" ry="${r*.25}" fill="#22C55E"/><ellipse cx="${r*.35}" cy="${r*.3}" rx="${r*.28}" ry="${r*.2}" fill="#16A34A"/>`;
+ if(p.id==='luna'||p.id==='mercurio') g+=`<circle cx="${-r*.3}" cy="${r*.2}" r="${r*.18}" fill="#000" opacity=".15"/><circle cx="${r*.35}" cy="${-r*.3}" r="${r*.13}" fill="#000" opacity=".15"/><circle cx="${r*.2}" cy="${r*.45}" r="${r*.1}" fill="#000" opacity=".12"/>`;
+ if(p.id==='jupiter') g+=`<ellipse cx="${r*.3}" cy="${r*.3}" rx="${r*.2}" ry="${r*.12}" fill="#B91C1C" opacity=".8"/>`;
+ g+=`<circle r="${r}" fill="url(#sombra)" pointer-events="none"/>`;
+ if(p.id==='saturno') g+=`<path d="M${-r*2.1},0 A${r*2.1},${r*.62} 0 0,0 ${r*2.1},0" fill="none" stroke="#E9D5A0" stroke-width="${r*.32}" opacity=".9" transform="rotate(-18)"/>`;
+ return g;
+}
+function planetaMini(p, px=40){ const r=p.id==='saturno'?9:13; return `<svg width="${px}" height="${px}" viewBox="-22 -22 44 44">${dibujarPlaneta(p,r)}</svg>`; }
+
+/* ── voz ── */
+let vozES=null;
+function cargarVoz(){ const vs=speechSynthesis.getVoices(); for(const p of ['es-MX','es-US','es-419','es-ES']){ const v=vs.find(v=>v.lang.replace('_','-')===p); if(v){vozES=v;return;} } vozES=vs.find(v=>v.lang.startsWith('es'))||null; }
+if('speechSynthesis' in window){ cargarVoz(); speechSynthesis.onvoiceschanged=cargarVoz; }
+function hablar(t, forzar=false){ if(!('speechSynthesis' in window)||(!vozOn&&!forzar)) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(String(t).replace(/[¿¡…_]/g,' ')); u.lang='es-MX'; if(vozES)u.voice=vozES; u.rate=.92; speechSynthesis.speak(u); }
+function alternarVoz(){ vozOn=!vozOn; const b=$('#bVoz'); b.classList.toggle('on',vozOn); b.textContent=vozOn?'🔊 Voz':'🔇 Voz'; if(!vozOn) speechSynthesis.cancel(); }
+function alternar(cls,btn){ document.body.classList.toggle(cls); $('#'+btn).classList.toggle('on'); }
+
+const tokens={};
+function decir(n, es, en='', voz=false){
+ const b=$('#b'+n); if(!b) return;
+ b.innerHTML=`<span class="es"></span>${en?`<div class="en">${esc(en)}</div>`:''}`;
+ const s=b.querySelector('.es'); const tk=(tokens[n]||0)+1; tokens[n]=tk;
+ if(MENOS_MOV) s.textContent=es; else { let i=0; (function paso(){ if(tokens[n]!==tk) return; ++i; s.innerHTML=esc(es.slice(0,i))+'<span style="opacity:0">'+esc(es.slice(i))+'</span>'; if(i<es.length) setTimeout(paso,15); })(); }
+ if(voz) hablar(es);
+}
+
+/* ── estrellas y confeti ── */
+function ganar(n=1, ev){
+ const cont=$('#contador').getBoundingClientRect(); let x=innerWidth/2, y=innerHeight/2;
+ if(ev&&ev.clientX){x=ev.clientX;y=ev.clientY;} else if(ev&&ev.target&&ev.target.getBoundingClientRect){const r=ev.target.getBoundingClientRect();x=r.left+r.width/2;y=r.top+r.height/2;}
+ confeti(x,y);
+ for(let i=0;i<n;i++) setTimeout(()=>{
+  const s=document.createElement('span'); s.className='estrella-vuela'; s.textContent='⭐'; s.style.left=x+'px'; s.style.top=y+'px'; document.body.appendChild(s);
+  if(MENOS_MOV){ s.remove(); sumar(); return; }
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ s.style.left=(cont.left+cont.width/2)+'px'; s.style.top=(cont.top+cont.height/2)+'px'; s.style.transform='translate(-50%,-50%) scale(.5) rotate(360deg)'; }));
+  setTimeout(()=>{ s.remove(); sumar(); },820);
+ }, i*160);
+}
+function sumar(){ estrellas++; const c=$('#contador'); c.textContent='⭐ '+estrellas; c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }
+const cv=$('#confeti'), cx=cv.getContext('2d'); let parts=[], animando=false;
+function tamCanvas(){ cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio; cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+addEventListener('resize',tamCanvas); tamCanvas();
+function confeti(x,y,cant=40){
+ if(MENOS_MOV) return; const cols=['#F43F5E','#FACC15','#22D3EE','#A855F7','#38BDF8','#A3E635','#FB923C','#E879F9'];
+ for(let i=0;i<cant;i++){ const a=Math.random()*Math.PI*2, v=4+Math.random()*8; const cuadrado=Math.random()<.5;
+  parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],w:cuadrado?9:6+Math.random()*6,h:cuadrado?9:8+Math.random()*8,vida:90}); }
+ if(!animando){ animando=true; requestAnimationFrame(bucle); }
+}
+function bucle(){
+ cx.clearRect(0,0,innerWidth,innerHeight);
+ parts.forEach(p=>{ p.vy+=.28; p.vx*=.985; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.vida--; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.globalAlpha=Math.max(0,Math.min(1,p.vida/30)); cx.fillStyle=p.c; cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.restore(); });
+ parts=parts.filter(p=>p.vida>0&&p.y<innerHeight+40);
+ if(parts.length) requestAnimationFrame(bucle); else { animando=false; cx.clearRect(0,0,innerWidth,innerHeight); }
+}
+function fiesta(){ for(let i=0;i<5;i++) setTimeout(()=>confeti(Math.random()*innerWidth, innerHeight*.3+Math.random()*innerHeight*.3,60), i*220); }
+function sacudir(el){ if(!el) return; el.classList.remove('sacudir'); void el.offsetWidth; el.classList.add('sacudir'); }
+function progreso(id,total,hechos,actual){ $(id).innerHTML=Array.from({length:total},(_,i)=>`<i class="${i<hechos?'si':(i===actual?'ahora':'')}"></i>`).join(''); }
+
+/* ═══════════════ NAVEGACIÓN ═══════════════ */
+const ACTS = [
+ {id:'a1',e:'🪐',t:'El sistema solar',l:'Vuela a un planeta: ¿qué pasaría allí?',m:9,c:'#A855F7'},
+ {id:'a2',e:'🧱',t:'Las piezas de Bip',l:'¿Pieza azul o naranja?',m:6,c:'#38BDF8'},
+ {id:'a3',e:'🏗️',t:'El muro de frases',l:'Construye la frase… ¡sin el ladrillo trampa!',m:6,c:'#FACC15'},
+ {id:'a4',e:'🚀',t:'Cuenta atrás',l:'10 aciertos y el cohete despega',m:6,c:'#F43F5E'},
+ {id:'a5',e:'📡',t:'El radar de preguntas',l:'Escanea, responde y gana hablando',m:11,c:'#22C55E'},
+ {id:'a6',e:'🆘',t:'Misión SOS',l:'Una aventura: ¿qué harías tú?',m:7,c:'#FB923C'},
+ {id:'a7',e:'🃏',t:'Duelo de cartas',l:'Termina la frase antes que el profe',m:8,c:'#6366F1'},
+ {id:'a8',e:'🛠️',t:'El taller de naves',l:'Construye tu nave y preséntala',m:7,c:'#22D3EE'},
+ {id:'cert',e:'🏅',t:'Mi licencia',l:'Piloto del Sistema Solar',m:0,c:'#E879F9'},
+ {id:'plan',e:'📋',t:'Plan de clase',l:'Para el profe: minutos y objetivo',m:0,c:'#E0A800',profe:true},
+];
+function pintarMenu(){
+ $('#menuTit').textContent = nombre?`¿Qué misión hacemos, ${nombre}?`:'¿Qué misión hacemos?';
+ $('#rejilla').innerHTML = ACTS.map((a,i)=>`<button class="tarjeta ${a.profe?'profe-card':''} ${hechas.has(a.id)?'completa':''}" style="--c:${a.c};animation-delay:${i*60}ms" onclick="ir('${a.id}')">
+  ${a.m?`<span class="min">${a.m} min</span>`:''}<span class="tem">${a.e}</span><h3>${a.id.startsWith('a')?a.id.slice(1)+'. ':''}${a.t}</h3><p>${a.l}</p><span class="hecho">✅</span></button>`).join('');
+}
+const INITS={}; const iniciadas=new Set();
+function ir(id){
+ document.querySelectorAll('.pantalla').forEach(p=>p.classList.remove('activa'));
+ document.getElementById(id).classList.add('activa'); scrollTo({top:0,behavior:MENOS_MOV?'auto':'smooth'});
+ if(id==='menu') pintarMenu();
+ if(id==='cert') pintarCert();
+ if(INITS[id]&&!iniciadas.has(id)){ iniciadas.add(id); INITS[id](); }
+ if('speechSynthesis' in window) speechSynthesis.cancel();
+}
+function completar(id){ hechas.add(id); }
+function empezar(){ nombre=$('#nombre').value.trim(); $('#nomA').textContent=nombre||'Tú'; hablar(nombre?`¡Bienvenida a bordo, piloto ${nombre}!`:'¡Bienvenida a bordo, piloto!'); fiesta(); ir('menu'); }
+$('#nombre').addEventListener('keydown',e=>{ if(e.key==='Enter') empezar(); });
+function botonesFin(sig){ return `<div class="fila-btn"><button class="btn sec" onclick="ir('menu')">🏠 Menú</button>${sig?`<button class="btn" style="--c:#0891B2" onclick="ir('${sig}')">Siguiente actividad →</button>`:''}</div>`; }
+function fraseDos(si,res){ return `<span class="si-azul">${esc(si)}</span> <span class="res-nar">${esc(res)}</span>`; }
+
+/* ═══════════════ 1 · SISTEMA SOLAR ═══════════════ */
+const vistos=new Set(), dichos=new Set();
+let pos={}, pausado=false, volando=false, nave={x:120,y:120,ang:0,pegada:null}, ultimoT=0;
+function naveMini(){ return `<g id="naveMapa"><g id="naveGiro">
+  <path class="llama" d="M-26,-5 L-44,0 L-26,5 Z" fill="#FB923C"/><path class="llama" d="M-26,-3 L-36,0 L-26,3 Z" fill="#FDE047"/>
+  <path d="M-10,-6 L-22,-22 L2,-8 Z" fill="#F43F5E"/><path d="M-10,6 L-22,22 L2,8 Z" fill="#F43F5E"/>
+  <rect x="-28" y="-10" width="44" height="20" rx="6" fill="#FACC15"/><path d="M16,-10 L34,0 L16,10 Z" fill="#FACC15"/>
+  <circle cx="6" cy="-4" r="7" fill="#BAE6FD" stroke="#fff" stroke-width="2"/>
+  <circle cx="-18" cy="-12" r="3" fill="#EAB308"/><circle cx="-8" cy="-12" r="3" fill="#EAB308"/></g></g>`; }
+INITS.a1 = function(){
+ const svg=$('#sistema');
+ let est=''; for(let i=0;i<70;i++) est+=`<circle cx="${Math.random()*1000}" cy="${Math.random()*1000}" r="${Math.random()*1.8+.4}" fill="#fff" opacity="${.3+Math.random()*.6}"/>`;
+ svg.innerHTML = est + PLANETAS.filter(p=>p.id!=='luna').map(p=>`<circle class="orbita" cx="500" cy="500" r="${p.orb}"/>`).join('') +
+  `<circle class="sol-halo" cx="500" cy="500" r="62" fill="url(#g-halo)"/><circle cx="500" cy="500" r="42" fill="url(#g-sol)"/>
+   <text x="500" y="570" text-anchor="middle" font-family="Space Mono" font-size="20" fill="#FDE68A">SOL</text>` +
+  PLANETAS.map(p=>`<g class="planeta" id="pl-${p.id}" tabindex="0" role="button" aria-label="${p.n}" data-id="${p.id}">
+    <circle class="hit" r="${Math.max(p.r+16,32)}"/>${dibujarPlaneta(p,p.r)}
+    <text x="0" y="${-p.r-(p.id==='saturno'?16:10)}" text-anchor="middle" style="${p.id==='luna'?'font-size:17px':''}">${p.n}</text>
+    <text class="marca-v" x="${p.r+4}" y="${p.r+6}" style="font-size:20px;stroke-width:0">✅</text></g>`).join('') + naveMini();
+ svg.querySelectorAll('.planeta').forEach(g=>{
+  g.addEventListener('click',e=>tocarPlaneta(g.dataset.id,e));
+  g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();tocarPlaneta(g.dataset.id,e);} });
+ });
+ if(MENOS_MOV) pausado=true;
+ $('#ficha').innerHTML=`<div class="ficha-vacia"><div><div class="gran">👆</div>Toca un planeta<div class="en">Tap a planet</div></div></div>`;
+ decir(1,`¡Hola${nombre?', '+nombre:''}! Toca un planeta y volamos. Te cuento qué pasaría si vivieras allí.`,'Tap a planet and we\'ll fly there. I\'ll tell you what would happen if you lived there.');
+ ultimoT=performance.now(); requestAnimationFrame(orbitar);
+};
+function calcular(){
+ PLANETAS.forEach(p=>{ if(p.id==='luna') return; pos[p.id]=[500+p.orb*Math.cos(p.a),500+p.orb*Math.sin(p.a)]; });
+ const L=PL.luna, T=pos.tierra; pos.luna=[T[0]+L.orb*Math.cos(L.a),T[1]+L.orb*Math.sin(L.a)];
+}
+function orbitar(t){
+ const dt=Math.min(.05,(t-ultimoT)/1000); ultimoT=t;
+ if($('#a1').classList.contains('activa')){
+  if(!pausado&&!volando) PLANETAS.forEach(p=>p.a+=p.vel*dt*.6);
+  calcular();
+  PLANETAS.forEach(p=>{ const g=document.getElementById('pl-'+p.id); if(g) g.setAttribute('transform',`translate(${pos[p.id][0].toFixed(1)},${pos[p.id][1].toFixed(1)})`); });
+  if(nave.pegada&&!volando){ const p=PL[nave.pegada], q=pos[p.id]; nave.x=q[0]-p.r-34; nave.y=q[1]+p.r+20; }
+  const n=$('#naveMapa'); if(n) n.setAttribute('transform',`translate(${nave.x.toFixed(1)},${nave.y.toFixed(1)}) rotate(${nave.ang.toFixed(1)})`);
+ }
+ requestAnimationFrame(orbitar);
+}
+function pausarPlanetas(){ pausado=!pausado; $('#bPausa').textContent=pausado?'▶️ Mover planetas':'⏸ Parar planetas'; }
+function tocarPlaneta(id,ev){
+ if(volando) return; const p=PL[id]; calcular();
+ const destino=[pos[id][0]-p.r-34, pos[id][1]+p.r+20];
+ const fin=()=>{ nave.pegada=id; nave.ang=0; if(!vistos.has(id)){ vistos.add(id); document.getElementById('pl-'+id).classList.add('visto'); }
+  $('#visitas').textContent=`PLANETAS VISITADOS: ${vistos.size} / 9`; mostrarPlaneta(p);
+  if(innerWidth<820) $('#ficha').scrollIntoView({behavior:MENOS_MOV?'auto':'smooth',block:'start'}); };
+ if(MENOS_MOV){ nave.x=destino[0]; nave.y=destino[1]; fin(); return; }
+ volando=true; const x0=nave.x,y0=nave.y, dur=1300, t0=performance.now();
+ const cxp=(x0+destino[0])/2+(destino[1]-y0)*.25, cyp=(y0+destino[1])/2-(destino[0]-x0)*.25;
+ (function paso(t){ const k=Math.min(1,(t-t0)/dur), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  const x=(1-e)*(1-e)*x0+2*(1-e)*e*cxp+e*e*destino[0], y=(1-e)*(1-e)*y0+2*(1-e)*e*cyp+e*e*destino[1];
+  const dx=2*(1-e)*(cxp-x0)+2*e*(destino[0]-cxp), dy=2*(1-e)*(cyp-y0)+2*e*(destino[1]-cyp);
+  nave.x=x; nave.y=y; nave.ang=Math.atan2(dy,dx)*180/Math.PI;
+  if(k<1) requestAnimationFrame(paso); else { volando=false; fin(); } })(t0);
+}
+function mostrarPlaneta(p){
+ const frase=`${p.si} ${p.res}`;
+ $('#ficha').innerHTML=`<div class="carta pop" style="--c:${p.c}">
+  <div class="pl-cab"><div class="planeta-grande"><svg viewBox="-60 -60 120 120">${dibujarPlaneta(p,p.id==='saturno'?24:40)}</svg></div><h3>${p.n}</h3></div>
+  <div class="frase-grande"><button class="altavoz" aria-label="Escuchar" onclick="hablar('${jsq(frase)}',true)">🔊</button>
+   <div><div class="txt-carta" style="font-size:clamp(22px,3.3vw,30px)">${fraseDos(p.si,p.res)}</div><div class="en">${esc(p.en)}</div></div></div>
+  <div class="dato">💡 ${esc(p.dato)}<div class="en">${esc(p.datoEn)}</div></div>
+  <div class="txt-carta">🎙️ ${esc(p.q)}</div><div class="en">${esc(p.qEn)}</div>
+  <div class="ayuda">💬 ${esc(p.ay)}</div>
+  <div class="fila-btn"><button class="btn ok" onclick="dijo1('${p.id}',event)" ${dichos.has(p.id)?'disabled':''}>Lo dijo ✓</button></div></div>`;
+ decir(1,`¡Aterrizamos en ${p.n==='Luna'?'la Luna':p.n==='Tierra'?'la Tierra':p.n}! ${frase}`,p.en,true);
+}
+function dijo1(id,ev){ if(dichos.has(id)) return; dichos.add(id); ganar(1,ev); ev.target.disabled=true;
+ decir(1,'¡Genial! ¿A qué planeta volamos ahora?','Great! Which planet next?');
+ if(dichos.size>=9){ completar('a1'); setTimeout(()=>{ fiesta(); decir(1,'¡Has visitado todo el sistema solar! ¿Cuál sería tu planeta favorito para vivir?','You visited the whole solar system!',true); },900); } }
+
+/* ═══════════════ 2 · PIEZAS ═══════════════ */
+let g2={};
+INITS.a2=function(){ g2={i:0,orden:barajar(PIEZAS)}; decir(2,'Mira el color del hueco: ¿azul o naranja? Azul lleva -ra. Naranja lleva -ía.','Look at the colour of the gap: blue or orange? Blue takes -ra. Orange takes -ía.'); pintarG2(); };
+function pintarG2(){
+ progreso('#p2',g2.orden.length,g2.i,g2.i);
+ if(g2.i>=g2.orden.length){ completar('a2'); fiesta();
+  $('#z2').innerHTML=`<div class="fin"><div class="emo-grande">🧱</div><h3>¡Maestra de las piezas!</h3><div class="txt-carta">${fraseDos('Si + tuviera,','iría')}</div>
+   <div class="fila-btn"><button class="btn sec" onclick="INITS.a2()">🔄 Otra vez</button></div>${botonesFin('a3')}</div>`;
+  decir(2,'¡Perfecto! Nunca «si tendría»: siempre «si tuviera».','Perfect! Never "si tendría": always "si tuviera".',true); return; }
+ const it=g2.orden[g2.i];
+ const parte=(txt,cls)=>esc(txt).replace('___',`<span class="hueco" id="hueco2">&nbsp;</span>`);
+ $('#z2').innerHTML=`<div style="text-align:center" class="emo-carta pop">${it.e}</div>
+  <div class="frase-lad"><div class="ladrillo caer" style="--c:var(--si)">${parte(it.si)}</div><div class="ladrillo caer" style="--c:var(--res);animation-delay:.12s">${parte(it.res)}</div></div>
+  <div class="opciones-lad">${barajar(it.ops).map(o=>`<button class="ladrillo" onclick="elegirG2(this,'${o}',event)">${o}</button>`).join('')}</div>`;
+}
+function elegirG2(b,o,ev){
+ const it=g2.orden[g2.i];
+ if(o===it.ok){ const h=$('#hueco2'); h.textContent=o; h.classList.add('lleno');
+  const frase=`${it.si} ${it.res}`.replace('___',o); hablar(frase); ganar(1,ev);
+  decir(2, it.hueco==='si'?`¡Sí! Detrás de «si» va ${o}.`:`¡Sí! El resultado lleva -ía: ${o}.`, it.hueco==='si'?'Yes! After "si" comes the -ra form.':'Yes! The result takes -ía.');
+  document.querySelectorAll('#z2 .opciones-lad button').forEach(x=>x.disabled=true);
+  setTimeout(()=>{ g2.i++; pintarG2(); },1700);
+ } else { b.classList.add('mal'); sacudir(b); setTimeout(()=>b.classList.remove('mal'),600);
+  decir(2, it.hueco==='si'?'¡Uy! El hueco es azul: necesita -ra (tuviera, fuera…).':'¡Uy! El hueco es naranja: necesita -ía (iría, haría…).', it.hueco==='si'?'Oops! Blue gap: it needs -ra.':'Oops! Orange gap: it needs -ía.'); }
+}
+
+/* ═══════════════ 3 · MURO ═══════════════ */
+let g3={};
+INITS.a3=function(){ g3={i:0,orden:barajar(MURO)}; decir(3,'Construye la frase en orden. ¡Un ladrillo es trampa!','Build the sentence in order. One brick is a trick!'); pintarG3(); };
+function pintarG3(){
+ progreso('#p3',g3.orden.length,g3.i,g3.i);
+ if(g3.i>=g3.orden.length){ completar('a3'); fiesta();
+  $('#z3').innerHTML=`<div class="fin"><div class="emo-grande">🏗️</div><h3>¡Muro terminado!</h3><div class="txt-carta">Seis frases perfectas.</div>${botonesFin('a4')}</div>`;
+  decir(3,'¡Qué muro tan fuerte! Ahora inventa tú una frase con «si tuviera».','What a strong wall! Now make your own sentence with "si tuviera".',true); return; }
+ const it=g3.orden[g3.i]; g3.pos=0;
+ const todas=[...it.si.map(t=>({t,lado:'si'})),...it.res.map(t=>({t,lado:'res'}))]; g3.todas=todas;
+ const xLado = ['tengo','soy','vivo','hay','construyo'].includes(it.x)?'si':'si';
+ const piezas=barajar([...todas.map((p,k)=>({...p,k})),{t:it.x,lado:xLado,k:-1}]);
+ $('#z3').innerHTML=`<div class="carta" style="--c:#FACC15;text-align:center"><div class="emo-carta pop">${it.e}</div>
+  <div class="muro" id="muro">${todas.map(()=>'<div class="ranura"></div>').join('')}</div>
+  <div class="en" style="margin-bottom:10px">${esc(it.en)}</div>
+  <div class="pila" id="pila">${piezas.map(p=>`<button class="ladrillo" style="--c:${p.lado==='si'?'var(--si)':'var(--res)'}" data-k="${p.k}" onclick="tocarLadrillo(this,event)">${esc(p.t)}</button>`).join('')}</div></div>
+  <div id="sig3"></div>`;
+}
+function tocarLadrillo(b,ev){
+ const it=g3.orden[g3.i], k=+b.dataset.k;
+ if(k===g3.pos){
+  const ran=$('#muro').children[g3.pos]; ran.replaceWith(b); b.classList.add('puesta');
+  if(!MENOS_MOV){ b.classList.remove('caer'); void b.offsetWidth; b.classList.add('caer'); }
+  g3.pos++;
+  if(g3.pos===g3.todas.length){
+   const frase=g3.todas.map(p=>p.t).join(' '); hablar(frase); ganar(1,ev);
+   const tr=$('#pila .ladrillo'); if(tr&&tr.animate) tr.animate([{opacity:1},{opacity:0,transform:'translateY(200px) rotate(60deg)'}],{duration:600,fill:'forwards'});
+   decir(3,'¡Encaja! Léela y luego cámbiala: ¿qué harías tú?','It fits! Read it, then change it: what would you do?');
+   $('#sig3').innerHTML=`<div class="fila-btn"><button class="altavoz" onclick="hablar('${jsq(frase)}',true)">🔊</button><button class="btn" style="--c:#CA8A04" onclick="g3.i++;pintarG3()">Siguiente →</button></div>`;
+  }
+ } else {
+  sacudir(b);
+  if(k===-1){ b.classList.add('mal'); setTimeout(()=>b.classList.remove('mal'),600);
+   decir(3,`¡Ladrillo trampa! Detrás de «si» no va «${it.x}», va «${it.si[1]}».`,`Trick brick! After "si" we don't say "${it.x}".`); }
+  else decir(3,'Ese ladrillo va después. ¿Cuál va ahora?','That brick goes later. Which one now?');
+ }
+}
+
+/* ═══════════════ 4 · CUENTA ATRÁS ═══════════════ */
+let g4={};
+INITS.a4=function(){ resetCohete(); decir(4,'Diez aciertos y el cohete despega. ¿Preparada?','Ten right answers and the rocket takes off. Ready?');
+ $('#z4').innerHTML=`<div class="fin"><div class="emo-grande">⏱️</div><h3>¡Llena el depósito!</h3><div class="txt-carta">Elige la pieza correcta antes de que se acabe el tiempo.</div>
+  <div class="fila-btn"><button class="btn" style="--c:#F43F5E" onclick="empezarCuenta()">¡Empezar! 🔥</button></div></div>`; };
+function resetCohete(){ const c=$('#cohete'); c.classList.remove('despega'); c.style.bottom='30px'; $('#fuel').style.height='0'; $('#cifra').textContent='10'; }
+function empezarCuenta(){ clearInterval(g4.timer); resetCohete(); g4={fuel:0,intentos:0,t:8,orden:barajar(RAPIDO),i:0}; rondaCuenta(); }
+function pintarFuel(){ $('#fuel').style.height=(g4.fuel*10)+'%'; $('#cifra').textContent=10-g4.fuel; const alto=$('#torre').clientHeight; $('#cohete').style.bottom=(30+g4.fuel*(alto-150)/10)+'px'; }
+function rondaCuenta(){
+ clearInterval(g4.timer);
+ if(g4.fuel>=10){ return despegue(); }
+ const it=g4.orden[g4.i%g4.orden.length]; g4.i++; g4.intentos++; g4.activa=true;
+ const ops=barajar([it.ok,it.no]);
+ const siLado = !it.a.includes(',');
+ $('#z4').innerHTML=`<div class="lbl">Intento ${g4.intentos} · combustible ${g4.fuel}/10 · ⏱ ${g4.t.toFixed(1)} s</div>
+  <div class="barra-t"><i id="barraT"></i></div>
+  <div class="carta pop" style="--c:#F43F5E;text-align:center"><div class="txt-carta" style="font-size:clamp(24px,3.8vw,36px)">${esc(it.a)}<span class="hueco" id="hueco4" style="background:${siLado?'rgba(56,189,248,.35)':'rgba(251,146,60,.35)'}">&nbsp;</span>${esc(it.b)}</div></div>
+  <div class="dos-btn" style="margin-top:18px">${ops.map(o=>`<button class="ladrillo" style="--c:#E2E8F0" onclick="responderCuenta(this,'${o}',event)">${o}</button>`).join('')}</div>`;
+ const t0=performance.now(), dur=g4.t*1000;
+ g4.timer=setInterval(()=>{ const k=Math.min(1,(performance.now()-t0)/dur); const b=$('#barraT'); if(!b){clearInterval(g4.timer);return;} b.style.width=(100-k*100)+'%'; if(k>=1){ clearInterval(g4.timer); fallarCuenta(); } },40);
+}
+function responderCuenta(b,o,ev){
+ if(!g4.activa) return; g4.activa=false; clearInterval(g4.timer); const it=g4.orden[(g4.i-1)%g4.orden.length];
+ const h=$('#hueco4'); h.textContent=it.ok; h.classList.add('lleno');
+ if(o===it.ok){ b.classList.add('bien'); g4.fuel++; g4.t=Math.max(3.5,g4.t-.4); ganar(1,ev); pintarFuel(); decir(4,['¡Combustible!','¡Bien!','¡Sigue así!','¡Rapidísima!'][g4.fuel%4],''); setTimeout(rondaCuenta,900); }
+ else { b.classList.add('mal'); fallarCuenta(true); }
+}
+function fallarCuenta(yaMarcado){
+ g4.activa=false; const it=g4.orden[(g4.i-1)%g4.orden.length];
+ if(!yaMarcado){ const h=$('#hueco4'); if(h){ h.textContent=it.ok; h.classList.add('lleno'); } }
+ g4.fuel=Math.max(0,g4.fuel-1); pintarFuel(); hablar((it.a+it.ok+it.b));
+ decir(4,`Era «${it.ok}». ¡Pierdes un poco de combustible!`,`It was "${it.ok}".`);
+ setTimeout(rondaCuenta,1900);
+}
+function despegue(){
+ completar('a4'); const c=$('#cohete'); c.classList.add('despega'); $('#cifra').textContent='¡0!'; hablar('Tres, dos, uno… ¡despegue!'); setTimeout(fiesta,700);
+ $('#z4').innerHTML=`<div class="fin"><div class="emo-grande">🌌</div><h3>¡Despegue en ${g4.intentos} intentos!</h3>
+  <div class="fila-btn"><button class="btn" style="--c:#F43F5E" onclick="empezarCuenta()">🔄 Otra vez, más rápido</button></div>${botonesFin('a5')}</div>`;
+ decir(4,'¡Estamos en órbita! Si lo hicieras otra vez, ¿lo harías más rápido?','We are in orbit!',true);
+}
+
+/* ═══════════════ 5 · RADAR ═══════════════ */
+let angRadar=0, escaneando=false; const usadas=new Set(); let blips=[];
+INITS.a5=function(){
+ blips=RADAR.map((q,i)=>{ const a=(i*30+10)*Math.PI/180, d=[95,150,120,175,80,140,160,105,185,130,90,165][i]; return {x:d*Math.cos(a-Math.PI/2),y:d*Math.sin(a-Math.PI/2),ang:(i*30+10)}; });
+ let s=`<circle r="210" fill="#03140B" stroke="#22C55E" stroke-width="6"/>`;
+ [50,100,150,200].forEach(r=>s+=`<circle r="${r}" fill="none" stroke="rgba(34,197,94,.35)" stroke-width="2"/>`);
+ s+=`<line x1="-210" y1="0" x2="210" y2="0" stroke="rgba(34,197,94,.3)" stroke-width="2"/><line x1="0" y1="-210" x2="0" y2="210" stroke="rgba(34,197,94,.3)" stroke-width="2"/>`;
+ s+=`<g id="barrido"><path d="M0,0 L0,-205 A205,205 0 0,1 104,-177 Z" fill="url(#g-radar)" transform="rotate(-30)"/><line x1="0" y1="0" x2="0" y2="-205" stroke="#4ADE80" stroke-width="4"/></g>`;
+ s+=blips.map((b,i)=>`<g class="blip" id="blip${i}" transform="translate(${b.x.toFixed(1)},${b.y.toFixed(1)})"><circle r="26" fill="rgba(34,197,94,.25)" stroke="#4ADE80" stroke-width="3"/><text text-anchor="middle" dominant-baseline="central">${RADAR[i].e}</text></g>`).join('');
+ s+=`<circle r="10" fill="#4ADE80"/>`;
+ $('#radar').innerHTML=s;
+ $('#z5').innerHTML=`<div class="ficha-vacia" style="min-height:300px"><div><div class="gran">📡</div>Pulsa «Escanear»<div class="en">Press "Scan"</div></div></div>`;
+ decir(5,'El radar busca preguntas en el espacio. Contesta con una frase entera. ¡Con detalles ganas dos estrellas!','The radar looks for questions. Answer with a full sentence. With details you win two stars!');
+ let tAnt=performance.now();
+ (function girarRadar(t){ const dt=(t-tAnt)/1000; tAnt=t; if(!escaneando&&!MENOS_MOV) angRadar=(angRadar+40*dt)%360; const g=$('#barrido'); if(g) g.setAttribute('transform',`rotate(${angRadar.toFixed(1)})`); requestAnimationFrame(girarRadar); })(tAnt);
+};
+function escanear(){
+ if(escaneando) return;
+ let libres=RADAR.map((_,i)=>i).filter(i=>!usadas.has(i)); if(!libres.length){ usadas.clear(); libres=RADAR.map((_,i)=>i); document.querySelectorAll('.blip').forEach(b=>b.classList.remove('usado')); }
+ const i=libres[Math.floor(Math.random()*libres.length)];
+ document.querySelectorAll('.blip').forEach(b=>b.classList.remove('elegido'));
+ escaneando=true; $('#bEscanear').disabled=true;
+ const a0=angRadar, a1=a0+720+((blips[i].ang-a0%360+360)%360), dur=MENOS_MOV?10:2800, t0=performance.now();
+ (function paso(t){ const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3); angRadar=a0+(a1-a0)*e;
+  if(k<1) requestAnimationFrame(paso); else { angRadar=a1%360; escaneando=false; $('#bEscanear').disabled=false; usadas.add(i); const b=$('#blip'+i); b.classList.add('elegido','usado'); mostrarPregunta(i); } })(t0);
+}
+function mostrarPregunta(i){
+ const q=RADAR[i];
+ $('#z5').innerHTML=`<div class="carta pop" style="--c:#22C55E">
+  <div class="lbl">📡 Señal ${usadas.size} / 12</div><div class="emo-carta">${q.e}</div>
+  <div class="frase-grande"><button class="altavoz" onclick="hablar('${jsq(q.q)}',true)">🔊</button><div class="pregunta">${esc(q.q)}</div></div>
+  <div class="en">${esc(q.en)}</div><div class="ayuda">💬 ${esc(q.a)}</div>
+  ${q.profe?`<div class="txt-carta" style="margin-top:10px">Tú haces la pregunta. El profe contesta.</div><div class="en">You ask. The teacher answers.</div>`:''}
+  <div class="fila-btn"><button class="btn ok" onclick="puntuar5(1,event)">Lo dijo ✓</button>${q.profe?'':'<button class="btn" style="--c:#CA8A04" onclick="puntuar5(2,event)">¡Con detalles! ✓✓</button>'}<button class="btn sec" onclick="otraVez5()">Otra vez</button></div></div>`;
+ hablar(q.q); confeti(innerWidth*.3,innerHeight*.45,25);
+ decir(5, q.profe?'¡Ahora tú eres la entrevistadora!':'¡Señal recibida! Tu turno.', q.profe?'Now you are the interviewer!':'Signal received! Your turn.');
+}
+function puntuar5(n,ev){ ganar(n,ev); if(usadas.size>=6) completar('a5'); document.querySelectorAll('#z5 .fila-btn button').forEach(b=>b.disabled=true);
+ decir(5, n===2?'¡Wow, qué respuesta! Escanea otra vez.':'¡Bien! Escanea otra vez.','Great! Scan again.'); }
+function otraVez5(){ decir(5,'Otra vez: empieza con «Si…» o con el verbo en -ía.','Again: start with "Si…" or the -ía verb.'); sacudir($('#z5 .carta')); }
+
+/* ═══════════════ 6 · MISIÓN ═══════════════ */
+let g6={};
+INITS.a6=function(){ g6={i:0,elegidas:[]}; decir(6,'¡Atención, piloto! Recibimos una señal de socorro…','Attention, pilot! We are receiving a distress signal…'); pintarG6(); };
+function pintarG6(){
+ if(g6.i>=MISION.length){ completar('a6'); fiesta();
+  $('#z6').innerHTML=`<div class="escena" style="--c:#22C55E"><div class="emo-grande">🏆</div><h3 style="font-family:Fredoka;font-size:clamp(30px,5vw,46px)">¡Misión cumplida!</h3>
+   <div class="narr">Esto es lo que tú harías:</div>
+   <div style="text-align:left;max-width:640px;margin:auto">${g6.elegidas.map(t=>`<div class="txt-carta" style="margin:6px 0">✅ ${esc(t)}</div>`).join('')}</div>
+   <div class="ayuda" style="margin-top:12px">💬 ¿Qué harías diferente la próxima vez?</div>
+   <div class="fila-btn"><button class="btn sec" onclick="INITS.a6()">🔄 Jugar otra vez</button></div>${botonesFin('a7')}</div>`;
+  decir(6,'¡Eres una heroína del espacio! ¿Qué harías diferente?','You are a space hero! What would you do differently?',true); return; }
+ const s=MISION[g6.i];
+ $('#z6').innerHTML=`<div class="escena pop" style="--c:${s.c}">
+  <div class="lbl">Escena ${g6.i+1} / ${MISION.length}</div>${g6.i===0?'<div class="alerta">⚠ SOS ⚠</div>':''}
+  <div class="emo-grande">${s.e}</div>
+  <div class="frase-grande" style="justify-content:center"><button class="altavoz" onclick="hablar('${jsq(s.t)}',true)">🔊</button><div class="narr">${esc(s.t)}</div></div>
+  <div class="en">${esc(s.tEn)}</div>
+  <div class="ayuda">🎙️ Primero dilo: «Yo… porque…»</div>
+  <div class="elecciones" id="elecc">${s.op.map((o,k)=>`<button class="eleccion" style="--c:${s.c}" onclick="elegir6(${k},event)"><span class="e">${o.e}</span><span>${esc(o.t)}</span></button>`).join('')}</div>
+  <div id="res6"></div></div>`;
+ hablar(s.t);
+}
+function elegir6(k,ev){
+ const s=MISION[g6.i], o=s.op[k]; g6.elegidas.push(o.t); ganar(1,ev);
+ $('#elecc').innerHTML=`<button class="eleccion" style="--c:${s.c};grid-column:1/-1;justify-content:center"><span class="e">${o.e}</span><span>${esc(o.t)}</span></button>`;
+ $('#res6').innerHTML=`<div class="narr pop" style="margin-top:14px">➜ ${esc(o.r)}</div><div class="fila-btn"><button class="btn" style="--c:${s.c}" onclick="g6.i++;pintarG6()">Siguiente escena →</button></div>`;
+ decir(6,o.r,'',true);
+}
+
+/* ═══════════════ 7 · DUELO DE CARTAS ═══════════════ */
+let g7={};
+INITS.a7=function(){ nuevoDuelo(); };
+function nuevoDuelo(){ clearInterval(g7.timer); g7={mazo:barajar(CARTAS_SI),turno:'A',pts:{A:0,P:0},i:0}; pintarTurno7();
+ $('#z7').innerHTML=`<div class="fin"><div class="emo-grande">🃏</div><h3>Primero en llegar a 5</h3><div class="fila-btn"><button class="btn" style="--c:#6366F1" onclick="robar()">Robar carta</button></div></div>`;
+ decir(7,'Roba una carta y termina la frase en 20 segundos. ¡Gana quien llegue a 5!','Draw a card and finish the sentence in 20 seconds. First to 5 wins!'); }
+function pintarTurno7(){ $('#jA').classList.toggle('turno',g7.turno==='A'); $('#jP').classList.toggle('turno',g7.turno==='P'); $('#ptA').textContent=g7.pts.A; $('#ptP').textContent=g7.pts.P; }
+function robar(){
+ clearInterval(g7.timer); const m=$('#mazo'); m.classList.remove('baraja'); void m.offsetWidth; m.classList.add('baraja');
+ if(g7.i>=g7.mazo.length){ g7.mazo=barajar(CARTAS_SI); g7.i=0; }
+ const carta=g7.mazo[g7.i++]; const quien=g7.turno==='A'?(nombre||'Tú'):'Profe';
+ const C=2*Math.PI*40;
+ $('#z7').innerHTML=`<div class="cartaSi"><div class="in" id="cartaIn">
+   <div class="cara"><div style="font-size:90px">🚀</div></div>
+   <div class="cara frente"><div><div class="lbl">Turno: ${esc(quien)}</div>
+    <div class="pregunta"><span class="si-azul">${esc(carta)}</span></div>
+    <div class="ayuda">💬 …yo <span class="res-nar">-ía</span></div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px">
+     <svg class="anillo" viewBox="0 0 100 100"><circle class="fondo" cx="50" cy="50" r="40"/><circle class="arco" id="arco" cx="50" cy="50" r="40" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg>
+     <span class="reloj-txt" id="seg">20</span></div></div></div></div></div>
+  <div class="fila-btn"><button class="btn ok" onclick="juzgar(true,event)">✓ Vale</button><button class="btn no" onclick="juzgar(false,event)">✗ No vale</button></div>
+  <div class="lbl" style="text-align:center">${g7.turno==='P'?'¡Tú eres la jueza!':'El profe decide'}</div>`;
+ setTimeout(()=>{ $('#cartaIn').classList.add('vuelta'); hablar(carta); },250);
+ let s=20; g7.timer=setInterval(()=>{ s--; const e=$('#seg'), a=$('#arco'); if(!e){clearInterval(g7.timer);return;} e.textContent=Math.max(0,s); a.style.strokeDashoffset=C*(1-s/20); if(s<=0){ clearInterval(g7.timer); e.textContent='⏰'; } },1000);
+ decir(7, g7.turno==='A'?'¡Tu carta! Termina la frase.':'Turno del profe. ¡Escucha bien!', g7.turno==='A'?'Your card! Finish the sentence.':'Teacher\'s turn. Listen carefully!');
+}
+function juzgar(vale,ev){
+ clearInterval(g7.timer);
+ if(vale){ g7.pts[g7.turno]++; if(g7.turno==='A') ganar(1,ev); else confeti(innerWidth/2,innerHeight/2,20); }
+ const quien=g7.turno; g7.turno=g7.turno==='A'?'P':'A'; pintarTurno7();
+ if(g7.pts.A>=5||g7.pts.P>=5){ completar('a7'); fiesta(); const gana=g7.pts.A>=5?`¡${nombre||'Tú'} gana!`:'¡Gana el profe!';
+  $('#z7').innerHTML=`<div class="fin"><div class="emo-grande">${g7.pts.A>=5?'🏆':'👩‍🏫'}</div><h3>${esc(gana)}</h3><div class="txt-carta">${g7.pts.A} – ${g7.pts.P}</div>
+   <div class="fila-btn"><button class="btn sec" onclick="nuevoDuelo()">🔄 Revancha</button></div>${botonesFin('a8')}</div>`;
+  decir(7, g7.pts.A>=5?'¡Victoria! Si hubiera una copa, sería tuya.':'Esta vez gana el profe… ¿revancha?','',true); return; }
+ decir(7, vale?(quien==='A'?'¡Punto para ti!':'Punto para el profe.'):'¡No vale! Siguiente turno.', '');
+ $('#z7').innerHTML=`<div class="fin"><div class="txt-carta">Turno de ${g7.turno==='A'?esc(nombre||'ti'):'el profe'}</div><div class="fila-btn"><button class="btn" style="--c:#6366F1" onclick="robar()">Robar carta</button></div></div>`;
+}
+
+/* ═══════════════ 8 · TALLER ═══════════════ */
+let g8={};
+INITS.a8=function(){
+ g8={color:null,cabina:null,alas:null,motor:null,extra:null,destino:null,nombreNave:'',lanzada:false};
+ const bloque=(clave,titulo,lista,fn)=>`<div class="paso"><h4>${titulo}</h4><div class="elige" id="e8-${clave}">${lista.map(o=>`<button class="ladrillo" style="--sc:${o.v||'#FACC15'}" data-id="${o.id}" onclick="elegir8('${clave}','${o.id}',this)">${fn?fn(o):esc(o.t)}</button>`).join('')}</div></div>`;
+ $('#pasos8').innerHTML = bloque('color','1 · Color',TALLER.color,o=>`<span style="display:inline-block;width:16px;height:16px;border-radius:4px;background:${o.v};vertical-align:middle;border:2px solid #111"></span> ${o.t}`)
+  + bloque('cabina','2 · Cabina',TALLER.cabina) + bloque('alas','3 · Alas',TALLER.alas) + bloque('motor','4 · Motor',TALLER.motor)
+  + bloque('extra','5 · Un extra',TALLER.extra)
+  + bloque('destino','6 · ¿Adónde irías?',PLANETAS.filter(p=>p.id!=='tierra').map(p=>({id:p.id,t:p.n,v:p.c})))
+  + `<div class="paso"><h4>7 · Nombre de la nave</h4><input class="nave-nombre" id="nNave" maxlength="22" placeholder="Estrella Veloz…" oninput="g8.nombreNave=this.value;pintarFicha8()"></div>`;
+ pintarNave(); pintarFicha8();
+ decir(8,'¡Bienvenida al taller! Elige las piezas y construimos tu nave.','Welcome to the workshop! Choose the pieces and we\'ll build your ship.');
+};
+function elegir8(clave,id,b){
+ g8[clave]=id; document.querySelectorAll(`#e8-${clave} .ladrillo`).forEach(x=>x.classList.toggle('sel',x===b));
+ pintarNave(clave); pintarFicha8();
+ const frases={cabina:'¡Qué cabina! ¿Para qué la usarías?',alas:'¡Alas instaladas! ¿Volarías muy alto?',motor:'¡Brrrum! Motor listo.',extra:'¡Qué buena idea!',destino:'¡Buen destino!'};
+ if(frases[clave]) decir(8,frases[clave],'');
+}
+function pintarNave(nuevo){
+ const col=g8.color?TALLER.color.find(c=>c.id===g8.color).v:'#94A3B8', sec='#E2E8F0';
+ const cls=k=>k===nuevo&&!MENOS_MOV?'encaja':'';
+ const tacos=(x,y,n,c)=>Array.from({length:n},(_,i)=>`<rect x="${x+8+i*30}" y="${y-9}" width="18" height="10" rx="3" fill="${c}"/>`).join('');
+ let alas='';
+ if(g8.alas==='triangulo') alas=`<path d="M190 130 L255 50 L290 130Z M190 190 L255 270 L290 190Z" fill="${col}" stroke="#fff" stroke-width="4"/>`;
+ if(g8.alas==='bloques') alas=`<rect x="200" y="84" width="90" height="46" rx="6" fill="${col}" stroke="#fff" stroke-width="4"/>${tacos(200,84,3,col)}<rect x="200" y="190" width="90" height="46" rx="6" fill="${col}" stroke="#fff" stroke-width="4"/>`;
+ if(g8.alas==='anillo') alas=`<ellipse cx="250" cy="160" rx="170" ry="54" fill="none" stroke="${col}" stroke-width="16"/><ellipse cx="250" cy="160" rx="170" ry="54" fill="none" stroke="#fff" stroke-width="3"/>`;
+ let motor='', llama='';
+ if(g8.motor==='uno'){ motor=`<rect x="118" y="142" width="34" height="36" rx="6" fill="${sec}"/>`; llama=`<path class="llama" d="M118 146 L70 160 L118 174Z" fill="#FB923C"/><path class="llama" d="M118 152 L88 160 L118 168Z" fill="#FDE047"/>`; }
+ if(g8.motor==='tres'){ motor=[132,152,172].map(y=>`<rect x="122" y="${y-8}" width="30" height="16" rx="4" fill="${sec}"/>`).join(''); llama=[132,152,172].map(y=>`<path class="llama" d="M122 ${y-6} L86 ${y} L122 ${y+6}Z" fill="#FB923C"/>`).join('')+[132,152,172].map(y=>`<path class="llama" d="M122 ${y-3} L102 ${y} L122 ${y+3}Z" fill="#FDE047"/>`).join(''); }
+ if(g8.motor==='gigante'){ motor=`<rect x="96" y="124" width="56" height="72" rx="10" fill="${sec}" stroke="#94A3B8" stroke-width="4"/>`; llama=`<path class="llama" d="M96 130 L20 160 L96 190Z" fill="#F43F5E"/><path class="llama" d="M96 140 L40 160 L96 180Z" fill="#FB923C"/><path class="llama" d="M96 150 L62 160 L96 170Z" fill="#FDE047"/>`; }
+ let cabina='', nariz=`<rect x="348" y="136" width="34" height="48" rx="14" fill="${col}" stroke="#fff" stroke-width="4"/>`;
+ if(g8.cabina==='burbuja') cabina=`<path d="M262 130 A42 42 0 0 1 346 130 Z" fill="#BAE6FD" fill-opacity=".85" stroke="#fff" stroke-width="4"/><path d="M280 118 A24 24 0 0 1 300 100" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+ if(g8.cabina==='pico'){ nariz=`<path d="M348 130 L452 160 L348 190Z" fill="${col}" stroke="#fff" stroke-width="4"/>`; cabina=`<path d="M290 130 A28 28 0 0 1 346 130 Z" fill="#BAE6FD" fill-opacity=".85" stroke="#fff" stroke-width="4"/>`; }
+ if(g8.cabina==='doble') cabina=`<path d="M205 130 A28 28 0 0 1 261 130 Z M290 130 A28 28 0 0 1 346 130 Z" fill="#BAE6FD" fill-opacity=".85" stroke="#fff" stroke-width="4"/>`;
+ const extra = g8.extra?`<text x="${g8.cabina==='doble'?275:225}" y="${g8.cabina==='burbuja'?122:124}" font-size="46" text-anchor="middle">${TALLER.extra.find(e=>e.id===g8.extra).e}</text>`:'';
+ let est=''; for(let i=0;i<40;i++) est+=`<circle cx="${(i*97)%500}" cy="${(i*53)%300}" r="${(i%3)+.6}" fill="#fff" opacity=".5"/>`;
+ let warp=''; for(let i=0;i<14;i++) warp+=`<line x1="${(i*71)%500}" y1="${10+(i*37)%280}" x2="${(i*71)%500+80}" y2="${10+(i*37)%280}" style="animation-delay:${i*.04}s"/>`;
+ $('#nave').innerHTML = `${est}<g class="warp" id="warp">${warp}</g><g class="nave-g" id="naveG"><g class="bip-flota">
+  <g class="${cls('motor')}">${llama}${motor}</g>
+  <g class="${cls('alas')}">${g8.alas==='anillo'?'':alas}</g>
+  <g class="${cls('color')}"><rect x="150" y="130" width="200" height="60" rx="10" fill="${col}" stroke="#fff" stroke-width="4"/>${tacos(150,130,6,col)}
+   <rect x="150" y="176" width="200" height="14" rx="5" fill="#000" opacity=".18"/>${nariz}
+   <circle cx="200" cy="160" r="7" fill="#fff" opacity=".7"/><circle cx="224" cy="160" r="7" fill="#fff" opacity=".7"/></g>
+  <g class="${cls('cabina')}">${cabina}</g>
+  <g class="${cls('extra')}">${extra}</g>
+  <g class="${cls('alas')}">${g8.alas==='anillo'?alas:''}</g>
+  ${!g8.color&&!g8.cabina&&!g8.alas&&!g8.motor?'<text x="250" y="260" text-anchor="middle" font-family="Space Mono" font-size="18" fill="#94A3B8">ELIGE LAS PIEZAS →</text>':''}
+ </g></g>`;
+}
+function adjColor(){ return g8.color?TALLER.color.find(c=>c.id===g8.color).id:''; }
+function lineasFicha(){
+ const l=[]; const nn=g8.nombreNave.trim();
+ if(nn||g8.color) l.push(`Mi nave${nn?` se llama «${nn}»`:''}${g8.color?`${nn?' y':''} es ${adjColor()}`:''}.`);
+ if(g8.destino){ const d=PL[g8.destino]; l.push(`Si tuviera esta nave, iría a ${d.id==='luna'?'la Luna':d.n}.`); }
+ if(g8.motor) l.push(TALLER.motor.find(m=>m.id===g8.motor).f);
+ if(g8.extra) l.push(TALLER.extra.find(e=>e.id===g8.extra).f);
+ if(g8.cabina) l.push({burbuja:'Desde mi cabina burbuja, vería todas las estrellas.',pico:'Con la nariz en pico, cortaría el viento de Neptuno.',doble:'Con dos cabinas, Bip vendría conmigo.'}[g8.cabina]);
+ return l;
+}
+function pintarFicha8(){
+ const l=lineasFicha(); const listo=g8.color&&g8.cabina&&g8.alas&&g8.motor&&g8.extra&&g8.destino&&g8.nombreNave.trim();
+ $('#fichaNave').innerHTML = l.length?l.map(x=>`<div>${esc(x)}</div>`).join(''):'<div style="color:#64748B">Aquí aparecerá la ficha de tu nave…</div>';
+ $('#botones8').innerHTML = listo ? `<button class="altavoz" onclick="hablar(lineasFicha().join(' '),true)">🔊</button><button class="btn ok" onclick="presentada8(event)" ${g8.lanzada?'disabled':''}>Lo dijo ✓ ¡La presentó!</button>`
+  : `<div class="lbl">Completa los 7 pasos</div>`;
+ if(listo&&!g8.lanzada) decir(8,'¡Nave terminada! Ahora preséntala como en un anuncio de la tele.','Ship finished! Now present it like a TV advert.');
+}
+function presentada8(ev){
+ g8.lanzada=true; ganar(3,ev); completar('a8');
+ const g=$('#naveG'), w=$('#warp'); hablar('Tres, dos, uno… ¡despegue!');
+ if(!MENOS_MOV){ w.classList.add('on'); g.classList.add('lanzada');
+  setTimeout(()=>{ g.classList.remove('lanzada'); g.classList.add('vuelve'); void g.getBoundingClientRect(); g.classList.remove('vuelve'); },1500);
+  setTimeout(()=>{ w.classList.remove('on'); fiesta(); },2800); } else fiesta();
+ decir(8,'¡Increíble! ¿Y qué pasaría si se rompiera el motor?','Amazing! And what would happen if the engine broke?',true);
+ $('#botones8').innerHTML=`<button class="btn" style="--c:#E879F9" onclick="ir('cert')">🏅 Mi licencia</button>`;
+}
+
+/* ═══════════════ CERTIFICADO ═══════════════ */
+function pintarCert(){
+ $('#cNombre').textContent=nombre||'¡Piloto!';
+ const nn=(g8.nombreNave||'').trim();
+ $('#cNave').textContent = nn?`piloto de la nave «${nn}», sabe imaginar y contar qué haría en el espacio.`:'sabe imaginar y contar qué haría si tuviera una nave.';
+ $('#cEstrellas').textContent=`⭐ ${estrellas} estrellas`;
+ $('#cPlanetas').innerHTML=PLANETAS.map(p=>`<span class="chip" style="--c:${p.c};${vistos.size&&!vistos.has(p.id)?'opacity:.45':''}">${planetaMini(p,28)} ${p.n}</span>`).join('');
+ $('#cGram').innerHTML=[['tuviera','tendría'],['fuera','sería / iría'],['pudiera','podría'],['viviera','viviría'],['hubiera','habría']]
+  .map(([a,b])=>`<span class="chip" style="--c:#38BDF8">🟦 si ${a}</span><span class="chip" style="--c:#FB923C">🟧 ${b}</span>`).join('');
+ $('#cRepaso').innerHTML=[['🚀','iría','#F43F5E'],['🛠️','haría','#FACC15'],['🎒','llevaría','#22C55E'],['👀','vería','#22D3EE'],['🏗️','construiría','#A855F7']]
+  .map(([e,t,c])=>`<span class="chip" style="--c:${c}">${e} ${t}</span>`).join('');
+ $('#cFecha').textContent=new Date().toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'});
+ fiesta();
+}
+
+/* ═══════════════ ARRANQUE ═══════════════ */
+document.querySelectorAll('.bip-slot').forEach(s=>s.innerHTML=bipSVG());
+(function cielo(){ const c=$('#cielo'); let h='';
+ for(let i=0;i<70;i++){ const t=Math.random()*2.5+1.5; h+=`<span class="brillo" style="left:${Math.random()*100}%;top:${Math.random()*100}%;width:${t}px;height:${t}px;animation-delay:${Math.random()*3}s"></span>`; }
+ for(let i=0;i<3;i++) h+=`<span class="fugaz" style="left:${60+i*15}%;top:${5+i*20}%;animation-delay:${i*3}s"></span>`;
+ c.innerHTML=h; })();
+</script>
+</body>
+</html>

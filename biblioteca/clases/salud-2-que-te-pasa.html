@@ -1,0 +1,79 @@
+<!--META
+titulo: ¿Qué te pasa?
+tema: tengo (fiebre, tos, sed) frente a estoy (cansado, mareado, enfermo)
+objetivo: Explica qué le pasa con «tengo» o «estoy» sin mezclarlos y pregunta «¿Qué te pasa?».
+nivel: A2
+edad: 6-15
+duracion: 50
+personaje: Curi
+serie: ¡Me duele! La salud
+mecanicas: cuento animado, memoria, dos mochilas, escucha y elige, camino, conversación, duelo contra el profe, ruleta de mímica
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Qué te pasa?</title>
+<link rel="icon" href="../assets/img/salud.webp">
+<link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/motor.css">
+</head><body>
+<script src="../assets/puntos.js"></script><script src="../assets/motor.js"></script>
+<script>
+CLASE({
+ titulo:'¿Qué te pasa?', ruta:'La salud', unidad:'salud', n:2, color:'#FF9DB6', sello:'c_fiebre',
+ intro:{peque:'Las caras de Curi están muy raras hoy. ¿Qué les pasa?', teen:'«No voy a clase, estoy fatal». Vale, pero… ¿qué te pasa exactamente?'},
+ saludo:'Mira estas caras. ¿Qué les pasa?', saludoEn:'Look at these faces. What\'s wrong with them?',
+ puede:'Puede explicar cómo se encuentra con «tengo» y «estoy», y preguntar a otra persona qué le pasa.',
+ palabras:[['tengo fiebre','c_fiebre'],['tengo tos','c_tos'],['tengo mocos','c_mocos'],['tengo frío','c_frio'],['tengo sed','c_sed'],['tengo hambre','c_hambre'],['estoy cansado / cansada','c_cansado'],['estoy mareado / mareada','c_mareado'],['me duele','salud']],
+ deber:{peque:'Dibuja tres caras y escribe debajo: «Tengo…» o «Estoy…». En la próxima clase, tu profe adivina.', teen:'Escribe un mensaje a tu profe: no puedes ir a clase. Di qué te pasa con dos «tengo», un «estoy» y un «me duele».'},
+ antes:'El alumno viene de «¡Me duele!». Empieza pidiéndole dos cosas que le duelen. Si no salen, haz un minuto de la ruleta de la clase 1.',
+ edad:'En <b>Peque</b> hay seis parejas de cartas y diálogos cortos. En <b>Teen</b> hay siete, más matices (tengo ganas de, estoy resfriado, estoy agotada) y mensajes de móvil.',
+ corto:'Haz las actividades 1, 3, 6 y 8.',
+ acts:[
+ {tipo:'cuento',ico:'colegio',t:'Las dos mochilas',d:'¿Tengo o estoy?',min:6,orden:'Mira y escucha',pose:'hola',bo:'Tengo dos mochilas: una roja y una azul.',en:'Two backpacks: things you HAVE (tengo) and how you ARE (estoy).',
+  nota:'<b>Objetivo:</b> separar <i>tengo + cosa</i> de <i>estoy + cómo</i>. Ojo con el inglés: «I am hungry» es <b>tengo</b> hambre. <q>La fiebre es una cosa: la tengo. Cansado es cómo estoy.</q> <b>Criterio:</b> si acierta las dos preguntas del cuento, sigue. Si no, repite solo las escenas 2 y 3.',
+  peque:{fin:'¡Mochilas listas!',items:[
+   {img:['nico:mal'],fx:'duele',t:'—¿Qué te pasa, Nico? —¡Uf!',b:'Cuando alguien está mal, preguntamos: «¿Qué te pasa?».'},
+   {img:['c_fiebre','c_tos','c_mocos'],t:'{Tengo} fiebre. {Tengo} tos. {Tengo} mocos.',b:'Mochila roja: cosas que tengo.'},
+   {img:['c_cansado','c_mareado'],t:'[Estoy] cansado. [Estoy] mareado.',b:'Mochila azul: cómo estoy.'},
+   {img:['c_hambre'],t:'___ hambre',b:'¡Cuidado con esta! ¿Roja o azul?',op:['{Tengo}','[Estoy]'],ay:'El hambre va en la mochila roja.',ok:'Tengo hambre. Tengo sed. Tengo frío.'},
+   {img:['ana:mal'],t:'Ana dice: «Estoy…»',b:'Ana es una chica. ¿Qué dice?',op:['[cansada]','[cansado]'],ay:'Ana es una chica: -a.',ok:'Chico, cansado. Chica, cansada.'}]},
+  teen:{fin:'Dos mochilas, cero dudas',items:[
+   {img:['nico:mal'],t:'—¿Qué te pasa? —No sé, me encuentro fatal.',b:'Para preguntar: «¿Qué te pasa?». Más formal: «¿Qué le pasa?».'},
+   {img:['c_fiebre','c_tos','c_frio'],t:'{Tengo} + cosa',x:'fiebre, tos, frío, calor, sueño, náuseas, gripe',b:'Tengo: síntomas y sensaciones. Son nombres.'},
+   {img:['c_cansado','c_mareado'],t:'[Estoy] + cómo',x:'cansado, mareada, enfermo, resfriada, agotado',b:'Estoy: adjetivos. Cambian con chico o chica.'},
+   {img:['c_sed'],t:'I am thirsty = ___ sed',b:'Aquí el inglés te hace trampa.',op:['{tengo}','[estoy]','soy'],ay:'«Sed» es un nombre, no un adjetivo.',ok:'Tengo sed, tengo hambre, tengo sueño.'},
+   {img:['sara:mal'],t:'Sara: «No voy al entreno, estoy…»',b:'¿Cómo termina la frase?',op:['[agotada]','[agotado]','fiebre'],ay:'Sara es una chica, y después de «estoy» va un adjetivo.',ok:'Agotada: muy, muy cansada.'}]}},
+ {tipo:'memo',ico:'numeros',t:'Caras y palabras',d:'Encuentra las parejas',min:6,orden:'Encuentra las parejas',bo:'Cada cara tiene su frase. ¡Búscalas!',en:'Match each face with its sentence.',
+  nota:'<b>Objetivo:</b> fijar las frases enteras. El alumno dice «la tercera de arriba» y tú la abres. Cuando hay pareja, <b>él</b> lee la frase. <q>¿Qué le pasa? Dilo tú y seguimos.</q> <b>Criterio:</b> si tarda mucho, ayúdale a recordar dónde estaba una carta.',
+  peque:{items:[['tengo fiebre','c_fiebre'],['tengo tos','c_tos'],['tengo mocos','c_mocos'],['tengo frío','c_frio'],['tengo sed','c_sed'],['estoy cansado','c_cansado']]},
+  teen:{items:[['tengo fiebre','c_fiebre'],['tengo tos','c_tos'],['estoy resfriado','c_mocos'],['tengo mucho frío','c_frio'],['estoy mareado','c_mareado'],['tengo sed','c_sed'],['estoy agotado','c_cansado']]}},
+ {tipo:'cestas',ico:'viajes',t:'¿Tengo o estoy?',d:'Cada palabra a su mochila',min:6,orden:'¿Tengo o estoy?',bo:'¿Mochila roja o mochila azul?',en:'Sort: TENGO + thing, ESTOY + how you feel.',
+  nota:'<b>Objetivo:</b> el contraste de la clase. El alumno dice la frase completa y tú pulsas la mochila. <q>Hambre… ¿tengo o estoy? Dime la frase entera.</q> <b>Criterio:</b> si falla con hambre, sed, sueño o frío, repite esas cuatro al final en voz alta.',
+  datos:{cestas:['TENGO','ESTOY'],ay:'¿Es una cosa que tienes o es cómo estás?',fin:'¡Mochilas llenas!'},
+  peque:{items:[['fiebre',0,'c_fiebre','{Tengo} fiebre.'],['cansado',1,'c_cansado','[Estoy] cansado.'],['tos',0,'c_tos','{Tengo} tos.'],['mareada',1,'c_mareado','[Estoy] mareada.'],['hambre',0,'c_hambre','{Tengo} hambre.'],['enfermo',1,'nico:mal','[Estoy] enfermo.'],['sed',0,'c_sed','{Tengo} sed.'],['bien',1,'c_bien','[Estoy] bien.'],['frío',0,'c_frio','{Tengo} frío.']]},
+  teen:{items:[['fiebre',0,'c_fiebre','{Tengo} fiebre.'],['agotada',1,'c_cansado','[Estoy] agotada.'],['sueño',0,'cama','{Tengo} sueño.'],['resfriado',1,'c_mocos','[Estoy] resfriado.'],['náuseas',0,'c_mareado','{Tengo} náuseas.'],['mejor',1,'c_bien','[Estoy] mejor.'],['hambre',0,'c_hambre','{Tengo} hambre.'],['nerviosa',1,'sara:mal','[Estoy] nerviosa.'],['frío',0,'c_frio','{Tengo} frío.'],['enfermo',1,'nico:mal','[Estoy] enfermo.'],['gripe',0,'panuelos','{Tengo} gripe.']]}},
+ {tipo:'oye',ico:'opinar',t:'¿Quién habla?',d:'Escucha y elige la cara',min:5,orden:'Escucha y elige',bo:'Una cara está hablando. ¿Cuál es?',en:'Listen and choose the right face.',
+  nota:'<b>Objetivo:</b> comprensión de oído. <q>Shhh… escucha. ¿Quién habla?</q> Si no hay voz en tu ordenador, lee tú la frase con «Leer» sin enseñarla. <b>Criterio:</b> después de cada acierto, que el alumno imite la voz de esa cara.',
+  datos:{fin:'¡Qué buen oído!'},
+  peque:{items:[['{Tengo} fiebre. ¡Qué calor!','c_fiebre'],['{Tengo} mucho frío.','c_frio'],['{Tengo} hambre. ¡Quiero comer!','c_hambre'],['[Estoy] mareado. Todo gira.','c_mareado'],['[Estoy] cansado. Quiero dormir.','c_cansado'],['{Tengo} mocos. Necesito un pañuelo.','c_mocos'],['[Estoy] muy bien. ¡A jugar!','c_bien']]},
+  teen:{items:[['El termómetro dice treinta y nueve.','c_fiebre'],['He bajado del autobús y todo me da vueltas.','c_mareado'],['Anoche dormí tres horas.','c_cansado'],['No he desayunado y son las dos.','c_hambre'],['Llevo toda la mañana estornudando.','c_mocos'],['He corrido una hora sin beber nada.','c_sed'],['Me he dejado el abrigo en casa.','c_frio'],['Ya se me ha pasado todo.','c_bien']]}},
+ {tipo:'hueco',ico:'ciudad',t:'Curi va corriendo',d:'Completa y avanza',min:6,orden:'¿Qué palabra falta?',bo:'¡Hay un enfermo! Cada acierto me acerca.',en:'Fill the gap to help Curi arrive.',
+  nota:'<b>Objetivo:</b> elegir la forma en una frase completa, también con <i>tienes, tiene, está</i>. <q>¿Quién? ¿Yo, tú o ella?</q> <b>Criterio:</b> antes de pulsar, el alumno lee la frase entera con su respuesta. Si suena mal, la cambia él.',
+  datos:{meta:'c_fiebre',movil:'curi-senala',ay:'¿Una cosa o cómo está?',fin:'¡Curi ha llegado a tiempo!'},
+  peque:{items:[['Yo ___ fiebre.',['tengo','estoy'],'c_fiebre'],['Yo ___ cansada.',['estoy','tengo'],'c_cansado'],['¿Tú ___ hambre?',['tienes','estás'],'c_hambre'],['Leo ___ enfermo.',['está','tiene'],'leo:mal'],['Ana ___ tos.',['tiene','está'],'ana:mal'],['Tengo mucha ___. Quiero agua.',['sed','tos','fiebre'],'agua','Quiere agua…'],['Tengo ___. Quiero un gorro.',['frío','calor','hambre'],'gorro','Quiere un gorro…']]},
+  teen:{items:[['Hoy no voy a clase porque ___ resfriada.',['estoy','tengo','soy'],'sara:mal'],['Mi hermano ___ treinta y nueve de fiebre.',['tiene','está','es'],'termometro'],['¿Qué te ___? Tienes mala cara.',['pasa','duele','tienes'],'curi-piensa','Es la pregunta de hoy.'],['No puedo más, ___ sueño.',['tengo','estoy','hago'],'cama'],['Los dos ___ agotados después del partido.',['están','tienen','son'],'balon'],['¿___ náuseas o solo estás mareado?',['Tienes','Estás','Eres'],'c_mareado'],['Ana está ___ de tanto estudiar.',['cansada','cansado','sueño'],'ana:mal','Ana es una chica.'],['Tengo ___ de ir a casa y dormir.',['ganas','hambre','cansado'],'casa','«Tener … de» + verbo = querer hacer algo.']]}},
+ {tipo:'chat',ico:'medijo',t:'La enfermería',d:'Contesta bien',min:6,orden:'¿Qué contestas?',bo:'Curi te hace preguntas. Hoy el enfermo eres tú.',en:'Curi asks, you answer. Choose the best reply.',
+  nota:'<b>Objetivo:</b> una conversación entera. Lee tú la voz de Curi y que el alumno conteste antes de ver las opciones. <q>Tapa las respuestas. ¿Qué dirías tú?</q> <b>Criterio:</b> al terminar, repetid el diálogo sin pantalla y cambiando la enfermedad.',
+  datos:{quien:'curi-piensa',fin:'¡Ya estás mucho mejor!'},
+  peque:{items:[['¡Hola! ¿Qué te pasa?',['No estoy bien. {Tengo} tos.','{Tengo} siete años.','Me llamo tos.'],'Di qué te pasa.'],['¿Tienes fiebre?',['Sí, {tengo} fiebre.','Sí, estoy fiebre.'],'La fiebre va en la mochila roja.'],['¿Te duele algo?',['Sí, me duele la garganta.','Sí, yo duele la garganta.'],'Acuérdate de la clase 1.'],['¿Estás cansado o cansada?',['Sí, mucho. Quiero dormir.','Sí, tengo dormir.'],'¿Qué quieres hacer?'],['Toma agua y descansa. ¿Vale?',['¡Vale! Gracias, Curi.','No, soy agua.'],'Da las gracias.']]},
+  teen:{items:[['Buenos días. ¿Qué te pasa?',['Me encuentro mal. {Tengo} tos y [estoy] mareado.','Estoy tos y tengo mareado.','Soy mal.'],'Síntomas con «tengo», adjetivos con «estoy».'],['¿Desde cuándo estás así?',['Desde ayer por la tarde.','Dos veces.','Hasta mañana.'],'«Desde cuándo» pregunta por el principio.'],['¿Tienes fiebre?',['Creo que sí, tengo mucho calor.','Sí, soy muy caliente.','Sí, estoy fiebre.'],'La fiebre se tiene.'],['¿Te duele algo más?',['Sí, me duelen los oídos.','Sí, me duele los oídos.','Sí, duelo los oídos.'],'«Los oídos» es plural.'],['¿Has comido algo hoy?',['No, no tengo hambre.','No, no estoy hambre.','No, soy sin hambre.'],'El hambre también se tiene.'],['Bien. Llamo a tus padres, ¿de acuerdo?',['De acuerdo, muchas gracias.','De nada.','Que aproveche.'],'¿Qué se dice cuando te ayudan?']]}},
+ {tipo:'duelo',ico:'balon',t:'Contra el profe',d:'El más rápido gana',min:6,orden:'¡Dilo primero!',pose:'feliz',bo:'Sale una cara. ¡El primero que dice la frase gana!',en:'First one to say the sentence wins the point.',
+  nota:'<b>Objetivo:</b> rapidez al hablar. Sale la cara, los dos decís la frase. Punto solo si está entera: «tengo fiebre», no «fiebre». <q>Preparado… ¡ya!</q> <b>Criterio:</b> equivócate a propósito alguna vez («estoy hambre») y que te pille: vale punto doble de orgullo.',
+  peque:{items:[['c_fiebre','{Tengo} fiebre.'],['c_frio','{Tengo} frío.'],['c_cansado','[Estoy] cansado.'],['c_sed','{Tengo} sed.'],['c_mareado','[Estoy] mareado.'],['c_tos','{Tengo} tos.'],['c_hambre','{Tengo} hambre.']]},
+  teen:{items:[['c_fiebre','{Tengo} fiebre y me duele la cabeza.'],['c_frio','{Tengo} muchísimo frío.'],['c_cansado','[Estoy] agotado y {tengo} sueño.'],['c_mareado','[Estoy] mareado y {tengo} náuseas.'],['c_mocos','[Estoy] resfriado y {tengo} mocos.'],['c_sed','{Tengo} sed. ¿Me das agua?'],['c_hambre','{Tengo} un hambre…'],['c_tos','{Tengo} tos y me duele la garganta.']]}},
+ {tipo:'ruleta',ico:'deseos',t:'Mímica loca',d:'Actúa y adivina',min:7,orden:'Actúa y habla',pose:'feliz',bo:'Gira, haz teatro y di qué te pasa.',en:'Spin, act it out and say what\'s wrong.',
+  nota:'<b>Objetivo:</b> producir con el cuerpo y la voz. Primero mímica sin hablar; tú preguntas <q>¿Qué te pasa?</q> y contesta con la frase. Cambiad los papeles en una ronda y que pregunte él. <b>Criterio:</b> vale si la frase lleva «tengo» o «estoy» correcto.',
+  peque:{n:6,fin:'¡Vaya actor!',items:[['c_fiebre','Haz la cara con fiebre. ¿Qué te pasa?','{Tengo} fiebre.'],['c_mareado','Gira y gira. ¿Qué te pasa?','[Estoy] mareado / mareada.'],['c_frio','¡Brrr! ¿Qué te pasa?','{Tengo} frío.'],['c_sed','Estás en el desierto. ¿Qué te pasa?','{Tengo} sed.'],['c_cansado','Bosteza muy grande. ¿Qué te pasa?','[Estoy] cansado / cansada.'],['c_hambre','Tu barriga hace ruido. ¿Qué te pasa?','{Tengo} hambre.']]},
+  teen:{n:7,fin:'Premio al mejor drama',items:[['c_fiebre','Llama a tu madre desde el colegio: tienes fiebre.','Mamá, {tengo} fiebre y me duele la cabeza.'],['c_cansado','Lunes, siete de la mañana. ¿Qué te pasa?','{Tengo} sueño y [estoy] cansado.'],['c_mareado','Acabas de bajar de la montaña rusa.','[Estoy] mareado y {tengo} náuseas.'],['ahora','Pon una excusa para no jugar hoy.','No puedo, me [duelen] los ojos y {tengo} sueño.'],['c_mocos','Escribe en voz alta un mensaje: no vas a la fiesta.','No voy a la fiesta, [estoy] resfriada y {tengo} tos.'],['c_hambre','Convence a tu familia para cenar ya.','{Tengo} mucha hambre. ¿Cenamos ya?'],['curi-piensa','Tu profe tiene mala cara. Pregúntale dos cosas.','¿Qué te pasa? ¿{Tienes} fiebre?']]}}
+ ]});
+</script></body></html>

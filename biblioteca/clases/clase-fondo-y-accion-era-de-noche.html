@@ -1,0 +1,954 @@
+<!--META
+titulo: Era de noche y… ¡PUM! · El decorado de Boli
+tema: los dos pasados dentro de una misma historia: el imperfecto pinta el decorado (era, había, hacía, estaba, tenía) y el indefinido cuenta lo que pasa de repente (oí, apareció, fui, tuve, dije). Repaso: los regulares de La Cápsula del Sábado, el «antes» de El Álbum de Ulo y los irregulares de Un día me pasó algo
+objetivo: Empieza una historia pintando el decorado con tres frases en imperfecto (Era de noche. Hacía frío. Estaba en mi cuarto.) y sigue con lo que pasó de repente en indefinido, sin mezclar los dos tiempos.
+nivel: A2
+edad: 9-11
+duracion: 60
+ruta: Cuento lo que pasó
+ruta_objetivo: contar en pasado lo que hice y cómo era todo, sin mezclar los dos tiempos
+orden: 4 de 6
+tipo: clase
+personaje: Boli (un lápiz que dibuja cómics)
+serie: ninguna
+requisitos: conjuga el indefinido regular e irregular (fui, hice, tuve, estuve, dije) y usa el imperfecto para hablar de antes (era, iba, tenía)
+salida: arranca una historia con tres frases de decorado en imperfecto y un «de repente» en indefinido, sin decir «de repente sonaba» ni «estuve en la cama cuando…»
+mecanicas: viñeta de dos capas (decorado y ¡PUM!), lluvia de frases, el interruptor, el director de escena, la lupa, escucha y monta la escena, memoria de gemelos, el narrador con ruleta de sorpresas, entrevista ¿dónde estabas cuando…?, mi escena
+tarea_pdf: si
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Era de noche y… ¡PUM! — El decorado de Boli (60 min)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#121626;--tinta:#141826;--blanco:#FFFDF6;--sol:#FFD23F;--cian:#3EE0E8;--rosa:#FF6FB5;--ok:#22C55E;--mal:#EF4444;--lila:#9B6BFF;--sombra:7px 7px 0 #000;
+  --ir:#FF5A5F;--hacer:#FFB020;--tener:#3EA0FF;--estar:#2BC48A;--decir:#C56BFF}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--blanco);min-height:100vh;overflow-x:hidden;background:var(--bg);
+  background-image:radial-gradient(circle at 12% 18%,rgba(255,90,95,.28),transparent 34%),radial-gradient(circle at 88% 12%,rgba(62,224,232,.22),transparent 32%),
+  radial-gradient(circle at 70% 88%,rgba(197,107,255,.25),transparent 36%),radial-gradient(circle at 20% 85%,rgba(255,176,32,.2),transparent 32%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.07) 1.4px,transparent 1.6px);background-size:14px 14px;z-index:0}
+button{font-family:inherit;cursor:pointer;border:none;color:inherit}
+button:focus-visible,input:focus-visible{outline:5px solid var(--cian);outline-offset:3px}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:12px 16px 60px}
+/* cabecera */
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.15);border-radius:22px;padding:8px 12px;margin-bottom:16px}
+.marca{font-family:'Fredoka';font-size:1.15rem;flex:1;min-width:150px}
+.chip-est{font-family:'Fredoka';background:var(--sol);color:var(--tinta);border-radius:14px;padding:4px 14px;font-size:1.1rem;border:3px solid #000}
+.chip-est.salta{animation:salta .6s}
+.hbtn{font-family:'Fredoka';background:var(--blanco);color:var(--tinta);border:3px solid #000;border-radius:14px;padding:6px 12px;font-size:1rem;box-shadow:3px 3px 0 #000}
+.hbtn[aria-pressed="true"]{background:var(--cian)}
+@keyframes salta{40%{transform:scale(1.35) rotate(-6deg)}}
+/* pantallas */
+.pant{display:none}.pant.on{display:block;animation:entra .45s}
+@keyframes entra{from{opacity:0;transform:translateY(20px)}}
+/* inicio */
+.inicio{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:center}
+@media (max-width:820px){.inicio{grid-template-columns:1fr}}
+.boli-grande{max-width:300px;margin:0 auto}
+.titulo{font-family:'Fredoka';font-size:clamp(38px,6vw,70px);line-height:1.02;margin-bottom:8px}
+.titulo span{display:inline-block;animation:letra 2.4s ease-in-out infinite}
+@keyframes letra{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.subt{font-family:'Space Mono';font-size:clamp(14px,1.8vw,18px);color:var(--cian);margin-bottom:14px;text-transform:uppercase;letter-spacing:.05em}
+.bocadillo{position:relative;background:var(--blanco);color:var(--tinta);border:5px solid #000;border-radius:26px;padding:12px 18px;font-weight:800;font-size:clamp(18px,2.3vw,23px);box-shadow:var(--sombra)}
+.bocadillo.pop{animation:pop .4s}
+@keyframes pop{from{transform:scale(.85)}to{transform:none}}
+.en{display:none;font-style:italic;color:#6B7280;font-size:.85em;font-weight:700;margin-top:4px}
+body.en-on .en{display:block}
+.nombre-in{font-family:'Fredoka';font-size:clamp(20px,3vw,26px);padding:10px 18px;border-radius:18px;border:5px solid #000;width:100%;max-width:380px;box-shadow:4px 4px 0 #000}
+.big{font-family:'Fredoka';font-size:clamp(20px,3.2vw,28px);padding:14px 36px;border-radius:22px;background:var(--sol);color:var(--tinta);border:5px solid #000;box-shadow:var(--sombra);transition:transform .1s}
+.big:active{transform:translate(4px,4px);box-shadow:3px 3px 0 #000}
+.fila{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+/* menú */
+.charla{display:flex;gap:12px;align-items:center;margin:4px 0 14px}
+.charla .cara{width:clamp(64px,10vw,96px);flex:none}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.tarjeta{position:relative;text-align:left;border:5px solid #000;border-radius:24px;padding:14px;color:var(--tinta);box-shadow:var(--sombra);min-height:150px;display:flex;flex-direction:column;gap:4px;transition:transform .15s;animation:entra .5s backwards}
+.tarjeta:hover{transform:translateY(-4px) rotate(-1deg)}
+.tarjeta .e{font-size:clamp(40px,6vw,56px);line-height:1;animation:letra 3s ease-in-out infinite}
+.tarjeta b{font-family:'Fredoka';font-size:clamp(18px,2.2vw,22px);line-height:1.1}
+.tarjeta .d{font-size:.95rem;font-weight:700;opacity:.85}
+.tarjeta .min{position:absolute;top:10px;right:12px;font-family:'Space Mono';font-size:.75rem;background:rgba(0,0,0,.12);border-radius:8px;padding:2px 6px}
+.tarjeta.hecha::after{content:"⭐";position:absolute;bottom:8px;right:12px;font-size:32px;animation:pop .5s}
+.tarjeta.especial{background:var(--blanco)}
+.tarjeta.candado{background:#3A4058;color:#C9CFE0}
+/* actividad */
+.actbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.actbar h2{font-family:'Fredoka';font-size:clamp(20px,3vw,30px);flex:1;min-width:180px}
+.volver{font-family:'Fredoka';background:var(--blanco);color:var(--tinta);border:4px solid #000;border-radius:14px;padding:6px 14px;font-size:1.05rem;box-shadow:3px 3px 0 #000}
+.prog{display:flex;align-items:center;gap:8px;font-family:'Space Mono'}
+.prog .pista{width:120px;height:14px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden;border:2px solid rgba(255,255,255,.3)}
+.prog .pista i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cian),var(--sol));transition:width .4s}
+.orden{font-family:'Fredoka';font-size:clamp(28px,5vw,46px);text-align:center;margin:4px 0 14px;text-shadow:3px 3px 0 #000}
+.panel{background:var(--blanco);color:var(--tinta);border:5px solid #000;border-radius:26px;padding:14px;box-shadow:var(--sombra)}
+.ops{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.op{font-family:'Fredoka';font-size:clamp(19px,2.8vw,26px);padding:10px 24px;border-radius:18px;background:var(--blanco);color:var(--tinta);border:4px solid #000;box-shadow:4px 4px 0 #000;transition:transform .1s}
+.op:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.op.si{background:var(--ok);color:#fff}.op.no{background:var(--mal);color:#fff}
+.op.sel{background:var(--sol)}
+.msg{font-family:'Fredoka';font-size:clamp(19px,2.6vw,25px);text-align:center;min-height:1.4em;margin-top:10px}
+.frase{font-family:'Fredoka';font-size:clamp(22px,3.4vw,32px);line-height:1.35;text-align:center}
+.nota-en{display:none;margin-top:12px;background:rgba(62,224,232,.12);border:2px dashed var(--cian);border-radius:14px;padding:8px 12px;font-style:italic}
+body.en-on .nota-en{display:block}
+.profe{display:none;margin-top:16px;background:#FFF3B0;color:#3B2F00;border:4px solid #000;border-radius:18px;padding:12px 14px;font-size:1rem;line-height:1.5;box-shadow:5px 5px 0 #000}
+body.profe-on .profe{display:block}
+.profe b{display:block;margin-top:6px}.profe b:first-child{margin-top:0}
+.profe .guion{display:block;margin:6px 0;padding:6px 10px;background:#fff;border-left:6px solid #F59E0B;border-radius:8px;font-style:italic}
+.profe q{font-style:italic}
+.mini-btn{font-family:'Fredoka';font-size:.95rem;padding:3px 10px;border-radius:10px;border:3px solid #000;background:#fff;color:var(--tinta);margin:4px 4px 0 0}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+@media (max-width:820px){.duo{grid-template-columns:1fr}}
+/* verbos */
+.vb{display:inline-block;border-radius:.3em;padding:0 .18em;color:#fff;font-weight:900;border:2px solid #000;line-height:1.15;text-shadow:1px 1px 0 rgba(0,0,0,.35)}
+.vb .tr{background:#fff;color:#000;border-radius:.2em;padding:0 .08em;margin-left:.04em;text-shadow:none}
+.ley{font-family:'Fredoka';font-size:1rem;padding:3px 10px;border-radius:12px;border:3px solid #000;color:#fff;box-shadow:2px 2px 0 #000}
+/* Boli */
+.boli{display:block;width:100%;height:auto;overflow:visible}
+.boli .cuerpo{transform-origin:60px 190px;animation:boliFlota 3s ease-in-out infinite}
+@keyframes boliFlota{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-8px)}}
+.boli .ojos{transform-box:fill-box;transform-origin:50% 50%;animation:parpadea 4.2s infinite}
+@keyframes parpadea{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.boli .brazo{transform-box:fill-box;transform-origin:0% 0%;animation:saluda 1.4s ease-in-out infinite}
+@keyframes saluda{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
+.boli.dibuja .cuerpo{animation:garabato .35s linear infinite}
+@keyframes garabato{0%{transform:rotate(-14deg) translate(-4px,0)}50%{transform:rotate(-2deg) translate(6px,-4px)}100%{transform:rotate(-14deg) translate(-4px,0)}}
+/* viñeta */
+.vineta{position:relative;aspect-ratio:3/2;background:var(--c,#FFE3E3);border-radius:6px;overflow:hidden;color:var(--tinta);container-type:inline-size}
+.vineta::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.13) 1.2px,transparent 1.5px);background-size:9px 9px}
+.vineta .marco{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.vineta .marco rect{fill:none;stroke:#000;stroke-width:9;stroke-dasharray:1100;stroke-dashoffset:1100;animation:traza .9s ease-out forwards}
+@keyframes traza{to{stroke-dashoffset:0}}
+.vineta .cap{position:absolute;top:5%;left:5%;z-index:4;background:var(--sol);border:.6cqw solid #000;font-family:'Space Mono';font-size:4.2cqw;padding:.4cqw 2cqw;opacity:0;animation:aparece .3s .5s forwards}
+.vineta .escena-v{position:absolute;inset:14% 6% 26% 6%;display:flex;align-items:center;justify-content:center;gap:4cqw;z-index:2}
+.vineta .em{font-size:24cqw;line-height:1;opacity:0;transform:scale(.2) rotate(-20deg);animation:emoji .5s cubic-bezier(.34,1.7,.5,1) forwards}
+.vineta .em.e2{font-size:17cqw;animation-delay:.9s}.vineta .em.e1{animation-delay:.6s}
+@keyframes emoji{to{opacity:1;transform:none}}
+@keyframes aparece{to{opacity:1}}
+.vineta .ono{position:absolute;top:6%;right:4%;z-index:4;font-family:'Fredoka';font-size:7cqw;color:#fff;-webkit-text-stroke:.5cqw #000;paint-order:stroke;transform:rotate(10deg) scale(0);animation:ono .4s 1.1s cubic-bezier(.34,1.8,.5,1) forwards;
+  background:var(--sol);clip-path:polygon(50% 0,61% 22%,85% 10%,78% 36%,100% 50%,78% 63%,86% 90%,61% 78%,50% 100%,39% 78%,14% 90%,22% 63%,0 50%,22% 36%,15% 10%,39% 22%);padding:5cqw 6cqw}
+@keyframes ono{to{transform:rotate(10deg) scale(1)}}
+.vineta .globo{position:absolute;top:10%;left:44%;right:5%;z-index:4;background:#fff;border:.7cqw solid #000;border-radius:50%;padding:3cqw 2cqw;font-family:'Fredoka';font-size:5cqw;text-align:center;opacity:0;animation:aparece .3s 1.2s forwards}
+.vineta .pie{position:absolute;left:0;right:0;bottom:0;z-index:4;background:#fff;border-top:.8cqw solid #000;padding:1.6cqw 3cqw;font-family:'Fredoka';font-size:5.4cqw;text-align:center;line-height:1.25}
+.vineta.mini .pie{font-size:6cqw}
+.vineta.estatica .marco rect{animation:none;stroke-dashoffset:0}.vineta.estatica .em,.vineta.estatica .cap,.vineta.estatica .ono,.vineta.estatica .globo{animation-duration:.01s;animation-delay:0s}
+.comic-grande{max-width:560px;margin:0 auto;border:6px solid #000;border-radius:10px;box-shadow:var(--sombra);background:#000;padding:0}
+.miniaturas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+@media (max-width:560px){.miniaturas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mini-b{border:4px solid #000;border-radius:14px;padding:6px 2px;font-family:'Fredoka';font-size:clamp(17px,2.4vw,22px);color:#fff;box-shadow:3px 3px 0 #000;text-shadow:1px 1px 0 #000}
+.mini-b .e{display:block;font-size:clamp(26px,4vw,36px)}
+.mini-b.visto{outline:4px solid var(--sol);outline-offset:2px}
+.regla{margin-top:14px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media (max-width:700px){.regla{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.regla div{border:4px solid #000;border-radius:16px;padding:8px;text-align:center;color:#fff;font-family:'Fredoka';font-size:1.1rem;box-shadow:4px 4px 0 #000;animation:pop .5s backwards}
+.regla small{display:block;font-family:'Space Mono';font-size:.8rem;opacity:.9}
+/* semáforo */
+.forma-grande{font-family:'Fredoka';font-size:clamp(56px,13vw,110px);text-align:center;line-height:1.1;text-shadow:5px 5px 0 #000}
+.semaforo{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:620px;margin:10px auto 0}
+.semaforo button{font-family:'Fredoka';font-size:clamp(24px,4.5vw,40px);padding:18px 10px;border-radius:26px;border:6px solid #000;box-shadow:var(--sombra);color:#fff}
+.semaforo .yo{background:linear-gradient(160deg,#FF8A5B,#E2492F)}.semaforo .el{background:linear-gradient(160deg,#5BB8FF,#2563EB)}
+.semaforo .e{display:block;font-size:clamp(44px,8vw,70px)}
+.velo{height:12px;border-radius:9px;background:rgba(255,255,255,.15);max-width:620px;margin:10px auto 0;overflow:hidden}
+.velo i{display:block;height:100%;background:var(--sol);width:100%}
+/* fábrica */
+.fabrica{position:relative;background:#2A3047;border:5px solid #000;border-radius:24px;padding:14px;box-shadow:var(--sombra);overflow:hidden}
+.cinta{position:relative;height:120px;border-radius:14px;background:repeating-linear-gradient(90deg,#3B4262 0 26px,#2E3452 26px 52px);border:4px solid #000;overflow:hidden;animation:cinta 1.2s linear infinite;background-size:52px 100%}
+@keyframes cinta{to{background-position:52px 0}}
+.ticket{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--blanco);color:var(--tinta);border:4px solid #000;border-radius:12px;padding:8px 18px;font-family:'Fredoka';font-size:clamp(20px,3.4vw,30px);white-space:nowrap;box-shadow:4px 4px 0 #000}
+.ticket.entra{animation:ticketIn .7s cubic-bezier(.3,1.4,.5,1)}
+.ticket.sale{animation:ticketOut .7s ease-in forwards}
+@keyframes ticketIn{from{transform:translateX(-160%)}}
+@keyframes ticketOut{to{transform:translateX(160%) rotate(8deg)}}
+.prensa{font-size:40px;position:absolute;top:-6px;left:50%;transform:translateX(-50%);transition:transform .2s}
+.prensa.golpe{animation:golpe .45s}
+@keyframes golpe{50%{transform:translate(-50%,46px)}}
+.monta{display:flex;justify-content:center;align-items:center;gap:6px;min-height:70px;margin:12px 0}
+.monta span{font-family:'Fredoka';font-size:clamp(28px,5vw,44px);border:4px dashed #8C93B4;border-radius:14px;padding:2px 16px;min-width:80px;text-align:center;background:#1C2135}
+.monta span.lleno{border-style:solid;border-color:#000;background:var(--blanco);color:var(--tinta);animation:pop .3s}
+.piezas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.pieza{font-family:'Fredoka';font-size:clamp(18px,2.8vw,24px);padding:6px 14px;border-radius:12px;border:4px solid #000;background:var(--blanco);color:var(--tinta);box-shadow:3px 3px 0 #000}
+.pieza.raiz{background:#FFE7A3}.pieza.fin{background:#BDF4FF}
+.etq{font-family:'Space Mono';font-size:.85rem;color:#C9CFE0;text-align:center;margin-top:10px}
+/* caza la trampa */
+.racha{display:flex;justify-content:center;align-items:center;gap:10px;font-family:'Fredoka';font-size:clamp(22px,3.4vw,32px);margin-bottom:8px}
+.racha .fuego{font-size:clamp(34px,6vw,56px);transition:transform .3s}
+.burbujas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.burbujas{grid-template-columns:1fr}}
+.burbuja{position:relative;background:var(--blanco);color:var(--tinta);border:5px solid #000;border-radius:30px;padding:16px 18px;font-family:'Fredoka';font-size:clamp(19px,2.8vw,25px);box-shadow:var(--sombra);text-align:left;animation:flotaB 3s ease-in-out infinite}
+.burbuja:nth-child(2){animation-delay:-.8s}.burbuja:nth-child(3){animation-delay:-1.6s}.burbuja:nth-child(4){animation-delay:-2.3s}
+@keyframes flotaB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.burbuja.cazada{background:#FFD0D0;animation:explota .5s forwards}
+@keyframes explota{50%{transform:scale(1.12)}100%{transform:scale(1)}}
+.burbuja.mal{animation:fallo .4s}
+@keyframes fallo{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.burbuja .bien{display:block;color:#15803D;font-size:.9em;margin-top:4px}
+/* pesca */
+.acuario{position:relative;height:330px;border:6px solid #000;border-radius:26px;overflow:hidden;box-shadow:var(--sombra);background:linear-gradient(#5EC8F2,#1E6FB8 60%,#123E79)}
+.acuario::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:repeating-radial-gradient(circle at 20% 120%,#E8C77A 0 20px,#D9B25E 20px 40px)}
+.burbujita{position:absolute;bottom:-20px;width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:subeB 5s linear infinite}
+@keyframes subeB{to{transform:translateY(-360px)}}
+.pez{position:absolute;left:0;display:flex;align-items:center;gap:4px;font-family:'Fredoka';font-size:clamp(18px,2.8vw,24px);background:var(--blanco);color:var(--tinta);border:4px solid #000;border-radius:999px 30px 30px 999px;padding:4px 14px 4px 8px;box-shadow:3px 3px 0 #000;white-space:nowrap;z-index:2}
+.pez .p{font-size:1.4em}
+.pez.pescado{animation:pescado .7s forwards}
+@keyframes pescado{to{transform:translateY(-360px) rotate(-30deg);opacity:0}}
+.cebo{display:flex;justify-content:center;gap:12px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.cebo .q{font-family:'Fredoka';font-size:clamp(22px,3.6vw,34px);background:var(--blanco);color:var(--tinta);border:5px solid #000;border-radius:18px;padding:6px 18px;box-shadow:5px 5px 0 #000}
+/* audio de Boli */
+.radio{display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap}
+.onda{display:flex;gap:5px;align-items:center;height:60px}
+.onda i{width:9px;border-radius:5px;background:var(--cian);height:20%;animation:onda .8s ease-in-out infinite}
+.onda.parada i{animation:none}
+@keyframes onda{50%{height:100%}}
+.elige{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.elige button{background:var(--blanco);color:var(--tinta);border:5px solid #000;border-radius:22px;padding:10px 6px;box-shadow:5px 5px 0 #000;font-family:'Fredoka';font-size:clamp(15px,2.2vw,20px)}
+.elige .e{display:block;font-size:clamp(46px,9vw,80px);line-height:1.1}
+.elige button.bien{background:#C9F7D8}.elige button.malo{background:#FFD0D0;animation:fallo .4s}
+.transcripcion{background:#FFF7D6;color:var(--tinta);border-radius:14px;padding:8px 12px;margin-top:10px;font-size:1.05rem;display:none}
+/* cómic desordenado */
+.tira{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:#000;border:6px solid #000;border-radius:10px;box-shadow:var(--sombra)}
+@media (max-width:700px){.tira{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hueco-v{aspect-ratio:3/2.4;border:4px dashed #6B7280;border-radius:6px;background:#1C2135;display:grid;place-items:center;font-family:'Fredoka';font-size:2rem;color:#6B7280}
+.cartas-v{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media (max-width:700px){.cartas-v{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.carta-v{background:var(--blanco);color:var(--tinta);border:4px solid #000;border-radius:14px;padding:6px;box-shadow:4px 4px 0 #000;font-family:'Fredoka';font-size:clamp(14px,1.9vw,18px);line-height:1.2}
+.carta-v .e{display:block;font-size:clamp(34px,5.5vw,52px);text-align:center}
+.carta-v.usada{opacity:.25;pointer-events:none}
+.puesta{background:var(--blanco);color:var(--tinta);border-radius:6px;padding:6px;font-family:'Fredoka';font-size:clamp(13px,1.8vw,17px);line-height:1.2;animation:pop .3s}
+.puesta .e{display:block;font-size:clamp(30px,5vw,46px);text-align:center}
+.puesta.mal{background:#FFD0D0}.puesta.ok{background:#C9F7D8}
+/* torre */
+.torre-zona{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;align-items:end}
+@media (max-width:760px){.torre-zona{grid-template-columns:1fr}}
+.torre{position:relative;height:380px;border:5px solid #000;border-radius:24px;background:linear-gradient(#273055,#151A2E);box-shadow:var(--sombra);display:flex;flex-direction:column-reverse;align-items:center;padding:10px 10px 0;overflow:hidden}
+.torre.tiembla{animation:tiembla .5s}
+@keyframes tiembla{20%{transform:rotate(-2deg)}40%{transform:rotate(2deg)}60%{transform:rotate(-1.5deg)}80%{transform:rotate(1deg)}}
+.bloque{width:min(90%,260px);height:26px;margin-top:2px;border:3px solid #000;border-radius:8px;font-family:'Fredoka';font-size:1.05rem;color:#fff;text-align:center;line-height:20px;text-shadow:1px 1px 0 #000;animation:cae .55s cubic-bezier(.4,1.6,.6,1)}
+@keyframes cae{from{transform:translateY(-380px)}}
+.suelo-t{width:100%;height:14px;background:#7ED957;border-top:3px solid #000;flex:none}
+/* ruleta loca */
+.rodillos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.rodillos{grid-template-columns:1fr}}
+.rodillo{background:var(--blanco);color:var(--tinta);border:5px solid #000;border-radius:20px;box-shadow:5px 5px 0 #000;padding:10px;text-align:center;min-height:130px;display:flex;flex-direction:column;justify-content:center}
+.rodillo .lbl{font-family:'Space Mono';font-size:.8rem;color:#6B7280}
+.rodillo .v{font-family:'Fredoka';font-size:clamp(20px,3vw,28px);line-height:1.15}
+.rodillo .e{font-size:clamp(34px,6vw,50px);line-height:1.1}
+.rodillo.gira .v,.rodillo.gira .e{filter:blur(1.5px)}
+/* tarjetas de turno */
+.carta-t{max-width:600px;margin:0 auto;border:6px solid #000;border-radius:26px;box-shadow:var(--sombra);padding:16px;text-align:center;color:#fff;animation:pop .4s}
+.carta-t.yo{background:linear-gradient(160deg,#FF8A5B,#E2492F)}.carta-t.pr{background:linear-gradient(160deg,#5BB8FF,#2563EB)}
+.carta-t .quien{font-family:'Fredoka';font-size:1.3rem;margin-bottom:6px}
+.carta-t .frase{color:#fff;text-shadow:2px 2px 0 #000}
+.ayuda{background:rgba(0,0,0,.25);border-radius:12px;padding:6px 10px;margin-top:8px;font-size:1.05rem}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+@media (max-width:640px){.tres{grid-template-columns:1fr}}
+.tres button{background:var(--blanco);color:var(--tinta);border:5px solid #000;border-radius:20px;padding:12px;box-shadow:5px 5px 0 #000;font-family:'Fredoka';font-size:clamp(20px,3vw,28px)}
+.tres button.marcada{background:var(--sol)}
+/* mi anécdota */
+.mi-comic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:#000;border:6px solid #000;border-radius:10px;box-shadow:var(--sombra)}
+@media (max-width:700px){.mi-comic{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mi-v{position:relative;aspect-ratio:3/3.2;background:var(--blanco);border-radius:6px;color:var(--tinta);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;text-align:center}
+.mi-v.activa{outline:5px solid var(--sol);outline-offset:-5px}
+.mi-v .n{position:absolute;top:4px;left:8px;font-family:'Space Mono';font-size:.8rem;color:#6B7280}
+.mi-v .e{font-size:clamp(36px,7vw,64px);line-height:1.1;min-height:1.1em}
+.pegatinas{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.pegatinas button{font-size:clamp(26px,4vw,34px);background:var(--blanco);border:3px solid #000;border-radius:12px;padding:2px 8px;box-shadow:2px 2px 0 #000}
+.verbos-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.verbos-b button{font-family:'Fredoka';font-size:clamp(18px,2.6vw,24px);color:#fff;border:4px solid #000;border-radius:14px;padding:6px 14px;box-shadow:3px 3px 0 #000;text-shadow:1px 1px 0 #000}
+.verbos-b button.usado{opacity:.3;pointer-events:none}.verbos-b button.on{outline:4px solid var(--sol);outline-offset:2px}
+/* certificado y plan */
+.cert{background:var(--blanco);color:var(--tinta);border:10px double #000;outline:6px solid var(--sol);outline-offset:-22px;border-radius:24px;padding:34px 24px;text-align:center;display:flex;flex-direction:column;gap:12px;box-shadow:var(--sombra)}
+.cert h2{font-family:'Fredoka';font-size:clamp(28px,5vw,46px);color:#7C2D12}
+.cert .nom{font-family:'Fredoka';font-size:clamp(36px,7vw,64px);color:var(--ir)}
+.cert .t{font-family:'Space Mono';font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;color:#6B7280}
+.cert .lista{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cert .lista span{border:3px solid #000;border-radius:12px;padding:4px 10px;font-weight:800}
+.deber{background:#FFF3B0;border:4px solid #000;border-radius:18px;padding:12px;text-align:left;line-height:1.5}
+.plan{background:var(--blanco);color:var(--tinta);border:5px solid #000;border-radius:24px;padding:20px;line-height:1.55;box-shadow:var(--sombra)}
+.plan h3{font-family:'Fredoka';margin:14px 0 4px;color:#7C2D12}
+.plan table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+.plan td,.plan th{border-bottom:1px solid #ddd;padding:5px;text-align:left;vertical-align:top}
+.elogio{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);font-family:'Fredoka';font-size:clamp(50px,11vw,110px);z-index:99;pointer-events:none;-webkit-text-stroke:3px #000;paint-order:stroke;animation:elogio 1.4s forwards}
+@keyframes elogio{0%{transform:translate(-50%,-50%) scale(.3) rotate(-10deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15) rotate(3deg);opacity:1}75%{opacity:1}100%{transform:translate(-50%,-80%);opacity:0}}
+.confeti{position:fixed;font-size:30px;z-index:98;pointer-events:none}
+@media print{body{background:#fff}body::before,.top,.noimp,.profe{display:none!important}.cert{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* ── lo que añade esta clase ── */
+/* las dos capas: decorado (imperfecto) y ¡PUM! (indefinido) */
+.vb.fd{border-radius:999px;border-style:dashed;padding:0 .38em}
+.vb.pm{border-width:3px;box-shadow:2px 2px 0 #000;transform:rotate(-2deg);margin:0 .06em}
+.capa{display:inline-flex;align-items:center;gap:6px;font-family:'Fredoka';font-size:1rem;padding:3px 12px;border-radius:999px;border:3px solid #000;box-shadow:2px 2px 0 #000;color:var(--tinta)}
+.capa.fd{background:#E7F0FF;border-style:dashed}.capa.pm{background:#FFD23F}
+/* viñeta de dos capas */
+.vineta.dos{aspect-ratio:3/2.4}
+.vineta.dos .escena-v{inset:12% 4% 34% 4%}
+.vineta.dos .fondo-l{position:absolute;inset:10% 4% 34% 4%;display:flex;align-items:center;justify-content:space-around;z-index:1}
+.vineta.dos .fondo-l .em{font-size:19cqw;opacity:0;animation:fondoIn .9s ease-out forwards;filter:saturate(.75)}
+.vineta.dos .fondo-l .em:nth-child(2){animation-delay:.35s}.vineta.dos .fondo-l .em:nth-child(3){animation-delay:.7s}
+@keyframes fondoIn{from{opacity:0;transform:translateY(8px)}to{opacity:.9;transform:none}}
+.vineta.dos .pum-l{position:absolute;inset:6% 0 34% 0;display:grid;place-items:center;z-index:3}
+.vineta.dos .pum-l .em{font-size:30cqw;opacity:0;transform:scale(.2) rotate(-25deg);animation:emoji .45s cubic-bezier(.34,1.8,.5,1) .15s forwards;filter:drop-shadow(1cqw 1cqw 0 #000)}
+.vineta.dos.con-pum .fondo-l{filter:blur(1px);opacity:.55;transition:all .4s}
+.vineta.dos .pie{font-size:4.5cqw;text-align:left;padding:1.4cqw 3cqw 2cqw;line-height:1.45}
+.vineta.dos .pie .l2{display:block;margin-top:.6cqw;animation:pop .35s}
+.vineta.dos .ono{animation-delay:.25s}
+.botonera{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.botonera .big{padding:12px 24px}
+.botonera .big.fd{background:#BFD9FF}.botonera .big.pm{background:var(--sol)}
+.botonera .big:disabled{opacity:.35;cursor:default}
+.regla2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media (max-width:700px){.regla2{grid-template-columns:1fr}}
+.regla2 > div{background:var(--blanco);color:var(--tinta);border:5px solid #000;border-radius:22px;padding:12px;box-shadow:5px 5px 0 #000;animation:pop .5s backwards}
+.regla2 h3{font-family:'Fredoka';font-size:clamp(20px,3vw,28px);margin-bottom:6px}
+.regla2 .lin{font-size:1.1rem;line-height:1.9}
+/* lluvia de frases */
+.cielo{position:relative;height:340px;border:6px solid #000;border-radius:26px;overflow:hidden;box-shadow:var(--sombra);background:linear-gradient(#2B3566,#1A1F3A)}
+.cielo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:repeating-linear-gradient(90deg,#FF5A5F 0 30px,#FFD23F 30px 60px);border-top:4px solid #000}
+.gota{position:absolute;left:50%;top:0;transform:translateX(-50%);background:var(--blanco);color:var(--tinta);border:5px solid #000;border-radius:20px;padding:10px 20px;font-family:'Fredoka';font-size:clamp(20px,3.2vw,30px);white-space:nowrap;box-shadow:5px 5px 0 #000;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+.gota.bien{background:#C9F7D8}.gota.malo{background:#FFD0D0}
+.dos-cajas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.dos-cajas button{font-family:'Fredoka';font-size:clamp(22px,4vw,36px);padding:14px 8px;border-radius:24px;border:6px solid #000;box-shadow:var(--sombra);color:var(--tinta)}
+.dos-cajas .e{display:block;font-size:clamp(40px,7vw,62px);line-height:1.1}
+.dos-cajas .fd{background:linear-gradient(160deg,#DCEBFF,#9EC5FF)}.dos-cajas .pm{background:linear-gradient(160deg,#FFE680,#FFB020)}
+.dos-cajas small{display:block;font-size:.5em;font-family:'Nunito';font-weight:800;opacity:.75}
+/* interruptor */
+.inter{display:flex;justify-content:center;margin-top:14px}
+.inter .caja-i{display:grid;grid-template-columns:1fr 1fr;border:6px solid #000;border-radius:999px;overflow:hidden;box-shadow:var(--sombra);background:#000;gap:4px}
+.inter button{font-family:'Fredoka';font-size:clamp(24px,4.4vw,40px);padding:12px clamp(18px,4vw,40px);background:var(--blanco);color:var(--tinta)}
+.inter button.si{background:var(--ok);color:#fff}.inter button.no{background:var(--mal);color:#fff;animation:fallo .4s}
+.hueco{display:inline-block;min-width:3.4em;border-bottom:5px dashed #9CA3AF;text-align:center}
+/* director */
+.escenario{font-size:clamp(60px,12vw,104px);text-align:center;line-height:1.1;letter-spacing:.1em}
+.escenario .pumi{display:inline-block;animation:letra 1.6s ease-in-out infinite;filter:drop-shadow(4px 4px 0 #000)}
+.fila-op{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px;align-items:center}
+.fila-op .lbl{font-family:'Space Mono';font-size:.8rem;color:#6B7280;width:100%;text-align:center}
+/* lupa */
+.lupa-frase{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.palabra{font-family:'Fredoka';font-size:clamp(22px,3.6vw,34px);padding:4px 12px;border-radius:14px;border:4px solid #000;background:var(--blanco);color:var(--tinta);box-shadow:3px 3px 0 #000}
+.palabra.no{animation:fallo .4s;background:#FFE4E4}
+.palabra.pillada{background:#FFD0D0;text-decoration:line-through 4px #EF4444}
+.lupa-ico{font-size:clamp(50px,9vw,80px);text-align:center;display:block;animation:letra 2s ease-in-out infinite}
+/* escucha y monta */
+.monta-esc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:start}
+@media (max-width:760px){.monta-esc{grid-template-columns:1fr}}
+.picker{margin-bottom:8px}
+.picker .q{font-family:'Fredoka';font-size:1.15rem;margin-bottom:4px}
+.picker .ops3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.picker .ops3 button{background:var(--blanco);color:var(--tinta);border:4px solid #000;border-radius:16px;padding:6px 4px;box-shadow:3px 3px 0 #000;font-family:'Fredoka';font-size:clamp(13px,1.8vw,17px);line-height:1.15}
+.picker .ops3 .e{display:block;font-size:clamp(32px,5vw,46px)}
+.picker .ops3 button.bien{background:#C9F7D8}.picker .ops3 button.malo{background:#FFD0D0;animation:fallo .4s}
+.picker .ops3 button:disabled{cursor:default}
+.picker.hecho .q::after{content:" ✅"}
+/* gemelos */
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:720px;margin:0 auto}
+@media (max-width:560px){.mem{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mc{aspect-ratio:1/1.05;perspective:800px;background:none;padding:0}
+.mc .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mc.vuelta .in,.mc.par .in{transform:rotateY(180deg)}
+.mc .cara-a,.mc .cara-b{position:absolute;inset:0;backface-visibility:hidden;border:5px solid #000;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:4px 4px 0 #000;font-family:'Fredoka'}
+.mc .cara-a{background:repeating-linear-gradient(45deg,#FFD23F 0 14px,#FFB020 14px 28px);font-size:clamp(34px,6vw,54px)}
+.mc .cara-b{transform:rotateY(180deg);background:var(--blanco);color:var(--tinta);font-size:clamp(18px,2.8vw,26px)}
+.mc .cara-b .e{font-size:clamp(30px,5.4vw,48px)}
+.mc .cara-b small{font-family:'Space Mono';font-size:.62em;color:#6B7280}
+.mc.par .cara-b{background:#C9F7D8}
+.pares-hechos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.pares-hechos span{background:var(--blanco);color:var(--tinta);border:3px solid #000;border-radius:12px;padding:4px 10px;font-weight:800;animation:pop .4s}
+/* narrador y mi escena */
+.deco4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:640px;margin:0 auto}
+@media (max-width:560px){.deco4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.deco4 div{background:#E7F0FF;color:var(--tinta);border:4px dashed #000;border-radius:18px;text-align:center;padding:8px 4px;font-family:'Space Mono';font-size:.78rem;animation:pop .4s backwards}
+.deco4 .e{display:block;font-size:clamp(40px,8vw,64px);line-height:1.15}
+.deco4 .t{display:none;font-family:'Fredoka';font-size:1rem;color:var(--tinta)}
+.deco4.pistas .t{display:block}
+.sorpresa{max-width:420px;margin:12px auto 0;background:var(--sol);color:var(--tinta);border:6px solid #000;border-radius:26px;box-shadow:var(--sombra);text-align:center;padding:10px;min-height:120px;display:flex;flex-direction:column;justify-content:center}
+.sorpresa .e{font-size:clamp(56px,10vw,86px);line-height:1.1}
+.sorpresa .v{font-family:'Fredoka';font-size:clamp(18px,2.6vw,24px)}
+.sorpresa.gira .e{filter:blur(2px)}
+.sorpresa.vacia{background:#3A4058;color:#C9CFE0}
+.linea-esc{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;background:var(--blanco);color:var(--tinta);border:4px solid #000;border-radius:18px;padding:6px 10px;margin-bottom:8px;box-shadow:3px 3px 0 #000}
+.linea-esc.activa{outline:5px solid var(--sol);outline-offset:2px}
+.linea-esc.lista{background:#E8FBEF}
+.linea-esc .n{font-family:'Fredoka';font-size:1.1rem}
+.linea-esc .stk{display:flex;flex-wrap:wrap;gap:4px}
+.linea-esc .stk button{font-size:clamp(24px,3.6vw,32px);background:#fff;border:3px solid #000;border-radius:12px;padding:0 6px;box-shadow:2px 2px 0 #000}
+.linea-esc .stk button.on{background:var(--sol);transform:scale(1.08)}
+.linea-esc .stk button:disabled{opacity:.45;cursor:default}
+.escena-final{max-width:560px;margin:0 auto;border:6px solid #000;border-radius:10px;box-shadow:var(--sombra);background:#000}
+/* viñeta estática (se repinta en cada toque): sin animación */
+.vineta.dos.estatica .em{animation:none!important;opacity:.9;transform:none}
+.vineta.dos.estatica .pum-l .em{opacity:1}
+.vineta.dos.estatica .ono{animation:none;transform:rotate(10deg) scale(1)}
+.vineta.dos.sin-pie .fondo-l,.vineta.dos.sin-pie .pum-l{bottom:6%}
+.escena-final{width:100%}
+/* fichas de verbo dentro de las listas del certificado */
+.cert .lista .vb{padding:0 .18em;border-width:2px;border-radius:.3em}
+.cert .lista .vb.fd{border-radius:999px;padding:0 .38em;border-style:dashed}
+.cert .lista .tr{border:none;padding:0 .08em;border-radius:.2em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="marca">🎬 Cuento lo que pasó · 4</div>
+  <div class="chip-est" id="chip">⭐ <span id="est">0</span> / <span id="est-tot">10</span></div>
+  <button class="hbtn" id="b-son" aria-pressed="true" title="Sonido">🔊</button>
+  <button class="hbtn" id="b-en" aria-pressed="false">English</button>
+  <button class="hbtn" id="b-profe" aria-pressed="false">Modo profe</button>
+</header>
+
+<section class="pant on" id="p-inicio">
+  <div class="inicio">
+    <div class="boli-grande" id="boli-inicio"></div>
+    <div>
+      <h1 class="titulo" id="titulo">Era de noche y… ¡PUM!</h1>
+      <div class="subt">El decorado de Boli · era, había, hacía, estaba, tenía</div>
+      <div class="bocadillo pop">¡Hola otra vez! Tu anécdota era genial… pero le faltaba algo: ¡el decorado! ¿Era de noche? ¿Hacía frío? ¿Dónde estabas? Hoy pintamos el fondo… y luego, ¡PUM!<span class="en">Hi again! Your story was great… but it was missing the background! Was it night? Was it cold? Where were you? Today we paint the background… and then, BOOM!</span></div>
+      <p style="font-family:'Fredoka';font-size:1.3rem;margin:18px 0 8px">¿Cómo te llamas?</p>
+      <input class="nombre-in" id="nombre" placeholder="Tu nombre" aria-label="Nombre del alumno">
+      <div class="fila"><button class="big" id="b-vamos">¡Acción! 🎬</button></div>
+    </div>
+  </div>
+  <div class="profe"><b>Inicio (3 min): el deber de Un día me pasó algo.</b> Escucha su audio de 30-45 segundos (la anécdota con fui, hice, tuve, estuve, dije). No corrijas: busca qué le falta.<span class="guion">"¡Qué historia! Pero dime… ¿era de día o de noche? ¿Hacía frío o calor? ¿Dónde estabas?"</span>Lo normal es que conteste con fragmentos («de noche», «frío»). Perfecto: es justo lo que se aprende hoy. Apunta su anécdota: la usa otra vez en la actividad 10 y en la clase 5.<b>Clase de 60 min, 10 juegos.</b> Si tienes 50, salta la 4 y la 7 (mira el Plan de clase).</div>
+</section>
+
+<section class="pant" id="p-menu">
+  <div class="charla"><div class="cara" id="cara-menu"></div><div class="bocadillo" id="bm"></div></div>
+  <div class="leyenda" id="leyenda"></div>
+  <div class="menu" id="menu"></div>
+  <div class="profe"><b>Orden recomendado:</b> 1 → 10. Ver las dos capas (1), separarlas (2-5), entenderlas en una historia (6-7) y contar de verdad (8-10).<b>Salida de la clase:</b> la 10, su escena: tres frases de decorado y un «de repente».</div>
+</section>
+
+<section class="pant" id="p-act"></section>
+
+<section class="pant" id="p-cert">
+  <div class="actbar noimp"><button class="volver" onclick="ir('menu')">← Menú</button><h2>Certificado</h2></div>
+  <div class="cert" id="cert-caja"></div>
+  <div class="profe">El certificado enseña la escena de la actividad 10. Léela con él en voz alta antes de imprimir: es el principio de su historia de la clase 5.<div style="margin-top:8px"><button class="hbtn" id="c-forzar">Abrir el certificado sin todas las ⭐</button></div></div>
+</section>
+
+<section class="pant" id="p-plan">
+  <div class="actbar"><button class="volver" onclick="ir('menu')">← Menú</button><h2>Plan de clase</h2></div>
+  <div class="plan" id="plan-caja"></div>
+</section>
+</div>
+<script>
+(function(){
+"use strict";
+
+/* ════════ AYUDAS ════════ */
+const $ = (s, c) => (c || document).querySelector(s);
+const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
+const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const azar = a => a[Math.floor(Math.random() * a.length)];
+const baraja = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ════════ ESTADO (solo en memoria) ════════ */
+const S = { nombre: '', est: 0, hechas: {}, sonido: true, forzado: false };
+const G = {};
+
+/* ════════ SONIDO Y VOZ ════════ */
+let AC = null;
+function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (AC.state === 'suspended') AC.resume(); return AC; }
+function tono(f1, f2, dur, tipo, vol, t0) {
+  if (!S.sonido) return; const a = ac(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + (t0 || 0);
+  o.type = tipo || 'sine'; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2 || f1, t + dur);
+  g.gain.setValueAtTime(vol || .18, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + .02);
+}
+const sOk = () => { tono(523, 523, .12, 'triangle', .2); tono(659, 659, .12, 'triangle', .2, .1); tono(784, 1046, .25, 'triangle', .2, .2); };
+const sMal = () => tono(200, 120, .3, 'sawtooth', .1);
+const sPop = () => tono(900, 300, .12, 'square', .08);
+const sLapiz = () => { for (let i = 0; i < 6; i++) tono(1800 + Math.random() * 900, 900, .05, 'sawtooth', .025, i * .09); };
+const sEstrella = () => [523, 659, 784, 1046, 1318].forEach((f, i) => tono(f, f, .18, 'triangle', .18, i * .09));
+let VOZ = null;
+function cargaVoces() { if (!window.speechSynthesis) return; const vs = speechSynthesis.getVoices(); VOZ = vs.find(v => /^es[-_]ES/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null; }
+if (window.speechSynthesis) { cargaVoces(); speechSynthesis.onvoiceschanged = cargaVoces; }
+const sinMarcas = t => String(t).replace(/<[^>]+>/g, ' ').replace(/[{}]/g, '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
+function habla(t, rate) {
+  if (!window.speechSynthesis || !S.sonido) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(sinMarcas(t)); u.lang = 'es-ES'; if (VOZ) u.voice = VOZ; u.pitch = 1.15; u.rate = rate || .9; speechSynthesis.speak(u); } catch (e) {}
+}
+
+/* ════════ EFECTOS ════════ */
+const PAL = ['#FF5A5F', '#FFB020', '#FFD23F', '#2BC48A', '#3EE0E8', '#3EA0FF', '#C56BFF', '#FF6FB5'];
+const ELOGIOS = ['¡Genial!', '¡Bravo!', '¡Crack!', '¡Súper!', '¡Toma ya!', '¡Exacto!', '¡Brutal!'];
+function elogio(t) {
+  const d = document.createElement('div'); d.className = 'elogio';
+  d.innerHTML = Array.from(t || azar(ELOGIOS)).map((l, i) => '<span style="color:' + PAL[i % PAL.length] + '">' + (l === ' ' ? '&nbsp;' : l) + '</span>').join('');
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1450);
+}
+function confeti(n, em) {
+  if (REDUCE) return; em = em || ['⭐', '✏️', '💥', '📖', '✨', '🖍️'];
+  for (let i = 0; i < (n || 18); i++) {
+    const s = document.createElement('span'); s.className = 'confeti'; s.textContent = azar(em); s.style.left = (Math.random() * 100) + 'vw'; s.style.top = '-50px'; document.body.appendChild(s);
+    s.animate([{ transform: 'translateY(0) rotate(0)' }, { transform: 'translateY(' + (innerHeight + 100) + 'px) rotate(' + (Math.random() * 720 - 360) + 'deg)' }], { duration: 1600 + Math.random() * 1200, easing: 'cubic-bezier(.3,.6,.6,1)', delay: Math.random() * 300 }).onfinish = () => s.remove();
+  }
+}
+
+/* ════════ BOLI, EL LÁPIZ ════════ */
+function boliSVG() {
+  const K = 'stroke="#0B0E18" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+  return '<svg class="boli" viewBox="0 0 120 210" role="img" aria-label="Boli, el lápiz"><g class="cuerpo">' +
+    '<path class="brazo" d="M30 112 L10 130" ' + K + ' fill="none"/><circle cx="9" cy="131" r="5" fill="#FFD23F" ' + K + '/>' +
+    '<g class="brazo" style="animation-delay:-.7s"><path d="M90 108 L110 90" ' + K + ' fill="none"/><circle cx="111" cy="88" r="5" fill="#FFD23F" ' + K + '/></g>' +
+    '<rect x="32" y="8" width="56" height="34" rx="12" fill="#FF8FB1" ' + K + '/>' +
+    '<rect x="30" y="40" width="60" height="18" fill="#C0C7D6" ' + K + '/><path d="M30 46 H90 M30 52 H90" stroke="#8C93B4" stroke-width="2"/>' +
+    '<rect x="30" y="56" width="60" height="96" fill="#FFD23F" ' + K + '/><rect x="52" y="58" width="16" height="92" fill="#FFB020"/>' +
+    '<path d="M30 150 L60 198 L90 150 Z" fill="#F6C89F" ' + K + '/><path d="M51 184 L60 199 L69 184 Z" fill="#2A2A3E" ' + K + '/>' +
+    '<g class="ojos"><ellipse cx="47" cy="92" rx="8" ry="10" fill="#fff" ' + K + '/><ellipse cx="73" cy="92" rx="8" ry="10" fill="#fff" ' + K + '/>' +
+    '<circle cx="49" cy="94" r="4" fill="#0B0E18"/><circle cx="75" cy="94" r="4" fill="#0B0E18"/><circle cx="50.5" cy="92" r="1.4" fill="#fff"/><circle cx="76.5" cy="92" r="1.4" fill="#fff"/></g>' +
+    '<circle cx="40" cy="110" r="5" fill="#FF8FB1" opacity=".8"/><circle cx="80" cy="110" r="5" fill="#FF8FB1" opacity=".8"/>' +
+    '<path d="M50 112 Q60 122 70 112" ' + K + ' fill="none"/></g></svg>';
+}
+function boliDibuja(ms) { $$('.charla .boli').forEach(b => { b.classList.add('dibuja'); setTimeout(() => b.classList.remove('dibuja'), ms || 900); }); sLapiz(); }
+
+/* ════════ NAVEGACIÓN ════════ */
+let SALIR = null, TIMERS = [], ACT = null;
+const N = () => ACTS.length;
+function paraTodo() { TIMERS.forEach(t => { clearTimeout(t); clearInterval(t); }); TIMERS = []; if (SALIR) { try { SALIR(); } catch (e) {} SALIR = null; } }
+function ir(id) {
+  paraTodo(); try { speechSynthesis.cancel(); } catch (e) {}
+  $$('.pant').forEach(s => s.classList.remove('on')); $('#p-' + id).classList.add('on'); scrollTo({ top: 0, behavior: REDUCE ? 'auto' : 'smooth' });
+  if (id === 'menu') pintaMenu(); if (id === 'cert') pintaCert(); if (id === 'plan') $('#plan-caja').innerHTML = planHTML();
+}
+function abrir(id) {
+  const a = ACTS.find(x => x.id === id); if (!a) return; ir('act'); const s = $('#p-act');
+  s.innerHTML = '<div class="actbar"><button class="volver" onclick="ir(\'menu\')">← Menú</button><h2>' + (ACTS.indexOf(a) + 1) + ' · ' + a.t + '</h2><div class="prog"><span class="cuenta">0 / ' + a.n + '</span><span class="pista"><i></i></span></div></div>' +
+    '<div class="charla"><div class="cara">' + boliSVG() + '</div><div class="bocadillo" id="bo">' + a.bo + '<span class="en">' + a.boEn + '</span></div></div>' +
+    (a.orden ? '<div class="orden">' + a.orden + '</div>' : '') + '<div id="zona"></div><div class="nota-en">' + (a.en || '') + '</div><div class="profe">' + a.nota + '</div>';
+  ACT = a; a.init($('#zona'));
+}
+window.ir = ir; window.abrir = abrir;
+function prog(n) { const s = $('#p-act'); s.querySelector('.cuenta').textContent = n + ' / ' + ACT.n; s.querySelector('.pista i').style.width = Math.min(100, n / ACT.n * 100) + '%'; }
+function cerrar(msg) {
+  const id = ACT.id; sEstrella(); confeti(28); elogio('¡Estrella!');
+  if (!S.hechas[id]) { S.hechas[id] = true; S.est++; $('#est').textContent = S.est; const ch = $('#chip'); ch.classList.remove('salta'); void ch.offsetWidth; ch.classList.add('salta'); }
+  if (msg) { const d = document.createElement('div'); d.className = 'msg'; d.style.fontSize = 'clamp(26px,4vw,40px)'; d.textContent = '⭐ ' + msg; $('#zona').appendChild(d); }
+  TIMERS.push(setTimeout(() => { if ($('#p-act').classList.contains('on')) ir('menu'); }, 2400));
+}
+function bo(es, en, voz) { const b = $('#bo'); if (!b) return; b.innerHTML = es + '<span class="en">' + (en || '') + '</span>'; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); if (voz !== false) habla(es); }
+const COLS_T = ['#FFB4A2', '#9AD8FF', '#FFD166', '#C7A8FF', '#7CE3B1', '#FF9BB0', '#FFA46B', '#68E0D8', '#F0F07A', '#B5F0C8', '#FFC9E8', '#BFD4FF'];
+function pintaMenu() {
+  const m = $('#menu'); m.innerHTML = '';
+  ACTS.forEach((a, i) => {
+    const b = document.createElement('button'); b.className = 'tarjeta' + (S.hechas[a.id] ? ' hecha' : ''); b.style.background = COLS_T[i % COLS_T.length]; b.style.animationDelay = (i * .04) + 's';
+    b.innerHTML = '<span class="min">' + a.min + ' min</span><span class="e" style="animation-delay:' + (i * .2) + 's">' + a.e + '</span><b>' + (i + 1) + '. ' + a.t + '</b><span class="d">' + a.d + '</span>';
+    b.onclick = () => { sPop(); abrir(a.id); }; m.appendChild(b);
+  });
+  const ab = S.est >= N() || S.forzado;
+  const c = document.createElement('button'); c.className = 'tarjeta especial' + (ab ? '' : ' candado');
+  c.innerHTML = '<span class="e">' + (ab ? '🏆' : '🔒') + '</span><b>Certificado</b><span class="d">' + (ab ? '¡Ya puedes abrirlo!' : 'Se abre con ' + N() + ' ⭐') + '</span>';
+  c.onclick = () => { if (S.est >= N() || S.forzado) ir('cert'); else { sMal(); habla('Te faltan ' + (N() - S.est) + ' estrellas'); } }; m.appendChild(c);
+  const p = document.createElement('button'); p.className = 'tarjeta especial'; p.innerHTML = '<span class="e">🗂️</span><b>Plan de clase</b><span class="d">Para el profe</span>'; p.onclick = () => ir('plan'); m.appendChild(p);
+  const n = S.est;
+  $('#bm').innerHTML = (n === 0 ? '¡Mi cuaderno está vacío! Elige un juego y lo llenamos de historias. ✏️' : n < N() ? '¡Llevas ' + n + ' estrella' + (n > 1 ? 's' : '') + '! ¿Seguimos?' : '¡Todas! Abre tu certificado 🏆') +
+    '<span class="en">' + (n === 0 ? 'My notebook is empty! Pick a game.' : n < N() ? 'Shall we go on?' : 'Open your certificate!') + '</span>';
+}
+
+/* ════════ LAS DOS CAPAS ════════
+   🎨 EL DECORADO (imperfecto): cómo era todo cuando pasó algo.
+   💥 ¡PUM! (indefinido): lo que pasó de repente.
+   En el texto: {era} = decorado · [oí] = ¡PUM! */
+const F = {
+  ser:   { f: 'era',    c: '#FF6FB5', e: '🌙', en: 'was (how things were)', q: '¿Cuándo era? ¿Cómo era?', ej: 'Era de noche.' },
+  haber: { f: 'había',  c: '#14B8C4', e: '🌳', en: 'there was / there were', q: '¿Qué había?', ej: 'Había mucha gente.' },
+  hacer: { f: 'hacía',  c: '#FFB020', e: '🌡️', en: 'it was (weather)', q: '¿Qué tiempo hacía?', ej: 'Hacía frío.' },
+  estar: { f: 'estaba', c: '#2BC48A', e: '📍', en: 'I was (place / mood)', q: '¿Dónde estaba? ¿Cómo estaba?', ej: 'Estaba en mi cuarto.' },
+  tener: { f: 'tenía',  c: '#3EA0FF', e: '🎒', en: 'I had / I was (age, hungry, scared)', q: '¿Qué tenía?', ej: 'Tenía miedo.' }
+};
+const FK = Object.keys(F);
+const FONDO_C = { era: '#FF6FB5', había: '#14B8C4', hacía: '#FFB020', estaba: '#2BC48A', tenía: '#3EA0FF', llovía: '#14B8C4', iba: '#FF5A5F', decía: '#C56BFF', vivía: '#8B5CF6', jugaba: '#8B5CF6' };
+const PUM_C = { fui: '#FF5A5F', fue: '#FF5A5F', hice: '#FFB020', hizo: '#FFB020', tuve: '#3EA0FF', tuvo: '#3EA0FF', estuve: '#2BC48A', estuvo: '#2BC48A', dije: '#C56BFF', dijo: '#C56BFF' };
+const ACC = '#E11D48';
+/* decorado: pastilla discontinua y el final -aba / -ía en blanco */
+const fd = f => { const m = f.match(/^(.*?)(aba|ía)$/i), c = FONDO_C[f.toLowerCase()] || '#8B5CF6';
+  return '<span class="vb fd" style="background:' + c + '">' + (m ? m[1] + '<span class="tr">' + m[2] + '</span>' : f) + '</span>'; };
+/* ¡PUM!: bloque inclinado, la última letra en blanco (como en la clase 3) */
+const pm = f => '<span class="vb pm" style="background:' + (PUM_C[f.toLowerCase()] || ACC) + '">' + f.slice(0, -1) + '<span class="tr">' + f.slice(-1) + '</span></span>';
+const marca = t => esc(t).replace(/\{([^}]+)\}/g, (m, f) => fd(f)).replace(/\[([^\]]+)\]/g, (m, f) => pm(f));
+const limpio = t => String(t).replace(/[{}\[\]]/g, '');
+/* marca una palabra concreta dentro de una frase (sirve con tildes: oí, apareció) */
+const marcaPal = (t, w, tipo) => t.replace(new RegExp('(?<![\\p{L}])(' + w + ')(?![\\p{L}])', 'iu'), tipo === 'fd' ? '{$1}' : '[$1]');
+const CAPA_FD = '<span class="capa fd">🎨 decorado</span>', CAPA_PM = '<span class="capa pm">💥 ¡PUM!</span>';
+
+/* viñeta de dos capas */
+function vineta2(x, fase, o) {
+  o = o || {};
+  return '<div class="vineta dos' + (fase > 1 ? ' con-pum' : '') + (o.estatica ? ' estatica' : '') + (o.sinPie ? ' sin-pie' : '') + '" style="--c:' + (x.c || '#E7F0FF') + '"><svg class="marco" viewBox="0 0 300 200" preserveAspectRatio="none"><rect x="4.5" y="4.5" width="291" height="191" rx="6"/></svg>' +
+    (x.cap ? '<div class="cap">' + esc(x.cap) + '</div>' : '') +
+    (fase >= 1 ? '<div class="fondo-l">' + x.fe.map(e => '<span class="em">' + e + '</span>').join('') + '</div>' : '<div class="escena-v"><span class="em e1">✏️</span></div>') +
+    (fase >= 2 ? '<div class="pum-l"><span class="em">' + x.pe + '</span></div><div class="ono">' + esc(x.ono) + '</div>' : '') +
+    (o.sinPie ? '' : '<div class="pie">' + (fase >= 1 ? marca(x.ft) : '…') + (fase >= 2 ? '<span class="l2">' + marca(x.pt) + '</span>' : '') + '</div>') + '</div>';
+}
+
+/* las seis escenas de la clase */
+const ESC = [
+  { cap: 'ESA NOCHE…', c: '#D9DEFF', fe: ['🌙', '🌬️', '🏚️'], ft: '{Era} de noche. {Hacía} mucho viento.', pe: '🔊', ono: '¡CRAC!', pt: 'De repente, [oí] un ruido.', en: 'It was night. It was very windy. Suddenly, I heard a noise.' },
+  { cap: 'EN VERANO…', c: '#BDEBFF', fe: ['☀️', '🏖️', '👨‍👩‍👧'], ft: '{Hacía} sol. {Había} mucha gente en la playa.', pe: '🐬', ono: '¡SPLASH!', pt: 'De repente, [apareció] un delfín.', en: 'It was sunny. There were lots of people. Suddenly, a dolphin appeared.' },
+  { cap: 'EL DOMINGO…', c: '#FFE3F1', fe: ['🛏️', '😴', '🕘'], ft: '{Estaba} en mi cuarto. {Tenía} mucho sueño.', pe: '📱', ono: '¡RIIING!', pt: 'De repente, [sonó] el teléfono.', en: 'I was in my room. I was very sleepy. Suddenly, the phone rang.' },
+  { cap: 'MI CUMPLE…', c: '#FFF0C2', fe: ['🎂', '🎈', '😄'], ft: '{Era} mi cumpleaños. {Estaba} muy contento.', pe: '🌧️', ono: '¡PLOF!', pt: 'De repente, [empezó] a llover.', en: 'It was my birthday. I was very happy. Suddenly, it started to rain.' },
+  { cap: 'EN EL BOSQUE…', c: '#D2F7E6', fe: ['🌲', '🌫️', '😨'], ft: '{Había} mucha niebla. {Tenía} miedo.', pe: '🐕', ono: '¡GUAU!', pt: 'De repente, mi perro [salió] corriendo.', en: 'There was a lot of fog. I was scared. Suddenly, my dog ran off.' },
+  { cap: 'EL LUNES…', c: '#FFE2C2', fe: ['🏫', '👩‍🏫', '📚'], ft: '{Era} lunes. La profe {estaba} en la pizarra.', pe: '🐈', ono: '¡MIAU!', pt: 'De repente, [entró] un gato en la clase.', en: 'It was Monday. The teacher was at the board. Suddenly, a cat came into the class.' }
+];
+
+/* ════════════════════════════════════════════════════════════════
+   LAS 10 ACTIVIDADES
+   ════════════════════════════════════════════════════════════════ */
+const SI = 'style="background:var(--ok);color:#fff"';
+
+const ACTS = [
+/* ─── 1 · EL DECORADO DE BOLI ─── */
+{ id: 'decorado', e: '🎨', t: 'Boli pinta el decorado', d: 'Primero el fondo… ¡luego PUM!', min: 7, n: 6,
+  bo: 'Yo dibujo en dos capas. Primero pinto el decorado… y luego, ¡PUM!, pasa algo.', boEn: 'I draw in two layers. First I paint the background… then, BOOM, something happens.', orden: 'Fondo… y ¡PUM!',
+  en: 'Press 🎨 to paint the background (how things were). Press 💥 for what happened suddenly. Repeat both sentences.',
+  nota: '<b>Objetivo:</b> ver las dos capas antes de explicar nada. El decorado sale despacio y se queda quieto (es una foto: <i>era, había, hacía, estaba, tenía</i>). El ¡PUM! salta encima (es lo que pasa: <i>oí, apareció, sonó</i>).<span class="guion">"Mira. ¿Pasa algo? No… es solo el decorado: era de noche, hacía viento. Y ahora… ¡PUM! De repente, oí un ruido."</span>Fíjate en la forma: el decorado va en pastilla discontinua y termina en <b>-aba / -ía</b>; el ¡PUM! va en bloque y es el pasado de la clase 3.<b>Criterio:</b> que repita las dos frases de cada escena; desde la cuarta, que lea él el decorado antes de que hable Boli. Al final sale la regla: pregúntale <q>¿Yo estaba o él estaba?</q> (¡son iguales!).',
+  init(z) {
+    let k = 0, fase = 0;
+    z.innerHTML = '<div class="comic-grande" id="dg"></div><div class="nota-en" id="de" style="display:none"></div>' +
+      '<div class="botonera"><button class="big fd" id="b1">🎨 Pinta el decorado</button><button class="big pm" id="b2" disabled>💥 ¡PUM!</button><button class="big" id="b3" disabled>Siguiente ▶</button></div><div id="dr"></div>';
+    const pinta = () => { $('#dg').innerHTML = vineta2(ESC[k], fase); $('#b1').disabled = fase !== 0; $('#b2').disabled = fase !== 1; $('#b3').disabled = fase !== 2 || k >= ESC.length - 1; };
+    $('#b1').onclick = () => { fase = 1; pinta(); boliDibuja(1300); TIMERS.push(setTimeout(() => habla(limpio(ESC[k].ft), .85), 900)); };
+    $('#b2').onclick = () => {
+      fase = 2; pinta(); tono(120, 60, .25, 'square', .2); tono(900, 300, .2, 'sawtooth', .08, .05); TIMERS.push(setTimeout(() => habla(limpio(ESC[k].pt)), 500));
+      if (document.body.classList.contains('en-on')) { $('#de').style.display = 'block'; $('#de').textContent = ESC[k].en; }
+      prog(k + 1);
+      if (k === ESC.length - 1) { $('#b3').disabled = true; TIMERS.push(setTimeout(regla, 2600)); }
+    };
+    $('#b3').onclick = () => { if (k < ESC.length - 1) { k++; fase = 0; pinta(); sPop(); } };
+    const regla = () => {
+      $('#dr').innerHTML = '<div class="regla2"><div><h3>🎨 El decorado</h3><div class="lin">' + FK.map(f => F[f].e + ' ' + fd(F[f].f) + ' <small>' + F[f].q + '</small>').join('<br>') + '</div></div>' +
+        '<div style="animation-delay:.3s"><h3>💥 ¡PUM!</h3><div class="lin">De repente… / Entonces…<br>' + ['oí', 'apareció', 'sonó', 'empezó', 'salió'].map(pm).join(' ') + '<br>' + ['fui', 'hice', 'tuve', 'dije'].map(pm).join(' ') + '<br><small>¡El pasado de la clase 3!</small></div></div></div>' +
+        '<div class="panel" style="margin-top:12px;text-align:center"><div class="frase">🙋 yo ' + fd('estaba') + ' = 👉 él ' + fd('estaba') + '</div><div class="msg">En el decorado, yo y él son iguales.</div></div>';
+      habla('El decorado: era, había, hacía, estaba, tenía. Y de repente… ¡pum!'); TIMERS.push(setTimeout(() => cerrar('¡Seis escenas!'), 6000));
+    };
+    pinta();
+  } },
+
+/* ─── 2 · LLUVIA DE FRASES ─── */
+{ id: 'lluvia', e: '🌧️', t: 'Lluvia de frases', d: '¿Decorado o ¡PUM!? ¡Antes del suelo!', min: 5, n: 12,
+  bo: '¡Caen frases del cielo! ¿Es decorado o es ¡PUM!? ¡Rápido, antes de que toquen el suelo!', boEn: 'Sentences are falling! Background or BOOM? Quick, before they hit the floor!', orden: '¿Decorado o ¡PUM!?',
+  en: 'Background (how things were) or BOOM (what happened)? Tap before the sentence hits the floor. Keys: ← and →.',
+  nota: '<b>Objetivo:</b> separar las dos capas a toda velocidad. Las frases salen <b>sin colores</b> a propósito: aquí tiene que decidir él. La pista: ¿es una foto quieta (era, hacía, estaba…) o algo que pasa (de repente, entonces, fui, dije…)?<span class="guion">"¿Hacía mucho frío… es una foto o pasa algo? ¡Foto! Decorado."</span>Cada frase cae un poco más rápido que la anterior. Si llega al suelo cuenta como fallo, pero sigue.<b>Criterio:</b> 10 de 12, sigue. Si falla las de <i>estaba / tenía</i>, vuelve a la actividad 1 y que lea solo los decorados.',
+  init(z) {
+    const FDS = ['Era de noche.', 'Hacía mucho frío.', 'Había un perro en la puerta.', 'Estaba en el parque.', 'Tenía ocho años.', 'Mi abuela estaba en la cocina.', 'Llovía mucho.', 'Tenía mucha hambre.', 'Era un día muy bonito.', 'Había mucha nieve.', 'Mi hermano estaba muy cansado.'];
+    const PMS = ['De repente, oí un grito.', 'Entonces, mi hermano abrió la puerta.', 'De repente, el perro saltó.', 'Fui a la ventana.', 'De repente, apareció un fantasma.', 'Dije: «¡Socorro!».', 'Hice una foto.', 'De repente, se fue la luz.', 'Tuve una idea genial.', 'Encontré una llave.', 'Mi madre dijo: «¡Corre!».'];
+    const IT = baraja(baraja(FDS).slice(0, 6).map(t => [t, 'fd']).concat(baraja(PMS).slice(0, 6).map(t => [t, 'pm'])));
+    let i = 0, ok = 0, raf, bloq, y0;
+    z.innerHTML = '<div class="cielo" id="lc"><div class="gota" id="lg"></div></div><div class="dos-cajas"><button class="fd" data-c="fd"><span class="e">🎨</span>DECORADO<small>era · hacía · estaba…</small></button><button class="pm" data-c="pm"><span class="e">💥</span>¡PUM!<small>de repente · fui · dije…</small></button></div><div class="msg" id="lm"></div>';
+    const g = $('#lg');
+    const ronda = () => {
+      bloq = false; const [t] = IT[i]; g.className = 'gota'; g.textContent = t; $('#lm').textContent = '';
+      const H = $('#lc').clientHeight - g.offsetHeight - 26, D = Math.max(3600, 7600 - i * 340), t0 = performance.now();
+      const tick = now => { const k = Math.min(1, (now - t0) / D); y0 = k * H; g.style.top = y0 + 'px'; if (k >= 1) resp(null); else raf = requestAnimationFrame(tick); };
+      if (REDUCE) { g.style.top = (H / 2) + 'px'; } else raf = requestAnimationFrame(tick);
+    };
+    const resp = c => {
+      if (bloq) return; bloq = true; cancelAnimationFrame(raf); const [t, q] = IT[i];
+      const marcada = q === 'fd' ? marcaPal(t, 'era|hacía|había|estaba|tenía|llovía', 'fd') : marcaPal(t, 'oí|abrió|saltó|fui|apareció|dije|hice|fue|tuve|encontré|dijo', 'pm');
+      if (c === q) { ok++; sOk(); g.className = 'gota bien'; } else { sMal(); g.className = 'gota malo'; }
+      g.innerHTML = marca(marcada);
+      $('#lm').innerHTML = (c === q ? '✅ ' : c === null ? '⏰ ' : '🙈 ') + (q === 'fd' ? CAPA_FD : CAPA_PM);
+      habla(t); i++; prog(i);
+      if (i < IT.length) TIMERS.push(setTimeout(ronda, 1700)); else TIMERS.push(setTimeout(() => cerrar(ok + ' de 12'), 1600));
+    };
+    $$('.dos-cajas button').forEach(b => b.onclick = () => resp(b.dataset.c));
+    const tecla = e => { if (e.key === 'ArrowLeft') resp('fd'); if (e.key === 'ArrowRight') resp('pm'); };
+    document.addEventListener('keydown', tecla);
+    window._lluvia = () => IT[i] && IT[i][1];
+    SALIR = () => { cancelAnimationFrame(raf); document.removeEventListener('keydown', tecla); };
+    ronda();
+  } },
+
+/* ─── 3 · EL INTERRUPTOR ─── */
+{ id: 'interruptor', e: '🎚️', t: 'El interruptor', d: 'Dos formas: ¿cuál va?', min: 6, n: 10,
+  bo: 'Cada verbo tiene dos formas: la del decorado y la del ¡PUM! Pulsa el lado bueno del interruptor.', boEn: 'Each verb has two forms: background and BOOM. Press the right side of the switch.', orden: '¿Cuál va?',
+  en: 'Choose the right form. Background (estaba, tenía, era…) or what happened (estuve, tuve, fue…)?',
+  nota: '<b>Objetivo:</b> elegir entre las dos formas <b>del mismo verbo</b>: estaba / estuve, tenía / tuve, era / fue, hacía / hizo. Las pistas: <b>cuando…</b> y la edad (<i>tenía seis años</i>) llevan decorado; <b>de repente, entonces, al final</b> llevan ¡PUM!.<span class="guion">"Yo ___ en el sofá cuando entró mi hermano. ¿Estaba o estuve? Es el decorado: ¿dónde estaba cuando pasó? ¡Estaba!"</span>Si falla, Boli le dice qué capa era. <b>Criterio:</b> que lea la frase entera con la forma buena. Si confunde tenía / tuve con la edad, repite la regla: <q>los años, siempre tenía</q>.',
+  init(z) {
+    const IT = baraja([['Cuando salí de casa, ___ mucho frío.', 'hacía', 'hizo', 'fd'], ['___ en mi cuarto cuando sonó el teléfono.', 'Estaba', 'Estuve', 'fd'], ['De repente, ___ una idea genial.', 'tuve', 'tenía', 'pm'],
+      ['Cuando ___ cinco años, vivía en un piso.', 'tenía', 'tuve', 'fd'], ['___ de noche y no había luz.', 'Era', 'Fue', 'fd'], ['De repente, mi perro ___ por la ventana.', 'saltó', 'saltaba', 'pm'],
+      ['Yo ___ en el sofá cuando entró mi hermano.', 'estaba', 'estuve', 'fd'], ['Entonces, mi madre ___: «¡A la cama!».', 'dijo', 'decía', 'pm'], ['La casa ___ muy vieja y daba miedo.', 'era', 'fue', 'fd'],
+      ['Al final, ___ a casa corriendo.', 'fui', 'iba', 'pm'], ['Mi abuelo ___ muy cansado cuando llegamos.', 'estaba', 'estuvo', 'fd'], ['De repente, ___ un ruido en la cocina.', 'oí', 'oía', 'pm']]).slice(0, 10);
+    let i = 0, bloq;
+    z.innerHTML = '<div class="panel"><div class="frase" id="iq"></div><div class="inter"><div class="caja-i" id="ib"></div></div><div class="msg" id="im"></div></div>';
+    const ronda = () => {
+      bloq = false; const it = IT[i]; $('#iq').innerHTML = esc(it[0]).replace('___', '<span class="hueco">?</span>'); $('#im').textContent = '';
+      $('#ib').innerHTML = baraja([it[1], it[2]]).map(o => '<button data-o="' + o + '">' + o + '</button>').join('');
+      $$('#ib button').forEach(b => b.onclick = () => {
+        if (bloq) return;
+        if (b.dataset.o !== it[1]) { sMal(); b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 450); $('#im').innerHTML = it[3] === 'fd' ? '🤔 Es el ' + CAPA_FD + ': ¿cómo era todo?' : '🤔 Es un ' + CAPA_PM + ': ¡pasó de repente!'; return; }
+        bloq = true; sOk(); b.classList.add('si'); tono(500, 900, .08, 'square', .06);
+        const marcada = it[0].replace('___', it[3] === 'fd' ? '{' + it[1] + '}' : '[' + it[1] + ']');
+        $('#iq').innerHTML = marca(marcada); $('#im').innerHTML = '✅ ' + (it[3] === 'fd' ? CAPA_FD : CAPA_PM); habla(limpio(marcada));
+        i++; prog(i); if (i < IT.length) TIMERS.push(setTimeout(ronda, 1900)); else TIMERS.push(setTimeout(() => cerrar('¡Diez interruptores!'), 1700));
+      });
+    };
+    window._inter = () => IT[i] && IT[i][1];
+    ronda();
+  } },
+
+/* ─── 4 · EL DIRECTOR ─── */
+{ id: 'director', e: '🎥', t: 'El director', d: 'Completa la escena: dos huecos', min: 6, n: 8,
+  bo: 'Tú eres el director. Mira la escena y completa el guion: primero el decorado, luego el ¡PUM!', boEn: 'You are the director. Look at the scene and fill in the script: first the background, then the BOOM.', orden: 'Completa la escena',
+  en: 'Row 1: which background verb fits? (era de noche, hacía frío, había gente, estaba en…, tenía miedo). Row 2: what happened?',
+  nota: '<b>Objetivo:</b> dos cosas en una frase. En la fila 1 elige <b>qué verbo de decorado</b> va con cada cosa: <i>era</i> + de noche / lunes / mi cumple; <i>hacía</i> + frío / sol; <i>había</i> + gente / niebla; <i>estaba</i> + en un sitio / contento; <i>tenía</i> + años / miedo / hambre. En la fila 2, el ¡PUM! en indefinido.<span class="guion">"¿Era frío o hacía frío? ¡Hacía! El tiempo va con hacía."</span><b>Criterio:</b> que diga las dos frases seguidas en voz alta cuando estén bien. <b>Se puede saltar</b> si la clase es de 50 minutos.',
+  init(z) {
+    const IT = baraja([
+      { e: ['🌙', '🏚️'], p: '🔊', t: ['___ de noche.', 'De repente, ___ un ruido.'], g1: ['Era', 'Hacía', 'Tenía'], g2: ['oí', 'oía', 'oigo'] },
+      { e: ['🥶', '❄️'], p: '⛄', t: ['___ mucho frío.', 'De repente, mi hermano ___ un muñeco de nieve.'], g1: ['Hacía', 'Era', 'Había'], g2: ['hizo', 'hacía', 'hace'] },
+      { e: ['🏖️', '👨‍👩‍👧'], p: '🦀', t: ['___ mucha gente en la playa.', 'De repente, ___ un cangrejo en mi toalla.'], g1: ['Había', 'Estaba', 'Tenía'], g2: ['apareció', 'aparecía', 'aparece'] },
+      { e: ['🛏️', '😴'], p: '📱', t: ['___ en mi cama.', 'De repente, ___ el teléfono.'], g1: ['Estaba', 'Había', 'Era'], g2: ['sonó', 'sonaba', 'suena'] },
+      { e: ['🎂', '6️⃣'], p: '🎁', t: ['___ seis años.', 'De repente, ___ un regalo debajo de la mesa.'], g1: ['Tenía', 'Era', 'Hacía'], g2: ['encontré', 'encontraba', 'encuentro'] },
+      { e: ['🏫', '📅'], p: '🐈', t: ['___ lunes.', 'De repente, ___ un gato en la clase.'], g1: ['Era', 'Había', 'Estaba'], g2: ['entró', 'entraba', 'entra'] },
+      { e: ['🌲', '😨'], p: '🐕', t: ['___ mucho miedo.', 'De repente, mi perro ___ corriendo.'], g1: ['Tenía', 'Estaba', 'Hacía'], g2: ['salió', 'salía', 'sale'] },
+      { e: ['☀️', '🌳'], p: '🌧️', t: ['___ sol en el parque.', 'De repente, ___ a llover.'], g1: ['Hacía', 'Era', 'Tenía'], g2: ['empezó', 'empezaba', 'empieza'] },
+      { e: ['🏠', '👵'], p: '🆘', t: ['Mi abuela ___ en la cocina.', 'De repente, ___: «¡Socorro!».'], g1: ['estaba', 'había', 'tenía'], g2: ['dijo', 'decía', 'dice'] },
+      { e: ['🚗', '🛣️'], p: '💡', t: ['___ en el coche con mi madre.', 'De repente, ___ una idea genial.'], g1: ['Estaba', 'Era', 'Hacía'], g2: ['tuve', 'tenía', 'tengo'] }
+    ]).slice(0, 8);
+    let i = 0, s1 = null, s2 = null, bloq;
+    z.innerHTML = '<div class="panel"><div class="escenario" id="re"></div><div class="frase" id="rq" style="margin-top:6px"></div>' +
+      '<div class="fila-op" id="r1"></div><div class="fila-op" id="r2"></div><div class="msg" id="rm"></div></div>';
+    const frase = () => { const it = IT[i]; return '1️⃣ ' + esc(it.t[0]).replace('___', s1 ? '<b>' + s1 + '</b>' : '<span class="hueco">?</span>') + '<br>2️⃣ ' + esc(it.t[1]).replace('___', s2 ? '<b>' + s2 + '</b>' : '<span class="hueco">?</span>'); };
+    const ronda = () => {
+      bloq = false; s1 = s2 = null; const it = IT[i];
+      $('#re').innerHTML = it.e.join(' ') + ' <span class="pumi">' + it.p + '</span>'; $('#rq').innerHTML = frase(); $('#rm').textContent = '';
+      $('#r1').innerHTML = '<span class="lbl">1 · 🎨 DECORADO</span>' + baraja(it.g1).map(o => '<button class="op" data-o="' + o + '">' + o + '</button>').join('');
+      $('#r2').innerHTML = '<span class="lbl">2 · 💥 ¡PUM!</span>' + baraja(it.g2).map(o => '<button class="op" data-o="' + o + '">' + o + '</button>').join('');
+      $$('#r1 .op').forEach(b => b.onclick = () => { if (bloq) return; s1 = b.dataset.o; $$('#r1 .op').forEach(x => x.classList.toggle('sel', x === b)); sPop(); prueba(); });
+      $$('#r2 .op').forEach(b => b.onclick = () => { if (bloq) return; s2 = b.dataset.o; $$('#r2 .op').forEach(x => x.classList.toggle('sel', x === b)); sPop(); prueba(); });
+    };
+    const prueba = () => {
+      $('#rq').innerHTML = frase(); if (!s1 || !s2) return; const it = IT[i];
+      const b1 = s1 === it.g1[0], b2 = s2 === it.g2[0];
+      if (b1 && b2) {
+        bloq = true; sOk(); const txt = it.t[0].replace('___', '{' + s1 + '}') + ' ' + it.t[1].replace('___', '[' + s2 + ']');
+        $('#rq').innerHTML = marca(txt); $('#rm').textContent = '🎬 ¡Corten! ¡Escena perfecta!'; habla(limpio(txt)); i++; prog(i);
+        if (i < IT.length) TIMERS.push(setTimeout(ronda, 2600)); else TIMERS.push(setTimeout(() => cerrar('¡Ocho escenas!'), 2200));
+      } else {
+        sMal(); $('#rm').textContent = !b1 ? '🤔 El decorado no es. ' + ({ Hacía: 'El tiempo → hacía.', Era: 'De noche, lunes… → era.', Había: 'Gente, cosas → había.', Estaba: 'Un sitio → estaba.', Tenía: 'Años, miedo → tenía.', estaba: 'Un sitio → estaba.' }[it.g1[0]] || '') : '🤔 El ¡PUM! no es: pasó de repente, ¡una vez!';
+        if (!b1) { s1 = null; $$('#r1 .op').forEach(x => x.classList.remove('sel')); } if (!b2) { s2 = null; $$('#r2 .op').forEach(x => x.classList.remove('sel')); } $('#rq').innerHTML = frase();
+      }
+    };
+    window._dir = () => IT[i] && [IT[i].g1[0], IT[i].g2[0]];
+    ronda();
+  } },
+
+/* ─── 5 · LA LUPA ─── */
+{ id: 'lupa', e: '🔍', t: 'La lupa', d: 'Busca el verbo que está mal', min: 6, n: 8,
+  bo: '¡Alguien ha estropeado mis guiones! En cada frase hay un verbo mal. ¡Encuéntralo con la lupa!', boEn: 'Someone messed up my scripts! One verb in each sentence is wrong. Find it!', orden: '¿Qué palabra está mal?',
+  en: 'Tap the wrong word. Then say the whole sentence correctly.',
+  nota: '<b>Objetivo:</b> reconocer los errores que va a cometer al contar: <b>«de repente» con -aba / -ía</b> (de repente sonaba), <b>la edad con tuve</b> (cuando tuve seis años), <b>estuve en el decorado</b> (yo estuve en la cama cuando…), <b>fue para describir</b> (la casa fue vieja) y dos rebeldes de la clase 3 (hací, dició).<span class="guion">"Lee la frase despacio… ¿qué palabra suena rara? Tócala. Y ahora dila bien."</span><b>Criterio:</b> después de cada una, que diga la frase buena entera. Si toca palabras que no son verbos, recuérdale: <q>busca solo los verbos</q>.',
+  init(z) {
+    const IT = baraja([['De repente, sonaba el teléfono.', 'sonaba', 'De repente, [sonó] el teléfono.'], ['Cuando tuve seis años, vivía en Lima.', 'tuve', 'Cuando {tenía} seis años, {vivía} en Lima.'],
+      ['Era de noche y de repente aparecía un gato.', 'aparecía', '{Era} de noche y de repente [apareció] un gato.'], ['Yo estuve en la cama cuando oí un ruido.', 'estuve', 'Yo {estaba} en la cama cuando [oí] un ruido.'],
+      ['La casa fue muy vieja y tenía un jardín.', 'fue', 'La casa {era} muy vieja y {tenía} un jardín.'], ['Hacía frío y de repente yo hací una foto.', 'hací', '{Hacía} frío y de repente [hice] una foto.'],
+      ['Mi padre estaba en el jardín y entonces dició: «¡Corre!».', 'dició', 'Mi padre {estaba} en el jardín y entonces [dijo]: «¡Corre!».'], ['Había mucha gente y de repente yo fue a la puerta.', 'fue', '{Había} mucha gente y de repente [fui] a la puerta.'],
+      ['De repente, el perro saltaba al agua.', 'saltaba', 'De repente, el perro [saltó] al agua.']]).slice(0, 8);
+    let i = 0, bloq;
+    z.innerHTML = '<span class="lupa-ico">🔍</span><div class="panel"><div class="lupa-frase" id="lf"></div><div class="frase" id="lb"></div><div class="msg" id="lm"></div></div>';
+    const quita = w => w.replace(/[.,:;!¡?¿«»]/g, '');
+    const ronda = () => {
+      bloq = false; const it = IT[i]; $('#lb').innerHTML = ''; $('#lm').textContent = '';
+      $('#lf').innerHTML = it[0].split(' ').map((w, j) => '<button class="palabra" data-w="' + esc(quita(w)) + '">' + esc(w) + '</button>').join('');
+      $$('#lf .palabra').forEach(b => b.onclick = () => {
+        if (bloq) return;
+        if (b.dataset.w !== it[1]) { sMal(); b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 450); $('#lm').textContent = '🙂 Esa está bien. Busca otro verbo.'; return; }
+        bloq = true; sOk(); b.classList.add('pillada'); $('#lb').innerHTML = '✅ ' + marca(it[2]); habla(limpio(it[2]));
+        i++; prog(i); if (i < IT.length) TIMERS.push(setTimeout(ronda, 2600)); else TIMERS.push(setTimeout(() => cerrar('¡Ocho errores cazados!'), 2200));
+      });
+    };
+    window._lupa = () => IT[i] && IT[i][1];
+    ronda();
+  } },
+
+/* ─── 6 · ESCUCHA Y MONTA LA ESCENA ─── */
+{ id: 'escucha', e: '🎧', t: 'Escucha y monta', d: 'Oye la historia y móntala', min: 7, n: 12,
+  bo: 'Te cuento tres historias. Escucha bien y monta el decorado… ¡y el ¡PUM!!', boEn: 'I\'ll tell you three stories. Listen and build the background… and the BOOM!', orden: 'Escucha y monta',
+  en: 'Listen to Boli. Choose: when was it, what was the weather like, where was he, and what happened suddenly?',
+  nota: '<b>Objetivo:</b> entender una historia entera con las dos capas. Las tres historias usan opciones distintas, así que no se puede adivinar: hay que escuchar.<span class="guion">"Escucha… ¿Qué tiempo hacía? Contesta con frase: hacía mucho frío."</span>El texto (📝) solo después. <b>Criterio:</b> que conteste cada pregunta con la frase entera en voz alta antes de tocar. Si falla dos en la misma historia, ponle otra vez el audio.',
+  init(z) {
+    const PQ = [['¿Cuándo era?', [['🌙', 'de noche'], ['🌅', 'por la mañana'], ['🎂', 'mi cumpleaños']]], ['¿Qué tiempo hacía?', [['🥶', 'hacía frío'], ['😎', 'hacía sol'], ['🌧️', 'llovía']]],
+      ['¿Dónde estaba?', [['🌲', 'en el bosque'], ['🏖️', 'en la playa'], ['🏠', 'en casa']]], ['¿Qué pasó de repente?', [['🐺', 'oyó un lobo'], ['🌊', 'una ola se llevó su toalla'], ['🕯️', 'se fue la luz']]]];
+    const H = [{ t: '{Era} de noche. {Hacía} mucho frío. Boli {estaba} en el bosque con su tío. {Tenía} un poco de miedo. De repente, [oyó] un lobo: ¡auuu! Al final, [fueron] a casa corriendo.', s: [0, 0, 0, 0] },
+      { t: '{Era} sábado por la mañana. {Hacía} mucho sol. Boli {estaba} en la playa con su hermana. {Había} mucha gente. De repente, una ola enorme [se llevó] su toalla. Su hermana [dijo]: «¡Qué risa!».', s: [1, 1, 1, 1] },
+      { t: '{Era} el cumpleaños de Boli. {Llovía} mucho. Boli {estaba} en casa con sus amigos. {Estaban} muy contentos. De repente, [se fue] la luz. Entonces, Boli [tuvo] una idea: ¡una fiesta con linternas!', s: [2, 2, 2, 2] }];
+    let h = 0, n = 0, hechos = 0;
+    z.innerHTML = '<div class="monta-esc"><div><div class="comic-grande" id="ev"></div><div class="radio" style="margin-top:10px"><div class="onda parada" id="eo">' + Array.from({ length: 10 }, (_, j) => '<i style="animation-delay:' + (j * .07) + 's"></i>').join('') + '</div><button class="op" id="ep">▶ Escuchar</button><button class="op" id="et">📝</button></div><div class="transcripcion" id="ex"></div></div><div class="panel" id="eq"></div></div><div class="msg" id="em"></div>';
+    const elegidos = [null, null, null, null];
+    const pintaV = () => { const fe = [0, 1, 2].map(j => elegidos[j] === null ? '❔' : PQ[j][1][elegidos[j]][0]); const pe = elegidos[3] === null ? null : PQ[3][1][elegidos[3]][0];
+      $('#ev').innerHTML = vineta2({ cap: 'HISTORIA ' + (h + 1), c: ['#D9DEFF', '#BDEBFF', '#FFE3F1'][h], fe, pe: pe || '', ono: '¡PUM!', ft: 'Tu escena…', pt: '' }, pe ? 2 : 1, { estatica: true, sinPie: true }); };
+    const suena = () => { const o = $('#eo'); o.classList.remove('parada'); habla(limpio(H[h].t), .85); TIMERS.push(setTimeout(() => o.classList.add('parada'), 11000)); };
+    const historia = () => {
+      hechos = 0; elegidos.fill(null); $('#ex').style.display = 'none'; $('#ex').innerHTML = marca(H[h].t); $('#em').textContent = '';
+      $('#eq').innerHTML = PQ.map((p, j) => '<div class="picker" data-j="' + j + '"><div class="q">' + p[0] + '</div><div class="ops3">' + baraja(p[1].map((o, m) => [o, m])).map(([o, m]) => '<button data-m="' + m + '"><span class="e">' + o[0] + '</span>' + esc(o[1]) + '</button>').join('') + '</div></div>').join('');
+      $$('#eq .picker').forEach(pk => { const j = +pk.dataset.j; $$('button', pk).forEach(b => b.onclick = () => {
+        if (pk.classList.contains('hecho')) return; const m = +b.dataset.m;
+        if (m !== H[h].s[j]) { sMal(); b.classList.add('malo'); setTimeout(() => b.classList.remove('malo'), 450); return; }
+        sOk(); b.classList.add('bien'); pk.classList.add('hecho'); elegidos[j] = m; pintaV(); n++; hechos++; prog(n);
+        if (hechos === 4) { h++; if (h < H.length) { $('#em').textContent = '🎬 ¡Escena montada! Siguiente historia…'; TIMERS.push(setTimeout(historia, 2200)); } else TIMERS.push(setTimeout(() => cerrar('¡Tres escenas montadas!'), 1600)); }
+      }); });
+      pintaV(); bo('Historia ' + (h + 1) + ' de 3. ¡Escucha!', 'Story ' + (h + 1) + ' of 3. Listen!', false); TIMERS.push(setTimeout(suena, 700));
+    };
+    $('#ep').onclick = suena; $('#et').onclick = () => { const x = $('#ex'); x.style.display = x.style.display === 'block' ? 'none' : 'block'; };
+    window._esc = () => H[h] && H[h].s;
+    SALIR = () => { try { speechSynthesis.cancel(); } catch (e) {} };
+    historia();
+  } },
+
+/* ─── 7 · LOS GEMELOS ─── */
+{ id: 'gemelos', e: '👯', t: 'Los gemelos', d: 'Memoria: decorado + ¡PUM!', min: 5, n: 6,
+  bo: 'Cada verbo tiene dos gemelos: uno tranquilo (el decorado) y uno ruidoso (el ¡PUM!). ¡Encuentra las parejas!', boEn: 'Each verb has two twins: a calm one (background) and a noisy one (BOOM). Find the pairs!', orden: 'Encuentra las parejas',
+  en: 'Memory game: find each verb\'s two forms. Calm twin = background. Noisy twin = what happened.',
+  nota: '<b>Objetivo:</b> que vea juntos los dos pasados de cada verbo: <i>era / fue, estaba / estuve, tenía / tuve, hacía / hice, iba / fui, decía / dije</i>. Es el resumen de toda la ruta en seis parejas.<span class="guion">"Tenía… ¿quién es su gemelo? ¡Tuve! Tenía seis años… tuve una idea."</span>Cuando encuentra una pareja, que diga las dos frases de ejemplo. <b>Criterio:</b> terminar en 14 vueltas o menos es muy buena memoria; no cuenta para nada, es el juego. <b>Se puede saltar</b> si la clase es de 50 minutos.',
+  init(z) {
+    const PAR = [['era', 'fue', 'Era de noche.', 'Fue increíble.'], ['estaba', 'estuve', 'Estaba en casa.', 'Estuve allí dos horas.'], ['tenía', 'tuve', 'Tenía seis años.', 'Tuve una idea.'],
+      ['hacía', 'hice', 'Hacía frío.', 'Hice una foto.'], ['iba', 'fui', 'Antes iba al parque.', 'Ayer fui al cine.'], ['decía', 'dije', 'Siempre decía «hola».', 'Dije «¡socorro!».']];
+    const cartas = baraja(PAR.flatMap((p, j) => [{ j, f: p[0], t: 'fd' }, { j, f: p[1], t: 'pm' }]));
+    let abiertas = [], pares = 0, vueltas = 0, bloq = false;
+    z.innerHTML = '<div class="racha">🔄 vueltas: <b id="gv">0</b></div><div class="mem" id="gm">' + cartas.map((c, k) => '<button class="mc" data-k="' + k + '" aria-label="carta"><span class="in"><span class="cara-a">❓</span><span class="cara-b"><span class="e">' + (c.t === 'fd' ? '🎨' : '💥') + '</span>' + (c.t === 'fd' ? fd(c.f) : pm(c.f)) + '<small>' + (c.t === 'fd' ? 'decorado' : '¡PUM!') + '</small></span></span></button>').join('') + '</div><div class="pares-hechos" id="gp"></div>';
+    $$('#gm .mc').forEach(b => b.onclick = () => {
+      if (bloq || b.classList.contains('vuelta') || b.classList.contains('par')) return; const c = cartas[+b.dataset.k];
+      b.classList.add('vuelta'); sPop(); habla(c.f); abiertas.push(b);
+      if (abiertas.length === 2) {
+        vueltas++; $('#gv').textContent = vueltas; const [a, d] = abiertas.map(x => cartas[+x.dataset.k]);
+        if (a.j === d.j && a.t !== d.t) {
+          sOk(); abiertas.forEach(x => { x.classList.remove('vuelta'); x.classList.add('par'); }); abiertas = []; pares++; prog(pares); const p = PAR[a.j];
+          $('#gp').insertAdjacentHTML('beforeend', '<span>' + marca(marcaPal(p[2], p[0], 'fd')) + ' · ' + marca(marcaPal(p[3], p[1], 'pm')) + '</span>');
+          TIMERS.push(setTimeout(() => habla(p[2] + ' ' + p[3]), 500));
+          if (pares === PAR.length) { G.vueltas = vueltas; TIMERS.push(setTimeout(() => cerrar('¡Seis parejas en ' + vueltas + ' vueltas!'), 2600)); }
+        } else { bloq = true; TIMERS.push(setTimeout(() => { sMal(); abiertas.forEach(x => x.classList.remove('vuelta')); abiertas = []; bloq = false; }, 1100)); }
+      }
+    });
+  } },
+
+/* ─── 8 · EL NARRADOR ─── */
+{ id: 'narrador', e: '🎙️', t: 'El narrador', d: 'Cuenta el decorado… ¡y la sorpresa!', min: 6, n: 5,
+  bo: 'Tú eres el narrador. Cuenta el decorado que ves. Luego el profe pulsa ¡PUM! y sale una sorpresa. ¡Cuéntala!', boEn: 'You are the narrator. Describe the background. Then the teacher presses BOOM and a surprise appears. Tell it!', orden: 'Cuenta la escena',
+  en: 'Say 3-4 background sentences (Era… Hacía… Estaba… Tenía…). Then the BOOM card: start with "De repente…".',
+  nota: '<b>Objetivo: ganar hablando.</b> Ve cuatro dibujos de decorado (cuándo, tiempo, dónde, cómo estaba) y los cuenta en imperfecto. Luego tú pulsas <b>💥 ¡PUM!</b> y sale una sorpresa que tiene que contar en indefinido empezando por <b>De repente…</b>.<span class="guion">"Era de noche… hacía viento… estaba en el autobús… tenía sueño. Y de repente… ¡apareció un dragón!"</span><b>Cuenta como ✓:</b> tres decorados bien en imperfecto y el ¡PUM! en indefinido. 💡 enseña las frases (entonces no cuenta: que lo intente con la siguiente escena).',
+  init(z) {
+    const CU = [['🌙', 'Era de noche.'], ['🌅', 'Era muy temprano.'], ['🎄', 'Era Navidad.'], ['🎂', 'Era mi cumpleaños.'], ['📅', 'Era domingo.']];
+    const TI = [['🥶', 'Hacía mucho frío.'], ['🥵', 'Hacía mucho calor.'], ['🌬️', 'Hacía viento.'], ['🌧️', 'Llovía mucho.'], ['❄️', 'Había nieve en la calle.']];
+    const DO = [['🏠', 'Estaba en casa.'], ['🏕️', 'Estaba en un camping.'], ['🚌', 'Estaba en el autobús.'], ['🏊', 'Estaba en la piscina.'], ['🏰', 'Estaba en un castillo.']];
+    const CO = [['😴', 'Tenía mucho sueño.'], ['😋', 'Tenía hambre.'], ['😨', 'Tenía miedo.'], ['😄', 'Estaba muy contento.'], ['🥱', 'Estaba aburrido.']];
+    const PUMS = [['🐉', 'aparecer', 'De repente, apareció un dragón.'], ['📞', 'sonar', 'De repente, sonó el teléfono.'], ['🐒', 'entrar', 'De repente, entró un mono por la ventana.'], ['💡', 'tener', 'De repente, tuve una idea.'],
+      ['🆘', 'decir', 'De repente, dije: «¡Socorro!».'], ['🏃', 'salir', 'De repente, salí corriendo.'], ['📸', 'hacer', 'De repente, hice una foto.'], ['🔊', 'oír', 'De repente, oí un ruido.'], ['🚪', 'ir', 'De repente, fui a la puerta.'], ['🌩️', 'empezar', 'De repente, empezó una tormenta.']];
+    let n = 0, esc4 = null, sor = null, gir = false;
+    const mazo = baraja(PUMS);
+    z.innerHTML = '<div class="deco4" id="nd"></div><div class="sorpresa vacia" id="ns"><span class="e">❓</span><span class="v">¡PUM!</span></div>' +
+      '<div class="ops"><button class="op" id="np">💡</button><button class="big" id="nb">💥 ¡PUM!</button><button class="op" id="nok" ' + SI + ' disabled>✓ ¡Lo contó!</button></div><div class="msg" id="nm"></div>';
+    const nueva = () => {
+      esc4 = [azar(CU), azar(TI), azar(DO), azar(CO)]; sor = null; $('#nok').disabled = true; $('#nd').classList.remove('pistas'); $('#nm').textContent = '';
+      $('#nd').innerHTML = esc4.map((x, j) => '<div style="animation-delay:' + (j * .12) + 's">' + ['¿CUÁNDO?', '¿QUÉ TIEMPO?', '¿DÓNDE?', '¿CÓMO?'][j] + '<span class="e">' + x[0] + '</span><span class="t">' + marca(x[1].replace(/^(\S+)/, '{$1}')) + '</span></div>').join('');
+      const s = $('#ns'); s.className = 'sorpresa vacia'; s.innerHTML = '<span class="e">❓</span><span class="v">¡PUM!</span>';
+    };
+    $('#np').onclick = () => { $('#nd').classList.add('pistas'); if (sor) $('#nm').innerHTML = '💡 ' + marca(sor[2].replace(/, (\p{L}+)/u, ', [$1]')); };
+    $('#nb').onclick = () => {
+      if (gir || sor || n >= 5) return; gir = true; const s = $('#ns'); s.className = 'sorpresa gira';
+      const iv = setInterval(() => { const x = azar(PUMS); s.innerHTML = '<span class="e">' + x[0] + '</span><span class="v">' + x[1] + '</span>'; tono(700, 700, .03, 'square', .03); }, 80); TIMERS.push(iv);
+      TIMERS.push(setTimeout(() => { clearInterval(iv); sor = mazo[n % mazo.length]; s.className = 'sorpresa'; s.innerHTML = '<span class="e">' + sor[0] + '</span><span class="v">' + sor[1] + '</span>'; tono(120, 60, .3, 'square', .2); gir = false; $('#nok').disabled = false; habla('De repente…'); }, REDUCE ? 50 : 1300));
+    };
+    $('#nok').onclick = () => { if (!sor || n >= 5) return; $('#nm').innerHTML = '✅ ' + marca(sor[2].replace(/, (\p{L}+)/u, ', [$1]')); n++; prog(n); sOk(); elogio(); $('#nok').disabled = true; if (n >= 5) TIMERS.push(setTimeout(() => cerrar('¡Cinco escenas narradas!'), 1600)); else TIMERS.push(setTimeout(nueva, 2200)); };
+    window._nar = () => !!sor;
+    nueva();
+  } },
+
+/* ─── 9 · ¿DÓNDE ESTABAS CUANDO…? ─── */
+{ id: 'entrevista', e: '🎤', t: '¿Dónde estabas cuando…?', d: 'Preguntas de verdad: tú y el profe', min: 6, n: 6,
+  bo: '¡Preguntas de verdad! Unas veces contestas tú; otras preguntas tú al profe y me lo cuentas.', boEn: 'Real questions! Sometimes you answer; sometimes you ask your teacher and tell me.', orden: '',
+  en: 'Orange card: answer about you (estaba, tenía, hacía, era…). Blue card: ask your teacher, then tell Boli (el profe estaba… — the same form!).',
+  nota: '<b>Objetivo:</b> conversación real con el decorado. <b>Tarjeta naranja 🙋:</b> tú preguntas, él contesta (<i>Estaba en…, Tenía siete años, Hacía sol</i>). <b>Tarjeta azul 👉:</b> él te pregunta, tú contestas y él se lo cuenta a Boli: <q>El profe estaba en la cocina.</q> ¡La forma no cambia!<span class="guion">"¿Cuántos años tenías cuando aprendiste a montar en bici? — Tenía… ¿Y dónde estabas? ¿Qué pasó?"</span>Las formas de tú (<i>estabas, tenías</i>) solo las lee. <b>Haz una repregunta con ¡PUM! en cada tarjeta:</b> <q>¿Y qué pasó?</q>',
+  init(z) {
+    const YO = baraja([['🚲', '¿Cuántos años tenías cuando aprendiste a montar en bici?', 'Tenía… años.'], ['🏠', '¿Dónde estabas cuando empezó esta clase?', 'Estaba en…'], ['🌦️', '¿Qué tiempo hacía cuando saliste de casa hoy?', 'Hacía…'],
+      ['🏫', '¿Cómo era tu primer cole?', 'Era…'], ['🧸', '¿Qué había en tu habitación cuando eras pequeño?', 'Había…'], ['😨', '¿Dónde estabas la última vez que tuviste miedo?', 'Estaba en… y de repente…']]).slice(0, 3);
+    const PR = baraja([['🍳', '¿Dónde estabas antes de la clase?', 'El profe estaba en…'], ['👶', '¿Cómo eras de pequeño?', 'El profe era…'], ['🌍', '¿Qué tiempo hacía ayer en tu ciudad?', 'En su ciudad hacía…'],
+      ['🎒', '¿Cuántos años tenías en tu primer día de cole?', 'El profe tenía…'], ['🏡', '¿Qué había cerca de tu casa de pequeño?', 'Cerca de su casa había…']]).slice(0, 3);
+    const T = [YO[0], PR[0], YO[1], PR[1], YO[2], PR[2]]; let i = 0, bloq = false;
+    z.innerHTML = '<div class="carta-t" id="et"></div><div class="ops"><button class="op" id="ep">💡</button><button class="op" id="eok" ' + SI + '>✓ ¡Frase entera!</button></div>';
+    const carga = () => { bloq = false; const yo = i % 2 === 0, c = T[i]; $('#et').className = 'carta-t ' + (yo ? 'yo' : 'pr');
+      $('#et').innerHTML = '<div class="quien">' + (yo ? '🙋 El profe te pregunta' : '👉 Pregunta tú al profe… ¡y cuéntaselo a Boli!') + '</div><div style="font-size:80px;line-height:1">' + c[0] + '</div><div class="frase">' + c[1] + '</div><div class="ayuda" id="eh" style="display:none">💡 ' + c[2] + '</div>'; if (yo) habla(c[1]); };
+    $('#ep').onclick = () => { const h = $('#eh'); if (h) h.style.display = 'block'; };
+    $('#eok').onclick = () => { if (bloq || i >= 6) return; bloq = true; i++; prog(i); sOk(); if (i < 6) TIMERS.push(setTimeout(carga, 900)); else TIMERS.push(setTimeout(() => cerrar('¡Gran entrevista!'), 900)); };
+    carga();
+  } },
+
+/* ─── 10 · MI ESCENA ─── */
+{ id: 'escena', e: '🎬', t: 'Mi escena', d: 'Tu decorado y tu ¡PUM!', min: 6, n: 4,
+  bo: '¡Ahora tu escena! Puede ser tu anécdota de la semana pasada. Elige el decorado, cuéntalo… ¡y luego el ¡PUM!!', boEn: 'Now your scene! It can be last week\'s story. Choose the background, say it… and then the BOOM!', orden: '',
+  en: 'Four lines: when, weather, where / how you were, and what happened suddenly. Choose a sticker and say the sentence.',
+  nota: '<b>Objetivo: la salida de la clase.</b> Cuatro frases: <b>tres de decorado</b> en imperfecto y <b>un ¡PUM!</b> en indefinido. Lo ideal es que sea el principio de su anécdota de la clase 3 (la del audio del inicio).<span class="guion">"Tu historia de la playa… ¿Qué día era? ¿Qué tiempo hacía? ¿Con quién estabas? ¿Y qué pasó de repente?"</span>Por cada línea: él toca una pegatina y dice la frase; tú pulsas ✓ cuando el verbo esté bien. <b>Cuenta como ✓:</b> imperfecto en las tres primeras (era, hacía / llovía / había, estaba / tenía) e indefinido en la cuarta. Si dice «estuve en la playa cuando…», repite tú <q>¿estaba?</q> y que lo vuelva a decir.',
+  init(z) {
+    const LIN = [['1 · 🎨 ¿Cuándo era?', 'Era…', ['🌙', '🌅', '☀️', '🎂', '🎄', '📅', '🏫', '🏖️']], ['2 · 🎨 ¿Qué tiempo hacía?', 'Hacía… / Llovía… / Había…', ['☀️', '🥶', '🥵', '🌬️', '🌧️', '❄️', '🌫️', '⛈️']],
+      ['3 · 🎨 ¿Dónde estabas? ¿Cómo estabas?', 'Estaba en… / Tenía…', ['🏠', '🏖️', '🌲', '🏊', '🚗', '😴', '😨', '😄']], ['4 · 💥 ¿Qué pasó de repente?', 'De repente… (fui, hice, tuve, dije, oí…)', ['🐉', '🔊', '🐶', '🌊', '📱', '🎁', '💡', '🆘', '🏃', '🌧️']]];
+    const el = [null, null, null, null]; let j = 0;
+    z.innerHTML = '<input class="nombre-in" id="xt" placeholder="Título: Aquella noche…" style="max-width:none;margin-bottom:12px"><div id="xl"></div>' +
+      '<div class="ops"><button class="op" id="xok" ' + SI + '>✓ ¡Frase buena!</button></div><div class="msg" id="xm"></div><div id="xv" style="margin-top:12px"></div>';
+    const pinta = () => {
+      $('#xl').innerHTML = LIN.map((l, k) => '<div class="linea-esc' + (k === j ? ' activa' : '') + (k < j ? ' lista' : '') + '"><span class="n">' + l[0] + '<br><small style="font-family:Nunito;font-weight:800;color:#6B7280">' + l[1] + '</small></span><span class="stk">' +
+        l[2].map(s => '<button data-k="' + k + '"' + (k !== j ? ' disabled' : '') + ' class="' + (el[k] === s ? 'on' : '') + '">' + s + '</button>').join('') + '</span></div>').join('');
+      $$('#xl .stk button').forEach(b => b.onclick = () => { const k = +b.dataset.k; if (k !== j) return; el[k] = b.textContent; sPop(); boliDibuja(500); pinta(); });
+      const fe = [0, 1, 2].map(k => el[k] || '❔');
+      $('#xv').innerHTML = '<div class="escena-final">' + vineta2({ cap: ($('#xt') && $('#xt').value.trim().toUpperCase()) || 'MI ESCENA', c: '#FFF7D6', fe, pe: el[3] || '', ono: '¡PUM!', ft: '', pt: '' }, el[3] && j >= 4 ? 2 : 1, { estatica: true, sinPie: true }) + '</div>';
+    };
+    $('#xok').onclick = () => {
+      if (j >= 4) return; if (!el[j]) { sMal(); $('#xm').textContent = '👆 Elige una pegatina.'; return; }
+      sOk(); $('#xm').textContent = ''; j++; prog(j); pinta();
+      if (j >= 4) { tono(120, 60, .3, 'square', .2); G.escena = { titulo: $('#xt').value.trim() || 'Mi escena', e: el.slice() }; confeti(40, ['🎬', '💥', '🎨', '⭐']); TIMERS.push(setTimeout(() => cerrar('¡Escena rodada!'), 1400)); }
+    };
+    $('#xt').addEventListener('input', pinta);
+    pinta();
+  } }
+];
+
+/* ════════ PLAN, CERTIFICADO Y ARRANQUE ════════ */
+function planHTML() { return '<p><b>Ruta:</b> Cuento lo que pasó · <b>clase 4 de 6</b> · A2 · 9-11 años · <b>60 min</b>. Va después de <i>Un día me pasó algo</i> (irregulares) y antes de <i>Mi mejor historia</i> (integración).</p>' +
+  '<p><b>Por qué existe esta clase:</b> la ruta enseñaba el indefinido (clases 1 y 3) y el imperfecto para hablar de <i>antes</i> (clase 2), pero nunca los dos <b>dentro de la misma historia</b>. Sin esta clase, la integración pediría algo que no se ha enseñado.</p>' +
+  '<p><b>Objetivo (can-do):</b> empieza una historia pintando el decorado en imperfecto y sigue con lo que pasó de repente en indefinido.</p>' +
+  '<p><b>Punto de lengua (uno):</b> 🎨 decorado = ' + FK.map(f => fd(F[f].f)).join(' ') + ' (una foto quieta: cuándo, tiempo, dónde, cómo estaba, edad) · 💥 ¡PUM! = ' + ['oí', 'apareció', 'fui', 'tuve', 'dije'].map(pm).join(' ') + ' (lo que pasa, con <i>de repente / entonces / al final</i>). En el decorado, yo y él son iguales (yo estaba, él estaba).</p>' +
+  '<p><b>Sale pudiendo:</b> decir tres frases de decorado y un «de repente» sin mezclar (actividad 10).</p>' +
+  '<table><tr><th>Min</th><th>Juego</th><th>Para qué</th></tr>' +
+  [['0-3', 'Inicio: el audio de la clase 3', 'Descubrir que a su anécdota le falta el decorado'], ['3-10', '1 · Boli pinta el decorado', 'Ver las dos capas; la regla'], ['10-15', '2 · Lluvia de frases', 'Separar decorado y ¡PUM! con velocidad'],
+   ['15-21', '3 · El interruptor', 'estaba / estuve, tenía / tuve, era / fue'], ['21-27', '4 · El director', 'Qué verbo de decorado va con qué (se puede saltar)'], ['27-33', '5 · La lupa', 'Los errores que va a cometer al contar'],
+   ['33-40', '6 · Escucha y monta', 'Entender una historia con las dos capas'], ['40-45', '7 · Los gemelos', 'Las seis parejas de verbos (se puede saltar)'], ['45-51', '8 · El narrador', 'Ganar hablando: decorado + sorpresa'],
+   ['51-57', '9 · ¿Dónde estabas cuando…?', 'Conversación de verdad'], ['57-60', '10 · Mi escena + certificado', '<b>Salida</b>']].map(r => '<tr><td>' + r.join('</td><td>') + '</td></tr>').join('') + '</table>' +
+  '<p><b>Si la clase es de 50 minutos:</b> salta la 4 y la 7. <b>Con 40:</b> 1, 2, 3, 8 y 10.</p>' +
+  '<h3>Lo que NO se corrige hoy</h3><p>El imperfecto progresivo (<i>estaba durmiendo</i>): si sale, felicítalo, pero no se enseña. Tampoco los plurales (<i>estábamos, fuimos</i>): la ruta trabaja yo y él / ella. Y «de repente» con <i>hubo</i>: no aparece.</p>' +
+  '<h3>Repaso de la ruta</h3><p>Los regulares de la clase 1 son casi todos los ¡PUM! (oí, apareció, sonó, saltó). Los irregulares de la clase 3 salen en la 3, la 5, la 7 y la 8. El «antes» de la clase 2 (iba, decía) está en los gemelos.</p>' +
+  '<h3>Sistemas</h3><p>Estrellas (10) y certificado. Sin sistema extra: la velocidad de la lluvia sube sola. Todo lo jugable sale al azar.</p>' +
+  '<h3>Deber</h3><p>La tarea en PDF (<i>clase-fondo-y-accion-era-de-noche.pdf</i>): chuleta de las dos capas, trampas, código secreto y su anécdota de la clase 3 reescrita con decorado. Reto de voz: contar su escena en 30 segundos. La clase 5 empieza por ese audio.</p>'; }
+function pintaCert() {
+  const c = G.escena;
+  $('#cert-caja').innerHTML = '<div class="t">Cuento lo que pasó · clase 4 de 6 · A2</div><h2>Certificado de director de escenas</h2><div>Este certificado es para</div><div class="nom">' + esc(S.nombre || '________') + '</div>' +
+    '<div style="font-size:1.12rem;max-width:62ch;margin:0 auto">que ya pinta el decorado de una historia y luego cuenta lo que pasó de repente, sin mezclar los dos tiempos.</div>' +
+    '<div class="lista">' + FK.map(f => '<span style="background:#fff">' + F[f].e + ' ' + fd(F[f].f) + '</span>').join('') + '</div>' +
+    '<div class="lista"><span style="background:#FFF7D6">💥 De repente… ' + ['oí', 'apareció', 'sonó'].map(pm).join(' ') + '</span></div>' +
+    '<div class="lista"><span style="background:#F3F4F6">⚽ jugué · comió</span><span style="background:#F3F4F6">🧸 antes iba · era</span><span style="background:#F3F4F6">✏️ fui · hice · tuve · estuve · dije</span></div>' +
+    (c ? '<div style="font-family:Fredoka;font-size:1.3rem">🎬 «' + esc(c.titulo) + '»</div><div class="escena-final">' + vineta2({ cap: c.titulo.toUpperCase().slice(0, 28), c: '#FFF7D6', fe: c.e.slice(0, 3), pe: c.e[3], ono: '¡PUM!', ft: '', pt: '' }, 2, { estatica: true, sinPie: true }) + '</div>' : '') +
+    (G.vueltas ? '<div>👯 Los gemelos, en <b>' + G.vueltas + '</b> vueltas</div>' : '') +
+    '<div style="font-family:Fredoka;font-size:1.3rem">⭐ ' + S.est + ' / ' + N() + ' estrellas</div>' +
+    '<div class="deber"><b>📝 Deber para la próxima clase</b><br>Haz la tarea en PDF. Al final, vuelve a escribir <b>tu anécdota de la clase 3</b>, pero ahora empieza con <b>tres frases de decorado</b> (Era… Hacía… Estaba…) y sigue con <b>De repente…</b><br>🎙️ Grábate contando tu escena en 30 segundos <b>sin leer el papel</b> y mándame el audio. ¡En la próxima clase la convertimos en tu mejor historia!</div>' +
+    '<div class="noimp" style="margin-top:16px"><button class="big" onclick="window.print()">Imprimir 🖨️</button></div>';
+}
+$('#est-tot').textContent = N();
+$('#boli-inicio').innerHTML = boliSVG(); $('#cara-menu').innerHTML = boliSVG();
+$('#leyenda').innerHTML = FK.map(f => '<span class="ley" style="background:' + F[f].c + ';border-style:dashed">' + F[f].e + ' ' + F[f].f + '</span>').join('') + '<span class="ley" style="background:' + ACC + '">💥 ¡PUM! oí · fui · tuve</span>';
+$('#b-profe').onclick = function () { const on = document.body.classList.toggle('profe-on'); this.setAttribute('aria-pressed', on); };
+$('#b-en').onclick = function () { const on = document.body.classList.toggle('en-on'); this.setAttribute('aria-pressed', on); };
+$('#b-son').onclick = function () { S.sonido = !S.sonido; this.setAttribute('aria-pressed', S.sonido); this.textContent = S.sonido ? '🔊' : '🔇'; if (!S.sonido) try { speechSynthesis.cancel(); } catch (e) {} };
+$('#nombre').addEventListener('input', e => S.nombre = e.target.value.trim());
+$('#c-forzar').onclick = () => { S.forzado = true; ir('cert'); };
+$('#b-vamos').onclick = () => { ac(); habla(S.nombre ? '¡Hola, ' + S.nombre + '! ¡Luces, cámara… acción!' : '¡Luces, cámara… acción!'); ir('menu'); };
+(function () { const t = $('#titulo'), txt = t.textContent; t.innerHTML = ''; let i = 0;
+  txt.split(' ').forEach(w => { const pw = document.createElement('span'); pw.style.cssText = 'display:inline-block;white-space:nowrap;margin-right:.25em;animation:none';
+    Array.from(w).forEach(l => { const s = document.createElement('span'); s.textContent = l; s.style.color = PAL[i % PAL.length]; s.style.animationDelay = (i++ * .08) + 's'; pw.appendChild(s); }); t.appendChild(pw); }); })();
+})();
+</script>
+</body>
+</html>

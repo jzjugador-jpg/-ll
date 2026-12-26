@@ -1,0 +1,623 @@
+<!--META
+titulo: IB ab initio · 0. Diagnóstico en 20 minutos
+tema: diagnostico IB, perfil del alumno, oral con imagen, lectura Paper 2, tipos de texto Paper 1
+objetivo: Sale sabiendo qué parte del examen le falla y el profesor sale con un resumen copiable para planificar el curso.
+nivel: B1
+edad: 15-18
+duracion: 20
+ruta: IB Spanish ab initio · del cero al oral
+ruta_objetivo: llegar al oral interno hablando diez minutos en español
+orden: 0 de 15
+tipo: diagnostico
+requisitos: ninguno, sirve para un alumno IB del que no se sabe nada
+salida: el profesor tiene su curso, nivel, fecha del oral y un resumen escrito de lo que falla
+personaje: ninguno
+serie: IB ab initio (0 de 15)
+mecanicas: consola de sesion, perfil con chips, drill, resumen copiable, guia del profe aparte
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico IB · 20 minutos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Caveat:wght@500&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFBF8; --ink:#16202B; --ink-soft:#5D6E7C; --rule:#DDE4EA;
+  --mark:#1B8256; --mark-soft:#E8F3ED;
+  --gain:#B5651D; --gain-soft:#FAEFE3;
+  --no:#B03A2E;   --no-soft:#FBEBE9;
+  --cool:#2C5F8A; --cool-soft:#E7EFF6;
+  --head:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Literata", Georgia, "Times New Roman", serif;
+  --hand:"Caveat", "Comic Sans MS", cursive;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:clamp(17px,1.35vw,21px);line-height:1.55;display:flex;flex-direction:column}
+button,textarea,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cool);outline-offset:3px;border-radius:4px}
+
+/* barra superior */
+.top{display:flex;align-items:center;gap:1rem;padding:.7rem 1.4rem;border-bottom:1px solid var(--rule);font-family:var(--head);font-size:.85rem;flex-wrap:wrap}
+.top .name{font-weight:700;margin-right:auto}
+.clock{display:flex;align-items:center;gap:.5rem}
+.clock output{font-variant-numeric:tabular-nums;font-size:1.25rem;font-weight:700;min-width:4.2ch}
+.franja{padding:.2rem .65rem;border-radius:99px;background:var(--cool-soft);color:var(--cool)}
+.franja.late{background:var(--gain-soft);color:var(--gain)}
+.tbtn{border:1px solid var(--rule);background:#fff;border-radius:6px;padding:.3rem .75rem;cursor:pointer}
+.tbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* slides */
+main{flex:1;overflow:auto}
+.slide{display:none;max-width:980px;margin:0 auto;padding:2.2rem 1.6rem 3rem}
+.slide.on{display:block}
+h1,h2{font-family:var(--head);font-weight:700;line-height:1.08;letter-spacing:-.01em;margin:0 0 .5rem}
+h1{font-size:clamp(2.2rem,5vw,3.8rem)}
+h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
+.lead{font-size:1.15em;color:var(--ink-soft);max-width:62ch;margin:.3rem 0 1.4rem}
+.en{display:none;font-family:var(--head);font-size:.78em;color:var(--cool);margin:.15rem 0 .6rem}
+body.showen .en{display:block}
+.hand{font-family:var(--hand);font-size:1.5em;color:var(--gain);line-height:1.1}
+p{max-width:68ch}
+.muted{color:var(--ink-soft)}
+
+/* mapa del examen */
+.map{display:flex;border-radius:10px;overflow:hidden;margin:1rem 0 .4rem;min-height:120px;border:1px solid var(--rule)}
+.map > div{padding:1rem;display:flex;flex-direction:column;justify-content:space-between}
+.map b{font-family:var(--head);font-size:2rem;line-height:1}
+.map small{font-family:var(--head);font-size:.85rem}
+.m1{flex:25;background:var(--gain-soft)}
+.m2{flex:50;background:var(--cool-soft)}
+.m3{flex:25;background:var(--mark-soft)}
+
+/* chips */
+.q{margin:1.1rem 0 .3rem;font-family:var(--head);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1.5px solid var(--rule);background:#fff;border-radius:99px;padding:.4rem 1rem;cursor:pointer;font-family:var(--head);font-size:.92rem}
+.chip:hover{border-color:var(--ink-soft)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chips.obs .chip[aria-pressed="true"]{background:var(--gain);border-color:var(--gain)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+
+/* preguntas orales */
+.ladder{list-style:none;padding:0;margin:1rem 0}
+.ladder li{display:flex;gap:1rem;align-items:baseline;padding:.7rem 0;border-bottom:1px solid var(--rule);font-size:1.15em}
+.lvl{font-family:var(--head);font-size:.75rem;font-weight:700;padding:.15rem .5rem;border-radius:4px;background:var(--cool-soft);color:var(--cool);flex:none;min-width:3.2rem;text-align:center}
+
+/* imagen */
+.stim{display:grid;grid-template-columns:1.35fr 1fr;gap:1.6rem;align-items:start}
+@media (max-width:760px){.stim{grid-template-columns:1fr}}
+.stim svg{width:100%;height:auto;border-radius:10px;border:1px solid var(--rule);background:#fff}
+.steps{padding-left:1.2rem;margin:.4rem 0}
+.steps li{margin:.35rem 0}
+
+/* lectura */
+.reading{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+@media (max-width:860px){.reading{grid-template-columns:1fr}}
+.text{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:1.2rem 1.4rem;font-size:.98em}
+.text h3{font-family:var(--head);margin:0 0 .1rem;font-size:1.3rem}
+.text .by{color:var(--ink-soft);font-size:.85em;margin:0 0 .8rem}
+.text p{margin:.6rem 0}
+.text sup{font-family:var(--head);color:var(--ink-soft);font-size:.65em;margin-right:.3rem}
+.items{list-style:none;padding:0;margin:0;counter-reset:it}
+.items li{padding:.7rem 0;border-bottom:1px solid var(--rule);counter-increment:it}
+.items li::before{content:counter(it) ". ";font-family:var(--head);font-weight:700}
+.ans{display:none;margin-top:.4rem;padding:.5rem .8rem;border-left:3px solid var(--mark);background:var(--mark-soft);font-size:.92em}
+.ans.on{display:block}
+.row{display:flex;gap:.4rem;align-items:center;margin-top:.4rem;flex-wrap:wrap}
+.sbtn{border:1px solid var(--rule);background:#fff;border-radius:6px;padding:.2rem .6rem;cursor:pointer;font-family:var(--head);font-size:.8rem}
+.sbtn.ok[aria-pressed="true"]{background:var(--mark);color:#fff;border-color:var(--mark)}
+.sbtn.ko[aria-pressed="true"]{background:var(--no);color:#fff;border-color:var(--no)}
+
+/* drill */
+.drill{list-style:none;padding:0;margin:1rem 0}
+.drill li{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:.75rem 0;border-bottom:1px solid var(--rule)}
+@media (max-width:700px){.drill li{grid-template-columns:1fr}}
+.opts{display:flex;gap:.5rem}
+.opt{border:1.5px solid var(--rule);background:#fff;border-radius:8px;padding:.45rem .9rem;cursor:pointer;font-family:var(--head);font-size:.9rem;min-width:9.5rem}
+.opt.right{background:var(--mark-soft);border-color:var(--mark);color:var(--mark)}
+.opt.wrong{background:var(--no-soft);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.score{font-family:var(--head);font-size:1.1rem;margin-top:.6rem}
+
+/* escritura */
+.prompt{background:var(--cool-soft);border-radius:10px;padding:1.1rem 1.3rem;margin:1rem 0;font-size:1.1em}
+textarea{width:100%;min-height:150px;border:1px solid var(--rule);border-radius:8px;padding:.8rem 1rem;background:#fff;resize:vertical;line-height:1.5}
+.count{font-family:var(--head);font-size:.85rem;color:var(--ink-soft);margin-top:.3rem}
+.timer{display:inline-flex;gap:.6rem;align-items:center;font-family:var(--head)}
+.timer output{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* confianza */
+.sliders{display:grid;gap:.9rem;margin:1.2rem 0;max-width:640px}
+.sl{display:grid;grid-template-columns:8rem 1fr 2rem;gap:1rem;align-items:center;font-family:var(--head)}
+.sl input{width:100%;accent-color:var(--cool)}
+.sl output{font-weight:700;text-align:right}
+
+/* resumen */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.2rem 0}
+@media (max-width:760px){.three{grid-template-columns:1fr}}
+.three > div{padding:1rem 1.1rem;border-radius:10px}
+.three b{font-family:var(--head);display:block;font-size:.85rem;margin-bottom:.3rem}
+.k1{background:var(--mark-soft)}.k2{background:var(--gain-soft)}.k3{background:var(--cool-soft)}
+pre#summary{white-space:pre-wrap;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:1rem 1.2rem;font-family:var(--body);font-size:.85em;max-height:340px;overflow:auto}
+.cta{background:var(--ink);color:var(--paper);border:0;border-radius:8px;padding:.6rem 1.2rem;cursor:pointer;font-family:var(--head);font-weight:700}
+details{margin-top:1rem}
+summary{cursor:pointer;font-family:var(--head)}
+
+/* pie */
+.foot{display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.4rem;border-top:1px solid var(--rule);font-family:var(--head);gap:1rem}
+.nav{border:1px solid var(--rule);background:#fff;border-radius:8px;padding:.45rem 1.1rem;cursor:pointer}
+.nav:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center}
+.dots span{width:9px;height:9px;border-radius:50%;background:var(--rule)}
+.dots span.on{background:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.slide.on{animation:in .25s ease-out}@keyframes in{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span class="name">Diagnóstico IB</span>
+  <span class="franja" id="franja">min 0–1</span>
+  <div class="clock"><output id="clock">00:00</output><button class="tbtn" id="clockBtn">Empezar</button></div>
+  <button class="tbtn" id="enBtn" aria-pressed="false" title="Mostrar apoyo en inglés">EN</button>
+</header>
+
+<main id="main">
+
+<!-- 1 -->
+<section class="slide" data-from="0" data-to="1">
+  <h1>Veinte minutos para saber qué necesitas tú.</h1>
+  <p class="en">Twenty minutes to find out what YOU need — not what I assume.</p>
+  <p class="lead">No es un examen. No hay nota. Vamos a ver cómo hablas, cómo lees y cómo escribes, y con eso preparo clases hechas para tu IB, no para un alumno cualquiera.</p>
+  <p class="en">This is not a test. I'll see how you speak, read and write, and build the next classes around your IB.</p>
+  <p class="hand">Si no entiendes algo, dilo. Eso también me sirve.</p>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-from="1" data-to="3">
+  <h2>Tu examen no es solo un ensayo.</h2>
+  <p class="en">Your exam is not just an essay. Writing is only a quarter of your grade.</p>
+  <div class="map" role="img" aria-label="Peso de cada parte: Paper 1 escritura 25 por ciento, Paper 2 lectura y comprensión auditiva 50 por ciento, oral individual 25 por ciento">
+    <div class="m1"><small>Paper 1 · escribir</small><b>25%</b></div>
+    <div class="m2"><small>Paper 2 · leer y escuchar</small><b>50%</b></div>
+    <div class="m3"><small>Oral individual</small><b>25%</b></div>
+  </div>
+  <p class="muted">Lectura y comprensión auditiva valen la mitad de la nota. El oral lo hace tu colegio antes del examen.</p>
+  <div class="grid2">
+    <div>
+      <p class="q">¿Qué parte te preocupa más?</p>
+      <p class="en">Which part worries you most?</p>
+      <div class="chips" data-key="miedo">
+        <button class="chip">Escribir (Paper 1)</button><button class="chip">Leer (Paper 2)</button><button class="chip">Escuchar (Paper 2)</button><button class="chip">El oral</button><button class="chip">No lo sé</button>
+      </div>
+    </div>
+    <div>
+      <p class="q">¿Y cuál crees que se te da mejor?</p>
+      <p class="en">And which one are you best at?</p>
+      <div class="chips" data-key="fuerte">
+        <button class="chip">Escribir</button><button class="chip">Leer</button><button class="chip">Escuchar</button><button class="chip">Hablar</button><button class="chip">Ninguna</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-from="3" data-to="5">
+  <h2>Primero, lo que tu colegio ya sabe.</h2>
+  <p class="en">First, the basics your school already knows about you.</p>
+  <div class="grid2">
+    <div>
+      <p class="q">Curso</p>
+      <div class="chips" data-key="curso"><button class="chip">Spanish B</button><button class="chip">Spanish ab initio</button><button class="chip">Spanish A</button><button class="chip">No estoy seguro</button></div>
+      <p class="q">Nivel</p>
+      <div class="chips" data-key="nivel"><button class="chip">SL</button><button class="chip">HL</button><button class="chip">No lo sé</button></div>
+      <p class="q">Año</p>
+      <div class="chips" data-key="anio"><button class="chip">DP1 · primer año</button><button class="chip">DP2 · segundo año</button></div>
+    </div>
+    <div>
+      <p class="q">Examen final</p>
+      <div class="chips" data-key="examen"><button class="chip">Nov 2026</button><button class="chip">May 2027</button><button class="chip">Nov 2027</button><button class="chip">May 2028</button><button class="chip">Otro</button></div>
+      <p class="q">Oral individual (IO)</p>
+      <div class="chips" data-key="io"><button class="chip">Ya lo hice</button><button class="chip">En menos de 3 meses</button><button class="chip">Más adelante</button><button class="chip">No sé la fecha</button></div>
+      <p class="q">Nota estimada (predicted)</p>
+      <div class="chips" data-key="nota"><button class="chip">1–3</button><button class="chip">4</button><button class="chip">5</button><button class="chip">6–7</button><button class="chip">No lo sé</button></div>
+    </div>
+  </div>
+  <p class="q">¿Qué te dice tu profesor del colegio que tienes que mejorar?</p>
+  <p class="en">What does your school teacher say you need to improve?</p>
+  <textarea id="colegio" rows="2" style="min-height:70px" placeholder="Lo apunta el profesor, con sus palabras"></textarea>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-from="5" data-to="7">
+  <h2>Háblame. Hoy no corrijo nada.</h2>
+  <p class="en">Just talk. I won't correct anything today.</p>
+  <ul class="ladder">
+    <li><span class="lvl">A2</span>¿Cómo es un día normal para ti en el colegio?</li>
+    <li><span class="lvl">B1</span>Cuéntame algo que hiciste el verano pasado que no se te va a olvidar.</li>
+    <li><span class="lvl">B2</span>¿Crees que el IB te está cambiando como persona? ¿En qué?</li>
+    <li><span class="lvl">B2+</span>Si pudieras cambiar una cosa del sistema educativo de tu país, ¿qué cambiarías y por qué?</li>
+  </ul>
+  <details>
+    <summary>Notas del profe</summary>
+    <p class="q">Última pregunta que respondió con fluidez</p>
+    <div class="chips" data-key="hablaNivel"><button class="chip">Ninguna</button><button class="chip">A2</button><button class="chip">B1</button><button class="chip">B2</button><button class="chip">B2+</button></div>
+    <p class="q">Lo que se nota</p>
+    <div class="chips obs" data-key="hablaObs" data-multi>
+      <button class="chip">Se bloquea</button><button class="chip">Pasa al inglés</button><button class="chip">Respuestas de una frase</button><button class="chip">Fluido</button><button class="chip">Confunde pretérito/imperfecto</button><button class="chip">No usa pasado</button><button class="chip">Concordancia</button><button class="chip">ser/estar</button><button class="chip">Vocabulario limitado</button><button class="chip">Buena pronunciación</button><button class="chip">Da opiniones con argumentos</button>
+    </div>
+  </details>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-from="7" data-to="10">
+  <h2>Una imagen, un tema del IB.</h2>
+  <p class="en">One picture, one IB theme. This is how the oral starts (SL).</p>
+  <div class="stim">
+    <svg viewBox="0 0 600 400" role="img" aria-label="Una familia cenando: tres personas miran pantallas y una abuela los mira a ellos">
+      <rect width="600" height="400" fill="#EEF1EC"/>
+      <rect x="400" y="40" width="150" height="120" fill="#CFE0EC" stroke="#9FB2C1" stroke-width="4"/>
+      <line x1="475" y1="40" x2="475" y2="160" stroke="#9FB2C1" stroke-width="4"/>
+      <circle cx="120" cy="80" r="30" fill="#fff" stroke="#5D6E7C" stroke-width="4"/>
+      <line x1="120" y1="80" x2="120" y2="62" stroke="#16202B" stroke-width="3"/><line x1="120" y1="80" x2="134" y2="86" stroke="#16202B" stroke-width="3"/>
+      <!-- abuela -->
+      <rect x="250" y="190" width="90" height="100" rx="30" fill="#8A6BA8"/>
+      <circle cx="295" cy="160" r="30" fill="#E8B996"/>
+      <path d="M265 150 Q295 115 325 150 Q320 135 295 132 Q270 135 265 150Z" fill="#D9D9D9"/>
+      <circle cx="295" cy="125" r="11" fill="#D9D9D9"/>
+      <circle cx="284" cy="162" r="3" fill="#16202B"/><circle cx="306" cy="162" r="3" fill="#16202B"/>
+      <path d="M285 178 Q295 172 305 178" stroke="#16202B" stroke-width="2.5" fill="none"/>
+      <!-- mesa -->
+      <rect x="40" y="270" width="520" height="30" rx="6" fill="#B98B5E"/>
+      <rect x="70" y="300" width="18" height="100" fill="#9A7049"/><rect x="512" y="300" width="18" height="100" fill="#9A7049"/>
+      <ellipse cx="295" cy="268" rx="40" ry="9" fill="#fff" stroke="#9FB2C1" stroke-width="3"/>
+      <ellipse cx="160" cy="268" rx="34" ry="8" fill="#fff" stroke="#9FB2C1" stroke-width="3"/>
+      <ellipse cx="440" cy="268" rx="34" ry="8" fill="#fff" stroke="#9FB2C1" stroke-width="3"/>
+      <!-- adolescente izquierda -->
+      <rect x="90" y="200" width="80" height="85" rx="26" fill="#2C5F8A"/>
+      <circle cx="130" cy="172" r="27" fill="#C68E62"/>
+      <path d="M103 168 Q130 132 158 168 L158 158 Q130 136 103 158Z" fill="#3A2A1F"/>
+      <circle cx="140" cy="180" r="2.5" fill="#16202B"/><circle cx="124" cy="180" r="2.5" fill="#16202B"/>
+      <rect x="138" y="215" width="20" height="34" rx="4" fill="#16202B" transform="rotate(-18 148 232)"/>
+      <rect x="141" y="219" width="14" height="24" rx="2" fill="#9FD3F5" transform="rotate(-18 148 232)"/>
+      <!-- padre derecha -->
+      <rect x="400" y="195" width="90" height="90" rx="28" fill="#1B8256"/>
+      <circle cx="445" cy="165" r="28" fill="#E3AE87"/>
+      <path d="M418 158 Q445 130 472 158 L470 150 Q445 132 420 150Z" fill="#4A3A2E"/>
+      <circle cx="435" cy="174" r="2.5" fill="#16202B"/><circle cx="452" cy="174" r="2.5" fill="#16202B"/>
+      <rect x="418" y="215" width="20" height="34" rx="4" fill="#16202B" transform="rotate(16 428 232)"/>
+      <rect x="421" y="219" width="14" height="24" rx="2" fill="#9FD3F5" transform="rotate(16 428 232)"/>
+      <!-- niño con tableta -->
+      <rect x="505" y="225" width="60" height="62" rx="20" fill="#B5651D"/>
+      <circle cx="535" cy="203" r="21" fill="#C68E62"/>
+      <path d="M514 198 Q535 172 556 198 L555 190 Q535 176 515 190Z" fill="#2B1D14"/>
+      <circle cx="528" cy="210" r="2" fill="#16202B"/><circle cx="541" cy="210" r="2" fill="#16202B"/>
+      <rect x="512" y="238" width="44" height="30" rx="4" fill="#16202B"/>
+      <rect x="515" y="241" width="38" height="24" rx="2" fill="#9FD3F5"/>
+    </svg>
+    <div>
+      <p class="q">Un minuto para mirar. Luego dos para hablar.</p>
+      <ol class="steps">
+        <li>¿Qué ves? Describe.</li>
+        <li>¿Con qué tema del IB lo conectas: Identidades, Experiencias, Ingenio humano, Organización social o Compartir el planeta?</li>
+        <li>¿Pasa esto en tu casa? ¿Y en un país hispanohablante que conozcas?</li>
+        <li>¿Qué opinas tú?</li>
+      </ol>
+      <p class="en">1 describe · 2 link to an IB theme · 3 your culture vs. a Spanish-speaking one · 4 your opinion</p>
+      <details>
+        <summary>Notas del profe</summary>
+        <p class="q">Hasta dónde llegó sin ayuda</p>
+        <div class="chips" data-key="imagen">
+          <button class="chip">Solo describió</button><button class="chip">Conectó con un tema</button><button class="chip">Comparó culturas</button><button class="chip">Argumentó su opinión</button>
+        </div>
+        <p class="q">Formato</p>
+        <div class="chips obs" data-key="imagenObs" data-multi>
+          <button class="chip">Hay que tirarle de la lengua</button><button class="chip">Habló 2 min seguidos</button><button class="chip">No sabía que el oral es así</button><button class="chip">Conoce los 5 temas</button>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-from="10" data-to="14">
+  <h2>Verdadero o falso no basta: hay que dar la prueba.</h2>
+  <p class="en">True/false is not enough: you must quote the proof from the text. That's how Paper 2 is marked.</p>
+  <div class="reading">
+    <article class="text">
+      <h3>Una semana sin pantallas</h3>
+      <p class="by">Blog de Lucía, 17 años</p>
+      <p><sup>1</sup>Cuando nuestra profesora de TdC nos propuso pasar siete días sin redes sociales, me reí. Pensé que era imposible. Pero acepté, sobre todo porque contaba para la nota.</p>
+      <p><sup>2</sup>Los dos primeros días estuve inquieta: cogía el móvil sin darme cuenta, como si fuera parte de mi mano. El miércoles, en cambio, empecé a notar cambios. Por las tardes leía, salía a correr con mi hermano y, por primera vez en meses, dormía ocho horas seguidas.</p>
+      <p><sup>3</sup>No voy a mentir: el sábado volví a instalar Instagram. Pero ahora lo abro menos y, sinceramente, no lo echo de menos tanto como creía.</p>
+    </article>
+    <ol class="items" id="items"></ol>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-from="14" data-to="15">
+  <h2>Cada tarea te dice qué tipo de texto escribir.</h2>
+  <p class="en">Every Paper 1 task tells you which text type to write. Pick one — say it out loud first.</p>
+  <ul class="drill" id="drill"></ul>
+  <p class="score" id="drillScore"></p>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-from="15" data-to="18">
+  <h2>Cinco frases al director.</h2>
+  <p class="en">Five sentences to your headteacher. Formal register. Three minutes.</p>
+  <div class="prompt">Tu colegio quiere prohibir el móvil durante el recreo. Escribe el <strong>principio</strong> de un correo al director o a la directora para dar tu opinión. Cuatro o cinco frases.</div>
+  <div class="timer"><output id="wTime">3:00</output><button class="tbtn" id="wBtn">Empezar 3 min</button></div>
+  <p class="muted" style="margin-top:.8rem">Escribe en el chat o en papel. El profe lo pega aquí.</p>
+  <textarea id="escritura" placeholder="Pega aquí lo que escribió"></textarea>
+  <div class="count" id="wCount">0 palabras</div>
+  <details>
+    <summary>Notas del profe</summary>
+    <div class="chips obs" data-key="escrituraObs" data-multi>
+      <button class="chip">Saludo formal</button><button class="chip">Usa usted</button><button class="chip">Mezcla tú y usted</button><button class="chip">Da opinión clara</button><button class="chip">Usa conectores</button><button class="chip">Frases muy simples</button><button class="chip">Muchos errores básicos</button><button class="chip">Traduce del inglés</button><button class="chip">Pidió más tiempo</button>
+    </div>
+  </details>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-from="18" data-to="19">
+  <h2>¿Dónde te sientes seguro?</h2>
+  <p class="en">Where do you feel confident? 1 = not at all, 5 = very.</p>
+  <div class="sliders" id="sliders"></div>
+  <p class="q">¿Cómo te gustaría que fueran estas clases?</p>
+  <div class="chips" data-key="formato" data-multi>
+    <button class="chip">Practicar el oral</button><button class="chip">Corregir mis textos</button><button class="chip">Hacer exámenes pasados</button><button class="chip">Gramática</button><button class="chip">Deberes del colegio</button><button class="chip">Solo hablar</button>
+  </div>
+  <p class="en">What would you like these classes to be?</p>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-from="19" data-to="20">
+  <h2>Esto es lo que ya sé de ti.</h2>
+  <p class="en">This is what I now know about you.</p>
+  <div class="three">
+    <div class="k1"><b>Ya lo haces bien</b><span id="k1">—</span></div>
+    <div class="k2"><b>Lo que más te va a subir la nota</b><span id="k2">—</span></div>
+    <div class="k3"><b>Próxima clase</b><span id="k3">Lo preparo con esto y te lo enseño el primer minuto.</span></div>
+  </div>
+  <details>
+    <summary>Resumen para el profe (copiar y enviar)</summary>
+    <p class="q">Notas libres</p>
+    <textarea id="notas" rows="3" style="min-height:80px" placeholder="Actitud, qué le hizo reír, qué le molestó, qué pidió…"></textarea>
+    <pre id="summary"></pre>
+    <button class="cta" id="copyBtn">Copiar resumen</button> <span class="muted" id="copied"></span>
+  </details>
+</section>
+
+</main>
+
+<footer class="foot">
+  <button class="nav" id="prev" aria-label="Slide anterior">← Anterior</button>
+  <div><span id="count">1 / 10</span></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <button class="nav" id="next" aria-label="Slide siguiente">Siguiente →</button>
+</footer>
+
+<script>
+(function(){
+  const S = { multi:{}, single:{}, lectura:{}, drill:{}, conf:{} };
+  const slides=[...document.querySelectorAll('.slide')];
+  let cur=0;
+
+  /* navegación */
+  const dots=document.getElementById('dots');
+  slides.forEach(()=>dots.appendChild(document.createElement('span')));
+  function go(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
+    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===cur));
+    document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+    document.getElementById('prev').disabled=cur===0;
+    document.getElementById('next').disabled=cur===slides.length-1;
+    document.getElementById('main').scrollTop=0;
+    updFranja();
+    if(cur===slides.length-1) buildSummary();
+  }
+  document.getElementById('prev').onclick=()=>go(cur-1);
+  document.getElementById('next').onclick=()=>go(cur+1);
+  document.addEventListener('keydown',e=>{
+    const t=e.target.tagName;
+    if(t==='TEXTAREA'||t==='INPUT') return;
+    if(e.key==='ArrowRight') go(cur+1);
+    if(e.key==='ArrowLeft') go(cur-1);
+  });
+
+  /* reloj */
+  let secs=0,running=false,iv=null;
+  const clock=document.getElementById('clock'),cb=document.getElementById('clockBtn');
+  const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  cb.onclick=()=>{
+    running=!running;
+    cb.textContent=running?'Pausa':'Seguir';
+    if(running){iv=setInterval(()=>{secs++;clock.textContent=fmt(secs);updFranja();},1000);} else clearInterval(iv);
+  };
+  function updFranja(){
+    const s=slides[cur],a=+s.dataset.from,b=+s.dataset.to,f=document.getElementById('franja');
+    f.textContent='min '+a+'–'+b;
+    f.classList.toggle('late',secs>b*60);
+  }
+
+  /* inglés */
+  const enBtn=document.getElementById('enBtn');
+  enBtn.onclick=()=>{const on=document.body.classList.toggle('showen');enBtn.setAttribute('aria-pressed',on);};
+
+  /* chips */
+  document.querySelectorAll('.chips').forEach(g=>{
+    const key=g.dataset.key,multi=g.hasAttribute('data-multi');
+    g.querySelectorAll('.chip').forEach(c=>{
+      c.setAttribute('aria-pressed','false');
+      c.onclick=()=>{
+        if(multi){
+          const on=c.getAttribute('aria-pressed')!=='true';
+          c.setAttribute('aria-pressed',on);
+          S.multi[key]=[...g.querySelectorAll('.chip[aria-pressed="true"]')].map(x=>x.textContent);
+        }else{
+          const was=c.getAttribute('aria-pressed')==='true';
+          g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+          if(!was){c.setAttribute('aria-pressed','true');S.single[key]=c.textContent;} else delete S.single[key];
+        }
+      };
+    });
+  });
+
+  /* lectura */
+  const items=[
+    {q:'Verdadero o falso: Al principio, Lucía pensaba que el reto era fácil. Justifica con palabras del texto.',a:'Falso. «Pensé que era imposible» (párrafo 1).',tag:'V/F + justificación'},
+    {q:'¿Por qué aceptó Lucía el reto?',a:'Porque «contaba para la nota».',tag:'Respuesta corta'},
+    {q:'¿Qué palabra del párrafo 2 significa «nerviosa»?',a:'«inquieta»',tag:'Vocabulario en contexto'},
+    {q:'Verdadero o falso: Lucía durmió mejor durante el reto. Justifica.',a:'Verdadero. «dormía ocho horas seguidas».',tag:'V/F + justificación'},
+    {q:'Menciona dos cosas que hizo por las tardes.',a:'Leía / salía a correr con su hermano.',tag:'Respuesta corta'},
+    {q:'En «no lo echo de menos», ¿a qué se refiere «lo»?',a:'A Instagram.',tag:'Referencia'}
+  ];
+  const ol=document.getElementById('items');
+  items.forEach((it,i)=>{
+    const li=document.createElement('li');
+    li.innerHTML=it.q+'<div class="row"><button class="sbtn" data-r>Ver respuesta</button><button class="sbtn ok" aria-pressed="false">✓ bien</button><button class="sbtn ko" aria-pressed="false">✗ mal</button></div><div class="ans">'+it.a+'</div>';
+    li.querySelector('[data-r]').onclick=()=>li.querySelector('.ans').classList.toggle('on');
+    const ok=li.querySelector('.ok'),ko=li.querySelector('.ko');
+    ok.onclick=()=>{ok.setAttribute('aria-pressed','true');ko.setAttribute('aria-pressed','false');S.lectura[i]=true;};
+    ko.onclick=()=>{ko.setAttribute('aria-pressed','true');ok.setAttribute('aria-pressed','false');S.lectura[i]=false;};
+    ol.appendChild(li);
+  });
+
+  /* drill */
+  const drill=[
+    {t:'Escribes al director para proponer un huerto en el colegio.',o:['Correo formal','Entrada de blog'],c:0},
+    {t:'Tu amigo de Chile quiere saber cómo fue tu viaje.',o:['Artículo','Correo informal'],c:1},
+    {t:'Vas a hablar en la asamblea de estudiantes sobre el acoso escolar.',o:['Discurso','Folleto'],c:0},
+    {t:'Cuentas en internet tu experiencia como voluntario.',o:['Informe','Entrada de blog'],c:1},
+    {t:'La revista del colegio publica tu opinión sobre el uniforme.',o:['Artículo de opinión','Diario personal'],c:0},
+    {t:'Explicas a los turistas cómo reciclar en tu ciudad.',o:['Carta formal','Folleto'],c:1}
+  ];
+  const ul=document.getElementById('drill');
+  drill.forEach((d,i)=>{
+    const li=document.createElement('li');
+    li.innerHTML='<span>'+d.t+'</span><div class="opts"></div>';
+    const box=li.querySelector('.opts');
+    d.o.forEach((o,k)=>{
+      const b=document.createElement('button');b.className='opt';b.textContent=o;
+      b.onclick=()=>{
+        if(i in S.drill) return;
+        S.drill[i]={ok:k===d.c,chosen:o,right:d.o[d.c],task:d.t};
+        box.children[d.c].classList.add('right');
+        if(k!==d.c) b.classList.add('wrong');
+        const n=Object.values(S.drill),g=n.filter(x=>x.ok).length;
+        document.getElementById('drillScore').textContent=g+' de '+n.length;
+      };
+      box.appendChild(b);
+    });
+    ul.appendChild(li);
+  });
+
+  /* escritura */
+  const ta=document.getElementById('escritura'),wc=document.getElementById('wCount');
+  ta.addEventListener('input',()=>{const n=ta.value.trim()?ta.value.trim().split(/\s+/).length:0;wc.textContent=n+' palabras';});
+  let wLeft=180,wIv=null;const wT=document.getElementById('wTime'),wB=document.getElementById('wBtn');
+  wB.onclick=()=>{
+    if(wIv){clearInterval(wIv);wIv=null;wB.textContent='Seguir';return;}
+    wB.textContent='Pausa';
+    wIv=setInterval(()=>{wLeft--;wT.textContent=Math.floor(wLeft/60)+':'+String(wLeft%60).padStart(2,'0');if(wLeft<=0){clearInterval(wIv);wIv=null;wB.textContent='Tiempo';wB.disabled=true;}},1000);
+  };
+
+  /* confianza */
+  const skills=['Hablar','Escribir','Leer','Escuchar','Gramática'];
+  const sl=document.getElementById('sliders');
+  skills.forEach(s=>{
+    S.conf[s]=3;
+    const d=document.createElement('label');d.className='sl';
+    d.innerHTML='<span>'+s+'</span><input type="range" min="1" max="5" value="3" aria-label="'+s+'"><output>3</output>';
+    const inp=d.querySelector('input'),out=d.querySelector('output');
+    inp.oninput=()=>{out.textContent=inp.value;S.conf[s]=+inp.value;};
+    sl.appendChild(d);
+  });
+
+  /* resumen */
+  const v=k=>S.single[k]||'—';
+  const m=k=>(S.multi[k]&&S.multi[k].length)?S.multi[k].join(', '):'—';
+  function buildSummary(){
+    const lk=Object.keys(S.lectura),lok=lk.filter(k=>S.lectura[k]).length;
+    const lfail=lk.filter(k=>!S.lectura[k]).map(k=>items[k].tag+' (ítem '+(+k+1)+')');
+    const dv=Object.values(S.drill),dok=dv.filter(x=>x.ok).length;
+    const dfail=dv.filter(x=>!x.ok).map(x=>'eligió «'+x.chosen+'» en vez de «'+x.right+'»');
+    const txt=ta.value.trim();
+    const conf=skills.map(s=>s+' '+S.conf[s]+'/5').join(' · ');
+    const lines=[
+      'DIAGNÓSTICO IB · clase de prueba',
+      '',
+      'PERFIL',
+      'Curso: '+v('curso')+' | Nivel: '+v('nivel')+' | Año: '+v('anio'),
+      'Examen: '+v('examen')+' | Oral interno: '+v('io')+' | Nota estimada: '+v('nota'),
+      'Lo que dice su profesor del colegio: '+(document.getElementById('colegio').value.trim()||'—'),
+      'Le preocupa más: '+v('miedo')+' | Cree que se le da mejor: '+v('fuerte'),
+      'Quiere que las clases sean: '+m('formato'),
+      '',
+      'ORAL ESPONTÁNEO',
+      'Última pregunta fluida: '+v('hablaNivel'),
+      'Observaciones: '+m('hablaObs'),
+      '',
+      'IMAGEN (formato oral SL)',
+      'Llegó hasta: '+v('imagen'),
+      'Observaciones: '+m('imagenObs'),
+      '',
+      'LECTURA (Paper 2)',
+      'Resultado: '+(lk.length?lok+'/'+lk.length:'sin marcar'),
+      'Falló: '+(lfail.length?lfail.join('; '):'—'),
+      '',
+      'TIPOS DE TEXTO (Paper 1)',
+      'Resultado: '+(dv.length?dok+'/'+dv.length:'sin hacer'),
+      'Confusiones: '+(dfail.length?dfail.join('; '):'—'),
+      '',
+      'ESCRITURA (correo formal, 3 min)',
+      'Texto literal: '+(txt||'—'),
+      'Palabras: '+(txt?txt.split(/\s+/).length:0),
+      'Observaciones: '+m('escrituraObs'),
+      '',
+      'AUTOEVALUACIÓN',
+      conf,
+      '',
+      'NOTAS DEL PROFE',
+      document.getElementById('notas').value.trim()||'—'
+    ];
+    document.getElementById('summary').textContent=lines.join('\n');
+
+    // tarjetas para el alumno
+    const best=[];
+    if(lk.length&&lok>=5) best.push('Lees con precisión.');
+    if(dv.length&&dok>=5) best.push('Sabes qué tipo de texto pide cada tarea.');
+    if((S.multi.hablaObs||[]).includes('Fluido')) best.push('Hablas con fluidez.');
+    if((S.multi.escrituraObs||[]).includes('Usa usted')) best.push('Controlas el registro formal.');
+    if(['Comparó culturas','Argumentó su opinión'].includes(S.single.imagen)) best.push('Vas más allá de describir una imagen.');
+    document.getElementById('k1').textContent=best.length?best.slice(0,2).join(' '):'Lo apunto hoy y te lo digo en la próxima clase.';
+    let gain='';
+    if(S.single.imagen==='Solo describió') gain='En el oral: pasar de describir a conectar la imagen con un tema y con la cultura hispana.';
+    else if(lk.length&&lok<=3) gain='En Paper 2: justificar con las palabras exactas del texto. Vale la mitad de la nota.';
+    else if(dv.length&&dok<=4) gain='En Paper 1: reconocer el tipo de texto y su formato antes de escribir.';
+    else if((S.multi.escrituraObs||[]).includes('Mezcla tú y usted')) gain='En Paper 1: mantener el registro formal de principio a fin.';
+    else gain='Lo decido con lo que he visto hoy y te lo enseño en la próxima clase.';
+    document.getElementById('k2').textContent=gain;
+  }
+  document.getElementById('notas').addEventListener('input',buildSummary);
+  document.getElementById('copyBtn').onclick=()=>{
+    buildSummary();
+    const t=document.getElementById('summary').textContent,msg=document.getElementById('copied');
+    const fallback=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('summary'));const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='Seleccionado: pulsa Ctrl+C / Cmd+C';};
+    if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>msg.textContent='Copiado.',fallback); else fallback();
+  };
+
+  go(0);
+})();
+</script>
+</body>
+</html>

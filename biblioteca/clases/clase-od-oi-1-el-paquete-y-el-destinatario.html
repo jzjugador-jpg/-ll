@@ -1,0 +1,928 @@
+<!--META
+titulo: Sin repetirme · 1. El paquete y el destinatario
+tema: objeto directo e indirecto; pronombres lo, la, los, las frente a le, les; la «a» de persona
+objetivo: Distingue en cualquier frase qué viaja (objeto directo) y a quién le llega (objeto indirecto), y lo sustituye por lo, la, los, las o le, les sin decir nunca «la dije» ni «lo escribo a mi madre».
+nivel: A2-B1
+edad: adulto
+duracion: 50
+ruta: Sin repetirme
+ruta_objetivo: hablar de cosas y personas sin repetir sus nombres
+orden: 1 de 5
+tipo: clase
+requisitos: se apaña en presente y pretérito; dice «te quiero» o «lo sé» aunque no sepa por qué
+salida: elige bien en 5 de 6 frases entre lo/la/los/las y le/les, y explica su elección con la pregunta «¿viaja algo hacia esa persona?»
+personaje: ninguno
+serie: Sin repetirme (1 de 5)
+mecanicas: consola de sesion, escena animada del envio, drill de dos opciones, pronombre que se esconde, chat de mudanza, autocorreccion sobre su texto, guia del profe aparte
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El paquete y el destinatario · Objeto directo e indirecto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFBF8; --ink:#16202B; --ink-soft:#5D6E7C; --rule:#DDE4EA;
+  --mark:#1B8256; --mark-soft:#E8F3ED;
+  --gain:#B5651D; --gain-soft:#FAEFE3;
+  --no:#B03A2E;   --no-soft:#FBEBE9;
+  --cool:#2C5F8A; --cool-soft:#E7EFF6;
+  --kraft:#E3BC8A;
+  --od:var(--gain); --od-soft:var(--gain-soft);
+  --oi:var(--cool); --oi-soft:var(--cool-soft);
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Literata',Georgia,serif;
+  --hand:'Caveat',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:clamp(17px,1.6vw,22px);line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cool);outline-offset:3px;border-radius:6px}
+
+/* ── marco ── */
+.app{display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,3vw,40px);border-bottom:1px solid var(--rule);font-family:var(--display)}
+.top .marca{font-size:15px;color:var(--ink-soft);letter-spacing:.02em}
+.top .marca b{color:var(--ink);font-weight:800}
+.reloj{display:flex;align-items:center;gap:10px}
+.reloj .t{font-variant-numeric:tabular-nums;font-size:22px;font-weight:600;min-width:64px;text-align:right}
+.reloj button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:5px 14px;font-size:14px;font-family:var(--display)}
+.reloj button:hover{border-color:var(--ink-soft)}
+.cont{font-size:15px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+
+main{position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;padding:clamp(20px,4vh,48px) clamp(16px,6vw,96px) 32px;display:none}
+.slide.on{display:block;animation:entra .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.in{max-width:1080px;margin:0 auto}
+
+.kicker{font-family:var(--display);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.04}
+h2{font-size:clamp(32px,5vw,62px);margin-bottom:18px;max-width:20ch}
+h1{font-size:clamp(44px,8vw,104px)}
+.lead{font-size:clamp(19px,2vw,26px);color:var(--ink-soft);max-width:46ch;margin-bottom:22px}
+.lead b{color:var(--ink)}
+p+p{margin-top:.6em}
+
+.od{color:var(--od);font-weight:600}
+.oi{color:var(--oi);font-weight:600}
+.suj{color:var(--ink-soft);font-weight:600}
+.chip{display:inline-block;padding:1px 10px;border-radius:8px;font-weight:600}
+.chip.od{background:var(--od-soft)}
+.chip.oi{background:var(--oi-soft)}
+.mano{font-family:var(--hand);font-size:1.45em;line-height:1;color:var(--no)}
+
+.btn{border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:999px;padding:10px 24px;font-family:var(--display);font-weight:600;font-size:17px;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.sec{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default;transform:none}
+.fila{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* ── pie ── */
+.pie{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,3vw,40px);border-top:1px solid var(--rule)}
+.puntos{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.puntos button{width:10px;height:10px;border-radius:50%;border:0;background:var(--rule);padding:0}
+.puntos button.on{background:var(--ink);transform:scale(1.25)}
+.puntos button.vis{background:var(--ink-soft)}
+
+/* ── escenas SVG ── */
+.escena{width:100%;height:auto;max-height:38vh;display:block;overflow:visible;margin:0 auto}
+.portada .escena{max-height:62vh}
+.escena text{font-family:var(--display)}
+.escena .et{opacity:0;transition:opacity .5s, transform .5s}
+.escena .et.on{opacity:1}
+.escena .glow{opacity:0;transition:opacity .6s}
+.escena .glow.on{opacity:1}
+.escena .ruta{stroke-dasharray:6 8;animation:hormiga 1.2s linear infinite}
+@keyframes hormiga{to{stroke-dashoffset:-28}}
+
+.frase{font-family:var(--display);font-size:clamp(26px,3.6vw,46px);font-weight:600;letter-spacing:-.01em;margin:8px 0 18px;line-height:1.25}
+.frase span{transition:background .4s,color .4s;border-radius:8px;padding:0 4px}
+.frase span.v-suj{background:#EEF1F4;color:var(--ink-soft)}
+.frase span.v-od{background:var(--od-soft);color:var(--od)}
+.frase span.v-oi{background:var(--oi-soft);color:var(--oi)}
+
+.leyenda{display:flex;gap:22px;flex-wrap:wrap;font-family:var(--display);font-size:16px;color:var(--ink-soft);margin:6px 0 16px}
+.leyenda i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.tabs button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:6px 14px;font-family:var(--display);font-size:15px}
+.tabs button.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+
+/* ── tarjetas y rejillas ── */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:18px;padding:22px 24px}
+.card h3{font-family:var(--display);font-size:clamp(20px,2vw,26px);font-weight:800;margin-bottom:8px;line-height:1.15}
+.card.mark{background:var(--mark-soft);border-color:#BFDCCB}
+.card.od{background:var(--od-soft);border-color:#EED3B4;color:inherit;font-weight:inherit}
+.card.oi{background:var(--oi-soft);border-color:#C6D7E6;color:inherit;font-weight:inherit}
+.card.no{background:var(--no-soft);border-color:#EEC5C0}
+
+/* recuperación */
+.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin:10px 0 22px}
+.rec .card{text-align:left;cursor:pointer;transition:transform .2s,box-shadow .2s;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.rec .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(22,32,43,.4)}
+.rec .q{font-family:var(--display);font-size:clamp(24px,2.6vw,32px);font-weight:800;line-height:1.1}
+.rec .a{font-size:17px;color:var(--ink-soft);opacity:0;transform:translateY(6px);transition:.4s;margin-top:12px}
+.rec .card.open .a{opacity:1;transform:none}
+.rec .card.open{border-color:#BFDCCB;background:var(--mark-soft)}
+
+/* drill */
+.drill{max-width:860px}
+.drill .estado{font-family:var(--display);font-size:15px;color:var(--ink-soft);margin-bottom:8px;display:flex;gap:6px;align-items:center}
+.drill .estado span{width:28px;height:6px;border-radius:3px;background:var(--rule)}
+.drill .estado span.ok{background:var(--mark)}
+.drill .estado span.ko{background:var(--no)}
+.drill .estado span.ya{background:var(--ink)}
+.drill .item{font-family:var(--display);font-size:clamp(26px,3.4vw,42px);font-weight:600;line-height:1.25;margin:18px 0 24px;min-height:2.6em}
+.drill .item u{text-decoration:none;border-bottom:4px solid var(--ink);padding:0 2px}
+.drill .hueco{display:inline-block;min-width:2.6em;border-bottom:4px solid var(--ink);text-align:center;color:var(--ink-soft)}
+.drill .ops{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.drill .op{border:2px solid var(--rule);background:#fff;border-radius:18px;padding:18px;font-family:var(--display);font-size:clamp(20px,2.2vw,28px);font-weight:600;display:flex;align-items:center;gap:14px;justify-content:center;transition:.2s}
+.drill .op:hover{border-color:var(--ink-soft)}
+.drill .op svg{width:44px;height:44px;flex:none}
+.drill .op.ok{border-color:var(--mark);background:var(--mark-soft)}
+.drill .op.ko{border-color:var(--no);background:var(--no-soft);animation:tiembla .35s}
+@keyframes tiembla{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.drill .fb{margin-top:18px;min-height:3.2em;font-size:clamp(17px,1.7vw,21px)}
+.drill .fb b{font-family:var(--display)}
+
+/* esconder el paquete */
+.linea{font-family:var(--display);font-size:clamp(30px,4.6vw,60px);font-weight:600;display:flex;gap:.3em;flex-wrap:wrap;align-items:baseline;min-height:1.6em;margin:14px 0 10px}
+.linea span{display:inline-block;border-radius:10px;padding:0 8px;will-change:transform}
+.linea .punt{margin-left:-.45em;padding:0}
+.linea .t-od{background:var(--od-soft);color:var(--od)}
+.linea .t-oi{background:var(--oi-soft);color:var(--oi)}
+.cajas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-top:22px}
+.caja{display:flex;gap:18px;align-items:center}
+.caja svg{width:120px;height:110px;flex:none}
+.caja .pr{font-family:var(--display);font-size:clamp(28px,3vw,40px);font-weight:800}
+.caja small{display:block;color:var(--ink-soft);font-size:16px;font-family:var(--body);font-weight:400}
+
+/* errores */
+.err{display:grid;gap:14px}
+.err .card{display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:center;cursor:pointer}
+.err .mal{font-family:var(--display);font-size:clamp(22px,2.5vw,32px);font-weight:600;position:relative;justify-self:start}
+.err .mal::after{content:"";position:absolute;left:-4px;right:-4px;top:55%;height:3px;background:var(--no);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.6,0,.2,1)}
+.err .card.open .mal::after{transform:scaleX(1)}
+.err .card.open .mal{color:var(--ink-soft)}
+.err .bien{grid-column:1/-1;font-family:var(--hand);font-size:clamp(30px,3.4vw,44px);color:var(--mark);line-height:1;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s,opacity .5s .15s}
+.err .card.open .bien{max-height:160px;opacity:1}
+.err .bien small{display:block;font-family:var(--body);font-size:17px;color:var(--ink-soft);margin-top:4px}
+.err .ver{font-family:var(--display);font-size:14px;color:var(--ink-soft)}
+
+/* chat */
+.movil{max-width:480px;margin:0 auto;background:#fff;border:10px solid var(--ink);border-radius:36px;padding:18px 14px 22px;box-shadow:0 30px 60px -30px rgba(22,32,43,.5)}
+.movil .cab{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--rule);padding:0 6px 10px;margin-bottom:12px;font-family:var(--display);font-weight:600;font-size:16px}
+.movil .cab i{width:32px;height:32px;border-radius:50%;background:var(--kraft);display:inline-block}
+.burbuja{max-width:86%;padding:9px 14px;border-radius:16px;margin:8px 0;font-size:17px;line-height:1.35;opacity:0;transform:translateY(8px) scale(.98);transition:.35s}
+.burbuja.vis{opacity:1;transform:none}
+.burbuja.el{background:#EEF1F4;border-bottom-left-radius:4px}
+.burbuja.yo{background:var(--mark-soft);margin-left:auto;border-bottom-right-radius:4px;cursor:pointer}
+.burbuja.yo .rep{text-decoration:line-through;text-decoration-color:var(--no);text-decoration-thickness:2px}
+.burbuja.yo .mejor{display:none;font-family:var(--hand);font-size:26px;color:var(--mark);line-height:1.05;margin-top:2px}
+.burbuja.yo.open .mejor{display:block}
+.burbuja.yo .pista{display:block;font-size:12px;color:var(--ink-soft);font-family:var(--display);margin-top:2px}
+.burbuja.yo.open .pista{display:none}
+.chatwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:36px;align-items:start}
+@media (max-width:860px){.chatwrap{grid-template-columns:1fr}}
+
+/* checklist */
+.pasos{display:grid;gap:14px;counter-reset:p}
+.paso{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;background:#fff;border:1px solid var(--rule);border-radius:18px;padding:18px 22px;opacity:0;transform:translateX(-14px);transition:.5s}
+.paso.vis{opacity:1;transform:none}
+.paso .n{counter-increment:p;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:22px}
+.paso .n::before{content:counter(p)}
+.paso h3{font-family:var(--display);font-size:clamp(20px,2.2vw,28px);font-weight:800;line-height:1.15;margin-bottom:4px}
+.paso.caro{border:2px solid var(--no);background:var(--no-soft)}
+.paso.caro .n{background:var(--no)}
+.subr{background:linear-gradient(transparent 62%, #F5C9C3 62%)}
+
+/* escritura */
+.escribe{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+@media (max-width:860px){.escribe{grid-template-columns:1fr}}
+textarea{width:100%;min-height:300px;border:1px solid var(--rule);border-radius:16px;padding:18px 20px;font-family:var(--body);font-size:20px;line-height:1.6;background:#fff;resize:vertical;color:var(--ink)}
+textarea:focus{outline:3px solid var(--cool-soft);border-color:var(--cool)}
+.cuenta{font-family:var(--display);font-size:56px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.barra{height:8px;border-radius:4px;background:var(--rule);overflow:hidden;margin:10px 0 16px}
+.barra i{display:block;height:100%;width:100%;background:var(--gain);transform-origin:left;transition:transform 1s linear}
+.req li{list-style:none;padding:6px 0 6px 30px;position:relative;font-size:17px}
+.req li::before{content:"";position:absolute;left:0;top:11px;width:18px;height:18px;border:2px solid var(--ink-soft);border-radius:5px}
+
+/* autocorrección */
+.texto{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:20px 24px;font-size:21px;line-height:1.9;min-height:160px}
+.texto .w{cursor:pointer;border-radius:5px;padding:1px 2px;transition:background .2s}
+.texto .w:hover{background:#EEF1F4}
+.texto .w.m-od{background:var(--od-soft);color:var(--od);font-weight:600;box-shadow:inset 0 -3px 0 var(--od)}
+.texto .w.m-oi{background:var(--oi-soft);color:var(--oi);font-weight:600;box-shadow:inset 0 -3px 0 var(--oi)}
+.texto .w.m-no{background:var(--no-soft);color:var(--no);text-decoration:underline wavy var(--no)}
+.vacio{color:var(--ink-soft);font-style:italic}
+.preg{display:grid;gap:12px;margin-top:18px}
+.preg div{display:flex;gap:14px;align-items:baseline}
+.preg b{font-family:var(--display);font-size:24px;color:var(--gain)}
+
+/* portada */
+.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;min-height:100%}
+@media (max-width:900px){.portada{grid-template-columns:1fr}}
+.portada .sub{font-size:clamp(19px,2vw,25px);color:var(--ink-soft);margin:18px 0 26px;max-width:32ch}
+
+/* puente */
+.lleva{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:8px 0 28px}
+.lleva .card{border-top:6px solid var(--mark)}
+.lleva .card .num{font-family:var(--display);font-weight:800;font-size:40px;color:var(--mark);line-height:1}
+.teaser{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:var(--ink);color:var(--paper);border-radius:22px;padding:22px 28px}
+.teaser .lab{font-family:var(--display);font-size:14px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.morf{font-family:var(--display);font-size:clamp(30px,4vw,50px);font-weight:800;white-space:nowrap}
+.morf .le{color:#9EC2E4;display:inline-grid}
+.morf .le .a,.morf .le .b{transition:opacity .5s,transform .5s;grid-area:1/1}
+.morf .le .b{opacity:0;transform:translateY(-18px);color:#F2C08C}
+.morf.go .le .a{opacity:0;transform:translateY(18px)}
+.morf.go .le .b{opacity:1;transform:none}
+.morf .lo{color:#F2C08C}
+
+@media (max-width:640px){.top .marca{display:none}.slide{padding-top:18px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="marca"><b>Sin repetirme</b> · 1 de 5 · El paquete y el destinatario</div>
+    <div class="reloj" aria-label="Reloj de la sesión">
+      <span class="t" id="reloj">00:00</span>
+      <button id="relojBtn" type="button">Empezar</button>
+      <button id="relojReset" type="button" title="Poner a cero">↺</button>
+    </div>
+    <div class="cont" id="contador">1 / 14</div>
+  </header>
+
+  <main id="main">
+
+  <!-- 1 · PORTADA -->
+  <section class="slide" data-min="0">
+    <div class="in portada">
+      <div>
+        <div class="kicker">Objeto directo e indirecto</div>
+        <h1>Toda frase es un envío.</h1>
+        <p class="sub">Alguien manda <span class="od">algo</span> a <span class="oi">alguien</span>. Si sabes qué viaja y hacia quién, ya sabes si es <b>lo</b> o <b>le</b>.</p>
+        <button class="btn" type="button" data-ir="1">Empezamos →</button>
+      </div>
+      <svg class="escena" id="escPortada" viewBox="0 0 640 340" role="img" aria-label="Una persona le pasa un paquete a otra"></svg>
+    </div>
+  </section>
+
+  <!-- 2 · RECUPERACIÓN -->
+  <section class="slide" data-min="0–5">
+    <div class="in">
+      <div class="kicker">0–5 min · Antes de explicar nada</div>
+      <h2>Esto ya lo dices bien. Todos los días.</h2>
+      <p class="lead">Lee cada frase en voz alta. ¿Qué es exactamente <b>lo</b>, <b>te</b> o <b>le</b>? Contesta antes de pulsar.</p>
+      <div class="rec">
+        <button class="card" type="button"><span class="q">Lo sé.</span><span class="a"><b class="od">lo</b> = eso que me cuentas. Es la información: <b>lo que</b> sé.</span></button>
+        <button class="card" type="button"><span class="q">Te quiero.</span><span class="a"><b class="od">te</b> = tú. Eres tú a quien quiero, directamente.</span></button>
+        <button class="card" type="button"><span class="q">¿Me pasas la sal?</span><span class="a"><b class="oi">me</b> = a mí. La sal viaja hacia mí.</span></button>
+        <button class="card" type="button"><span class="q">Luego le escribo.</span><span class="a"><b class="oi">le</b> = a él o a ella. El mensaje viaja hacia esa persona.</span></button>
+      </div>
+      <div class="card mark" style="max-width:760px"><b style="font-family:var(--display)">Lo que ya haces bien:</b> pones el pronombre <b>delante del verbo</b> sin pensarlo. Eso es lo difícil, y ya está. Hoy solo falta saber <i>cuál</i> elegir.</div>
+    </div>
+  </section>
+
+  <!-- 3 · LA METÁFORA -->
+  <section class="slide" data-min="5–10">
+    <div class="in">
+      <div class="kicker">5–10 min · La regla de hoy</div>
+      <h2>Quién envía, qué viaja y a quién le llega.</h2>
+      <div class="tabs" id="escTabs" role="tablist"></div>
+      <div class="frase" id="escFrase" aria-live="polite"></div>
+      <svg class="escena" id="escEnvio" viewBox="0 0 800 300" role="img" aria-label="Escena animada del envío"></svg>
+      <div class="leyenda">
+        <span><i style="background:#EEF1F4;border:1px solid var(--ink-soft)"></i>quien envía · sujeto</span>
+        <span><i style="background:var(--od)"></i>qué viaja · objeto directo</span>
+        <span><i style="background:var(--oi)"></i>a quién le llega · objeto indirecto</span>
+      </div>
+      <div class="fila"><button class="btn" id="escPaso" type="button">Siguiente parte</button><button class="btn sec" id="escOtra" type="button">Desde el principio</button></div>
+    </div>
+  </section>
+
+  <!-- 4 · DOS PREGUNTAS -->
+  <section class="slide" data-min="10–13">
+    <div class="in">
+      <div class="kicker">10–13 min</div>
+      <h2>Dos preguntas lo deciden todo.</h2>
+      <div class="grid2">
+        <div class="card od">
+          <svg viewBox="0 0 120 90" width="96" height="72" aria-hidden="true" data-dibujo="caja"></svg>
+          <h3>¿Qué viaja?</h3>
+          <p>Eso es el <b class="od">paquete</b>: el <b>objeto directo</b>. Recibe la acción del verbo sin intermediarios.</p>
+          <p style="margin-top:10px">Compro <span class="chip od">pan</span>. Escribo <span class="chip od">un correo</span>.</p>
+        </div>
+        <div class="card oi">
+          <svg viewBox="0 0 120 90" width="96" height="72" aria-hidden="true" data-dibujo="sobre"></svg>
+          <h3>¿Hacia quién va?</h3>
+          <p>Ese es el <b class="oi">destinatario</b>: el <b>objeto indirecto</b>. Casi siempre una persona, y casi siempre con <b>a</b>.</p>
+          <p style="margin-top:10px">Escribo un correo <span class="chip oi">a mi jefa</span>.</p>
+        </div>
+      </div>
+      <p class="lead" style="margin-top:24px">No todos los envíos llevan dirección. <b>«Compro pan»</b> tiene paquete y no tiene destinatario. Lo contrario casi nunca pasa: si hay destinatario, algo viaja hacia él, aunque no se diga.</p>
+    </div>
+  </section>
+
+  <!-- 5 · PERSONA-PAQUETE -->
+  <section class="slide" data-min="13–17">
+    <div class="in">
+      <div class="kicker">13–17 min · La trampa</div>
+      <h2>A veces la persona es el paquete.</h2>
+      <p class="lead">La <b>a</b> engaña. <b>«Llamo a Marta»</b> lleva <i>a</i>, pero no viaja nada hacia Marta: la acción cae sobre ella. Marta <b>es</b> lo que llamo.</p>
+      <svg class="escena" id="escTrampa" viewBox="0 0 900 280" role="img" aria-label="Comparación: le escribo a Marta frente a llamo a Marta"></svg>
+      <div class="fila" style="margin-top:10px"><button class="btn" id="trampaBtn" type="button">Verlo</button>
+        <span style="color:var(--ink-soft);font-size:17px">Otros como <i>llamar</i>: ver, conocer, invitar, esperar, visitar, ayudar, querer.</span></div>
+    </div>
+  </section>
+
+  <!-- 6 · DRILL 1 -->
+  <section class="slide" data-min="17–21">
+    <div class="in drill" id="drill1"></div>
+  </section>
+
+  <!-- 7 · LO / LE -->
+  <section class="slide" data-min="21–26">
+    <div class="in">
+      <div class="kicker">21–26 min</div>
+      <h2>El paquete se esconde en lo. El destinatario, en le.</h2>
+      <div class="tabs" id="escTabs2"></div>
+      <div class="linea" id="linea" aria-live="polite"></div>
+      <div class="fila"><button class="btn" id="esconder" type="button">Esconder</button></div>
+      <div class="cajas">
+        <div class="caja"><svg viewBox="0 0 120 110" aria-hidden="true" data-dibujo="cajaGrande"></svg>
+          <div><div class="pr od">lo · la · los · las</div><small>El paquete. Cambia según lo que hay dentro: masculino o femenino, uno o varios.</small></div></div>
+        <div class="caja"><svg viewBox="0 0 120 110" aria-hidden="true" data-dibujo="sobreGrande"></svg>
+          <div><div class="pr oi">le · les</div><small>El destinatario. Solo le importa si es uno o varios. Él o ella: <b>le</b>, siempre.</small></div></div>
+      </div>
+      <p style="margin-top:18px;color:var(--ink-soft);font-size:17px">Y sí: es normal decirlo dos veces. <b class="oi">Le</b> compré un reloj <b class="oi">a mi padre</b>. No es un error, es español.</p>
+    </div>
+  </section>
+
+  <!-- 8 · DRILL 2 -->
+  <section class="slide" data-min="26–30">
+    <div class="in drill" id="drill2"></div>
+  </section>
+
+  <!-- 9 · ERRORES -->
+  <section class="slide" data-min="30–33">
+    <div class="in">
+      <div class="kicker">30–33 min · Corrígelo tú</div>
+      <h2>Estas frases delatan a un extranjero.</h2>
+      <p class="lead">Encuentra el fallo y dilo bien <b>antes</b> de pulsar.</p>
+      <div class="err">
+        <div class="card" tabindex="0" role="button"><span class="mal">Yo veo ella todos los días.</span><span class="ver">corregir</span>
+          <div class="bien">La veo todos los días.<small>Ella es el paquete (persona-paquete). Pronombre de objeto, y delante del verbo.</small></div></div>
+        <div class="card" tabindex="0" role="button"><span class="mal">La dije la verdad a María.</span><span class="ver">corregir</span>
+          <div class="bien">Le dije la verdad a María.<small>Lo que viaja es la verdad. María es la destinataria: <b>le</b>, aunque sea mujer.</small></div></div>
+        <div class="card" tabindex="0" role="button"><span class="mal">¿El regalo? Compré ayer.</span><span class="ver">corregir</span>
+          <div class="bien">¿El regalo? Lo compré ayer.<small>En inglés el objeto puede desaparecer. En español el paquete se esconde, pero no se pierde.</small></div></div>
+        <div class="card" tabindex="0" role="button"><span class="mal">Lo escribo a mi madre cada domingo.</span><span class="ver">corregir</span>
+          <div class="bien">Le escribo a mi madre cada domingo.<small>A mi madre le llega algo (una carta, un mensaje): es destinataria.</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · APLICACIÓN -->
+  <section class="slide" data-min="33–38">
+    <div class="in chatwrap">
+      <div>
+        <div class="kicker">33–38 min · Un contexto nuevo</div>
+        <h2>Una mudanza, sin repetir nada.</h2>
+        <p class="lead">Tu amiga te pregunta por la mudanza. Tus respuestas repiten todo. Di la versión natural en voz alta y luego pulsa la burbuja.</p>
+        <button class="btn sec" id="chatSig" type="button">Siguiente mensaje</button>
+      </div>
+      <div class="movil" aria-live="polite">
+        <div class="cab"><i aria-hidden="true"></i>Elena</div>
+        <div id="chat"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · CHECKLIST -->
+  <section class="slide" data-min="38–40">
+    <div class="in">
+      <div class="kicker">38–40 min · Noventa segundos</div>
+      <h2>Antes de elegir, tres preguntas.</h2>
+      <div class="pasos" id="pasos">
+        <div class="paso"><div class="n"></div><div><h3>¿Viaja algo hacia esa persona?</h3><p>Sí → es destinataria → <b class="oi">le / les</b>. Da igual si es hombre o mujer.</p></div></div>
+        <div class="paso caro"><div class="n"></div><div><h3>Si no viaja nada, la persona es el paquete.</h3><p><span class="subr">El fallo caro: decir <b>la</b> a quien recibe algo («<s>la</s> dije»), o <b>le</b> a quien es el paquete con <i>llamar, ver, invitar</i>.</span></p></div></div>
+        <div class="paso"><div class="n"></div><div><h3>Paquete: ¿qué hay dentro?</h3><p>Masculino o femenino, uno o varios → <b class="od">lo, la, los, las</b>.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 · ESCRIBE -->
+  <section class="slide" data-min="40–46">
+    <div class="in">
+      <div class="kicker">40–46 min · Tú escribes. Yo me callo.</div>
+      <h2>Tu último regalo, sin repetir el regalo.</h2>
+      <div class="escribe">
+        <div>
+          <p style="margin-bottom:12px">Cuenta un regalo que hiciste o recibiste: qué era, a quién se lo diste o quién te lo dio, dónde lo compraste, qué le pareció. Mínimo <b>seis frases</b>.</p>
+          <textarea id="texto" placeholder="El año pasado le regalé a mi hermana…" aria-label="Tu texto"></textarea>
+          <div style="font-family:var(--display);font-size:15px;color:var(--ink-soft);margin-top:6px" id="palabras">0 palabras</div>
+        </div>
+        <div class="card">
+          <div class="cuenta" id="cuenta">6:00</div>
+          <div class="barra"><i id="barra"></i></div>
+          <div class="fila"><button class="btn" id="cuentaBtn" type="button">Empezar</button><button class="btn sec" id="cuentaMas" type="button">+2 min</button></div>
+          <ul class="req" style="margin-top:18px">
+            <li>Un <b class="od">lo / la</b> (paquete)</li>
+            <li>Un <b class="oi">le / les</b> (destinatario)</li>
+            <li>Una persona-paquete: <i>la vi, lo llamé, los invité…</i></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · AUTOCORRECCIÓN -->
+  <section class="slide" data-min="46–48">
+    <div class="in">
+      <div class="kicker">46–48 min</div>
+      <h2>Ahora el corrector eres tú.</h2>
+      <div class="fila" style="margin-bottom:10px;font-family:var(--display);font-size:15px;color:var(--ink-soft)">
+        Pulsa una palabra: <span class="chip od">paquete</span> → <span class="chip oi">destinatario</span> → <span class="chip" style="background:var(--no-soft);color:var(--no)">dudo</span> → nada
+      </div>
+      <div class="texto" id="miTexto"></div>
+      <div class="preg">
+        <div><b>1</b><span>Marca todos tus pronombres. ¿Cuántos <span class="od">paquetes</span> y cuántos <span class="oi">destinatarios</span>?</span></div>
+        <div><b>2</b><span>En cada <b>le</b>: ¿viaja algo hacia esa persona? Si no, cámbialo.</span></div>
+        <div><b>3</b><span>Busca un paquete que repites con su nombre y escóndelo.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 · PUENTE -->
+  <section class="slide" data-min="48–50">
+    <div class="in">
+      <div class="kicker">48–50 min</div>
+      <h2>Te llevas tres cosas.</h2>
+      <div class="lleva">
+        <div class="card"><div class="num">1</div><p>Toda frase es un envío: <b class="od">qué viaja</b> y <b class="oi">hacia quién</b>.</p></div>
+        <div class="card"><div class="num">2</div><p>El paquete es <b class="od">lo, la, los, las</b>. El destinatario es <b class="oi">le, les</b>, sea él o ella.</p></div>
+        <div class="card"><div class="num">3</div><p>Con <i>llamar, ver, invitar</i>… la persona es el paquete: <b class="od">la llamo</b>.</p></div>
+      </div>
+      <div class="teaser">
+        <div><div class="lab">La próxima sesión</div><div style="font-size:18px;margin-top:4px">¿Y si viajan los dos a la vez?</div></div>
+        <div class="morf" id="morf"><span class="le"><span class="a">le</span><span class="b">se</span></span> <span class="lo">lo</span> <span>doy.</span></div>
+        <button class="btn sec" id="morfBtn" type="button" style="color:var(--paper);border-color:var(--paper)">Ver qué pasa</button>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="pie">
+    <button class="btn sec" id="prev" type="button">← Anterior</button>
+    <div class="puntos" id="puntos" aria-label="Diapositivas"></div>
+    <button class="btn" id="next" type="button">Siguiente →</button>
+  </footer>
+</div>
+
+<script>
+(() => {
+const NS = 'http://www.w3.org/2000/svg';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const C = {ink:'#16202B', soft:'#5D6E7C', paper:'#FBFBF8', od:'#B5651D', odS:'#FAEFE3', oi:'#2C5F8A', oiS:'#E7EFF6', kraft:'#E3BC8A', mark:'#1B8256', rule:'#DDE4EA'};
+
+/* ───────── Dibujos ───────── */
+function persona(x, y, ropa, pelo, vuelta){
+  // figura de línea, sobria. vuelta = -1 mira a la izquierda
+  const s = vuelta || 1;
+  return `<g transform="translate(${x},${y}) scale(${s},1)">
+    <ellipse cx="0" cy="96" rx="44" ry="7" fill="${C.ink}" opacity=".08"/>
+    <path d="M-34,94 C-36,40 -28,6 0,4 C28,6 36,40 34,94 Z" fill="${ropa}" stroke="${C.ink}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-8,6 L0,22 L8,6" fill="none" stroke="${C.ink}" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="-7" y="-10" width="14" height="16" fill="#F1D7C0" stroke="${C.ink}" stroke-width="3"/>
+    <circle cx="0" cy="-32" r="24" fill="#F1D7C0" stroke="${C.ink}" stroke-width="3"/>
+    <path d="${pelo}" fill="${C.ink}"/>
+    <circle cx="9" cy="-32" r="2.6" fill="${C.ink}"/>
+    <path d="M6,-20 Q11,-17 15,-21" fill="none" stroke="${C.ink}" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M22,26 Q48,40 56,22" fill="none" stroke="${C.ink}" stroke-width="3" stroke-linecap="round"/>
+  </g>`;
+}
+const PELO = {
+  corto:'M-24,-36 C-24,-62 22,-64 25,-38 C14,-46 -2,-48 -24,-36 Z',
+  largo:'M-25,-30 C-30,-66 26,-66 25,-36 C12,-48 -6,-50 -14,-40 L-16,-2 C-26,-6 -28,-18 -25,-30 Z',
+  mono:'M-24,-38 C-24,-64 24,-64 24,-38 C16,-48 -10,-50 -24,-38 Z M-6,-60 a10,10 0 1,0 0.1,0 Z',
+  calvo:'M-24,-40 C-22,-48 -16,-52 -10,-54 C-18,-46 -20,-40 -24,-30 Z'
+};
+const OBJ = {
+  caja:`<g><rect x="-24" y="-20" width="48" height="40" rx="3" fill="${C.kraft}" stroke="${C.ink}" stroke-width="3"/><path d="M-24,-8H24" stroke="${C.ink}" stroke-width="2" opacity=".35"/><rect x="-5" y="-20" width="10" height="40" fill="#C99A62" opacity=".8"/></g>`,
+  flores:`<g><path d="M-2,22 L-8,-6 M2,22 L0,-10 M4,22 L10,-4" stroke="#2F7A4A" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="-9" cy="-10" r="8" fill="#D9544A" stroke="${C.ink}" stroke-width="2.5"/><circle cx="1" cy="-16" r="8" fill="#F0B53B" stroke="${C.ink}" stroke-width="2.5"/><circle cx="11" cy="-8" r="8" fill="#C46A9B" stroke="${C.ink}" stroke-width="2.5"/>
+    <path d="M-10,8 L10,8 L5,24 L-5,24 Z" fill="#F5EFE4" stroke="${C.ink}" stroke-width="2.5" stroke-linejoin="round"/></g>`,
+  cuenta:`<g><path d="M-16,-24 H16 V20 l-4,4 -4,-4 -4,4 -4,-4 -4,4 -4,-4 -4,4 -4,-4 Z" fill="#fff" stroke="${C.ink}" stroke-width="2.5" stroke-linejoin="round"/><path d="M-10,-14H10M-10,-6H6M-10,2H10M-10,10H2" stroke="${C.soft}" stroke-width="2.5" stroke-linecap="round"/></g>`,
+  llaves:`<g><circle cx="-8" cy="-8" r="10" fill="none" stroke="${C.ink}" stroke-width="3"/><path d="M-1,-1 L18,18 M10,10 l5,-5 M14,14 l5,-5" stroke="#B48A2C" stroke-width="5" stroke-linecap="round"/><path d="M-1,-1 L18,18" stroke="${C.ink}" stroke-width="1.2" opacity=".4"/></g>`,
+  sobre:`<g><rect x="-24" y="-16" width="48" height="32" rx="3" fill="#fff" stroke="${C.ink}" stroke-width="3"/><path d="M-24,-16 L0,4 L24,-16" fill="none" stroke="${C.ink}" stroke-width="2.5" stroke-linejoin="round"/></g>`,
+  ondas:`<g fill="none" stroke="${C.ink}" stroke-width="3" stroke-linecap="round"><path d="M-6,-14 Q2,0 -6,14"/><path d="M4,-22 Q16,0 4,22" opacity=".7"/><path d="M14,-30 Q30,0 14,30" opacity=".4"/></g>`
+};
+
+// pequeños dibujos fijos
+const DIB = {
+  caja:`<g transform="translate(60,48) scale(1.4)">${OBJ.caja}</g>`,
+  sobre:`<g transform="translate(60,48) scale(1.4)">${OBJ.sobre}</g>`,
+  cajaGrande:`<g transform="translate(60,58) scale(1.9)">${OBJ.caja}</g>`,
+  sobreGrande:`<g transform="translate(60,58) scale(1.9)">${OBJ.sobre}</g>`
+};
+$$('[data-dibujo]').forEach(s => s.innerHTML = DIB[s.dataset.dibujo]);
+
+function mover(el, path, dur, fin){
+  const L = path.getTotalLength();
+  if (RM){ const p = path.getPointAtLength(L); el.setAttribute('transform', `translate(${p.x},${p.y})`); fin && fin(); return; }
+  const t0 = performance.now();
+  const ease = t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2;
+  (function f(now){
+    let t = Math.min(1, (now - t0)/dur), e = ease(t);
+    const p = path.getPointAtLength(L*e);
+    const rot = Math.sin(e*Math.PI)*-10;
+    el.setAttribute('transform', `translate(${p.x},${p.y}) rotate(${rot})`);
+    if (t < 1) requestAnimationFrame(f); else fin && fin();
+  })(t0);
+}
+
+/* ───────── Portada: envío en bucle ───────── */
+(function(){
+  const s = $('#escPortada');
+  s.innerHTML = `
+    <path id="pR" class="ruta" d="M150,150 Q320,30 490,150" fill="none" stroke="${C.soft}" stroke-width="2.5"/>
+    ${persona(110,190,'#CBD6E0',PELO.corto)}
+    ${persona(530,190,'#D7E6D9',PELO.largo,-1)}
+    <g id="pBox">${OBJ.caja}</g>
+    <g class="et" id="pl1"><text x="110" y="318" text-anchor="middle" font-size="17" fill="${C.soft}" font-weight="600">quien envía</text></g>
+    <g class="et" id="pl2"><text x="320" y="40" text-anchor="middle" font-size="19" fill="${C.od}" font-weight="800">qué viaja</text></g>
+    <g class="et" id="pl3"><text x="530" y="318" text-anchor="middle" font-size="17" fill="${C.oi}" font-weight="800">a quién le llega</text></g>
+    <circle class="glow" id="pG" cx="530" cy="190" r="74" fill="none" stroke="${C.oi}" stroke-width="4" stroke-dasharray="4 7"/>`;
+  const box = $('#pBox'), path = $('#pR');
+  const p0 = path.getPointAtLength(0); box.setAttribute('transform',`translate(${p0.x},${p0.y})`);
+  function ciclo(){
+    if (!$('#escPortada').closest('.slide').classList.contains('on')) { setTimeout(ciclo, 800); return; }
+    ['pl1','pl2','pl3','pG'].forEach(i => $('#'+i).classList.remove('on'));
+    box.setAttribute('transform',`translate(${p0.x},${p0.y})`);
+    setTimeout(()=>$('#pl1').classList.add('on'), 300);
+    setTimeout(()=>{ $('#pl2').classList.add('on'); mover(box, path, 1600, ()=>{ $('#pl3').classList.add('on'); $('#pG').classList.add('on'); }); }, 900);
+    if (!RM) setTimeout(ciclo, 6000);
+  }
+  if (RM){ ['pl1','pl2','pl3','pG'].forEach(i => $('#'+i).classList.add('on')); const p = path.getPointAtLength(path.getTotalLength()); box.setAttribute('transform',`translate(${p.x},${p.y})`);} else ciclo();
+})();
+
+/* ───────── Recuperación ───────── */
+$$('.rec .card').forEach(b => b.addEventListener('click', () => b.classList.toggle('open')));
+
+/* ───────── Escena del envío ───────── */
+const ESCENAS = [
+  {tab:'Flores', obj:'flores', de:'Marta', a:'su madre', ropaA:'#E5D7E8', peloA:PELO.mono, peloDe:PELO.largo,
+   frase:[['Marta','suj'],['le','oi'],['manda'],['flores','od'],['a su madre','oi'],['.']]},
+  {tab:'La cuenta', obj:'cuenta', de:'el camarero', a:'nosotros', ropaA:'#D7E6D9', peloA:PELO.corto, peloDe:PELO.calvo,
+   frase:[['El camarero','suj'],['nos','oi'],['trae'],['la cuenta','od'],['.']]},
+  {tab:'Las llaves', obj:'llaves', de:'yo', a:'tú', ropaA:'#F1E3C8', peloA:PELO.largo, peloDe:PELO.corto,
+   frase:[['(Yo)','suj'],['te','oi'],['devuelvo'],['las llaves','od'],['mañana.']]}
+];
+let escI = 0, escPaso = 0;
+function pintaEscena(){
+  const e = ESCENAS[escI], s = $('#escEnvio');
+  s.innerHTML = `
+    <path id="eR" class="ruta" d="M190,150 Q400,10 610,150" fill="none" stroke="${C.soft}" stroke-width="2.5"/>
+    <circle class="glow" id="eG1" cx="120" cy="150" r="78" fill="${C.ink}" fill-opacity=".06"/>
+    <circle class="glow" id="eG3" cx="680" cy="150" r="80" fill="none" stroke="${C.oi}" stroke-width="4" stroke-dasharray="4 7"/>
+    ${persona(120,150,'#CBD6E0',e.peloDe)}
+    ${persona(680,150,e.ropaA,e.peloA,-1)}
+    <g id="eObj">${OBJ[e.obj]}</g>
+    <g class="et" id="eL1"><text x="120" y="282" text-anchor="middle" font-size="20" font-weight="800" fill="${C.soft}">${e.de}</text><text x="120" y="262" text-anchor="middle" font-size="14" fill="${C.soft}">QUIEN ENVÍA</text></g>
+    <g class="et" id="eL2"><text x="400" y="30" text-anchor="middle" font-size="14" fill="${C.od}">QUÉ VIAJA · OBJETO DIRECTO</text></g>
+    <g class="et" id="eL3"><text x="680" y="282" text-anchor="middle" font-size="20" font-weight="800" fill="${C.oi}">${e.a}</text><text x="680" y="262" text-anchor="middle" font-size="14" fill="${C.oi}">A QUIÉN LE LLEGA · OBJETO INDIRECTO</text></g>`;
+  const p0 = $('#eR').getPointAtLength(0);
+  $('#eObj').setAttribute('transform',`translate(${p0.x},${p0.y})`);
+  $('#escFrase').innerHTML = e.frase.map(([w,r]) => w==='.' ? '.' : ` <span data-r="${r||''}">${w}</span>`).join('').trim();
+  escPaso = 0;
+  $('#escPaso').disabled = false;
+  $('#escPaso').textContent = 'Siguiente parte';
+  $$('#escTabs button').forEach((b,i)=>b.classList.toggle('on', i===escI));
+}
+$('#escTabs').innerHTML = ESCENAS.map((e,i)=>`<button type="button">${e.tab}</button>`).join('');
+$$('#escTabs button').forEach((b,i)=>b.addEventListener('click',()=>{escI=i;pintaEscena();}));
+function marca(r){ $$('#escFrase span').forEach(sp => { if (sp.dataset.r===r) sp.classList.add('v-'+r); }); }
+$('#escPaso').addEventListener('click', () => {
+  escPaso++;
+  if (escPaso===1){ marca('suj'); $('#eL1').classList.add('on'); $('#eG1').classList.add('on'); }
+  if (escPaso===2){ marca('od'); $('#eL2').classList.add('on'); mover($('#eObj'), $('#eR'), 1700); }
+  if (escPaso===3){ marca('oi'); $('#eL3').classList.add('on'); $('#eG3').classList.add('on');
+    $('#escPaso').disabled = true; $('#escPaso').textContent = 'Completo'; }
+});
+$('#escOtra').addEventListener('click', pintaEscena);
+pintaEscena();
+
+/* ───────── La trampa: persona-paquete ───────── */
+(function(){
+  const s = $('#escTrampa');
+  s.innerHTML = `
+    <line x1="450" y1="10" x2="450" y2="270" stroke="${C.rule}" stroke-width="2"/>
+    <text x="225" y="26" text-anchor="middle" font-size="24" font-weight="800" fill="${C.ink}"><tspan fill="${C.oi}">Le</tspan> escribo a Marta.</text>
+    <text x="675" y="26" text-anchor="middle" font-size="24" font-weight="800" fill="${C.ink}"><tspan fill="${C.od}">La</tspan> llamo.</text>
+    <path id="tR" d="M90,140 Q225,60 340,140" fill="none" stroke="${C.soft}" stroke-width="2.5" class="ruta"/>
+    ${persona(60,140,'#CBD6E0',PELO.corto)}
+    ${persona(370,140,'#E5D7E8',PELO.largo,-1)}
+    <g id="tSobre">${OBJ.sobre}</g>
+    <circle class="glow" id="tG" cx="370" cy="140" r="74" fill="none" stroke="${C.oi}" stroke-width="4" stroke-dasharray="4 7"/>
+    <g class="et" id="tL1"><text x="225" y="262" text-anchor="middle" font-size="16" fill="${C.oi}" font-weight="600">el paquete es la carta · Marta la recibe → le</text></g>
+
+    ${persona(540,140,'#CBD6E0',PELO.corto)}
+    <g id="tOnd" transform="translate(605,90)" opacity="0">${OBJ.ondas}</g>
+    ${persona(790,140,'#E5D7E8',PELO.largo,-1)}
+    <rect id="tCaja" x="722" y="62" width="136" height="186" rx="10" fill="${C.kraft}" fill-opacity=".18" stroke="${C.od}" stroke-width="4" stroke-dasharray="660" stroke-dashoffset="660"/>
+    <g class="et" id="tL2"><text x="675" y="262" text-anchor="middle" font-size="16" fill="${C.od}" font-weight="600">no viaja nada · Marta es el paquete → la</text></g>`;
+  const sobre = $('#tSobre'), path = $('#tR');
+  const p0 = path.getPointAtLength(0);
+  function reset(){
+    sobre.setAttribute('transform',`translate(${p0.x},${p0.y})`);
+    ['tG','tL1','tL2'].forEach(i=>$('#'+i).classList.remove('on'));
+    $('#tOnd').setAttribute('opacity','0');
+    const c = $('#tCaja'); c.style.transition='none'; c.setAttribute('stroke-dashoffset','660');
+  }
+  reset();
+  $('#trampaBtn').addEventListener('click', () => {
+    reset();
+    mover(sobre, path, 1500, () => { $('#tG').classList.add('on'); $('#tL1').classList.add('on'); });
+    setTimeout(() => {
+      $('#tOnd').setAttribute('opacity','1');
+      if (!RM) $('#tOnd').animate([{transform:'translate(605px,90px) scale(.6)',opacity:0},{transform:'translate(605px,90px) scale(1)',opacity:1}],{duration:500,iterations:3});
+      const c = $('#tCaja');
+      setTimeout(() => { c.style.transition = RM?'none':'stroke-dashoffset 1.3s ease'; c.setAttribute('stroke-dashoffset','0'); $('#tL2').classList.add('on'); }, RM?0:1300);
+    }, RM?0:1700);
+    $('#trampaBtn').textContent = 'Otra vez';
+  });
+})();
+
+/* ───────── Drills ───────── */
+const ICO = {
+  od:`<svg viewBox="-30 -26 60 52" aria-hidden="true">${OBJ.caja}</svg>`,
+  oi:`<svg viewBox="-30 -22 60 44" aria-hidden="true">${OBJ.sobre}</svg>`
+};
+function drill(el, cfg){
+  let i = 0, res = [];
+  function pinta(){
+    if (i >= cfg.items.length){
+      const ok = res.filter(Boolean).length;
+      el.innerHTML = `<div class="kicker">${cfg.kicker}</div><h2>${ok >= 5 ? 'Ya lo estás eligiendo bien.' : 'Todavía se cuela alguno.'}</h2>
+        <p class="lead"><b>${ok} de ${cfg.items.length}</b> a la primera. ${ok >= 5 ? 'Seguimos.' : 'Repasamos los fallos antes de seguir.'}</p>
+        <div class="estado">${res.map(r=>`<span class="${r?'ok':'ko'}"></span>`).join('')}</div>
+        <button class="btn sec" type="button" id="${el.id}R">Repetir</button>`;
+      el.querySelector('#'+el.id+'R').onclick = () => { i = 0; res = []; pinta(); };
+      return;
+    }
+    const it = cfg.items[i];
+    el.innerHTML = `<div class="kicker">${cfg.kicker}</div><h2>${cfg.titulo}</h2>
+      <div class="estado">${cfg.items.map((_,k)=>`<span class="${k<res.length?(res[k]?'ok':'ko'):(k===i?'ya':'')}"></span>`).join('')}</div>
+      <div class="item">${it.f}</div>
+      <div class="ops">${it.o.map((o,k)=>`<button class="op" type="button" data-k="${k}">${cfg.icono?ICO[o.r]:''}<span>${o.t}</span></button>`).join('')}</div>
+      <div class="fb" aria-live="polite"></div>`;
+    let hecho = false;
+    el.querySelectorAll('.op').forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k, bien = it.o[k].ok;
+      if (bien){
+        b.classList.add('ok');
+        if (!hecho) res.push(true);
+        hecho = true;
+        el.querySelector('.fb').innerHTML = `<b style="color:var(--mark)">Eso es.</b> ${it.x}`;
+        if (cfg.hueco){ const h = el.querySelector('.hueco'); h.textContent = it.o[k].t; h.style.color = it.o[k].r==='od'?C.od:C.oi; }
+        el.querySelectorAll('.op').forEach(x=>x.disabled=true);
+        const sig = document.createElement('button'); sig.className='btn'; sig.type='button'; sig.style.marginTop='14px';
+        sig.textContent = i < cfg.items.length-1 ? 'Siguiente frase' : 'Ver resultado';
+        sig.onclick = () => { i++; pinta(); };
+        el.querySelector('.fb').appendChild(document.createElement('br'));
+        el.querySelector('.fb').appendChild(sig);
+        sig.focus();
+      } else {
+        b.classList.remove('ko'); void b.offsetWidth; b.classList.add('ko');
+        if (!hecho){ res.push(false); hecho = true; }
+        el.querySelector('.fb').innerHTML = `<b style="color:var(--no)">No.</b> ${it.n}`;
+      }
+    }));
+  }
+  pinta();
+}
+drill($('#drill1'), {
+  kicker:'17–21 min · Elige en voz alta, luego pulsa',
+  titulo:'¿Paquete o destinatario?',
+  icono:true,
+  items:[
+    {f:'Le compré <u>un reloj</u> a mi padre.', o:[{t:'Paquete',r:'od',ok:true},{t:'Destinatario',r:'oi'}],
+     x:'El reloj es lo que viaja hacia mi padre.', n:'Pregúntate: ¿qué viaja? Un reloj.'},
+    {f:'Le compré un reloj <u>a mi padre</u>.', o:[{t:'Paquete',r:'od'},{t:'Destinatario',r:'oi',ok:true}],
+     x:'El reloj llega a mi padre: él es el destinatario. Por eso <b>le</b>.', n:'¿Mi padre viaja? No: le llega el reloj.'},
+    {f:'Visité <u>a mis abuelos</u> en verano.', o:[{t:'Paquete',r:'od',ok:true},{t:'Destinatario',r:'oi'}],
+     x:'No viaja nada hacia ellos: los visité a ellos. Persona-paquete → <b>los</b> visité.', n:'Cuidado con la <b>a</b>. ¿Viaja algo hacia mis abuelos?'},
+    {f:'Le conté la verdad <u>a Clara</u>.', o:[{t:'Paquete',r:'od'},{t:'Destinatario',r:'oi',ok:true}],
+     x:'Lo que viaja es la verdad. Clara la recibe.', n:'¿Qué conté? La verdad. Entonces Clara…'},
+    {f:'Invité <u>a Clara</u> a cenar.', o:[{t:'Paquete',r:'od',ok:true},{t:'Destinatario',r:'oi'}],
+     x:'Invitar no envía nada: Clara es la invitada. → <b>La</b> invité.', n:'¿Qué le llega a Clara? Nada: ella es a quien invito.'},
+    {f:'Mandé las fotos <u>a todo el grupo</u>.', o:[{t:'Paquete',r:'od'},{t:'Destinatario',r:'oi',ok:true}],
+     x:'Las fotos viajan; el grupo las recibe. → <b>Les</b> mandé las fotos.', n:'Las fotos son el paquete. ¿Y el grupo?'}
+  ]
+});
+drill($('#drill2'), {
+  kicker:'26–30 min · Di la frase entera antes de pulsar',
+  titulo:'¿Cuál va en el hueco?',
+  hueco:true,
+  items:[
+    {f:'¿El informe? Ya <span class="hueco">___</span> terminé.', o:[{t:'lo',r:'od',ok:true},{t:'le',r:'oi'}],
+     x:'El informe es el paquete, masculino y singular.', n:'Nadie recibe nada: el informe es lo que termino.'},
+    {f:'A mi jefa <span class="hueco">___</span> mandé el informe.', o:[{t:'la',r:'od'},{t:'le',r:'oi',ok:true}],
+     x:'El informe viaja hacia ella. Destinataria → <b>le</b>, aunque sea mujer.', n:'Este es el fallo caro: el informe viaja hacia ella.'},
+    {f:'¿Conoces a Ana? Sí, <span class="hueco">___</span> conozco.', o:[{t:'la',r:'od',ok:true},{t:'le',r:'oi'}],
+     x:'Conocer no envía nada: Ana es el paquete.', n:'¿Qué le llega a Ana? Nada. Es persona-paquete.'},
+    {f:'A mis padres <span class="hueco">___</span> llamo los domingos.', o:[{t:'los',r:'od',ok:true},{t:'les',r:'oi'}],
+     x:'Llamar: la persona es el paquete. Masculino plural → <b>los</b>.', n:'Llamar es como invitar o ver: no viaja nada.'},
+    {f:'A mis padres <span class="hueco">___</span> escribo cada semana.', o:[{t:'los',r:'od'},{t:'les',r:'oi',ok:true}],
+     x:'Escribir sí envía algo (un mensaje, una carta). Destinatarios → <b>les</b>.', n:'Cuando escribes, ¿viaja algo hacia ellos?'},
+    {f:'¿Las entradas? <span class="hueco">___</span> compré por internet.', o:[{t:'Las',r:'od',ok:true},{t:'Les',r:'oi'}],
+     x:'Las entradas son el paquete: femenino plural.', n:'¿Las entradas reciben algo? No: son lo que compré.'}
+  ]
+});
+
+/* ───────── Esconder el paquete (FLIP) ───────── */
+const ESC = [
+  {tab:'el pan', antes:[['Compro'],['el pan','od'],['.']], pron:'Lo', r:'od'},
+  {tab:'las llaves', antes:[['Busco'],['las llaves','od'],['.']], pron:'Las', r:'od'},
+  {tab:'a Marta', antes:[['Llamo'],['a Marta','od'],['.']], pron:'La', r:'od'},
+  {tab:'a mi madre', antes:[['Escribo'],['a mi madre','oi'],['.']], pron:'Le', r:'oi'},
+  {tab:'a mis amigos', antes:[['Escribo'],['a mis amigos','oi'],['.']], pron:'Les', r:'oi'}
+];
+let escJ = 0, escondido = false;
+function pintaLinea(){
+  const e = ESC[escJ];
+  $('#linea').innerHTML = e.antes.map(([w,r]) => `<span class="${r?'t-'+r:''}${w==='.'?' punt':''}" ${r?'data-obj':''}>${w}</span>`).join('');
+  escondido = false; $('#esconder').textContent = 'Esconder';
+  $$('#escTabs2 button').forEach((b,i)=>b.classList.toggle('on',i===escJ));
+}
+$('#escTabs2').innerHTML = ESC.map(e=>`<button type="button">${e.tab}</button>`).join('');
+$$('#escTabs2 button').forEach((b,i)=>b.addEventListener('click',()=>{escJ=i;pintaLinea();}));
+$('#esconder').addEventListener('click', () => {
+  if (escondido){ pintaLinea(); return; }
+  const e = ESC[escJ], lin = $('#linea');
+  const spans = [...lin.children];
+  const obj = lin.querySelector('[data-obj]');
+  const antes = new Map(spans.map(s => [s, s.getBoundingClientRect()]));
+  const fase2 = () => {
+    obj.textContent = e.pron;
+    spans[0].textContent = spans[0].textContent.toLowerCase();
+    lin.insertBefore(obj, lin.firstChild);
+    if (RM) return;
+    [...lin.children].forEach(s => {
+      const a = antes.get(s), b = s.getBoundingClientRect();
+      const dx = a.left - b.left, dy = a.top - b.top;
+      s.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:700,easing:'cubic-bezier(.3,.7,.2,1)'});
+    });
+    obj.animate([{transform:'translateY(0)'},{transform:'translateY(-26px)'},{transform:'translateY(0)'}],{duration:700,easing:'ease-out',composite:'add'});
+  };
+  if (RM) fase2();
+  else obj.animate([{transform:'scale(1)',opacity:1},{transform:'scale(.35)',opacity:.5}],{duration:380,easing:'ease-in'}).onfinish = () => {
+    // recoger posiciones de nuevo justo antes del cambio
+    spans.forEach(s => antes.set(s, s.getBoundingClientRect()));
+    fase2();
+  };
+  escondido = true; $('#esconder').textContent = 'Volver a la frase';
+});
+pintaLinea();
+
+/* ───────── Errores ───────── */
+$$('.err .card').forEach(c => {
+  const t = () => c.classList.toggle('open');
+  c.addEventListener('click', t);
+  c.addEventListener('keydown', ev => { if (ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); t(); } });
+});
+
+/* ───────── Chat de la mudanza ───────── */
+const CHAT = [
+  ['el','¡Hola! ¿Qué tal la mudanza? ¿Has comprado las cajas?'],
+  ['yo','Sí, he comprado <span class="rep">las cajas</span> esta mañana.','Sí, las he comprado esta mañana.','paquete · las cajas'],
+  ['el','¿Y la empresa de mudanzas? ¿La has llamado?'],
+  ['yo','Sí, llamé <span class="rep">a la empresa</span> ayer.','Sí, la llamé ayer.','persona-paquete'],
+  ['el','¿Has avisado a tus vecinos de que el sábado hay ruido?'],
+  ['yo','Sí, he avisado <span class="rep">a mis vecinos</span>.','Sí, los he avisado.','avisar a alguien → paquete'],
+  ['el','¿Y qué le vas a regalar a Carlos por ayudarte?'],
+  ['yo','<span class="rep">A Carlos</span> regalo una cena.','Le regalo una cena.','la cena viaja hacia Carlos'],
+  ['el','¿Y el sofá viejo?'],
+  ['yo','Vendo <span class="rep">el sofá viejo</span> por internet.','Lo vendo por internet.','paquete · el sofá']
+];
+let chatI = 0;
+function chatSiguiente(){
+  if (chatI >= CHAT.length) return;
+  const [q, txt, mejor, pista] = CHAT[chatI];
+  const d = document.createElement('div');
+  d.className = 'burbuja ' + q;
+  d.innerHTML = q==='yo' ? `${txt}<span class="pista">pulsa para ver la versión natural</span><span class="mejor">${mejor}</span>` : txt;
+  if (q==='yo'){ d.tabIndex = 0; d.setAttribute('role','button');
+    d.addEventListener('click', () => d.classList.toggle('open'));
+    d.addEventListener('keydown', ev => { if (ev.key==='Enter'||ev.key===' '){ev.preventDefault(); d.classList.toggle('open');}}); }
+  $('#chat').appendChild(d);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('vis')));
+  chatI++;
+  if (q==='el') setTimeout(chatSiguiente, RM?0:650);
+  $('#chatSig').disabled = chatI >= CHAT.length;
+}
+$('#chatSig').addEventListener('click', chatSiguiente);
+
+/* ───────── Checklist en cascada ───────── */
+function cascada(){ $$('#pasos .paso').forEach((p,k) => { p.classList.remove('vis'); setTimeout(()=>p.classList.add('vis'), RM?0:250 + k*550); }); }
+
+/* ───────── Escritura ───────── */
+const ta = $('#texto');
+ta.addEventListener('input', () => {
+  const n = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+  $('#palabras').textContent = n + (n===1?' palabra':' palabras');
+});
+let total = 360, quedan = 360, cuentaInt = null;
+function pintaCuenta(){
+  const m = Math.floor(quedan/60), s = quedan%60;
+  $('#cuenta').textContent = `${m}:${String(s).padStart(2,'0')}`;
+  $('#barra').style.transform = `scaleX(${quedan/total})`;
+  $('#cuenta').style.color = quedan<=60 ? '#B03A2E' : '';
+}
+$('#cuentaBtn').addEventListener('click', () => {
+  if (cuentaInt){ clearInterval(cuentaInt); cuentaInt=null; $('#cuentaBtn').textContent='Seguir'; return; }
+  if (quedan<=0){ quedan = total = 360; }
+  $('#cuentaBtn').textContent='Pausa'; ta.focus();
+  cuentaInt = setInterval(() => { quedan--; pintaCuenta(); if (quedan<=0){ clearInterval(cuentaInt); cuentaInt=null; $('#cuentaBtn').textContent='Otra vez'; $('#cuenta').textContent='Tiempo'; } }, 1000);
+});
+$('#cuentaMas').addEventListener('click', () => { quedan += 120; total = Math.max(total, quedan); pintaCuenta(); });
+pintaCuenta();
+
+/* ───────── Autocorrección ───────── */
+const CICLO = ['', 'm-od', 'm-oi', 'm-no'];
+function pintaMiTexto(){
+  const v = ta.value.trim(), box = $('#miTexto');
+  if (!v){ box.innerHTML = '<span class="vacio">Aquí aparece lo que escribiste en la diapositiva anterior. Si escribió en papel o en el chat, pégalo allí.</span>'; return; }
+  if (box.dataset.src === v) return;
+  box.dataset.src = v;
+  box.innerHTML = v.split(/(\s+)/).map(t => /\s/.test(t) ? t.replace(/\n/g,'<br>') : `<span class="w" tabindex="0">${t.replace(/[<>&]/g, c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}</span>`).join('');
+  box.querySelectorAll('.w').forEach(w => {
+    const f = () => { const k = CICLO.findIndex(c => c && w.classList.contains(c)); const n = (k<0?0:k)+1; CICLO.forEach(c=>c&&w.classList.remove(c)); if (CICLO[n%CICLO.length]) w.classList.add(CICLO[n%CICLO.length]); };
+    w.addEventListener('click', f);
+    w.addEventListener('keydown', ev => { if (ev.key==='Enter'||ev.key===' '){ev.preventDefault(); f();} });
+  });
+}
+
+/* ───────── Puente ───────── */
+$('#morfBtn').addEventListener('click', () => { $('#morf').classList.toggle('go'); $('#morfBtn').textContent = $('#morf').classList.contains('go') ? 'Otra vez' : 'Ver qué pasa'; });
+
+/* ───────── Navegación ───────── */
+const slides = $$('.slide');
+let actual = 0;
+$('#puntos').innerHTML = slides.map((_,i)=>`<button type="button" aria-label="Diapositiva ${i+1}"></button>`).join('');
+const puntos = $$('#puntos button');
+puntos.forEach((p,i)=>p.addEventListener('click',()=>ir(i)));
+function ir(n){
+  n = Math.max(0, Math.min(slides.length-1, n));
+  slides[actual].classList.remove('on');
+  actual = n;
+  slides[n].classList.add('on');
+  slides[n].scrollTop = 0;
+  $('#contador').textContent = `${n+1} / ${slides.length}`;
+  puntos.forEach((p,i)=>{ p.classList.toggle('on', i===n); if (i<n) p.classList.add('vis'); });
+  $('#prev').disabled = n===0;
+  $('#next').disabled = n===slides.length-1;
+  const sl = slides[n];
+  if (sl.querySelector('#pasos')) cascada();
+  if (sl.querySelector('#miTexto')) pintaMiTexto();
+  if (sl.querySelector('#chat') && chatI===0) setTimeout(chatSiguiente, 400);
+}
+$('#prev').addEventListener('click', ()=>ir(actual-1));
+$('#next').addEventListener('click', ()=>ir(actual+1));
+$$('[data-ir]').forEach(b => b.addEventListener('click', () => ir(+b.dataset.ir)));
+document.addEventListener('keydown', ev => {
+  if (/TEXTAREA|INPUT/.test(document.activeElement.tagName)) return;
+  if (ev.key==='ArrowRight' || ev.key==='PageDown') { ev.preventDefault(); ir(actual+1); }
+  if (ev.key==='ArrowLeft' || ev.key==='PageUp') { ev.preventDefault(); ir(actual-1); }
+});
+
+/* ───────── Reloj de sesión ───────── */
+let seg = 0, relojInt = null;
+const pintaReloj = () => $('#reloj').textContent = `${String(Math.floor(seg/60)).padStart(2,'0')}:${String(seg%60).padStart(2,'0')}`;
+$('#relojBtn').addEventListener('click', () => {
+  if (relojInt){ clearInterval(relojInt); relojInt = null; $('#relojBtn').textContent = 'Seguir'; }
+  else { relojInt = setInterval(()=>{ seg++; pintaReloj(); }, 1000); $('#relojBtn').textContent = 'Pausa'; }
+});
+$('#relojReset').addEventListener('click', () => { seg = 0; pintaReloj(); });
+
+ir(0);
+})();
+</script>
+</body>
+</html>

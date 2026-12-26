@@ -1,0 +1,1060 @@
+<!--META
+titulo: Sin repetirme · 2. Se lo doy
+tema: dos pronombres juntos (me lo, te la, nos los, se lo); le y les se convierten en se delante de lo, la, los, las
+objetivo: Junta el destinatario y el paquete en el orden correcto (me lo, te la, se las) sin decir nunca «le lo», y aclara con «a él / a ella» cuando el se no deja claro a quién.
+nivel: B1
+edad: adulto
+duracion: 50
+ruta: Sin repetirme
+ruta_objetivo: hablar de cosas y personas sin repetir sus nombres
+orden: 2 de 5
+tipo: clase
+requisitos: distingue paquete (lo, la, los, las) y destinatario (le, les) en una frase — sesión 1 de la ruta
+salida: transforma 5 de 6 frases con dos objetos en «se lo / te la / me los» a la primera, eligiendo lo/la/los/las por el paquete y no por la persona
+personaje: ninguno
+serie: Sin repetirme (2 de 5)
+mecanicas: consola de sesion, choque le+lo animado, frases que se pliegan, abanico del se, maquina de montar frases, drill de dos opciones, chat de cumpleaños, autocorreccion sobre su texto, guia del profe aparte
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Se lo doy · Dos pronombres juntos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFBF8; --ink:#16202B; --ink-soft:#5D6E7C; --rule:#DDE4EA;
+  --mark:#1B8256; --mark-soft:#E8F3ED;
+  --gain:#B5651D; --gain-soft:#FAEFE3;
+  --no:#B03A2E;   --no-soft:#FBEBE9;
+  --cool:#2C5F8A; --cool-soft:#E7EFF6;
+  --kraft:#E3BC8A;
+  --od:var(--gain); --od-soft:var(--gain-soft);
+  --oi:var(--cool); --oi-soft:var(--cool-soft);
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Literata',Georgia,serif;
+  --hand:'Caveat',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:clamp(17px,1.6vw,22px);line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cool);outline-offset:3px;border-radius:6px}
+
+/* ── marco ── */
+.app{display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,3vw,40px);border-bottom:1px solid var(--rule);font-family:var(--display)}
+.top .marca{font-size:15px;color:var(--ink-soft);letter-spacing:.02em}
+.top .marca b{color:var(--ink);font-weight:800}
+.reloj{display:flex;align-items:center;gap:10px}
+.reloj .t{font-variant-numeric:tabular-nums;font-size:22px;font-weight:600;min-width:64px;text-align:right}
+.reloj button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:5px 14px;font-size:14px;font-family:var(--display)}
+.reloj button:hover{border-color:var(--ink-soft)}
+.cont{font-size:15px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+
+main{position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;padding:clamp(20px,4vh,48px) clamp(16px,6vw,96px) 32px;display:none}
+.slide.on{display:block;animation:entra .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.in{max-width:1080px;margin:0 auto}
+
+.kicker{font-family:var(--display);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.04}
+h2{font-size:clamp(32px,5vw,62px);margin-bottom:18px;max-width:20ch}
+h1{font-size:clamp(44px,8vw,104px)}
+.lead{font-size:clamp(19px,2vw,26px);color:var(--ink-soft);max-width:46ch;margin-bottom:22px}
+.lead b{color:var(--ink)}
+p+p{margin-top:.6em}
+
+.od{color:var(--od);font-weight:600}
+.oi{color:var(--oi);font-weight:600}
+.suj{color:var(--ink-soft);font-weight:600}
+.chip{display:inline-block;padding:1px 10px;border-radius:8px;font-weight:600}
+.chip.od{background:var(--od-soft)}
+.chip.oi{background:var(--oi-soft)}
+.mano{font-family:var(--hand);font-size:1.45em;line-height:1;color:var(--no)}
+
+.btn{border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:999px;padding:10px 24px;font-family:var(--display);font-weight:600;font-size:17px;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.sec{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default;transform:none}
+.fila{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* ── pie ── */
+.pie{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,3vw,40px);border-top:1px solid var(--rule)}
+.puntos{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.puntos button{width:10px;height:10px;border-radius:50%;border:0;background:var(--rule);padding:0}
+.puntos button.on{background:var(--ink);transform:scale(1.25)}
+.puntos button.vis{background:var(--ink-soft)}
+
+/* ── escenas SVG ── */
+.escena{width:100%;height:auto;max-height:38vh;display:block;overflow:visible;margin:0 auto}
+.portada .escena{max-height:62vh}
+.escena text{font-family:var(--display)}
+.escena .et{opacity:0;transition:opacity .5s, transform .5s}
+.escena .et.on{opacity:1}
+.escena .glow{opacity:0;transition:opacity .6s}
+.escena .glow.on{opacity:1}
+.escena .ruta{stroke-dasharray:6 8;animation:hormiga 1.2s linear infinite}
+@keyframes hormiga{to{stroke-dashoffset:-28}}
+
+.frase{font-family:var(--display);font-size:clamp(26px,3.6vw,46px);font-weight:600;letter-spacing:-.01em;margin:8px 0 18px;line-height:1.25}
+.frase span{transition:background .4s,color .4s;border-radius:8px;padding:0 4px}
+.frase span.v-suj{background:#EEF1F4;color:var(--ink-soft)}
+.frase span.v-od{background:var(--od-soft);color:var(--od)}
+.frase span.v-oi{background:var(--oi-soft);color:var(--oi)}
+
+.leyenda{display:flex;gap:22px;flex-wrap:wrap;font-family:var(--display);font-size:16px;color:var(--ink-soft);margin:6px 0 16px}
+.leyenda i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.tabs button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:6px 14px;font-family:var(--display);font-size:15px}
+.tabs button.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+
+/* ── tarjetas y rejillas ── */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:18px;padding:22px 24px}
+.card h3{font-family:var(--display);font-size:clamp(20px,2vw,26px);font-weight:800;margin-bottom:8px;line-height:1.15}
+.card.mark{background:var(--mark-soft);border-color:#BFDCCB}
+.card.od{background:var(--od-soft);border-color:#EED3B4;color:inherit;font-weight:inherit}
+.card.oi{background:var(--oi-soft);border-color:#C6D7E6;color:inherit;font-weight:inherit}
+.card.no{background:var(--no-soft);border-color:#EEC5C0}
+
+/* recuperación */
+.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin:10px 0 22px}
+.rec .card{text-align:left;cursor:pointer;transition:transform .2s,box-shadow .2s;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.rec .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(22,32,43,.4)}
+.rec .q{font-family:var(--display);font-size:clamp(24px,2.6vw,32px);font-weight:800;line-height:1.1}
+.rec .a{font-size:17px;color:var(--ink-soft);opacity:0;transform:translateY(6px);transition:.4s;margin-top:12px}
+.rec .card.open .a{opacity:1;transform:none}
+.rec .card.open{border-color:#BFDCCB;background:var(--mark-soft)}
+
+/* drill */
+.drill{max-width:860px}
+.drill .estado{font-family:var(--display);font-size:15px;color:var(--ink-soft);margin-bottom:8px;display:flex;gap:6px;align-items:center}
+.drill .estado span{width:28px;height:6px;border-radius:3px;background:var(--rule)}
+.drill .estado span.ok{background:var(--mark)}
+.drill .estado span.ko{background:var(--no)}
+.drill .estado span.ya{background:var(--ink)}
+.drill .item{font-family:var(--display);font-size:clamp(26px,3.4vw,42px);font-weight:600;line-height:1.25;margin:18px 0 24px;min-height:2.6em}
+.drill .item u{text-decoration:none;border-bottom:4px solid var(--ink);padding:0 2px}
+.drill .hueco{display:inline-block;min-width:2.6em;border-bottom:4px solid var(--ink);text-align:center;color:var(--ink-soft)}
+.drill .ops{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.drill .op{border:2px solid var(--rule);background:#fff;border-radius:18px;padding:18px;font-family:var(--display);font-size:clamp(20px,2.2vw,28px);font-weight:600;display:flex;align-items:center;gap:14px;justify-content:center;transition:.2s}
+.drill .op:hover{border-color:var(--ink-soft)}
+.drill .op svg{width:44px;height:44px;flex:none}
+.drill .op.ok{border-color:var(--mark);background:var(--mark-soft)}
+.drill .op.ko{border-color:var(--no);background:var(--no-soft);animation:tiembla .35s}
+@keyframes tiembla{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.drill .fb{margin-top:18px;min-height:3.2em;font-size:clamp(17px,1.7vw,21px)}
+.drill .fb b{font-family:var(--display)}
+
+/* esconder el paquete */
+.linea{font-family:var(--display);font-size:clamp(30px,4.6vw,60px);font-weight:600;display:flex;gap:.3em;flex-wrap:wrap;align-items:baseline;min-height:1.6em;margin:14px 0 10px}
+.linea span{display:inline-block;border-radius:10px;padding:0 8px;will-change:transform}
+.linea .punt{margin-left:-.45em;padding:0}
+.linea .t-od{background:var(--od-soft);color:var(--od)}
+.linea .t-oi{background:var(--oi-soft);color:var(--oi)}
+.cajas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-top:22px}
+.caja{display:flex;gap:18px;align-items:center}
+.caja svg{width:120px;height:110px;flex:none}
+.caja .pr{font-family:var(--display);font-size:clamp(28px,3vw,40px);font-weight:800}
+.caja small{display:block;color:var(--ink-soft);font-size:16px;font-family:var(--body);font-weight:400}
+
+/* errores */
+.err{display:grid;gap:14px}
+.err .card{display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:center;cursor:pointer}
+.err .mal{font-family:var(--display);font-size:clamp(22px,2.5vw,32px);font-weight:600;position:relative;justify-self:start}
+.err .mal::after{content:"";position:absolute;left:-4px;right:-4px;top:55%;height:3px;background:var(--no);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.6,0,.2,1)}
+.err .card.open .mal::after{transform:scaleX(1)}
+.err .card.open .mal{color:var(--ink-soft)}
+.err .bien{grid-column:1/-1;font-family:var(--hand);font-size:clamp(30px,3.4vw,44px);color:var(--mark);line-height:1;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s,opacity .5s .15s}
+.err .card.open .bien{max-height:160px;opacity:1}
+.err .bien small{display:block;font-family:var(--body);font-size:17px;color:var(--ink-soft);margin-top:4px}
+.err .ver{font-family:var(--display);font-size:14px;color:var(--ink-soft)}
+
+/* chat */
+.movil{max-width:480px;margin:0 auto;background:#fff;border:10px solid var(--ink);border-radius:36px;padding:18px 14px 22px;box-shadow:0 30px 60px -30px rgba(22,32,43,.5)}
+.movil .cab{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--rule);padding:0 6px 10px;margin-bottom:12px;font-family:var(--display);font-weight:600;font-size:16px}
+.movil .cab i{width:32px;height:32px;border-radius:50%;background:var(--kraft);display:inline-block}
+.burbuja{max-width:86%;padding:9px 14px;border-radius:16px;margin:8px 0;font-size:17px;line-height:1.35;opacity:0;transform:translateY(8px) scale(.98);transition:.35s}
+.burbuja.vis{opacity:1;transform:none}
+.burbuja.el{background:#EEF1F4;border-bottom-left-radius:4px}
+.burbuja.yo{background:var(--mark-soft);margin-left:auto;border-bottom-right-radius:4px;cursor:pointer}
+.burbuja.yo .rep{text-decoration:line-through;text-decoration-color:var(--no);text-decoration-thickness:2px}
+.burbuja.yo .mejor{display:none;font-family:var(--hand);font-size:26px;color:var(--mark);line-height:1.05;margin-top:2px}
+.burbuja.yo.open .mejor{display:block}
+.burbuja.yo .pista{display:block;font-size:12px;color:var(--ink-soft);font-family:var(--display);margin-top:2px}
+.burbuja.yo.open .pista{display:none}
+.chatwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:36px;align-items:start}
+@media (max-width:860px){.chatwrap{grid-template-columns:1fr}}
+
+/* checklist */
+.pasos{display:grid;gap:14px;counter-reset:p}
+.paso{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;background:#fff;border:1px solid var(--rule);border-radius:18px;padding:18px 22px;opacity:0;transform:translateX(-14px);transition:.5s}
+.paso.vis{opacity:1;transform:none}
+.paso .n{counter-increment:p;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:22px}
+.paso .n::before{content:counter(p)}
+.paso h3{font-family:var(--display);font-size:clamp(20px,2.2vw,28px);font-weight:800;line-height:1.15;margin-bottom:4px}
+.paso.caro{border:2px solid var(--no);background:var(--no-soft)}
+.paso.caro .n{background:var(--no)}
+.subr{background:linear-gradient(transparent 62%, #F5C9C3 62%)}
+
+/* escritura */
+.escribe{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+@media (max-width:860px){.escribe{grid-template-columns:1fr}}
+textarea{width:100%;min-height:300px;border:1px solid var(--rule);border-radius:16px;padding:18px 20px;font-family:var(--body);font-size:20px;line-height:1.6;background:#fff;resize:vertical;color:var(--ink)}
+textarea:focus{outline:3px solid var(--cool-soft);border-color:var(--cool)}
+.cuenta{font-family:var(--display);font-size:56px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.barra{height:8px;border-radius:4px;background:var(--rule);overflow:hidden;margin:10px 0 16px}
+.barra i{display:block;height:100%;width:100%;background:var(--gain);transform-origin:left;transition:transform 1s linear}
+.req li{list-style:none;padding:6px 0 6px 30px;position:relative;font-size:17px}
+.req li::before{content:"";position:absolute;left:0;top:11px;width:18px;height:18px;border:2px solid var(--ink-soft);border-radius:5px}
+
+/* autocorrección */
+.texto{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:20px 24px;font-size:21px;line-height:1.9;min-height:160px}
+.texto .w{cursor:pointer;border-radius:5px;padding:1px 2px;transition:background .2s}
+.texto .w:hover{background:#EEF1F4}
+.texto .w.m-od{background:var(--od-soft);color:var(--od);font-weight:600;box-shadow:inset 0 -3px 0 var(--od)}
+.texto .w.m-oi{background:var(--oi-soft);color:var(--oi);font-weight:600;box-shadow:inset 0 -3px 0 var(--oi)}
+.texto .w.m-no{background:var(--no-soft);color:var(--no);text-decoration:underline wavy var(--no)}
+.vacio{color:var(--ink-soft);font-style:italic}
+.preg{display:grid;gap:12px;margin-top:18px}
+.preg div{display:flex;gap:14px;align-items:baseline}
+.preg b{font-family:var(--display);font-size:24px;color:var(--gain)}
+
+/* portada */
+.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;min-height:100%}
+@media (max-width:900px){.portada{grid-template-columns:1fr}}
+.portada .sub{font-size:clamp(19px,2vw,25px);color:var(--ink-soft);margin:18px 0 26px;max-width:32ch}
+
+/* puente */
+.lleva{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:8px 0 28px}
+.lleva .card{border-top:6px solid var(--mark)}
+.lleva .card .num{font-family:var(--display);font-weight:800;font-size:40px;color:var(--mark);line-height:1}
+.teaser{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:var(--ink);color:var(--paper);border-radius:22px;padding:22px 28px}
+.teaser .lab{font-family:var(--display);font-size:14px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.morf{font-family:var(--display);font-size:clamp(30px,4vw,50px);font-weight:800;white-space:nowrap}
+.morf .le{color:#9EC2E4;display:inline-grid}
+.morf .le .a,.morf .le .b{transition:opacity .5s,transform .5s;grid-area:1/1}
+.morf .le .b{opacity:0;transform:translateY(-18px);color:#F2C08C}
+.morf.go .le .a{opacity:0;transform:translateY(18px)}
+.morf.go .le .b{opacity:1;transform:none}
+.morf .lo{color:#F2C08C}
+
+@media (max-width:640px){.top .marca{display:none}.slide{padding-top:18px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ── sesión 2 ── */
+.linea span{transition:background .35s,color .35s}
+.linea .t-se{background:#FFF4D6;color:#8A5A00;box-shadow:inset 0 0 0 2px #E8B84A}
+.linea .t-mal{background:var(--no-soft);color:var(--no);text-decoration:underline wavy var(--no);text-underline-offset:6px}
+.linea .t-verbo{color:var(--ink)}
+.linea .t-tenue{color:var(--ink-soft);opacity:.55}
+.linea .peg{margin-left:-.3em;padding-left:0;padding-right:0;border-radius:0}
+.linea .peg:first-child{margin-left:0}
+.linea.chica{font-size:clamp(22px,2.8vw,34px);color:var(--ink-soft);min-height:1.4em;margin:4px 0}
+.nota-paso{font-family:var(--display);font-size:16px;color:var(--ink-soft);min-height:1.6em;margin-bottom:10px}
+.nota-paso b{color:var(--ink)}
+
+/* choque de portada */
+.choque{display:flex;align-items:center;justify-content:center;gap:.25em;font-family:var(--display);font-weight:800;font-size:clamp(56px,9vw,120px);letter-spacing:-.02em;min-height:1.4em}
+.choque .p{display:inline-grid;border-radius:18px;padding:0 .18em}
+.choque .p > span{grid-area:1/1;transition:opacity .35s,transform .45s}
+.choque .oi{background:var(--oi-soft);color:var(--oi)}
+.choque .od{background:var(--od-soft);color:var(--od)}
+.choque .oi .b{opacity:0;transform:rotateX(90deg);color:#8A5A00}
+.choque.se .oi{background:#FFF4D6}
+.choque.se .oi .a{opacity:0;transform:rotateX(-90deg)}
+.choque.se .oi .b{opacity:1;transform:none}
+.choque .v{color:var(--ink)}
+.choque-cap{text-align:center;font-family:var(--display);color:var(--ink-soft);font-size:18px;min-height:1.5em}
+.choque-cap b{color:var(--no)}
+
+/* tres choques */
+.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:22px}
+.tres .card{text-align:center;font-family:var(--display);font-size:clamp(20px,2.2vw,28px);font-weight:600}
+.tres .card s{color:var(--no);text-decoration-thickness:3px}
+.tres .card .flecha{display:block;font-size:16px;color:var(--ink-soft);font-weight:400;margin:2px 0}
+.tres .card b{color:#8A5A00}
+
+/* abanico */
+.abanico-btns button{border:2px solid var(--rule);background:#fff;border-radius:999px;padding:8px 18px;font-family:var(--display);font-weight:600;font-size:17px}
+.abanico-btns button.on{border-color:var(--oi);background:var(--oi-soft);color:var(--oi)}
+.escena .fl{stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset .8s ease, opacity .4s;opacity:.25}
+.escena .fl.vis{stroke-dashoffset:0}
+.escena .fl.on{opacity:1;stroke-width:5}
+.escena .fig{transition:opacity .4s}
+.escena .fig.off{opacity:.3}
+
+/* máquina */
+.maquina{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin:10px 0 18px}
+@media (max-width:760px){.maquina{grid-template-columns:1fr}}
+.maquina h3{font-family:var(--display);font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.maquina .opts{display:flex;flex-wrap:wrap;gap:8px}
+.maquina .opts button{border:2px solid var(--rule);background:#fff;border-radius:12px;padding:8px 14px;font-family:var(--display);font-weight:600;font-size:17px;display:flex;align-items:center;gap:8px}
+.maquina .opts button svg{width:30px;height:26px}
+.maquina .oi-col button.on{border-color:var(--oi);background:var(--oi-soft);color:var(--oi)}
+.maquina .od-col button.on{border-color:var(--od);background:var(--od-soft);color:var(--od)}
+.salida{background:#fff;border:1px solid var(--rule);border-radius:18px;padding:16px 24px}
+
+/* tus frases */
+.tuyas{margin-top:26px}
+.tuyas textarea{min-height:120px;font-family:var(--display);font-size:clamp(20px,2.2vw,28px);font-weight:600;line-height:1.5}
+
+/* puente: dámelo */
+.dame{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,50px);display:flex;align-items:baseline;gap:.25em;min-height:1.3em}
+.dame span{display:inline-block;transition:color .4s}
+.dame .x-me{color:#9EC2E4}
+.dame .x-lo{color:#F2C08C}
+.dame .x-v{color:var(--paper)}
+.dame .pg{margin-left:-.25em}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="marca"><b>Sin repetirme</b> · 2 de 5 · Se lo doy</div>
+    <div class="reloj" aria-label="Reloj de la sesión">
+      <span class="t" id="reloj">00:00</span>
+      <button id="relojBtn" type="button">Empezar</button>
+      <button id="relojReset" type="button" title="Poner a cero">↺</button>
+    </div>
+    <div class="cont" id="contador">1 / 14</div>
+  </header>
+
+  <main id="main">
+
+  <!-- 1 · PORTADA -->
+  <section class="slide">
+    <div class="in portada">
+      <div>
+        <div class="kicker">Dos pronombres juntos</div>
+        <h1>Primero a quién. Después qué.</h1>
+        <p class="sub">Cuando viajan el <span class="oi">destinatario</span> y el <span class="od">paquete</span> a la vez, el orden es fijo. Y hay una pareja que el español no deja pasar.</p>
+        <button class="btn" type="button" data-ir="1">Empezamos →</button>
+      </div>
+      <div>
+        <svg class="escena" id="escPortada" viewBox="0 0 640 230" role="img" aria-label="Un paquete con su etiqueta de destinatario delante"></svg>
+        <div class="choque" id="choque" aria-live="polite"><span class="p oi"><span class="a">le</span><span class="b">se</span></span><span class="p od">lo</span><span class="v">doy</span></div>
+        <div class="choque-cap" id="choqueCap"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · RECUPERACIÓN -->
+  <section class="slide">
+    <div class="in">
+      <div class="kicker">0–5 min · Antes de explicar nada</div>
+      <h2>Esto ya lo dices. Y en el orden correcto.</h2>
+      <p class="lead">En cada frase hay <b>dos</b> pronombres. ¿Cuál es el destinatario y cuál el paquete? Contesta antes de pulsar.</p>
+      <div class="rec">
+        <button class="card" type="button"><span class="q">¿Me lo dejas?</span><span class="a"><b class="oi">me</b> = a mí · <b class="od">lo</b> = eso que tienes (el boli, el libro…)</span></button>
+        <button class="card" type="button"><span class="q">Te lo prometo.</span><span class="a"><b class="oi">te</b> = a ti · <b class="od">lo</b> = lo que prometo</span></button>
+        <button class="card" type="button"><span class="q">¿Nos la trae?</span><span class="a"><b class="oi">nos</b> = a nosotros · <b class="od">la</b> = la cuenta</span></button>
+        <button class="card" type="button"><span class="q">Ya te lo dije.</span><span class="a"><b class="oi">te</b> = a ti · <b class="od">lo</b> = eso que te dije</span></button>
+      </div>
+      <div class="card mark" style="max-width:780px"><b style="font-family:var(--display)">Lo que ya haces bien:</b> en las cuatro pones <b class="oi">primero el destinatario</b> y <b class="od">después el paquete</b>. Nadie dice «lo me dejas». Hoy convertimos esa intuición en regla, y le añadimos la única excepción.</div>
+    </div>
+  </section>
+
+  <!-- 3 · LA REGLA -->
+  <section class="slide">
+    <div class="in">
+      <div class="kicker">5–11 min · La regla de hoy</div>
+      <h2>La etiqueta va delante.</h2>
+      <div class="tabs" id="plTabs"></div>
+      <svg class="escena" id="escPliegue" viewBox="0 0 800 250" role="img" aria-label="Escena animada del envío"></svg>
+      <div class="linea" id="plLinea" aria-live="polite"></div>
+      <div class="nota-paso" id="plNota"></div>
+      <div class="fila"><button class="btn" id="plBtn" type="button">Enviar</button><button class="btn sec" id="plReset" type="button">Desde el principio</button></div>
+    </div>
+  </section>
+
+  <!-- 4 · LE LO → SE LO -->
+  <section class="slide">
+    <div class="in">
+      <div class="kicker">11–15 min · La única excepción</div>
+      <h2>«Le lo» no existe. Se dice «se lo».</h2>
+      <div class="tabs" id="seTabs"></div>
+      <div class="linea" id="seLinea" aria-live="polite"></div>
+      <div class="nota-paso" id="seNota"></div>
+      <div class="fila"><button class="btn" id="seBtn" type="button">Siguiente paso</button></div>
+      <div class="tres">
+        <div class="card"><s>le lo</s><span class="flecha">↓</span><b>se</b> lo</div>
+        <div class="card"><s>le la</s><span class="flecha">↓</span><b>se</b> la</div>
+        <div class="card"><s>les los</s><span class="flecha">↓</span><b>se</b> los</div>
+      </div>
+      <p style="margin-top:16px;color:var(--ink-soft);font-size:17px">Este <b>se</b> no es reflexivo ni impersonal: es el mismo <b class="oi">le</b> de siempre, con otra ropa. Solo cambia cuando lleva <b class="od">lo, la, los, las</b> detrás.</p>
+    </div>
+  </section>
+
+  <!-- 5 · DRILL 1 -->
+  <section class="slide">
+    <div class="in drill" id="drill1"></div>
+  </section>
+
+  <!-- 6 · ABANICO DEL SE -->
+  <section class="slide">
+    <div class="in">
+      <div class="kicker">19–23 min</div>
+      <h2>El «se» no dice a quién. Tú sí puedes.</h2>
+      <p class="lead"><b>Se lo di</b> puede ser a él, a ella, a ellos o a usted. Si el contexto no lo deja claro, se añade <b class="oi">a + persona</b> al final.</p>
+      <svg class="escena" id="escAbanico" viewBox="0 0 900 300" role="img" aria-label="El se apunta a cuatro personas posibles"></svg>
+      <div class="fila abanico-btns" id="abBtns" style="justify-content:center;margin-top:6px"></div>
+      <div class="linea" id="abLinea" style="justify-content:center" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 7 · MÁQUINA -->
+  <section class="slide">
+    <div class="in">
+      <div class="kicker">23–27 min · Di la frase antes de que aparezca</div>
+      <h2>La persona elige el primero. El paquete, el segundo.</h2>
+      <div class="maquina">
+        <div class="oi-col"><h3 class="oi">¿A quién?</h3><div class="opts" id="mqOi"></div></div>
+        <div class="od-col"><h3 class="od">¿Qué?</h3><div class="opts" id="mqOd"></div></div>
+      </div>
+      <div class="salida">
+        <div class="linea chica" id="mqLarga" aria-live="polite"></div>
+        <div class="linea" id="mqCorta" aria-live="polite"></div>
+      </div>
+      <p style="margin-top:14px;color:var(--ink-soft);font-size:17px"><b class="od">lo, la, los, las</b> dependen <b>solo del paquete</b>. Que sean «mis amigos» no convierte <i>la carta</i> en <i>los</i>.</p>
+    </div>
+  </section>
+
+  <!-- 8 · DRILL 2 -->
+  <section class="slide">
+    <div class="in drill" id="drill2"></div>
+  </section>
+
+  <!-- 9 · ERRORES Y SUS FRASES -->
+  <section class="slide">
+    <div class="in">
+      <div class="kicker">31–35 min · Corrígelo tú</div>
+      <h2>Estas frases suenan raras a cualquier nativo.</h2>
+      <p class="lead">Encuentra el fallo y dilo bien <b>antes</b> de pulsar.</p>
+      <div class="err">
+        <div class="card" tabindex="0" role="button"><span class="mal">Le lo dije ayer.</span><span class="ver">corregir</span>
+          <div class="bien">Se lo dije ayer.<small>Le delante de lo se convierte en se. Siempre.</small></div></div>
+        <div class="card" tabindex="0" role="button"><span class="mal">Lo te doy mañana.</span><span class="ver">corregir</span>
+          <div class="bien">Te lo doy mañana.<small>Primero a quién (te), después qué (lo).</small></div></div>
+        <div class="card" tabindex="0" role="button"><span class="mal">¿Las llaves? Se los di a Ana.</span><span class="ver">corregir</span>
+          <div class="bien">¿Las llaves? Se las di a Ana.<small>Las llaves son femeninas y plurales. El paquete decide, no Ana.</small></div></div>
+        <div class="card" tabindex="0" role="button"><span class="mal">A mis padres les se lo expliqué.</span><span class="ver">corregir</span>
+          <div class="bien">A mis padres se lo expliqué.<small>El se ya es el les. No se ponen los dos.</small></div></div>
+      </div>
+      <div class="tuyas">
+        <div class="kicker">Ahora las tuyas · de la tarea</div>
+        <textarea id="tuyas" placeholder="Pega aquí tres frases de sus mensajes. Ej.: Le mandé la invitación a Ana." aria-label="Frases de la tarea"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · APLICACIÓN -->
+  <section class="slide">
+    <div class="in chatwrap">
+      <div>
+        <div class="kicker">35–39 min · Un contexto nuevo</div>
+        <h2>El cumpleaños de Lucía, sin repetir nada.</h2>
+        <p class="lead">El grupo organiza la fiesta sorpresa. Tus respuestas repiten todo. Di la versión natural, con <b>dos pronombres</b>, y luego pulsa la burbuja.</p>
+        <button class="btn sec" id="chatSig" type="button">Siguiente mensaje</button>
+      </div>
+      <div class="movil" aria-live="polite">
+        <div class="cab"><i aria-hidden="true"></i>Fiesta sorpresa · Lucía</div>
+        <div id="chat"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · CHECKLIST -->
+  <section class="slide">
+    <div class="in">
+      <div class="kicker">39–41 min · Noventa segundos</div>
+      <h2>Tres comprobaciones antes de hablar.</h2>
+      <div class="pasos" id="pasos">
+        <div class="paso"><div class="n"></div><div><h3>¿Va primero el destinatario?</h3><p><b class="oi">me, te, se, nos</b> delante; <b class="od">lo, la, los, las</b> detrás. Siempre en ese orden.</p></div></div>
+        <div class="paso caro"><div class="n"></div><div><h3>¿Hay un le o un les delante de lo/la?</h3><p><span class="subr">El fallo caro: «<s>le lo</s> dije». Se convierte en <b>se</b>, y el les desaparece.</span></p></div></div>
+        <div class="paso"><div class="n"></div><div><h3>¿El segundo concuerda con el paquete?</h3><p>Las llaves → <b class="od">las</b>, aunque se las des a Pedro. Y si el <b>se</b> no se entiende, añade <b class="oi">a él, a ella</b>.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 · ESCRIBE -->
+  <section class="slide">
+    <div class="in">
+      <div class="kicker">41–47 min · Tú escribes. Yo me callo.</div>
+      <h2>Lo que prestaste y nunca volvió.</h2>
+      <div class="escribe">
+        <div>
+          <p style="margin-bottom:12px">Cuenta algo que prestaste (o que te prestaron): qué era, a quién se lo dejaste, si te lo pidió otra vez, si te lo devolvió. Mínimo <b>seis frases</b>.</p>
+          <textarea id="texto" placeholder="Hace dos años le presté a mi cuñado mi bicicleta…" aria-label="Tu texto"></textarea>
+          <div style="font-family:var(--display);font-size:15px;color:var(--ink-soft);margin-top:6px" id="palabras">0 palabras</div>
+        </div>
+        <div class="card">
+          <div class="cuenta" id="cuenta">6:00</div>
+          <div class="barra"><i id="barra"></i></div>
+          <div class="fila"><button class="btn" id="cuentaBtn" type="button">Empezar</button><button class="btn sec" id="cuentaMas" type="button">+2 min</button></div>
+          <ul class="req" style="margin-top:18px">
+            <li>Dos veces <b>se lo / se la</b></li>
+            <li>Un <b class="oi">me</b> o <b class="oi">te</b> con <b class="od">lo / la</b></li>
+            <li>Un <b>se</b> aclarado con <i>a él / a ella</i></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · AUTOCORRECCIÓN -->
+  <section class="slide">
+    <div class="in">
+      <div class="kicker">47–49 min</div>
+      <h2>Ahora el corrector eres tú.</h2>
+      <div class="fila" style="margin-bottom:10px;font-family:var(--display);font-size:15px;color:var(--ink-soft)">
+        Pulsa una palabra: <span class="chip od">paquete</span> → <span class="chip oi">destinatario</span> → <span class="chip" style="background:var(--no-soft);color:var(--no)">dudo</span> → nada
+      </div>
+      <div class="texto" id="miTexto"></div>
+      <div class="preg">
+        <div><b>1</b><span>Marca cada pareja de pronombres. ¿Va siempre primero el <span class="oi">destinatario</span>?</span></div>
+        <div><b>2</b><span>¿Queda algún <b>le</b> o <b>les</b> pegado a <b>lo / la</b>? Cámbialo por <b>se</b>.</span></div>
+        <div><b>3</b><span>En cada <b>se</b>: ¿se sabe a quién? Si no, añade <i>a él, a ella, a ellos</i>.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 · PUENTE -->
+  <section class="slide">
+    <div class="in">
+      <div class="kicker">49–50 min</div>
+      <h2>Te llevas tres cosas.</h2>
+      <div class="lleva">
+        <div class="card"><div class="num">1</div><p>Primero a quién, después qué: <b class="oi">te</b> <b class="od">lo</b> doy, <b class="oi">nos</b> <b class="od">la</b> trae.</p></div>
+        <div class="card"><div class="num">2</div><p><b class="oi">Le</b> o <b class="oi">les</b> delante de <b class="od">lo, la</b> se convierte en <b>se</b>. «Le lo» no existe.</p></div>
+        <div class="card"><div class="num">3</div><p>El segundo pronombre obedece al paquete. Si el <b>se</b> confunde: <i>a él, a ella</i>.</p></div>
+      </div>
+      <div class="teaser">
+        <div><div class="lab">La próxima sesión</div><div style="font-size:18px;margin-top:4px">¿Y si el verbo es una orden?</div></div>
+        <div class="dame" id="dame" aria-live="polite"></div>
+        <button class="btn sec" id="dameBtn" type="button" style="color:var(--paper);border-color:var(--paper)">Ver qué pasa</button>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="pie">
+    <button class="btn sec" id="prev" type="button">← Anterior</button>
+    <div class="puntos" id="puntos" aria-label="Diapositivas"></div>
+    <button class="btn" id="next" type="button">Siguiente →</button>
+  </footer>
+</div>
+
+<script>
+(() => {
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const C = {ink:'#16202B', soft:'#5D6E7C', paper:'#FBFBF8', od:'#B5651D', odS:'#FAEFE3', oi:'#2C5F8A', oiS:'#E7EFF6', kraft:'#E3BC8A', mark:'#1B8256', rule:'#DDE4EA', no:'#B03A2E', se:'#8A5A00'};
+
+/* ───────── Dibujos (mismos que la sesión 1) ───────── */
+function persona(x, y, ropa, pelo, vuelta, extra){
+  const s = vuelta || 1;
+  return `<g class="fig" ${extra||''} transform="translate(${x},${y}) scale(${s},1)">
+    <ellipse cx="0" cy="96" rx="44" ry="7" fill="${C.ink}" opacity=".08"/>
+    <path d="M-34,94 C-36,40 -28,6 0,4 C28,6 36,40 34,94 Z" fill="${ropa}" stroke="${C.ink}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-8,6 L0,22 L8,6" fill="none" stroke="${C.ink}" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="-7" y="-10" width="14" height="16" fill="#F1D7C0" stroke="${C.ink}" stroke-width="3"/>
+    <circle cx="0" cy="-32" r="24" fill="#F1D7C0" stroke="${C.ink}" stroke-width="3"/>
+    <path d="${pelo}" fill="${C.ink}"/>
+    <circle cx="9" cy="-32" r="2.6" fill="${C.ink}"/>
+    <path d="M6,-20 Q11,-17 15,-21" fill="none" stroke="${C.ink}" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M22,26 Q48,40 56,22" fill="none" stroke="${C.ink}" stroke-width="3" stroke-linecap="round"/>
+  </g>`;
+}
+const PELO = {
+  corto:'M-24,-36 C-24,-62 22,-64 25,-38 C14,-46 -2,-48 -24,-36 Z',
+  largo:'M-25,-30 C-30,-66 26,-66 25,-36 C12,-48 -6,-50 -14,-40 L-16,-2 C-26,-6 -28,-18 -25,-30 Z',
+  mono:'M-24,-38 C-24,-64 24,-64 24,-38 C16,-48 -10,-50 -24,-38 Z M-6,-60 a10,10 0 1,0 0.1,0 Z',
+  calvo:'M-24,-40 C-22,-48 -16,-52 -10,-54 C-18,-46 -20,-40 -24,-30 Z'
+};
+const OBJ = {
+  caja:`<g><rect x="-24" y="-20" width="48" height="40" rx="3" fill="${C.kraft}" stroke="${C.ink}" stroke-width="3"/><path d="M-24,-8H24" stroke="${C.ink}" stroke-width="2" opacity=".35"/><rect x="-5" y="-20" width="10" height="40" fill="#C99A62" opacity=".8"/></g>`,
+  coche:`<g><path d="M-30,8 L-26,-6 Q-22,-16 -10,-16 L10,-16 Q20,-16 24,-6 L30,8 Z" fill="#C24A3A" stroke="${C.ink}" stroke-width="3" stroke-linejoin="round"/><rect x="-32" y="4" width="64" height="12" rx="4" fill="#C24A3A" stroke="${C.ink}" stroke-width="3"/><path d="M-16,-12 H14 L18,-2 H-20 Z" fill="#DCEBF5" stroke="${C.ink}" stroke-width="2"/><circle cx="-18" cy="18" r="7" fill="${C.ink}"/><circle cx="18" cy="18" r="7" fill="${C.ink}"/></g>`,
+  cuenta:`<g><path d="M-16,-24 H16 V20 l-4,4 -4,-4 -4,4 -4,-4 -4,4 -4,-4 -4,4 -4,-4 Z" fill="#fff" stroke="${C.ink}" stroke-width="2.5" stroke-linejoin="round"/><path d="M-10,-14H10M-10,-6H6M-10,2H10M-10,10H2" stroke="${C.soft}" stroke-width="2.5" stroke-linecap="round"/></g>`,
+  llaves:`<g><circle cx="-8" cy="-8" r="10" fill="none" stroke="${C.ink}" stroke-width="3"/><path d="M-1,-1 L18,18 M10,10 l5,-5 M14,14 l5,-5" stroke="#B48A2C" stroke-width="5" stroke-linecap="round"/></g>`,
+  sobre:`<g><rect x="-24" y="-16" width="48" height="32" rx="3" fill="#fff" stroke="${C.ink}" stroke-width="3"/><path d="M-24,-16 L0,4 L24,-16" fill="none" stroke="${C.ink}" stroke-width="2.5" stroke-linejoin="round"/></g>`,
+  libro:`<g><rect x="-20" y="-24" width="40" height="48" rx="3" fill="#2F6E8F" stroke="${C.ink}" stroke-width="3"/><rect x="-20" y="-24" width="8" height="48" fill="#245570" stroke="${C.ink}" stroke-width="3"/><path d="M-4,-10H12M-4,-4H8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>`,
+  billetes:`<g><rect x="-26" y="-14" width="44" height="24" rx="3" fill="#E8EEDC" stroke="${C.ink}" stroke-width="2.5" transform="rotate(-8)"/><rect x="-18" y="-8" width="44" height="24" rx="3" fill="#F4F7EC" stroke="${C.ink}" stroke-width="2.5"/><path d="M-10,0H14M-10,6H6" stroke="${C.soft}" stroke-width="2" stroke-linecap="round"/></g>`,
+  fotos:`<g><rect x="-24" y="-20" width="36" height="32" fill="#fff" stroke="${C.ink}" stroke-width="2.5" transform="rotate(-10)"/><rect x="-12" y="-14" width="36" height="32" fill="#fff" stroke="${C.ink}" stroke-width="2.5"/><path d="M-8,12 L2,0 L10,8 L16,2 L20,12 Z" fill="#7FA87A"/><circle cx="14" cy="-6" r="4" fill="#F0B53B"/></g>`,
+  tarta:`<g><rect x="-26" y="-4" width="52" height="24" rx="4" fill="#F5D6DF" stroke="${C.ink}" stroke-width="3"/><path d="M-26,4 Q-19,10 -13,4 T0,4 T13,4 T26,4" fill="none" stroke="#fff" stroke-width="3"/><rect x="-2" y="-20" width="4" height="16" fill="#9EC2E4" stroke="${C.ink}" stroke-width="1.5"/><path d="M0,-28 Q4,-22 0,-20 Q-4,-22 0,-28Z" fill="#F0B53B"/></g>`,
+  etiqueta:`<g><path d="M-22,-12 H14 L24,0 L14,12 H-22 Z" fill="#fff" stroke="${C.oi}" stroke-width="3" stroke-linejoin="round"/><circle cx="12" cy="0" r="3" fill="${C.oi}"/></g>`
+};
+function mover(el, path, dur, fin){
+  const L = path.getTotalLength();
+  if (RM){ const p = path.getPointAtLength(L); el.setAttribute('transform', `translate(${p.x},${p.y})`); fin && fin(); return; }
+  const t0 = performance.now();
+  const ease = t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2;
+  (function f(now){
+    let t = Math.min(1, (now - t0)/dur), e = ease(t);
+    const p = path.getPointAtLength(L*e);
+    el.setAttribute('transform', `translate(${p.x},${p.y}) rotate(${Math.sin(e*Math.PI)*-10})`);
+    if (t < 1) requestAnimationFrame(f); else fin && fin();
+  })(t0);
+}
+const visible = el => el.closest('.slide').classList.contains('on');
+
+/* ───────── Frases que se transforman (FLIP por id de palabra) ─────────
+   Cada token: {id, t (texto), c (clase)}. Las palabras con el mismo id
+   se mueven de su sitio viejo al nuevo; las nuevas aparecen, las que
+   sobran se desvanecen. */
+function transforma(lin, tokens){
+  const viejos = new Map([...lin.children].filter(s=>s.dataset.id).map(s => [s.dataset.id, s]));
+  const antes = new Map([...viejos].map(([id,s]) => [id, s.getBoundingClientRect()]));
+  const fantasmas = [];
+  // los que desaparecen: clon absoluto que se desvanece
+  viejos.forEach((s,id) => {
+    if (tokens.some(t=>t.id===id)) return;
+    const r = s.getBoundingClientRect(), pr = lin.getBoundingClientRect();
+    const g = s.cloneNode(true);
+    Object.assign(g.style,{position:'absolute',left:(r.left-pr.left)+'px',top:(r.top-pr.top)+'px',margin:0,pointerEvents:'none'});
+    fantasmas.push(g);
+  });
+  lin.style.position = 'relative';
+  lin.innerHTML = '';
+  const nuevos = tokens.map(tk => {
+    const s = viejos.get(tk.id) || document.createElement('span');
+    s.dataset.id = tk.id; s.textContent = tk.t; s.className = tk.c || '';
+    lin.appendChild(s); return s;
+  });
+  fantasmas.forEach(g => lin.appendChild(g));
+  if (RM){ fantasmas.forEach(g=>g.remove()); return; }
+  nuevos.forEach(s => {
+    const a = antes.get(s.dataset.id), b = s.getBoundingClientRect();
+    if (a){
+      const dx = a.left-b.left, dy = a.top-b.top;
+      if (Math.abs(dx)>1 || Math.abs(dy)>1)
+        s.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:650,easing:'cubic-bezier(.3,.7,.2,1)'});
+    } else {
+      s.animate([{opacity:0,transform:'translateY(-22px) scale(.6)'},{opacity:1,transform:'none'}],{duration:500,delay:220,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'backwards'});
+    }
+  });
+  fantasmas.forEach(g => g.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.4) translateY(10px)'}],{duration:420,easing:'ease-in'}).onfinish = () => g.remove());
+}
+const sacude = el => { if (!RM && el) el.animate([{transform:'none'},{transform:'translateX(-7px) rotate(-3deg)'},{transform:'translateX(7px) rotate(3deg)'},{transform:'none'}],{duration:380,iterations:2}); };
+
+/* ───────── 1 · Portada ───────── */
+(function(){
+  const s = $('#escPortada');
+  s.innerHTML = `
+    <path id="pR" class="ruta" d="M150,110 Q320,0 490,110" fill="none" stroke="${C.soft}" stroke-width="2.5"/>
+    ${persona(110,118,'#CBD6E0',PELO.corto)}
+    ${persona(530,118,'#D7E6D9',PELO.largo,-1)}
+    <g id="pBox">${OBJ.caja}<g transform="translate(-44,-6) scale(.8)">${OBJ.etiqueta}</g></g>`;
+  const box = $('#pBox'), path = $('#pR'), p0 = path.getPointAtLength(0);
+  const ch = $('#choque'), cap = $('#choqueCap');
+  function ciclo(){
+    if (!visible(s)) { setTimeout(ciclo, 800); return; }
+    box.setAttribute('transform',`translate(${p0.x},${p0.y})`);
+    ch.classList.remove('se'); cap.innerHTML = '';
+    mover(box, path, 1600);
+    setTimeout(() => { cap.innerHTML = '<b>«le lo»</b> no suena a español…'; sacude(ch.querySelector('.oi')); sacude(ch.querySelector('.od')); }, 1900);
+    setTimeout(() => { ch.classList.add('se'); cap.innerHTML = 'así que <b style="color:#8A5A00">le</b> se convierte en <b style="color:#8A5A00">se</b>.'; }, 3300);
+    if (!RM) setTimeout(ciclo, 7200);
+  }
+  if (RM){ ch.classList.add('se'); const p = path.getPointAtLength(path.getTotalLength()); box.setAttribute('transform',`translate(${p.x},${p.y})`); cap.innerHTML = '<b>«le lo»</b> → se lo'; }
+  else ciclo();
+})();
+
+/* ───────── 2 · Recuperación ───────── */
+$$('.rec .card').forEach(b => b.addEventListener('click', () => b.classList.toggle('open')));
+
+/* ───────── 3 · La etiqueta va delante: envío + pliegue ───────── */
+const PL = [
+  {tab:'El coche', obj:'coche', peloDe:PELO.corto, peloA:PELO.largo, ropaA:'#E5D7E8', de:'mi hermano', a:'yo',
+   antes:[{id:'s',t:'Mi hermano',c:'t-tenue'},{id:'oi',t:'me',c:'t-oi'},{id:'v',t:'presta',c:'t-verbo'},{id:'od',t:'el coche',c:'t-od'},{id:'p',t:'.',c:'punt'}],
+   despues:[{id:'s',t:'Mi hermano',c:'t-tenue'},{id:'oi',t:'me',c:'t-oi'},{id:'od',t:'lo',c:'t-od'},{id:'v',t:'presta',c:'t-verbo'},{id:'p',t:'.',c:'punt'}]},
+  {tab:'La cuenta', obj:'cuenta', peloDe:PELO.calvo, peloA:PELO.corto, ropaA:'#D7E6D9', de:'el camarero', a:'nosotros',
+   antes:[{id:'s',t:'El camarero',c:'t-tenue'},{id:'oi',t:'nos',c:'t-oi'},{id:'v',t:'trae',c:'t-verbo'},{id:'od',t:'la cuenta',c:'t-od'},{id:'p',t:'.',c:'punt'}],
+   despues:[{id:'s',t:'El camarero',c:'t-tenue'},{id:'oi',t:'nos',c:'t-oi'},{id:'od',t:'la',c:'t-od'},{id:'v',t:'trae',c:'t-verbo'},{id:'p',t:'.',c:'punt'}]},
+  {tab:'Las llaves', obj:'llaves', peloDe:PELO.largo, peloA:PELO.mono, ropaA:'#F1E3C8', de:'yo', a:'tú',
+   antes:[{id:'oi',t:'Te',c:'t-oi'},{id:'v',t:'devuelvo',c:'t-verbo'},{id:'od',t:'las llaves',c:'t-od'},{id:'m',t:'mañana',c:'t-tenue'},{id:'p',t:'.',c:'punt'}],
+   despues:[{id:'oi',t:'Te',c:'t-oi'},{id:'od',t:'las',c:'t-od'},{id:'v',t:'devuelvo',c:'t-verbo'},{id:'m',t:'mañana',c:'t-tenue'},{id:'p',t:'.',c:'punt'}]}
+];
+let plI = 0, plPaso = 0;
+function pintaPl(){
+  const e = PL[plI], s = $('#escPliegue');
+  s.innerHTML = `
+    <path id="plR" class="ruta" d="M190,130 Q400,0 610,130" fill="none" stroke="${C.soft}" stroke-width="2.5"/>
+    <circle class="glow" id="plG" cx="680" cy="130" r="80" fill="none" stroke="${C.oi}" stroke-width="4" stroke-dasharray="4 7"/>
+    ${persona(120,130,'#CBD6E0',e.peloDe)}
+    ${persona(680,130,e.ropaA,e.peloA,-1)}
+    <g id="plObj">${OBJ[e.obj]}<g id="plTag" opacity="0" transform="translate(-58,-4) scale(.8)">${OBJ.etiqueta}</g></g>
+    <text x="120" y="248" text-anchor="middle" font-size="17" font-weight="800" fill="${C.soft}">${e.de}</text>
+    <text x="680" y="248" text-anchor="middle" font-size="17" font-weight="800" fill="${C.oi}">${e.a}</text>`;
+  const p0 = $('#plR').getPointAtLength(0);
+  $('#plObj').setAttribute('transform',`translate(${p0.x},${p0.y})`);
+  $('#plLinea').innerHTML = '';
+  transforma($('#plLinea'), e.antes);
+  $('#plNota').innerHTML = 'Lee la frase entera. ¿Quién es el destinatario? ¿Qué viaja?';
+  plPaso = 0; $('#plBtn').disabled = false; $('#plBtn').textContent = 'Enviar';
+  $$('#plTabs button').forEach((b,i)=>b.classList.toggle('on', i===plI));
+}
+$('#plTabs').innerHTML = PL.map(e=>`<button type="button">${e.tab}</button>`).join('');
+$$('#plTabs button').forEach((b,i)=>b.addEventListener('click',()=>{plI=i;pintaPl();}));
+$('#plBtn').addEventListener('click', () => {
+  const e = PL[plI]; plPaso++;
+  if (plPaso===1){
+    const tag = $('#plTag');
+    tag.setAttribute('opacity','1');
+    if (!RM) tag.animate([{opacity:0,transform:'translate(-90px,-40px)'},{opacity:1,transform:'translate(-58px,-4px) scale(.8)'}],{duration:500,easing:'cubic-bezier(.3,1.4,.5,1)'});
+    setTimeout(()=>mover($('#plObj'), $('#plR'), 1500, ()=>$('#plG').classList.add('on')), RM?0:450);
+    $('#plNota').innerHTML = 'El paquete lleva <b class="oi">la etiqueta delante</b>: primero a quién, después qué.';
+    $('#plBtn').textContent = 'Esconder el paquete';
+  } else if (plPaso===2){
+    transforma($('#plLinea'), e.despues);
+    $('#plNota').innerHTML = 'El paquete se esconde en <b class="od">' + e.despues.find(t=>t.id==='od').t + '</b> y se pone <b>detrás</b> de la etiqueta.';
+    $('#plBtn').disabled = true; $('#plBtn').textContent = 'Hecho';
+  }
+});
+$('#plReset').addEventListener('click', pintaPl);
+pintaPl();
+
+/* ───────── 4 · le lo → se lo ───────── */
+const SE = [
+  {tab:'el libro',
+   pasos:[
+    [[{id:'oi',t:'Le',c:'t-oi'},{id:'v',t:'doy',c:'t-verbo'},{id:'od',t:'el libro',c:'t-od'},{id:'a',t:'a Pedro',c:'t-oi'},{id:'p',t:'.',c:'punt'}], 'Una frase de la sesión 1. Ahora escondemos <b class="od">el libro</b>.'],
+    [[{id:'oi',t:'Le',c:'t-mal'},{id:'od',t:'lo',c:'t-mal'},{id:'v',t:'doy',c:'t-verbo'},{id:'a',t:'a Pedro',c:'t-oi'},{id:'p',t:'.',c:'punt'}], '<b style="color:var(--no)">«Le lo doy»</b>. El orden está bien… pero esto no lo dice nadie.'],
+    [[{id:'oi',t:'Se',c:'t-se'},{id:'od',t:'lo',c:'t-od'},{id:'v',t:'doy',c:'t-verbo'},{id:'a',t:'a Pedro',c:'t-oi'},{id:'p',t:'.',c:'punt'}], '<b style="color:#8A5A00">Le</b> se disfraza de <b style="color:#8A5A00">se</b>. Pedro sigue siendo el destinatario.']
+   ]},
+  {tab:'la verdad',
+   pasos:[
+    [[{id:'oi',t:'Le',c:'t-oi'},{id:'v',t:'dije',c:'t-verbo'},{id:'od',t:'la verdad',c:'t-od'},{id:'a',t:'a Marta',c:'t-oi'},{id:'p',t:'.',c:'punt'}], '¿Qué viaja? La verdad. ¿Hacia quién? Hacia Marta.'],
+    [[{id:'oi',t:'Le',c:'t-mal'},{id:'od',t:'la',c:'t-mal'},{id:'v',t:'dije',c:'t-verbo'},{id:'a',t:'a Marta',c:'t-oi'},{id:'p',t:'.',c:'punt'}], '<b style="color:var(--no)">«Le la dije»</b>. Mismo choque.'],
+    [[{id:'oi',t:'Se',c:'t-se'},{id:'od',t:'la',c:'t-od'},{id:'v',t:'dije',c:'t-verbo'},{id:'a',t:'a Marta',c:'t-oi'},{id:'p',t:'.',c:'punt'}], '<b style="color:#8A5A00">Se</b> la dije. El paquete sigue siendo femenino: <b class="od">la</b>.']
+   ]},
+  {tab:'los billetes',
+   pasos:[
+    [[{id:'oi',t:'Les',c:'t-oi'},{id:'v',t:'mandé',c:'t-verbo'},{id:'od',t:'los billetes',c:'t-od'},{id:'a',t:'a mis padres',c:'t-oi'},{id:'p',t:'.',c:'punt'}], 'Ahora el destinatario es plural: <b class="oi">les</b>.'],
+    [[{id:'oi',t:'Les',c:'t-mal'},{id:'od',t:'los',c:'t-mal'},{id:'v',t:'mandé',c:'t-verbo'},{id:'a',t:'a mis padres',c:'t-oi'},{id:'p',t:'.',c:'punt'}], '<b style="color:var(--no)">«Les los mandé»</b>. Tampoco.'],
+    [[{id:'oi',t:'Se',c:'t-se'},{id:'od',t:'los',c:'t-od'},{id:'v',t:'mandé',c:'t-verbo'},{id:'a',t:'a mis padres',c:'t-oi'},{id:'p',t:'.',c:'punt'}], '<b style="color:#8A5A00">Se</b> no tiene plural. El plural se queda en <b class="od">los</b>, porque son varios billetes.']
+   ]}
+];
+let seI = 0, seP = 0;
+function pintaSe(){
+  seP = 0;
+  $('#seLinea').innerHTML = '';
+  transforma($('#seLinea'), SE[seI].pasos[0][0]);
+  $('#seNota').innerHTML = SE[seI].pasos[0][1];
+  $('#seBtn').disabled = false; $('#seBtn').textContent = 'Siguiente paso';
+  $$('#seTabs button').forEach((b,i)=>b.classList.toggle('on', i===seI));
+}
+$('#seTabs').innerHTML = SE.map(e=>`<button type="button">${e.tab}</button>`).join('');
+$$('#seTabs button').forEach((b,i)=>b.addEventListener('click',()=>{seI=i;pintaSe();}));
+$('#seBtn').addEventListener('click', () => {
+  seP++;
+  const [tk, nota] = SE[seI].pasos[seP];
+  transforma($('#seLinea'), tk);
+  $('#seNota').innerHTML = nota;
+  if (seP===1) setTimeout(()=>{ sacude($('#seLinea [data-id="oi"]')); sacude($('#seLinea [data-id="od"]')); }, RM?0:650);
+  if (seP===2 && !RM) $('#seLinea [data-id="oi"]').animate([{transform:'rotateX(90deg)'},{transform:'none'}],{duration:450,easing:'ease-out'});
+  if (seP >= SE[seI].pasos.length-1){ $('#seBtn').textContent = 'Otra vez'; seP = -1; }
+});
+pintaSe();
+
+/* ───────── Drills ───────── */
+function drill(el, cfg){
+  let i = 0, res = [];
+  function pinta(){
+    if (i >= cfg.items.length){
+      const ok = res.filter(Boolean).length;
+      el.innerHTML = `<div class="kicker">${cfg.kicker}</div><h2>${ok >= 5 ? 'Ya lo estás eligiendo bien.' : 'Todavía se cuela alguno.'}</h2>
+        <p class="lead"><b>${ok} de ${cfg.items.length}</b> a la primera. ${ok >= 5 ? 'Seguimos.' : 'Repasamos los fallos antes de seguir.'}</p>
+        <div class="estado">${res.map(r=>`<span class="${r?'ok':'ko'}"></span>`).join('')}</div>
+        <button class="btn sec" type="button" id="${el.id}R">Repetir</button>`;
+      el.querySelector('#'+el.id+'R').onclick = () => { i = 0; res = []; pinta(); };
+      return;
+    }
+    const it = cfg.items[i];
+    el.innerHTML = `<div class="kicker">${cfg.kicker}</div><h2>${cfg.titulo}</h2>
+      <div class="estado">${cfg.items.map((_,k)=>`<span class="${k<res.length?(res[k]?'ok':'ko'):(k===i?'ya':'')}"></span>`).join('')}</div>
+      <div class="item">${it.f}</div>
+      <div class="ops">${it.o.map((o,k)=>`<button class="op" type="button" data-k="${k}"><span>${o.t}</span></button>`).join('')}</div>
+      <div class="fb" aria-live="polite"></div>`;
+    let hecho = false;
+    el.querySelectorAll('.op').forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k, bien = it.o[k].ok;
+      if (bien){
+        b.classList.add('ok');
+        if (!hecho) res.push(true);
+        hecho = true;
+        el.querySelector('.fb').innerHTML = `<b style="color:var(--mark)">Eso es.</b> ${it.x}`;
+        const h = el.querySelector('.hueco'); if (h){ h.textContent = it.o[k].t; h.style.color = C.se; }
+        el.querySelectorAll('.op').forEach(x=>x.disabled=true);
+        const sig = document.createElement('button'); sig.className='btn'; sig.type='button'; sig.style.marginTop='14px';
+        sig.textContent = i < cfg.items.length-1 ? 'Siguiente frase' : 'Ver resultado';
+        sig.onclick = () => { i++; pinta(); };
+        el.querySelector('.fb').appendChild(document.createElement('br'));
+        el.querySelector('.fb').appendChild(sig);
+        sig.focus();
+      } else {
+        b.classList.remove('ko'); void b.offsetWidth; b.classList.add('ko');
+        if (!hecho){ res.push(false); hecho = true; }
+        el.querySelector('.fb').innerHTML = `<b style="color:var(--no)">No.</b> ${it.n}`;
+      }
+    }));
+  }
+  pinta();
+}
+drill($('#drill1'), {
+  kicker:'15–19 min · Di la frase en voz alta, luego pulsa',
+  titulo:'¿Cuál suena a español?',
+  items:[
+    {f:'¿El boli? ¿<span class="hueco">___</span> dejas un momento?', o:[{t:'Me lo',ok:true},{t:'Lo me'}],
+     x:'Primero a quién (me), después qué (lo).', n:'¿Quién va primero: la etiqueta o el paquete?'},
+    {f:'¿La bici? Claro, <span class="hueco">___</span> presto.', o:[{t:'la te'},{t:'te la',ok:true}],
+     x:'Te (a ti) delante, la (la bici) detrás.', n:'Primero el destinatario.'},
+    {f:'¿El secreto? Ya <span class="hueco">___</span> conté a Juan.', o:[{t:'le lo'},{t:'se lo',ok:true}],
+     x:'Le + lo → se lo. Juan sigue siendo el destinatario.', n:'Fíjate en la pareja: le delante de lo…'},
+    {f:'¿Las fotos? <span class="hueco">___</span> mandé a mis padres.', o:[{t:'Se las',ok:true},{t:'Les las'}],
+     x:'Les + las → se las. El plural se queda en las.', n:'Les delante de las tampoco existe.'},
+    {f:'¿Los regalos? <span class="hueco">___</span> trajeron mis tíos.', o:[{t:'Los nos'},{t:'Nos los',ok:true}],
+     x:'Nos (a nosotros) primero, los (los regalos) después.', n:'El orden no cambia nunca: a quién, qué.'},
+    {f:'¿La llave? <span class="hueco">___</span> devolví a la vecina.', o:[{t:'Se la',ok:true},{t:'Le la'}],
+     x:'Le + la → se la. Aunque la vecina sea mujer, el la es por la llave.', n:'Le delante de la también se convierte.'}
+  ]
+});
+drill($('#drill2'), {
+  kicker:'27–31 min · Primero transforma en voz alta',
+  titulo:'Esconde los dos.',
+  items:[
+    {f:'Le di <b class="od">el regalo</b> a Pedro. → <span class="hueco">___</span> di.', o:[{t:'Se lo',ok:true},{t:'Se le'}],
+     x:'El regalo → lo. Pedro → se.', n:'El segundo es el paquete: el regalo.'},
+    {f:'Le mandé <b class="od">las fotos</b> a Ana. → <span class="hueco">___</span> mandé.', o:[{t:'Se la'},{t:'Se las',ok:true}],
+     x:'Las fotos: femenino plural → las.', n:'Mira el paquete, no a Ana: ¿cuántas fotos?'},
+    {f:'Les expliqué <b class="od">el problema</b> a mis padres. → <span class="hueco">___</span> expliqué.', o:[{t:'Se los'},{t:'Se lo',ok:true}],
+     x:'Un problema → lo. Que sean dos padres no cambia el paquete.', n:'Este es el fallo caro: ¿el problema es plural?'},
+    {f:'Me prestaron <b class="od">la casa</b>. → <span class="hueco">___</span> prestaron.', o:[{t:'Me la',ok:true},{t:'Se la'}],
+     x:'Me no cambia: solo le y les se convierten en se.', n:'¿Hay le o les? Entonces no hay se.'},
+    {f:'Te compro <b class="od">los zapatos</b> mañana. → <span class="hueco">___</span> compro mañana.', o:[{t:'Te los',ok:true},{t:'Los te'}],
+     x:'Te primero, los después.', n:'Primero a quién.'},
+    {f:'Le pedí <b class="od">las llaves</b> a mi jefe. → <span class="hueco">___</span> pedí.', o:[{t:'Se los'},{t:'Se las',ok:true}],
+     x:'Las llaves → las, aunque el jefe sea hombre.', n:'¿El jefe o las llaves? Solo uno decide el segundo pronombre.'}
+  ]
+});
+
+/* ───────── 6 · Abanico del se ───────── */
+(function(){
+  const s = $('#escAbanico');
+  const D = [
+    {k:'él', x:440, y:200, ropa:'#CBD6E0', pelo:PELO.corto},
+    {k:'ella', x:565, y:200, ropa:'#E5D7E8', pelo:PELO.largo},
+    {k:'ellos', x:690, y:200, ropa:'#D7E6D9', pelo:PELO.calvo, doble:true},
+    {k:'usted', x:835, y:200, ropa:'#F1E3C8', pelo:PELO.mono}
+  ];
+  let html = `<rect x="30" y="160" width="230" height="76" rx="16" fill="#FFF4D6" stroke="#E8B84A" stroke-width="3"/>
+    <text x="145" y="210" text-anchor="middle" font-size="36" font-weight="800" fill="#8A5A00">se lo di</text>`;
+  D.forEach((d,i) => {
+    const tx = d.x + (d.doble ? 4 : 0), ty = d.y - 42, alto = 110 - i*18;
+    html += `<path class="fl" data-i="${i}" d="M220,160 C250,${alto} ${tx-60},${alto} ${tx},${ty}" fill="none" stroke="${C.oi}" stroke-width="3" stroke-linecap="round" marker-end="url(#punta)"/>`;
+  });
+  D.forEach((d,i) => {
+    const g = d.doble
+      ? persona(d.x-20, d.y, d.ropa, d.pelo, -1, `data-f="${i}"`).replace('<g class="fig"', '<g class="fig"') + persona(d.x+28, d.y+4, '#E8D9C4', PELO.largo, -1, `data-f="${i}"`)
+      : persona(d.x, d.y, d.ropa, d.pelo, -1, `data-f="${i}"`);
+    html += `<g transform="translate(${d.x},${d.y}) scale(.55) translate(${-d.x},${-d.y})">${g}</g>
+      <text x="${d.x}" y="${d.y+76}" text-anchor="middle" font-size="18" font-weight="800" fill="${C.oi}">a ${d.k}</text>`;
+  });
+  s.innerHTML = `<defs><marker id="punta" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="${C.oi}"/></marker></defs>` + html;
+  const base = [{id:'se',t:'Se',c:'t-se'},{id:'lo',t:'lo',c:'t-od'},{id:'v',t:'di',c:'t-verbo'},{id:'p',t:'.',c:'punt'}];
+  transforma($('#abLinea'), base);
+  $('#abBtns').innerHTML = D.map(d=>`<button type="button">a ${d.k}</button>`).join('') + '<button type="button">sin aclarar</button>';
+  const btns = $$('#abBtns button');
+  function elige(i){
+    btns.forEach((b,k)=>b.classList.toggle('on',k===i));
+    s.querySelectorAll('.fl').forEach(f => f.classList.toggle('on', +f.dataset.i===i));
+    s.querySelectorAll('.fig').forEach(f => f.classList.toggle('off', i<D.length && +f.dataset.f!==i));
+    if (i < D.length) transforma($('#abLinea'), [...base.slice(0,3), {id:'a',t:'a '+D[i].k,c:'t-oi'}, base[3]]);
+    else transforma($('#abLinea'), base);
+  }
+  btns.forEach((b,i)=>b.addEventListener('click',()=>elige(i)));
+  // las flechas se dibujan al entrar en la slide
+  s.dataset.dibuja = '1';
+})();
+function dibujaAbanico(){
+  $$('#escAbanico .fl').forEach((f,k)=>{ f.classList.remove('vis'); setTimeout(()=>f.classList.add('vis'), RM?0:300+k*220); });
+}
+
+/* ───────── 7 · Máquina ───────── */
+const MQ_OI = [
+  {k:'a mi madre', p:'se', larga:'Le', a:'a mi madre'},
+  {k:'a mis amigos', p:'se', larga:'Les', a:'a mis amigos'},
+  {k:'a ti', p:'te', larga:'Te', a:''},
+  {k:'a mí', p:'me', larga:'Me', a:''},
+  {k:'a nosotros', p:'nos', larga:'Nos', a:''}
+];
+const MQ_OD = [
+  {k:'el libro', p:'lo', ic:'libro'}, {k:'la carta', p:'la', ic:'sobre'},
+  {k:'los billetes', p:'los', ic:'billetes'}, {k:'las fotos', p:'las', ic:'fotos'}
+];
+let mqA = 0, mqB = 0;
+$('#mqOi').innerHTML = MQ_OI.map(o=>`<button type="button">${o.k}</button>`).join('');
+$('#mqOd').innerHTML = MQ_OD.map(o=>`<button type="button"><svg viewBox="-32 -28 64 56" aria-hidden="true">${OBJ[o.ic]}</svg>${o.k}</button>`).join('');
+function pintaMq(){
+  $$('#mqOi button').forEach((b,i)=>b.classList.toggle('on',i===mqA));
+  $$('#mqOd button').forEach((b,i)=>b.classList.toggle('on',i===mqB));
+  const a = MQ_OI[mqA], b = MQ_OD[mqB];
+  const larga = [{id:'oi',t:a.larga,c:'t-oi'},{id:'v',t:'trajeron',c:'t-verbo'},{id:'od',t:b.k,c:'t-od'}];
+  if (a.a) larga.push({id:'a',t:a.a,c:'t-oi'});
+  larga.push({id:'p',t:'.',c:'punt'});
+  transforma($('#mqLarga'), larga);
+  const pr = a.p[0].toUpperCase()+a.p.slice(1);
+  transforma($('#mqCorta'), [{id:'oi',t:pr,c:a.p==='se'?'t-se':'t-oi'},{id:'od',t:b.p,c:'t-od'},{id:'v',t:'trajeron',c:'t-verbo'},{id:'p',t:'.',c:'punt'}]);
+}
+$$('#mqOi button').forEach((b,i)=>b.addEventListener('click',()=>{mqA=i;pintaMq();}));
+$$('#mqOd button').forEach((b,i)=>b.addEventListener('click',()=>{mqB=i;pintaMq();}));
+pintaMq();
+
+/* ───────── 9 · Errores ───────── */
+$$('.err .card').forEach(c => {
+  const t = () => c.classList.toggle('open');
+  c.addEventListener('click', t);
+  c.addEventListener('keydown', ev => { if (ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); t(); } });
+});
+
+/* ───────── 10 · Chat del cumpleaños ───────── */
+const CHAT = [
+  ['el','Vale, organizamos: ¿quién le compra la tarta a Lucía?'],
+  ['yo','Yo le compro <span class="rep">la tarta a Lucía</span>.','Yo se la compro.','le + la → se la'],
+  ['el','Genial. ¿Me mandas la dirección del bar?'],
+  ['yo','Sí, te mando <span class="rep">la dirección</span> ahora.','Sí, te la mando ahora.','te + la'],
+  ['el','¿Y los globos? ¿Me traes los globos el sábado?'],
+  ['yo','Claro, te traigo <span class="rep">los globos</span>.','Claro, te los traigo.','te + los'],
+  ['el','¿Le has dicho la hora a Carlos?'],
+  ['yo','No, todavía no le he dicho <span class="rep">la hora a Carlos</span>.','No, todavía no se la he dicho.','le + la → se la'],
+  ['el','¿Y el regalo? ¿Quién se lo da?'],
+  ['yo','Le damos <span class="rep">el regalo a Lucía</span> todos juntos.','Se lo damos todos juntos.','le + lo → se lo']
+];
+let chatI = 0;
+function chatSiguiente(){
+  if (chatI >= CHAT.length) return;
+  const [q, txt, mejor] = CHAT[chatI];
+  const d = document.createElement('div');
+  d.className = 'burbuja ' + q;
+  d.innerHTML = q==='yo' ? `${txt}<span class="pista">pulsa para ver la versión natural</span><span class="mejor">${mejor}</span>` : txt;
+  if (q==='yo'){ d.tabIndex = 0; d.setAttribute('role','button');
+    d.addEventListener('click', () => d.classList.toggle('open'));
+    d.addEventListener('keydown', ev => { if (ev.key==='Enter'||ev.key===' '){ev.preventDefault(); d.classList.toggle('open');}}); }
+  $('#chat').appendChild(d);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('vis')));
+  chatI++;
+  if (q==='el') setTimeout(chatSiguiente, RM?0:650);
+  $('#chatSig').disabled = chatI >= CHAT.length;
+}
+$('#chatSig').addEventListener('click', chatSiguiente);
+
+/* ───────── 11 · Checklist ───────── */
+function cascada(){ $$('#pasos .paso').forEach((p,k) => { p.classList.remove('vis'); setTimeout(()=>p.classList.add('vis'), RM?0:250 + k*550); }); }
+
+/* ───────── 12 · Escritura ───────── */
+const ta = $('#texto');
+ta.addEventListener('input', () => {
+  const n = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+  $('#palabras').textContent = n + (n===1?' palabra':' palabras');
+});
+let total = 360, quedan = 360, cuentaInt = null;
+function pintaCuenta(){
+  const m = Math.floor(quedan/60), s = quedan%60;
+  $('#cuenta').textContent = `${m}:${String(s).padStart(2,'0')}`;
+  $('#barra').style.transform = `scaleX(${quedan/total})`;
+  $('#cuenta').style.color = quedan<=60 ? C.no : '';
+}
+$('#cuentaBtn').addEventListener('click', () => {
+  if (cuentaInt){ clearInterval(cuentaInt); cuentaInt=null; $('#cuentaBtn').textContent='Seguir'; return; }
+  if (quedan<=0){ quedan = total = 360; }
+  $('#cuentaBtn').textContent='Pausa'; ta.focus();
+  cuentaInt = setInterval(() => { quedan--; pintaCuenta(); if (quedan<=0){ clearInterval(cuentaInt); cuentaInt=null; $('#cuentaBtn').textContent='Otra vez'; $('#cuenta').textContent='Tiempo'; } }, 1000);
+});
+$('#cuentaMas').addEventListener('click', () => { quedan += 120; total = Math.max(total, quedan); pintaCuenta(); });
+pintaCuenta();
+
+/* ───────── 13 · Autocorrección ───────── */
+const CICLO = ['', 'm-od', 'm-oi', 'm-no'];
+function pintaMiTexto(){
+  const v = ta.value.trim(), box = $('#miTexto');
+  if (!v){ box.innerHTML = '<span class="vacio">Aquí aparece lo que escribiste en la diapositiva anterior. Si escribió en papel o en el chat, pégalo allí.</span>'; delete box.dataset.src; return; }
+  if (box.dataset.src === v) return;
+  box.dataset.src = v;
+  box.innerHTML = v.split(/(\s+)/).map(t => /\s/.test(t) ? t.replace(/\n/g,'<br>') : `<span class="w" tabindex="0">${t.replace(/[<>&]/g, c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}</span>`).join('');
+  box.querySelectorAll('.w').forEach(w => {
+    const f = () => { const k = CICLO.findIndex(c => c && w.classList.contains(c)); const n = (k<0?0:k)+1; CICLO.forEach(c=>c&&w.classList.remove(c)); if (CICLO[n%CICLO.length]) w.classList.add(CICLO[n%CICLO.length]); };
+    w.addEventListener('click', f);
+    w.addEventListener('keydown', ev => { if (ev.key==='Enter'||ev.key===' '){ev.preventDefault(); f();} });
+  });
+}
+
+/* ───────── 14 · Puente: me lo das → dámelo ───────── */
+let dameOn = false;
+const DAME1 = [{id:'v',t:'Dá',c:'x-v'},{id:'me',t:'me',c:'x-me pg'},{id:'lo',t:'lo',c:'x-lo pg'},{id:'q',t:'.',c:'x-v pg'}];
+transforma($('#dame'), [{id:'me',t:'¿Me',c:'x-me'},{id:'lo',t:'lo',c:'x-lo'},{id:'v',t:'das',c:'x-v'},{id:'q',t:'?',c:'x-v pg'}]);
+$('#dameBtn').addEventListener('click', () => {
+  dameOn = !dameOn;
+  if (dameOn){
+    transforma($('#dame'), DAME1);
+    if (!RM) $('#dame [data-id="v"]').animate([{transform:'translateY(-10px)'},{transform:'none'}],{duration:400,delay:650,easing:'cubic-bezier(.3,1.6,.5,1)'});
+  } else transforma($('#dame'), [{id:'me',t:'¿Me',c:'x-me'},{id:'lo',t:'lo',c:'x-lo'},{id:'v',t:'das',c:'x-v'},{id:'q',t:'?',c:'x-v pg'}]);
+  $('#dameBtn').textContent = dameOn ? 'Otra vez' : 'Ver qué pasa';
+});
+
+/* ───────── Navegación ───────── */
+const slides = $$('.slide');
+let actual = 0;
+$('#puntos').innerHTML = slides.map((_,i)=>`<button type="button" aria-label="Diapositiva ${i+1}"></button>`).join('');
+const puntos = $$('#puntos button');
+puntos.forEach((p,i)=>p.addEventListener('click',()=>ir(i)));
+function ir(n){
+  n = Math.max(0, Math.min(slides.length-1, n));
+  slides[actual].classList.remove('on');
+  actual = n;
+  slides[n].classList.add('on');
+  slides[n].scrollTop = 0;
+  $('#contador').textContent = `${n+1} / ${slides.length}`;
+  puntos.forEach((p,i)=>{ p.classList.toggle('on', i===n); if (i<n) p.classList.add('vis'); });
+  $('#prev').disabled = n===0;
+  $('#next').disabled = n===slides.length-1;
+  const sl = slides[n];
+  if (sl.querySelector('#pasos')) cascada();
+  if (sl.querySelector('#miTexto')) pintaMiTexto();
+  if (sl.querySelector('#escAbanico')) dibujaAbanico();
+  if (sl.querySelector('#chat') && chatI===0) setTimeout(chatSiguiente, 400);
+}
+$('#prev').addEventListener('click', ()=>ir(actual-1));
+$('#next').addEventListener('click', ()=>ir(actual+1));
+$$('[data-ir]').forEach(b => b.addEventListener('click', () => ir(+b.dataset.ir)));
+document.addEventListener('keydown', ev => {
+  if (/TEXTAREA|INPUT/.test(document.activeElement.tagName)) return;
+  if (ev.key==='ArrowRight' || ev.key==='PageDown') { ev.preventDefault(); ir(actual+1); }
+  if (ev.key==='ArrowLeft' || ev.key==='PageUp') { ev.preventDefault(); ir(actual-1); }
+});
+
+/* ───────── Reloj de sesión ───────── */
+let seg = 0, relojInt = null;
+const pintaReloj = () => $('#reloj').textContent = `${String(Math.floor(seg/60)).padStart(2,'0')}:${String(seg%60).padStart(2,'0')}`;
+$('#relojBtn').addEventListener('click', () => {
+  if (relojInt){ clearInterval(relojInt); relojInt = null; $('#relojBtn').textContent = 'Seguir'; }
+  else { relojInt = setInterval(()=>{ seg++; pintaReloj(); }, 1000); $('#relojBtn').textContent = 'Pausa'; }
+});
+$('#relojReset').addEventListener('click', () => { seg = 0; pintaReloj(); });
+
+ir(0);
+})();
+</script>
+</body>
+</html>

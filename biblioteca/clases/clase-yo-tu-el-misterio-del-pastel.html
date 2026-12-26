@@ -1,0 +1,1548 @@
+<!--META
+titulo: La Casa de Bubú · El misterio del pastel (versión 10 años)
+tema: el verbo según quién habla: yo quiero / tú quieres / él quiere (y como-comes-come, bebo-bebes-bebe, tengo-tienes-tiene)
+objetivo: Distingue de oído y usa en conversación las formas de yo, tú y él/ella de cuatro verbos (querer, comer, beber, tener), pregunta con «tú» («¿Comes pastel?») y contesta con «yo» («No, yo no como pastel»).
+nivel: A1+
+edad: 9-11
+duracion: 50
+personaje: Bubú (fantasma detective que cumple años) + el gato culpable
+serie: La Casa de Bubú (2) · versión de 10 años de «¡Yo quiero pastel!»
+mecanicas: ¿quién habla? contra el reloj con rachas, frases rotas que flotan con cronómetro, interrogatorio a sospechosos, tragaperras de frases por turnos, tres en raya contra el profe, detector de mentiras, tarta bomba (patata caliente), revelado de foto + acusación
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Casa de Bubú · El misterio del pastel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#161129; --panel:#241C45; --panel2:#2F2559; --texto:#F6F1FF; --tenue:#BDB2DD; --negro:#0F0B1F;
+  --yo:#FFD43B; --tu:#3BC9DB; --el:#FF6FB5; --que:#B197FC; --no:#FF6B6B; --ok:#63E6BE;
+  --amarillo:#FFF3BF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--texto);min-height:100vh;overflow-x:hidden;
+  background:
+    radial-gradient(circle at 88% 6%,rgba(255,236,153,.20) 0,transparent 16%),
+    radial-gradient(circle at 10% 20%,rgba(177,151,252,.22) 0,transparent 40%),
+    radial-gradient(circle at 85% 80%,rgba(255,111,181,.16) 0,transparent 38%),
+    radial-gradient(circle at 15% 95%,rgba(59,201,219,.18) 0,transparent 40%),
+    radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.5px) 0 0/46px 46px,
+    var(--noche);
+  background-attachment:fixed;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button[disabled]{cursor:default}
+:focus-visible{outline:5px solid var(--yo);outline-offset:4px;border-radius:12px}
+.lbl{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.04em}
+.en{display:none;font-weight:800;font-size:clamp(15px,2.2vw,19px);color:var(--tenue);font-style:italic;margin-top:4px}
+body.ayuda .en{display:block}
+
+/* barra superior */
+.top{position:sticky;top:0;z-index:60;background:rgba(15,11,31,.92);backdrop-filter:blur(6px);border-bottom:3px solid var(--panel2)}
+.top .in{max-width:1200px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.marca{font-family:'Fredoka',system-ui,sans-serif;font-size:clamp(18px,2.8vw,26px);font-weight:700;margin-right:auto}
+.pill{border-radius:999px;padding:6px 14px;font-weight:900;font-size:clamp(16px,2.4vw,21px)}
+.estr{background:var(--yo);color:var(--negro)}
+.marcador{display:flex;align-items:center;gap:8px;background:var(--panel2);border-radius:999px;padding:5px 14px;font-size:clamp(16px,2.4vw,21px);font-weight:900}
+.marcador b{font-family:'Space Mono';font-size:1.1em;display:inline-block}
+.marcador b.pop{animation:popN .5s}
+.marcador .vs{font-family:'Space Mono';font-size:13px;opacity:.7}
+.marcador .mas{display:none;background:rgba(255,255,255,.15);border-radius:8px;padding:0 6px;font-size:14px}
+body.profe .marcador .mas{display:inline-block}
+@keyframes popN{0%{transform:scale(1)}40%{transform:scale(1.8);color:var(--yo)}100%{transform:scale(1)}}
+.tb{background:rgba(255,255,255,.1);border-radius:999px;padding:8px 14px;font-size:clamp(14px,2vw,17px);font-weight:900;color:#fff}
+.tb[aria-pressed="true"]{background:var(--yo);color:var(--negro)}
+
+.wrap{max-width:1150px;margin:0 auto;padding:18px 16px 70px}
+.pant{display:none}
+.pant.on{display:block}
+
+/* Bubú */
+.bubu{display:inline-block;position:relative;width:clamp(96px,16vw,150px);height:clamp(96px,16vw,150px);animation:flota 3s ease-in-out infinite;flex:0 0 auto;
+  filter:drop-shadow(0 0 22px rgba(177,151,252,.7))}
+.bubu.xl{width:clamp(150px,30vw,250px);height:clamp(150px,30vw,250px)}
+.bubu img,.bubu .alt{width:100%;height:100%;object-fit:contain;display:block;font-size:clamp(80px,14vw,130px);line-height:1;text-align:center}
+.bubu .gorro{position:absolute;left:52%;top:-22%;width:34%;height:40%;transform:rotate(14deg);z-index:2;
+  background:repeating-linear-gradient(135deg,#FF6FB5 0 12px,#FFD43B 12px 24px);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.bubu .lupa{position:absolute;right:-14%;bottom:2%;font-size:clamp(34px,6vw,58px);transform:rotate(-20deg);z-index:3}
+.bubu.come{animation:come .35s 6}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes come{0%,100%{transform:scale(1)}50%{transform:scale(1.12,.9)}}
+
+.escena{display:flex;align-items:center;gap:16px;justify-content:center;flex-wrap:wrap;margin:26px 0 8px}
+.bocadillo{position:relative;background:#fff;color:var(--negro);border:5px solid var(--negro);border-radius:26px;padding:12px 22px;font-family:'Fredoka',system-ui,sans-serif;font-weight:600;
+  font-size:clamp(20px,3vw,28px);line-height:1.25;max-width:660px;box-shadow:0 0 0 4px rgba(177,151,252,.5),0 10px 30px rgba(0,0,0,.4);min-height:1.6em}
+.bocadillo .en{color:#6B5A87}
+.bocadillo.pop{animation:pop .35s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{from{transform:scale(.86)}to{transform:none}}
+
+/* botones */
+.grande{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--yo);color:var(--negro);border-radius:999px;padding:16px 40px;
+  font-family:'Fredoka',system-ui,sans-serif;font-size:clamp(20px,3.2vw,28px);font-weight:700;box-shadow:0 8px 0 #A87E00,0 0 0 5px var(--negro);transition:transform .1s,box-shadow .1s;margin:8px 6px}
+.grande:active:not([disabled]){transform:translateY(6px);box-shadow:0 2px 0 #A87E00,0 0 0 5px var(--negro)}
+.grande.verde{background:var(--ok);box-shadow:0 8px 0 #1F9E78,0 0 0 5px var(--negro)}
+.grande.blanco{background:#fff;box-shadow:0 8px 0 #9C93B8,0 0 0 5px var(--negro)}
+.grande.rojo{background:var(--no);box-shadow:0 8px 0 #B42D2D,0 0 0 5px var(--negro)}
+.grande.lila{background:var(--que);box-shadow:0 8px 0 #6741D9,0 0 0 5px var(--negro)}
+.grande.cian{background:var(--tu);box-shadow:0 8px 0 #0C8599,0 0 0 5px var(--negro)}
+.grande[disabled]{opacity:.35}
+.oir{width:clamp(56px,8.5vw,72px);height:clamp(56px,8.5vw,72px);border-radius:50%;background:var(--yo);color:var(--negro);
+  font-size:clamp(26px,4vw,32px);box-shadow:0 6px 0 #A87E00,0 0 0 4px var(--negro);display:inline-grid;place-items:center;flex:0 0 auto;vertical-align:middle}
+.oir:active{transform:translateY(4px);box-shadow:0 1px 0 #A87E00}
+.fila{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+.orden{font-family:'Fredoka',system-ui,sans-serif;font-size:clamp(28px,6vw,48px);font-weight:700;text-align:center;line-height:1.1;margin:8px 0;
+  display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.orden .en{flex-basis:100%;text-align:center}
+.marcas{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.marcas .lbl{background:var(--panel2);border-radius:12px;padding:6px 14px;font-size:clamp(14px,2.2vw,18px)}
+.marcas b{color:var(--yo);font-size:1.2em}
+.panel{background:rgba(36,28,69,.85);border:4px solid var(--panel2);border-radius:28px;padding:14px;margin:14px auto;max-width:920px;text-align:center}
+.panel:empty{display:none}
+.dilo{font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:clamp(22px,4vw,34px);color:var(--yo);animation:pulso 1.3s infinite}
+@keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+
+/* cabecera de sala */
+.sala-cab{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.sala-cab .tit{margin-right:auto}
+.sala-cab .exp{font-size:14px;color:var(--sala);display:block}
+.sala-cab h2{font-family:'Fredoka',system-ui,sans-serif;font-size:clamp(24px,4vw,36px);font-weight:700;line-height:1}
+.volver{background:var(--panel2);border-radius:999px;padding:9px 20px;font-size:clamp(16px,2.3vw,19px);font-weight:900}
+.puntos{display:flex;gap:7px;flex-wrap:wrap}
+.puntos i{width:18px;height:18px;border-radius:50%;border:3px solid var(--sala);display:block}
+.puntos i.ya{background:var(--sala)}
+.puntos i.ahora{background:#fff;animation:pulso 1s infinite}
+.solo-profe{display:none!important}
+body.profe .solo-profe{display:inline-flex!important}
+
+/* piezas de frase */
+.frase-grande{font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:clamp(26px,5vw,44px);text-align:center;line-height:1.3;margin:10px 0;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+.pz{display:inline-block;border:4px solid var(--c);background:color-mix(in srgb,var(--c) 22%,transparent);border-radius:16px;padding:0 14px;color:#fff}
+.prompt{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.prompt .ic{display:grid;place-items:center;width:clamp(76px,13vw,112px);height:clamp(76px,13vw,112px);border-radius:24px;background:var(--panel2);
+  border:6px solid var(--c,#6C5FA0);font-size:clamp(46px,8.5vw,74px);line-height:1}
+.prompt.mini .ic{width:clamp(38px,6vw,54px);height:clamp(38px,6vw,54px);font-size:clamp(24px,4vw,36px);border-width:4px;border-radius:14px}
+.prompt .mas{font-family:'Fredoka',system-ui,sans-serif;font-size:clamp(24px,4vw,36px);opacity:.5}
+
+/* notas del profe */
+.nota{display:none;background:var(--amarillo);color:#3A2B00;border:4px dashed #E0A800;border-radius:22px;padding:16px 20px;margin:14px 0;font-size:17px;line-height:1.5;font-weight:700}
+.nota p{margin-top:8px}
+.nota b{font-weight:900}
+.nota .charla{background:#fff;border-radius:14px;padding:8px 12px;margin-top:10px;border:3px solid #FAB005}
+body.profe .nota{display:block}
+
+/* iris (transición de linterna) */
+#iris{position:fixed;inset:0;z-index:95;pointer-events:none;background:var(--negro);clip-path:circle(0% at 50% 50%);transition:clip-path .42s ease-in;
+  display:grid;place-items:center;font-size:clamp(60px,12vw,120px)}
+#iris.cerrar{clip-path:circle(80% at 50% 50%)}
+
+/* ── PORTADA ── */
+.portada{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;padding:24px 0}
+.portada .caso{font-size:clamp(14px,2vw,18px);color:var(--el)}
+.portada h1{font-family:'Fredoka',system-ui,sans-serif;font-size:clamp(42px,8vw,82px);font-weight:700;line-height:.95;letter-spacing:-.01em}
+.portada h1 span{color:var(--yo);display:block;text-shadow:0 0 30px rgba(255,212,59,.45)}
+.portada label{display:block;margin-top:16px;font-size:clamp(19px,2.8vw,24px);font-weight:900}
+.portada input{font-family:inherit;font-size:clamp(20px,3vw,26px);font-weight:900;padding:12px 18px;border:5px solid var(--que);background:var(--panel);color:#fff;border-radius:18px;width:min(360px,100%);margin-top:6px}
+@media (max-width:720px){.portada{grid-template-columns:1fr;text-align:center}}
+.tres-colores{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tres-colores span{border:4px solid var(--c);border-radius:999px;padding:4px 16px;font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:clamp(18px,2.6vw,24px);background:color-mix(in srgb,var(--c) 18%,transparent)}
+.tres-colores .en{display:none}
+body.ayuda .tres-colores .en{display:inline;font-size:15px}
+
+/* ── MAPA ── */
+.mapa-grid{display:grid;grid-template-columns:1fr 330px;gap:22px;align-items:start}
+@media (max-width:900px){.mapa-grid{grid-template-columns:1fr}.pizarra{order:-1}}
+.casa{position:relative}
+.tejado{height:clamp(80px,12vw,120px);background:linear-gradient(#3B2F6B,#2A2150);clip-path:polygon(50% 0,100% 100%,0 100%);position:relative}
+.piso{display:grid;gap:14px;padding:14px;background:#1E1740;border-left:6px solid #3B2F6B;border-right:6px solid #3B2F6B;border-bottom:6px solid #3B2F6B}
+.piso.p1{grid-template-columns:1fr}
+.piso.p2{grid-template-columns:2fr 1fr}
+.piso.p3{grid-template-columns:repeat(3,1fr)}
+.piso .np{grid-column:1/-1;font-size:13px;color:var(--tenue);margin-bottom:-6px}
+@media (max-width:620px){.piso.p2,.piso.p3{grid-template-columns:1fr}}
+.hab{position:relative;border-radius:22px;padding:14px;text-align:left;background:#120E26;border:5px solid var(--c);display:flex;gap:12px;align-items:center;
+  transition:transform .14s,box-shadow .3s,background .3s;box-shadow:inset 0 0 0 3px rgba(255,255,255,.04)}
+.hab:hover{transform:translateY(-3px)}
+.hab .e{font-size:clamp(50px,9vw,78px);line-height:1;filter:grayscale(.2) brightness(.85)}
+.hab h3{font-family:'Fredoka',system-ui,sans-serif;font-size:clamp(21px,3vw,27px);font-weight:700;line-height:1.05}
+.hab .lugar{font-size:13px;color:var(--c)}
+.hab p{font-size:clamp(15px,2.1vw,18px);font-weight:800;color:var(--tenue)}
+.hab .min{display:inline-block;margin-top:5px;background:rgba(255,255,255,.1);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:900}
+.hab .num{position:absolute;left:-10px;top:-12px;width:42px;height:42px;display:grid;place-items:center;background:var(--c);color:var(--negro);border-radius:50%;
+  font-size:22px;font-weight:700;font-family:'Fredoka',system-ui,sans-serif}
+.hab .luz{position:absolute;right:10px;top:8px;font-size:26px;opacity:.35}
+.piso.p3 .hab{flex-direction:column;align-items:flex-start;gap:4px;padding-top:18px}
+.hab.hecha{background:color-mix(in srgb,var(--c) 30%,#120E26);box-shadow:0 0 34px color-mix(in srgb,var(--c) 60%,transparent)}
+.hab.hecha .luz{opacity:1}
+.hab.hecha .e{filter:none}
+.hab.final{border-style:solid;border-width:6px}
+.hab.plan{border-style:dashed;--c:#FFF3BF}
+.pizarra{background:#7A5230;border:8px solid #4E3218;border-radius:18px;padding:16px;box-shadow:inset 0 0 40px rgba(0,0,0,.4);
+  background-image:radial-gradient(rgba(0,0,0,.18) 1.5px,transparent 2px);background-size:14px 14px}
+.pizarra h3{font-family:'Fredoka',system-ui,sans-serif;font-size:22px;text-align:center;margin-bottom:8px;color:#FFE8CC}
+.pizarra .pista-txt{font-weight:900;text-align:center;margin-top:10px;color:#FFE8CC;font-size:17px}
+
+/* foto del culpable */
+.foto{background:#fff;padding:10px 10px 36px;border-radius:6px;transform:rotate(-2deg);box-shadow:0 10px 24px rgba(0,0,0,.5);position:relative;max-width:420px;margin:0 auto}
+.foto .chin{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:30px}
+.foto-in{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:linear-gradient(#3B2F6B,#6C4AB6)}
+.foto-esc{position:absolute;inset:0;transition:filter 2.8s ease-out}
+.foto-esc .g{position:absolute;left:18%;top:14%;font-size:clamp(90px,16vw,150px);line-height:1}
+.foto-esc .c{position:absolute;width:16%;aspect-ratio:1;background:#fff;border-radius:50%}
+.foto-esc .p{position:absolute;right:8%;bottom:6%;font-size:clamp(50px,9vw,80px)}
+.foto-esc .gl{position:absolute;right:10%;top:8%;font-size:clamp(34px,6vw,54px)}
+.tapas{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr)}
+.tapas i{background:#2A2150;border:2px solid #120E26;display:grid;place-items:center;font-style:normal;font-family:'Fredoka',system-ui,sans-serif;font-size:34px;color:#8C7BC7;transition:opacity .6s,transform .6s}
+.tapas i.fuera{opacity:0;transform:scale(.4) rotate(20deg)}
+.foto .pie{position:absolute;bottom:6px;left:0;right:0;text-align:center;color:#333;font-family:'Space Mono';font-size:14px}
+
+/* ── overlays ── */
+.capa{position:fixed;inset:0;z-index:92;background:rgba(10,7,22,.75);display:none;align-items:center;justify-content:center;padding:16px}
+.capa.on{display:flex}
+.caja{background:var(--panel);border:5px solid var(--que);border-radius:34px;padding:22px;max-width:780px;width:100%;text-align:center;box-shadow:0 0 60px rgba(177,151,252,.35);
+  animation:pop .4s;max-height:94vh;overflow:auto}
+.caja h2{font-family:'Fredoka',system-ui,sans-serif;font-size:clamp(30px,6vw,50px);font-weight:700;line-height:1.05}
+.ch-q{font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:clamp(28px,5.5vw,46px);line-height:1.15;margin:8px 0}
+.ch-cuerpo{font-size:clamp(44px,8vw,76px);line-height:1.2;margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0}
+.chip{border-radius:999px;background:var(--panel2);border:4px solid var(--tu);padding:10px 20px;font-family:'Fredoka',system-ui,sans-serif;font-weight:600;font-size:clamp(19px,3vw,25px)}
+.ch-profe{display:none;background:var(--amarillo);color:#3A2B00;border:3px dashed #E0A800;border-radius:14px;padding:8px 12px;font-weight:800;margin-top:8px;font-size:16px;text-align:left}
+body.profe .ch-profe{display:block}
+
+.elogio{position:fixed;left:50%;top:36%;z-index:97;pointer-events:none;font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:clamp(46px,9vw,96px);
+  transform:translate(-50%,-50%);animation:elogioSale 1.5s ease-out forwards;white-space:nowrap}
+.elogio span{display:inline-block;-webkit-text-stroke:5px var(--negro);paint-order:stroke fill}
+@keyframes elogioSale{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%)}}
+.confeti{position:fixed;z-index:96;pointer-events:none;font-size:clamp(28px,5vw,44px)}
+
+/* ── SALA 1 · ¿quién habla? ── */
+.barra{height:22px;border-radius:999px;background:var(--panel2);overflow:hidden;max-width:720px;margin:10px auto;border:3px solid #120E26}
+.barra i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--no),var(--yo),var(--ok));transform-origin:left;border-radius:999px}
+.voz-caja{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;min-height:clamp(90px,14vw,120px);margin:6px auto;max-width:900px}
+.voz-txt{font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:clamp(30px,6vw,52px);text-align:center;line-height:1.2}
+.voz-txt .oido{font-size:clamp(50px,9vw,80px)}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px;margin:12px auto}
+.per{border:6px solid var(--c);background:color-mix(in srgb,var(--c) 16%,#120E26);border-radius:28px;padding:14px 6px;text-align:center;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 45%,#000)}
+.per:active:not([disabled]){transform:translateY(6px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 45%,#000)}
+.per .e{font-size:clamp(56px,12vw,100px);line-height:1;display:block}
+.per .t{font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:clamp(22px,4vw,36px);color:var(--c)}
+.per.bien{background:color-mix(in srgb,var(--c) 55%,#120E26);outline:6px solid #fff}
+.per.mal{animation:tiembla .45s;opacity:.5}
+@keyframes tiembla{0%,100%{transform:none}20%{transform:translateX(-12px) rotate(-3deg)}40%{transform:translateX(12px) rotate(3deg)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+.rapido{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:90;font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:clamp(30px,6vw,56px);color:var(--no);
+  animation:elogioSale 1.4s forwards;pointer-events:none;-webkit-text-stroke:3px var(--negro);paint-order:stroke fill}
+
+/* ── SALA 2 · frases rotas ── */
+.linea{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-height:clamp(70px,10vw,90px);margin:10px auto;max-width:900px;padding:10px;border-bottom:5px dashed var(--que)}
+.hueco{min-width:clamp(90px,14vw,140px);height:clamp(54px,8vw,70px);border:4px dashed #5B4E8C;border-radius:16px}
+.linea .pz{font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:clamp(24px,4.4vw,38px);display:grid;place-items:center;animation:pop .3s}
+.zona{position:relative;height:clamp(250px,34vw,300px);max-width:920px;margin:6px auto;border-radius:28px;background:radial-gradient(ellipse at center,rgba(177,151,252,.12),transparent 70%)}
+.pieza{position:absolute;transform:translate(-50%,-50%);background:#fff;color:var(--negro);border-radius:18px;padding:10px 20px;font-family:'Fredoka',system-ui,sans-serif;font-weight:700;
+  font-size:clamp(22px,4vw,34px);box-shadow:0 7px 0 #8E83B5,0 0 0 4px var(--negro);white-space:nowrap}
+.pieza .flo{display:inline-block}
+.pieza.deriva{animation:deriva var(--d,3s) ease-in-out infinite alternate}
+@keyframes deriva{from{translate:calc(var(--dx)*-1) calc(var(--dy)*-1)}to{translate:var(--dx) var(--dy)}}
+.pieza.mal{background:var(--no);animation:tiembla .45s}
+.pieza.fuera{visibility:hidden}
+.pena{position:fixed;z-index:90;font-family:'Space Mono';font-weight:700;font-size:28px;color:var(--no);pointer-events:none;animation:sube 1s forwards}
+@keyframes sube{to{transform:translateY(-60px);opacity:0}}
+
+/* ── SALA 3 · interrogatorio ── */
+.rueda{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:900px;margin:10px auto;
+  background:repeating-linear-gradient(0deg,transparent 0 38px,rgba(255,255,255,.08) 38px 41px);border-radius:20px;padding:10px}
+@media (max-width:560px){.rueda{grid-template-columns:repeat(2,1fr)}}
+.sosp{border:5px solid #5B4E8C;border-radius:22px;background:#120E26;padding:10px 6px;text-align:center;position:relative}
+.sosp .e{font-size:clamp(56px,11vw,96px);line-height:1;display:block}
+.sosp .t{font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:clamp(19px,3vw,25px)}
+.sosp .cheq{font-family:'Space Mono';font-size:14px;color:var(--ok);display:block;min-height:1.2em}
+.sosp.sel{border-color:var(--yo);box-shadow:0 0 30px rgba(255,212,59,.5)}
+.foco{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;max-width:920px;margin:12px auto;padding:16px;border-radius:28px;
+  background:radial-gradient(circle at 18% 40%,rgba(255,244,200,.35),transparent 45%),#120E26;border:4px solid var(--panel2)}
+@media (max-width:620px){.foco{grid-template-columns:1fr;text-align:center}}
+.foco .grande-e{font-size:clamp(100px,18vw,160px);line-height:1;position:relative}
+.foco .sudor{position:absolute;right:-10px;top:0;font-size:40px;display:none}
+.foco .grande-e.nervioso .sudor{display:block;animation:flota 1s infinite}
+.preguntas{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:10px}
+.pq{border:5px solid var(--tu);border-radius:20px;background:color-mix(in srgb,var(--tu) 14%,#120E26);padding:8px;position:relative}
+.pq.usada{opacity:.4}
+.pq.usada::after{content:"✓";position:absolute;right:10px;top:4px;font-size:28px;color:var(--ok);font-weight:900}
+
+/* ── SALA 4 · la máquina ── */
+.maquina{max-width:860px;margin:10px auto;background:linear-gradient(#C92A2A,#862E9C);border-radius:36px;padding:18px;border:6px solid var(--negro);box-shadow:0 0 50px rgba(255,111,181,.35)}
+.maquina .luces{display:flex;justify-content:space-around;font-size:22px;margin-bottom:8px}
+.maquina .luces span{animation:parpadea 1s infinite alternate}
+.maquina .luces span:nth-child(2n){animation-delay:.5s}
+@keyframes parpadea{from{opacity:.3}to{opacity:1}}
+.rodillos{display:flex;gap:10px;justify-content:center;align-items:stretch;flex-wrap:nowrap}
+.rod{flex:1;max-width:220px;background:#fff;color:var(--negro);border-radius:20px;border:5px solid var(--negro);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:clamp(130px,20vw,180px);box-shadow:inset 0 14px 18px rgba(0,0,0,.25),inset 0 -14px 18px rgba(0,0,0,.25)}
+.rod .e{font-size:clamp(56px,11vw,96px);line-height:1}
+.rod .t{font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:clamp(16px,2.6vw,22px);min-height:1.3em}
+.rod.gira .e{filter:blur(2px)}
+.lamp-no{width:clamp(56px,9vw,80px);border-radius:18px;background:#3B1F1F;border:5px solid var(--negro);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:clamp(26px,4vw,36px);opacity:.35;font-family:'Space Mono';font-weight:700}
+.lamp-no span{font-size:16px}
+.lamp-no.on{opacity:1;background:var(--no);box-shadow:0 0 30px var(--no)}
+.turno{display:inline-block;background:var(--panel2);border-radius:999px;padding:6px 18px;font-size:clamp(16px,2.5vw,21px)}
+.turno.tu{background:var(--tu);color:var(--negro)}
+.turno.profe{background:var(--el);color:var(--negro)}
+
+/* ── SALA 5 · tres en raya ── */
+.tablero{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:min(520px,62vh);margin:10px auto;background:var(--que);padding:12px;border-radius:26px}
+.celda{aspect-ratio:1;background:#120E26;border-radius:18px;position:relative;display:grid;place-items:center;padding:4px}
+.celda .prompt{margin:0;gap:4px}
+.celda .prompt .ic{width:auto;height:auto;border:0;background:none;font-size:clamp(28px,5.6vw,50px)}
+.celda .prompt .ic.p{border-bottom:5px solid var(--c);border-radius:0}
+.celda.sel{outline:6px solid var(--yo)}
+.celda .marca-j{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(60px,12vw,110px);border-radius:18px;animation:pop .35s}
+.celda .marca-j.tu{background:color-mix(in srgb,var(--tu) 55%,#120E26)}
+.celda .marca-j.profe{background:color-mix(in srgb,var(--el) 55%,#120E26)}
+.celda.gana .marca-j{outline:6px solid #fff;animation:pulso .8s infinite}
+
+/* ── SALA 6 · detector ── */
+.detector{max-width:560px;margin:8px auto;background:#E9ECEF;border:6px solid var(--negro);border-radius:30px;padding:14px;color:var(--negro);position:relative}
+.detector svg{width:100%;display:block}
+.detector .aguja{transform-origin:100px 108px;transition:transform .8s cubic-bezier(.3,1.6,.5,1);animation:duda 1.4s ease-in-out infinite}
+.detector.fijo .aguja{animation:none}
+@keyframes duda{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+.detector .lamps{display:flex;justify-content:space-between;font-family:'Space Mono';font-weight:700;font-size:clamp(15px,2.4vw,20px)}
+.detector .lamps span{padding:4px 14px;border-radius:12px;background:#ADB5BD;opacity:.5}
+.detector .lamps .v.on{background:var(--ok);opacity:1;box-shadow:0 0 20px var(--ok)}
+.detector .lamps .m.on{background:var(--no);opacity:1;box-shadow:0 0 20px var(--no);animation:sirena .3s 6 alternate}
+@keyframes sirena{from{transform:scale(1)}to{transform:scale(1.15)}}
+.pista{font-size:clamp(16px,2.4vw,20px);color:var(--tenue);font-weight:900}
+
+/* ── SALA 7 · tarta bomba ── */
+.ring{display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;gap:10px;max-width:900px;margin:10px auto;min-height:clamp(200px,30vw,270px)}
+.jug{text-align:center;position:relative}
+.jug .e{font-size:clamp(80px,15vw,140px);line-height:1;display:block}
+.jug .t{font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:clamp(20px,3.4vw,30px)}
+.jug.tiene .t{color:var(--yo)}
+.jug .crema{position:absolute;inset:-10px;display:none;place-items:center;font-size:clamp(90px,16vw,150px);animation:pop .3s}
+.jug.manchado .crema{display:grid}
+.pista-b{position:relative;height:100%}
+.tarta-b{position:absolute;top:50%;left:10%;transform:translate(-50%,-50%);font-size:clamp(80px,14vw,130px);transition:left .5s cubic-bezier(.4,1.5,.5,1)}
+.tarta-b.der{left:90%}
+.tarta-b .mecha{position:absolute;left:50%;top:-24px;font-size:.36em;transform:translateX(-50%);display:none;animation:parpadea .15s infinite alternate}
+.tarta-b.encendida .mecha{display:block}
+.tarta-b.nervios{animation:tiembla .25s infinite}
+.boom{position:fixed;inset:0;z-index:91;display:grid;place-items:center;pointer-events:none;background:rgba(255,255,255,.85);animation:flash .9s forwards}
+.boom span{font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:clamp(80px,18vw,200px);color:var(--el);-webkit-text-stroke:6px var(--negro);paint-order:stroke fill}
+@keyframes flash{0%{opacity:0}10%{opacity:1}70%{opacity:1}100%{opacity:0}}
+.tarjeta{display:inline-flex;align-items:center;gap:12px;background:#120E26;border:5px dashed var(--yo);border-radius:22px;padding:10px 20px;flex-wrap:wrap;justify-content:center}
+
+/* ── SALA 8 ── */
+.revela .foto{max-width:520px;transform:rotate(-1deg)}
+.revela .foto-esc{filter:blur(22px) brightness(.6)}
+.revela.claro .foto-esc{filter:none}
+
+/* ── certificado ── */
+.cert{background:#FFFDF5;color:var(--negro);border:10px double var(--negro);outline:8px solid var(--que);outline-offset:8px;border-radius:26px;padding:26px;max-width:920px;margin:26px auto;text-align:center}
+.cert .caso{font-size:15px;color:#862E9C}
+.cert h2{font-family:'Fredoka',system-ui,sans-serif;font-size:clamp(34px,6vw,54px);font-weight:700}
+.cert .nom{font-family:'Fredoka',system-ui,sans-serif;font-size:clamp(46px,10vw,92px);font-weight:700;color:#862E9C;line-height:1;margin:8px 0}
+.conj{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+@media (max-width:600px){.conj{grid-template-columns:repeat(2,1fr)}}
+.conj div{border-radius:16px;border:3px solid #ddd;padding:6px}
+.conj div b{display:block;font-size:28px}
+.conj span{display:block;border-radius:999px;margin:4px 0;padding:2px 8px;font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:clamp(17px,2.6vw,22px);border:3px solid var(--c);background:color-mix(in srgb,var(--c) 22%,#fff)}
+.cert .pal{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.cert .pal span{border:3px solid var(--c);background:color-mix(in srgb,var(--c) 20%,#fff);border-radius:999px;padding:3px 14px;font-family:'Fredoka',system-ui,sans-serif;font-weight:600;font-size:clamp(16px,2.4vw,20px)}
+.cert h3{font-family:'Fredoka',system-ui,sans-serif;font-size:clamp(22px,3.4vw,28px);margin-top:14px}
+.deber{background:#FFF3BF;border:4px dashed #E0A800;border-radius:18px;padding:12px 16px;margin-top:14px;font-weight:900;font-size:clamp(17px,2.5vw,21px)}
+
+.plan-tabla{width:100%;border-collapse:collapse;font-size:16px;font-weight:700;background:#fff;color:var(--negro);border-radius:16px;overflow:hidden}
+.plan-tabla td,.plan-tabla th{border-bottom:2px solid #E9ECEF;padding:9px 12px;text-align:left;vertical-align:top}
+.plan-tabla th{background:var(--panel2);color:#fff;font-family:'Fredoka',system-ui,sans-serif}
+
+@media print{
+  .top,.nota,#iris,.no-print{display:none!important}
+  body{background:#fff}
+  .pant{display:none!important}
+  #cert{display:block!important}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div id="iris" aria-hidden="true">🔦</div>
+
+<header class="top">
+  <div class="in">
+    <div class="marca">👻 La Casa de Bubú</div>
+    <div class="pill estr" aria-live="polite">⭐ <span id="n-estr">0</span>/8</div>
+    <div class="marcador" aria-live="polite" title="Marcador: tú contra el profe">
+      🧒 <b id="m-tu">0</b><button class="mas" data-mas="tu" aria-label="Un punto para el alumno">+1</button>
+      <span class="vs">VS</span>
+      <button class="mas" data-mas="profe" aria-label="Un punto para el profe">+1</button><b id="m-profe">0</b> 👩‍🏫
+    </div>
+    <button class="tb" data-ir="mapa">🏠 Casa</button>
+    <button class="tb" id="btn-sonido" aria-pressed="true">🔊 Voz</button>
+    <button class="tb" id="btn-ayuda" aria-pressed="false">🇬🇧 Help</button>
+    <button class="tb" id="btn-profe" aria-pressed="false">👩‍🏫 Modo profe</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ═════════ PORTADA ═════════ -->
+<section class="pant on" id="portada">
+  <div class="portada">
+    <div id="bubu-portada"></div>
+    <div>
+      <div class="lbl caso">CASO N.º 002 · CUMPLEAÑOS</div>
+      <h1>La Casa de Bubú <span>El misterio del pastel</span></h1>
+      <div class="bocadillo" style="margin-top:14px">
+        ¡Hoy es mi cumpleaños! 🎉 Pero… ¡alguien se comió mi pastel! 😱 Y yo no puedo comer: ¡soy un fantasma! ¿Tú eres detective?
+        <span class="en">Today is my birthday! But… someone ate my cake! And I can't eat: I'm a ghost! Are you a detective?</span>
+      </div>
+      <div class="tres-colores">
+        <span style="--c:var(--yo)">🙋 yo quiero <span class="en">I want</span></span>
+        <span style="--c:var(--tu)">👉 tú quieres <span class="en">you want</span></span>
+        <span style="--c:var(--el)">👆 él quiere <span class="en">he wants</span></span>
+      </div>
+      <label for="in-nombre">Detective, ¿cómo te llamas?</label>
+      <input id="in-nombre" placeholder="Tu nombre" autocomplete="off">
+      <br><button class="grande" id="btn-entrar">🔦 Entrar en la casa</button>
+      <button class="grande blanco" id="btn-probar">🔊 Probar sonido</button>
+      <div id="aviso-voz" style="font-weight:900;margin-top:8px"></div>
+    </div>
+  </div>
+  <div class="nota"><b>Objetivo de la clase:</b> Distinguir y usar <b>yo / tú / él-ella</b> con cuatro verbos que ya conoce: <b>quiero-quieres-quiere · como-comes-come · bebo-bebes-bebe · tengo-tienes-tiene</b>. Preguntar con «tú» («¿Comes pastel?») y contestar con «yo» («No, yo no como pastel»). El vocabulario es el de las clases anteriores: <b>lo único nuevo es la terminación del verbo</b>.
+    <p><b>La historia:</b> Bubú cumple años y alguien se ha comido su pastel. El alumno es el detective. Cada habitación resuelta enciende una luz de la casa y destapa un trozo de la foto del culpable. En el desván se revela la foto y se acusa al culpable (es el gato 🐱; el mono es el sospechoso fácil y es inocente).</p>
+    <p><b>Di esto al empezar:</b> «Mira, es Bubú. Hoy es su cumpleaños… pero alguien se ha comido su pastel. ¡Y Bubú no puede comer, es un fantasma! ¿Quién es? ¿Tú qué crees? … Vamos a investigar.» Deja que acuse a alguien ya ahora: «¿El mono? ¿Por qué?». Apúntalo y al final lo comparáis.</p>
+    <p><b>El truco visual:</b> tres colores fijos toda la clase. <b style="background:#FFD43B">Amarillo = yo</b> · <b style="background:#3BC9DB">Azul = tú</b> · <b style="background:#FF6FB5">Rosa = él/ella</b>. Explica solo con gestos: yo 🙋 (te tocas el pecho), tú 👉 (le señalas), él 👆 (señalas a un lado). Pídele que haga el gesto también. <b>Nada de «primera persona» ni tablas.</b></p>
+    <p><b>Marcador contra el profe:</b> arriba. Lo usan tres habitaciones (máquina, tres en raya, detector, tarta bomba). Tú también juegas y a veces fallas <b>a propósito</b> para que él te corrija. Con Modo profe puedes sumar puntos a mano (+1).</p>
+    <p><b>Sonido:</b> comparte pantalla <b>con audio</b>. Si no llega, lee tú las frases (con voces distintas para cada sospechoso: da mucho juego).</p>
+  </div>
+</section>
+
+<!-- ═════════ MAPA ═════════ -->
+<section class="pant" id="mapa">
+  <div class="escena" id="escena-mapa"></div>
+  <div class="mapa-grid">
+    <div class="casa">
+      <div class="tejado"></div>
+      <div class="piso p1">
+        <div class="np lbl">DESVÁN</div>
+        <button class="hab final" data-ir="r8" data-n="8" style="--c:#FFD43B"><span class="num">8</span><span class="luz">💡</span><span class="e">📸</span>
+          <span><span class="lugar lbl">EL DESVÁN</span><h3>La acusación</h3><p>Revela la foto y acusa al culpable</p><span class="min">5 min</span></span></button>
+      </div>
+      <div class="piso p2">
+        <div class="np lbl">SEGUNDO PISO</div>
+        <button class="hab" data-ir="r7" data-n="7" style="--c:#FF8787"><span class="num">7</span><span class="luz">💡</span><span class="e">💣</span>
+          <span><span class="lugar lbl">EL PASILLO</span><h3>La tarta bomba</h3><p>Di una frase y pásala… ¡antes de que explote!</p><span class="min">4 min</span></span></button>
+        <button class="hab plan" data-ir="plan"><span class="e">📋</span><span><h3>Plan de clase</h3><p>Para el profe</p></span></button>
+      </div>
+      <div class="piso p3">
+        <div class="np lbl">PRIMER PISO</div>
+        <button class="hab" data-ir="r4" data-n="4" style="--c:#FF6FB5"><span class="num">4</span><span class="luz">💡</span><span class="e">🎰</span>
+          <span><span class="lugar lbl">EL CUARTO DE JUEGOS</span><h3>La máquina</h3><p>Tira y dilo antes del final</p><span class="min">5 min</span></span></button>
+        <button class="hab" data-ir="r5" data-n="5" style="--c:#B197FC"><span class="num">5</span><span class="luz">💡</span><span class="e">⭕</span>
+          <span><span class="lugar lbl">LA BIBLIOTECA</span><h3>Tres en raya</h3><p>Contra el profe</p><span class="min">7 min</span></span></button>
+        <button class="hab" data-ir="r6" data-n="6" style="--c:#63E6BE"><span class="num">6</span><span class="luz">💡</span><span class="e">🚨</span>
+          <span><span class="lugar lbl">EL DORMITORIO</span><h3>El detector</h3><p>¿Verdad o mentira?</p><span class="min">7 min</span></span></button>
+      </div>
+      <div class="piso p3">
+        <div class="np lbl">PLANTA BAJA</div>
+        <button class="hab" data-ir="r1" data-n="1" style="--c:#FFA94D"><span class="num">1</span><span class="luz">💡</span><span class="e">🔔</span>
+          <span><span class="lugar lbl">LA ESCALERA</span><h3>¿Quién habla?</h3><p>¿Yo, tú o él? ¡Rápido!</p><span class="min">5 min</span></span></button>
+        <button class="hab" data-ir="r2" data-n="2" style="--c:#3BC9DB"><span class="num">2</span><span class="luz">💡</span><span class="e">🧩</span>
+          <span><span class="lugar lbl">LA COCINA</span><h3>Frases rotas</h3><p>Atrapa las piezas en orden</p><span class="min">6 min</span></span></button>
+        <button class="hab" data-ir="r3" data-n="3" style="--c:#FFE066"><span class="num">3</span><span class="luz">💡</span><span class="e">🕵️</span>
+          <span><span class="lugar lbl">EL SALÓN</span><h3>El interrogatorio</h3><p>Pregunta a los sospechosos</p><span class="min">8 min</span></span></button>
+      </div>
+    </div>
+    <aside class="pizarra">
+      <h3>🗂️ La foto del culpable</h3>
+      <div id="foto-mapa"></div>
+      <div class="pista-txt" id="pista-txt"></div>
+    </aside>
+  </div>
+  <div class="nota"><b>El mapa:</b> orden recomendado 1 → 8 (planta baja, primer piso, pasillo, desván). Cada habitación resuelta enciende su luz 💡 y quita un trozo de la foto.
+    <p><b>Di esto:</b> «La casa está oscura. Cada habitación tiene una pista. ¿Empezamos por la escalera?»</p>
+    <p><b>Criterio de tiempo:</b> si a los 20 minutos no has terminado la 3 🕵️, salta la 4 🎰. Si a los 40 no has hecho la 6 🚨, salta la 7 💣. <b>Nunca</b> saltes la 3, la 6 ni la 8: son las de conversar.</p>
+  </div>
+</section>
+
+<!-- ═════════ SALA 1 ═════════ -->
+<section class="pant" id="r1" style="--sala:#FFA94D">
+  <div class="sala-cab"><div class="tit"><span class="exp lbl">PISTA 1 · LA ESCALERA</span><h2>🔔 ¿Quién habla?</h2></div><div class="puntos"></div>
+    <button class="volver solo-profe" data-saltar>⏭ Saltar</button><button class="volver" data-ir="mapa">🏠 Casa</button></div>
+  <div class="nota"><b>Objetivo:</b> Reconocer <b>de oído</b> quién hace la acción mirando solo la terminación: quier<b>o</b> / quier<b>es</b> / quier<b>e</b>. Muchas frases vienen <b>sin</b> «yo» ni «tú», como en la vida real.
+    <p><b>Di esto:</b> «Hay voces en la escalera. Escucha. ¿Habla de <i>yo</i>, de <i>tú</i> o de <i>él</i>? ¡Rápido, que se acaba el tiempo!» Haz tú los gestos 🙋 👉 👆 la primera vez.</p>
+    <p><b>La dificultad sube sola:</b> cada 3 aciertos seguidos el reloj se acorta. A partir de la frase 7 no se ve el texto: <b>solo oído 👂</b>.</p>
+    <p><b>Criterio:</b> si acaba con menos de 7 de 12, pulsa «Otra ronda» una vez antes de ir a la cocina (las frases cambian de orden). Si hace 10 o más, di: «¡Eres un detective de verdad!» y sigue.</p>
+    <div class="charla">💬 <b>Charla (tras la frase 6):</b> «¿Tienes hermanos? ¿Qué quiere tu hermano para cenar?» → «Mi hermano quiere…». Luego: «¿Y tú qué quieres?» → «Yo quiero…». Remarca con gesto el cambio quiere/quiero.</div>
+  </div>
+  <div class="juego"></div>
+</section>
+
+<!-- ═════════ SALA 2 ═════════ -->
+<section class="pant" id="r2" style="--sala:#3BC9DB">
+  <div class="sala-cab"><div class="tit"><span class="exp lbl">PISTA 2 · LA COCINA</span><h2>🧩 Frases rotas</h2></div><div class="puntos"></div>
+    <button class="volver solo-profe" data-saltar>⏭ Saltar</button><button class="volver" data-ir="mapa">🏠 Casa</button></div>
+  <div class="nota"><b>Objetivo:</b> Construir la frase con la forma correcta del verbo, incluyendo «no» («Yo no tengo un mono»). Entre las piezas hay <b>trampas</b>: el mismo verbo con otra terminación.
+    <p><b>Di esto:</b> «¡El fantasma rompió las frases! Mira los dibujos y atrapa las piezas en orden. Cuidado con las trampas.»</p>
+    <p><b>Reto:</b> cronómetro. Cada pieza equivocada suma 2 segundos. Desde la frase 4 hay dos trampas y las piezas se mueven más. Cuando termine, que <b>lea la frase en voz alta</b> antes de pulsar «Siguiente».</p>
+    <p><b>Criterio:</b> si una frase le lleva más de 30 s, di tú la frase entera y que la monte con tu voz. Si hace las 6 con menos de 2 errores, reta: «¿Bajas de 60 segundos? ¡Otra vez!».</p>
+    <div class="charla">💬 <b>Charla (tras la frase 3):</b> «¿Qué comida NO comes nunca?» → «Yo no como…». «¿Y tu papá? ¿Qué no come tu papá?» → «Mi papá no come…».</div>
+  </div>
+  <div class="juego"></div>
+</section>
+
+<!-- ═════════ SALA 3 ═════════ -->
+<section class="pant" id="r3" style="--sala:#FFE066">
+  <div class="sala-cab"><div class="tit"><span class="exp lbl">PISTA 3 · EL SALÓN</span><h2>🕵️ El interrogatorio</h2></div><div class="puntos"></div>
+    <button class="volver solo-profe" data-fin3>🏁 Terminar</button><button class="volver" data-ir="mapa">🏠 Casa</button></div>
+  <div class="nota"><b>Objetivo:</b> <b>Preguntar con «tú»</b> («¿Comes pastel?», «¿Tienes un pastel?») y oír la respuesta con «yo». Es la habitación central de la clase.
+    <p><b>Di esto:</b> «Cuatro sospechosos. Tú eres el detective. Elige uno y hazle una pregunta. ¡Pero la tienes que decir tú, en voz alta!»</p>
+    <p><b>Las preguntas solo tienen dibujos</b> (👉 😋 🎂). Él tiene que formar «¿Comes pastel?». «👀 Ver» enseña el texto: úsalo solo si en 5 segundos no sale.</p>
+    <p><b>Criterio de «Lo dijo ✓»:</b> cuenta si la forma es de «tú» (comes, tienes, quieres, bebes) aunque falle el resto. No cuenta «¿Come pastel?»: pulsa «Otra vez» y señálale con el dedo: «¿Tú…?».</p>
+    <p><b>El gato se pone nervioso</b> con cada pregunta (cambia de cara y suda). Haz tú de narrador: «Mmm… ¿Por qué suda el gato?». No reveles nada.</p>
+    <div class="charla">💬 <b>Charla (al hacer 8 preguntas):</b> ¡ahora <b>tú</b> eres sospechoso! Él te interroga («¿Comes pastel? ¿Tienes un gato?») y tú contestas con «yo», alargando: «No, yo no como pastel. Yo como pizza. ¿Y tú?». Luego cambiáis.</div>
+  </div>
+  <div class="juego"></div>
+</section>
+
+<!-- ═════════ SALA 4 ═════════ -->
+<section class="pant" id="r4" style="--sala:#FF6FB5">
+  <div class="sala-cab"><div class="tit"><span class="exp lbl">PISTA 4 · EL CUARTO DE JUEGOS</span><h2>🎰 La máquina</h2></div><div class="puntos"></div>
+    <button class="volver solo-profe" data-saltar>⏭ Saltar</button><button class="volver" data-ir="mapa">🏠 Casa</button></div>
+  <div class="nota"><b>Objetivo:</b> Producir rápido la frase entera con la forma correcta a partir de tres dibujos al azar. Las frases salen <b>absurdas a propósito</b> («Tú bebes una pizza»): la risa ayuda a fijarlas.
+    <p><b>Di esto:</b> «Una máquina de frases. Tiras, sale una frase… ¡y la dices antes de que se acabe el tiempo! Por turnos: tú, yo, tú, yo.»</p>
+    <p><b>Turnos:</b> alumno y profe se alternan; el acierto suma al marcador. En tu turno <b>falla una vez a propósito</b> («Tú quiero una pizza») y espera a que te corrija. Si lo pilla, dale el punto con +1.</p>
+    <p><b>Criterio:</b> «✓ Lo dijo» solo si la terminación del verbo es la correcta. Desde la tirada 5 se enciende a veces la luz 🚫 NO y hay menos tiempo.</p>
+    <div class="charla">💬 <b>Charla (tras 4 tiradas):</b> «¿Qué comes en tu cumpleaños? ¿Qué bebes?» Y dale la vuelta: que te pregunte él a ti.</div>
+  </div>
+  <div class="juego"></div>
+</section>
+
+<!-- ═════════ SALA 5 ═════════ -->
+<section class="pant" id="r5" style="--sala:#B197FC">
+  <div class="sala-cab"><div class="tit"><span class="exp lbl">PISTA 5 · LA BIBLIOTECA</span><h2>⭕ Tres en raya</h2></div><div class="puntos"></div>
+    <button class="volver" data-ir="mapa">🏠 Casa</button></div>
+  <div class="nota"><b>Objetivo:</b> Decir frases completas (con «no» en algunas casillas) bajo presión de competir.
+    <p><b>Di esto:</b> «Tres en raya. Para ganar una casilla, dices su frase. Si la dices mal… ¡no es tuya!»</p>
+    <p><b>Reglas:</b> el que tiene el turno toca una casilla y dice la frase. El profe juzga con «✓ Bien» o «🚨 ¡Error!». En <b>tu</b> turno, falla alguna vez a propósito: si él grita «¡Error!», pulsa 🚨 y se lleva un punto extra. Siempre sale la frase correcta en pantalla después.</p>
+    <p><b>Criterio:</b> dos partidas. Si pierde la primera, en la segunda empieza él y tú fallas una vez más. Si gana claramente las dos, di que la próxima vez jugáis sin dibujos de verbo.</p>
+  </div>
+  <div class="juego"></div>
+</section>
+
+<!-- ═════════ SALA 6 ═════════ -->
+<section class="pant" id="r6" style="--sala:#63E6BE">
+  <div class="sala-cab"><div class="tit"><span class="exp lbl">PISTA 6 · EL DORMITORIO</span><h2>🚨 El detector de mentiras</h2></div><div class="puntos"></div>
+    <button class="volver solo-profe" data-saltar>⏭ Saltar</button><button class="volver" data-ir="mapa">🏠 Casa</button></div>
+  <div class="nota"><b>Objetivo:</b> Conversación real sobre su vida en las dos direcciones: contestar con «yo» y reaccionar con «tú».
+    <p><b>Parte 1 (Bubú dice cosas de él):</b> «Tú tienes un perro.» Él contesta con frase entera, <b>verdad o mentira, como quiera</b>: «Sí, yo tengo un perro» / «No, yo no tengo un perro». Tú adivinas si miente. Luego él lo desvela. Si te engaña, punto para él.</p>
+    <p><b>Parte 2 (turno del profe):</b> tú dices una frase sobre ti con «yo» (inspírate en los dibujos o inventa). Él adivina y reacciona: «¡Mentira! Tú no tienes un mono.» Si acierta, punto para él.</p>
+    <p><b>Criterio:</b> la respuesta solo cuenta con verbo y «yo»/«tú» bien. Si dice solo «sí», no juegues el turno: «Todo: Sí, yo…». <b>Tras cada ronda, pregunta una cosa más</b> («¿Cómo se llama tu perro?»): aquí la charla vale más que el marcador.</p>
+  </div>
+  <div class="juego"></div>
+</section>
+
+<!-- ═════════ SALA 7 ═════════ -->
+<section class="pant" id="r7" style="--sala:#FF8787">
+  <div class="sala-cab"><div class="tit"><span class="exp lbl">PISTA 7 · EL PASILLO</span><h2>💣 La tarta bomba</h2></div><div class="puntos"></div>
+    <button class="volver" data-ir="mapa">🏠 Casa</button></div>
+  <div class="nota"><b>Objetivo:</b> Soltar frases nuevas con la forma pedida a toda velocidad. Es la actividad más movida: úsala para recuperar energía.
+    <p><b>Di esto:</b> «Una tarta bomba. Dices una frase como la tarjeta y la pasas. ¡Nadie sabe cuándo explota!»</p>
+    <p><b>Reglas:</b> el que tiene la tarta dice una frase con la persona y el verbo de la tarjeta (el objeto lo elige él) y pulsa «¡Dicho! Pasa». No se puede repetir una frase ya dicha. Si alguien se queda en blanco, no puede pasar. Explota entre 18 y 32 segundos; los últimos segundos tiembla.</p>
+    <p><b>Criterio:</b> 3 rondas. Tú también juegas en serio, pero dilo lento. Si él se bloquea dos veces con la misma tarjeta, dale un objeto («¡pizza!») y que haga él el resto.</p>
+  </div>
+  <div class="juego"></div>
+</section>
+
+<!-- ═════════ SALA 8 ═════════ -->
+<section class="pant" id="r8" style="--sala:#FFD43B">
+  <div class="sala-cab"><div class="tit"><span class="exp lbl">PISTA FINAL · EL DESVÁN</span><h2>📸 La acusación</h2></div><div class="puntos"></div>
+    <button class="volver" data-ir="mapa">🏠 Casa</button></div>
+  <div class="nota"><b>Objetivo:</b> Acusar con «tú» (tres frases) y cerrar la historia con humor.
+    <p><b>Di esto:</b> «Tenemos la foto. ¿Estás listo? … ¿Quién es? ¿El mono, como tú decías?» (recuerda su sospecha del principio).</p>
+    <p><b>La acusación:</b> tres frases desde dibujos: «¡Tú comes pastel!», «¡Tú tienes el pastel!», «¡Tú quieres pastel!». El gato niega, suda y confiesa. Luego llega el giro: el gato tiene un <b>pastel fantasma</b> para Bubú y Bubú por fin come.</p>
+    <p><b>Criterio:</b> aquí no ayudes con la frase: pulsa 🔊 solo si en 8 segundos no sale. Anota qué persona le cuesta más (yo / tú / él): es el calentamiento de la próxima clase.</p>
+    <div class="charla">💬 <b>Charla de cierre (1 min, antes del certificado):</b> «¿Y tú? ¿Qué quieres para tu cumpleaños? ¿Qué comes? ¿Quién viene?» Que pregunte él también: «¿Y tú qué quieres?».</div>
+  </div>
+  <div class="juego"></div>
+</section>
+
+<!-- ═════════ PLAN ═════════ -->
+<section class="pant" id="plan" style="--sala:#FFF3BF">
+  <div class="sala-cab"><div class="tit"><span class="exp lbl">PARA EL PROFE</span><h2>📋 Plan de clase · 50 min</h2></div><button class="volver" data-ir="mapa">🏠 Casa</button></div>
+  <p style="font-weight:800;font-size:18px;margin:12px 0"><b>Objetivo:</b> yo / tú / él-ella con quiero, como, bebo, tengo. Preguntar con «tú», contestar con «yo», reaccionar con «tú». Vocabulario: todo repaso (gato, perro, mono, niña, niño · manzana, plátano, pizza, helado, zumo, pastel).</p>
+  <table class="plan-tabla">
+    <tr><th>Min.</th><th>Habitación</th><th>Qué pasa</th><th>Reto</th><th>Habla el alumno</th></tr>
+    <tr><td>0-3</td><td>Portada</td><td>El caso: alguien se comió el pastel. Tres colores y tres gestos</td><td>—</td><td>«¡Es el mono!»</td></tr>
+    <tr><td>3-8</td><td>1 🔔 ¿Quién habla?</td><td>12 frases de oído: yo, tú o él</td><td>Reloj que se acorta · solo oído</td><td>Charla: «Mi hermano quiere…»</td></tr>
+    <tr><td>8-14</td><td>2 🧩 Frases rotas</td><td>6 frases con trampas y «no»</td><td>Cronómetro · piezas que se mueven</td><td>Lee cada frase · «Yo no como…»</td></tr>
+    <tr><td>14-22</td><td>3 🕵️ Interrogatorio</td><td>8 preguntas con «tú» a 4 sospechosos · el profe es sospechoso</td><td>Formar la pregunta sin texto</td><td>«¿Comes pastel?»</td></tr>
+    <tr><td>22-27</td><td>4 🎰 La máquina</td><td>8 tiradas por turnos, frases absurdas</td><td>Reloj · luz del NO · marcador</td><td>«Tú no bebes una pizza»</td></tr>
+    <tr><td>27-34</td><td>5 ⭕ Tres en raya</td><td>2 partidas contra el profe</td><td>Competir · pillar los errores del profe</td><td>9 frases por partida</td></tr>
+    <tr><td>34-41</td><td>6 🚨 Detector</td><td>Verdad o mentira sobre su vida, en las dos direcciones</td><td>Engañar al profe</td><td>«No, yo no tengo…» · «¡Mentira! Tú…»</td></tr>
+    <tr><td>41-45</td><td>7 💣 Tarta bomba</td><td>3 rondas de patata caliente</td><td>Velocidad · no repetir</td><td>Frases libres</td></tr>
+    <tr><td>45-50</td><td>8 📸 Acusación</td><td>Revelado, 3 acusaciones, pastel fantasma, certificado</td><td>Sin ayuda</td><td>«¡Tú comes pastel!»</td></tr>
+  </table>
+  <div class="nota" style="display:block"><b>Si vas corto de tiempo:</b> salta la 4 🎰 o la 7 💣 (nunca las dos: la clase necesita un momento movido). <b>Si sobra tiempo:</b> repite la 6 🚨 con temas nuevos que él invente.
+    <p><b>Diferencias con la versión pequeña:</b> la versión de 5-7 años trabajaba solo «yo». Aquí se contrastan <b>yo / tú / él</b>, hay frases sin pronombre, trampas en las piezas, relojes que se aceleran, marcador contra el profe y más conversación en las dos direcciones.</p>
+    <p><b>Próxima clase (gancho):</b> el gato confiesa, pero dice «¡Nosotros comemos pastel! El perro y yo…». Siguiente paso: <b>nosotros / ellos</b> (comemos, comen) con el mismo vocabulario.</p>
+    <p><b>Mecánicas usadas aquí</b> (no repetir en la siguiente): reloj con rachas, piezas flotantes, interrogatorio, tragaperras, tres en raya, detector de mentiras, patata caliente, revelado de foto.</p>
+  </div>
+</section>
+
+<!-- ═════════ CERTIFICADO ═════════ -->
+<section class="pant" id="cert">
+  <div class="cert" id="cert-caja"></div>
+  <div class="fila no-print"><button class="grande" id="btn-imprimir">🖨️ Imprimir</button><button class="grande blanco" data-ir="mapa">🏠 Casa</button></div>
+</section>
+
+</main>
+
+<!-- overlay: momento charla -->
+<div class="capa" id="charla" role="dialog" aria-modal="true" aria-labelledby="ch-tit">
+  <div class="caja">
+    <h2 id="ch-tit">💬 ¡Momento charla!</h2>
+    <div class="escena" id="ch-escena" style="margin-top:12px"></div>
+    <div class="ch-q"><span class="ch-es"></span> <button class="oir ch-oir" aria-label="Escuchar">🔊</button><span class="en ch-en"></span></div>
+    <div class="ch-cuerpo"></div>
+    <div class="ch-profe"></div>
+    <button class="grande verde ch-seguir">Seguir ▶</button>
+  </div>
+</div>
+
+<!-- overlay: sala terminada -->
+<div class="capa" id="fin" role="dialog" aria-modal="true" aria-labelledby="fin-tit">
+  <div class="caja">
+    <div id="fin-bubu"></div>
+    <h2 id="fin-tit">¡Pista conseguida!</h2>
+    <div style="font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:clamp(30px,5vw,50px)">⭐ +1 · 💡 ¡Luz encendida!</div>
+    <div class="bocadillo" id="fin-txt" style="margin:12px auto"></div>
+    <div><button class="grande verde" id="fin-seguir">🏠 A la casa</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const azar = a => a[Math.floor(Math.random() * a.length)];
+const baraja = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const may = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+/* ════════ LENGUA ════════ */
+const PC = { yo: '#FFD43B', tu: '#3BC9DB', el: '#FF6FB5' };
+const QUE_C = '#B197FC', NO_C = '#FF6B6B';
+const PERS = {
+  yo:    { suj: 'Yo', e: '🙋', en: 'I' },
+  tu:    { suj: 'Tú', e: '👉', en: 'you' },
+  gato:  { suj: 'El gato',  e: '🐱', en: 'the cat',    voz: 1.7 },
+  perro: { suj: 'El perro', e: '🐶', en: 'the dog',    voz: 0.6 },
+  mono:  { suj: 'El mono',  e: '🐵', en: 'the monkey', voz: 1.9 },
+  nina:  { suj: 'La niña',  e: '👧', en: 'the girl',   voz: 1.5 },
+  nino:  { suj: 'El niño',  e: '👦', en: 'the boy',    voz: 1.15 }
+};
+const per = p => (p === 'yo' || p === 'tu') ? p : 'el';
+const V = {
+  quiere: { yo: 'quiero', tu: 'quieres', el: 'quiere', e: '❤️', en: 'want' },
+  come:   { yo: 'como',   tu: 'comes',   el: 'come',   e: '😋', en: 'eat' },
+  bebe:   { yo: 'bebo',   tu: 'bebes',   el: 'bebe',   e: '🥤', en: 'drink' },
+  tiene:  { yo: 'tengo',  tu: 'tienes',  el: 'tiene',  e: '🎁', en: 'have' }
+};
+const OBJ = {
+  manzana: { t: 'una manzana', e: '🍎' }, platano: { t: 'un plátano', e: '🍌' }, pizza: { t: 'una pizza', e: '🍕' },
+  helado: { t: 'un helado', e: '🍦' }, zumo: { t: 'un zumo', e: '🧃' }, pastel: { t: 'un pastel', e: '🎂' },
+  gato: { t: 'un gato', e: '🐱' }, perro: { t: 'un perro', e: '🐶' }, mono: { t: 'un mono', e: '🐵' }
+};
+const COMIDAS = ['manzana', 'platano', 'pizza', 'helado', 'zumo', 'pastel'];
+const ANIMALES = ['gato', 'perro', 'mono'];
+
+/* s = { p, v, o, no, sin (sin sujeto), preg } */
+function partes(s) {
+  const q = per(s.p), c = PC[q], r = [];
+  if (!s.sin) r.push([PERS[s.p].suj, c]);
+  if (s.no) r.push([r.length ? 'no' : 'No', NO_C]);
+  r.push([r.length ? V[s.v][q] : may(V[s.v][q]), c]);
+  r.push([OBJ[s.o].t, QUE_C]);
+  return r;
+}
+const texto = s => { const t = partes(s).map(p => p[0]).join(' '); return s.preg ? '¿' + t + '?' : t + '.'; };
+const pzHTML = p => '<span class="pz" style="--c:' + p[1] + '">' + esc(p[0]) + '</span>';
+const fraseHTML = s => (s.preg ? '<span>¿</span>' : '') + partes(s).map(pzHTML).join(' ') + '<span>' + (s.preg ? '?' : '.') + '</span>';
+function promptHTML(s, mini) {
+  const q = per(s.p);
+  return '<div class="prompt' + (mini ? ' mini' : '') + '">' +
+    '<span class="ic p" style="--c:' + PC[q] + '">' + PERS[s.p].e + '</span>' +
+    (s.no ? '<span class="ic" style="--c:' + NO_C + '">🚫</span>' : '') +
+    '<span class="ic">' + V[s.v].e + '</span><span class="ic">' + OBJ[s.o].e + '</span></div>';
+}
+function sAzar(pool, conNo) {
+  const p = azar(pool || ['yo', 'yo', 'tu', 'tu', 'gato', 'perro', 'mono', 'nina', 'nino']);
+  const v = azar(Object.keys(V));
+  let o;
+  if (v === 'bebe') o = Math.random() < .55 ? 'zumo' : azar(COMIDAS);
+  else if (v === 'come') o = azar(COMIDAS.filter(x => x !== 'zumo'));
+  else o = azar(COMIDAS.concat(ANIMALES).filter(x => x !== p));
+  return { p, v, o, no: !!conNo && Math.random() < .4 };
+}
+
+/* ════════ ESTADO ════════ */
+const S = { nombre: '', estrellas: 0, hechas: {}, sonido: true, tu: 0, profe: 0 };
+let TURNO = 0, SALTA = null;
+const SALAS = {};
+
+/* ════════ VOZ ════════ */
+let VOZ = null;
+function cargaVoces() {
+  if (!window.speechSynthesis) return;
+  const vs = speechSynthesis.getVoices();
+  VOZ = vs.find(v => /^es[-_]ES/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null;
+}
+if (window.speechSynthesis) { cargaVoces(); speechSynthesis.onvoiceschanged = cargaVoces; }
+const limpia = t => String(t).replace(/<[^>]+>/g, ' ').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{2B00}-\u{2BFF}]/gu, '').replace(/…/g, ', ').replace(/\s+/g, ' ').trim();
+function habla(t, pitch, cola) {
+  if (!window.speechSynthesis || !S.sonido) return;
+  try {
+    if (!cola) speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(limpia(t));
+    u.lang = 'es-ES'; if (VOZ) u.voice = VOZ;
+    u.pitch = Math.max(0, Math.min(2, pitch || 1.3)); u.rate = 0.92;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+const callar = () => { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} };
+
+/* ════════ BUBÚ ════════ */
+const NOTO = 'https://fonts.gstatic.com/s/e/notoemoji/latest/';
+window.__bubuFallo = function (img) {
+  if (!img.dataset.paso) { img.dataset.paso = '1'; img.src = NOTO + '1f47b/512.gif'; return; }
+  const s = document.createElement('span'); s.className = 'alt'; s.textContent = '👻'; img.replaceWith(s);
+};
+const bubuHTML = cls => '<span class="bubu ' + (cls || '') + '" aria-hidden="true"><span class="gorro"></span><span class="lupa">🔍</span>' +
+  '<img alt="" src="' + NOTO + '1f47b/512.webp" onerror="__bubuFallo(this)"></span>';
+const escenaHTML = () => '<div class="escena">' + bubuHTML() + '<div class="bocadillo" aria-live="polite"><span class="es"></span><span class="en"></span></div></div>';
+function di(root, es, en, pitch) {
+  const b = root.querySelector('.bocadillo'); if (!b) return;
+  b.querySelector('.es').innerHTML = es;
+  b.querySelector('.en').textContent = en || '';
+  b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+  habla(es, pitch || 1.3);
+}
+
+/* ════════ EFECTOS ════════ */
+const ELOGIOS = ['¡Genial!', '¡Bravo!', '¡Crack!', '¡Olé!', '¡Toma ya!', '¡Exacto!', '¡Brutal!'];
+const PAL = ['#FF6B6B', '#FFA94D', '#FFD43B', '#69DB7C', '#38D9A9', '#4DABF7', '#B197FC', '#FF8FB1'];
+function elogio(txt) {
+  const d = document.createElement('div'); d.className = 'elogio';
+  d.innerHTML = Array.from(txt || azar(ELOGIOS)).map((l, i) => '<span style="color:' + PAL[i % PAL.length] + '">' + (l === ' ' ? '&nbsp;' : esc(l)) + '</span>').join('');
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1600);
+}
+function confeti(n, em) {
+  if (REDUCE) return;
+  em = em || ['🎉', '✨', '⭐', '🎈', '💡', '🎊'];
+  for (let i = 0; i < (n || 22); i++) {
+    const s = document.createElement('span'); s.className = 'confeti'; s.textContent = azar(em);
+    s.style.left = (Math.random() * 100) + 'vw'; s.style.top = '-60px';
+    document.body.appendChild(s);
+    const a = s.animate([{ transform: 'translateY(0) rotate(0)' }, { transform: 'translateY(' + (window.innerHeight + 120) + 'px) rotate(' + (Math.random() * 720 - 360) + 'deg)' }],
+      { duration: 1800 + Math.random() * 1400, easing: 'cubic-bezier(.3,.6,.6,1)', delay: Math.random() * 400 });
+    a.onfinish = () => s.remove();
+  }
+}
+function aviso(txt) { const d = document.createElement('div'); d.className = 'rapido'; d.textContent = txt; document.body.appendChild(d); setTimeout(() => d.remove(), 1500); }
+function puntos(root, n, i) {
+  const p = root.closest('.pant').querySelector('.puntos'); if (!p) return;
+  let h = ''; for (let k = 0; k < n; k++) h += '<i class="' + (k < i ? 'ya' : (k === i ? 'ahora' : '')) + '"></i>';
+  p.innerHTML = h;
+}
+function punto(quien, n) {
+  S[quien] += (n || 1);
+  const b = $('#m-' + quien); b.textContent = S[quien];
+  b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+}
+/* reloj: devuelve una función para pararlo */
+function reloj(ms, barra, onEnd) {
+  const t0 = performance.now(); let vivo = true;
+  const i = barra ? barra.querySelector('i') : null;
+  const id = setInterval(() => {
+    const f = (performance.now() - t0) / ms;
+    if (i) i.style.transform = 'scaleX(' + Math.max(0, 1 - f) + ')';
+    if (f >= 1) { clearInterval(id); vivo = false; onEnd && onEnd(); }
+  }, 40);
+  return () => { if (vivo) { clearInterval(id); vivo = false; } };
+}
+
+/* botones que pulsa el profe */
+function juez(cont, o) {
+  cont.innerHTML = (o.arriba || '') +
+    '<div class="fila"><button class="grande verde j-ok">' + (o.ok || 'Lo dijo ✓') + '</button><button class="grande blanco j-no">' + (o.no || 'Otra vez 🔁') + '</button></div>';
+  cont.querySelector('.j-ok').onclick = () => { if (o.onOk) o.onOk(); };
+  cont.querySelector('.j-no').onclick = () => { if (o.onNo) o.onNo(); };
+}
+
+/* momento charla */
+function charla(o) {
+  return new Promise(res => {
+    const c = $('#charla');
+    $('#ch-escena').innerHTML = bubuHTML();
+    c.querySelector('.ch-es').textContent = o.es;
+    c.querySelector('.ch-en').textContent = o.en || '';
+    c.querySelector('.ch-cuerpo').innerHTML = o.html || '';
+    c.querySelector('.ch-profe').innerHTML = '👩‍🏫 ' + (o.profe || 'Habla 1-2 minutos. Contesta tú también. Luego pulsa «Seguir».');
+    c.classList.add('on');
+    habla(o.es, 1.3);
+    c.querySelector('.ch-oir').onclick = () => habla(o.es, 1.3);
+    c.querySelector('.ch-seguir').onclick = () => { c.classList.remove('on'); callar(); res(); };
+    setTimeout(() => c.querySelector('.ch-seguir').focus(), 50);
+  });
+}
+
+/* foto del culpable: n trozos destapados de 8 */
+const ORDEN_TAPAS = [7, 0, 3, 4, 6, 2, 5, 1];
+function fotoHTML(n, blur) {
+  const fuera = ORDEN_TAPAS.slice(0, n);
+  let t = ''; for (let k = 0; k < 8; k++) t += '<i class="' + (fuera.includes(k) ? 'fuera' : '') + '">?</i>';
+  return '<div class="foto"><span class="chin">📌</span><div class="foto-in">' +
+    '<div class="foto-esc" style="' + (blur != null ? 'filter:blur(' + blur + 'px)' : '') + '">' +
+      '<span class="gl">🎈</span><span class="g">🐱</span>' +
+      '<span class="c" style="left:26%;top:52%"></span><span class="c" style="left:40%;top:60%;width:11%"></span><span class="c" style="left:48%;top:48%;width:8%"></span>' +
+      '<span class="p">🍰</span></div>' +
+    '<div class="tapas">' + t + '</div></div><div class="pie">EL CULPABLE · 20:14 h</div></div>';
+}
+
+/* sala terminada */
+const FIN_FRASES = [
+  ['¡Una pista más! Estamos cerca… 🔍', 'One more clue! We are close…'],
+  ['¡Qué detective! Yo tengo miedo… ¡y soy un fantasma! 😅', 'What a detective! I\'m scared… and I\'m a ghost!'],
+  ['¡Bien! La foto se ve mejor… ¿Ves algo? 👀', 'Good! The photo looks better… Can you see something?']
+];
+function terminaSala(n, luego) {
+  if (!S.hechas[n]) { S.hechas[n] = true; S.estrellas++; }
+  $('#n-estr').textContent = S.estrellas;
+  confeti(26);
+  const f = azar(FIN_FRASES);
+  $('#fin-bubu').innerHTML = bubuHTML();
+  $('#fin-txt').innerHTML = esc(f[0]) + '<span class="en">' + esc(f[1]) + '</span>';
+  $('#fin').classList.add('on');
+  habla(f[0], 1.35);
+  const b = $('#fin-seguir');
+  b.textContent = luego === 'cert' ? '📜 Mi certificado' : '🏠 A la casa';
+  b.onclick = () => { $('#fin').classList.remove('on'); ir(luego || 'mapa'); };
+  setTimeout(() => b.focus(), 50);
+}
+
+/* ════════ NAVEGACIÓN ════════ */
+async function ir(id) {
+  callar(); SALTA = null;
+  const I = $('#iris');
+  const anim = !REDUCE && id !== 'portada';
+  TURNO++;
+  if (anim) { I.classList.add('cerrar'); await sleep(430); }
+  $$('.pant').forEach(s => s.classList.toggle('on', s.id === id));
+  window.scrollTo(0, 0);
+  if (SALAS[id]) SALAS[id]();
+  if (id === 'mapa') entraMapa();
+  if (id === 'cert') pintaCert();
+  if (anim) { await sleep(80); I.classList.remove('cerrar'); }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ir]'); if (b) { ir(b.dataset.ir); return; }
+  if (e.target.closest('[data-saltar]')) { SALTA && SALTA(); return; }
+  const m = e.target.closest('[data-mas]'); if (m) { punto(m.dataset.mas); return; }
+});
+
+/* ════════ PORTADA ════════ */
+$('#bubu-portada').innerHTML = bubuHTML('xl');
+$('#btn-probar').onclick = () => {
+  if (!window.speechSynthesis) { $('#aviso-voz').textContent = '⚠️ Este navegador no tiene voz. Lee tú las frases.'; return; }
+  habla('¡Hola, detective! Yo soy Bubú.', 1.3);
+  $('#aviso-voz').textContent = VOZ ? '✅ Voz: ' + VOZ.name : '✅ Sonido activado';
+};
+$('#btn-entrar').onclick = () => { S.nombre = ($('#in-nombre').value || '').trim() || 'detective'; ir('mapa'); };
+$('#in-nombre').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btn-entrar').click(); });
+$('#btn-profe').onclick = function () { const on = document.body.classList.toggle('profe'); this.setAttribute('aria-pressed', on); };
+$('#btn-ayuda').onclick = function () { const on = document.body.classList.toggle('ayuda'); this.setAttribute('aria-pressed', on); };
+$('#btn-sonido').onclick = function () { S.sonido = !S.sonido; this.setAttribute('aria-pressed', S.sonido); this.textContent = S.sonido ? '🔊 Voz' : '🔇 Voz'; if (!S.sonido) callar(); };
+
+/* ════════ MAPA ════════ */
+function entraMapa() {
+  const root = $('#escena-mapa');
+  root.innerHTML = bubuHTML() + '<div class="bocadillo"><span class="es"></span><span class="en"></span></div>';
+  const n = S.estrellas, nom = esc(S.nombre || 'detective');
+  let es, en;
+  if (n === 0) { es = 'Hola, ' + nom + '. La casa está oscura… ¡Cada habitación tiene una pista! 🔦'; en = 'The house is dark… Each room has a clue!'; }
+  else if (n >= 8) { es = '¡Caso resuelto! ¡Eres el mejor detective, ' + nom + '! 🏆'; en = 'Case closed! You are the best detective!'; }
+  else if (n >= 6 && !S.hechas[8]) { es = '¡La foto casi se ve! ¿Vamos al desván? 📸'; en = 'You can almost see the photo! Shall we go to the attic?'; }
+  else { es = azar(['¿Qué habitación ahora? 🤔', '¡Más pistas! ¡Yo quiero saber quién es! 😤', 'Mmm… ¿El mono? ¿El perro? ¡Sigue investigando!']); en = 'Which room now? More clues!'; }
+  di(root.parentNode, es, en);
+  $$('.hab[data-n]').forEach(h => h.classList.toggle('hecha', !!S.hechas[h.dataset.n]));
+  $('#foto-mapa').innerHTML = fotoHTML(n, Math.max(4, 16 - n * 1.6));
+  $('#pista-txt').textContent = n === 0 ? '¡Consigue pistas para ver la foto!' : n + ' de 8 trozos destapados';
+}
+
+/* ════════ SALA 1 · ¿QUIÉN HABLA? ════════ */
+const R1 = [
+  { p: 'yo', v: 'quiere', o: 'pizza', sin: 1 }, { p: 'yo', v: 'tiene', o: 'gato' }, { p: 'yo', v: 'come', o: 'pastel', sin: 1 }, { p: 'yo', v: 'bebe', o: 'zumo', sin: 1 },
+  { p: 'tu', v: 'quiere', o: 'helado', sin: 1, preg: 1 }, { p: 'tu', v: 'tiene', o: 'perro' }, { p: 'tu', v: 'come', o: 'manzana', sin: 1, preg: 1 }, { p: 'tu', v: 'bebe', o: 'zumo', sin: 1 },
+  { p: 'nina', v: 'quiere', o: 'platano' }, { p: 'mono', v: 'come', o: 'pizza' }, { p: 'perro', v: 'tiene', o: 'pastel', sin: 1 }, { p: 'gato', v: 'bebe', o: 'zumo' }
+];
+const VOCES = [0.8, 1.0, 1.2, 1.5, 1.8];
+SALAS.r1 = function () {
+  const t = TURNO, root = $('#r1 .juego');
+  const items = baraja(R1), N = items.length;
+  let i = 0, ok = 0, racha = 0, max = 0, lim = 7000, parar = null, charlado = false;
+  root.innerHTML = escenaHTML() +
+    '<div class="orden">¿Yo, tú o él? <span class="en">Me, you or him/her?</span></div>' +
+    '<div class="marcas"><span class="lbl">ACIERTOS <b class="m-ok">0</b>/' + N + '</span><span class="lbl">RACHA 🔥 <b class="m-racha">0</b></span><span class="lbl">RELOJ ⏱ <b class="m-lim">7.0</b> s</span></div>' +
+    '<div class="barra"><i></i></div>' +
+    '<div class="voz-caja"><div class="voz-txt">🔔 …</div><button class="oir b-oir" aria-label="Escuchar otra vez">🔊</button></div>' +
+    '<div class="tres">' +
+      '<button class="per" data-p="yo" style="--c:' + PC.yo + '" disabled><span class="e">🙋</span><span class="t">YO</span></button>' +
+      '<button class="per" data-p="tu" style="--c:' + PC.tu + '" disabled><span class="e">👉</span><span class="t">TÚ</span></button>' +
+      '<button class="per" data-p="el" style="--c:' + PC.el + '" disabled><span class="e">👆</span><span class="t">ÉL / ELLA</span></button></div>' +
+    '<div class="fila arranque"><button class="grande b-start">▶ ¡Empezar!</button></div><div class="panel res"></div>';
+  const txt = root.querySelector('.voz-txt'), btns = root.querySelectorAll('.per'), barra = root.querySelector('.barra'), res = root.querySelector('.res');
+  let actual = null, pitch = 1;
+  root.querySelector('.b-oir').onclick = () => actual && habla(texto(actual), pitch);
+  di(root, '¡Chsss! Hay voces en la escalera… ¿Quién habla? 👂', 'Shhh! There are voices on the stairs… Who is talking?');
+  puntos(root, N, 0);
+  root.querySelector('.b-start').onclick = () => { root.querySelector('.arranque').remove(); ronda(); };
+  SALTA = () => { if (parar) parar(); i++; ronda(); };
+  btns.forEach(b => b.onclick = () => responde(b.dataset.p));
+  async function ronda() {
+    if (t !== TURNO) return;
+    if (i >= N) return fin();
+    if (i === 6 && !charlado) {
+      charlado = true;
+      await charla({ es: '¿Tienes hermanos? ¿Qué quiere tu hermano para cenar?', en: 'Do you have brothers or sisters? What does your brother want for dinner?', html: '👦 👧 ❓ 🍕 🍦',
+        profe: 'Espera «Mi hermano quiere…». Luego: «¿Y tú?» → «Yo quiero…». Ahora empieza el modo <b>solo oído 👂</b>.' });
+      if (t !== TURNO) return;
+    }
+    puntos(root, N, i);
+    actual = items[i]; pitch = azar(VOCES);
+    const oido = i >= 6;
+    txt.innerHTML = oido ? '<span class="oido">👂</span> ¿…?' : '«' + esc(texto(actual)) + '»';
+    btns.forEach(b => { b.disabled = false; b.classList.remove('bien', 'mal'); });
+    habla(texto(actual), pitch);
+    parar = reloj(lim, barra, () => { if (t === TURNO) responde(null); });
+  }
+  function responde(p) {
+    if (parar) { parar(); parar = null; }
+    btns.forEach(b => b.disabled = true);
+    const bueno = per(actual.p);
+    txt.innerHTML = '<div class="frase-grande" style="margin:0">' + fraseHTML(actual) + '</div>';
+    root.querySelector('.per[data-p="' + bueno + '"]').classList.add('bien');
+    if (p === bueno) {
+      ok++; racha++; max = Math.max(max, racha);
+      elogio();
+      if (racha % 3 === 0 && lim > 3500) { lim = Math.max(3500, lim - 1000); aviso('⚡ ¡Más rápido!'); }
+    } else {
+      racha = 0;
+      if (p) root.querySelector('.per[data-p="' + p + '"]').classList.add('mal');
+      else aviso('⏰ ¡Tiempo!');
+      di(root, azar(['¡Uy! ¡Mira el final del verbo! 👀', '¡Casi, detective!', '¡Ay! ¡Escucha bien el final!']), 'Look at the end of the verb!');
+    }
+    root.querySelector('.m-ok').textContent = ok;
+    root.querySelector('.m-racha').textContent = racha;
+    root.querySelector('.m-lim').textContent = (lim / 1000).toFixed(1);
+    setTimeout(() => { if (t === TURNO) { i++; ronda(); } }, p === bueno ? 1500 : 2300);
+  }
+  function fin() {
+    puntos(root, N, N);
+    txt.innerHTML = '🔔';
+    di(root, ok >= 9 ? '¡Increíble! ¡Tienes oídos de detective! 🦻' : '¡Bien! Las voces ya no me dan miedo. 😅', 'Great! You have detective ears!');
+    res.innerHTML = '<div class="frase-grande">✅ ' + ok + ' / ' + N + ' · 🔥 ' + max + '</div>' +
+      '<div class="fila"><button class="grande blanco b-otra">🔁 Otra ronda</button><button class="grande verde b-fin">⭐ Pista conseguida</button></div>';
+    res.querySelector('.b-otra').onclick = () => { TURNO++; SALAS.r1(); };
+    res.querySelector('.b-fin').onclick = () => terminaSala(1);
+  }
+};
+
+/* ════════ SALA 2 · FRASES ROTAS ════════ */
+const R2 = [
+  { p: 'yo', v: 'quiere', o: 'pizza' }, { p: 'tu', v: 'come', o: 'manzana' }, { p: 'gato', v: 'bebe', o: 'zumo' },
+  { p: 'yo', v: 'tiene', o: 'mono', no: 1 }, { p: 'nina', v: 'quiere', o: 'helado' }, { p: 'tu', v: 'bebe', o: 'zumo', no: 1 }
+];
+const HUECOS = [[16, 22], [50, 18], [84, 24], [18, 74], [50, 80], [82, 72]];
+SALAS.r2 = function () {
+  const t = TURNO, root = $('#r2 .juego'), N = R2.length;
+  let i = 0, total = 0, errores = 0, charlado = false, crono = null;
+  root.innerHTML = escenaHTML() +
+    '<div class="orden">Ordena la frase <span class="en">Put the sentence in order</span></div>' +
+    '<div class="marcas"><span class="lbl">⏱ <b class="crono">0.0</b> s</span><span class="lbl">TOTAL <b class="tot">0.0</b> s</span><span class="lbl">ERRORES <b class="err">0</b></span></div>' +
+    '<div class="prompt-caja"></div><div class="linea"></div><div class="zona"></div><div class="panel res"></div>';
+  const linea = root.querySelector('.linea'), zona = root.querySelector('.zona'), res = root.querySelector('.res'), pc = root.querySelector('.prompt-caja');
+  di(root, '¡Uuuh! ¡Rompí las frases! 🙈 Atrapa las piezas en orden… ¡cuidado con las trampas!', 'Oops! I broke the sentences! Catch the pieces in order… watch out for traps!');
+  SALTA = () => { if (crono) clearInterval(crono); i++; ronda(); };
+  setTimeout(ronda, 1800);
+  async function ronda() {
+    if (t !== TURNO) return;
+    if (i >= N) return fin();
+    if (i === 3 && !charlado) {
+      charlado = true;
+      await charla({ es: '¿Qué comida NO comes nunca?', en: 'What food do you NEVER eat?', html: '🚫 🍕 🍌 🍎 🍦 ❓',
+        profe: 'Espera «Yo no como…». Luego: «¿Y tu papá? ¿Qué no come tu papá?» → «Mi papá no come…». Cuenta tú lo que no comes tú (algo raro: da risa).' });
+      if (t !== TURNO) return;
+    }
+    puntos(root, N, i);
+    res.innerHTML = '';
+    const s = R2[i], ps = partes(s), q = per(s.p);
+    pc.innerHTML = promptHTML(s);
+    const buenas = ps.map((p, k) => ({ id: 'b' + k, t: p[0] }));
+    const otras = ['yo', 'tu', 'el'].filter(x => x !== q).map(x => V[s.v][x]);
+    const trampas = baraja(otras).slice(0, i >= 3 ? 2 : 1).map((f, k) => ({ id: 'm' + k, t: f }));
+    let idx = 0, pen = 0;
+    linea.innerHTML = buenas.map(() => '<span class="hueco"></span>').join('');
+    const pos = baraja(HUECOS);
+    const amp = i >= 3 ? 34 : 14;
+    zona.innerHTML = '';
+    baraja(buenas.concat(trampas)).forEach((pz, k) => {
+      const b = document.createElement('button'); b.className = 'pieza' + (REDUCE ? '' : ' deriva');
+      b.textContent = pz.t; b.dataset.id = pz.id;
+      b.style.left = pos[k][0] + '%'; b.style.top = pos[k][1] + '%';
+      b.style.setProperty('--dx', (Math.random() * amp * 2 - amp).toFixed(0) + 'px');
+      b.style.setProperty('--dy', (Math.random() * amp - amp / 2).toFixed(0) + 'px');
+      b.style.setProperty('--d', (1.6 + Math.random() * 1.8).toFixed(2) + 's');
+      b.onclick = () => {
+        if (b.classList.contains('fuera')) return;
+        const quiere = buenas[idx];
+        if (pz.t === quiere.t) {
+          b.classList.add('fuera');
+          const h = linea.children[idx];
+          const sp = document.createElement('span'); sp.className = 'pz';
+          sp.style.setProperty('--c', ps[idx][1]); sp.textContent = ps[idx][0];
+          h.replaceWith(sp);
+          idx++;
+          if (idx === buenas.length) listo();
+        } else {
+          pen += 2000; errores++;
+          root.querySelector('.err').textContent = errores;
+          b.classList.remove('mal'); void b.offsetWidth; b.classList.add('mal');
+          const r = b.getBoundingClientRect(), p = document.createElement('div');
+          p.className = 'pena'; p.textContent = '+2 s'; p.style.left = (r.left + r.width / 2 - 30) + 'px'; p.style.top = (r.top - 10) + 'px';
+          document.body.appendChild(p); setTimeout(() => p.remove(), 1000);
+        }
+      };
+      zona.appendChild(b);
+    });
+    const t0 = performance.now();
+    const cr = root.querySelector('.crono');
+    crono = setInterval(() => { cr.textContent = ((performance.now() - t0 + pen) / 1000).toFixed(1); }, 100);
+    function listo() {
+      clearInterval(crono); crono = null;
+      const seg = (performance.now() - t0 + pen) / 1000;
+      total += seg;
+      cr.textContent = seg.toFixed(1);
+      root.querySelector('.tot').textContent = total.toFixed(1);
+      zona.innerHTML = '';
+      elogio(seg < 10 ? '¡Rapidísimo!' : null);
+      habla(texto(s), 1.1);
+      res.innerHTML = '<div class="dilo">🗣️ ¡Léela en voz alta!</div><span class="en">Read it out loud!</span><div class="fila"><button class="oir b-o" aria-label="Escuchar">🔊</button><button class="grande verde b-sig">Siguiente ▶</button></div>';
+      res.querySelector('.b-o').onclick = () => habla(texto(s), 1.1);
+      res.querySelector('.b-sig').onclick = () => { i++; ronda(); };
+      if (s.no) di(root, '¡Con «no»! ¡Qué detective! 😎', 'With «no»! What a detective!');
+      else di(root, azar(['¡Frase arreglada! 🔧', '¡Perfecta! 👌', '¡Toma ya!']), 'Sentence fixed!');
+    }
+  }
+  function fin() {
+    puntos(root, N, N);
+    pc.innerHTML = ''; linea.innerHTML = ''; zona.innerHTML = '';
+    di(root, '¡Todas las frases arregladas! Tiempo total: ' + total.toFixed(1) + ' segundos. ⏱', 'All sentences fixed!');
+    res.innerHTML = '<div class="frase-grande">⏱ ' + total.toFixed(1) + ' s · ❌ ' + errores + '</div>' +
+      '<div class="fila"><button class="grande blanco b-otra">🔁 ¿Bajas el tiempo?</button><button class="grande verde b-fin">⭐ Pista conseguida</button></div>';
+    res.querySelector('.b-otra').onclick = () => { TURNO++; SALAS.r2(); };
+    res.querySelector('.b-fin').onclick = () => terminaSala(2);
+  }
+};
+
+/* ════════ SALA 3 · EL INTERROGATORIO ════════ */
+const SOSP = ['perro', 'mono', 'nina', 'gato'];
+const PREG = [
+  { k: 'come',   txt: '¿Comes pastel?',     ic: ['👉', '😋', '🎂'], en: 'Do you eat cake?' },
+  { k: 'tiene',  txt: '¿Tienes un pastel?', ic: ['👉', '🎁', '🎂'], en: 'Do you have a cake?' },
+  { k: 'quiere', txt: '¿Quieres pastel?',   ic: ['👉', '❤️', '🎂'], en: 'Do you want cake?' },
+  { k: 'bebe',   txt: '¿Bebes zumo?',       ic: ['👉', '🥤', '🧃'], en: 'Do you drink juice?' }
+];
+const RESP = {
+  perro: { come: ['¡Guau! No, yo no como pastel. Yo como pizza.', 'Woof! No, I don\'t eat cake. I eat pizza.'],
+           tiene: ['No, yo no tengo un pastel. Yo tengo… ¡un plátano! ¿Por qué?', 'No, I don\'t have a cake. I have… a banana! Why?'],
+           quiere: ['¡Sí! Yo quiero pastel… pero no tengo. 😢', 'Yes! I want cake… but I don\'t have any.'],
+           bebe: ['Sí, yo bebo zumo. ¡Mucho zumo! Glu, glu.', 'Yes, I drink juice. Lots of juice!'] },
+  mono:  { come: ['¡Yo no! ¡Siempre el mono! Yo como plátanos. ¡PLÁTANOS! 😤', 'Not me! Always the monkey! I eat bananas!'],
+           tiene: ['No, yo no tengo un pastel. Yo tengo diez plátanos. 🍌🍌🍌', 'No, I don\'t have a cake. I have ten bananas.'],
+           quiere: ['¿Pastel? No, gracias. Yo quiero un plátano.', 'Cake? No, thanks. I want a banana.'],
+           bebe: ['Sí, yo bebo zumo… ¡de plátano! 🍌', 'Yes, I drink juice… banana juice!'] },
+  nina:  { come: ['No, yo no como pastel. Yo como manzanas. 🍎', 'No, I don\'t eat cake. I eat apples.'],
+           tiene: ['No, yo no tengo un pastel. Yo tengo un gato… ¿Dónde está mi gato? 🤔', 'No, I don\'t have a cake. I have a cat… Where is my cat?'],
+           quiere: ['Sí, yo quiero pastel. ¡Es un cumpleaños!', 'Yes, I want cake. It\'s a birthday!'],
+           bebe: ['No, yo no bebo zumo. ¡Yo quiero pastel!', 'No, I don\'t drink juice. I want cake!'] },
+  gato:  { come: ['¿Yo? ¿Pastel? No, no, no. Yo no como pastel. Yo como… ¡calcetines! 🧦', 'Me? Cake? No, no, no. I don\'t eat cake. I eat… socks!'],
+           tiene: ['¿Un pastel? … No. Yo no tengo un pastel. (Ya no.) 😼', 'A cake? … No. I don\'t have a cake. (Not anymore.)'],
+           quiere: ['No, yo no quiero pastel. ¡Puaj! ¡Pastel! ¡Qué asco! 😅', 'No, I don\'t want cake. Yuck! Cake! Gross!'],
+           bebe: ['No, yo no bebo zumo. ¿Por qué preguntas? ¡Miau! 😰', 'No, I don\'t drink juice. Why are you asking? Meow!'] }
+};
+const CARA_GATO = ['🐱', '😼', '😾', '🙀', '🙀'];
+SALAS.r3 = function () {
+  const t = TURNO, root = $('#r3 .juego'), META = 8;
+  const usado = {}; SOSP.forEach(s => usado[s] = {});
+  let sel = null, hechas = 0, gatoN = 0, ocupado = false, charlado = false;
+  root.innerHTML = escenaHTML() +
+    '<div class="orden">Elige y pregunta <span class="en">Choose and ask</span></div>' +
+    '<div class="rueda">' + SOSP.map(k => '<button class="sosp" data-s="' + k + '"><span class="e">' + PERS[k].e + '</span><span class="t">' + esc(PERS[k].suj.toLowerCase()) + '</span><span class="cheq"></span></button>').join('') + '</div>' +
+    '<div class="foco" style="display:none"><div class="grande-e"><span class="cara"></span><span class="sudor">💦</span></div><div>' +
+      '<div class="bocadillo sb" style="display:inline-block"><span class="es">…</span><span class="en"></span></div>' +
+      '<div class="preguntas">' + PREG.map((p, k) => '<button class="pq" data-q="' + k + '"><div class="prompt mini">' + p.ic.map((e, j) => '<span class="ic"' + (j === 0 ? ' style="--c:' + PC.tu + '"' : '') + '>' + e + '</span>').join('') + '</div></button>').join('') + '</div>' +
+    '</div></div><div class="panel juez-caja"></div>';
+  const foco = root.querySelector('.foco'), jc = root.querySelector('.juez-caja'), sb = root.querySelector('.sb');
+  puntos(root, META, 0);
+  di(root, '¡Cuatro sospechosos! 🕵️ Tú preguntas… ¡con TÚ! Elige uno.', 'Four suspects! You ask… with YOU! Choose one.');
+  const finBtn = $('#r3 [data-fin3]'); finBtn.onclick = () => terminar();
+  root.querySelectorAll('.sosp').forEach(b => b.onclick = () => {
+    if (ocupado) return;
+    sel = b.dataset.s;
+    root.querySelectorAll('.sosp').forEach(x => x.classList.toggle('sel', x === b));
+    foco.style.display = '';
+    pintaCara();
+    sb.querySelector('.es').textContent = azar(['¿Qué quieres, detective?', '¿Sí? ¿Qué pasa?', 'Yo no sé nada…']);
+    sb.querySelector('.en').textContent = '';
+    habla(sb.querySelector('.es').textContent, PERS[sel].voz);
+    jc.innerHTML = '';
+    root.querySelectorAll('.pq').forEach(p => p.classList.toggle('usada', !!usado[sel][p.dataset.q]));
+    foco.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'center' });
+  });
+  function pintaCara() {
+    const c = root.querySelector('.foco .cara'), g = root.querySelector('.foco .grande-e');
+    c.textContent = sel === 'gato' ? CARA_GATO[gatoN] : PERS[sel].e;
+    g.classList.toggle('nervioso', sel === 'gato' && gatoN >= 2);
+  }
+  root.querySelectorAll('.pq').forEach(b => b.onclick = () => {
+    if (!sel || ocupado || usado[sel][b.dataset.q]) return;
+    const q = PREG[+b.dataset.q], quien = sel;
+    juez(jc, {
+      arriba: '<div class="dilo">🗣️ Pregunta a ' + esc(PERS[quien].suj.toLowerCase()) + '</div><span class="en">Ask out loud</span>' +
+        '<div class="fila"><button class="grande blanco b-ver">👀 Ver</button></div><div class="frase-grande txtq" style="display:none"></div>',
+      onOk: () => pregunta(q, quien, +b.dataset.q),
+      onNo: () => di(root, 'Recuerda: ¿TÚ…? 👉 «' + esc(q.txt.split(' ')[0].replace('¿', '')) + '»', 'Remember: YOU…')
+    });
+    jc.querySelector('.b-ver').onclick = () => { const x = jc.querySelector('.txtq'); x.style.display = ''; x.innerHTML = '<span class="pz" style="--c:' + PC.tu + '">' + esc(q.txt) + '</span>'; habla(q.txt, 1.0); };
+  });
+  async function pregunta(q, quien, qi) {
+    ocupado = true; jc.innerHTML = '';
+    habla(q.txt, 1.0);
+    usado[quien][qi] = true; hechas++;
+    if (quien === 'gato') gatoN = Math.min(4, gatoN + 1);
+    const ch = root.querySelector('.sosp[data-s="' + quien + '"] .cheq');
+    ch.textContent = '✓'.repeat(Object.keys(usado[quien]).length);
+    root.querySelector('.pq[data-q="' + qi + '"]').classList.add('usada');
+    puntos(root, META, Math.min(hechas, META));
+    await sleep(1500); if (t !== TURNO) return;
+    const r = RESP[quien][q.k];
+    sb.querySelector('.es').textContent = r[0]; sb.querySelector('.en').textContent = r[1];
+    sb.classList.remove('pop'); void sb.offsetWidth; sb.classList.add('pop');
+    if (sel === quien) pintaCara();
+    habla(r[0], PERS[quien].voz);
+    ocupado = false;
+    if (quien === 'gato' && gatoN === 3) setTimeout(() => { if (t === TURNO) di(root, 'Mmm… ¿Por qué suda el gato? 🤨', 'Hmm… Why is the cat sweating?'); }, 3800);
+    if (hechas === META && !charlado) {
+      charlado = true;
+      await sleep(3800); if (t !== TURNO) return;
+      await charla({ es: '¡Ahora el profe es sospechoso! Pregunta: ¿Comes pastel? ¿Tienes un gato?', en: 'Now the teacher is a suspect! Ask: Do you eat cake? Do you have a cat?',
+        html: '👩‍🏫❓🎂', profe: 'Él te interroga a ti con «tú»; tú contestas con «yo» y alargas. Después cambiáis: tú le preguntas a él. 2 minutos. Luego «Seguir» y «Pista conseguida».' });
+      if (t !== TURNO) return;
+      jc.innerHTML = '<div class="fila"><button class="grande verde b-fin">⭐ Pista conseguida</button></div><div class="pista">Puedes seguir preguntando si quieres.</div>';
+      jc.querySelector('.b-fin').onclick = terminar;
+    }
+  }
+  function terminar() { terminaSala(3); }
+};
+
+/* ════════ SALA 4 · LA MÁQUINA ════════ */
+SALAS.r4 = function () {
+  const t = TURNO, root = $('#r4 .juego'), N = 8;
+  let i = 0, charlado = false, parar = null;
+  root.innerHTML = escenaHTML() +
+    '<div class="orden">¡Tira y dilo! <span class="en">Pull and say it!</span></div>' +
+    '<div class="fila"><span class="turno lbl"></span></div>' +
+    '<div class="maquina"><div class="luces"><span>💡</span><span>⭐</span><span>💡</span><span>⭐</span><span>💡</span></div>' +
+      '<div class="rodillos"><div class="rod r0"><span class="e">❔</span><span class="t"></span></div><div class="lamp-no">🚫<span>NO</span></div>' +
+      '<div class="rod r1"><span class="e">❔</span><span class="t"></span></div><div class="rod r2"><span class="e">❔</span><span class="t"></span></div></div>' +
+      '<div class="barra"><i></i></div></div>' +
+    '<div class="fila"><button class="grande palanca">🎰 ¡Tira!</button></div><div class="panel res"></div>';
+  const rods = root.querySelectorAll('.rod'), lamp = root.querySelector('.lamp-no'), res = root.querySelector('.res'), pal = root.querySelector('.palanca'), barra = root.querySelector('.barra'), tur = root.querySelector('.turno');
+  const pool = [Object.values(PERS).map(p => p.e), Object.values(V).map(v => v.e), Object.values(OBJ).map(o => o.e)];
+  const quienTurno = () => i % 2 === 0 ? 'tu' : 'profe';
+  function pintaTurno() { const q = quienTurno(); tur.className = 'turno lbl ' + q; tur.textContent = q === 'tu' ? 'TURNO: 🧒 ' + S.nombre.toUpperCase() : 'TURNO: 👩‍🏫 PROFE'; }
+  puntos(root, N, 0); pintaTurno();
+  di(root, '¡Mi máquina de frases! 🎰 Tiras… ¡y la dices antes del final! Tú contra el profe.', 'My sentence machine! Pull… and say it before time runs out! You vs the teacher.');
+  SALTA = () => { if (parar) parar(); i++; siguiente(); };
+  pal.onclick = tirar;
+  async function siguiente() {
+    if (t !== TURNO) return;
+    if (i >= N) return fin();
+    puntos(root, N, i); pintaTurno();
+    res.innerHTML = ''; pal.disabled = false;
+    if (i === 4 && !charlado) {
+      charlado = true; pal.disabled = true;
+      await charla({ es: '¿Qué comes en tu cumpleaños? ¿Qué bebes?', en: 'What do you eat on your birthday? What do you drink?', html: '🎂 🍕 🧃 ❓',
+        profe: 'Espera «Yo como… / Yo bebo…». Luego que te pregunte él a ti: «¿Qué comes tú?». A partir de ahora hay luz 🚫 NO y 6 segundos.' });
+      if (t !== TURNO) return;
+      pal.disabled = false;
+    }
+  }
+  async function tirar() {
+    pal.disabled = true; res.innerHTML = ''; lamp.classList.remove('on');
+    const s = sAzar(null, i >= 4);
+    const fin3 = [[PERS[s.p].e, s.p === 'yo' ? 'yo' : s.p === 'tu' ? 'tú' : PERS[s.p].suj.toLowerCase()], [V[s.v].e, ''], [OBJ[s.o].e, OBJ[s.o].t]];
+    rods.forEach(r => { r.classList.add('gira'); r.querySelector('.t').textContent = ''; });
+    const ids = [0, 1, 2].map(k => setInterval(() => { rods[k].querySelector('.e').textContent = azar(pool[k]); }, 70));
+    for (let k = 0; k < 3; k++) {
+      await sleep(REDUCE ? 50 : (k === 0 ? 800 : 450));
+      clearInterval(ids[k]); rods[k].classList.remove('gira');
+      rods[k].querySelector('.e').textContent = fin3[k][0]; rods[k].querySelector('.t').textContent = fin3[k][1];
+      rods[k].style.borderColor = k === 0 ? PC[per(s.p)] : '';
+      if (t !== TURNO) { ids.forEach(clearInterval); return; }
+    }
+    if (s.no) { lamp.classList.add('on'); aviso('🚫 ¡Con NO!'); }
+    const quien = quienTurno();
+    let resuelto = false;
+    juez(res, { arriba: '<div class="dilo">🗣️ ¡Dilo ya!</div><span class="en">Say it now!</span>', ok: '✓ Lo dijo', no: '⏭ No sale',
+      onOk: () => cierra(true), onNo: () => cierra(false) });
+    parar = reloj(i >= 4 ? 6000 : 8000, barra, () => { if (t === TURNO) cierra(false, true); });
+    function cierra(bien, tiempo) {
+      if (resuelto) return; resuelto = true;
+      if (parar) { parar(); parar = null; }
+      if (bien) { punto(quien); elogio(); di(root, quien === 'tu' ? '¡Punto para ti!' : '¡Punto para el profe! 😤', quien === 'tu' ? 'Point for you!' : 'Point for the teacher!'); }
+      else di(root, tiempo ? '⏰ ¡Tiempo! ¡Jajaja!' : '¡Uy! Escucha:', tiempo ? 'Time! Hahaha!' : 'Oops! Listen:');
+      habla(texto(s), 1.1, true);
+      res.innerHTML = '<div class="frase-grande">' + fraseHTML(s) + '</div><div class="fila"><button class="grande verde b-sig">Siguiente ▶</button></div>';
+      res.querySelector('.b-sig').onclick = () => { i++; siguiente(); };
+    }
+  }
+  function fin() {
+    puntos(root, N, N); pal.disabled = true;
+    di(root, '¡Se acabaron las fichas! Mira el marcador… 👀', 'No more tokens! Look at the scoreboard…');
+    res.innerHTML = '<div class="fila"><button class="grande verde b-fin">⭐ Pista conseguida</button></div>';
+    res.querySelector('.b-fin').onclick = () => terminaSala(4);
+  }
+};
+
+/* ════════ SALA 5 · TRES EN RAYA ════════ */
+const LINEAS = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+SALAS.r5 = function () {
+  const t = TURNO, root = $('#r5 .juego');
+  let partida = 0, turno, celdas, due, sel = null, acabada = false;
+  root.innerHTML = escenaHTML() +
+    '<div class="orden">Tres en raya <span class="en">Tic-tac-toe</span></div>' +
+    '<div class="fila"><span class="turno lbl"></span></div><div class="tablero"></div><div class="panel res"></div>';
+  const tab = root.querySelector('.tablero'), res = root.querySelector('.res'), tur = root.querySelector('.turno');
+  di(root, '¡Tres en raya contra el profe! Dices la frase… ¡y la casilla es tuya! ⭕', 'Tic-tac-toe against the teacher! Say the sentence… and the square is yours!');
+  nueva();
+  function nueva() {
+    turno = partida % 2 === 0 ? 'tu' : 'profe'; acabada = false; sel = null;
+    const vistos = {}; celdas = [];
+    while (celdas.length < 9) { const s = sAzar(null, true); const k = s.p + s.v + s.o + s.no; if (!vistos[k]) { vistos[k] = 1; celdas.push(s); } }
+    due = Array(9).fill(null);
+    tab.innerHTML = celdas.map((s, k) => '<button class="celda" data-k="' + k + '" aria-label="Casilla ' + (k + 1) + '">' + promptHTML(s, true) + '</button>').join('');
+    tab.querySelectorAll('.celda').forEach(c => c.onclick = () => toca(+c.dataset.k));
+    res.innerHTML = ''; pintaTurno(); puntos(root, 2, partida);
+  }
+  function pintaTurno() { tur.className = 'turno lbl ' + turno; tur.textContent = turno === 'tu' ? 'TURNO: 🧒 ' + S.nombre.toUpperCase() : 'TURNO: 👩‍🏫 PROFE'; }
+  function toca(k) {
+    if (acabada || due[k] || sel !== null) return;
+    sel = k; tab.children[k].classList.add('sel');
+    juez(res, { arriba: '<div class="dilo">🗣️ ' + (turno === 'tu' ? '¡Di la frase!' : 'Profe: ¡di la frase!') + '</div>' + promptHTML(celdas[k]),
+      ok: '✓ Bien dicha', no: '🚨 ¡Error!', onOk: () => juzga(true), onNo: () => juzga(false) });
+  }
+  function juzga(bien) {
+    const k = sel, s = celdas[k], c = tab.children[k];
+    c.classList.remove('sel'); sel = null;
+    habla(texto(s), 1.1);
+    let extra = '';
+    if (bien) {
+      due[k] = turno;
+      c.insertAdjacentHTML('beforeend', '<span class="marca-j ' + turno + '">' + (turno === 'tu' ? '🧒' : '👩‍🏫') + '</span>');
+    } else if (turno === 'profe') {
+      punto('tu'); elogio('¡Pillado!'); extra = '<div class="pista">+1 para ti por pillar al profe 😎</div>';
+      di(root, '¡Jajaja! ¡El profe se equivocó! 🤭', 'Hahaha! The teacher made a mistake!');
+    } else di(root, '¡Ay! Casi… La casilla sigue libre.', 'Oops! Almost… The square is still free.');
+    res.innerHTML = '<div class="frase-grande">' + fraseHTML(s) + '</div>' + extra;
+    const g = LINEAS.find(l => l.every(x => due[x] === turno));
+    if (g) { g.forEach(x => tab.children[x].classList.add('gana')); return termina(turno); }
+    if (due.every(Boolean)) return termina(null);
+    turno = turno === 'tu' ? 'profe' : 'tu'; pintaTurno();
+  }
+  function termina(ganador) {
+    acabada = true; partida++;
+    if (ganador) { punto(ganador); confeti(20); di(root, ganador === 'tu' ? '¡GANASTE! ¡El profe llora! 😭' : '¡Gana el profe! ¡Revancha! 😤', ganador === 'tu' ? 'YOU WON!' : 'The teacher wins! Rematch!'); }
+    else di(root, '¡Empate! Nadie gana… ¡como yo en mi cumpleaños! 😅', 'A draw!');
+    puntos(root, 2, partida);
+    res.insertAdjacentHTML('beforeend', '<div class="fila"><button class="grande blanco b-otra">🔁 Otra partida</button><button class="grande verde b-fin">⭐ Pista conseguida</button></div>');
+    res.querySelector('.b-otra').onclick = nueva;
+    res.querySelector('.b-fin').onclick = () => terminaSala(5);
+  }
+};
+
+/* ════════ SALA 6 · EL DETECTOR ════════ */
+const R6A = [{ p: 'tu', v: 'tiene', o: 'perro' }, { p: 'tu', v: 'come', o: 'pizza' }, { p: 'tu', v: 'bebe', o: 'zumo' }, { p: 'tu', v: 'quiere', o: 'mono' }, { p: 'tu', v: 'tiene', o: 'gato' }];
+SALAS.r6 = function () {
+  const t = TURNO, root = $('#r6 .juego'), NB = 3, N = R6A.length + NB;
+  let i = 0;
+  root.innerHTML = escenaHTML() +
+    '<div class="orden">¿Verdad o mentira? <span class="en">True or lie?</span></div>' +
+    '<div class="detector"><svg viewBox="0 0 200 120" aria-hidden="true">' +
+      '<path d="M20 108 A80 80 0 0 1 100 28" fill="none" stroke="#63E6BE" stroke-width="18"/>' +
+      '<path d="M100 28 A80 80 0 0 1 180 108" fill="none" stroke="#FF6B6B" stroke-width="18"/>' +
+      '<line class="aguja" x1="100" y1="108" x2="100" y2="36" stroke="#0F0B1F" stroke-width="7" stroke-linecap="round"/>' +
+      '<circle cx="100" cy="108" r="11" fill="#0F0B1F"/></svg>' +
+      '<div class="lamps"><span class="v">💚 VERDAD</span><span class="m">🚨 MENTIRA</span></div></div>' +
+    '<div class="panel caja6"></div>';
+  const det = root.querySelector('.detector'), ag = root.querySelector('.aguja'), caja = root.querySelector('.caja6');
+  const lv = root.querySelector('.lamps .v'), lm = root.querySelector('.lamps .m');
+  di(root, '¡Mi detector de mentiras! 🚨 Yo digo cosas de ti. Tú contestas… ¿con la verdad o con una mentira? 😏', 'My lie detector! I say things about you. You answer… with the truth or a lie?');
+  SALTA = () => { i++; ronda(); };
+  setTimeout(ronda, 2600);
+  function reset() { det.classList.remove('fijo'); ag.style.transform = ''; lv.classList.remove('on'); lm.classList.remove('on'); }
+  function marca(esVerdad) { det.classList.add('fijo'); ag.style.transform = 'rotate(' + (esVerdad ? -62 : 62) + 'deg)'; (esVerdad ? lv : lm).classList.add('on'); }
+  function ronda() {
+    if (t !== TURNO) return;
+    if (i >= N) return fin();
+    puntos(root, N, i); reset();
+    if (i < R6A.length) faseA(R6A[i]); else faseB();
+  }
+  function faseA(s) {
+    di(root, esc(texto(s)) + ' 🤔', 'Is it true? Answer with a full sentence.');
+    const si = { p: 'yo', v: s.v, o: s.o }, no = { p: 'yo', v: s.v, o: s.o, no: 1 };
+    caja.innerHTML = '<div class="frase-grande">' + fraseHTML(s) + '</div>' +
+      '<div class="pista">🗣️ Contesta: «Sí, ' + esc(texto(si).toLowerCase()) + '» o «' + esc(texto(no)) + '»</div>' +
+      '<div class="pista" style="margin-top:8px">👩‍🏫 Profe, ¿qué crees?</div>' +
+      '<div class="fila"><button class="grande verde g-v">💚 Es verdad</button><button class="grande rojo g-m">🚨 Es mentira</button></div>';
+    caja.querySelector('.g-v').onclick = () => revela(true);
+    caja.querySelector('.g-m').onclick = () => revela(false);
+    function revela(apuesta) {
+      caja.innerHTML = '<div class="dilo">🧒 ' + esc(S.nombre) + ', ¿la verdad?</div>' +
+        '<div class="fila"><button class="grande verde r-v">💚 Era verdad</button><button class="grande rojo r-m">🚨 Era mentira</button></div>';
+      caja.querySelector('.r-v').onclick = () => resultado(apuesta, true);
+      caja.querySelector('.r-m').onclick = () => resultado(apuesta, false);
+    }
+    function resultado(apuesta, real) {
+      marca(real);
+      if (apuesta === real) { punto('profe'); di(root, '¡El profe te pilló! 🕵️', 'The teacher caught you!'); }
+      else { punto('tu'); elogio('¡Engañado!'); di(root, '¡Engañaste al profe! 😎', 'You fooled the teacher!'); }
+      siguienteBtn('💬 Una pregunta más: «¿Cómo se llama…? ¿Dónde…?»');
+    }
+  }
+  function faseB() {
+    const s = sAzar(['yo'], false);
+    if (i === R6A.length) di(root, '¡Cambio! Ahora habla el profe. Tú eres el detector. 🚨', 'Switch! Now the teacher talks. You are the detector.');
+    else di(root, '¡Otra, profe! 😏', 'Another one, teacher!');
+    caja.innerHTML = '<div class="dilo">👩‍🏫 Turno del profe</div><div class="pista">El profe dice una frase con «yo» (verdad o mentira):</div>' + promptHTML(s) +
+      '<div class="pista">🗣️ Tú reaccionas: «¡Verdad! Tú…» o «¡Mentira! Tú no…»</div>' +
+      '<div class="fila"><button class="grande verde g-v">💚 ¡Verdad!</button><button class="grande rojo g-m">🚨 ¡Mentira!</button></div>';
+    caja.querySelector('.g-v').onclick = () => revela(true);
+    caja.querySelector('.g-m').onclick = () => revela(false);
+    function revela(apuesta) {
+      caja.innerHTML = '<div class="dilo">👩‍🏫 Profe, ¿la verdad?</div>' +
+        '<div class="fila"><button class="grande verde r-v">💚 Era verdad</button><button class="grande rojo r-m">🚨 Era mentira</button></div>';
+      caja.querySelector('.r-v').onclick = () => resultado(apuesta, true);
+      caja.querySelector('.r-m').onclick = () => resultado(apuesta, false);
+    }
+    function resultado(apuesta, real) {
+      marca(real);
+      if (apuesta === real) { punto('tu'); elogio('¡Pillado!'); di(root, '¡Pillaste al profe! 🔍', 'You caught the teacher!'); }
+      else { punto('profe'); di(root, '¡El profe te engañó! 🙈', 'The teacher fooled you!'); }
+      siguienteBtn('💬 Pregunta al profe una cosa más: «¿Tú tienes…? ¿Tú comes…?»');
+    }
+  }
+  function siguienteBtn(txt) {
+    caja.innerHTML = '<div class="pista">' + esc(txt) + '</div><div class="fila"><button class="grande b-sig">Siguiente ▶</button></div>';
+    caja.querySelector('.b-sig').onclick = () => { i++; ronda(); };
+  }
+  function fin() {
+    puntos(root, N, N); reset();
+    di(root, 'El detector está cansado… ¡Bip, bip, bup! 😵', 'The detector is tired… Beep beep boop!');
+    caja.innerHTML = '<div class="fila"><button class="grande verde b-fin">⭐ Pista conseguida</button></div>';
+    caja.querySelector('.b-fin').onclick = () => terminaSala(6);
+  }
+};
+
+/* ════════ SALA 7 · LA TARTA BOMBA ════════ */
+const R7 = [{ p: 'yo', v: 'come' }, { p: 'tu', v: 'tiene' }, { p: 'gato', v: 'quiere' }];
+SALAS.r7 = function () {
+  const t = TURNO, root = $('#r7 .juego'), N = R7.length;
+  let r = 0, holder = 'tu', timer = null, nerv = null, vivo = false;
+  root.innerHTML = escenaHTML() +
+    '<div class="orden">¡Dilo y pásala! <span class="en">Say it and pass it!</span></div>' +
+    '<div class="fila tarj"></div>' +
+    '<div class="ring"><div class="jug j-tu"><span class="e">🧒</span><span class="t"></span><span class="crema">🥧</span></div>' +
+      '<div class="pista-b"><span class="tarta-b"><span class="mecha">✨</span>🎂</span></div>' +
+      '<div class="jug j-profe"><span class="e">👩‍🏫</span><span class="t">Profe</span><span class="crema">🥧</span></div></div>' +
+    '<div class="fila botones"></div>';
+  const tarta = root.querySelector('.tarta-b'), jt = root.querySelector('.j-tu'), jp = root.querySelector('.j-profe'), bot = root.querySelector('.botones'), tj = root.querySelector('.tarj');
+  jt.querySelector('.t').textContent = S.nombre;
+  di(root, '¡Una tarta bomba! 💣🎂 Dices una frase y la pasas… ¡nadie sabe cuándo explota!', 'A cake bomb! Say a sentence and pass it… nobody knows when it explodes!');
+  prepara();
+  function pinta() {
+    tarta.classList.toggle('der', holder === 'profe');
+    jt.classList.toggle('tiene', holder === 'tu'); jp.classList.toggle('tiene', holder === 'profe');
+  }
+  function prepara() {
+    if (t !== TURNO) return;
+    if (r >= N) return fin();
+    puntos(root, N, r);
+    const c = R7[r], q = per(c.p);
+    const suj = c.p === 'yo' ? 'Yo' : c.p === 'tu' ? 'Tú' : PERS[c.p].suj;
+    tj.innerHTML = '<div class="tarjeta"><span class="lbl">TARJETA</span>' +
+      '<div class="prompt mini"><span class="ic p" style="--c:' + PC[q] + '">' + PERS[c.p].e + '</span><span class="ic">' + V[c.v].e + '</span><span class="ic">❓</span></div>' +
+      '<span class="frase-grande" style="margin:0">' + pzHTML([suj + ' ' + V[c.v][q], PC[q]]) + ' …</span></div>';
+    holder = r % 2 === 0 ? 'tu' : 'profe';
+    jt.classList.remove('manchado'); jp.classList.remove('manchado'); tarta.classList.remove('encendida', 'nervios');
+    pinta();
+    bot.innerHTML = '<button class="grande rojo b-enc">🔥 ¡Encender!</button>';
+    bot.querySelector('.b-enc').onclick = arranca;
+  }
+  function arranca() {
+    vivo = true;
+    tarta.classList.add('encendida');
+    const ms = 18000 + Math.random() * 14000;
+    timer = setTimeout(boom, ms);
+    nerv = setTimeout(() => tarta.classList.add('nervios'), ms - 5000);
+    bot.innerHTML = '<button class="grande verde b-pasa">✅ ¡Dicho! Pasa ➡️</button>';
+    bot.querySelector('.b-pasa').onclick = () => { if (!vivo) return; holder = holder === 'tu' ? 'profe' : 'tu'; pinta(); };
+    habla('¡Tic, tac!', 1.3);
+  }
+  function boom() {
+    if (t !== TURNO) return;
+    vivo = false; clearTimeout(nerv);
+    tarta.classList.remove('encendida', 'nervios');
+    const b = document.createElement('div'); b.className = 'boom'; b.innerHTML = '<span>¡PLAF! 💥</span>';
+    document.body.appendChild(b); setTimeout(() => b.remove(), 950);
+    (holder === 'tu' ? jt : jp).classList.add('manchado');
+    const gana = holder === 'tu' ? 'profe' : 'tu';
+    punto(gana);
+    di(root, holder === 'tu' ? '¡Jajaja! ¡Tienes pastel en la cara! 🥧😂' : '¡Jajaja! ¡El profe tiene pastel en la cara! 🥧😂', 'Hahaha! Cake on the face!');
+    r++;
+    bot.innerHTML = r < N ? '<button class="grande b-sig">Siguiente tarjeta ▶</button>' : '<button class="grande verde b-sig">⭐ Pista conseguida</button>';
+    bot.querySelector('.b-sig').onclick = () => { if (r < N) prepara(); else terminaSala(7); };
+  }
+  function fin() { terminaSala(7); }
+};
+
+/* ════════ SALA 8 · LA ACUSACIÓN ════════ */
+const ACUS = [
+  { s: { p: 'tu', v: 'come', o: 'pastel' }, txt: '¡Tú comes pastel!', r: ['¡No! ¡Yo no como pastel! 😾', 'No! I don\'t eat cake!'], cara: '😾' },
+  { s: { p: 'tu', v: 'tiene', o: 'pastel' }, txt: '¡Tú tienes el pastel!', r: ['¿Yo? ¡Yo no tengo el pastel! … 😰💦', 'Me? I don\'t have the cake!'], cara: '🙀' },
+  { s: { p: 'tu', v: 'quiere', o: 'pastel' }, txt: '¡Tú quieres pastel!', r: ['… Vale. Sí. Yo quiero pastel. Yo como pastel. ¡MUCHO pastel! 😿', '… OK. Yes. I want cake. I eat cake. LOTS of cake!'], cara: '😿' }
+];
+SALAS.r8 = function () {
+  const t = TURNO, root = $('#r8 .juego');
+  let k = 0;
+  root.innerHTML = escenaHTML() +
+    '<div class="revela">' + fotoHTML(8, null) + '</div>' +
+    '<div class="panel caja8"></div>';
+  const rev = root.querySelector('.revela'), caja = root.querySelector('.caja8');
+  puntos(root, 4, 0);
+  di(root, 'El desván… Aquí está la foto del culpable. 📸 ¿Estás listo, ' + esc(S.nombre) + '?', 'The attic… Here is the photo of the culprit. Are you ready?');
+  caja.innerHTML = '<div class="fila"><button class="grande b-rev">🥁 ¡Revelar la foto!</button></div>';
+  caja.querySelector('.b-rev').onclick = async () => {
+    caja.innerHTML = '<div class="dilo">🥁 Revelando…</div>';
+    habla('Tan, tan, tan…', 1.0);
+    await sleep(REDUCE ? 100 : 700); if (t !== TURNO) return;
+    rev.classList.add('claro');
+    await sleep(REDUCE ? 100 : 3000); if (t !== TURNO) return;
+    confeti(14, ['🐱', '❗', '❓']);
+    di(root, '¿¡EL GATO!? 😱 ¡Tiene pastel en la cara!', 'THE CAT?! He has cake on his face!');
+    await sleep(2400); if (t !== TURNO) return;
+    caja.innerHTML = '<div class="foco" style="display:grid"><div class="grande-e"><span class="cara">😼</span><span class="sudor">💦</span></div>' +
+      '<div><div class="bocadillo sb"><span class="es"></span><span class="en"></span></div></div></div><div class="acc"></div>';
+    gatoDice('¿Qué? ¿Yo? ¡Yo no como pastel! Yo como calcetines… 🧦', 'What? Me? I don\'t eat cake! I eat socks…');
+    await sleep(2200); if (t !== TURNO) return;
+    acusa();
+  };
+  function gatoDice(es, en) {
+    const sb = caja.querySelector('.sb'); if (!sb) return;
+    sb.querySelector('.es').textContent = es; sb.querySelector('.en').textContent = en;
+    sb.classList.remove('pop'); void sb.offsetWidth; sb.classList.add('pop');
+    habla(es, 1.7);
+  }
+  function acusa() {
+    if (t !== TURNO) return;
+    puntos(root, 4, k + 1);
+    const a = ACUS[k], acc = caja.querySelector('.acc');
+    di(root, k === 0 ? '¡Acusa al gato! ¡Dile la verdad! 👉' : '¡Otra vez! ¡Más fuerte! 👉', 'Accuse the cat! Louder!');
+    juez(acc, { arriba: '<div class="dilo">🗣️ ¡Acusa al gato!</div>' + promptHTML(a.s) + '<div class="fila"><button class="oir b-o" aria-label="Escuchar">🔊</button></div>',
+      onOk: async () => {
+        acc.innerHTML = '<div class="frase-grande"><span class="pz" style="--c:' + PC.tu + '">' + esc(a.txt) + '</span></div>';
+        elogio('¡' + a.txt.replace(/[¡!]/g, '').split(' ')[1] + '!');
+        await sleep(1200); if (t !== TURNO) return;
+        caja.querySelector('.foco .cara').textContent = a.cara;
+        caja.querySelector('.foco .grande-e').classList.toggle('nervioso', k >= 1);
+        gatoDice(a.r[0], a.r[1]);
+        await sleep(3400); if (t !== TURNO) return;
+        k++;
+        if (k < ACUS.length) acusa(); else giro();
+      },
+      onNo: () => habla(a.txt, 1.1) });
+    acc.querySelector('.b-o').onclick = () => habla(a.txt, 1.1);
+  }
+  async function giro() {
+    const acc = caja.querySelector('.acc');
+    acc.innerHTML = '';
+    di(root, '¡CASO RESUELTO! 🏆 … Pero… mi pastel… 😭', 'CASE CLOSED! … But… my cake…');
+    await sleep(3000); if (t !== TURNO) return;
+    caja.querySelector('.foco .cara').textContent = '😺';
+    caja.querySelector('.foco .grande-e').classList.remove('nervioso');
+    gatoDice('¡Espera, Bubú! Tú no puedes comer pastel… ¡pero yo tengo un pastel FANTASMA! 👻🎂', 'Wait, Boo! You can\'t eat cake… but I have a GHOST cake!');
+    await sleep(4200); if (t !== TURNO) return;
+    const bu = root.querySelector('.escena .bubu'); bu.classList.add('come');
+    di(root, '¿Para mí? … Ñam… ¡ÑAM! ¡YO COMO PASTEL! ¡POR FIN! 😭💜', 'For me? … Yum… YUM! I EAT CAKE! AT LAST!');
+    confeti(40, ['👻', '🎂', '🎉', '💜']);
+    await sleep(3200); if (t !== TURNO) return;
+    bu.classList.remove('come');
+    puntos(root, 4, 4);
+    juez(acc, { arriba: '<div class="dilo">🗣️ Y ahora tú… ¡a Bubú!</div><div class="frase-grande">🎂 «¡Feliz cumpleaños, Bubú!»</div>',
+      ok: '✓ ¡Lo dijo!', no: '🔊 Escuchar',
+      onOk: async () => { elogio('¡Feliz cumpleaños!'); confeti(30); di(root, '¡Gracias, detective ' + esc(S.nombre) + '! ¡Mi mejor cumpleaños! 💜', 'Thank you, detective! My best birthday!'); await sleep(2600); if (t === TURNO) terminaSala(8, 'cert'); },
+      onNo: () => habla('¡Feliz cumpleaños, Bubú!', 1.1) });
+  }
+};
+
+/* ════════ CERTIFICADO ════════ */
+function pintaCert() {
+  const col = Object.keys(V).map(k => {
+    const v = V[k];
+    return '<div><b>' + v.e + '</b>' +
+      '<span style="--c:' + PC.yo + '">yo ' + v.yo + '</span>' +
+      '<span style="--c:' + PC.tu + '">tú ' + v.tu + '</span>' +
+      '<span style="--c:' + PC.el + '">él ' + v.el + '</span></div>';
+  }).join('');
+  const rep = ['gato', 'perro', 'mono', 'nina', 'nino'].map(k => '<span style="--c:' + PC.el + '">' + PERS[k].e + ' ' + esc(PERS[k].suj.toLowerCase()) + '</span>').join('') +
+    COMIDAS.map(k => '<span style="--c:' + QUE_C + '">' + OBJ[k].e + ' ' + esc(OBJ[k].t) + '</span>').join('');
+  const hoy = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+  $('#cert-caja').innerHTML = bubuHTML() +
+    '<div class="lbl caso">CASO N.º 002 · RESUELTO ✅</div>' +
+    '<h2>📜 Certificado de detective</h2>' +
+    '<div class="nom">' + esc(S.nombre || 'Mi nombre') + '</div>' +
+    '<div style="font-weight:900;font-size:clamp(17px,2.6vw,22px)">⭐ ' + S.estrellas + ' de 8 pistas · 🧒 ' + S.tu + ' – ' + S.profe + ' 👩‍🏫 · ' + esc(hoy) + '</div>' +
+    '<div style="font-weight:800;margin-top:6px">Culpable: 🐱 el gato · Sentencia: comprar un pastel fantasma 👻🎂</div>' +
+    '<h3>🆕 Yo, tú, él: ¡ya lo sé!</h3><div class="conj">' + col + '</div>' +
+    '<h3>🧠 Y también sé:</h3><div class="pal">' + rep + '</div>' +
+    '<div class="deber">📝 Misión en casa: entrevista a alguien de tu familia en español. Pregunta «¿Qué comes? ¿Qué quieres? ¿Tienes…?» y apunta sus respuestas: «Mi mamá come…». ¡Trae el informe a la próxima clase!</div>' +
+    '<div style="margin-top:12px;font-family:\'Fredoka\',system-ui,sans-serif;font-weight:600;font-size:20px">Firmado: Bubú 👻, el gato 🐱 (arrepentido) y tu profe</div>';
+}
+$('#btn-imprimir').onclick = () => window.print();
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1026 @@
+<!--META
+titulo: Lo que de verdad pasó · pretérito irregular
+tema: pretérito indefinido irregular frecuente (ser/ir, hacer, tener, estar, decir, ver)
+objetivo: Cuenta lo que hizo y lo que le pasó con fui, fue, hice, tuve, estuve, dije y vi, sin regularizarlos ni ponerles tilde.
+nivel: A2
+edad: 11-13
+duracion: 50
+ruta: Contando mi semana
+ruta_objetivo: contar lo que hizo y lo que le pasó, encadenando el pasado con conectores de tiempo
+orden: 2 de 5
+tipo: clase
+requisitos: conjuga los verbos regulares en pretérito con la tilde de yo y él/ella (clase 1 de la ruta, El Reportero de Ayer)
+salida: usa los seis irregulares frecuentes en yo, tú y él/ella sin decir «hací», «tení» ni «vió»
+personaje: Mateo, el reportero
+serie: ninguna
+mecanicas: semáforo de dos botones, toca el intruso, memoria de parejas, carrera contra el reloj, ordenar la frase, ruleta, verdad o bulo con el profe, ganar hablando
+tarea_pdf: si
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lo que de verdad pasó — pretérito irregular (clase de 50 min)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#0B1226;
+  --violeta:#2B2A6E;
+  --nube:#F3F5FF;
+  --tinta:#141737;
+  --gris:#7178AC;
+  --sol:#FFC93C;
+  /* un color fijo por verbo, en todas las actividades */
+  --c-ir:#FF5A5F;      /* ir / ser */
+  --c-hacer:#FF9F1C;   /* hacer */
+  --c-tener:#F7D02C;   /* tener */
+  --c-estar:#2EC4B6;   /* estar */
+  --c-decir:#3EA0FF;   /* decir */
+  --c-ver:#B07CFF;     /* ver */
+  --c-reg:#9AA3D9;     /* regulares de la clase 1 */
+  --c-rosa:#FF6FB5;
+  --ok:#12B76A;
+  --mal:#E14B3D;
+  --sombra:0 10px 0 rgba(0,0,0,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Nunito',system-ui,sans-serif;
+  background:
+    radial-gradient(900px 460px at 4% -6%, #5C1913 0%, transparent 60%),
+    radial-gradient(900px 500px at 98% 2%, #1B3A78 0%, transparent 58%),
+    radial-gradient(700px 420px at 40% 104%, #3A1E5E 0%, transparent 62%),
+    radial-gradient(600px 380px at 100% 80%, #0E4A44 0%, transparent 60%),
+    var(--noche);
+  background-attachment:fixed;
+  color:var(--nube);min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:'Fredoka',sans-serif;font-weight:600;letter-spacing:-.01em;margin:0}
+.mono{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:.7rem}
+button{font-family:inherit;cursor:pointer;border:none}
+:focus-visible{outline:4px solid var(--sol);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1020px;margin:0 auto;padding:14px 16px 120px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- cabecera ---------- */
+header.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:8px;z-index:40;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:10px 14px;backdrop-filter:blur(8px)}
+.marca{display:flex;align-items:center;gap:10px;margin-right:auto}
+.marca .logo{font-size:1.7rem;line-height:1}
+.marca b{font-family:'Fredoka';font-size:1.05rem;display:block;line-height:1.1}
+.marca small{font-size:.72rem;color:#FFC9BE}
+.chip{display:flex;align-items:center;gap:6px;background:rgba(255,201,60,.16);border:1px solid rgba(255,201,60,.55);color:var(--sol);padding:7px 13px;border-radius:99px;font-weight:900;font-size:1.05rem}
+.mini{background:rgba(255,255,255,.12);color:var(--nube);border:1px solid rgba(255,255,255,.25);padding:8px 12px;border-radius:11px;font-weight:700;font-size:.85rem}
+.mini:hover{background:rgba(255,255,255,.22)}
+.mini[aria-pressed="true"]{background:var(--sol);color:var(--tinta);border-color:var(--sol)}
+
+/* ---------- pantallas ---------- */
+.pant{display:none}
+.pant.on{display:block;animation:sube .4s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes sube{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.orden{font-family:'Fredoka';font-weight:600;font-size:clamp(28px,6vw,48px);line-height:1.08;margin:6px 0 14px;text-align:center}
+.en{display:none;color:#C9B8FF;font-size:.9em;font-style:italic;margin-top:4px}
+body.en-on .en{display:block}
+.profe{display:none;border-left:6px solid var(--sol);background:rgba(255,201,60,.12);color:#FFE08A;border-radius:0 14px 14px 0;padding:12px 14px;margin:16px 0;font-size:.95rem;line-height:1.55}
+body.profe-on .profe{display:block}
+.profe b{color:#fff}
+.profe .guion{display:block;background:rgba(0,0,0,.28);border-radius:9px;padding:8px 10px;margin:6px 0;color:#fff;font-style:italic}
+
+/* ---------- Mateo habla ---------- */
+.mateo{display:flex;align-items:flex-end;gap:12px;margin:12px 0 6px}
+.mateo .cara{flex:0 0 auto;width:clamp(64px,11vw,92px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  font-size:clamp(38px,7vw,58px);background:linear-gradient(145deg,#FF5A5F,#FF9F1C);border:5px solid #fff;box-shadow:var(--sombra)}
+.mateo .bocadillo{position:relative;background:#fff;color:var(--tinta);border-radius:22px;padding:12px 18px;font-family:'Fredoka';
+  font-size:clamp(18px,2.8vw,24px);line-height:1.25;box-shadow:var(--sombra)}
+.mateo .bocadillo:before{content:"";position:absolute;left:-12px;bottom:16px;border:12px solid transparent;border-right-color:#fff;border-left:0}
+.mateo .bocadillo small{display:block;font-family:'Space Mono';font-size:.62rem;letter-spacing:.14em;color:var(--gris);text-transform:uppercase;margin-bottom:2px}
+
+/* ---------- inicio y menú ---------- */
+.hero{text-align:center;margin:20px 0 6px}
+.hero .kicker{font-family:'Space Mono';font-size:.72rem;letter-spacing:.16em;color:#FFB2A6;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,7vw,64px);line-height:1;margin:8px 0}
+.hero p{color:#DCC9FF;margin:0 auto;max-width:56ch}
+.nombre-box{display:flex;justify-content:center;margin:16px 0 4px}
+.nombre-box input{font-family:'Fredoka';font-size:clamp(20px,3.4vw,28px);padding:12px 18px;border-radius:16px;border:5px solid #fff;width:100%;max-width:440px;text-align:center;color:var(--tinta)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
+.tarjeta{position:relative;text-align:left;border-radius:26px;padding:18px 18px 16px;color:var(--tinta);border:6px solid rgba(255,255,255,.9);
+  box-shadow:var(--sombra);transition:transform .15s;min-height:156px;display:flex;flex-direction:column;gap:4px}
+.tarjeta:hover{transform:translateY(-4px) rotate(-.6deg)}
+.tarjeta .e{font-size:clamp(46px,8vw,64px);line-height:1}
+.tarjeta b{font-family:'Fredoka';font-size:clamp(20px,2.6vw,25px);line-height:1.1}
+.tarjeta span{font-size:.95rem;font-weight:700;opacity:.85}
+.tarjeta .min{position:absolute;top:12px;right:14px;font-family:'Space Mono';font-size:.7rem;font-weight:700;background:rgba(255,255,255,.6);padding:3px 8px;border-radius:99px}
+.tarjeta.hecha{filter:grayscale(1);opacity:.55}
+.tarjeta.hecha:after{content:"✓";position:absolute;right:14px;bottom:8px;font-family:'Fredoka';font-size:46px;color:var(--tinta)}
+.tarjeta.candado{background:#3a3f6b!important;color:#c9cdf3}
+.tarjeta.candado .e{filter:grayscale(1)}
+.tarjeta.especial{background:linear-gradient(135deg,#fff,#E7E9FF)}
+
+/* ---------- barra de actividad ---------- */
+.actbar{display:flex;align-items:center;gap:12px;margin:16px 0 4px;flex-wrap:wrap}
+.volver{background:#fff;color:var(--tinta);font-family:'Fredoka';font-size:clamp(17px,2.4vw,21px);padding:10px 18px;border-radius:14px;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.actbar h2{font-size:clamp(20px,3.2vw,28px);margin-right:auto}
+.prog{display:flex;align-items:center;gap:10px;font-family:'Space Mono';font-weight:700;font-size:1.05rem}
+.prog .pista{width:clamp(110px,22vw,200px);height:14px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+.prog .pista i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sol),var(--c-rosa));transition:width .35s}
+
+/* ---------- piezas comunes ---------- */
+.escena{background:var(--nube);color:var(--tinta);border-radius:30px;padding:clamp(18px,3vw,30px);box-shadow:var(--sombra);text-align:center}
+.grande{font-family:'Fredoka';font-weight:600;font-size:clamp(30px,6.4vw,56px);line-height:1.15}
+.ops{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:18px}
+.op{font-family:'Fredoka';font-weight:600;font-size:clamp(22px,3.6vw,32px);padding:16px 30px;border-radius:22px;background:#fff;color:var(--tinta);border:6px solid #DDE3FF;box-shadow:0 7px 0 #C4CBF2;min-width:130px;transition:transform .1s}
+.op:hover{transform:translateY(-3px)}
+.op.bien{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:0 7px 0 #0B7C48}
+.op.malo{background:var(--mal);border-color:var(--mal);color:#fff;box-shadow:0 7px 0 #8E2A20;animation:tiembla .35s}
+@keyframes tiembla{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.msg{min-height:1.6em;font-family:'Fredoka';font-size:clamp(19px,3vw,25px);margin-top:16px}
+.btn{font-family:'Fredoka';font-weight:600;font-size:clamp(20px,3.2vw,28px);padding:16px 40px;border-radius:20px;color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.25)}
+.btn.verde{background:var(--ok)}
+.btn.rojo{background:var(--mal)}
+.btn.sol{background:var(--sol);color:var(--tinta)}
+.btn.lila{background:var(--violeta)}
+.verbo{font-weight:700;padding:0 .18em;border-radius:.25em;color:var(--tinta)}
+
+/* tarjetas que giran: los seis rebeldes */
+.rebeldes{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.flip{perspective:1000px;background:none;padding:0;height:300px;text-align:left}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip[aria-pressed="true"] .in{transform:rotateY(180deg)}
+.flip .ca,.flip .cb{position:absolute;inset:0;backface-visibility:hidden;border-radius:28px;border:7px solid #fff;box-shadow:var(--sombra);padding:16px;color:var(--tinta)}
+.flip .ca{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.flip .ca .e{font-size:clamp(70px,13vw,110px);line-height:1}
+.flip .ca b{font-family:'Fredoka';font-size:clamp(26px,4vw,36px)}
+.flip .ca small{font-family:'Space Mono';font-size:.7rem;letter-spacing:.12em}
+.flip .cb{transform:rotateY(180deg);background:#fff;display:flex;flex-direction:column;gap:6px}
+.flip .cb .formas{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:1.06rem}
+.flip .cb .formas i{font-style:normal;color:var(--gris);font-weight:700}
+.flip .cb .formas b{font-family:'Fredoka';font-size:1.2rem}
+.flip .cb .ej{margin-top:auto;font-family:'Fredoka';font-size:1.2rem;padding:8px 10px;border-radius:12px}
+.descubre{display:none;margin-top:16px}
+.descubre.on{display:block;animation:sube .4s}
+
+/* memoria */
+.memo{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:640px){.memo{grid-template-columns:repeat(3,1fr)}}
+.carta{aspect-ratio:3/4;border-radius:22px;border:6px solid #fff;background:linear-gradient(145deg,#2B2A6E,#5A3FA0);box-shadow:var(--sombra);
+  font-family:'Fredoka';font-weight:600;font-size:clamp(19px,3vw,26px);color:#fff;display:grid;place-items:center;padding:6px;text-align:center}
+.carta .dorso{font-size:clamp(40px,8vw,64px)}
+.carta.vista,.carta.par{color:var(--tinta)}
+.carta.par{opacity:.6;transform:scale(.95)}
+.carta .e{display:block;font-size:clamp(34px,6vw,54px);line-height:1}
+
+/* reloj de la carrera */
+.reloj{height:18px;border-radius:99px;background:#DDE3FF;overflow:hidden;margin:6px auto 16px;max-width:520px}
+.reloj i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--ok),var(--sol),var(--mal))}
+.persona{display:inline-block;font-family:'Space Mono';font-weight:700;font-size:clamp(16px,2.4vw,20px);background:var(--violeta);color:#fff;padding:5px 12px;border-radius:10px;margin-bottom:6px}
+
+/* ordenar la frase */
+.linea{min-height:86px;border:5px dashed #C4CBF2;border-radius:22px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:8px 0 16px}
+.fichas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ficha{font-family:'Fredoka';font-weight:600;font-size:clamp(20px,3.2vw,28px);padding:12px 20px;border-radius:16px;background:#fff;color:var(--tinta);border:5px solid #DDE3FF;box-shadow:0 6px 0 #C4CBF2}
+.ficha.puesta{box-shadow:none}
+
+/* ruleta */
+.ruleta-zona{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ruleta{position:relative;width:clamp(240px,48vw,340px);aspect-ratio:1}
+.rueda{width:100%;height:100%;border-radius:50%;border:8px solid #fff;box-shadow:var(--sombra);transition:transform 2.6s cubic-bezier(.15,.85,.2,1)}
+.rueda{position:relative}
+.rueda .gajo{position:absolute;transform:translate(-50%,-50%);font-size:clamp(26px,5vw,38px);line-height:1;pointer-events:none}
+.aguja{position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-size:44px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.3));z-index:2}
+.pregunta{font-family:'Fredoka';font-weight:600;font-size:clamp(24px,4.6vw,40px);line-height:1.15;padding:14px 18px;border-radius:22px;color:var(--tinta)}
+.botonera{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+
+/* verdad o bulo */
+.preguntas-profe{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;text-align:left}
+.pp{border-radius:22px;border:6px solid #fff;padding:14px 16px;color:var(--tinta);font-family:'Fredoka';font-size:clamp(20px,2.8vw,25px);box-shadow:var(--sombra);text-align:left}
+.pp small{display:block;font-family:'Nunito';font-weight:700;font-size:.85rem;opacity:.8}
+.pp.hecha{opacity:.5}
+
+/* certificado */
+.cert{background:#fff;color:var(--tinta);border-radius:12px;padding:clamp(20px,4vw,40px);border:10px double var(--c-ir);outline:6px solid var(--c-decir);outline-offset:6px;text-align:center;margin:20px auto;max-width:860px}
+.cert .tit{font-family:'Space Mono';letter-spacing:.2em;font-size:.8rem;color:var(--gris);text-transform:uppercase}
+.cert h2{font-size:clamp(28px,5vw,46px);color:var(--violeta);margin:6px 0}
+.cert .nom{font-family:'Fredoka';font-size:clamp(36px,7vw,62px);color:var(--c-ir);border-bottom:4px solid #DDE3FF;display:inline-block;padding:0 20px;margin:6px 0 10px}
+.cert .lista{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.cert .lista span{font-family:'Fredoka';font-size:1.15rem;padding:7px 13px;border-radius:12px;color:var(--tinta)}
+.cert .deber{background:#F3F5FF;border-radius:14px;padding:12px 16px;text-align:left;margin-top:14px}
+@media print{
+  body{background:#fff}
+  header.top,.volver,.actbar,.profe,.noimp{display:none!important}
+  .pant{display:none!important}
+  #p-cert{display:block!important}
+  .cert{margin:0 auto}
+}
+
+/* plan */
+table.plan{width:100%;border-collapse:collapse;font-size:1rem}
+table.plan td,table.plan th{padding:9px 10px;border-bottom:1px solid #DDE3FF;text-align:left;vertical-align:top}
+table.plan th{font-family:'Space Mono';font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+.escena.izq{text-align:left}
+.escena.izq h3{color:var(--violeta);margin:14px 0 6px}
+.escena.izq p,.escena.izq li{line-height:1.55}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="marca">
+    <span class="logo">🗞️</span>
+    <span><b>Lo que de verdad pasó</b><small>Pretérito irregular · clase 2 de 5 · Contando mi semana</small></span>
+  </div>
+  <div class="chip" title="Estrellas">⭐ <span id="estrellas">0</span> / 9</div>
+  <button class="mini" id="btn-en" aria-pressed="false">English</button>
+  <button class="mini" id="btn-audio" title="Escuchar">🔊</button>
+  <button class="mini" id="btn-profe" aria-pressed="false">Modo profe</button>
+</header>
+
+<!-- ═══════════════ MENÚ ═══════════════ -->
+<section class="pant on" id="p-menu">
+  <div class="hero">
+    <div class="kicker">La redacción · segunda edición</div>
+    <h1>Lo que de verdad pasó</h1>
+    <p>Mateo escribió la noticia de ayer con verbos normales. Pero los testigos hablan con <b>verbos rebeldes</b>.</p>
+    <span class="en">Mateo wrote yesterday's story with regular verbs. But the witnesses use irregular ("rebel") verbs.</span>
+  </div>
+  <div class="mateo" style="justify-content:center">
+    <div class="cara">🎙️</div>
+    <div class="bocadillo"><small>Mateo, el reportero</small>Ayer <span class="verbo" style="background:var(--c-reg)">hablé</span> con la vecina. Ella me <span class="verbo" style="background:var(--c-decir)">dijo</span> la verdad.</div>
+  </div>
+  <div class="nombre-box"><input id="nombre" placeholder="Escribe tu nombre" aria-label="Nombre del alumno"></div>
+
+  <div class="menu" id="menu"></div>
+
+  <div class="profe">
+    <b>Cómo va esta clase:</b> es un menú, no un recorrido. El orden recomendado es el de los números, pero cada actividad funciona sola. Cada una tiene un número fijo de ítems, se cierra sola y da una estrella. Con las 9 se abre el certificado.
+    <span class="guion">"Hoy hay nueve retos. Cada reto es una estrella. Con las nueve, certificado. ¿Empezamos por la 1?"</span>
+    <b>Criterio general:</b> si a los 25 minutos no habéis llegado a la 6, salta directamente a la 8 (ruleta) y a la 9 (el profe). Las actividades de hablar son las que no se pueden quedar fuera. La 3 y la 5 son las que se pueden saltar.
+  </div>
+</section>
+
+<!-- ═══════════════ 1 · REPASO ═══════════════ -->
+<section class="pant" id="p-a1" data-act="a1">
+  <div class="actbar"><button class="volver">← Menú</button><h2>1 · Ayer, en regular</h2><div class="prog"><span class="cuenta">0 / 6</span><span class="pista"><i></i></span></div></div>
+  <div class="mateo"><div class="cara">🎙️</div><div class="bocadillo"><small>Mateo</small>Primero, los verbos de la semana pasada. Los normales.</div></div>
+  <div class="orden">¿Cuál es? Ayer…</div>
+  <div class="escena">
+    <div class="grande" id="a1-frase"></div>
+    <div class="ops" id="a1-ops"></div>
+    <div class="msg" id="a1-msg"></div>
+  </div>
+  <span class="en">Pick the right past form. These are the regular verbs from last class.</span>
+  <div class="profe">
+    <b>Objetivo:</b> que la tilde de yo y él/ella de la clase 1 esté fresca, porque la actividad 4 depende de ella.
+    <span class="guion">"Seis frases de la semana pasada. Lee la frase entera en voz alta antes de tocar."</span>
+    <b>Criterio:</b> si falla 2 o más de las 6, no sigas con los rebeldes todavía: abre la clase 1, actividad 02 (Titulares), un minuto, y vuelve. Si acierta las 6 a la primera, salta a la 2 sin comentar nada.
+  </div>
+</section>
+
+<!-- ═══════════════ 2 · LOS SEIS REBELDES ═══════════════ -->
+<section class="pant" id="p-a2" data-act="a2">
+  <div class="actbar"><button class="volver">← Menú</button><h2>2 · Los seis rebeldes</h2><div class="prog"><span class="cuenta">0 / 6</span><span class="pista"><i></i></span></div></div>
+  <div class="mateo"><div class="cara">🎙️</div><div class="bocadillo"><small>Mateo</small>Estos seis no siguen las reglas. Y salen en todas las historias.</div></div>
+  <div class="orden">Toca y escucha</div>
+  <div class="rebeldes" id="rebeldes"></div>
+  <div class="escena descubre" id="a2-descubre">
+    <div class="grande">¿Ves alguna tilde?</div>
+    <div class="ops"><span class="op" style="cursor:default"><span class="verbo" style="background:var(--c-reg)">jugó</span> ✏️</span><span class="op" style="cursor:default"><span class="verbo" style="background:var(--c-ir)">fue</span> ✋</span></div>
+    <div class="msg">Los rebeldes <b>no llevan tilde</b>. Nunca.</div>
+    <div class="msg" style="margin-top:4px">hic<b>e</b> · hiz<b>o</b> &nbsp;·&nbsp; tuv<b>e</b> · tuv<b>o</b> &nbsp;·&nbsp; dij<b>e</b> · dij<b>o</b></div>
+    <span class="en">The rebels never take a written accent. Most of them: yo ends in -e, él/ella in -o.</span>
+    <div class="botonera"><button class="btn sol" id="a2-fin">¡Entendido! ⭐</button></div>
+  </div>
+  <div class="profe">
+    <b>Objetivo:</b> presentar los seis y que el alumno descubra solo las dos pistas: no hay tilde y casi todos hacen yo <b>-e</b> / él <b>-o</b>.
+    <span class="guion">"Dale la vuelta a cada tarjeta y lee yo y él en voz alta. Cuando acabes las seis, te hago una pregunta."</span>
+    Cuando aparezca «¿Ves alguna tilde?», pregunta antes de que lo lea: <span class="guion">"La semana pasada, ¿quién llevaba tilde? ¿Y aquí?"</span>
+    <b>Criterio:</b> si dice que <i>fue</i> e <i>ir</i> no pueden ser el mismo verbo, confírmalo: "fue sirve para ir y para ser; lo sabes por la frase: <i>fue al cine</i> / <i>fue genial</i>". No expliques más. <i>Vi / vio</i> casi es regular; lo que importa es que no lleva tilde.
+  </div>
+</section>
+
+<!-- ═══════════════ 3 · PAREJAS ═══════════════ -->
+<section class="pant" id="p-a3" data-act="a3">
+  <div class="actbar"><button class="volver">← Menú</button><h2>3 · Parejas</h2><div class="prog"><span class="cuenta">0 / 6</span><span class="pista"><i></i></span></div></div>
+  <div class="mateo"><div class="cara">🎙️</div><div class="bocadillo"><small>Mateo</small>Cada verbo tiene su forma de «yo». Encuentra las parejas.</div></div>
+  <div class="orden">Encuentra las parejas</div>
+  <div class="memo" id="memo"></div>
+  <div class="msg" id="a3-msg" style="text-align:center"></div>
+  <span class="en">Match each infinitive with its "yo" form in the past.</span>
+  <div class="profe">
+    <b>Objetivo:</b> fijar la forma de yo, que es la que más va a usar contando su semana.
+    <span class="guion">"Cada vez que encuentres una pareja, di una frase con ella. Fui… ¿adónde?"</span>
+    <b>Criterio:</b> si en 3 minutos no ha encontrado 4 parejas, no es memoria, es que no reconoce las formas: vuelve a la 2 y dale la vuelta a las tarjetas otra vez. Es la actividad que se puede saltar si vais justos.
+  </div>
+</section>
+
+<!-- ═══════════════ 4 · ¿LLEVA TILDE? ═══════════════ -->
+<section class="pant" id="p-a4" data-act="a4">
+  <div class="actbar"><button class="volver">← Menú</button><h2>4 · ¿Lleva tilde?</h2><div class="prog"><span class="cuenta">0 / 10</span><span class="pista"><i></i></span></div></div>
+  <div class="mateo"><div class="cara">🎙️</div><div class="bocadillo"><small>Mateo</small>Mi corrector borró todas las tildes. ¡Ayúdame!</div></div>
+  <div class="orden">¿Lleva tilde?</div>
+  <div class="escena">
+    <div class="grande" id="a4-pal" style="font-size:clamp(48px,11vw,96px)"></div>
+    <div class="ops">
+      <button class="op" id="a4-si">✏️ Sí</button>
+      <button class="op" id="a4-no">✋ No</button>
+    </div>
+    <div class="msg" id="a4-msg"></div>
+  </div>
+  <span class="en">Regular verbs (last class) take an accent in yo and él/ella. Rebels never do.</span>
+  <div class="profe">
+    <b>Objetivo:</b> la reaparición forzada de la clase 1. No se puede ganar sin saber que <i>jugó</i> lleva tilde y <i>fue</i> no.
+    <span class="guion">"Primero piensa: ¿es normal o rebelde? Si es normal y es yo o él, tilde. Si es rebelde, nunca."</span>
+    <b>Criterio:</b> si falla dos regulares seguidos, el problema es de la clase 1 (no de hoy): para y repasa la regla con <i>hablé / habló</i>. Si falla irregulares poniendo tilde, es exactamente el error que esta clase quiere matar: haz que lo diga en voz alta, "fue sin tilde", y sigue.
+  </div>
+</section>
+
+<!-- ═══════════════ 5 · LA FALSA ═══════════════ -->
+<section class="pant" id="p-a5" data-act="a5">
+  <div class="actbar"><button class="volver">← Menú</button><h2>5 · Pillar al mentiroso</h2><div class="prog"><span class="cuenta">0 / 8</span><span class="pista"><i></i></span></div></div>
+  <div class="mateo"><div class="cara">🎙️</div><div class="bocadillo"><small>Mateo</small>En cada titular hay una palabra que no existe.</div></div>
+  <div class="orden">Toca la falsa</div>
+  <div class="escena">
+    <div class="ops" id="a5-ops" style="margin-top:0"></div>
+    <div class="msg" id="a5-msg"></div>
+  </div>
+  <span class="en">One of the four words doesn't exist in Spanish. Find it.</span>
+  <div class="profe">
+    <b>Objetivo:</b> que reconozca las formas «regularizadas» que dicen casi todos los alumnos (hací, tení, decí, vió) como lo que son: palabras que no existen.
+    <span class="guion">"Una de las cuatro no existe. Tócala y dime cómo es la buena."</span>
+    <b>Criterio:</b> la estrella se gana al tocar la falsa, pero <b>exige la buena en voz alta</b> antes de pasar ("hací no existe → hice"). Si no la sabe, que vuelva a la 2 a mirar la tarjeta, y regresa. Si acierta 8 de 8 sin dudar, la 3 (parejas) ya no hace falta.
+  </div>
+</section>
+
+<!-- ═══════════════ 6 · CARRERA ═══════════════ -->
+<section class="pant" id="p-a6" data-act="a6">
+  <div class="actbar"><button class="volver">← Menú</button><h2>6 · Carrera de la redacción</h2><div class="prog"><span class="cuenta">0 / 10</span><span class="pista"><i></i></span></div></div>
+  <div class="mateo"><div class="cara">🎙️</div><div class="bocadillo"><small>Mateo</small>¡El periódico sale en ocho segundos! Rápido.</div></div>
+  <div class="orden">Rápido: ¿cuál es?</div>
+  <div class="escena">
+    <div id="a6-inicio">
+      <div class="grande">10 verbos · 8 segundos cada uno</div>
+      <div class="msg">Para la estrella: 7 de 10.</div>
+      <div class="botonera"><button class="btn verde" id="a6-go">¡Ya! ⏱️</button></div>
+    </div>
+    <div id="a6-juego" style="display:none">
+      <div class="reloj"><i id="a6-reloj"></i></div>
+      <div class="persona" id="a6-pers"></div>
+      <div class="grande" id="a6-verbo"></div>
+      <div class="ops" id="a6-ops"></div>
+      <div class="msg" id="a6-msg"></div>
+    </div>
+  </div>
+  <span class="en">Choose the right form before the clock runs out. You need 7 out of 10.</span>
+  <div class="profe">
+    <b>Objetivo:</b> automatizar. Aquí ya no se piensa la regla, se reconoce la forma.
+    <span class="guion">"Ocho segundos por verbo. Si llegas a siete, estrella. Si no, otra vuelta."</span>
+    <b>Criterio:</b> si no llega a 7 dos veces seguidas, no le hagas repetir una tercera: pasa a la 7 (ordenar), que va sin reloj, y vuelve a la carrera al final. Fíjate en qué falla: si es <i>tú</i> (hicistes), recuérdale la regla de la clase 1: tú nunca termina en -s.
+  </div>
+</section>
+
+<!-- ═══════════════ 7 · ORDENA LA NOTICIA ═══════════════ -->
+<section class="pant" id="p-a7" data-act="a7">
+  <div class="actbar"><button class="volver">← Menú</button><h2>7 · Monta la noticia</h2><div class="prog"><span class="cuenta">0 / 6</span><span class="pista"><i></i></span></div></div>
+  <div class="mateo"><div class="cara">🎙️</div><div class="bocadillo"><small>Mateo</small>Se me cayeron las palabras de los titulares.</div></div>
+  <div class="orden">Ordena la frase</div>
+  <div class="escena">
+    <div class="linea" id="a7-linea"></div>
+    <div class="fichas" id="a7-fichas"></div>
+    <div class="msg" id="a7-msg"></div>
+    <div class="botonera noimp"><button class="mini" id="a7-borrar" style="color:var(--tinta);background:#E7E9FF;border-color:#C4CBF2">↺ Empezar la frase</button></div>
+  </div>
+  <span class="en">Tap the words in the right order. Then read the sentence out loud.</span>
+  <div class="profe">
+    <b>Objetivo:</b> ver los rebeldes dentro de frases reales, con quién, dónde y cuándo.
+    <span class="guion">"Cuando la frase esté completa, léela en voz alta. Y luego cámbiala: dila de ti."</span>
+    <b>Criterio:</b> después de cada frase, pide la versión personal ("El sábado fui al cine" → "El sábado yo fui a…"). Si en la tercera frase todavía la monta palabra por palabra sin leer el verbo, señala el verbo de color primero: "empieza por la palabra de color".
+  </div>
+</section>
+
+<!-- ═══════════════ 8 · RULETA ═══════════════ -->
+<section class="pant" id="p-a8" data-act="a8">
+  <div class="actbar"><button class="volver">← Menú</button><h2>8 · Rueda de prensa</h2><div class="prog"><span class="cuenta">0 / 6</span><span class="pista"><i></i></span></div></div>
+  <div class="mateo"><div class="cara">🎙️</div><div class="bocadillo"><small>Mateo</small>Ahora el entrevistado eres tú. Gira la ruleta.</div></div>
+  <div class="orden">Gira y responde</div>
+  <div class="escena">
+    <div class="ruleta-zona">
+      <div class="ruleta"><div class="aguja">🔻</div><div class="rueda" id="rueda"></div></div>
+      <button class="btn lila" id="a8-girar">Girar 🎡</button>
+      <div class="pregunta" id="a8-preg" style="display:none"></div>
+      <div class="msg" id="a8-pista" style="margin-top:0"></div>
+      <div class="botonera" id="a8-botones" style="display:none">
+        <button class="btn verde" id="a8-ok">Lo dijo ✓</button>
+        <button class="btn rojo" id="a8-otra">Otra vez</button>
+      </div>
+    </div>
+    <div class="msg" id="a8-msg"></div>
+  </div>
+  <span class="en">Spin, read the question and answer out loud with the verb in the past. The teacher decides.</span>
+  <div class="profe">
+    <b>Objetivo:</b> ganar hablando. El ordenador no juzga nada: decides tú.
+    <span class="guion">"Responde con una frase entera y con el verbo de la pregunta. No vale «sí» ni «al cine»."</span>
+    <b>Cuenta como ✓:</b> una frase con el rebelde bien conjugado en yo (fui, hice, tuve, estuve, dije, vi), aunque haya otros errores. <b>Otra vez:</b> regulariza (hací, tení), lo dice en presente, o responde con una palabra suelta.
+    <b>Criterio:</b> después de cada ✓ haz una repregunta rápida sin botón ("¿Y con quién fuiste?"). Es el entrenamiento para la parte hablada de la evaluación.
+  </div>
+</section>
+
+<!-- ═══════════════ 9 · VERDAD O BULO ═══════════════ -->
+<section class="pant" id="p-a9" data-act="a9">
+  <div class="actbar"><button class="volver">← Menú</button><h2>9 · El profe, ¿dice la verdad?</h2><div class="prog"><span class="cuenta">0 / 6</span><span class="pista"><i></i></span></div></div>
+  <div class="mateo"><div class="cara">🎙️</div><div class="bocadillo"><small>Mateo</small>Entrevista al profe. Ojo: en una respuesta <b>miente</b>.</div></div>
+  <div class="orden" id="a9-orden">Pregunta al profe</div>
+  <div class="escena">
+    <div id="a9-lista" class="preguntas-profe"></div>
+    <div id="a9-paso" style="display:none">
+      <div class="pregunta" id="a9-preg"></div>
+      <div class="msg" id="a9-instr"></div>
+      <div class="grande" id="a9-modelo" style="font-size:clamp(24px,4.4vw,38px);color:var(--gris)"></div>
+      <div class="botonera" id="a9-b1"><button class="btn sol" id="a9-resp">El profe ya respondió →</button></div>
+      <div class="botonera" id="a9-b2" style="display:none">
+        <button class="btn verde" id="a9-ok">Lo dijo ✓</button>
+        <button class="btn rojo" id="a9-otra">Otra vez</button>
+      </div>
+    </div>
+    <div id="a9-final" style="display:none">
+      <div class="grande">¿Cuál es la mentira?</div>
+      <div class="msg">Dilo en voz alta: «El profe no fue… / no hizo…»</div>
+      <div class="botonera">
+        <button class="btn verde" id="a9-acierta">¡Lo pilló! 🕵️</button>
+        <button class="btn lila" id="a9-falla">No lo pilló 😎</button>
+      </div>
+    </div>
+    <div class="msg" id="a9-msg"></div>
+  </div>
+  <span class="en">Ask your teacher the question (tú form). Then tell the class what they said (él/ella form). One answer is a lie!</span>
+  <div class="profe">
+    <b>Antes de empezar, decide en secreto cuál de las seis respuestas va a ser mentira.</b> Que sea creíble.
+    <span class="guion">"Ahora tú eres el reportero. Me haces seis preguntas sobre mi fin de semana. En una te voy a mentir. Al final me pillas."</span>
+    <b>Cada pregunta tiene dos pasos:</b> 1) el alumno te la lee (forma tú: <i>¿Adónde fuiste?</i>) y respondes en yo; 2) el alumno lo cuenta en él/ella (<i>El profe fue al…</i>) y tú pulsas ✓.
+    <b>Criterio:</b> responde con detalles reales y con los mismos rebeldes, para que los oiga en yo. Si al contarlo dice «el profe fui», no pulses ✓: señala la línea gris de modelo. Pase lo que pase con la mentira, la estrella se gana.
+  </div>
+</section>
+
+<!-- ═══════════════ CERTIFICADO ═══════════════ -->
+<section class="pant" id="p-cert">
+  <div class="actbar noimp"><button class="volver">← Menú</button><h2>Certificado</h2></div>
+  <div class="cert">
+    <div class="tit">La redacción · Contando mi semana · clase 2 de 5</div>
+    <h2>Certificado de reportero</h2>
+    <div>Este certificado es para</div>
+    <div class="nom" id="cert-nom">________</div>
+    <div style="font-size:1.12rem;max-width:60ch;margin:0 auto">que ya cuenta <b>lo que de verdad pasó</b> con los seis verbos rebeldes del pasado, sin inventarlos y sin ponerles tilde.</div>
+    <div class="lista" id="cert-lista"></div>
+    <div style="font-size:.95rem;color:var(--gris)">Y repasó los regulares de la clase 1:</div>
+    <div class="lista" id="cert-repaso"></div>
+    <div style="font-family:'Fredoka';font-size:1.3rem;margin-top:8px">⭐ <span id="cert-estrellas">0</span> / 9 estrellas</div>
+    <div class="deber">
+      <b>📝 Deber para la próxima clase</b><br>
+      Escribe <b>seis frases sobre tu fin de semana</b>, una con cada rebelde: <i>fui, hice, tuve, estuve, dije, vi</i>. Ninguna lleva tilde.<br>
+      Trae las frases en papel: en la clase 3 las vamos a ordenar con <i>primero, luego, al final</i>.
+    </div>
+    <div class="botonera noimp"><button class="btn sol" onclick="window.print()">Imprimir 🖨️</button></div>
+  </div>
+  <div class="profe">
+    <b>Cierre:</b> lee en voz alta la lista de formas del certificado y que el alumno diga una frase con la que elija.
+    <span class="guion">"La próxima clase traes tus seis frases. Con ellas vamos a contar tu fin de semana en orden: primero, luego, al final."</span>
+    <b>Criterio:</b> si el certificado se queda con menos de 9 estrellas por falta de tiempo, imprímelo igual desde aquí con Modo profe → el botón de abajo, pero apunta qué actividad faltó para abrir con ella la clase 3.
+    <div class="botonera" style="justify-content:flex-start"><button class="mini" id="cert-forzar">Abrir el certificado sin las 9 ⭐</button></div>
+  </div>
+</section>
+
+<!-- ═══════════════ PLAN DE CLASE ═══════════════ -->
+<section class="pant" id="p-plan">
+  <div class="actbar"><button class="volver">← Menú</button><h2>Plan de clase</h2></div>
+  <div class="escena izq">
+    <p><b>Ruta:</b> Contando mi semana · <b>clase 2 de 5</b> · A2 · 11-13 años · 50 min.</p>
+    <p><b>Objetivo (can-do):</b> cuenta lo que hizo y lo que le pasó con <i>fui, fue, hice, tuve, estuve, dije</i> y <i>vi</i>, sin regularizarlos ni ponerles tilde.</p>
+    <p><b>Entra sabiendo:</b> el pretérito regular de -ar, -er, -ir con la tilde de yo y él/ella (clase 1, <i>El Reportero de Ayer</i>).<br>
+    <b>Sale pudiendo:</b> usar los seis irregulares en yo, tú y él/ella sin decir «hací», «tení» ni «vió».</p>
+    <table class="plan">
+      <tr><th>Min</th><th>Actividad</th><th>Para qué</th></tr>
+      <tr><td>0-4</td><td>1 · Ayer, en regular</td><td>Repaso de la clase 1 (reaparición forzada)</td></tr>
+      <tr><td>4-11</td><td>2 · Los seis rebeldes</td><td>Presentación + descubrimiento: sin tilde, yo -e / él -o</td></tr>
+      <tr><td>11-15</td><td>3 · Parejas</td><td>Fijar la forma de yo (se puede saltar)</td></tr>
+      <tr><td>15-20</td><td>4 · ¿Lleva tilde?</td><td>Contraste regular / irregular: exige la clase 1</td></tr>
+      <tr><td>20-24</td><td>5 · Pillar al mentiroso</td><td>Reconocer las formas inventadas (se puede saltar)</td></tr>
+      <tr><td>24-29</td><td>6 · Carrera</td><td>Automatizar con reloj (el sistema extra de la clase)</td></tr>
+      <tr><td>29-34</td><td>7 · Monta la noticia</td><td>Los rebeldes dentro de frases reales</td></tr>
+      <tr><td>34-41</td><td>8 · Rueda de prensa</td><td>Ganar hablando en yo</td></tr>
+      <tr><td>41-48</td><td>9 · El profe, ¿dice la verdad?</td><td>Preguntar en tú, contar en él/ella</td></tr>
+      <tr><td>48-50</td><td>Certificado</td><td>Cierre y deber</td></tr>
+    </table>
+    <h3>Lo que prepara para la clase 3</h3>
+    <p>El deber son seis frases del fin de semana, una por rebelde. En la clase 3 (<i>Primero, luego, al final</i>) esas frases son el material: se ordenan con conectores. Si el alumno no las trae, empieza la clase 3 escribiéndolas con él en 3 minutos.</p>
+    <h3>Qué mira la evaluación (clase 5)</h3>
+    <ul>
+      <li>Reconocer <i>fue / va</i>, <i>dijo / dice</i>, <i>fueron / van</i>.</li>
+      <li>Escribir <i>fue, dijo, tuviste</i> a partir del infinitivo.</li>
+      <li>Hablar: «un irregular sin regularizar», «usa estuvo o fue bien», «usa hice o tuve bien».</li>
+    </ul>
+    <p>Si en la evaluación salen fallos de la clase 2, se repiten aquí las actividades <b>5</b> y <b>8</b>.</p>
+    <h3>Sistemas</h3>
+    <p>Estrellas (9) y certificado, como siempre. Sistema extra de esta clase: <b>el reloj</b>, solo en la 6. Personaje: Mateo, el reportero de la clase 1.</p>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ══════════ datos ══════════ */
+var C = {ir:"var(--c-ir)", hacer:"var(--c-hacer)", tener:"var(--c-tener)", estar:"var(--c-estar)", decir:"var(--c-decir)", ver:"var(--c-ver)", reg:"var(--c-reg)"};
+var PERS = ["yo","tú","él / ella","nosotros","vosotros","ellos / ellas"];
+
+var REBELDES = [
+  {k:"ir",    inf:"ir · ser", e:"🚌", f:["fui","fuiste","fue","fuimos","fuisteis","fueron"], ej:"Fui al cine. ¡Fue genial!"},
+  {k:"hacer", inf:"hacer",    e:"📝", f:["hice","hiciste","hizo","hicimos","hicisteis","hicieron"], ej:"Hice los deberes."},
+  {k:"tener", inf:"tener",    e:"📚", f:["tuve","tuviste","tuvo","tuvimos","tuvisteis","tuvieron"], ej:"Tuve un examen."},
+  {k:"estar", inf:"estar",    e:"🏠", f:["estuve","estuviste","estuvo","estuvimos","estuvisteis","estuvieron"], ej:"Estuve en casa."},
+  {k:"decir", inf:"decir",    e:"💬", f:["dije","dijiste","dijo","dijimos","dijisteis","dijeron"], ej:"Dije la verdad."},
+  {k:"ver",   inf:"ver",      e:"📺", f:["vi","viste","vio","vimos","visteis","vieron"], ej:"Vi una película."}
+];
+function colorDe(forma){
+  for(var i=0;i<REBELDES.length;i++){ if(REBELDES[i].f.indexOf(forma)>=0) return C[REBELDES[i].k]; }
+  return C.reg;
+}
+function pinta(forma){ return '<span class="verbo" style="background:'+colorDe(forma)+'">'+forma+'</span>'; }
+
+var A1 = [
+  {f:"Ayer yo ___ con Ana.", inf:"hablar", ok:"hablé", x:["hablo","hablí"]},
+  {f:"Él ___ pizza.", inf:"comer", ok:"comió", x:["comé","come"]},
+  {f:"Nosotros ___ música.", inf:"escuchar", ok:"escuchamos", x:["escuchemos","escuchó"]},
+  {f:"Tú ___ un mensaje.", inf:"escribir", ok:"escribiste", x:["escribistes","escribió"]},
+  {f:"Ella ___ mucho.", inf:"estudiar", ok:"estudió", x:["estudio","estudí"]},
+  {f:"Ellos ___ en el parque.", inf:"correr", ok:"corrieron", x:["correron","corrió"]}
+];
+
+var A4 = [
+  {s:"jugo", t:true, b:"jugó"}, {s:"fue", t:false, b:"fue"}, {s:"comio", t:true, b:"comió"},
+  {s:"hizo", t:false, b:"hizo"}, {s:"hable", t:true, b:"hablé"}, {s:"tuve", t:false, b:"tuve"},
+  {s:"escribio", t:true, b:"escribió"}, {s:"vio", t:false, b:"vio"}, {s:"estuvo", t:false, b:"estuvo"},
+  {s:"bebi", t:true, b:"bebí"}
+];
+
+var A5 = [
+  {o:["hizo","fue","tuve","hací"], buena:"hice"},
+  {o:["estuve","dijo","vimos","tenió"], buena:"tuvo"},
+  {o:["fuimos","hice","viste","decí"], buena:"dije"},
+  {o:["tuvo","fueron","dije","vió"], buena:"vio"},
+  {o:["hicimos","estuvo","vi","fué"], buena:"fue"},
+  {o:["dijeron","tuviste","fue","hicistes"], buena:"hiciste"},
+  {o:["vio","hiciste","estuvimos","dició"], buena:"dijo"},
+  {o:["fui","tuvieron","dijiste","estó"], buena:"estuve"}
+]; /* la falsa es siempre la última del array; se baraja al pintar */
+
+var A6 = [
+  {p:"yo", v:"ir", ok:"fui", x:["fue","fuí"]},
+  {p:"él", v:"hacer", ok:"hizo", x:["hació","hice"]},
+  {p:"yo", v:"tener", ok:"tuve", x:["tení","tuvo"]},
+  {p:"ella", v:"estar", ok:"estuvo", x:["estó","estuve"]},
+  {p:"yo", v:"decir", ok:"dije", x:["decí","dijo"]},
+  {p:"él", v:"ver", ok:"vio", x:["vió","vi"]},
+  {p:"ellos", v:"ir", ok:"fueron", x:["fuieron","fue"]},
+  {p:"tú", v:"hacer", ok:"hiciste", x:["haciste","hicistes"]},
+  {p:"nosotros", v:"tener", ok:"tuvimos", x:["tenimos","tuvemos"]},
+  {p:"ellos", v:"decir", ok:"dijeron", x:["dijieron","decieron"]}
+];
+
+var A7 = [
+  ["El sábado","fui","al cine","con mi hermano."],
+  ["Mi madre","hizo","una tarta","enorme."],
+  ["Ayer","tuve","un examen","de matemáticas."],
+  ["Nosotros","estuvimos","en la playa","todo el día."],
+  ["Mi amigo","me","dijo","un secreto."],
+  ["Anoche","vi","un partido","increíble."]
+];
+
+var A8 = [
+  {k:"ir",    e:"🚌", p:"¿Adónde fuiste el sábado? ¿Cómo fue?", pi:"Yo fui a… · Fue…"},
+  {k:"hacer", e:"📝", p:"¿Qué hiciste anoche después de cenar?", pi:"Yo hice…"},
+  {k:"tener", e:"📚", p:"¿Tuviste un examen esta semana? ¿De qué?", pi:"Yo tuve…"},
+  {k:"estar", e:"🏠", p:"¿Dónde estuviste el domingo por la tarde?", pi:"Yo estuve en…"},
+  {k:"decir", e:"💬", p:"¿Qué te dijo tu mejor amigo ayer?", pi:"Me dijo que…"},
+  {k:"ver",   e:"📺", p:"¿Qué viste ayer en la tele o en YouTube?", pi:"Yo vi…"}
+];
+
+var A9 = [
+  {k:"ir",    p:"¿Adónde fuiste el sábado?", m:"El profe fue a…"},
+  {k:"hacer", p:"¿Qué hiciste el domingo?", m:"El profe hizo…"},
+  {k:"tener", p:"¿Tuviste un día difícil esta semana?", m:"El profe tuvo…"},
+  {k:"estar", p:"¿Dónde estuviste anoche?", m:"El profe estuvo en…"},
+  {k:"decir", p:"¿Qué te dijo alguien hoy?", m:"Alguien le dijo…"},
+  {k:"ver",   p:"¿Qué viste en la tele esta semana?", m:"El profe vio…"}
+];
+
+var ACTS = [
+  {id:"a1", e:"⏪", t:"Ayer, en regular", d:"Repaso de la clase 1", min:4, c:C.reg},
+  {id:"a2", e:"😈", t:"Los seis rebeldes", d:"Toca, escucha y repite", min:7, c:C.ir},
+  {id:"a3", e:"🃏", t:"Parejas", d:"Verbo y su forma de «yo»", min:4, c:C.hacer},
+  {id:"a4", e:"✏️", t:"¿Lleva tilde?", d:"Normal o rebelde", min:5, c:C.tener},
+  {id:"a5", e:"🕵️", t:"Pillar al mentiroso", d:"Una palabra no existe", min:4, c:C.estar},
+  {id:"a6", e:"⏱️", t:"Carrera", d:"Ocho segundos por verbo", min:5, c:C.decir},
+  {id:"a7", e:"🧩", t:"Monta la noticia", d:"Ordena la frase", min:5, c:C.ver},
+  {id:"a8", e:"🎡", t:"Rueda de prensa", d:"Gira y responde hablando", min:7, c:"var(--c-rosa)"},
+  {id:"a9", e:"🤥", t:"¿El profe miente?", d:"Pregunta y pilla la mentira", min:7, c:"#7EE081"}
+];
+
+/* ══════════ estado y utilidades ══════════ */
+var estrellas = 0, nombre = "", hechas = {}, forzado = false;
+function barajar(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function hablar(t){ try{ var u = new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,"")); u.lang="es-ES"; u.rate=.9; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
+function $(id){ return document.getElementById(id); }
+function progreso(act, n, total){
+  var s = $("p-"+act);
+  s.querySelector(".cuenta").textContent = n+" / "+total;
+  s.querySelector(".pista i").style.width = (n/total*100)+"%";
+}
+function cerrar(act){
+  if(hechas[act]) return;
+  hechas[act] = true; estrellas++;
+  $("estrellas").textContent = estrellas;
+  hablar("¡Muy bien! Una estrella.");
+  setTimeout(function(){ ir("menu"); }, 1700);
+}
+
+/* ══════════ navegación ══════════ */
+var INITS = {};
+function ir(p){
+  [].slice.call(document.querySelectorAll(".pant")).forEach(function(s){ s.classList.remove("on"); });
+  $("p-"+p).classList.add("on");
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(p==="menu") pintaMenu();
+  if(p==="cert") pintaCert();
+  if(INITS[p] && !hechas[p]) INITS[p]();
+}
+[].slice.call(document.querySelectorAll(".volver")).forEach(function(b){ b.onclick = function(){ parar6(); ir("menu"); }; });
+
+function pintaMenu(){
+  var m = $("menu"); m.innerHTML = "";
+  ACTS.forEach(function(a,i){
+    var b = document.createElement("button");
+    b.className = "tarjeta" + (hechas[a.id] ? " hecha" : "");
+    b.style.background = a.c;
+    b.innerHTML = '<span class="min">'+a.min+' min</span><span class="e">'+a.e+'</span><b>'+(i+1)+'. '+a.t+'</b><span>'+a.d+'</span>';
+    b.onclick = function(){ ir(a.id); };
+    m.appendChild(b);
+  });
+  var abierto = estrellas >= 9 || forzado;
+  var c = document.createElement("button");
+  c.className = "tarjeta especial" + (abierto ? "" : " candado");
+  c.innerHTML = '<span class="e">'+(abierto?"🏆":"🔒")+'</span><b>Certificado</b><span>'+(abierto?"¡Ya puedes abrirlo!":"Se abre con 9 ⭐")+'</span>';
+  c.onclick = function(){ if(abierto) ir("cert"); else hablar("Te faltan "+(9-estrellas)+" estrellas"); };
+  m.appendChild(c);
+  var p = document.createElement("button");
+  p.className = "tarjeta especial";
+  p.innerHTML = '<span class="e">📋</span><b>Plan de clase</b><span>Para el profe</span>';
+  p.onclick = function(){ ir("plan"); };
+  m.appendChild(p);
+}
+
+/* ══════════ cabecera ══════════ */
+$("btn-profe").onclick = function(){ var on = document.body.classList.toggle("profe-on"); this.setAttribute("aria-pressed", on?"true":"false"); };
+$("btn-en").onclick = function(){ var on = document.body.classList.toggle("en-on"); this.setAttribute("aria-pressed", on?"true":"false"); };
+$("btn-audio").onclick = function(){ hablar("fui, hice, tuve, estuve, dije, vi"); };
+$("nombre").addEventListener("input", function(){ nombre = this.value.trim(); });
+$("cert-forzar").onclick = function(){ forzado = true; ir("cert"); };
+
+/* ══════════ 1 · repaso regular ══════════ */
+var a1i = 0;
+INITS.a1 = function(){ a1i = 0; progreso("a1",0,A1.length); pinta1(); };
+function pinta1(){
+  var it = A1[a1i];
+  $("a1-frase").innerHTML = it.f.replace("___",'<span style="border-bottom:5px solid var(--gris);padding:0 .6em">&nbsp;</span>') + ' <small style="color:var(--gris);font-size:.55em">('+it.inf+')</small>';
+  $("a1-msg").textContent = "";
+  var ops = $("a1-ops"); ops.innerHTML = "";
+  barajar([it.ok].concat(it.x)).forEach(function(o){
+    var b = document.createElement("button"); b.className = "op"; b.textContent = o;
+    b.onclick = function(){
+      if(o === it.ok){
+        b.classList.add("bien"); hablar(it.f.replace("___", o));
+        a1i++; progreso("a1",a1i,A1.length);
+        $("a1-msg").textContent = "¡Eso es! Léela entera.";
+        setTimeout(function(){ if(a1i >= A1.length){ $("a1-msg").textContent = "¡Repaso completo! ⭐"; cerrar("a1"); } else pinta1(); }, 1300);
+      } else { b.classList.add("malo"); $("a1-msg").textContent = "Esa no. ¿Lleva tilde?"; }
+    };
+    ops.appendChild(b);
+  });
+}
+
+/* ══════════ 2 · los seis rebeldes ══════════ */
+var vistos2 = {};
+INITS.a2 = function(){
+  vistos2 = {}; progreso("a2",0,6); $("a2-descubre").classList.remove("on");
+  var cont = $("rebeldes"); cont.innerHTML = "";
+  REBELDES.forEach(function(r){
+    var b = document.createElement("button");
+    b.className = "flip"; b.setAttribute("aria-pressed","false");
+    var filas = r.f.map(function(f,i){ return '<i>'+PERS[i]+'</i><b>'+f+'</b>'; }).join("");
+    b.innerHTML = '<div class="in"><div class="ca" style="background:'+C[r.k]+'"><span class="e">'+r.e+'</span><b>'+r.inf+'</b><small>TOCA PARA VER</small></div>'+
+      '<div class="cb" style="border-color:'+C[r.k]+'"><div class="formas">'+filas+'</div><div class="ej" style="background:'+C[r.k]+'">'+r.e+' '+r.ej+'</div></div></div>';
+    b.onclick = function(){
+      var on = b.getAttribute("aria-pressed")==="true";
+      b.setAttribute("aria-pressed", on?"false":"true");
+      if(!on){
+        hablar(r.f[0]+", "+r.f[2]+". "+r.ej);
+        if(!vistos2[r.k]){ vistos2[r.k]=true; var n = Object.keys(vistos2).length; progreso("a2",n,6);
+          if(n===6) setTimeout(function(){ $("a2-descubre").classList.add("on"); $("a2-descubre").scrollIntoView({behavior:"smooth",block:"center"}); }, 900); }
+      }
+    };
+    cont.appendChild(b);
+  });
+};
+$("a2-fin").onclick = function(){ cerrar("a2"); };
+
+/* ══════════ 3 · parejas ══════════ */
+var abiertas3 = [], pares3 = 0, bloqueo3 = false;
+INITS.a3 = function(){
+  pares3 = 0; abiertas3 = []; bloqueo3 = false; progreso("a3",0,6); $("a3-msg").textContent = "";
+  var cartas = [];
+  REBELDES.forEach(function(r){
+    cartas.push({k:r.k, txt:'<span class="e">'+r.e+'</span>'+r.inf.split(" ·")[0]});
+    cartas.push({k:r.k, txt:'yo<br><b style="font-size:1.25em">'+r.f[0]+'</b>', voz:"yo "+r.f[0]});
+  });
+  var m = $("memo"); m.innerHTML = "";
+  barajar(cartas).forEach(function(c){
+    var b = document.createElement("button"); b.className = "carta";
+    b.innerHTML = '<span class="dorso">❓</span>';
+    b.onclick = function(){
+      if(bloqueo3 || b.classList.contains("vista") || b.classList.contains("par")) return;
+      b.classList.add("vista"); b.style.background = C[c.k]; b.innerHTML = '<span>'+c.txt+'</span>';
+      if(c.voz) hablar(c.voz);
+      abiertas3.push({b:b,c:c});
+      if(abiertas3.length === 2){
+        var x = abiertas3[0], y = abiertas3[1]; abiertas3 = [];
+        if(x.c.k === y.c.k){
+          x.b.classList.add("par"); y.b.classList.add("par"); pares3++; progreso("a3",pares3,6);
+          $("a3-msg").textContent = "¡Pareja! Di una frase.";
+          if(pares3 === 6){ $("a3-msg").textContent = "¡Todas! ⭐"; cerrar("a3"); }
+        } else {
+          bloqueo3 = true; $("a3-msg").textContent = "No son pareja.";
+          setTimeout(function(){
+            [x.b,y.b].forEach(function(z){ z.classList.remove("vista"); z.style.background = ""; z.innerHTML = '<span class="dorso">❓</span>'; });
+            bloqueo3 = false;
+          }, 1100);
+        }
+      }
+    };
+    m.appendChild(b);
+  });
+};
+
+/* ══════════ 4 · ¿lleva tilde? ══════════ */
+var a4i = 0, a4bloq = false, a4orden = [];
+INITS.a4 = function(){ a4i = 0; a4orden = barajar(A4); progreso("a4",0,A4.length); pinta4(); };
+function pinta4(){ a4bloq = false; $("a4-pal").textContent = a4orden[a4i].s; $("a4-pal").style.color = ""; $("a4-msg").textContent = ""; $("a4-si").className = "op"; $("a4-no").className = "op"; }
+function resp4(dice, boton){
+  if(a4bloq) return;
+  var it = a4orden[a4i];
+  if(dice === it.t){
+    a4bloq = true; boton.classList.add("bien");
+    $("a4-pal").innerHTML = pinta(it.b);
+    $("a4-msg").textContent = it.t ? "Normal → con tilde." : "Rebelde → sin tilde.";
+    hablar(it.b);
+    a4i++; progreso("a4",a4i,A4.length);
+    setTimeout(function(){ if(a4i >= A4.length){ $("a4-msg").textContent = "¡Corrector arreglado! ⭐"; cerrar("a4"); } else pinta4(); }, 1400);
+  } else {
+    boton.classList.add("malo");
+    $("a4-msg").textContent = "Piensa: ¿es normal o rebelde?";
+    setTimeout(function(){ boton.className = "op"; }, 600);
+  }
+}
+$("a4-si").onclick = function(){ resp4(true, this); };
+$("a4-no").onclick = function(){ resp4(false, this); };
+
+/* ══════════ 5 · la falsa ══════════ */
+var a5i = 0;
+INITS.a5 = function(){ a5i = 0; progreso("a5",0,A5.length); pinta5(); };
+function pinta5(){
+  var it = A5[a5i], falsa = it.o[3];
+  $("a5-msg").textContent = "";
+  var ops = $("a5-ops"); ops.innerHTML = "";
+  barajar(it.o).forEach(function(o){
+    var b = document.createElement("button"); b.className = "op"; b.textContent = o;
+    b.onclick = function(){
+      if(ops.dataset.bloq === "1") return;
+      if(o === falsa){
+        ops.dataset.bloq = "1"; b.classList.add("malo"); b.style.textDecoration = "line-through";
+        $("a5-msg").innerHTML = "«"+falsa+"» no existe. Se dice "+pinta(it.buena)+". ¡Dilo!";
+        hablar("Se dice "+it.buena);
+        a5i++; progreso("a5",a5i,A5.length);
+        setTimeout(function(){ ops.dataset.bloq = "0"; if(a5i >= A5.length){ $("a5-msg").textContent = "¡Pillaste a todos! ⭐"; cerrar("a5"); } else pinta5(); }, 2200);
+      } else {
+        b.classList.add("bien"); $("a5-msg").textContent = "Esa existe. Busca otra.";
+      }
+    };
+    ops.appendChild(b);
+  });
+}
+
+/* ══════════ 6 · carrera ══════════ */
+var a6i = 0, a6aciertos = 0, a6timer = null, a6orden = [], a6bloq = false;
+var TIEMPO = 8000;
+INITS.a6 = function(){ parar6(); $("a6-inicio").style.display = ""; $("a6-juego").style.display = "none"; progreso("a6",0,A6.length); };
+function parar6(){ if(a6timer){ clearTimeout(a6timer); a6timer = null; } }
+$("a6-go").onclick = function(){
+  a6i = 0; a6aciertos = 0; a6orden = barajar(A6);
+  $("a6-inicio").style.display = "none"; $("a6-juego").style.display = "";
+  pinta6();
+};
+function pinta6(){
+  a6bloq = false;
+  var it = a6orden[a6i];
+  $("a6-pers").textContent = it.p;
+  $("a6-verbo").innerHTML = '<span class="verbo" style="background:'+C[it.v]+'">'+it.v+'</span>';
+  $("a6-msg").textContent = "Aciertos: "+a6aciertos;
+  var ops = $("a6-ops"); ops.innerHTML = "";
+  barajar([it.ok].concat(it.x)).forEach(function(o){
+    var b = document.createElement("button"); b.className = "op"; b.textContent = o;
+    b.onclick = function(){ if(a6bloq) return; fin6(o === it.ok, b); };
+    ops.appendChild(b);
+  });
+  var r = $("a6-reloj");
+  r.style.transition = "none"; r.style.width = "100%";
+  void r.offsetWidth;
+  r.style.transition = "width "+(TIEMPO/1000)+"s linear"; r.style.width = "0%";
+  parar6(); a6timer = setTimeout(function(){ fin6(false, null); }, TIEMPO);
+}
+function fin6(bien, boton){
+  a6bloq = true; parar6();
+  var it = a6orden[a6i];
+  var r = $("a6-reloj"); r.style.width = getComputedStyle(r).width; r.style.transition = "none";
+  if(bien){ a6aciertos++; boton.classList.add("bien"); $("a6-msg").textContent = "¡Sí! Aciertos: "+a6aciertos; }
+  else {
+    if(boton) boton.classList.add("malo");
+    [].slice.call($("a6-ops").children).forEach(function(b){ if(b.textContent === it.ok) b.classList.add("bien"); });
+    $("a6-msg").textContent = (boton ? "No: " : "¡Tiempo! ") + it.p + " " + it.ok;
+  }
+  a6i++; progreso("a6",a6i,A6.length);
+  setTimeout(function(){
+    if(a6i < A6.length){ pinta6(); return; }
+    $("a6-juego").style.display = "none"; $("a6-inicio").style.display = "";
+    if(a6aciertos >= 7){
+      $("a6-inicio").querySelector(".grande").textContent = a6aciertos+" de 10. ¡Periódico en la calle! ⭐";
+      $("a6-go").style.display = "none";
+      cerrar("a6");
+    } else {
+      $("a6-inicio").querySelector(".grande").textContent = a6aciertos+" de 10. ¡Casi! Otra vuelta.";
+      progreso("a6",0,A6.length);
+    }
+  }, 1300);
+}
+
+/* ══════════ 7 · ordenar la frase ══════════ */
+var a7i = 0, a7pos = 0;
+INITS.a7 = function(){ a7i = 0; progreso("a7",0,A7.length); pinta7(); };
+function esVerbo(w){ return REBELDES.some(function(r){ return r.f.indexOf(w) >= 0; }); }
+function pinta7(){
+  a7pos = 0; $("a7-msg").textContent = ""; $("a7-linea").innerHTML = "";
+  var f = $("a7-fichas"); f.innerHTML = "";
+  barajar(A7[a7i].map(function(w,i){ return {w:w,i:i}; })).forEach(function(o){
+    var b = document.createElement("button"); b.className = "ficha"; b.textContent = o.w;
+    if(esVerbo(o.w)){ b.style.background = colorDe(o.w); b.style.borderColor = "#fff"; }
+    b.onclick = function(){
+      if(o.i === a7pos){
+        a7pos++; b.classList.add("puesta"); $("a7-linea").appendChild(b); b.onclick = null;
+        if(a7pos === A7[a7i].length){
+          var frase = A7[a7i].join(" ");
+          hablar(frase); $("a7-msg").textContent = "¡Noticia! Léela en voz alta.";
+          a7i++; progreso("a7",a7i,A7.length);
+          setTimeout(function(){ if(a7i >= A7.length){ $("a7-msg").textContent = "¡Seis noticias! ⭐"; cerrar("a7"); } else pinta7(); }, 2600);
+        }
+      } else {
+        b.classList.remove("malo"); void b.offsetWidth; b.style.animation = "tiembla .35s";
+        setTimeout(function(){ b.style.animation = ""; }, 400);
+        $("a7-msg").textContent = "Esa todavía no.";
+      }
+    };
+    f.appendChild(b);
+  });
+}
+$("a7-borrar").onclick = function(){ if(!hechas.a7 && a7i < A7.length) pinta7(); };
+
+/* ══════════ 8 · ruleta ══════════ */
+var a8hechos = {}, a8actual = null, a8giro = 0, a8girando = false;
+INITS.a8 = function(){
+  a8hechos = {}; a8actual = null; progreso("a8",0,6);
+  var rueda = $("rueda"), n = A8.length, paso = 360/n, grad = [];
+  A8.forEach(function(it,i){ grad.push(C[it.k]+" "+(i*paso)+"deg "+((i+1)*paso)+"deg"); });
+  rueda.style.background = "conic-gradient("+grad.join(",")+")";
+  rueda.innerHTML = "";
+  A8.forEach(function(it,i){
+    var g = document.createElement("span"); g.className = "gajo"; g.id = "slice-"+i;
+    var a = (i+.5)*paso*Math.PI/180;
+    g.style.left = (50 + 33*Math.sin(a))+"%";
+    g.style.top = (50 - 33*Math.cos(a))+"%";
+    g.textContent = it.e;
+    rueda.appendChild(g);
+  });
+  $("a8-preg").style.display = "none"; $("a8-botones").style.display = "none"; $("a8-pista").textContent = ""; $("a8-msg").textContent = "";
+  $("a8-girar").style.display = "";
+};
+$("a8-girar").onclick = function(){
+  if(a8girando) return;
+  var libres = []; A8.forEach(function(it,i){ if(!a8hechos[i]) libres.push(i); });
+  if(!libres.length) return;
+  var elegido = libres[Math.floor(Math.random()*libres.length)];
+  var paso = 360/A8.length;
+  var centro = (elegido+.5)*paso;
+  var actualMod = a8giro % 360;
+  a8giro += 360*4 + ((360 - centro) - actualMod + 360) % 360;
+  a8girando = true; $("a8-girar").style.display = "none";
+  $("a8-preg").style.display = "none"; $("a8-pista").textContent = ""; $("a8-msg").textContent = "";
+  $("rueda").style.transform = "rotate("+a8giro+"deg)";
+  var espera = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 50 : 2700;
+  setTimeout(function(){
+    a8girando = false; a8actual = elegido;
+    var it = A8[elegido];
+    var p = $("a8-preg"); p.style.display = ""; p.style.background = C[it.k]; p.textContent = it.e+" "+it.p;
+    $("a8-pista").textContent = "Dilo en voz alta: "+it.pi;
+    $("a8-botones").style.display = "";
+    hablar(it.p);
+  }, espera);
+};
+$("a8-ok").onclick = function(){
+  if(a8actual === null) return;
+  a8hechos[a8actual] = true;
+  var sl = $("slice-"+a8actual); if(sl) sl.textContent = "✅";
+  a8actual = null;
+  var n = Object.keys(a8hechos).length; progreso("a8",n,6);
+  $("a8-botones").style.display = "none"; $("a8-pista").textContent = "";
+  if(n >= 6){ $("a8-msg").textContent = "¡Rueda de prensa terminada! ⭐"; $("a8-preg").style.display = "none"; cerrar("a8"); }
+  else { $("a8-msg").textContent = "¡Bien dicho! Gira otra vez."; $("a8-girar").style.display = ""; }
+};
+$("a8-otra").onclick = function(){ $("a8-msg").textContent = "Otra vez, con una frase entera."; };
+
+/* ══════════ 9 · verdad o bulo ══════════ */
+var a9hechos = {}, a9actual = null;
+INITS.a9 = function(){ a9hechos = {}; a9actual = null; progreso("a9",0,6); lista9(); };
+function lista9(){
+  $("a9-paso").style.display = "none"; $("a9-final").style.display = "none"; $("a9-lista").style.display = "";
+  $("a9-orden").textContent = "Pregunta al profe"; $("a9-msg").textContent = "";
+  var l = $("a9-lista"); l.innerHTML = "";
+  A9.forEach(function(it,i){
+    var b = document.createElement("button"); b.className = "pp" + (a9hechos[i] ? " hecha" : "");
+    b.style.background = C[it.k];
+    b.innerHTML = (a9hechos[i] ? "✅ " : "")+it.p+'<small>'+(a9hechos[i] ? "Hecha" : "Toca para preguntar")+'</small>';
+    b.onclick = function(){ if(!a9hechos[i]) paso9(i); };
+    l.appendChild(b);
+  });
+}
+function paso9(i){
+  a9actual = i; var it = A9[i];
+  $("a9-lista").style.display = "none"; $("a9-paso").style.display = "";
+  $("a9-orden").textContent = "Pregunta al profe";
+  var p = $("a9-preg"); p.style.background = C[it.k]; p.textContent = it.p;
+  $("a9-instr").textContent = "1 · Léesela al profe. Escucha.";
+  $("a9-modelo").textContent = "";
+  $("a9-b1").style.display = ""; $("a9-b2").style.display = "none";
+}
+$("a9-resp").onclick = function(){
+  var it = A9[a9actual];
+  $("a9-orden").textContent = "Cuéntalo tú";
+  $("a9-instr").textContent = "2 · Cuéntalo: ¿qué hizo el profe?";
+  $("a9-modelo").textContent = it.m;
+  $("a9-b1").style.display = "none"; $("a9-b2").style.display = "";
+};
+$("a9-ok").onclick = function(){
+  a9hechos[a9actual] = true;
+  var n = Object.keys(a9hechos).length; progreso("a9",n,6);
+  if(n >= 6){
+    $("a9-paso").style.display = "none"; $("a9-lista").style.display = "none"; $("a9-final").style.display = "";
+    $("a9-orden").textContent = "¿Verdad o mentira?";
+  } else lista9();
+};
+$("a9-otra").onclick = function(){ $("a9-instr").textContent = "Otra vez: el profe fue / hizo / tuvo…"; };
+$("a9-acierta").onclick = function(){ $("a9-msg").textContent = "¡Reportero de verdad! ⭐"; $("a9-final").style.display = "none"; cerrar("a9"); };
+$("a9-falla").onclick = function(){ $("a9-msg").textContent = "El profe te engañó… ¡pero la estrella es tuya! ⭐"; $("a9-final").style.display = "none"; cerrar("a9"); };
+
+/* ══════════ certificado ══════════ */
+function pintaCert(){
+  $("cert-nom").textContent = nombre || "________";
+  $("cert-estrellas").textContent = estrellas;
+  var l = $("cert-lista"); l.innerHTML = "";
+  REBELDES.forEach(function(r){
+    [r.f[0], r.f[2]].forEach(function(f){
+      var s = document.createElement("span"); s.style.background = C[r.k];
+      s.textContent = r.e+" "+f; l.appendChild(s);
+    });
+  });
+  var rp = $("cert-repaso"); rp.innerHTML = "";
+  ["🗣️ hablé","🍕 comió","🎧 escuchamos","✉️ escribiste","📖 estudió","🏃 corrieron"].forEach(function(t){
+    var s = document.createElement("span"); s.style.background = C.reg; s.textContent = t; rp.appendChild(s);
+  });
+}
+
+pintaMenu();
+})();
+</script>
+</body>
+</html>

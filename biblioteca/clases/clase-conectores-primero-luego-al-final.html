@@ -1,0 +1,1074 @@
+<!--META
+titulo: Primero, luego, al final · los conectores de tiempo
+tema: conectores de tiempo para ordenar el pasado (primero, luego, después, más tarde, al final) (repaso: pretérito regular e irregular frecuente)
+objetivo: Cuenta lo que hizo el fin de semana en orden, encadenando cinco acciones en pretérito con primero, luego, después, más tarde y al final, sin repetir «y luego».
+nivel: A2
+edad: 11-13
+duracion: 50
+ruta: Contando mi semana
+ruta_objetivo: contar lo que hizo y lo que le pasó, encadenando el pasado con conectores de tiempo
+orden: 3 de 5
+tipo: clase
+requisitos: usa el pretérito regular y los seis irregulares frecuentes (fui, hice, tuve, estuve, dije, vi) (clases 1 y 2 de la ruta)
+salida: cuenta su fin de semana en cinco acciones seguidas con cuatro conectores distintos, abriendo con primero y cerrando con al final
+personaje: Mateo, el reportero
+serie: ninguna
+mecanicas: historia con final a elegir, ordenar viñetas, el conector perdido, tus seis frases en la línea del tiempo, dados del reportero con contador de conectores, el testigo despistado, ¡Mateo se duerme! (y luego, y luego…), entrevista con repreguntas, crónica en directo
+tarea_pdf: si
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primero, luego, al final — conectores de tiempo (clase de 50 min)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#0B1226;
+  --violeta:#2B2A6E;
+  --nube:#F3F5FF;
+  --tinta:#141737;
+  --gris:#7178AC;
+  --sol:#FFC93C;
+  /* un color fijo por verbo, en todas las actividades */
+  --c-ir:#FF5A5F;      /* ir / ser */
+  --c-hacer:#FF9F1C;   /* hacer */
+  --c-tener:#F7D02C;   /* tener */
+  --c-estar:#2EC4B6;   /* estar */
+  --c-decir:#3EA0FF;   /* decir */
+  --c-ver:#B07CFF;     /* ver */
+  --c-reg:#9AA3D9;     /* regulares de la clase 1 */
+  --c-rosa:#FF6FB5;
+  --ok:#12B76A;
+  --mal:#E14B3D;
+  --sombra:0 10px 0 rgba(0,0,0,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Nunito',system-ui,sans-serif;
+  background:
+    radial-gradient(900px 460px at 4% -6%, #5C1913 0%, transparent 60%),
+    radial-gradient(900px 500px at 98% 2%, #1B3A78 0%, transparent 58%),
+    radial-gradient(700px 420px at 40% 104%, #3A1E5E 0%, transparent 62%),
+    radial-gradient(600px 380px at 100% 80%, #0E4A44 0%, transparent 60%),
+    var(--noche);
+  background-attachment:fixed;
+  color:var(--nube);min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:'Fredoka',sans-serif;font-weight:600;letter-spacing:-.01em;margin:0}
+.mono{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:.7rem}
+button{font-family:inherit;cursor:pointer;border:none}
+:focus-visible{outline:4px solid var(--sol);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1020px;margin:0 auto;padding:14px 16px 120px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- cabecera ---------- */
+header.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:8px;z-index:40;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:10px 14px;backdrop-filter:blur(8px)}
+.marca{display:flex;align-items:center;gap:10px;margin-right:auto}
+.marca .logo{font-size:1.7rem;line-height:1}
+.marca b{font-family:'Fredoka';font-size:1.05rem;display:block;line-height:1.1}
+.marca small{font-size:.72rem;color:#FFC9BE}
+.chip{display:flex;align-items:center;gap:6px;background:rgba(255,201,60,.16);border:1px solid rgba(255,201,60,.55);color:var(--sol);padding:7px 13px;border-radius:99px;font-weight:900;font-size:1.05rem}
+.mini{background:rgba(255,255,255,.12);color:var(--nube);border:1px solid rgba(255,255,255,.25);padding:8px 12px;border-radius:11px;font-weight:700;font-size:.85rem}
+.mini:hover{background:rgba(255,255,255,.22)}
+.mini[aria-pressed="true"]{background:var(--sol);color:var(--tinta);border-color:var(--sol)}
+
+/* ---------- pantallas ---------- */
+.pant{display:none}
+.pant.on{display:block;animation:sube .4s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes sube{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.orden{font-family:'Fredoka';font-weight:600;font-size:clamp(28px,6vw,48px);line-height:1.08;margin:6px 0 14px;text-align:center}
+.en{display:none;color:#C9B8FF;font-size:.9em;font-style:italic;margin-top:4px}
+body.en-on .en{display:block}
+.profe{display:none;border-left:6px solid var(--sol);background:rgba(255,201,60,.12);color:#FFE08A;border-radius:0 14px 14px 0;padding:12px 14px;margin:16px 0;font-size:.95rem;line-height:1.55}
+body.profe-on .profe{display:block}
+.profe b{color:#fff}
+.profe .guion{display:block;background:rgba(0,0,0,.28);border-radius:9px;padding:8px 10px;margin:6px 0;color:#fff;font-style:italic}
+
+/* ---------- Mateo habla ---------- */
+.mateo{display:flex;align-items:flex-end;gap:12px;margin:12px 0 6px}
+.mateo .cara{flex:0 0 auto;width:clamp(64px,11vw,92px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  font-size:clamp(38px,7vw,58px);background:linear-gradient(145deg,#FF5A5F,#FF9F1C);border:5px solid #fff;box-shadow:var(--sombra)}
+.mateo .bocadillo{position:relative;background:#fff;color:var(--tinta);border-radius:22px;padding:12px 18px;font-family:'Fredoka';
+  font-size:clamp(18px,2.8vw,24px);line-height:1.25;box-shadow:var(--sombra)}
+.mateo .bocadillo:before{content:"";position:absolute;left:-12px;bottom:16px;border:12px solid transparent;border-right-color:#fff;border-left:0}
+.mateo .bocadillo small{display:block;font-family:'Space Mono';font-size:.62rem;letter-spacing:.14em;color:var(--gris);text-transform:uppercase;margin-bottom:2px}
+
+/* ---------- inicio y menú ---------- */
+.hero{text-align:center;margin:20px 0 6px}
+.hero .kicker{font-family:'Space Mono';font-size:.72rem;letter-spacing:.16em;color:#FFB2A6;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,7vw,64px);line-height:1;margin:8px 0}
+.hero p{color:#DCC9FF;margin:0 auto;max-width:56ch}
+.nombre-box{display:flex;justify-content:center;margin:16px 0 4px}
+.nombre-box input{font-family:'Fredoka';font-size:clamp(20px,3.4vw,28px);padding:12px 18px;border-radius:16px;border:5px solid #fff;width:100%;max-width:440px;text-align:center;color:var(--tinta)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
+.tarjeta{position:relative;text-align:left;border-radius:26px;padding:18px 18px 16px;color:var(--tinta);border:6px solid rgba(255,255,255,.9);
+  box-shadow:var(--sombra);transition:transform .15s;min-height:156px;display:flex;flex-direction:column;gap:4px}
+.tarjeta:hover{transform:translateY(-4px) rotate(-.6deg)}
+.tarjeta .e{font-size:clamp(46px,8vw,64px);line-height:1}
+.tarjeta b{font-family:'Fredoka';font-size:clamp(20px,2.6vw,25px);line-height:1.1}
+.tarjeta span{font-size:.95rem;font-weight:700;opacity:.85}
+.tarjeta .min{position:absolute;top:12px;right:14px;font-family:'Space Mono';font-size:.7rem;font-weight:700;background:rgba(255,255,255,.6);padding:3px 8px;border-radius:99px}
+.tarjeta.hecha{filter:grayscale(1);opacity:.55}
+.tarjeta.hecha:after{content:"✓";position:absolute;right:14px;bottom:8px;font-family:'Fredoka';font-size:46px;color:var(--tinta)}
+.tarjeta.candado{background:#3a3f6b!important;color:#c9cdf3}
+.tarjeta.candado .e{filter:grayscale(1)}
+.tarjeta.especial{background:linear-gradient(135deg,#fff,#E7E9FF)}
+
+/* ---------- barra de actividad ---------- */
+.actbar{display:flex;align-items:center;gap:12px;margin:16px 0 4px;flex-wrap:wrap}
+.volver{background:#fff;color:var(--tinta);font-family:'Fredoka';font-size:clamp(17px,2.4vw,21px);padding:10px 18px;border-radius:14px;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.actbar h2{font-size:clamp(20px,3.2vw,28px);margin-right:auto}
+.prog{display:flex;align-items:center;gap:10px;font-family:'Space Mono';font-weight:700;font-size:1.05rem}
+.prog .pista{width:clamp(110px,22vw,200px);height:14px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+.prog .pista i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sol),var(--c-rosa));transition:width .35s}
+
+/* ---------- piezas comunes ---------- */
+.escena{background:var(--nube);color:var(--tinta);border-radius:30px;padding:clamp(18px,3vw,30px);box-shadow:var(--sombra);text-align:center}
+.grande{font-family:'Fredoka';font-weight:600;font-size:clamp(30px,6.4vw,56px);line-height:1.15}
+.ops{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:18px}
+.op{font-family:'Fredoka';font-weight:600;font-size:clamp(22px,3.6vw,32px);padding:16px 30px;border-radius:22px;background:#fff;color:var(--tinta);border:6px solid #DDE3FF;box-shadow:0 7px 0 #C4CBF2;min-width:130px;transition:transform .1s}
+.op:hover{transform:translateY(-3px)}
+.op.bien{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:0 7px 0 #0B7C48}
+.op.malo{background:var(--mal);border-color:var(--mal);color:#fff;box-shadow:0 7px 0 #8E2A20;animation:tiembla .35s}
+@keyframes tiembla{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.msg{min-height:1.6em;font-family:'Fredoka';font-size:clamp(19px,3vw,25px);margin-top:16px}
+.btn{font-family:'Fredoka';font-weight:600;font-size:clamp(20px,3.2vw,28px);padding:16px 40px;border-radius:20px;color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.25)}
+.btn.verde{background:var(--ok)}
+.btn.rojo{background:var(--mal)}
+.btn.sol{background:var(--sol);color:var(--tinta)}
+.btn.lila{background:var(--violeta)}
+.verbo{font-weight:700;padding:0 .18em;border-radius:.25em;color:var(--tinta)}
+
+/* tarjetas que giran: los seis rebeldes */
+.rebeldes{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.flip{perspective:1000px;background:none;padding:0;height:300px;text-align:left}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip[aria-pressed="true"] .in{transform:rotateY(180deg)}
+.flip .ca,.flip .cb{position:absolute;inset:0;backface-visibility:hidden;border-radius:28px;border:7px solid #fff;box-shadow:var(--sombra);padding:16px;color:var(--tinta)}
+.flip .ca{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.flip .ca .e{font-size:clamp(70px,13vw,110px);line-height:1}
+.flip .ca b{font-family:'Fredoka';font-size:clamp(26px,4vw,36px)}
+.flip .ca small{font-family:'Space Mono';font-size:.7rem;letter-spacing:.12em}
+.flip .cb{transform:rotateY(180deg);background:#fff;display:flex;flex-direction:column;gap:6px}
+.flip .cb .formas{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:1.06rem}
+.flip .cb .formas i{font-style:normal;color:var(--gris);font-weight:700}
+.flip .cb .formas b{font-family:'Fredoka';font-size:1.2rem}
+.flip .cb .ej{margin-top:auto;font-family:'Fredoka';font-size:1.2rem;padding:8px 10px;border-radius:12px}
+.descubre{display:none;margin-top:16px}
+.descubre.on{display:block;animation:sube .4s}
+
+/* memoria */
+.memo{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:640px){.memo{grid-template-columns:repeat(3,1fr)}}
+.carta{aspect-ratio:3/4;border-radius:22px;border:6px solid #fff;background:linear-gradient(145deg,#2B2A6E,#5A3FA0);box-shadow:var(--sombra);
+  font-family:'Fredoka';font-weight:600;font-size:clamp(19px,3vw,26px);color:#fff;display:grid;place-items:center;padding:6px;text-align:center}
+.carta .dorso{font-size:clamp(40px,8vw,64px)}
+.carta.vista,.carta.par{color:var(--tinta)}
+.carta.par{opacity:.6;transform:scale(.95)}
+.carta .e{display:block;font-size:clamp(34px,6vw,54px);line-height:1}
+
+/* reloj de la carrera */
+.reloj{height:18px;border-radius:99px;background:#DDE3FF;overflow:hidden;margin:6px auto 16px;max-width:520px}
+.reloj i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--ok),var(--sol),var(--mal))}
+.persona{display:inline-block;font-family:'Space Mono';font-weight:700;font-size:clamp(16px,2.4vw,20px);background:var(--violeta);color:#fff;padding:5px 12px;border-radius:10px;margin-bottom:6px}
+
+/* ordenar la frase */
+.linea{min-height:86px;border:5px dashed #C4CBF2;border-radius:22px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:8px 0 16px}
+.fichas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ficha{font-family:'Fredoka';font-weight:600;font-size:clamp(20px,3.2vw,28px);padding:12px 20px;border-radius:16px;background:#fff;color:var(--tinta);border:5px solid #DDE3FF;box-shadow:0 6px 0 #C4CBF2}
+.ficha.puesta{box-shadow:none}
+
+/* ruleta */
+.ruleta-zona{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ruleta{position:relative;width:clamp(240px,48vw,340px);aspect-ratio:1}
+.rueda{width:100%;height:100%;border-radius:50%;border:8px solid #fff;box-shadow:var(--sombra);transition:transform 2.6s cubic-bezier(.15,.85,.2,1)}
+.rueda{position:relative}
+.rueda .gajo{position:absolute;transform:translate(-50%,-50%);font-size:clamp(26px,5vw,38px);line-height:1;pointer-events:none}
+.aguja{position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-size:44px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.3));z-index:2}
+.pregunta{font-family:'Fredoka';font-weight:600;font-size:clamp(24px,4.6vw,40px);line-height:1.15;padding:14px 18px;border-radius:22px;color:var(--tinta)}
+.botonera{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+
+/* verdad o bulo */
+.preguntas-profe{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;text-align:left}
+.pp{border-radius:22px;border:6px solid #fff;padding:14px 16px;color:var(--tinta);font-family:'Fredoka';font-size:clamp(20px,2.8vw,25px);box-shadow:var(--sombra);text-align:left}
+.pp small{display:block;font-family:'Nunito';font-weight:700;font-size:.85rem;opacity:.8}
+.pp.hecha{opacity:.5}
+
+/* certificado */
+.cert{background:#fff;color:var(--tinta);border-radius:12px;padding:clamp(20px,4vw,40px);border:10px double var(--c-ir);outline:6px solid var(--c-decir);outline-offset:6px;text-align:center;margin:20px auto;max-width:860px}
+.cert .tit{font-family:'Space Mono';letter-spacing:.2em;font-size:.8rem;color:var(--gris);text-transform:uppercase}
+.cert h2{font-size:clamp(28px,5vw,46px);color:var(--violeta);margin:6px 0}
+.cert .nom{font-family:'Fredoka';font-size:clamp(36px,7vw,62px);color:var(--c-ir);border-bottom:4px solid #DDE3FF;display:inline-block;padding:0 20px;margin:6px 0 10px}
+.cert .lista{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.cert .lista span{font-family:'Fredoka';font-size:1.15rem;padding:7px 13px;border-radius:12px;color:var(--tinta)}
+.cert .deber{background:#F3F5FF;border-radius:14px;padding:12px 16px;text-align:left;margin-top:14px}
+@media print{
+  body{background:#fff}
+  header.top,.volver,.actbar,.profe,.noimp{display:none!important}
+  .pant{display:none!important}
+  #p-cert{display:block!important}
+  .cert{margin:0 auto}
+}
+
+/* plan */
+table.plan{width:100%;border-collapse:collapse;font-size:1rem}
+table.plan td,table.plan th{padding:9px 10px;border-bottom:1px solid #DDE3FF;text-align:left;vertical-align:top}
+table.plan th{font-family:'Space Mono';font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+.escena.izq{text-align:left}
+.escena.izq h3{color:var(--violeta);margin:14px 0 6px}
+.escena.izq p,.escena.izq li{line-height:1.55}
+
+/* ══════════ NUEVO EN LA CLASE 3: los conectores ══════════ */
+:root{
+  --k-primero:#12B76A;   /* abre */
+  --k-luego:#3EA0FF;     /* en medio */
+  --k-despues:#B07CFF;   /* en medio */
+  --k-mastarde:#FF9F1C;  /* en medio */
+  --k-alfinal:#FF5A5F;   /* cierra */
+}
+.con{display:inline-block;font-weight:700;padding:0 .3em;border-radius:.3em;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25);white-space:nowrap}
+.mateo .cara{transition:transform .3s}
+.mateo .cara.duerme{animation:cabeceo 1.6s ease-in-out infinite}
+@keyframes cabeceo{50%{transform:rotate(-14deg) translateY(4px)}}
+.mateo .cara.salta{animation:brinco .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes brinco{40%{transform:translateY(-22px) rotate(8deg)}}
+.zzz{position:absolute;font-family:'Fredoka';font-size:30px;color:#fff;pointer-events:none;animation:zzz 2s ease-out forwards}
+@keyframes zzz{to{transform:translate(30px,-80px) scale(1.6);opacity:0}}
+
+/* el mapa del orden: principio · en medio · final */
+.mapa-orden{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px;margin:16px 0 4px}
+.mapa-orden div{border-radius:20px;padding:12px;text-align:center;background:rgba(255,255,255,.08);border:3px solid rgba(255,255,255,.2)}
+.mapa-orden small{display:block;font-family:'Space Mono';font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#C9B8FF;margin-bottom:6px}
+.mapa-orden .con{font-family:'Fredoka';font-size:clamp(18px,2.6vw,24px);margin:3px}
+
+/* viñetas */
+.tira{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.vin{position:relative;background:#fff;color:var(--tinta);border-radius:22px;border:6px solid #fff;box-shadow:var(--sombra);padding:12px 12px 14px;min-height:190px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;transition:transform .2s}
+.vin .ico{font-size:clamp(54px,9vw,78px);line-height:1}
+.vin .tx{font-family:'Fredoka';font-size:clamp(17px,2.2vw,21px);line-height:1.2}
+.vin .con{font-family:'Fredoka';font-size:clamp(17px,2.2vw,21px);position:absolute;top:-16px;left:10px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.vin.entra{animation:entraVin .6s cubic-bezier(.2,1.4,.4,1) backwards}
+@keyframes entraVin{from{opacity:0;transform:translateX(-50px) rotate(-6deg) scale(.8)}}
+.vin.oculta{background:#2B2A6E;color:#fff;border-style:dashed;border-color:#7178AC}
+.vin.click{cursor:pointer}
+.vin.click:hover{transform:translateY(-4px) rotate(-1deg)}
+.vin.mal{animation:tiembla .35s}
+.vin.puesta{opacity:.25;pointer-events:none}
+.finales{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.final{background:linear-gradient(145deg,#FFE2E3,#fff);color:var(--tinta);border-radius:22px;border:6px solid var(--k-alfinal);padding:12px;font-family:'Fredoka';font-size:clamp(18px,2.4vw,22px);box-shadow:var(--sombra);text-align:center}
+.final .ico{display:block;font-size:56px}
+.final:hover{transform:translateY(-4px)}
+.escena-final{font-size:clamp(70px,14vw,130px);text-align:center;line-height:1;margin:8px 0}
+.escena-final.lluvia{animation:lluvia .5s linear 6}
+@keyframes lluvia{50%{transform:translateY(8px)}}
+.escena-final.gira{animation:giraF 1.2s ease-in-out 2}
+@keyframes giraF{50%{transform:rotate(16deg) scale(1.2)}}
+
+/* huecos de la línea del tiempo */
+.linea-t{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.hueco{min-height:150px;border:5px dashed rgba(255,255,255,.35);border-radius:22px;padding:28px 8px 8px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff}
+.hueco .con{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-family:'Fredoka';font-size:clamp(17px,2.4vw,21px)}
+.hueco.lleno{border-style:solid;background:#fff;color:var(--tinta);animation:entraVin .4s}
+.hueco .ico{font-size:46px;line-height:1}
+.hueco .tx{font-family:'Fredoka';font-size:1.05rem;line-height:1.2}
+
+/* el conector perdido */
+.contexto{font-family:'Fredoka';font-size:clamp(22px,3.6vw,32px);line-height:1.45}
+.gap{display:inline-block;min-width:4.5em;border-bottom:5px solid var(--sol);text-align:center;color:var(--gris)}
+
+/* tus frases */
+.frases-in{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:700px){.frases-in{grid-template-columns:1fr}}
+.frases-in input{font-family:'Fredoka';font-size:1.1rem;padding:10px 12px;border-radius:12px;border:4px solid #DDE3FF;color:var(--tinta)}
+.ficha-f{font-family:'Fredoka';font-size:clamp(18px,2.4vw,22px);padding:10px 14px;border-radius:14px;background:#fff;color:var(--tinta);border:5px solid #DDE3FF;box-shadow:0 6px 0 #C4CBF2;text-align:left}
+.ficha-f.puesta{opacity:.25;pointer-events:none}
+
+/* dados */
+.dados{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.dado{width:clamp(130px,22vw,190px);aspect-ratio:1;background:#fff;color:var(--tinta);border-radius:28px;border:6px solid #fff;box-shadow:var(--sombra);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:8px}
+.dado small{font-family:'Space Mono';font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.dado .ico{font-size:clamp(46px,8vw,64px);line-height:1}
+.dado b{font-family:'Fredoka';font-size:clamp(17px,2.4vw,22px);line-height:1.1}
+.dado.rueda{animation:rodar .45s linear infinite}
+@keyframes rodar{25%{transform:rotate(12deg) translateY(-8px)}75%{transform:rotate(-12deg) translateY(-4px)}}
+
+/* el contador de conectores (sistema extra de la clase) */
+.contador{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.luz{font-family:'Fredoka';font-size:clamp(18px,2.6vw,24px);padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.1);color:#9AA3D9;border:4px solid rgba(255,255,255,.2);transition:all .25s}
+.luz.on{background:var(--k);color:#fff;border-color:#fff;box-shadow:0 0 22px var(--k),0 6px 0 rgba(0,0,0,.25);transform:translateY(-3px)}
+.luz.verbo-l{--k:#FFC93C}
+.marcador-luz{font-family:'Space Mono';text-align:center;color:#FFE08A;font-size:1.05rem}
+
+/* testigo despistado */
+.declaracion{display:flex;flex-direction:column;gap:10px;text-align:left}
+.dline{display:flex;align-items:center;gap:12px;background:#fff;color:var(--tinta);border-radius:18px;padding:10px 14px;border:5px solid #DDE3FF;font-family:'Fredoka';font-size:clamp(19px,2.8vw,25px);box-shadow:0 5px 0 #C4CBF2;text-align:left}
+.dline .ico{font-size:34px}
+.dline.mal{border-color:var(--mal);animation:tiembla .35s}
+.dline.bien{border-color:var(--ok);background:#E3FBEF}
+
+/* Mateo se duerme */
+.relato{font-family:'Fredoka';font-size:clamp(22px,3.4vw,30px);line-height:1.7;text-align:left}
+.relato .slot{cursor:pointer;border-bottom:4px dotted var(--tinta)}
+.relato .slot:hover{filter:brightness(1.1)}
+.aburrimiento{height:20px;border-radius:99px;background:#DDE3FF;overflow:hidden;max-width:520px;margin:10px auto}
+.aburrimiento i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--sol),var(--mal));transition:width .4s}
+
+/* entrevista y crónica */
+.repregunta{font-family:'Fredoka';font-size:clamp(24px,4.4vw,40px);line-height:1.2}
+.crono{font-family:'Space Mono';font-size:clamp(36px,7vw,60px);font-weight:700;color:var(--sol);text-align:center}
+.portada{background:#FFFDF6;color:#1b1b1b;border-radius:10px;padding:18px 22px;max-width:760px;margin:18px auto;box-shadow:var(--sombra);font-family:Georgia,serif;text-align:left;animation:imprime .9s cubic-bezier(.2,1.2,.3,1)}
+@keyframes imprime{from{transform:rotate(-540deg) scale(.1);opacity:0}}
+.portada .cab{font-family:'Fredoka';font-size:clamp(30px,6vw,52px);text-align:center;border-bottom:4px double #1b1b1b;padding-bottom:6px;letter-spacing:.02em}
+.portada .fecha{font-family:'Space Mono';font-size:.7rem;text-align:center;letter-spacing:.16em;margin:6px 0}
+.portada h3{font-family:Georgia,serif;font-size:clamp(22px,4vw,34px);margin:10px 0 6px;font-weight:700}
+.portada .cuerpo{columns:2;column-gap:22px;font-size:1rem;line-height:1.5}
+@media (max-width:600px){.portada .cuerpo{columns:1}}
+.sello{display:inline-block;transform:rotate(-8deg);border:4px solid var(--mal);color:var(--mal);font-family:'Space Mono';font-weight:700;padding:4px 10px;border-radius:8px;letter-spacing:.12em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="marca">
+    <span class="logo">🗞️</span>
+    <span><b>Primero, luego, al final</b><small>Conectores de tiempo · clase 3 de 5 · Contando mi semana</small></span>
+  </div>
+  <div class="chip" title="Estrellas">⭐ <span id="estrellas">0</span> / 9</div>
+  <button class="mini" id="btn-en" aria-pressed="false">English</button>
+  <button class="mini" id="btn-audio" aria-pressed="true" title="Sonido">🔊</button>
+  <button class="mini" id="btn-profe" aria-pressed="false">Modo profe</button>
+</header>
+
+<!-- ═══════════════ MENÚ ═══════════════ -->
+<section class="pant on" id="p-menu">
+  <div class="hero">
+    <div class="kicker">La redacción · tercera edición</div>
+    <h1>Primero, luego, al final</h1>
+    <p>Mateo ya sabe <b>qué</b> pasó. Ahora tiene un problema: sus noticias son un lío y nadie sabe <b>en qué orden</b> pasaron las cosas.</p>
+    <span class="en">Mateo knows WHAT happened. Now his stories are a mess: nobody knows in which ORDER things happened.</span>
+  </div>
+  <div class="mateo" style="justify-content:center">
+    <div class="cara" id="cara-menu">🎙️</div>
+    <div class="bocadillo" id="b-menu"><small>Mateo, el reportero</small><span class="con" style="background:var(--k-primero)">Primero</span> <span class="verbo" style="background:var(--c-ir)">fui</span> al parque. <span class="con" style="background:var(--k-luego)">Luego</span>… ¡no me acuerdo!</div>
+  </div>
+  <div class="nombre-box"><input id="nombre" placeholder="Escribe tu nombre" aria-label="Nombre del alumno"></div>
+  <div class="mapa-orden" id="mapa-menu"></div>
+  <div class="menu" id="menu"></div>
+  <div class="profe">
+    <b>Antes de empezar (3 min):</b> el deber de la clase 2 eran <b>seis frases del fin de semana</b>, una con cada rebelde. Pídeselas ahora: son el material de la actividad 4. Si no las trae, escribidlas juntos en esa actividad.
+    <span class="guion">"¿Traes tus seis frases? Perfecto. Hoy no aprendemos verbos nuevos: aprendemos a ponerlos en orden, como un reportero de verdad."</span>
+    <b>Un solo punto de lengua:</b> cinco conectores con sitio fijo en la historia: <b>primero</b> abre, <b>luego / después / más tarde</b> van en medio, <b>al final</b> cierra. Cada uno tiene su color en toda la clase (y en la tarea).
+    <b>Cómo va:</b> menú de 9 actividades; cada una se cierra sola y da una estrella. Orden recomendado: el de los números.
+    <b>Cada vez que la abres, cambia:</b> las historias, los dados, los testigos y los textos de Mateo salen al azar, y en la 1 el alumno elige el final. Se puede repetir sin que sea la misma clase.
+    <b>Criterio general:</b> si a los 25 minutos no habéis llegado a la 5, salta a la 5, la 8 y la 9: son las de hablar. Se pueden saltar la 3 y la 6.
+  </div>
+</section>
+
+<!-- ═══════════════ 1 · LA HISTORIA DE MATEO ═══════════════ -->
+<section class="pant" id="p-a1" data-t="1 · El sábado de Mateo" data-n="5">
+  <div class="mateo"><div class="cara">🎙️</div><div class="bocadillo" id="a1-bo"><small>Mateo</small>Te cuento mi sábado. Toca cada viñeta para verla.</div></div>
+  <div class="orden">Toca y escucha</div>
+  <div class="tira" id="a1-tira"></div>
+  <div id="a1-finales"></div>
+  <div class="mapa-orden" id="a1-mapa" style="display:none"></div>
+  <span class="en">Tap each picture to see and hear what happened. Then choose how the story ends.</span>
+  <div class="profe">
+    <b>Objetivo:</b> ver los cinco conectores en una historia de verdad, en su sitio, antes de explicarlos.
+    <span class="guion">"Escucha el sábado de Mateo. Repite cada viñeta conmigo… ¿Y cómo termina? ¡Tú eliges!"</span>
+    Al elegir el final aparece el mapa: <b>principio · en medio · final</b>. Señálalo y di: <q>Luego, después y más tarde son amigos: significan lo mismo. Primero solo al principio. Al final solo al final.</q>
+    <b>Criterio:</b> que repita en voz alta las cinco viñetas con su conector. Si en la cuarta ya las dice antes que Mateo, quita el sonido 🔊 y que las lea él.
+  </div>
+</section>
+
+<!-- ═══════════════ 2 · ORDENA LAS VIÑETAS ═══════════════ -->
+<section class="pant" id="p-a2" data-t="2 · La noticia desordenada" data-n="4">
+  <div class="mateo"><div class="cara">🎙️</div><div class="bocadillo" id="a2-bo"><small>Mateo</small>¡Se me cayeron las fotos! ¿En qué orden van?</div></div>
+  <div class="orden" id="a2-tit">Ordena la historia</div>
+  <div class="linea-t" id="a2-linea"></div>
+  <div class="tira" id="a2-vinetas"></div>
+  <div class="msg" id="a2-msg" style="text-align:center"></div>
+  <span class="en">Put the pictures in order: tap the one that goes first, then the next…</span>
+  <div class="profe">
+    <b>Objetivo:</b> que el conector salga pegado a su sitio en la línea del tiempo. Aquí el reto es la lógica de la historia, no el idioma.
+    <span class="guion">"¿Qué pasó primero? … ¡Eso! Primero, hice la mochila. ¿Y luego?"</span>
+    <b>Criterio:</b> cuando termine cada historia, que la cuente él entera en voz alta leyendo los conectores. Si se equivoca de orden dos veces en la misma historia, lee tú la viñeta que va primero y deja que siga. Las historias salen al azar de un banco de siete.
+  </div>
+</section>
+
+<!-- ═══════════════ 3 · EL CONECTOR PERDIDO ═══════════════ -->
+<section class="pant" id="p-a3" data-t="3 · El conector perdido" data-n="8">
+  <div class="mateo"><div class="cara">🎙️</div><div class="bocadillo"><small>Mateo</small>A mi noticia le falta una palabra. ¿Cuál va?</div></div>
+  <div class="orden">¿Qué conector falta?</div>
+  <div class="escena">
+    <div class="contexto" id="a3-txt"></div>
+    <div class="ops" id="a3-ops"></div>
+    <div class="msg" id="a3-msg"></div>
+  </div>
+  <span class="en">Which connector is missing? Look at where the gap is: start, middle or end.</span>
+  <div class="profe">
+    <b>Objetivo:</b> elegir el conector por su <b>sitio</b> en la historia. Las tres opciones son siempre una de principio, una de en medio y una de final.
+    <span class="guion">"Mira dónde está el hueco. ¿Es lo primero, lo de en medio o lo último?"</span>
+    <b>Criterio:</b> si falla dos seguidas, vuelve un momento al mapa de la actividad 1. Si acierta las ocho, la 6 se puede saltar.
+  </div>
+</section>
+
+<!-- ═══════════════ 4 · TUS SEIS FRASES ═══════════════ -->
+<section class="pant" id="p-a4" data-t="4 · Tus seis frases" data-n="6">
+  <div class="mateo"><div class="cara">🎙️</div><div class="bocadillo" id="a4-bo"><small>Mateo</small>¿Traes tus seis frases del fin de semana? ¡Vamos a ordenarlas!</div></div>
+  <div id="a4-escribir" class="escena">
+    <div class="grande" style="font-size:clamp(22px,3.6vw,32px)">✍️ Escribe aquí tus seis frases (las del deber)</div>
+    <div class="frases-in" id="a4-ins" style="margin-top:12px"></div>
+    <div class="botonera"><button class="btn sol" id="a4-listo">¡Listas! Ahora en orden ▶</button></div>
+  </div>
+  <div id="a4-ordenar" style="display:none">
+    <div class="orden">¿Qué pasó primero?</div>
+    <div class="linea-t" id="a4-linea"></div>
+    <div class="fichas" id="a4-fichas" style="flex-direction:column;align-items:stretch;max-width:620px;margin:0 auto"></div>
+    <div class="escena" id="a4-leer" style="display:none;margin-top:16px">
+      <div class="grande" style="font-size:clamp(22px,3.4vw,30px)">🎤 Ahora cuéntalo entero, sin mirar las frases.</div>
+      <div class="botonera"><button class="btn verde" id="a4-ok">✓ ¡Lo contó entero!</button><button class="btn lila" id="a4-otra">↻ Otra vez</button></div>
+    </div>
+  </div>
+  <span class="en">Type your six sentences from last homework. Put them in order. Then tell the whole story.</span>
+  <div class="profe">
+    <b>Objetivo:</b> su fin de semana real con los conectores. Es el referente de verdad de la clase: <b>sus</b> frases, no las de Mateo.
+    Escribe tú lo que él te dicte (o pega lo que trajo). Si no trae deber, pulsa «¡Listas!» con los huecos vacíos: salen seis frases de ejemplo que puede cambiar.
+    <span class="guion">"¿Qué hiciste primero? ¿El sábado o el domingo? … Pon esa primero."</span>
+    El orden lo decide él: <b>no hay orden correcto</b>, es su fin de semana. Los conectores se ponen solos según el sitio.
+    <b>Criterio:</b> ✓ cuando lo cuente entero sin mirar y con al menos tres conectores. Si solo dice «y luego», pulsa «Otra vez» y señala los colores.
+  </div>
+</section>
+
+<!-- ═══════════════ 5 · LOS DADOS DEL REPORTERO ═══════════════ -->
+<section class="pant" id="p-a5" data-t="5 · Los dados del reportero" data-n="4">
+  <div class="mateo"><div class="cara">🎙️</div><div class="bocadillo" id="a5-bo"><small>Mateo</small>Tira los dados e inventa la noticia. ¡Usa muchos conectores!</div></div>
+  <div class="dados" id="a5-dados"></div>
+  <div class="botonera"><button class="btn sol" id="a5-tira">🎲 ¡Tira los dados!</button></div>
+  <div class="contador" id="a5-luces"></div>
+  <div class="marcador-luz" id="a5-marca"></div>
+  <div class="botonera" id="a5-cierra" style="display:none"><button class="btn verde" id="a5-ok">✓ ¡Noticia publicada!</button></div>
+  <span class="en">Roll the dice. Invent a story about who, where and what happened. Use at least three different connectors.</span>
+  <div class="profe">
+    <b>Objetivo: ganar hablando.</b> Él inventa una historia de 3-4 frases con lo que salga en los dados. <b>Este es el sistema extra de la clase: el contador de conectores.</b>
+    <b>Tú tocas cada luz</b> en el momento en que él dice ese conector (tócala otra vez si te equivocas). Con tres luces distintas, se puede publicar la noticia.
+    <span class="guion">"Mi abuela… en la playa… ¡vio a un famoso! Cuéntamelo: primero…"</span>
+    Si el personaje es otra persona (<i>mi abuela</i>), los verbos van en él/ella: <i>fue, hizo, vio</i>. Es repaso de la clase 2: si dice «fui» con «mi abuela», señala el dado y espera.
+    <b>Criterio:</b> cuatro noticias. Si la tercera la hace con cuatro luces, la cuarta puede ser tuya y él te corrige.
+  </div>
+</section>
+
+<!-- ═══════════════ 6 · EL TESTIGO DESPISTADO ═══════════════ -->
+<section class="pant" id="p-a6" data-t="6 · El testigo despistado" data-n="6">
+  <div class="mateo"><div class="cara">🎙️</div><div class="bocadillo"><small>Mateo</small>Este testigo se lía. Un conector está en el sitio equivocado. ¡Encuéntralo!</div></div>
+  <div class="orden">¿Qué conector está mal?</div>
+  <div class="escena">
+    <div class="declaracion" id="a6-dec"></div>
+    <div class="msg" id="a6-msg"></div>
+  </div>
+  <span class="en">One connector is in the wrong place. Tap that line.</span>
+  <div class="profe">
+    <b>Objetivo:</b> reconocer el error típico: <i>al final</i> en mitad de la historia, o una historia que empieza con <i>luego</i>.
+    <span class="guion">"Lee al testigo en voz alta. ¿Dónde se lía?"</span>
+    <b>Criterio:</b> después de tocar la línea mala, que diga el conector bueno en voz alta (sale escrito). Las declaraciones salen al azar.
+  </div>
+</section>
+
+<!-- ═══════════════ 7 · MATEO SE DUERME ═══════════════ -->
+<section class="pant" id="p-a7" data-t="7 · ¡Mateo se duerme!" data-n="3">
+  <div class="mateo"><div class="cara" id="a7-cara" style="position:relative">🎙️</div><div class="bocadillo" id="a7-bo"><small>Mateo</small>«Y luego, y luego, y luego…» ¡Qué aburrido! Me duermo… 😴</div></div>
+  <div class="orden">¡Despierta a Mateo!</div>
+  <div class="escena">
+    <div class="relato" id="a7-txt"></div>
+    <div class="aburrimiento"><i id="a7-bar"></i></div>
+    <div class="msg" id="a7-msg"></div>
+    <div class="botonera"><button class="btn verde" id="a7-ok">📰 ¡Léela, Mateo!</button></div>
+  </div>
+  <span class="en">Tap each connector to change it. Don't repeat any! Start with "primero" and finish with "al final".</span>
+  <div class="profe">
+    <b>Objetivo:</b> variar. Es el fallo de todos los alumnos de esta edad: <i>y luego… y luego… y luego…</i>
+    Cada conector se cambia tocándolo. Para despertar a Mateo: empezar con <b>primero</b>, terminar con <b>al final</b> y no repetir dos seguidos.
+    <span class="guion">"Mateo se aburre. Cambia los conectores… y léelo en voz alta como un locutor."</span>
+    <b>Criterio:</b> que lea el texto final en voz alta, con entonación de noticia. Si quiere, que lo lea primero aburrido y luego bien: se ríen y se fija.
+  </div>
+</section>
+
+<!-- ═══════════════ 8 · LA ENTREVISTA ═══════════════ -->
+<section class="pant" id="p-a8" data-t="8 · La entrevista: ¿y después?" data-n="5">
+  <div class="mateo"><div class="cara">🎙️</div><div class="bocadillo" id="a8-bo"><small>Mateo</small>Ahora eres tú la noticia. Te entrevisto sobre tu fin de semana.</div></div>
+  <div class="escena">
+    <div class="repregunta" id="a8-q"></div>
+    <div class="msg" id="a8-pista" style="color:var(--gris)"></div>
+    <div class="botonera"><button class="btn lila" id="a8-oir">🔊</button><button class="btn sol" id="a8-p">💡 Pista</button><button class="btn verde" id="a8-ok">✓ ¡Contestó!</button></div>
+  </div>
+  <span class="en">Mateo interviews you about your real weekend. Answer with a connector.</span>
+  <div class="profe">
+    <b>Objetivo:</b> aguantar <b>repreguntas</b>, que es lo que pide la evaluación de la ruta. Las preguntas de Mateo son sobre su fin de semana de verdad.
+    <span class="guion">"¿Y después? ¿Y qué hiciste luego? ¿Y al final?"</span>
+    <b>Haz siempre tú una repregunta más</b> después de cada respuesta. <b>Cuenta como ✓:</b> una respuesta con verbo en pasado y un conector. <b>Criterio:</b> si contesta con una palabra («fútbol»), repite la pregunta con el principio de la respuesta: <q>Primero, jugué…</q>
+  </div>
+</section>
+
+<!-- ═══════════════ 9 · TU CRÓNICA EN DIRECTO ═══════════════ -->
+<section class="pant" id="p-a9" data-t="9 · Tu crónica en directo" data-n="4">
+  <div class="mateo"><div class="cara">🎙️</div><div class="bocadillo" id="a9-bo"><small>Mateo</small>¡Estás en directo! Cuenta tu fin de semana entero. Yo enciendo las luces.</div></div>
+  <div class="crono" id="a9-crono">00:00</div>
+  <div class="botonera"><button class="btn rojo" id="a9-rec">🔴 ¡En directo!</button></div>
+  <div class="contador" id="a9-luces"></div>
+  <div class="contador" id="a9-verbos"></div>
+  <div class="marcador-luz" id="a9-marca"></div>
+  <div class="botonera"><button class="btn sol" id="a9-pub" disabled style="opacity:.4">🗞️ ¡Publicar la crónica!</button></div>
+  <div id="a9-portada"></div>
+  <span class="en">Tell your whole weekend live. Your teacher lights up each connector and each irregular verb you say.</span>
+  <div class="profe">
+    <b>Objetivo: la salida de la clase.</b> Su fin de semana entero, seguido, en 45-60 segundos, con <b>cuatro conectores distintos</b> (abriendo con primero y cerrando con al final).
+    Pulsa 🔴 y deja que hable. <b>Tú enciendes cada luz</b> cuando la diga, y también los rebeldes de la clase 2 que use. No interrumpas para corregir.
+    <span class="guion">"Estás en la radio. Tres, dos, uno… ¡En directo!"</span>
+    <b>Criterio:</b> con cuatro conectores distintos se puede publicar: sale la portada del periódico con su nombre y va al certificado. Si se queda en dos, no publiques: haz la 7 otra vez y repetid.
+  </div>
+</section>
+
+<!-- ═══════════════ CERTIFICADO ═══════════════ -->
+<section class="pant" id="p-cert">
+  <div class="actbar noimp"><button class="volver">← Menú</button><h2>Certificado</h2></div>
+  <div class="cert">
+    <div class="tit">La redacción · Contando mi semana · clase 3 de 5</div>
+    <h2>Certificado de reportero</h2>
+    <div>Este certificado es para</div>
+    <div class="nom" id="cert-nom">________</div>
+    <div style="font-size:1.12rem;max-width:60ch;margin:0 auto">que ya cuenta lo que pasó <b>en orden</b>, abriendo con <i>primero</i>, cerrando con <i>al final</i> y sin repetir «y luego».</div>
+    <div class="lista" id="cert-lista"></div>
+    <div style="font-size:.95rem;color:var(--gris)">Y repasó los rebeldes de la clase 2:</div>
+    <div class="lista" id="cert-repaso"></div>
+    <div id="cert-cronica"></div>
+    <div style="font-family:'Fredoka';font-size:1.3rem;margin-top:8px">⭐ <span id="cert-estrellas">0</span> / 9 estrellas</div>
+    <div class="deber">
+      <b>📝 Deber para la próxima clase</b><br>
+      1. La tarea en PDF «Primero, luego, al final».<br>
+      2. 🎤 <b>Reto de voz:</b> grábate 45 segundos contando tu domingo, sin leer, con cuatro conectores distintos. Es el ensayo de la clase 4, <i>Mi fin de semana</i>.
+    </div>
+    <div class="botonera noimp"><button class="btn sol" onclick="window.print()">Imprimir 🖨️</button></div>
+  </div>
+  <div class="profe">
+    <b>Cierre:</b> que lea él la lista de conectores del certificado poniéndolos en orden con las manos (izquierda = principio, derecha = final).
+    <span class="guion">"La próxima clase no hay nada nuevo: tú cuentas tu fin de semana entero y yo te hago preguntas. Es el ensayo antes de la evaluación."</span>
+    <b>Criterio:</b> si no llegáis a 9 estrellas, abre el certificado igualmente y apunta qué actividad faltó para abrir con ella la clase 4.
+    <div style="margin-top:8px"><button class="mini" id="cert-forzar" style="color:#fff">Abrir el certificado sin las 9 ⭐</button></div>
+  </div>
+</section>
+
+<!-- ═══════════════ PLAN ═══════════════ -->
+<section class="pant" id="p-plan">
+  <div class="actbar"><button class="volver">← Menú</button><h2>Plan de clase</h2></div>
+  <div class="escena izq">
+    <p><b>Ruta:</b> Contando mi semana · <b>clase 3 de 5</b> · A2 · 11-13 años · 50 min · Mateo, el reportero.</p>
+    <p><b>Objetivo (can-do):</b> cuenta lo que hizo el fin de semana en orden, encadenando cinco acciones en pretérito con <i>primero, luego, después, más tarde</i> y <i>al final</i>, sin repetir «y luego».</p>
+    <p><b>Entra sabiendo:</b> el pretérito regular (clase 1) y los seis rebeldes (clase 2). <b>Trae:</b> seis frases de su fin de semana (deber de la clase 2).<br>
+       <b>Sale pudiendo:</b> contar su fin de semana en cinco acciones seguidas con cuatro conectores distintos.</p>
+    <table class="plan">
+      <tr><th>Min</th><th>Actividad</th><th>Para qué</th></tr>
+      <tr><td>0-3</td><td>Las seis frases del deber</td><td>Gancho y material de la 4</td></tr>
+      <tr><td>3-8</td><td>1 · El sábado de Mateo</td><td>Ver los cinco conectores en su sitio; elegir el final</td></tr>
+      <tr><td>8-14</td><td>2 · La noticia desordenada</td><td>Unir cada conector a su sitio en la línea del tiempo</td></tr>
+      <tr><td>14-18</td><td>3 · El conector perdido</td><td>Elegir por el sitio (se puede saltar)</td></tr>
+      <tr><td>18-25</td><td>4 · Tus seis frases</td><td>Su fin de semana real, ordenado y contado</td></tr>
+      <tr><td>25-31</td><td>5 · Los dados del reportero</td><td>Ganar hablando con el contador de conectores</td></tr>
+      <tr><td>31-35</td><td>6 · El testigo despistado</td><td>Detectar el conector fuera de sitio (se puede saltar)</td></tr>
+      <tr><td>35-40</td><td>7 · ¡Mateo se duerme!</td><td>Variar: fuera el «y luego, y luego»</td></tr>
+      <tr><td>40-45</td><td>8 · La entrevista</td><td>Aguantar repreguntas</td></tr>
+      <tr><td>45-50</td><td>9 · Tu crónica en directo</td><td>Producción final y criterio de salida</td></tr>
+    </table>
+    <h3>El punto de lengua</h3>
+    <p>Cinco conectores con sitio fijo: <b>primero</b> abre · <b>luego, después, más tarde</b> van en medio y son intercambiables · <b>al final</b> cierra. Llevan coma detrás y no cambian el verbo: el verbo sigue en pasado.</p>
+    <h3>Reaparición forzada</h3>
+    <p>Todas las historias van en pretérito, con los rebeldes de la clase 2 en su color. Los dados (5) obligan a usar él / ella (<i>fue, hizo, vio</i>), y la crónica (9) cuenta los rebeldes que usa.</p>
+    <h3>Lo que NO se corrige hoy</h3>
+    <p>La concordancia, las preposiciones (<i>fui en el parque</i>) ni los regulares mal acentuados en el habla. Hoy se corrige solo: el conector en su sitio y no repetir «y luego».</p>
+    <h3>Sistemas</h3>
+    <p>Estrellas (9) y certificado. Sistema extra: <b>el contador de conectores</b> (luces que enciende el profe), en la 5 y en la 9. Sin reloj.</p>
+    <h3>La clase cambia cada vez</h3>
+    <p>En la 1 el alumno elige entre tres finales. Las historias de la 2, los huecos de la 3, los dados, los testigos de la 6 y los textos de la 7 salen al azar de bancos más grandes que lo que se juega.</p>
+    <h3>Lo que prepara para la clase 4</h3>
+    <p>El reto de voz: 45 segundos sobre su domingo con cuatro conectores. La clase 4 (<i>Mi fin de semana</i>) es pura integración: cuenta su fin de semana entero y responde repreguntas, como en la evaluación.</p>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const azar = a => a[Math.floor(Math.random() * a.length)];
+const baraja = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ══════════ LOS CONECTORES (lo nuevo) ══════════ */
+const K = {
+  primero:     { t: 'primero',    c: 'var(--k-primero)',  sitio: 'ini', en: 'first' },
+  luego:       { t: 'luego',      c: 'var(--k-luego)',    sitio: 'med', en: 'then' },
+  'después':   { t: 'después',    c: 'var(--k-despues)',  sitio: 'med', en: 'after that' },
+  'más tarde': { t: 'más tarde',  c: 'var(--k-mastarde)', sitio: 'med', en: 'later' },
+  'al final':  { t: 'al final',   c: 'var(--k-alfinal)',  sitio: 'fin', en: 'in the end' }
+};
+const KS = Object.keys(K);
+const may = s => s.charAt(0).toUpperCase() + s.slice(1);
+const con = (k, mayus) => '<span class="con" style="background:' + K[k].c + '">' + (mayus ? may(K[k].t) : K[k].t) + '</span>';
+/* conectores para una historia de n pasos */
+function conectoresPara(n) {
+  if (n <= 2) return ['primero', 'al final'].slice(0, n);
+  const med = ['luego', 'después', 'más tarde'], out = ['primero'];
+  for (let i = 1; i < n - 1; i++) out.push(med[(i - 1) % 3]);
+  out.push('al final'); return out;
+}
+
+/* ══════════ LOS REBELDES DE LA CLASE 2 (con sus colores) ══════════ */
+const REB = { ir: ['fui', 'fuiste', 'fue', 'fuimos', 'fueron'], hacer: ['hice', 'hiciste', 'hizo', 'hicimos', 'hicieron'], tener: ['tuve', 'tuviste', 'tuvo', 'tuvimos', 'tuvieron'],
+  estar: ['estuve', 'estuviste', 'estuvo', 'estuvimos', 'estuvieron'], decir: ['dije', 'dijiste', 'dijo', 'dijimos', 'dijeron'], ver: ['vi', 'viste', 'vio', 'vimos', 'vieron'] };
+const CREB = { ir: 'var(--c-ir)', hacer: 'var(--c-hacer)', tener: 'var(--c-tener)', estar: 'var(--c-estar)', decir: 'var(--c-decir)', ver: 'var(--c-ver)' };
+function pintaVerbos(txt) {
+  return txt.replace(/[A-Za-zÁÉÍÓÚáéíóúñÑ]+/g, w => {
+    const l = w.toLowerCase();
+    for (const k in REB) if (REB[k].includes(l)) return '<span class="verbo" style="background:' + CREB[k] + '">' + w + '</span>';
+    return w;
+  });
+}
+
+/* ══════════ BANCO DE HISTORIAS (todas en pasado, orden lógico único) ══════════ */
+const HIST = [
+  { tit: 'La excursión', p: [['🎒', 'hice la mochila'], ['🚌', 'fuimos en autobús a la montaña'], ['🥾', 'caminamos tres horas'], ['🏞️', 'vimos un lago precioso']] },
+  { tit: 'La tarta de cumpleaños', p: [['🛒', 'compré huevos y harina'], ['🥣', 'hice la masa'], ['🔥', 'la tarta estuvo cuarenta minutos en el horno'], ['😋', 'nos la comimos toda']] },
+  { tit: 'El perro perdido', p: [['🐕', 'mi perro salió de casa'], ['🔦', 'lo busqué por todo el barrio'], ['📢', 'una vecina me dijo: «¡Está en el parque!»'], ['🤗', 'lo encontré debajo de un banco']] },
+  { tit: 'El examen', p: [['📚', 'estudié toda la tarde'], ['😰', 'tuve el examen el lunes'], ['📝', 'la profe nos dijo las notas'], ['🎉', '¡saqué un diez!']] },
+  { tit: 'El partido', p: [['🏟️', 'fui al estadio con mi padre'], ['🌭', 'comimos un perrito caliente'], ['⚽', 'vimos el partido'], ['🏆', 'nuestro equipo ganó']] },
+  { tit: 'El día de lluvia', p: [['🌧️', 'llovió toda la mañana'], ['🎲', 'jugué a un juego de mesa con mi hermano'], ['🍕', 'hicimos una pizza'], ['😴', 'me fui a la cama temprano']] },
+  { tit: 'La playa', p: [['🚗', 'llegamos a la playa'], ['🏊', 'nadé en el mar'], ['🍦', 'tomé un helado'], ['🌅', 'vi la puesta de sol']] }
+];
+
+/* ══════════ VOZ, SONIDO, EFECTOS ══════════ */
+const S = { nombre: '', est: 0, hechas: {}, sonido: true, forzado: false, cronica: null, final: null };
+let VOZ = null;
+function cargaVoces() { if (!window.speechSynthesis) return; const vs = speechSynthesis.getVoices(); VOZ = vs.find(v => /^es[-_]ES/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null; }
+if (window.speechSynthesis) { cargaVoces(); speechSynthesis.onvoiceschanged = cargaVoces; }
+const limpia = t => String(t).replace(/<[^>]+>/g, ' ').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}«»]/gu, '').replace(/\s+/g, ' ').trim();
+function habla(t) { if (!window.speechSynthesis || !S.sonido) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(limpia(t)); u.lang = 'es-ES'; if (VOZ) u.voice = VOZ; u.rate = .92; speechSynthesis.speak(u); } catch (e) {} }
+let AC = null;
+function tono(f1, f2, d, tipo, vol, t0) {
+  if (!S.sonido) return; try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { return; }
+  const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + (t0 || 0);
+  o.type = tipo || 'sine'; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2 || f1, t + d);
+  g.gain.setValueAtTime(vol || .16, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + .02);
+}
+const sOk = () => { tono(523, 523, .1, 'triangle'); tono(659, 659, .1, 'triangle', .16, .09); tono(784, 1046, .22, 'triangle', .16, .18); };
+const sMal = () => tono(220, 120, .3, 'sawtooth', .09);
+const sPop = () => tono(900, 300, .1, 'square', .08);
+const sLuz = () => tono(700, 1400, .15, 'sine', .14);
+const sEstrella = () => [523, 659, 784, 1046, 1318].forEach((f, i) => tono(f, f, .18, 'triangle', .16, i * .09));
+const sMaquina = () => { for (let i = 0; i < 8; i++) tono(120 + i * 40, 90, .08, 'square', .06, i * .09); };
+function confeti(n) {
+  if (REDUCE) return; const em = ['⭐', '🗞️', '🎙️', '✨', '📰'];
+  for (let i = 0; i < (n || 18); i++) {
+    const s = document.createElement('span'); s.textContent = azar(em); s.style.cssText = 'position:fixed;z-index:90;font-size:28px;pointer-events:none;top:-40px;left:' + (Math.random() * 100) + 'vw';
+    document.body.appendChild(s);
+    s.animate([{ transform: 'translateY(0) rotate(0)' }, { transform: 'translateY(' + (innerHeight + 80) + 'px) rotate(' + (Math.random() * 600 - 300) + 'deg)' }], { duration: 1500 + Math.random() * 1200, easing: 'ease-in' }).onfinish = () => s.remove();
+  }
+}
+function mateo(sel, txt, en, voz) {
+  const b = $(sel); if (!b) return;
+  b.innerHTML = '<small>Mateo</small>' + txt + '<span class="en">' + (en || '') + '</span>';
+  b.animate([{ transform: 'scale(.92)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'cubic-bezier(.2,1.6,.4,1)' });
+  const c = b.parentNode.querySelector('.cara'); if (c) { c.classList.remove('salta'); void c.offsetWidth; c.classList.add('salta'); }
+  if (voz !== false) habla(txt);
+}
+function mapaOrden(cont) {
+  $(cont).innerHTML = '<div><small>principio</small>' + con('primero', 1) + '</div><div><small>en medio</small>' + con('luego', 1) + con('después', 1) + con('más tarde', 1) +
+    '</div><div><small>final</small>' + con('al final', 1) + '</div>';
+}
+mapaOrden('#mapa-menu');
+
+/* ══════════ NAVEGACIÓN ══════════ */
+const ACTS = [
+  { id: 'a1', e: '🎬', t: 'El sábado de Mateo', d: 'Mira y elige el final', min: 5, c: '#9BE7C4' },
+  { id: 'a2', e: '🧩', t: 'La noticia desordenada', d: 'Ordena las viñetas', min: 6, c: '#BFE0FF' },
+  { id: 'a3', e: '🔍', t: 'El conector perdido', d: '¿Qué palabra falta?', min: 4, c: '#E2D3FF' },
+  { id: 'a4', e: '✍️', t: 'Tus seis frases', d: 'Tu fin de semana, en orden', min: 7, c: '#FFE08A' },
+  { id: 'a5', e: '🎲', t: 'Los dados del reportero', d: 'Inventa la noticia', min: 6, c: '#FFC9A8' },
+  { id: 'a6', e: '🕵️', t: 'El testigo despistado', d: '¿Dónde se lía?', min: 4, c: '#C8F2EC' },
+  { id: 'a7', e: '😴', t: '¡Mateo se duerme!', d: 'Fuera el «y luego»', min: 5, c: '#FFB8C9' },
+  { id: 'a8', e: '🎤', t: 'La entrevista', d: '¿Y después?', min: 6, c: '#D6F5A8' },
+  { id: 'a9', e: '📻', t: 'Tu crónica en directo', d: 'Cuenta tu fin de semana', min: 6, c: '#FF9FA3' }
+];
+const INIT = {}; let salir = null;
+function ir(id) {
+  if (salir) { salir(); salir = null; }
+  try { speechSynthesis.cancel(); } catch (e) {}
+  $$('.pant').forEach(s => s.classList.remove('on')); $('#p-' + id).classList.add('on');
+  scrollTo({ top: 0, behavior: REDUCE ? 'auto' : 'smooth' });
+  if (id === 'menu') pintaMenu(); if (id === 'cert') pintaCert();
+  if (INIT[id]) INIT[id]();
+}
+$$('.pant[data-t]').forEach(s => {
+  const b = document.createElement('div'); b.className = 'actbar';
+  b.innerHTML = '<button class="volver">← Menú</button><h2>' + s.dataset.t + '</h2><div class="prog"><span class="cuenta">0 / ' + s.dataset.n + '</span><span class="pista"><i></i></span></div>';
+  s.prepend(b);
+});
+$$('.volver').forEach(b => b.onclick = () => ir('menu'));
+function prog(id, n) { const s = $('#p-' + id), tot = +s.dataset.n; s.querySelector('.cuenta').textContent = n + ' / ' + tot; s.querySelector('.pista i').style.width = (n / tot * 100) + '%'; }
+function cerrar(id) {
+  sEstrella(); confeti(26);
+  if (!S.hechas[id]) { S.hechas[id] = true; S.est++; $('#estrellas').textContent = S.est; }
+  const t = setTimeout(() => { if ($('#p-' + id).classList.contains('on')) ir('menu'); }, 2400);
+  const prev = salir; salir = () => { clearTimeout(t); if (prev) prev(); };
+}
+function pintaMenu() {
+  const m = $('#menu'); m.innerHTML = '';
+  ACTS.forEach((a, i) => {
+    const b = document.createElement('button'); b.className = 'tarjeta' + (S.hechas[a.id] ? ' hecha' : ''); b.style.background = a.c;
+    b.innerHTML = '<span class="min">' + a.min + ' min</span><span class="e">' + a.e + '</span><b>' + (i + 1) + '. ' + a.t + '</b><span>' + a.d + '</span>';
+    b.onclick = () => { sPop(); ir(a.id); }; m.appendChild(b);
+  });
+  const ab = S.est >= 9 || S.forzado;
+  const c = document.createElement('button'); c.className = 'tarjeta especial' + (ab ? '' : ' candado');
+  c.innerHTML = '<span class="e">' + (ab ? '🏆' : '🔒') + '</span><b>Certificado</b><span>' + (ab ? '¡Ábrelo!' : 'Se abre con 9 ⭐') + '</span>';
+  c.onclick = () => { if (ab) ir('cert'); else { sMal(); habla('Te faltan ' + (9 - S.est) + ' estrellas'); } }; m.appendChild(c);
+  const p = document.createElement('button'); p.className = 'tarjeta especial';
+  p.innerHTML = '<span class="e">📋</span><b>Plan de clase</b><span>Para el profe</span>'; p.onclick = () => ir('plan'); m.appendChild(p);
+}
+$('#btn-profe').onclick = function () { const on = document.body.classList.toggle('profe-on'); this.setAttribute('aria-pressed', on); };
+$('#btn-en').onclick = function () { const on = document.body.classList.toggle('en-on'); this.setAttribute('aria-pressed', on); };
+$('#btn-audio').onclick = function () { S.sonido = !S.sonido; this.setAttribute('aria-pressed', S.sonido); this.textContent = S.sonido ? '🔊' : '🔇'; };
+$('#nombre').addEventListener('input', e => S.nombre = e.target.value.trim());
+$('#cert-forzar').onclick = () => { S.forzado = true; ir('cert'); };
+
+/* ══════════ 1 · EL SÁBADO DE MATEO (con final a elegir) ══════════ */
+INIT.a1 = function () {
+  const P = [['⏰', 'me desperté tarde'], ['🍳', 'hice el desayuno'], ['🏞️', 'fui al parque con mi perro'], ['⚽', 'jugué al fútbol con mis amigos']];
+  const FINALES = [
+    { ico: '🌧️', t: 'empezó a llover y volvimos a casa corriendo', anim: 'lluvia', en: 'it started to rain and we ran home' },
+    { ico: '🏆', t: 'ganamos el partido cinco a cero', anim: 'gira', en: 'we won the match five-nil' },
+    { ico: '🐕', t: 'mi perro se comió el balón', anim: 'gira', en: 'my dog ate the ball' }
+  ];
+  const CK = ['primero', 'luego', 'después', 'más tarde'];
+  let vistas = new Set();
+  prog('a1', 0); $('#a1-finales').innerHTML = ''; $('#a1-mapa').style.display = 'none';
+  $('#a1-tira').innerHTML = P.map((p, i) => '<button class="vin oculta click" data-i="' + i + '"><span class="ico">❓</span><span class="tx">Viñeta ' + (i + 1) + '</span></button>').join('') +
+    '<div class="vin oculta" id="a1-ult"><span class="ico">❓</span><span class="tx">¿Y al final…?</span></div>';
+  $$('#a1-tira .vin.click').forEach(b => b.onclick = () => {
+    const i = +b.dataset.i, p = P[i], frase = may(K[CK[i]].t) + ', ' + p[1] + '.';
+    b.className = 'vin entra'; b.innerHTML = con(CK[i], 1) + '<span class="ico">' + p[0] + '</span><span class="tx">' + pintaVerbos(p[1]) + '</span>';
+    sPop(); habla(frase); vistas.add(i); prog('a1', vistas.size);
+    if (vistas.size === 4) setTimeout(elegir, 1800);
+  });
+  function elegir() {
+    mateo('#a1-bo', '¿Y cómo termina mi sábado? ¡Elige tú el final!', 'How does my Saturday end? You choose!');
+    $('#a1-finales').innerHTML = '<div class="orden" style="font-size:clamp(24px,4vw,36px)">' + con('al final', 1) + ', … ¿qué pasó?</div><div class="finales">' +
+      FINALES.map((f, i) => '<button class="final" data-i="' + i + '"><span class="ico">' + f.ico + '</span>' + pintaVerbos(f.t) + '<span class="en">' + f.en + '</span></button>').join('') + '</div>';
+    $$('.final').forEach(b => b.onclick = () => {
+      const f = FINALES[+b.dataset.i]; S.final = f;
+      const u = $('#a1-ult'); u.className = 'vin entra'; u.innerHTML = con('al final', 1) + '<span class="ico">' + f.ico + '</span><span class="tx">' + pintaVerbos(f.t) + '</span>';
+      $('#a1-finales').innerHTML = '<div class="escena-final ' + (REDUCE ? '' : f.anim) + '">' + f.ico + '</div>';
+      prog('a1', 5); sOk(); habla('Al final, ' + f.t + '.');
+      setTimeout(() => {
+        mapaOrden('#a1-mapa'); $('#a1-mapa').style.display = '';
+        mateo('#a1-bo', 'Primero abre. Al final cierra. Luego, después y más tarde van en medio.', 'First opens. At the end closes. The others go in the middle.');
+        setTimeout(() => cerrar('a1'), 5200);
+      }, 1800);
+    });
+  }
+};
+
+/* ══════════ 2 · LA NOTICIA DESORDENADA ══════════ */
+INIT.a2 = function () {
+  const hs = baraja(HIST).slice(0, 4); let h = 0, pos = 0, fallos = 0;
+  prog('a2', 0);
+  function carga() {
+    const H = hs[h], ck = conectoresPara(H.p.length); pos = 0; fallos = 0; $('#a2-msg').textContent = '';
+    $('#a2-tit').innerHTML = '🗞️ ' + H.tit;
+    $('#a2-linea').innerHTML = ck.map((k, i) => '<div class="hueco" data-i="' + i + '">' + con(k, 1) + '<span class="ico">⬜</span></div>').join('');
+    $('#a2-vinetas').innerHTML = baraja(H.p.map((p, i) => [p, i])).map(([p, i]) => '<button class="vin click" data-i="' + i + '"><span class="ico">' + p[0] + '</span><span class="tx">' + pintaVerbos(p[1]) + '</span></button>').join('');
+    $$('#a2-vinetas .vin').forEach(b => b.onclick = () => toca(+b.dataset.i, b));
+  }
+  function toca(i, b) {
+    const H = hs[h], ck = conectoresPara(H.p.length);
+    if (i !== pos) { sMal(); fallos++; b.classList.remove('mal'); void b.offsetWidth; b.classList.add('mal'); $('#a2-msg').textContent = fallos > 1 ? '💡 ' + may(ck[pos]) + ', ' + H.p[pos][1] + '…' : '¿Seguro? ¿Qué pasó antes?'; return; }
+    sPop(); b.classList.add('puesta');
+    const hu = $('#a2-linea .hueco[data-i="' + pos + '"]'); hu.classList.add('lleno');
+    hu.innerHTML = con(ck[pos], 1) + '<span class="ico">' + H.p[pos][0] + '</span><span class="tx">' + pintaVerbos(H.p[pos][1]) + '</span>';
+    habla(may(ck[pos]) + ', ' + H.p[pos][1]); pos++; $('#a2-msg').textContent = '';
+    if (pos === H.p.length) {
+      h++; prog('a2', h); sOk(); confeti(10);
+      const relato = H.p.map((p, j) => may(ck[j]) + ', ' + p[1] + '.').join(' ');
+      setTimeout(() => { mateo('#a2-bo', '¡Perfecto! Ahora léela tú entera.', 'Perfect! Now read it all out loud.', false); habla(relato); }, 900);
+      if (h >= hs.length) setTimeout(() => cerrar('a2'), 4200);
+      else setTimeout(() => { $('#a2-msg').innerHTML = '<button class="btn sol" id="a2-sig">Siguiente noticia ▶</button>'; $('#a2-sig').onclick = () => { mateo('#a2-bo', '¡Otra noticia desordenada!', 'Another messy story!'); carga(); }; }, 1200);
+    }
+  }
+  carga();
+};
+
+/* ══════════ 3 · EL CONECTOR PERDIDO ══════════ */
+INIT.a3 = function () {
+  const BANCO = [
+    { t: '___, me duché. Luego, desayuné.', s: 'ini' }, { t: 'Hice los deberes. ___, vi la tele.', s: 'med' },
+    { t: 'Fuimos a la playa, nadamos y comimos. ___, volvimos a casa muy cansados.', s: 'fin' },
+    { t: '___, compré las entradas. Después, entramos al cine.', s: 'ini' }, { t: 'Primero, estudié. ___, tuve el examen.', s: 'med' },
+    { t: 'Jugamos tres horas. ___, ganó mi equipo.', s: 'fin' }, { t: '___, hice la maleta. Luego, fui al aeropuerto.', s: 'ini' },
+    { t: 'Comimos paella. ___, fuimos al parque.', s: 'med' }, { t: 'Buscamos al gato toda la tarde. ___, lo encontramos en el armario.', s: 'fin' },
+    { t: 'Primero, fui a casa de mi abuela. ___, estuve con mis primos.', s: 'med' }, { t: '___, me desperté a las siete. Más tarde, salí de casa.', s: 'ini' },
+    { t: 'Vimos la película, comimos palomitas y hablamos mucho. ___, nos fuimos a dormir.', s: 'fin' }
+  ];
+  const IT = baraja(BANCO).slice(0, 8); let i = 0, bloq = false; prog('a3', 0);
+  function muestra() {
+    bloq = false; const it = IT[i]; $('#a3-msg').textContent = '';
+    $('#a3-txt').innerHTML = pintaVerbos(it.t).replace('___', '<span class="gap">❓</span>');
+    const med = azar(['luego', 'después', 'más tarde']);
+    $('#a3-ops').innerHTML = baraja(['primero', med, 'al final']).map(k => '<button class="op" data-k="' + k + '">' + con(k, 1) + '</button>').join('');
+    $$('#a3-ops .op').forEach(b => b.onclick = () => resp(b));
+  }
+  function resp(b) {
+    if (bloq) return; const k = b.dataset.k, it = IT[i];
+    if (K[k].sitio === it.s) {
+      bloq = true; b.classList.add('bien'); sOk();
+      const enFrase = it.t.indexOf('___') === 0 ? may(K[k].t) : K[k].t;
+      $('#a3-txt').innerHTML = pintaVerbos(it.t).replace('___', con(k, it.t.indexOf('___') === 0));
+      habla(it.t.replace('___', enFrase));
+      $('#a3-msg').textContent = { ini: '¡Sí! Abre la historia.', med: '¡Sí! Va en medio.', fin: '¡Sí! Cierra la historia.' }[it.s];
+      i++; prog('a3', i); if (i >= IT.length) setTimeout(() => cerrar('a3'), 1800); else setTimeout(muestra, 2200);
+    } else { sMal(); b.classList.add('malo'); $('#a3-msg').textContent = '¿Dónde está el hueco: al principio, en medio o al final?'; setTimeout(() => b.classList.remove('malo'), 600); }
+  }
+  muestra();
+};
+
+/* ══════════ 4 · TUS SEIS FRASES ══════════ */
+INIT.a4 = function () {
+  const EJ = ['Fui al cine con mi prima', 'Hice los deberes de mates', 'Tuve un partido de fútbol', 'Estuve en casa de mis abuelos', 'Le dije «gracias» a mi abuela', 'Vi una serie en la tele'];
+  const PH = ['…fui…', '…hice…', '…tuve…', '…estuve…', '…dije…', '…vi…'];
+  $('#a4-escribir').style.display = ''; $('#a4-ordenar').style.display = 'none'; prog('a4', 0);
+  if (!$('#a4-ins').children.length) $('#a4-ins').innerHTML = PH.map((p, i) => '<input data-i="' + i + '" placeholder="' + (i + 1) + '. ' + p + '">').join('');
+  let frases = [], pos = 0;
+  $('#a4-listo').onclick = () => {
+    frases = $$('#a4-ins input').map((x, i) => (x.value.trim() || EJ[i]).replace(/[.]+$/, ''));
+    $('#a4-escribir').style.display = 'none'; $('#a4-ordenar').style.display = ''; $('#a4-leer').style.display = 'none'; pos = 0;
+    const ck = conectoresPara(6).map((k, i) => i === 4 ? 'luego' : k);   // primero, luego, después, más tarde, luego, al final
+    S.ck4 = ck;
+    $('#a4-linea').innerHTML = ck.map((k, i) => '<div class="hueco" data-i="' + i + '">' + con(k, 1) + '<span class="ico">⬜</span></div>').join('');
+    $('#a4-fichas').innerHTML = frases.map((f, i) => '<button class="ficha-f" data-i="' + i + '">' + pintaVerbos(f) + '</button>').join('');
+    $$('#a4-fichas .ficha-f').forEach(b => b.onclick = () => {
+      const f = frases[+b.dataset.i], k = S.ck4[pos], txt = may(K[k].t) + ', ' + (f.charAt(0).toLowerCase() + f.slice(1)) + '.';
+      b.classList.add('puesta'); sPop();
+      const hu = $('#a4-linea .hueco[data-i="' + pos + '"]'); hu.classList.add('lleno');
+      hu.innerHTML = con(k, 1) + '<span class="tx">' + pintaVerbos(f.charAt(0).toLowerCase() + f.slice(1)) + '</span>';
+      habla(txt); pos++; prog('a4', pos);
+      if (pos === 6) { $('#a4-leer').style.display = ''; mateo('#a4-bo', '¡Ya está en orden! Ahora cuéntamelo todo, sin mirar.', "It's in order! Now tell me everything without looking."); }
+    });
+    mateo('#a4-bo', '¿Qué pasó primero? Toca esa frase.', 'What happened first? Tap that sentence.');
+  };
+  $('#a4-ok').onclick = () => { if (pos < 6) return; S.frases4 = frases.slice(); cerrar('a4'); };
+  $('#a4-otra').onclick = () => { sMal(); mateo('#a4-bo', 'Otra vez: mira los colores. ¡No digas siempre «y luego»!', 'Again: look at the colours.'); };
+};
+
+/* ══════════ el contador de conectores (sistema extra) ══════════ */
+function montaLuces(cont, alCambiar) {
+  const on = new Set();
+  $(cont).innerHTML = KS.map(k => '<button class="luz" data-k="' + k + '" style="--k:' + K[k].c + '">' + may(K[k].t) + '</button>').join('');
+  $$(cont + ' .luz').forEach(b => b.onclick = () => { const k = b.dataset.k; on.has(k) ? on.delete(k) : (on.add(k), sLuz()); b.classList.toggle('on', on.has(k)); alCambiar(on); });
+  return on;
+}
+
+/* ══════════ 5 · LOS DADOS DEL REPORTERO ══════════ */
+INIT.a5 = function () {
+  const QUIEN = [['🙋', 'yo'], ['👵', 'mi abuela'], ['🧑‍🏫', 'mi profe'], ['🐶', 'mi perro'], ['👦', 'mi hermano'], ['🎙️', 'Mateo']];
+  const DONDE = [['🏖️', 'en la playa'], ['🎬', 'en el cine'], ['🏛️', 'en un museo'], ['⛰️', 'en la montaña'], ['🛍️', 'en el centro comercial'], ['🌳', 'en el parque']];
+  const QUE = [['⭐', 'vio a un famoso'], ['🌧️', 'empezó a llover'], ['💶', 'encontró dinero'], ['🔑', 'perdió las llaves'], ['🤝', 'hizo un amigo nuevo'], ['🚲', 'tuvo un accidente con la bici']];
+  let n = 0, luces = null, listo = false; prog('a5', 0); $('#a5-cierra').style.display = 'none'; $('#a5-marca').textContent = '';
+  const dado = (t, x) => '<div class="dado"><small>' + t + '</small><span class="ico">' + x[0] + '</span><b>' + pintaVerbos(x[1]) + '</b></div>';
+  $('#a5-dados').innerHTML = dado('¿Quién?', ['❓', '…']) + dado('¿Dónde?', ['❓', '…']) + dado('¿Qué pasó?', ['❓', '…']);
+  $('#a5-luces').innerHTML = '';
+  $('#a5-tira').onclick = () => {
+    if (n >= 4) return; listo = false; $('#a5-cierra').style.display = 'none';
+    $$('#a5-dados .dado').forEach(d => d.classList.add('rueda'));
+    let t = 0; const iv = setInterval(() => {
+      $('#a5-dados').innerHTML = dado('¿Quién?', azar(QUIEN)) + dado('¿Dónde?', azar(DONDE)) + dado('¿Qué pasó?', azar(QUE));
+      if (!REDUCE) $$('#a5-dados .dado').forEach(d => d.classList.add('rueda')); tono(300 + t * 30, 300, .05, 'square', .05);
+      if (++t > 12) {
+        clearInterval(iv);
+        const q = azar(QUIEN), d = azar(DONDE), w = azar(QUE);
+        $('#a5-dados').innerHTML = dado('¿Quién?', q) + dado('¿Dónde?', d) + dado('¿Qué pasó?', w);
+        const yo = q[1] === 'yo', verbo = yo ? w[1].replace('vio', 'vi').replace('empezó', 'empezó').replace('encontró', 'encontré').replace('perdió', 'perdí').replace('hizo', 'hice').replace('tuvo', 'tuve') : w[1];
+        mateo('#a5-bo', '¡Noticia! ' + may(q[1]) + ', ' + d[1] + '… ' + verbo + '. ¡Cuéntala con conectores!', 'Tell the story with connectors!', true);
+        luces = montaLuces('#a5-luces', on => {
+          $('#a5-marca').textContent = on.size + ' / 3 conectores distintos';
+          if (on.size >= 3 && !listo) { listo = true; $('#a5-cierra').style.display = ''; sOk(); }
+        });
+        $('#a5-marca').textContent = '0 / 3 conectores distintos';
+      }
+    }, REDUCE ? 20 : 90);
+    salir = () => clearInterval(iv);
+  };
+  $('#a5-ok').onclick = () => {
+    if (!listo) return; n++; prog('a5', n); sOk(); confeti(12); $('#a5-cierra').style.display = 'none'; $('#a5-luces').innerHTML = ''; $('#a5-marca').textContent = '';
+    if (n >= 4) cerrar('a5'); else mateo('#a5-bo', '¡Publicada! ¿Otra? Tira los dados.', 'Published! Roll again.');
+  };
+};
+
+/* ══════════ 6 · EL TESTIGO DESPISTADO ══════════ */
+INIT.a6 = function () {
+  const BANCO = [
+    { l: [['primero', '⏰', 'me desperté'], ['al final', '🚿', 'me duché'], ['después', '🥣', 'desayuné'], ['al final', '🏫', 'fui al colegio']], mal: 1, bueno: 'luego' },
+    { l: [['luego', '🎒', 'hice la mochila'], ['después', '🚌', 'subí al autobús'], ['más tarde', '🏕️', 'llegué al campamento'], ['al final', '🔥', 'hicimos una hoguera']], mal: 0, bueno: 'primero' },
+    { l: [['primero', '🛒', 'fuimos al súper'], ['luego', '🍝', 'hicimos la cena'], ['después', '🍽️', 'cenamos'], ['primero', '🧽', 'lavé los platos']], mal: 3, bueno: 'al final' },
+    { l: [['primero', '📚', 'estudié'], ['al final', '📝', 'tuve el examen'], ['luego', '🤞', 'esperé las notas'], ['al final', '🎉', 'aprobé']], mal: 1, bueno: 'luego' },
+    { l: [['después', '🎟️', 'compré las entradas'], ['luego', '🍿', 'compré palomitas'], ['más tarde', '🎬', 'vi la película'], ['al final', '🏠', 'volví a casa']], mal: 0, bueno: 'primero' },
+    { l: [['primero', '🐕', 'saqué al perro'], ['luego', '🌳', 'fuimos al parque'], ['más tarde', '🎾', 'jugamos con la pelota'], ['luego', '😴', 'nos fuimos a dormir']], mal: 3, bueno: 'al final' },
+    { l: [['primero', '📞', 'mi amiga me llamó'], ['al final', '💬', 'me dijo un secreto'], ['después', '🤐', 'no se lo dije a nadie'], ['al final', '😂', 'nos reímos mucho']], mal: 1, bueno: 'luego' },
+    { l: [['más tarde', '🧳', 'hicimos las maletas'], ['luego', '✈️', 'fuimos al aeropuerto'], ['después', '🛫', 'el avión salió'], ['al final', '🏝️', 'llegamos a la isla']], mal: 0, bueno: 'primero' }
+  ];
+  const IT = baraja(BANCO).slice(0, 6); let i = 0, bloq = false; prog('a6', 0);
+  function muestra() {
+    bloq = false; const it = IT[i]; $('#a6-msg').textContent = '';
+    $('#a6-dec').innerHTML = it.l.map((x, j) => '<button class="dline" data-j="' + j + '"><span class="ico">' + x[1] + '</span><span>' + con(x[0], 1) + ', ' + pintaVerbos(x[2]) + '.</span></button>').join('');
+    $$('#a6-dec .dline').forEach(b => b.onclick = () => resp(+b.dataset.j, b));
+  }
+  function resp(j, b) {
+    if (bloq) return; const it = IT[i];
+    if (j === it.mal) {
+      bloq = true; sOk(); b.classList.add('bien');
+      b.querySelector('span:last-child').innerHTML = '<s style="opacity:.5">' + may(K[it.l[j][0]].t) + '</s> ' + con(it.bueno, 1) + ', ' + pintaVerbos(it.l[j][2]) + '.';
+      $('#a6-msg').textContent = { primero: '¡Eso es! La historia empieza con «primero».', luego: '¡Eso es! «Al final» solo va al final.', 'al final': '¡Eso es! La última línea cierra con «al final».' }[it.bueno];
+      habla(may(K[it.bueno].t) + ', ' + it.l[j][2]);
+      i++; prog('a6', i); if (i >= IT.length) setTimeout(() => cerrar('a6'), 1900); else setTimeout(muestra, 2600);
+    } else { sMal(); b.classList.add('mal'); setTimeout(() => b.classList.remove('mal'), 500); $('#a6-msg').textContent = 'Esa está bien. ¿Hay un «al final» en medio? ¿Empieza bien?'; }
+  }
+  muestra();
+};
+
+/* ══════════ 7 · ¡MATEO SE DUERME! ══════════ */
+INIT.a7 = function () {
+  const BANCO = [
+    ['me levanté', 'desayuné con mi familia', 'fui a la piscina', 'comí en casa de mi tía', 'vi una película'],
+    ['fui al centro comercial', 'compré unas zapatillas', 'tomé un helado', 'estuve en la tienda de videojuegos', 'volví en metro'],
+    ['hice los deberes', 'jugué a la consola', 'salí con mis amigos', 'cenamos pizza', 'me fui a la cama'],
+    ['fuimos a la montaña', 'caminamos dos horas', 'hicimos un pícnic', 'vimos una cabra', 'volvimos en coche'],
+    ['tuve clase de guitarra', 'fui al parque', 'hablé con mi abuelo por teléfono', 'hice una tarta', 'vi el partido']
+  ];
+  const IT = baraja(BANCO).slice(0, 3); let i = 0, sel = [], zzzIv = null; prog('a7', 0);
+  const CICLO = ['y luego', 'primero', 'luego', 'después', 'más tarde', 'al final'];
+  const pinCon = k => k === 'y luego' ? '<span class="con" style="background:#7178AC">y luego</span>' : con(k, 1);
+  function carga() {
+    sel = IT[i].map(() => 'y luego'); pinta(); $('#a7-msg').textContent = '';
+    mateo('#a7-bo', '«Y luego, y luego, y luego…» ¡Qué aburrido! Me duermo… 😴', 'So boring! I am falling asleep…', false);
+    $('#a7-cara').textContent = '😴'; $('#a7-cara').classList.add('duerme');
+    clearInterval(zzzIv); if (!REDUCE) zzzIv = setInterval(() => { const z = document.createElement('span'); z.className = 'zzz'; z.textContent = 'z'; $('#a7-cara').appendChild(z); setTimeout(() => z.remove(), 2000); }, 900);
+  }
+  function aburrimiento() {
+    let rep = 0; sel.forEach((k, j) => { if (k === 'y luego') rep++; if (j && k === sel[j - 1]) rep++; });
+    if (sel[0] !== 'primero') rep++; if (sel[sel.length - 1] !== 'al final') rep++;
+    sel.slice(1, -1).forEach(k => { if (k === 'primero' || k === 'al final') rep++; });
+    return rep;
+  }
+  function pinta() {
+    $('#a7-txt').innerHTML = IT[i].map((f, j) => '<span class="slot" data-j="' + j + '">' + pinCon(sel[j]) + '</span>, ' + pintaVerbos(f) + '.').join(' ');
+    $$('#a7-txt .slot').forEach(s => s.onclick = () => { const j = +s.dataset.j; sel[j] = CICLO[(CICLO.indexOf(sel[j]) + 1) % CICLO.length]; sPop(); pinta(); });
+    const a = aburrimiento(); $('#a7-bar').style.width = Math.min(100, a * 12) + '%';
+  }
+  $('#a7-ok').onclick = () => {
+    const a = aburrimiento();
+    const texto = IT[i].map((f, j) => may(sel[j]) + ', ' + f + '.').join(' ');
+    if (a > 0) {
+      sMal(); habla(texto);
+      $('#a7-msg').textContent = sel[0] !== 'primero' ? '😴 Empieza con «primero»…' : sel[sel.length - 1] !== 'al final' ? '😴 Termina con «al final»…' : '😴 Todavía hay repetidos o «y luego»…';
+      return;
+    }
+    clearInterval(zzzIv); $('#a7-cara').classList.remove('duerme'); $('#a7-cara').textContent = '🎙️';
+    sOk(); confeti(14); habla(texto); mateo('#a7-bo', '¡Me he despertado! ¡Qué buena noticia!', 'I woke up! What a great story!', false);
+    $('#a7-msg').textContent = '¡Ahora léela tú como un locutor! 🎤'; i++; prog('a7', i);
+    if (i >= IT.length) setTimeout(() => cerrar('a7'), 3500); else setTimeout(carga, 4200);
+  };
+  salir = () => clearInterval(zzzIv);
+  carga();
+};
+
+/* ══════════ 8 · LA ENTREVISTA ══════════ */
+INIT.a8 = function () {
+  const BANCO = [
+    ['¿Qué hiciste primero el sábado por la mañana?', 'Primero, me levanté y…'],
+    ['¿Y después? ¿Qué hiciste después?', 'Después, fui a…'],
+    ['¿Adónde fuiste el fin de semana?', 'Fui a… Primero… luego…'],
+    ['¿Qué hiciste el domingo por la tarde?', 'Por la tarde, primero… y más tarde…'],
+    ['¿Y al final del domingo? ¿Qué hiciste?', 'Al final, …'],
+    ['¿Viste algo interesante? ¿Una película, un partido…?', 'Sí, vi… Luego…'],
+    ['¿Tuviste algún problema el fin de semana?', 'Sí, tuve… Al final…'],
+    ['¿Qué fue lo mejor del fin de semana?', 'Lo mejor fue… porque…']
+  ];
+  const IT = [BANCO[0], BANCO[1]].concat(baraja(BANCO.slice(2, 7)).slice(0, 2), [BANCO[7]]); let i = 0, bloq = false; prog('a8', 0);
+  function muestra() { bloq = false; $('#a8-q').innerHTML = '🎤 ' + pintaVerbos(IT[i][0]); $('#a8-pista').textContent = ''; habla(IT[i][0]); }
+  $('#a8-oir').onclick = () => { if (IT[i]) habla(IT[i][0]); };
+  $('#a8-p').onclick = () => { if (IT[i]) $('#a8-pista').innerHTML = '💡 ' + pintaVerbos(IT[i][1]); };
+  $('#a8-ok').onclick = () => {
+    if (bloq || i >= IT.length) return; bloq = true; i++; prog('a8', i); sOk();
+    if (i >= IT.length) { mateo('#a8-bo', '¡Gracias! ¡Qué buena entrevista!', 'Thanks! Great interview!'); setTimeout(() => cerrar('a8'), 1500); }
+    else { mateo('#a8-bo', azar(['¡Qué interesante!', '¡Ah, sí!', '¡No me digas!', '¡Qué bien!']) + ' Siguiente pregunta…', 'Next question…', false); setTimeout(muestra, 1300); }
+  };
+  muestra();
+};
+
+/* ══════════ 9 · TU CRÓNICA EN DIRECTO ══════════ */
+INIT.a9 = function () {
+  let seg = 0, iv = null, conOn = new Set(), verbOn = new Set(); prog('a9', 0);
+  $('#a9-crono').textContent = '00:00'; $('#a9-portada').innerHTML = ''; $('#a9-rec').textContent = '🔴 ¡En directo!';
+  const pub = $('#a9-pub'); pub.disabled = true; pub.style.opacity = .4;
+  const marca = () => {
+    $('#a9-marca').textContent = conOn.size + ' / 4 conectores distintos · ' + verbOn.size + ' rebeldes · ' + seg + ' s';
+    prog('a9', Math.min(4, conOn.size));
+    const ok = conOn.size >= 4; pub.disabled = !ok; pub.style.opacity = ok ? 1 : .4;
+  };
+  conOn = montaLuces('#a9-luces', marca);
+  const RV = ['fui', 'hice', 'tuve', 'estuve', 'dije', 'vi'], CV = [CREB.ir, CREB.hacer, CREB.tener, CREB.estar, CREB.decir, CREB.ver];
+  $('#a9-verbos').innerHTML = RV.map((v, j) => '<button class="luz" data-v="' + v + '" style="--k:' + CV[j] + '">' + v + '</button>').join('');
+  $$('#a9-verbos .luz').forEach(b => b.onclick = () => { const v = b.dataset.v; verbOn.has(v) ? verbOn.delete(v) : (verbOn.add(v), sLuz()); b.classList.toggle('on', verbOn.has(v)); marca(); });
+  $('#a9-rec').onclick = () => {
+    if (iv) { clearInterval(iv); iv = null; $('#a9-rec').textContent = '▶ Seguir'; return; }
+    $('#a9-rec').textContent = '⏸ Pausa'; tono(880, 880, .15, 'sine', .15);
+    iv = setInterval(() => { seg++; $('#a9-crono').textContent = String(Math.floor(seg / 60)).padStart(2, '0') + ':' + String(seg % 60).padStart(2, '0'); marca(); }, 1000);
+  };
+  salir = () => { if (iv) clearInterval(iv); };
+  pub.onclick = () => {
+    if (conOn.size < 4) return; if (iv) { clearInterval(iv); iv = null; }
+    sMaquina();
+    const nom = S.nombre || 'nuestro reportero';
+    S.cronica = { con: KS.filter(k => conOn.has(k)), verbos: RV.filter(v => verbOn.has(v)), seg };
+    $('#a9-portada').innerHTML = '<div class="portada"><div class="cab">EL DIARIO DEL FINDE</div><div class="fecha">EDICIÓN ESPECIAL · ' + new Date().toLocaleDateString('es') + '</div>' +
+      '<h3>Exclusiva: el fin de semana de ' + nom + ', contado en orden</h3>' +
+      '<div class="cuerpo">' + nom + ' habló en directo durante <b>' + seg + ' segundos</b> y lo contó todo: ' + S.cronica.con.map(k => con(k)).join(' · ') +
+      '. Los testigos confirman que usó los verbos ' + (S.cronica.verbos.length ? S.cronica.verbos.map(v => pintaVerbos(v)).join(', ') : 'del pasado') +
+      ' sin una sola tilde de más. Mateo, el reportero, declaró: «Primero, me sorprendió. Luego, me encantó. Al final, ¡le di el premio!».</div>' +
+      '<div style="text-align:right;margin-top:10px"><span class="sello">PUBLICADO</span></div></div>';
+    confeti(30); cerrar('a9');
+  };
+  marca();
+};
+
+/* ══════════ CERTIFICADO ══════════ */
+function pintaCert() {
+  $('#cert-nom').textContent = S.nombre || '________'; $('#cert-estrellas').textContent = S.est;
+  $('#cert-lista').innerHTML = KS.map(k => '<span style="background:' + K[k].c + ';color:#fff">' + may(K[k].t) + '</span>').join('');
+  $('#cert-repaso').innerHTML = ['fui', 'hice', 'tuve', 'estuve', 'dije', 'vi'].map(v => '<span style="background:' + ({ fui: CREB.ir, hice: CREB.hacer, tuve: CREB.tener, estuve: CREB.estar, dije: CREB.decir, vi: CREB.ver })[v] + '">' + v + '</span>').join('');
+  $('#cert-cronica').innerHTML = S.cronica ? '<div class="deber" style="background:#FFF7E0">📻 <b>Crónica en directo:</b> ' + S.cronica.seg + ' segundos · ' + S.cronica.con.length + ' conectores (' + S.cronica.con.join(', ') + ')' +
+    (S.cronica.verbos.length ? ' · rebeldes: ' + S.cronica.verbos.join(', ') : '') + '</div>' : '';
+}
+
+pintaMenu();
+})();
+</script>
+</body>
+</html>

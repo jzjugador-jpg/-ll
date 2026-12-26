@@ -1,0 +1,543 @@
+<!--META
+titulo: El Bar de los Arrepentidos
+tema: el condicional compuesto
+objetivo: Habla de cosas que habrían pasado si hubiera hecho algo distinto, sin bloquearse al construir la frase.
+nivel: B2
+edad: adulto
+duracion: 60
+personaje: ninguno
+serie: ninguna
+mecanicas: narrativa, constructor de frases
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Bar de los Arrepentidos — clase de condicional compuesto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#150B24;
+  --noche2:#0C0616;
+  --barra:#1F1230;
+  --rosa:#FF3D7F;
+  --cian:#4FE3D0;
+  --whisky:#F2A65A;
+  --crema:#F4EBE1;
+  --humo:rgba(244,235,225,.55);
+  --display:"Bebas Neue","Haettenschweiler","Impact","Arial Narrow",sans-serif;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Inter","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--noche);color:var(--crema);
+  font-family:var(--sans);font-size:16px;line-height:1.6;
+  background-image:radial-gradient(ellipse at 20% -10%,rgba(255,61,127,.18),transparent 55%),
+                   radial-gradient(ellipse at 90% 10%,rgba(79,227,208,.12),transparent 50%);
+  background-attachment:fixed;
+}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px 90px}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.02em;line-height:.95;margin:0}
+.eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--humo)}
+
+/* ---------- HERO / letrero de neón ---------- */
+header{padding:64px 0 40px;text-align:center;position:relative}
+.neon{
+  font-family:var(--display);font-size:clamp(52px,13vw,132px);line-height:.86;
+  color:#fff;
+  text-shadow:0 0 4px #fff,0 0 12px var(--rosa),0 0 34px var(--rosa),0 0 70px rgba(255,61,127,.55);
+  animation:flicker 6s infinite steps(1);
+}
+.neon span{display:block}
+.neon .cian{text-shadow:0 0 4px #fff,0 0 12px var(--cian),0 0 34px var(--cian),0 0 70px rgba(79,227,208,.45)}
+@keyframes flicker{0%,94%,100%{opacity:1}95%{opacity:.35}96%{opacity:1}97%{opacity:.5}98%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.neon{animation:none}}
+.lema{font-family:var(--serif);font-style:italic;font-size:clamp(19px,3.4vw,27px);color:var(--crema);max-width:640px;margin:26px auto 0}
+.reloj{margin-top:14px;font-size:12px;letter-spacing:.3em;color:var(--whisky);text-transform:uppercase}
+
+/* ---------- interruptor de registro ---------- */
+.switch{display:flex;gap:8px;justify-content:center;align-items:center;margin:34px 0 0;flex-wrap:wrap}
+.switch p{margin:0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--humo)}
+.switch button{
+  font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  background:transparent;color:var(--crema);border:1px solid rgba(244,235,225,.3);
+  padding:9px 16px;border-radius:999px;cursor:pointer;transition:.2s
+}
+.switch button[aria-pressed="true"]{background:var(--rosa);border-color:var(--rosa);color:#1a0a12;font-weight:600}
+.switch button:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--cian);outline-offset:2px}
+
+/* ---------- secciones ---------- */
+section{margin-top:74px}
+.num{font-family:var(--display);font-size:15px;color:var(--rosa);letter-spacing:.2em}
+h2{font-size:clamp(30px,6vw,50px);margin:6px 0 4px}
+.sub{color:var(--humo);max-width:660px}
+.card{background:var(--barra);border:1px solid rgba(244,235,225,.1);border-radius:14px;padding:22px;margin-top:18px}
+.grid{display:grid;gap:16px}
+@media(min-width:720px){.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}}
+
+/* fórmula */
+.formula{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:26px 14px;
+  border:1px dashed rgba(242,166,90,.5);border-radius:14px;background:rgba(242,166,90,.06)}
+.chip{font-family:var(--display);font-size:clamp(22px,4.4vw,36px);padding:4px 14px;border-radius:8px}
+.chip.a{background:var(--rosa);color:#1a0a12}
+.chip.b{background:var(--cian);color:#08211f}
+.chip.c{background:var(--whisky);color:#2a1606}
+.mas{font-family:var(--display);font-size:28px;color:var(--humo)}
+
+/* tabla conjugación */
+select{background:var(--noche2);color:var(--crema);border:1px solid rgba(244,235,225,.3);
+  padding:9px 12px;border-radius:8px;font-family:var(--sans);font-size:15px}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid rgba(244,235,225,.12)}
+th{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--humo);font-weight:600}
+tr.on td{background:rgba(255,61,127,.14)}
+td b{color:var(--cian);font-weight:600}
+.mini{font-size:13px;color:var(--humo)}
+
+/* tres tragos */
+.trago{border-left:3px solid var(--rosa);padding-left:16px}
+.trago:nth-child(2){border-color:var(--cian)}
+.trago:nth-child(3){border-color:var(--whisky)}
+.trago h3{font-size:30px}
+.trago .en{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--humo)}
+.ej{font-family:var(--serif);font-size:20px;margin:10px 0 0}
+
+/* ruleta */
+.ruleta{text-align:center}
+.situacion{font-family:var(--serif);font-size:clamp(21px,4vw,30px);min-height:96px;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  background:var(--noche2);border-radius:12px;border:1px solid rgba(79,227,208,.3)}
+.btn{font-family:var(--sans);font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--rosa);color:#1a0a12;border:0;padding:13px 24px;border-radius:999px;cursor:pointer;margin:14px 6px 0}
+.btn.ghost{background:transparent;color:var(--crema);border:1px solid rgba(244,235,225,.35)}
+.cuenta{font-family:var(--display);font-size:56px;color:var(--whisky);letter-spacing:.04em}
+.tarea{display:flex;gap:10px;align-items:flex-start;margin-top:12px;text-align:left}
+.tarea b{color:var(--cian)}
+
+/* flip cards */
+.flip{background:var(--noche2);border:1px solid rgba(244,235,225,.14);border-radius:12px;padding:18px;cursor:pointer;transition:.2s}
+.flip:hover{border-color:var(--cian);transform:translateY(-2px)}
+.flip .en{font-size:17px}
+.flip .es{font-family:var(--serif);font-size:20px;color:var(--cian);margin-top:10px;display:none}
+.flip.abierta .es{display:block}
+.flip .pista{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--humo);margin-top:8px}
+
+/* errores */
+.mal{color:#FF6B6B}.bien{color:var(--cian)}
+.err{padding:14px 0;border-bottom:1px solid rgba(244,235,225,.12)}
+.err:last-child{border:0}
+
+/* palabrotas */
+.taco{display:inline-block;background:rgba(255,61,127,.14);border:1px solid rgba(255,61,127,.4);
+  border-radius:6px;padding:3px 9px;margin:4px 4px 0 0;font-size:14px}
+.pais{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--whisky)}
+
+/* roleplay */
+.escena{background:var(--noche2);border-radius:12px;padding:18px;border-top:3px solid var(--whisky)}
+.escena h3{font-size:24px;color:var(--whisky)}
+.papel{margin-top:10px;font-size:15px}
+.papel span{color:var(--rosa);font-weight:600}
+
+footer{margin-top:80px;text-align:center;color:var(--humo);font-size:13px;
+  border-top:1px solid rgba(244,235,225,.14);padding-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Clase de español · nivel B1–B2 · 60–75 min</p>
+  <h1 class="neon"><span>El bar de los</span><span class="cian">arrepentidos</span></h1>
+  <p class="lema">Son las tres de la mañana. Aquí nadie habla en presente. Aquí solo se dice lo que <em>habría</em> pasado, lo que <em>podrías</em> haber hecho y lo que <em>deberías</em> haber dicho.</p>
+  <p class="reloj">Última ronda: el condicional compuesto</p>
+
+  <div class="switch">
+    <p>Registro:</p>
+    <button id="bSuave" aria-pressed="true">Modo educado</button>
+    <button id="bCantina" aria-pressed="false">Modo cantina 🥃</button>
+  </div>
+  <p class="mini" style="margin-top:10px">El modo cantina cambia los ejemplos por su versión con palabrotas. Son coloquiales y fuertes: sirven para <em>entender</em> a un nativo enfadado, no para usarlas en una entrevista de trabajo.</p>
+</header>
+
+<!-- 1 -->
+<section>
+  <p class="num">TRAGO 01</p>
+  <h2>La fórmula, en veinte segundos</h2>
+  <p class="sub">Todo lo que sigue es la misma pieza de Lego: un verbo en <strong>condicional</strong> + <strong>haber</strong> + <strong>participio</strong>. Si dominas esto, dominas el arrepentimiento entero.</p>
+
+  <div class="formula">
+    <span class="chip a" id="fVerbo">habría</span>
+    <span class="mas">+</span>
+    <span class="chip c">participio</span>
+    <span class="mas">=</span>
+    <span class="chip b">I would have…</span>
+  </div>
+
+  <div class="card">
+    <label class="eyebrow" for="persona">Elige la persona y mira cómo se mueve todo</label><br>
+    <select id="persona">
+      <option value="0">yo</option>
+      <option value="1">tú</option>
+      <option value="2">él / ella / usted</option>
+      <option value="3">nosotros</option>
+      <option value="4">vosotros</option>
+      <option value="5">ellos / ustedes</option>
+    </select>
+    <select id="verbo">
+      <option value="estar">estar → estado</option>
+      <option value="ir">ir → ido</option>
+      <option value="decir">decir → dicho</option>
+      <option value="hacer">hacer → hecho</option>
+      <option value="venir">venir → venido</option>
+      <option value="ver">ver → visto</option>
+    </select>
+    <table id="tabla"></table>
+    <p class="mini">Fíjate: <b>haber</b> nunca cambia. Lo que se conjuga es <b>habría / podría / debería / tendría</b>. Es una sola pieza móvil.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section>
+  <p class="num">TRAGO 02</p>
+  <h2>Tres copas, tres significados</h2>
+  <p class="sub">En inglés cambia una palabra (<em>would / could / should</em>). En español cambia el verbo de delante. Es lo único que tienes que decidir antes de abrir la boca.</p>
+
+  <div class="grid g3">
+    <div class="card trago">
+      <p class="en">would have</p>
+      <h3>Habría</h3>
+      <p>Lo que <strong>no pasó</strong>, pero estaba a un paso. Hecho alternativo, sin culpa.</p>
+      <p class="ej" data-suave="Yo habría estado allí, pero perdí el tren." data-cantina="Yo habría estado allí, pero perdí el puto tren."></p>
+    </div>
+    <div class="card trago">
+      <p class="en">could have</p>
+      <h3>Podría haber</h3>
+      <p>Tenías la <strong>posibilidad</strong> o la capacidad y no la usaste. Oportunidad quemada.</p>
+      <p class="ej" data-suave="Podría haber estado allí; simplemente no quise." data-cantina="Podría haber estado allí; joder, es que no me dio la gana."></p>
+    </div>
+    <div class="card trago">
+      <p class="en">should have</p>
+      <h3>Debería haber</h3>
+      <p>Era tu <strong>obligación</strong> o lo correcto. Aquí ya hay reproche o culpa.</p>
+      <p class="ej" data-suave="Debería haber estado allí. Lo siento mucho." data-cantina="Debería haber estado allí. La cagué, lo siento."></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:26px;color:var(--whisky)">Dos primos que te van a salvar</h3>
+    <p><strong>Tendría que haber estado</strong> = igual que <em>debería haber</em>, pero suena más de la calle. En España y en México se oye más que <em>debería</em>.</p>
+    <p><strong>Iba a estar allí, pero…</strong> = <em>I was going to be there</em>. No es arrepentimiento, es plan cancelado. Úsalo para dar excusas suaves.</p>
+    <p class="mini">Truco de oro: si tu alumna duda entre <em>debería</em> y <em>tendría que</em>, dile que son intercambiables el 95 % de las veces. Que elija una y siga hablando. Fluidez &gt; perfección.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section>
+  <p class="num">TRAGO 03</p>
+  <h2>El si de las cosas que no fueron</h2>
+  <p class="sub">Esta es la estructura que más se rompe. Después del <strong>si</strong> hipotético jamás va <em>habría</em>. Va <strong>hubiera</strong> (o <em>hubiese</em>, idéntico).</p>
+
+  <div class="card">
+    <div class="formula" style="border-color:rgba(79,227,208,.5);background:rgba(79,227,208,.06)">
+      <span class="chip b">Si + hubiera</span>
+      <span class="mas">+ participio,</span>
+      <span class="chip a">habría</span>
+      <span class="mas">+ participio</span>
+    </div>
+    <p class="ej" style="margin-top:20px" data-suave="Si hubiera sabido que venías, habría preparado algo." data-cantina="Si hubiera sabido que venías, habría limpiado esta mierda de casa."></p>
+    <p class="ej" data-suave="Si me lo hubieras dicho antes, no habría comprado el billete." data-cantina="Coño, si me lo hubieras dicho antes, no habría comprado el puto billete."></p>
+    <p class="mini" style="margin-top:14px">Variante nativa muy común: se usa <em>hubiera</em> en las dos partes. «Si me lo <b>hubieras</b> dicho, no lo <b>hubiera</b> comprado.» Es correcto y suena muy natural en América Latina.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:26px">Y el deseo imposible: <span style="color:var(--rosa)">ojalá hubiera…</span></h3>
+    <p class="ej" data-suave="Ojalá hubiera estudiado más. / Ojalá no le hubiera contestado." data-cantina="Ojalá no le hubiera contestado al imbécil de mi ex."></p>
+    <p class="mini"><em>I wish I had…</em> se traduce siempre con <b>ojalá + hubiera</b>. Nunca con <em>habría</em>.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section>
+  <p class="num">TRAGO 04</p>
+  <h2>La ruleta del arrepentimiento</h2>
+  <p class="sub">El corazón hablado de la clase. Se gira, sale una escena y tu alumna tiene que producir <strong>tres frases seguidas, en voz alta, sin escribir nada</strong>. Cuarenta y cinco segundos por turno.</p>
+
+  <div class="card ruleta">
+    <div class="situacion" id="situacion">Pulsa el botón y empieza a lamentarte.</div>
+    <div style="text-align:left;max-width:520px;margin:18px auto 0">
+      <div class="tarea"><b>1.</b><span>Una frase con <b>DEBERÍA HABER</b> (o tendría que haber).</span></div>
+      <div class="tarea"><b>2.</b><span>Una frase con <b>PODRÍA HABER</b>.</span></div>
+      <div class="tarea"><b>3.</b><span>Una frase con <b>SI HUBIERA…, HABRÍA…</b></span></div>
+    </div>
+    <p class="cuenta" id="cuenta">45</p>
+    <button class="btn" id="girar">Girar la ruleta</button>
+    <button class="btn ghost" id="crono">Empezar los 45 s</button>
+    <p class="mini" id="racha" style="margin-top:14px">Escenas jugadas: 0</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section>
+  <p class="num">TRAGO 05</p>
+  <h2>Traduce y suéltalo</h2>
+  <p class="sub">Ella lo dice en voz alta primero. Solo después se toca la tarjeta para comprobar. Si acierta el sentido pero cambia <em>debería</em> por <em>tendría que</em>, cuenta como acierto.</p>
+  <div class="grid g2" id="cartas"></div>
+</section>
+
+<!-- 6 -->
+<section>
+  <p class="num">TRAGO 06</p>
+  <h2>Escenas para dos</h2>
+  <p class="sub">Cinco minutos cada una, sin guion. La regla: en cada intervención tiene que caber al menos una forma compuesta.</p>
+
+  <div class="grid g2">
+    <div class="escena">
+      <h3>La boda a la que no fuiste</h3>
+      <p class="papel"><span>A:</span> Eres la amiga que se casó. Estás dolida y usas <em>deberías haber…</em> sin piedad.</p>
+      <p class="papel"><span>B:</span> Faltaste. Defiéndete con <em>habría ido, pero…</em> e <em>iba a…</em></p>
+    </div>
+    <div class="escena">
+      <h3>El piso que no comprasteis en 2016</h3>
+      <p class="papel"><span>A:</span> Miras los precios de hoy y te lamentas: <em>si lo hubiéramos comprado…</em></p>
+      <p class="papel"><span>B:</span> Defiendes la decisión: <em>no habríamos podido pagar la hipoteca.</em></p>
+    </div>
+    <div class="escena">
+      <h3>Terapia express</h3>
+      <p class="papel"><span>A:</span> Terapeuta. Solo puedes preguntar: <em>¿y qué habrías hecho tú?</em>, <em>¿qué podrías haber cambiado?</em></p>
+      <p class="papel"><span>B:</span> Paciente. Cuenta una decisión de los últimos diez años.</p>
+    </div>
+    <div class="escena">
+      <h3>El grupo de WhatsApp</h3>
+      <p class="papel"><span>A:</span> Alguien reservó mal el viaje. Reprochas en modo cantina.</p>
+      <p class="papel"><span>B:</span> Fuiste tú. Echa la culpa a la aplicación, al banco, a Mercurio retrógrado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section>
+  <p class="num">TRAGO 07</p>
+  <h2>Con sal gruesa</h2>
+  <p class="sub">Las palabrotas no son adornos: son <strong>intensificadores</strong> y ocupan un sitio fijo en la frase. Casi siempre van al principio, como exclamación, o pegadas al sustantivo (<em>el puto tren</em>).</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <p class="pais">España</p>
+      <span class="taco">joder</span><span class="taco">coño</span><span class="taco">hostia</span><span class="taco">mierda</span><span class="taco">la he cagado</span><span class="taco">gilipollas</span><span class="taco">el puto / la puta + sustantivo</span>
+      <p class="ej" style="font-size:18px" data-suave="Vaya, debería haber cerrado la boca." data-cantina="¡Joder, debería haber cerrado el pico!"></p>
+    </div>
+    <div class="card">
+      <p class="pais">México</p>
+      <span class="taco">pinche</span><span class="taco">chingado</span><span class="taco">no mames</span><span class="taco">güey</span><span class="taco">la regué</span><span class="taco">pendejo</span>
+      <p class="ej" style="font-size:18px" data-suave="Ay, no debería haberle dicho nada." data-cantina="No mames, güey, no le hubiera dicho nada. La regué gacho."></p>
+    </div>
+    <div class="card">
+      <p class="pais">Argentina · Uruguay</p>
+      <span class="taco">boludo/a</span><span class="taco">la puta madre</span><span class="taco">pelotudo</span><span class="taco">quilombo</span><span class="taco">la cagué</span>
+      <p class="ej" style="font-size:18px" data-suave="Qué lío, tendría que haberme quedado en casa." data-cantina="La puta madre, tendría que haberme quedado en casa, boludo."></p>
+    </div>
+    <div class="card">
+      <p class="pais">Casi todas partes</p>
+      <span class="taco">carajo</span><span class="taco">maldito/a</span><span class="taco">idiota</span><span class="taco">¡qué asco!</span><span class="taco">imbécil</span>
+      <p class="ej" style="font-size:18px" data-suave="¿Por qué no me avisaste antes?" data-cantina="¿Por qué carajo no me avisaste antes? Habría cambiado todo."></p>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:rgba(242,166,90,.45)">
+    <h3 style="font-size:24px;color:var(--whisky)">Aviso de registro</h3>
+    <p>Estas palabras se dicen entre amigos, en casa y en la ficción. En el trabajo, con desconocidos o con la familia de tu pareja, cuestan caro. <strong>Entenderlas es obligatorio; usarlas es una decisión.</strong> Enséñale también la salida elegante: <em>vaya</em>, <em>qué rabia</em>, <em>qué lástima</em>, <em>menudo desastre</em>.</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section>
+  <p class="num">TRAGO 08</p>
+  <h2>Los cuatro errores que la van a delatar</h2>
+  <div class="card">
+    <div class="err">
+      <p><span class="mal">✗ Si habría sabido, habría venido.</span></p>
+      <p><span class="bien">✓ Si <b>hubiera</b> sabido, habría venido.</span></p>
+      <p class="mini">Después de <em>si</em> hipotético nunca va condicional. Este es el error número uno, incluso entre nativos.</p>
+    </div>
+    <div class="err">
+      <p><span class="mal">✗ Debería de haber ido.</span></p>
+      <p><span class="bien">✓ Debería haber ido.</span></p>
+      <p class="mini"><em>Deber de</em> significa probabilidad («debe de estar durmiendo»). Para obligación, sin <em>de</em>.</p>
+    </div>
+    <div class="err">
+      <p><span class="mal">✗ Habría estado <b>allá</b> si me habrías llamado.</span></p>
+      <p><span class="bien">✓ Habría estado allí si me <b>hubieras</b> llamado.</span></p>
+      <p class="mini">Mismo error, disfrazado en la segunda mitad de la frase. Ahí es donde se cae todo el mundo.</p>
+    </div>
+    <div class="err">
+      <p><span class="mal">✗ Yo he podido ir, pero no fui.</span></p>
+      <p><span class="bien">✓ Yo <b>podría haber ido</b>, pero no fui.</span></p>
+      <p class="mini"><em>He podido</em> es real y pasado. <em>Podría haber</em> es la puerta que no abriste.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section>
+  <p class="num">ÚLTIMA RONDA</p>
+  <h2>La tarea</h2>
+  <div class="card">
+    <p><strong>Audio de dos minutos</strong>, sin escribir nada antes: «La decisión que más me cambió la vida». Tiene que meter, como mínimo, tres <em>habría</em>, dos <em>debería/tendría que haber</em> y un <em>si hubiera…</em></p>
+    <p><strong>Rastreo de nativos:</strong> que vea una escena de discusión de cualquier serie en español y anote todas las formas compuestas que oiga. Las discusiones son minas de oro para este tema.</p>
+    <p><strong>Frase del día para el espejo:</strong> «Lo habría hecho igual.» Que decida cada mañana si es verdad.</p>
+  </div>
+</section>
+
+<footer>
+  <p>El bar cierra. Mañana volvemos al presente.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 1. Conjugación ---------- */
+  var PERSONAS = ["yo","tú","él/ella/usted","nosotros","vosotros","ellos/ustedes"];
+  var HABRIA   = ["habría","habrías","habría","habríamos","habríais","habrían"];
+  var PODRIA   = ["podría","podrías","podría","podríamos","podríais","podrían"];
+  var DEBERIA  = ["debería","deberías","debería","deberíamos","deberíais","deberían"];
+  var TENDRIA  = ["tendría que","tendrías que","tendría que","tendríamos que","tendríais que","tendrían que"];
+  var HUBIERA  = ["hubiera","hubieras","hubiera","hubiéramos","hubierais","hubieran"];
+  var PART = {estar:"estado",ir:"ido",decir:"dicho",hacer:"hecho",venir:"venido",ver:"visto"};
+
+  var selP = document.getElementById("persona"),
+      selV = document.getElementById("verbo"),
+      tabla = document.getElementById("tabla"),
+      fVerbo = document.getElementById("fVerbo");
+
+  function pintaTabla(){
+    var i = parseInt(selP.value,10), p = PART[selV.value];
+    var filas = [
+      ["Condicional compuesto","would have", HABRIA[i]+" "+p],
+      ["Posibilidad perdida","could have", PODRIA[i]+" haber "+p],
+      ["Reproche / deber","should have", DEBERIA[i]+" haber "+p],
+      ["Reproche coloquial","should have", TENDRIA[i]+" haber "+p],
+      ["Tras «si» / «ojalá»","had + participle", "si "+HUBIERA[i]+" "+p]
+    ];
+    var html = "<tr><th>Uso</th><th>Inglés</th><th>Español</th></tr>";
+    filas.forEach(function(f,n){
+      html += "<tr"+(n===0?" class='on'":"")+"><td>"+f[0]+"</td><td class='mini'>"+f[1]+"</td><td><b>"+PERSONAS[i]+" "+f[2]+"</b></td></tr>";
+    });
+    tabla.innerHTML = html;
+    fVerbo.textContent = HABRIA[i];
+  }
+  selP.addEventListener("change",pintaTabla);
+  selV.addEventListener("change",pintaTabla);
+  pintaTabla();
+
+  /* ---------- 2. Registro suave / cantina ---------- */
+  var bSuave = document.getElementById("bSuave"), bCantina = document.getElementById("bCantina");
+  function setModo(cantina){
+    bSuave.setAttribute("aria-pressed", String(!cantina));
+    bCantina.setAttribute("aria-pressed", String(cantina));
+    var nodos = document.querySelectorAll("[data-suave]");
+    for(var i=0;i<nodos.length;i++){
+      nodos[i].textContent = cantina ? nodos[i].getAttribute("data-cantina") : nodos[i].getAttribute("data-suave");
+    }
+    pintaSituacion(cantina);
+  }
+  bSuave.addEventListener("click",function(){setModo(false);});
+  bCantina.addEventListener("click",function(){setModo(true);});
+
+  /* ---------- 3. Ruleta ---------- */
+  var ESCENAS = [
+    {s:"Te callaste en una reunión. Diez minutos después, otro dijo tu idea y todos aplaudieron.",
+     c:"Te callaste en la reunión y el pelota de tu compañero dijo tu idea. Y encima aplaudieron."},
+    {s:"Tu ex te escribió a la una de la mañana y le contestaste al segundo.",
+     c:"Tu ex te escribió a la una de la mañana y le contestaste al segundo. Qué desastre."},
+    {s:"Compraste el billete de avión sin mirar bien la fecha. Es para el mes que viene.",
+     c:"Compraste el billete sin mirar la fecha. Cien euros a la basura, joder."},
+    {s:"En 2016 viste un piso perfecto y decidiste esperar «un año más» a que bajaran los precios.",
+     c:"En 2016 viste el piso perfecto y esperaste. Ahora cuesta el triple. Menudo error."},
+    {s:"Dijiste que sí a un plan al que querías decir que no. Ya estás en el coche.",
+     c:"Dijiste que sí a un plan que odiabas. Ahora estás en el coche, atrapado."},
+    {s:"Llevas dos años sin ir al médico por esa cosa que «seguro que no es nada».",
+     c:"Llevas dos años sin ir al médico por esa cosa que «seguro no es nada». Idiota."},
+    {s:"Aceptaste ser dama de honor en una boda a ochocientos kilómetros. En agosto.",
+     c:"Aceptaste ser dama de honor en una boda a 800 km. En agosto. Y de amarillo."},
+    {s:"Dejaste el trabajo estable por uno «con más futuro». La empresa cerró en marzo.",
+     c:"Dejaste el trabajo estable por uno con más futuro. La empresa cerró en marzo. Genial."},
+    {s:"Adoptaste dos gatos el mismo día porque «no podían separarse».",
+     c:"Adoptaste dos gatos el mismo día. Se han cargado el sofá nuevo."},
+    {s:"Discutiste con tu madre por teléfono y colgaste antes de tiempo.",
+     c:"Discutiste con tu madre y le colgaste. Llevas tres días sin dormir bien."},
+    {s:"Le prestaste dinero a un amigo sin decir cuándo tenía que devolvértelo. Han pasado ocho meses.",
+     c:"Le prestaste pasta a un amigo sin fecha. Ocho meses después, ni las gracias."},
+    {s:"Escribiste un correo enfadada y le diste a «enviar» a las once de la noche.",
+     c:"Escribiste un correo cabreada y le diste a enviar a las once. A todo el departamento."}
+  ];
+  var sitEl = document.getElementById("situacion"),
+      rachaEl = document.getElementById("racha"),
+      idx = -1, racha = 0;
+
+  function pintaSituacion(cantina){
+    if(idx < 0) return;
+    var modoCantina = (typeof cantina === "boolean") ? cantina : bCantina.getAttribute("aria-pressed")==="true";
+    sitEl.textContent = modoCantina ? ESCENAS[idx].c : ESCENAS[idx].s;
+  }
+  document.getElementById("girar").addEventListener("click",function(){
+    var nuevo = idx;
+    while(nuevo === idx){ nuevo = Math.floor(Math.random()*ESCENAS.length); }
+    idx = nuevo; racha++;
+    rachaEl.textContent = "Escenas jugadas: " + racha;
+    pintaSituacion();
+  });
+
+  /* ---------- 4. Cronómetro ---------- */
+  var cuentaEl = document.getElementById("cuenta"), tick = null, seg = 45;
+  document.getElementById("crono").addEventListener("click",function(){
+    clearInterval(tick); seg = 45; cuentaEl.textContent = seg;
+    cuentaEl.style.color = "var(--whisky)";
+    tick = setInterval(function(){
+      seg--; cuentaEl.textContent = seg;
+      if(seg <= 10) cuentaEl.style.color = "var(--rosa)";
+      if(seg <= 0){ clearInterval(tick); cuentaEl.textContent = "¡Tiempo!"; }
+    },1000);
+  });
+
+  /* ---------- 5. Tarjetas de traducción ---------- */
+  var CARTAS = [
+    {en:"I would have been there.", es:"Yo habría estado allí.", p:"habría"},
+    {en:"I should have been there.", es:"Debería haber estado allí. / Tendría que haber estado allí.", p:"debería haber"},
+    {en:"I could have been there.", es:"Podría haber estado allí.", p:"podría haber"},
+    {en:"If I had known, I would have come.", es:"Si hubiera sabido, habría venido.", p:"si + hubiera"},
+    {en:"You shouldn't have said that.", es:"No deberías haber dicho eso.", p:"negativo"},
+    {en:"We could have won.", es:"Podríamos haber ganado.", p:"nosotros"},
+    {en:"They would never have called.", es:"Nunca habrían llamado. / No habrían llamado nunca.", p:"ellos"},
+    {en:"I would have loved to see it.", es:"Me habría encantado verlo.", p:"verbo tipo gustar"},
+    {en:"I wish I hadn't answered him.", es:"Ojalá no le hubiera contestado.", p:"ojalá + hubiera"},
+    {en:"What would you have done?", es:"¿Tú qué habrías hecho?", p:"pregunta"},
+    {en:"She could have told me, damn it.", es:"Me lo podría haber dicho, joder.", p:"orden libre del pronombre"},
+    {en:"If you had listened to me, we wouldn't be here.", es:"Si me hubieras hecho caso, no estaríamos aquí.", p:"mezcla: pasado + presente"}
+  ];
+  var cont = document.getElementById("cartas");
+  CARTAS.forEach(function(c){
+    var d = document.createElement("div");
+    d.className = "flip";
+    d.setAttribute("tabindex","0");
+    d.setAttribute("role","button");
+    d.innerHTML = '<p class="en">'+c.en+'</p><p class="pista">Pista: '+c.p+'</p><p class="es">'+c.es+'</p>';
+    function toggle(){ d.classList.toggle("abierta"); }
+    d.addEventListener("click",toggle);
+    d.addEventListener("keydown",function(e){
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); toggle(); }
+    });
+    cont.appendChild(d);
+  });
+
+  setModo(false);
+})();
+</script>
+</body>
+</html>

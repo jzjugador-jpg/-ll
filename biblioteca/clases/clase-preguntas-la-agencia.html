@@ -1,0 +1,709 @@
+<!--META
+titulo: La Agencia · las siete preguntas
+tema: las palabras interrogativas (qué, quién, dónde, cuándo, cómo, cuántos, por qué)
+objetivo: Hace siete tipos de pregunta en voz alta y elige la palabra correcta según lo que quiere saber, sin traducir del inglés.
+nivel: A1-A2
+edad: 9-11
+duracion: 50
+ruta: Ya puedo hablar
+ruta_objetivo: hablar con alguien en español sin que le den el principio de la frase
+orden: 11 de 13
+tipo: clase
+requisitos: conjuga en presente los verbos básicos (ser, tener, vivir, gustar, querer) al menos en yo, tú y él
+salida: hace seis preguntas seguidas a una persona real y elige bien la palabra interrogativa
+personaje: la detective Uma
+serie: ninguna
+mecanicas: memoria de parejas, qué palabra falta, marcador contra el profe, caso con pistas, ganar hablando
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Agencia · las siete preguntas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --tinta:#F2F4FA; --papel:#131A2B; --carta:#212940; --linea:#F2F4FA;
+  --acento:#FFC44D; --acento2:#5FD9E8; --amarillo:#FFF3C4; --amarilloB:#E0A800;
+  --ok:#1FA97A; --no:#E0523F;
+  --que:#FF5A5F; --quien:#4D9DE0; --donde:#2ECC71; --cuando:#FF9F1C;
+  --como:#A66DD4; --cuantos:#FFD23F; --porque:#F45D9E;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;
+  background:radial-gradient(circle at 10% 10%, #26314F 0%, transparent 45%),
+             radial-gradient(circle at 90% 14%, #3A2748 0%, transparent 42%),
+             radial-gradient(circle at 50% 95%, #1C3B44 0%, transparent 46%), #131A2B;
+  background-attachment:fixed;color:var(--tinta);line-height:1.45;min-height:100vh;
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3,.orden,.llave b{font-family:'Fredoka',sans-serif}
+.mono{font-family:'Space Mono',monospace;letter-spacing:.05em}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 70px}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button:focus-visible,[tabindex]:focus-visible{outline:5px solid var(--acento2);outline-offset:4px}
+
+/* ── barra superior ── */
+.barra{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:12px 16px;margin-bottom:18px;background:rgba(19,26,43,.93);backdrop-filter:blur(8px);
+  border-radius:0 0 22px 22px;border-bottom:3px solid #2E3A57}
+.barra .marca{font-family:'Fredoka';font-size:clamp(17px,2.4vw,22px);font-weight:600}
+.barra .sep{flex:1}
+.estrellas{font-family:'Space Mono';font-size:clamp(18px,2.6vw,24px);background:#2A3350;
+  padding:8px 16px;border-radius:16px;border:3px solid var(--acento)}
+.mini{font-size:clamp(14px,1.9vw,17px);font-weight:800;background:#2A3350;border:3px solid #3E4A6B;
+  padding:9px 15px;border-radius:15px}
+.mini.on{background:var(--amarilloB);color:#131A2B;border-color:var(--amarillo)}
+
+/* ── portada ── */
+.portada{text-align:center;padding:26px 10px 10px}
+.portada .uma{font-size:clamp(80px,20vw,150px);line-height:1}
+.portada h1{font-size:clamp(32px,7vw,62px);font-weight:700;margin:6px 0 4px;
+  background:linear-gradient(90deg,var(--acento),var(--acento2));-webkit-background-clip:text;
+  background-clip:text;color:transparent}
+.portada p{font-size:clamp(18px,2.8vw,24px);color:#C3CCE4;max-width:44ch;margin:0 auto 20px}
+.nombre-caja{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+input[type=text]{font-family:'Fredoka';font-size:clamp(20px,3.2vw,28px);padding:14px 22px;
+  border-radius:20px;border:6px solid #3E4A6B;background:#1B2440;color:var(--tinta);width:min(340px,80vw)}
+.btn{font-family:'Fredoka';font-size:clamp(20px,3.2vw,28px);font-weight:600;padding:16px 40px;
+  border-radius:26px;background:var(--acento);color:#131A2B;border:6px solid #FFDD9B;
+  transition:transform .12s}
+.btn:hover{transform:translateY(-3px)}
+.btn.sec{background:#2A3350;color:var(--tinta);border-color:#3E4A6B}
+
+/* ── menú ── */
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:22px}
+.tarj{position:relative;text-align:left;background:var(--carta);border:7px solid var(--col,#3E4A6B);
+  border-radius:28px;padding:20px 18px;transition:transform .12s}
+.tarj:hover{transform:translateY(-4px)}
+.tarj .em{font-size:clamp(46px,9vw,64px);line-height:1}
+.tarj h3{font-size:clamp(21px,3vw,26px);font-weight:600;margin:4px 0}
+.tarj p{font-size:clamp(15px,2vw,17px);color:#C3CCE4}
+.tarj .min{position:absolute;top:14px;right:16px;font-family:'Space Mono';font-size:14px;
+  background:#131A2B;padding:5px 11px;border-radius:12px;border:2px solid var(--col,#3E4A6B)}
+.tarj.hecha{opacity:.45;filter:grayscale(.7)}
+.tarj.hecha::after{content:"✓";position:absolute;bottom:12px;right:18px;font-size:40px;color:var(--ok)}
+.tarj.bloq{opacity:.5}
+
+/* ── pantalla de actividad ── */
+.pant{display:none}
+.pant.on{display:block}
+.cab-act{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.progreso{font-family:'Space Mono';font-size:17px;background:#2A3350;padding:7px 14px;border-radius:13px}
+.barrita{height:12px;background:#2A3350;border-radius:8px;overflow:hidden;flex:1;min-width:120px}
+.barrita i{display:block;height:100%;background:var(--acento);width:0;transition:width .3s}
+.orden{font-size:clamp(28px,6vw,48px);font-weight:600;text-align:center;margin:10px 0 18px}
+.zona{min-height:220px}
+.aviso{text-align:center;font-size:clamp(20px,3vw,28px);font-weight:800;min-height:44px;margin-top:14px}
+.aviso.bien{color:#8FE3C0}.aviso.mal{color:#FFB1A5}
+.centro{text-align:center}
+
+/* ── llaves (las 7 palabras) ── */
+.llaves{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.llave{background:var(--carta);border:7px solid var(--c);border-radius:26px;padding:18px 12px;text-align:center}
+.llave .em{font-size:clamp(56px,13vw,110px);line-height:1}
+.llave b{display:block;font-size:clamp(24px,4vw,34px);color:var(--c);margin-top:4px}
+.llave span{display:block;font-size:clamp(15px,2vw,19px);color:#C3CCE4}
+.llave.pulsa{transform:scale(1.05)}
+
+/* ── botones de respuesta genéricos ── */
+.ops{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.op{font-family:'Fredoka';font-size:clamp(19px,3vw,26px);font-weight:600;padding:16px 28px;
+  border-radius:24px;background:var(--carta);border:6px solid var(--c,#3E4A6B);min-width:150px}
+.op:hover{transform:translateY(-3px)}
+.op.bien{background:var(--ok);border-color:#8FE3C0;color:#08210F}
+.op.mal{background:var(--no);border-color:#FFB1A5}
+.op:disabled{cursor:default}
+.frase{font-size:clamp(24px,4.6vw,40px);text-align:center;font-family:'Fredoka';margin:10px 0 22px}
+.frase u{color:var(--acento);text-decoration:none;border-bottom:6px dotted var(--acento);padding:0 14px}
+
+/* ── memoria ── */
+.memo{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;max-width:820px;margin:0 auto}
+.mc{aspect-ratio:1;border-radius:22px;background:#2A3350;border:6px solid #3E4A6B;display:grid;
+  place-items:center;font-size:clamp(34px,7vw,54px);font-family:'Fredoka'}
+.mc.abierta{background:var(--carta);border-color:var(--c)}
+.mc.hecha{opacity:.35}
+.mc .txt{font-size:clamp(17px,2.6vw,24px);color:var(--c);padding:4px}
+
+/* ── marcador ── */
+.marcador{display:flex;justify-content:center;gap:18px;margin-bottom:10px}
+.marcador div{background:var(--carta);border:6px solid #3E4A6B;border-radius:22px;padding:10px 26px;text-align:center}
+.marcador b{display:block;font-family:'Space Mono';font-size:clamp(30px,6vw,46px)}
+.marcador.tu{border-color:var(--acento)}
+
+/* ── hablar ── */
+.mision{background:var(--carta);border:7px solid var(--acento2);border-radius:28px;padding:26px 20px;
+  text-align:center;max-width:760px;margin:0 auto}
+.mision .em{font-size:clamp(60px,13vw,110px)}
+.mision p{font-size:clamp(22px,4vw,34px);font-family:'Fredoka'}
+.mision .pista{font-size:clamp(17px,2.4vw,22px);color:#9FB0CE;font-family:'Nunito';margin-top:8px}
+
+/* ── caso ── */
+.pistas{display:grid;gap:12px;max-width:820px;margin:0 auto}
+.pista-fila{background:var(--carta);border:5px solid #3E4A6B;border-radius:20px;padding:14px 18px;
+  font-size:clamp(17px,2.4vw,22px)}
+.pista-fila.ok{border-color:var(--ok)}
+.pista-fila b{color:var(--acento)}
+
+/* ── notas de profe ── */
+.nota{display:none;background:var(--amarillo);color:#3B2E00;border-left:10px solid var(--amarilloB);
+  border-radius:16px;padding:16px 20px;margin:16px 0;font-size:16px;line-height:1.55}
+body.profe .nota{display:block}
+.nota b{font-family:'Fredoka'}
+.nota .guion{display:block;background:#FFF9E0;border-radius:10px;padding:10px 14px;margin:8px 0;
+  font-style:italic;border:2px dashed var(--amarilloB)}
+.apoyo{display:none;font-size:15px;color:#9FB0CE;text-align:center;margin-top:10px;font-style:italic}
+body.ingles .apoyo{display:block}
+
+/* ── certificado ── */
+.cert{background:#FFFDF5;color:#1B1200;border:12px double var(--amarilloB);border-radius:20px;
+  padding:34px 26px;max-width:820px;margin:0 auto;text-align:center}
+.cert .interior{border:3px solid #C9A227;border-radius:12px;padding:26px 18px}
+.cert h2{font-size:clamp(28px,5vw,44px);color:#8A6D00}
+.cert .quien{font-size:clamp(32px,6vw,54px);font-family:'Fredoka';margin:12px 0;color:#131A2B}
+.cert ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}
+.cert li{font-family:'Fredoka';font-size:clamp(18px,2.6vw,24px);border:4px solid var(--c);
+  color:#131A2B;border-radius:18px;padding:8px 16px;background:#fff}
+.cert .deber{background:#FFF3C4;border:3px dashed var(--amarilloB);border-radius:14px;padding:14px;
+  font-size:17px;margin-top:14px;text-align:left}
+@media print{body{background:#fff}.barra,.no-print{display:none!important}.cert{border-color:#000}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="barra no-print">
+  <span class="marca">🕵️ La Agencia</span>
+  <span class="estrellas" id="estrellas">⭐ 0 / 8</span>
+  <span class="sep"></span>
+  <button class="mini" id="bMenu" onclick="irMenu()">☰ Menú</button>
+  <button class="mini" id="bIngles" onclick="document.body.classList.toggle('ingles');this.classList.toggle('on')">🌍 English</button>
+  <button class="mini" id="bProfe" onclick="document.body.classList.toggle('profe');this.classList.toggle('on')">📒 Modo profe</button>
+</div>
+
+<div class="wrap">
+
+<!-- ══ PORTADA ══ -->
+<section class="pant on" id="p-portada">
+  <div class="portada">
+    <div class="uma">🕵️‍♀️</div>
+    <h1>La Agencia de las Siete Preguntas</h1>
+    <p>¡Hola! Yo soy Uma y yo soy detective. Yo no sé nada… pero yo pregunto <b>todo</b>. Hoy tú aprendes mis siete llaves.</p>
+    <div class="nombre-caja">
+      <input type="text" id="nombre" placeholder="Tu nombre" aria-label="Escribe tu nombre">
+      <button class="btn" onclick="empezar()">Empezar 🔑</button>
+    </div>
+    <p class="apoyo">Today you learn the seven Spanish question words. You will ask, not answer.</p>
+  </div>
+</section>
+
+<!-- ══ MENÚ ══ -->
+<section class="pant" id="p-menu">
+  <h2 style="font-size:clamp(26px,5vw,40px);text-align:center">Elige tu misión, <span id="saluda">detective</span></h2>
+  <div class="rejilla" id="menu"></div>
+</section>
+
+<!-- ══ ACTIVIDADES ══ -->
+<section class="pant" id="p-act">
+  <div class="cab-act">
+    <button class="mini" onclick="irMenu()">← Menú</button>
+    <span class="progreso" id="prog">0 / 0</span>
+    <span class="barrita"><i id="barra"></i></span>
+  </div>
+  <div id="notaAct"></div>
+  <div class="orden" id="orden">…</div>
+  <div class="zona" id="zona"></div>
+  <div class="aviso" id="aviso"></div>
+  <p class="apoyo" id="apoyoAct"></p>
+</section>
+
+<!-- ══ PLAN DE CLASE ══ -->
+<section class="pant" id="p-plan">
+  <div class="cab-act"><button class="mini" onclick="irMenu()">← Menú</button></div>
+  <h2 style="font-size:clamp(26px,5vw,40px);margin-bottom:6px">Plan de clase · 50 minutos</h2>
+  <div class="nota" style="display:block">
+    <b>Objetivo de hoy:</b> que el alumno <b>haga</b> seis preguntas seguidas a una persona real y elija bien la palabra
+    interrogativa. No que las traduzca: que las use.
+    <span class="guion">"Hoy tú no contestas. Hoy tú preguntas. Yo contesto."</span>
+    <b>Reparto:</b> 1) Las siete llaves 5' · 2) Parejas 6' · 3) Falta una palabra 6' · 4) La respuesta primero 6' ·
+    5) Duelo contra el profe 7' · 6) Pregunta tú 8' · 7) El caso de la mochila 7' · 8) ¿Cuántos o cuántas? 5'.<br><br>
+    <b>Lo único que importa medir:</b> la actividad 6. Si sale bien, la clase ha funcionado aunque falle todo lo demás.
+    Si vas justo de tiempo, salta la 2 y la 8 (son las más prescindibles) y protege la 6.<br><br>
+    <b>Lo que NO se corrige hoy:</b> la conjugación del verbo que va detrás. Si dice <i>"¿Dónde tú vives?"</i> con el sujeto
+    en medio, se acepta hoy y se anota para otra clase. Hoy se corrige <b>solo la elección de la palabra interrogativa</b>.
+    <b>Sí</b> se corrige, en cambio, decir la pregunta sin palabra ninguna.<br><br>
+    <b>La trampa del inglés:</b> el alumno va a intentar meter <i>do / does</i> (<i>"¿Dónde do you vives?"</i>) y a poner el
+    interrogativo al final. Cuando pase, no expliques: repite la pregunta bien dicha y sigue.
+    <b>El acento escrito</b> no se corrige a esta edad.
+  </div>
+</section>
+
+<!-- ══ CERTIFICADO ══ -->
+<section class="pant" id="p-cert">
+  <div class="cab-act no-print"><button class="mini" onclick="irMenu()">← Menú</button></div>
+  <div class="cert">
+    <div class="interior">
+      <div style="font-size:60px">🕵️‍♀️🔑</div>
+      <h2>Detective de la Agencia</h2>
+      <p style="font-size:19px;color:#6B5A1E">Este documento certifica que</p>
+      <div class="quien" id="certNombre">—</div>
+      <p style="font-size:19px;color:#6B5A1E">ya sabe abrir las siete llaves de las preguntas en español</p>
+      <ul id="certLista"></ul>
+      <div class="deber">
+        <b>✏️ Tu deber:</b> escribe <b>cinco preguntas</b> para una persona de tu casa y hazlas <b>en español</b>.
+        Usa cinco llaves distintas. Apunta sus respuestas y me las cuentas la próxima clase.
+      </div>
+      <p style="margin-top:16px;font-family:'Space Mono';font-size:14px;color:#8A6D00">La Agencia · biblioteca ELE</p>
+    </div>
+  </div>
+  <div class="centro no-print" style="margin-top:20px">
+    <button class="btn" onclick="window.print()">🖨️ Imprimir</button>
+  </div>
+</section>
+
+</div>
+
+<script>
+/* ═══════════ DATOS ═══════════ */
+const PAL = [
+  {id:"que",    p:"QUÉ",     e:"📦", t:"una cosa",      en:"what",     c:"#FF5A5F"},
+  {id:"quien",  p:"QUIÉN",   e:"🧑", t:"una persona",   en:"who",      c:"#4D9DE0"},
+  {id:"donde",  p:"DÓNDE",   e:"📍", t:"un lugar",      en:"where",    c:"#2ECC71"},
+  {id:"cuando", p:"CUÁNDO",  e:"⏰", t:"un momento",    en:"when",     c:"#FF9F1C"},
+  {id:"como",   p:"CÓMO",    e:"🎨", t:"de qué manera", en:"how",      c:"#A66DD4"},
+  {id:"cuantos",p:"CUÁNTOS", e:"🔢", t:"un número",     en:"how many", c:"#FFD23F"},
+  {id:"porque", p:"POR QUÉ", e:"💡", t:"una razón",     en:"why",      c:"#F45D9E"}
+];
+const P = {}; PAL.forEach(x=>P[x.id]=x);
+
+let estado = {nombre:"", hechas:{}, act:null};
+const TOTAL = 8;
+
+/* ═══════════ ACTIVIDADES ═══════════ */
+const ACTS = [
+  {id:1, em:"🔑", tit:"Las siete llaves", desc:"Toca y repite", min:5,  col:"#FFC44D", nota:
+    ["<b>Actividad 1 · Toca y repite (5').</b> Pulsa cada llave, suena y el alumno repite en voz alta. Pide que repita la palabra <b>y</b> el tipo de respuesta: «QUÉ, una cosa».",
+     "\"Yo tengo siete llaves. Cada llave abre una cosa distinta. Esta abre las cosas. Esta abre las personas.\"",
+     "<b>Criterio:</b> si a la tercera llave el alumno ya se adelanta y dice el tipo solo, corta y pasa a la 3 directamente. Si no distingue CÓMO de QUÉ, quédate aquí un minuto más y vuelve a esas dos al final."]},
+  {id:2, em:"🃏", tit:"Encuentra las parejas", desc:"Palabra y respuesta", min:6, col:"#4D9DE0", nota:
+    ["<b>Actividad 2 · Memoria (6').</b> Catorce cartas: cada palabra con su tipo de respuesta. Al girar, el alumno <b>lee en voz alta</b> lo que sale. Esa lectura es el ejercicio; el juego es solo la excusa.",
+     "\"Antes de girar, dime qué crees que hay debajo.\"",
+     "<b>Criterio:</b> si tarda más de 6 minutos, dile las dos últimas parejas tú y cierra. Esta actividad es la más prescindible de la clase: si vas mal de tiempo, sáltala entera."]},
+  {id:3, em:"❓", tit:"¿Qué palabra falta?", desc:"Completa la pregunta", min:6, col:"#F45D9E", nota:
+    ["<b>Actividad 3 · Completar (6').</b> Ocho preguntas con un hueco delante. El alumno elige entre tres llaves. Que <b>lea la pregunta entera en voz alta</b> después de acertar, no solo que señale.",
+     "\"Léela entera, como si se la preguntaras a alguien de verdad.\"",
+     "<b>Criterio:</b> dos fallos seguidos en el mismo par de palabras (casi siempre QUÉ/CÓMO o CUÁNDO/DÓNDE) → para, saca las dos llaves de la actividad 1 y compáralas: «esta abre cosas, esta abre lugares». Luego sigue."]},
+  {id:4, em:"🎯", tit:"La respuesta primero", desc:"Elige la pregunta", min:6, col:"#2ECC71", nota:
+    ["<b>Actividad 4 · Al revés (6').</b> Ahora se ve la respuesta y hay que encontrar la pregunta. Es el paso que más se parece a hablar de verdad.",
+     "\"Yo te doy el final. Tú me das el principio.\"",
+     "<b>Criterio:</b> si acierta seis de ocho a la primera, salta la actividad 8 al final y regala esos cinco minutos a la 6. Si falla más de tres, no saltes nada."]},
+  {id:5, em:"⚔️", tit:"Duelo contra el profe", desc:"Tú contra mí", min:7, col:"#FF5A5F", nota:
+    ["<b>Actividad 5 · Marcador (7').</b> Diez rondas. Si acierta, punto para él; si falla, punto para ti. <b>Juega de verdad</b>: celebra tus puntos, protesta cuando pierdas. El marcador es todo el motor.",
+     "\"Voy ganando. Te queda poco para alcanzarme.\"",
+     "<b>Criterio:</b> si vas ganando 3-0, empieza a leer la pregunta más despacio y acepta respuestas más lentas. Un duelo que se pierde 10-0 apaga al alumno. Si va ganando él 5-0, sube el ritmo y no repitas el enunciado."]},
+  {id:6, em:"🗣️", tit:"Pregunta tú", desc:"Dilo en voz alta", min:8, col:"#5FD9E8", nota:
+    ["<b>Actividad 6 · LA actividad de la clase (8').</b> Seis tarjetas. En cada una, el alumno te hace <b>a ti</b> una pregunta de verdad y tú <b>contestas de verdad</b>. Tú decides si cuenta con el botón.",
+     "\"Pregúntamelo a mí. Yo te contesto de verdad.\"",
+     "<b>Cuenta ✓ si:</b> la palabra interrogativa es la correcta y la pregunta se entiende. <b>No cuenta si:</b> no hay palabra interrogativa, o usa la que no toca. <b>No la rechaces</b> por el orden del sujeto ni por la conjugación: eso es otra clase.",
+     "<b>Criterio:</b> a la segunda vez que le des «Otra vez» en la misma tarjeta, dísela tú entera, que la repita, y dale el ✓. Bloquearse aquí arruina la clase entera."]},
+  {id:7, em:"🎒", tit:"El caso de la mochila", desc:"Cinco pistas", min:7, col:"#A66DD4", nota:
+    ["<b>Actividad 7 · Caso con pistas (7').</b> Hay una mochila olvidada. Cada pregunta correcta abre una pista. Con las cinco pistas se sabe de quién es. Léele tú las pistas en voz alta, con voz de misterio.",
+     "\"Tenemos una mochila y no sabemos de quién es. Tú preguntas, yo investigo.\"",
+     "<b>Criterio:</b> al abrir la tercera pista, para y pregúntale: «¿de quién crees que es?». Si acierta antes de tiempo, mejor: que abra igual las que faltan para confirmarlo."]},
+  {id:8, em:"🔢", tit:"¿Cuántos o cuántas?", desc:"Elige el final", min:5, col:"#FFD23F", nota:
+    ["<b>Actividad 8 · La trampa (5').</b> La única llave que cambia de forma. Ocho palabras, dos botones. Regla en tres palabras: <b>«la palabra manda»</b>.",
+     "\"Mira el final de la palabra. Hermanas termina en -as, entonces cuántas.\"",
+     "<b>Criterio:</b> esta actividad es un extra. Si el alumno llega cansado o quedan menos de cinco minutos, sáltala y ve al certificado: no forma parte del objetivo de hoy."]}
+];
+
+/* ═══════════ MENÚ ═══════════ */
+function pintarMenu(){
+  const m = document.getElementById("menu"); m.innerHTML = "";
+  ACTS.forEach(a=>{
+    const b = document.createElement("button");
+    b.className = "tarj" + (estado.hechas[a.id] ? " hecha" : "");
+    b.style.setProperty("--col", a.col);
+    b.innerHTML = `<span class="min">${a.min} min</span><div class="em">${a.em}</div>
+      <h3>${a.id}. ${a.tit}</h3><p>${a.desc}</p>`;
+    b.onclick = ()=>abrir(a.id);
+    m.appendChild(b);
+  });
+  // plan de clase
+  const pl = document.createElement("button");
+  pl.className="tarj"; pl.style.setProperty("--col","#8FA0C4");
+  pl.innerHTML = `<div class="em">📋</div><h3>Plan de clase</h3><p>Para el profesor</p>`;
+  pl.onclick = ()=>mostrar("p-plan");
+  m.appendChild(pl);
+  // certificado
+  const n = Object.keys(estado.hechas).length;
+  const c = document.createElement("button");
+  c.className="tarj"+(n<TOTAL?" bloq":""); c.style.setProperty("--col","#FFC44D");
+  c.innerHTML = `<div class="em">${n<TOTAL?"🔒":"🏆"}</div><h3>Certificado</h3>
+    <p>${n<TOTAL?`Te faltan ${TOTAL-n} estrellas`:"¡Ábrelo!"}</p>`;
+  c.onclick = ()=>{ if(n<TOTAL){ alert("Te faltan "+(TOTAL-n)+" estrellas."); return; } pintarCert(); mostrar("p-cert"); };
+  m.appendChild(c);
+}
+
+function mostrar(id){
+  document.querySelectorAll(".pant").forEach(s=>s.classList.remove("on"));
+  document.getElementById(id).classList.add("on");
+  window.scrollTo({top:0});
+}
+function irMenu(){ pintarMenu(); mostrar("p-menu"); }
+function empezar(){
+  const v = document.getElementById("nombre").value.trim();
+  estado.nombre = v || "Detective";
+  document.getElementById("saluda").textContent = estado.nombre;
+  irMenu();
+}
+function marcarEstrella(id){
+  if(!estado.hechas[id]){
+    estado.hechas[id]=true;
+    document.getElementById("estrellas").textContent =
+      "⭐ "+Object.keys(estado.hechas).length+" / "+TOTAL;
+  }
+  setTimeout(irMenu, 1100);
+}
+function decir(txt){
+  if(!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt);
+  u.lang="es-ES"; u.rate=.9; speechSynthesis.speak(u);
+}
+function prog(hecho,total){
+  document.getElementById("prog").textContent = hecho+" / "+total;
+  document.getElementById("barra").style.width = (100*hecho/total)+"%";
+}
+function aviso(txt,ok){
+  const a=document.getElementById("aviso");
+  a.textContent=txt; a.className="aviso "+(ok?"bien":"mal");
+}
+function mezclar(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+/* ═══════════ MOTOR ═══════════ */
+function abrir(id){
+  estado.act = id;
+  const a = ACTS.find(x=>x.id===id);
+  document.getElementById("notaAct").innerHTML =
+    `<div class="nota">${a.nota.map((t,i)=> i===1 ? `<span class="guion">${t}</span>` : t).join("<br>")}</div>`;
+  document.getElementById("aviso").textContent="";
+  document.getElementById("apoyoAct").textContent="";
+  mostrar("p-act");
+  ({1:act1,2:act2,3:act3,4:act4,5:act5,6:act6,7:act7,8:act8})[id]();
+}
+
+/* ── 1 · Las siete llaves ── */
+function act1(){
+  document.getElementById("orden").textContent = "Toca y repite";
+  document.getElementById("apoyoAct").textContent = "Tap each key, listen, and say it out loud.";
+  let tocadas = {};
+  prog(0,7);
+  const z = document.getElementById("zona");
+  z.innerHTML = `<div class="llaves">${PAL.map(x=>
+    `<button class="llave" style="--c:${x.c}" data-id="${x.id}">
+       <div class="em">${x.e}</div><b>¿${x.p}?</b><span>${x.t}</span>
+       <span class="apoyo" style="color:${x.c}">${x.en}</span></button>`).join("")}</div>`;
+  z.querySelectorAll(".llave").forEach(b=>{
+    b.onclick=()=>{
+      const x = P[b.dataset.id];
+      decir("¿"+x.p+"? "+x.t);
+      b.classList.add("pulsa"); setTimeout(()=>b.classList.remove("pulsa"),260);
+      if(!tocadas[x.id]){
+        tocadas[x.id]=1; prog(Object.keys(tocadas).length,7);
+        if(Object.keys(tocadas).length===7){
+          aviso("¡Siete llaves! ⭐",true); marcarEstrella(1);
+        }
+      }
+    };
+  });
+}
+
+/* ── 2 · Memoria ── */
+function act2(){
+  document.getElementById("orden").textContent = "Encuentra las parejas";
+  document.getElementById("apoyoAct").textContent = "Match each question word with the kind of answer it opens.";
+  let cartas = [];
+  PAL.forEach(x=>{ cartas.push({k:x.id,cara:"¿"+x.p+"?",c:x.c,tipo:"p"});
+                   cartas.push({k:x.id,cara:x.t,c:x.c,tipo:"t"}); });
+  cartas = mezclar(cartas);
+  let abiertas=[], hechas=0, bloqueo=false;
+  prog(0,7);
+  const z=document.getElementById("zona");
+  z.innerHTML = `<div class="memo">${cartas.map((c,i)=>
+    `<button class="mc" data-i="${i}" style="--c:${c.c}">❔</button>`).join("")}</div>`;
+  z.querySelectorAll(".mc").forEach(b=>{
+    b.onclick=()=>{
+      if(bloqueo) return;
+      const i=+b.dataset.i, c=cartas[i];
+      if(b.classList.contains("abierta")||b.classList.contains("hecha")) return;
+      b.classList.add("abierta"); b.innerHTML=`<span class="txt">${c.cara}</span>`;
+      if(c.tipo==="p") decir("¿"+P[c.k].p+"?");
+      abiertas.push({b,c});
+      if(abiertas.length===2){
+        bloqueo=true;
+        const [a1,a2]=abiertas;
+        if(a1.c.k===a2.c.k && a1.c.tipo!==a2.c.tipo){
+          setTimeout(()=>{
+            a1.b.classList.add("hecha"); a2.b.classList.add("hecha");
+            hechas++; prog(hechas,7); aviso("¡Pareja! "+P[a1.c.k].e,true);
+            abiertas=[]; bloqueo=false;
+            if(hechas===7){ aviso("¡Todas las parejas! ⭐",true); marcarEstrella(2); }
+          },420);
+        } else {
+          setTimeout(()=>{
+            [a1,a2].forEach(o=>{o.b.classList.remove("abierta");o.b.innerHTML="❔";});
+            abiertas=[]; bloqueo=false; aviso("Otra vez",false);
+          },1000);
+        }
+      }
+    };
+  });
+}
+
+/* ── 3 · ¿Qué palabra falta? ── */
+const ITEMS3 = [
+  {f:"¿___ vives?",              r:"donde",  o:["donde","cuando","que"]},
+  {f:"¿___ te llamas?",          r:"como",   o:["que","como","quien"]},
+  {f:"¿___ años tienes?",        r:"cuantos",o:["cuantos","cuando","como"]},
+  {f:"¿___ es tu profesor?",     r:"quien",  o:["quien","donde","que"]},
+  {f:"¿___ comes los domingos?", r:"que",    o:["quien","que","porque"]},
+  {f:"¿___ empieza la clase?",   r:"cuando", o:["cuando","donde","cuantos"]},
+  {f:"¿___ te gusta el español?",r:"porque", o:["como","porque","que"]},
+  {f:"¿___ hermanos tienes?",    r:"cuantos",o:["quien","como","cuantos"]}
+];
+function act3(){
+  document.getElementById("orden").textContent = "¿Qué palabra falta?";
+  document.getElementById("apoyoAct").textContent = "Choose the missing question word. Then read the whole question aloud.";
+  let i=0, aciertos=0;
+  const z=document.getElementById("zona");
+  function ronda(){
+    prog(i,ITEMS3.length);
+    if(i>=ITEMS3.length){ aviso("¡Ocho preguntas! ⭐",true); marcarEstrella(3); return; }
+    const it=ITEMS3[i];
+    z.innerHTML = `<div class="frase">${it.f.replace("___","<u>?</u>")}</div>
+      <div class="ops">${mezclar(it.o).map(k=>
+        `<button class="op" style="--c:${P[k].c}" data-k="${k}">${P[k].e} ${P[k].p}</button>`).join("")}</div>`;
+    z.querySelectorAll(".op").forEach(b=>{
+      b.onclick=()=>{
+        if(b.dataset.k===it.r){
+          b.classList.add("bien"); aciertos++;
+          z.querySelector(".frase").innerHTML = it.f.replace("___",`<u>${P[it.r].p}</u>`);
+          decir(it.f.replace("___", P[it.r].p));
+          aviso("¡Sí! Léela entera en voz alta",true);
+          z.querySelectorAll(".op").forEach(x=>x.disabled=true);
+          i++; setTimeout(ronda,1500);
+        } else { b.classList.add("mal"); aviso("Otra vez",false); }
+      };
+    });
+  }
+  ronda();
+}
+
+/* ── 4 · La respuesta primero ── */
+const ITEMS4 = [
+  {resp:"En Madrid, con mi familia.",     r:"donde",  o:["donde","cuando","quien"]},
+  {resp:"Mi hermano mayor.",              r:"quien",  o:["quien","que","como"]},
+  {resp:"Tengo once años.",               r:"cuantos",o:["cuantos","cuando","porque"]},
+  {resp:"A las ocho de la mañana.",       r:"cuando", o:["cuando","donde","como"]},
+  {resp:"Pizza y helado de chocolate.",   r:"que",    o:["que","quien","cuantos"]},
+  {resp:"Porque es muy divertido.",       r:"porque", o:["porque","como","cuando"]},
+  {resp:"Muy bien, gracias.",             r:"como",   o:["como","que","donde"]},
+  {resp:"Tengo dos perros y un gato.",    r:"cuantos",o:["donde","cuantos","porque"]}
+];
+function act4(){
+  document.getElementById("orden").textContent = "¿Qué pregunta abre esto?";
+  document.getElementById("apoyoAct").textContent = "You see the answer. Find the key that opens it.";
+  let i=0;
+  const z=document.getElementById("zona");
+  function ronda(){
+    prog(i,ITEMS4.length);
+    if(i>=ITEMS4.length){ aviso("¡Caso cerrado! ⭐",true); marcarEstrella(4); return; }
+    const it=ITEMS4[i];
+    z.innerHTML = `<div class="frase" style="color:#8FE3C0">💬 “${it.resp}”</div>
+      <div class="ops">${mezclar(it.o).map(k=>
+        `<button class="op" style="--c:${P[k].c}" data-k="${k}">${P[k].e} ${P[k].p}</button>`).join("")}</div>`;
+    z.querySelectorAll(".op").forEach(b=>{
+      b.onclick=()=>{
+        if(b.dataset.k===it.r){
+          b.classList.add("bien"); decir("¿"+P[it.r].p+"?");
+          aviso("¡Esa llave! "+P[it.r].e,true);
+          z.querySelectorAll(".op").forEach(x=>x.disabled=true);
+          i++; setTimeout(ronda,1200);
+        } else { b.classList.add("mal"); aviso("Otra vez",false); }
+      };
+    });
+  }
+  ronda();
+}
+
+/* ── 5 · Duelo contra el profe ── */
+const ITEMS5 = [
+  {f:"¿___ está mi mochila?",        r:"donde"},
+  {f:"¿___ es tu mejor amigo?",      r:"quien"},
+  {f:"¿___ vas al colegio?",         r:"cuando"},
+  {f:"¿___ quieres para comer?",     r:"que"},
+  {f:"¿___ estás hoy?",              r:"como"},
+  {f:"¿___ primos tienes?",          r:"cuantos"},
+  {f:"¿___ no te gusta la verdura?", r:"porque"},
+  {f:"¿___ vive tu abuela?",         r:"donde"},
+  {f:"¿___ es esa señora?",          r:"quien"},
+  {f:"¿___ libros hay en la mesa?",  r:"cuantos"}
+];
+function act5(){
+  document.getElementById("orden").textContent = "Elige la llave, rápido";
+  document.getElementById("apoyoAct").textContent = "Right answer: your point. Wrong answer: teacher's point.";
+  let i=0, tu=0, profe=0;
+  const z=document.getElementById("zona");
+  function ronda(){
+    prog(i,ITEMS5.length);
+    if(i>=ITEMS5.length){
+      aviso(tu>profe?`¡Ganas ${tu}-${profe}! ⭐`:(tu===profe?`Empate ${tu}-${profe} ⭐`:`Gano yo ${profe}-${tu}… ¡otra vez! ⭐`),tu>=profe);
+      marcarEstrella(5); return;
+    }
+    const it=ITEMS5[i];
+    z.innerHTML = `<div class="marcador">
+        <div class="tu"><span>TÚ</span><b id="mTu">${tu}</b></div>
+        <div><span>PROFE</span><b id="mPr">${profe}</b></div></div>
+      <div class="frase">${it.f.replace("___","<u>?</u>")}</div>
+      <div class="ops">${PAL.map(x=>
+        `<button class="op" style="--c:${x.c};min-width:120px;font-size:clamp(17px,2.4vw,22px)" data-k="${x.id}">${x.e} ${x.p}</button>`).join("")}</div>`;
+    let fallado=false;
+    z.querySelectorAll(".op").forEach(b=>{
+      b.onclick=()=>{
+        if(b.disabled) return;
+        if(b.dataset.k===it.r){
+          b.classList.add("bien");
+          if(!fallado){ tu++; aviso("¡Punto para ti!",true); } else { aviso("Bien, pero el punto es mío",false); }
+          decir(it.f.replace("___",P[it.r].p));
+          z.querySelectorAll(".op").forEach(x=>x.disabled=true);
+          document.getElementById("mTu").textContent=tu;
+          i++; setTimeout(ronda,1200);
+        } else {
+          b.classList.add("mal"); b.disabled=true;
+          if(!fallado){ fallado=true; profe++; document.getElementById("mPr").textContent=profe; }
+          aviso("Punto para el profe",false);
+        }
+      };
+    });
+  }
+  ronda();
+}
+
+/* ── 6 · Pregunta tú ── */
+const ITEMS6 = [
+  {em:"🧑", txt:"Pregúntale su nombre",              pista:"llave: CÓMO"},
+  {em:"📍", txt:"Pregúntale dónde vive",             pista:"llave: DÓNDE"},
+  {em:"🔢", txt:"Pregúntale cuántos hermanos tiene", pista:"llave: CUÁNTOS"},
+  {em:"📦", txt:"Pregúntale qué come los domingos",  pista:"llave: QUÉ"},
+  {em:"⏰", txt:"Pregúntale cuándo empieza su día",  pista:"llave: CUÁNDO"},
+  {em:"💡", txt:"Pregúntale por qué enseña español", pista:"llave: POR QUÉ"}
+];
+function act6(){
+  document.getElementById("orden").textContent = "Dilo en voz alta";
+  document.getElementById("apoyoAct").textContent = "Ask your teacher a real question. They answer for real.";
+  let i=0;
+  const z=document.getElementById("zona");
+  function ronda(){
+    prog(i,ITEMS6.length);
+    if(i>=ITEMS6.length){ aviso("¡Seis preguntas de verdad! ⭐",true); marcarEstrella(6); return; }
+    const it=ITEMS6[i];
+    z.innerHTML = `<div class="mision"><div class="em">${it.em}</div>
+        <p>${it.txt}</p><div class="pista mono">${it.pista}</div></div>
+      <div class="ops" style="margin-top:20px">
+        <button class="op" style="--c:#1FA97A" id="ok">✓ Lo dijo</button>
+        <button class="op" style="--c:#E0523F" id="no">↺ Otra vez</button></div>`;
+    document.getElementById("ok").onclick=()=>{ aviso("¡Preguntado! 🗣️",true); i++; setTimeout(ronda,900); };
+    document.getElementById("no").onclick=()=>{ aviso("Escucha y repite conmigo",false); };
+  }
+  ronda();
+}
+
+/* ── 7 · El caso de la mochila ── */
+const CASO = [
+  {r:"quien",  preg:"¿De quién es la mochila?",     pista:"Es de una niña de la clase.",              o:["quien","cuando","como"]},
+  {r:"que",    preg:"¿Qué hay dentro?",             pista:"Un cuaderno, una pelota y unas botas.",    o:["que","donde","porque"]},
+  {r:"cuantos",preg:"¿Cuántos libros hay?",         pista:"Hay tres libros de matemáticas.",          o:["cuantos","como","quien"]},
+  {r:"donde",  preg:"¿Dónde estaba la mochila?",    pista:"Debajo de la mesa del profesor.",          o:["donde","cuando","que"]},
+  {r:"porque", preg:"¿Por qué la dejó allí?",       pista:"Porque salió corriendo a su partido.",     o:["porque","cuantos","donde"]}
+];
+function act7(){
+  document.getElementById("orden").textContent = "Abre las cinco pistas";
+  document.getElementById("apoyoAct").textContent = "Pick the right key to unlock each clue.";
+  let i=0;
+  const z=document.getElementById("zona");
+  function ronda(){
+    prog(i,CASO.length);
+    const abiertas = CASO.slice(0,i).map((c,n)=>
+      `<div class="pista-fila ok"><b>${n+1}. ${c.preg}</b><br>🔎 ${c.pista}</div>`).join("");
+    if(i>=CASO.length){
+      z.innerHTML = `<div class="pistas">${abiertas}
+        <div class="pista-fila" style="border-color:#FFC44D">🕵️‍♀️ <b>Uma dice:</b> es de <b>Lucía</b>, la que juega al fútbol.
+        ¿Tú lo sabías antes que yo?</div></div>`;
+      aviso("¡Caso resuelto! ⭐",true); marcarEstrella(7); return;
+    }
+    const it=CASO[i];
+    z.innerHTML = `<div class="pistas">${abiertas}</div>
+      <div class="frase" style="margin-top:16px">Pista ${i+1}: ${it.preg.replace(/¿(De quién|Qué|Cuántos|Dónde|Por qué)/,"¿<u>?</u>")}</div>
+      <div class="ops">${mezclar(it.o).map(k=>
+        `<button class="op" style="--c:${P[k].c}" data-k="${k}">${P[k].e} ${P[k].p}</button>`).join("")}</div>`;
+    z.querySelectorAll(".op").forEach(b=>{
+      b.onclick=()=>{
+        if(b.dataset.k===it.r){
+          b.classList.add("bien"); decir(it.preg); aviso("¡Pista abierta!",true);
+          z.querySelectorAll(".op").forEach(x=>x.disabled=true);
+          i++; setTimeout(ronda,1300);
+        } else { b.classList.add("mal"); aviso("Otra vez",false); }
+      };
+    });
+  }
+  ronda();
+}
+
+/* ── 8 · ¿Cuántos o cuántas? ── */
+const ITEMS8 = [
+  {pal:"hermanos", r:"os"}, {pal:"hermanas", r:"as"}, {pal:"perros", r:"os"},
+  {pal:"sillas",   r:"as"}, {pal:"años",     r:"os"}, {pal:"casas",  r:"as"},
+  {pal:"libros",   r:"os"}, {pal:"preguntas",r:"as"}
+];
+function act8(){
+  document.getElementById("orden").textContent = "¿Cuántos o cuántas?";
+  document.getElementById("apoyoAct").textContent = "Look at the ending of the word. -os goes with cuántos, -as with cuántas.";
+  let i=0;
+  const z=document.getElementById("zona");
+  function ronda(){
+    prog(i,ITEMS8.length);
+    if(i>=ITEMS8.length){ aviso("¡La trampa, dominada! ⭐",true); marcarEstrella(8); return; }
+    const it=ITEMS8[i];
+    z.innerHTML = `<div class="frase">¿______ <u>${it.pal}</u>?</div>
+      <div class="ops">
+        <button class="op" style="--c:#FFD23F" data-k="os">🔢 CUÁNTOS</button>
+        <button class="op" style="--c:#F45D9E" data-k="as">🔢 CUÁNTAS</button></div>`;
+    z.querySelectorAll(".op").forEach(b=>{
+      b.onclick=()=>{
+        if(b.dataset.k===it.r){
+          b.classList.add("bien");
+          decir("¿Cuánt"+(it.r==="os"?"os":"as")+" "+it.pal+"?");
+          aviso("¡La palabra manda!",true);
+          z.querySelectorAll(".op").forEach(x=>x.disabled=true);
+          i++; setTimeout(ronda,1100);
+        } else { b.classList.add("mal"); aviso("Mira el final de la palabra",false); }
+      };
+    });
+  }
+  ronda();
+}
+
+/* ═══════════ CERTIFICADO ═══════════ */
+function pintarCert(){
+  document.getElementById("certNombre").textContent = estado.nombre;
+  document.getElementById("certLista").innerHTML = PAL.map(x=>
+    `<li style="--c:${x.c}">${x.e} ¿${x.p}?</li>`).join("");
+}
+
+pintarMenu();
+</script>
+</body>
+</html>

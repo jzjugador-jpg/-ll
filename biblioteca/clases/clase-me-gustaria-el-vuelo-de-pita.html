@@ -1,0 +1,1159 @@
+<!--META
+titulo: El Vuelo de Pita · Si pudiera…
+tema: me gustaría + infinitivo (me / te / le gustaría) para hablar de sueños y viajes por Latinoamérica (repaso: me gusta)
+objetivo: Cuenta a qué país de Latinoamérica le gustaría viajar y qué le gustaría hacer allí, pregunta «¿Te gustaría…?» al profe y no confunde me gusta con me gustaría.
+nivel: A2
+edad: 10
+duracion: 60
+personaje: Pita
+serie: ninguna
+mecanicas: mapa que se toca y escucha, semáforo de dos botones, ordenar la frase, carrera contra el reloj, ruleta de preguntas hablando, semáforo de comida hablando, memoria contra el profe, postal que se construye
+requisitos: usa me gusta con naturalidad y conoce el presente regular
+salida: dice a qué país le gustaría ir y qué le gustaría hacer allí con tres frases seguidas, y sabe preguntar «¿Te gustaría…?»
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Vuelo de Pita · Si pudiera…</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --tinta:#F4F6FF; --suave:#B9C0DA; --papel:#10142A; --carta:#1D2340; --carta2:#262D52;
+  --coral:#FF7A59; --caribe:#2DD4BF;
+  --amarillo:#FFF3C4; --amarilloB:#E0A800;
+  --ok:#22C55E; --no:#F43F5E;
+}
+html{scroll-behavior:smooth;background:#0E1226}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--tinta);min-height:100vh;overflow-x:hidden;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255,122,89,.28) 0, transparent 40%),
+    radial-gradient(circle at 88% 14%, rgba(45,212,191,.25) 0, transparent 42%),
+    radial-gradient(circle at 70% 88%, rgba(168,85,247,.22) 0, transparent 45%),
+    radial-gradient(circle at 20% 85%, rgba(56,189,248,.18) 0, transparent 40%),
+    linear-gradient(180deg,#141A38 0%,#0E1226 100%);
+  background-attachment:fixed}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--amarillo);outline-offset:4px;border-radius:14px}
+
+/* ── cielo animado ── */
+#cielo{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.brillo{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.2;animation:titilar 3s ease-in-out infinite}
+@keyframes titilar{50%{opacity:.9;transform:scale(1.6)}}
+.nube{position:absolute;font-size:70px;opacity:.10;animation:derivar 60s linear infinite;filter:blur(1px)}
+@keyframes derivar{from{transform:translateX(-20vw)}to{transform:translateX(120vw)}}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:90}
+
+/* ── cabecera ── */
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:10px 16px;background:rgba(16,20,42,.82);backdrop-filter:blur(10px);border-bottom:3px solid rgba(255,255,255,.08)}
+.marca{display:flex;align-items:center;gap:8px;font-family:'Fredoka';font-weight:700;font-size:clamp(18px,2.6vw,26px)}
+.marca .pita-slot{width:54px;height:46px}
+.herr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hbtn{font-family:'Space Mono',monospace;font-size:15px;font-weight:700;color:var(--tinta);background:var(--carta2);
+  border:3px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 16px;transition:transform .15s,background .2s}
+.hbtn:hover{transform:translateY(-2px)}
+.hbtn.on{background:var(--amarilloB);color:#1a1300;border-color:var(--amarillo)}
+#contador{font-family:'Fredoka';font-weight:700;font-size:24px;background:linear-gradient(135deg,#FFD23F,#FF8A3D);color:#2a1600;
+  padding:6px 18px;border-radius:999px;border:3px solid #FFF3C4;min-width:90px;text-align:center}
+#contador.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.35) rotate(-6deg)}}
+.estrella-vuela{position:fixed;z-index:95;font-size:42px;pointer-events:none;transition:left .8s cubic-bezier(.5,-0.4,.6,1),top .8s cubic-bezier(.3,.6,.4,1),transform .8s;transform:translate(-50%,-50%)}
+
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+.pantalla{display:none}
+.pantalla.activa{display:block;animation:entrar .5s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes entrar{from{opacity:0;transform:translateY(24px) scale(.98)}}
+
+/* ── Pita ── */
+.pita-slot svg{width:100%;height:100%;overflow:visible}
+.pita{animation:flotar 2.4s ease-in-out infinite}
+@keyframes flotar{50%{transform:translateY(-6px)}}
+.ala{transform-box:view-box;transform-origin:55px 48px;animation:aletear .11s ease-in-out infinite alternate}
+@keyframes aletear{from{transform:scaleY(1)}to{transform:scaleY(-.3)}}
+.pita-fila{display:flex;align-items:center;gap:14px;margin:12px 0 18px}
+.pita-fila .pita-slot{width:clamp(90px,14vw,130px);height:clamp(76px,12vw,110px);flex:none}
+.burbuja{position:relative;background:#fff;color:#1b1f3a;border-radius:26px;padding:14px 22px;font-weight:800;
+  font-size:clamp(19px,2.6vw,25px);line-height:1.3;box-shadow:0 8px 0 rgba(0,0,0,.25);min-height:58px;flex:1}
+.burbuja::before{content:"";position:absolute;left:-14px;top:50%;margin-top:-12px;border:12px solid transparent;border-right:16px solid #fff;border-left:0}
+.burbuja .en{color:#5a6285;font-size:.78em;margin-top:4px}
+
+/* ── inglés y notas ── */
+.en{display:none;font-style:italic;font-weight:700;color:var(--suave)}
+body.apoyo .en{display:block}
+body.apoyo span.en{display:inline}
+.nota{display:none;background:var(--amarillo);color:#3a2c00;border:4px dashed var(--amarilloB);border-radius:22px;padding:16px 20px;margin:12px 0 20px;
+  font-size:17px;line-height:1.5;font-weight:700}
+.nota b{font-weight:900}
+.nota .t{font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px;color:#8a6500}
+.nota q{font-style:italic}
+body.profe .nota{display:block;animation:entrar .3s}
+
+/* ── inicio ── */
+.inicio{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;min-height:70vh}
+.inicio .pita-slot{width:min(100%,420px);aspect-ratio:1.2;margin:auto}
+.titulo-gordo{font-family:'Fredoka';font-weight:700;font-size:clamp(46px,8vw,92px);line-height:.95;
+  background:linear-gradient(90deg,#FF7A59,#FFD23F 35%,#2DD4BF 70%,#A855F7);-webkit-background-clip:text;background-clip:text;color:transparent;
+  background-size:200% 100%;animation:degradar 6s ease-in-out infinite alternate}
+@keyframes degradar{to{background-position:100% 0}}
+.sub{font-family:'Space Mono',monospace;font-size:clamp(16px,2vw,20px);color:var(--caribe);margin:14px 0 26px;letter-spacing:.04em}
+.campo{display:block;width:100%;max-width:440px;font-family:'Fredoka';font-size:clamp(24px,3.4vw,32px);padding:14px 22px;border-radius:22px;
+  border:5px solid var(--caribe);background:var(--carta);color:var(--tinta);margin:10px 0 18px}
+.lbl{font-family:'Space Mono',monospace;font-size:15px;color:var(--suave);letter-spacing:.06em;text-transform:uppercase}
+
+.btn{font-family:'Fredoka';font-weight:600;font-size:clamp(20px,3.2vw,28px);padding:16px 40px;border-radius:999px;border:5px solid rgba(255,255,255,.85);
+  background:var(--c,var(--coral));color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.35);transition:transform .12s,box-shadow .12s,filter .2s;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.btn.sec{background:var(--carta2)}
+.btn.ok{background:var(--ok)}
+.btn.no{background:var(--no)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.fila-btn{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+
+/* ── menú ── */
+.menu-tit{font-family:'Fredoka';font-weight:700;font-size:clamp(32px,5vw,52px);text-align:center}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:24px}
+.tarjeta{position:relative;text-align:left;color:var(--tinta);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,var(--carta)) 0%,var(--carta) 70%);
+  border:7px solid var(--c);border-radius:28px;padding:18px 20px 16px;min-height:170px;transition:transform .2s,box-shadow .2s;
+  animation:aparecer .6s cubic-bezier(.2,.9,.3,1.3) backwards}
+.tarjeta:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 14px 0 color-mix(in srgb,var(--c) 45%,transparent)}
+.tarjeta:hover .tem{animation:menear .6s}
+@keyframes menear{25%{transform:rotate(-14deg) scale(1.1)}75%{transform:rotate(12deg) scale(1.1)}}
+@keyframes aparecer{from{opacity:0;transform:translateY(40px) scale(.8)}}
+.tarjeta .tem{font-size:clamp(46px,7vw,64px);display:inline-block}
+.tarjeta h3{font-family:'Fredoka';font-weight:700;font-size:clamp(22px,2.6vw,28px);margin:4px 0 2px}
+.tarjeta p{font-size:17px;color:var(--suave);font-weight:700}
+.tarjeta .min{position:absolute;top:14px;right:16px;font-family:'Space Mono',monospace;font-size:14px;background:var(--c);color:#111;padding:4px 10px;border-radius:999px}
+.tarjeta .hecho{position:absolute;bottom:12px;right:14px;font-size:28px;display:none}
+.tarjeta.completa .hecho{display:block;animation:bump .6s}
+.tarjeta.profe-card{border-style:dashed}
+
+/* ── cabecera de actividad ── */
+.act-cab{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.num{font-family:'Space Mono',monospace;font-size:22px;background:var(--c);color:#111;width:54px;height:54px;border-radius:18px;display:grid;place-items:center;flex:none;transform:rotate(-6deg)}
+.orden{font-family:'Fredoka';font-weight:700;font-size:clamp(28px,6vw,48px);line-height:1.05}
+.progreso{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.progreso i{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.14);transition:background .3s,transform .3s}
+.progreso i.si{background:var(--ok);transform:scale(1.2)}
+.progreso i.ahora{background:var(--amarilloB);animation:bump 1s infinite}
+
+.carta{background:var(--carta);border:7px solid var(--c,#fff);border-radius:28px;padding:22px;position:relative}
+.ico{display:inline-grid;place-items:center;line-height:1}
+.ico svg{width:1.15em;height:1em}
+.emo-carta{font-size:clamp(56px,13vw,110px)}
+.emo-grande{font-size:clamp(80px,20vw,150px)}
+.txt-carta{font-size:clamp(19px,3vw,26px);font-weight:800}
+.bandera{display:inline-block;border-radius:8px;overflow:hidden;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 6px 14px rgba(0,0,0,.4);line-height:0;vertical-align:middle}
+.bandera svg{display:block}
+.altavoz{background:#fff;border:none;border-radius:50%;width:52px;height:52px;font-size:26px;flex:none;box-shadow:0 4px 0 rgba(0,0,0,.3);transition:transform .15s}
+.altavoz:hover{transform:scale(1.12) rotate(-8deg)}
+.sacudir{animation:sacudir .45s}
+@keyframes sacudir{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+.pop{animation:pop .5s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+
+/* ── 1 · mapa ── */
+.mapa-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+.mapa-caja{background:radial-gradient(circle at 30% 30%,#1B3A63,#12284A 60%,#0E1F3B);border:7px solid #38BDF8;border-radius:30px;padding:8px;position:relative;overflow:hidden}
+#mapa{width:100%;height:auto;display:block}
+.tierra{fill:url(#gTierra);stroke:#B9F5E4;stroke-width:3;stroke-linejoin:round}
+.ola{fill:none;stroke:rgba(185,245,228,.25);stroke-width:3;stroke-linecap:round;animation:olas 4s ease-in-out infinite}
+@keyframes olas{50%{transform:translateX(14px)}}
+.punto{cursor:pointer}
+.punto .aro{fill:none;stroke-width:4;transform-box:fill-box;transform-origin:center;animation:latir 1.8s ease-out infinite}
+@keyframes latir{from{transform:scale(.6);opacity:1}to{transform:scale(2.2);opacity:0}}
+.punto .centro{stroke:#fff;stroke-width:4;transition:transform .2s;transform-box:fill-box;transform-origin:center}
+.punto:focus{outline:none}
+.punto:hover .centro,.punto:focus-visible .centro{transform:scale(1.35)}
+.punto:focus-visible .centro{stroke:#FFF3C4;stroke-width:7}
+.punto text{font-family:'Space Mono',monospace;font-size:22px;fill:#fff;paint-order:stroke;stroke:#0E1226;stroke-width:6px;font-weight:700}
+.punto .sello{opacity:0;transform-box:fill-box;transform-origin:center}
+.punto.visto .sello{opacity:1;animation:sellar .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes sellar{from{transform:scale(3) rotate(-30deg);opacity:0}}
+.estela{fill:none;stroke:#FFD23F;stroke-width:4;stroke-dasharray:4 12;stroke-linecap:round;opacity:.7}
+.ficha{min-height:420px}
+.ficha-vacia{display:grid;place-items:center;text-align:center;min-height:420px;border:6px dashed rgba(255,255,255,.2);border-radius:28px;padding:20px;color:var(--suave);font-size:22px;font-weight:800}
+.ficha-vacia .gran{font-size:90px;animation:flotar 2s infinite}
+.ficha .carta{animation:deslizar .6s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes deslizar{from{opacity:0;transform:translateX(60px) rotate(4deg)}}
+.pais-cab{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pais-cab h3{font-family:'Fredoka';font-size:clamp(30px,4.4vw,44px);color:var(--c)}
+.lugar{font-family:'Space Mono',monospace;color:var(--suave);font-size:15px}
+.frase-grande{display:flex;align-items:center;gap:12px;margin:10px 0}
+.frase-grande .txt-carta{font-size:clamp(22px,3.3vw,30px)}
+.dato{background:rgba(255,255,255,.07);border-radius:18px;padding:10px 14px;font-weight:700;font-size:18px;margin:8px 0 12px}
+.cont-visitas{font-family:'Space Mono',monospace;font-size:16px;color:var(--caribe);margin-top:10px;text-align:center}
+
+/* ── 2 · gusta / gustaría ── */
+.llaves{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.llave{border-radius:24px;padding:12px 18px;font-weight:800;font-size:clamp(18px,2.4vw,22px);display:flex;align-items:center;gap:12px}
+.llave .e{font-size:44px}
+.llave.real{background:#113B2E;border:5px solid var(--ok)}
+.llave.sueno{background:#2B1D4F;border:5px dashed #C084FC}
+.escena{display:grid;place-items:center;text-align:center;padding:26px 18px;margin:0 auto 10px;max-width:640px;position:relative}
+.escena.real{background:#F7F2E6;color:#1b1f3a;border-radius:10px;border:0;box-shadow:0 12px 0 rgba(0,0,0,.3);padding-bottom:50px;transform:rotate(-1.5deg)}
+.escena.real::after{content:"📷 Ya lo hago";position:absolute;bottom:12px;font-family:'Space Mono';font-size:16px;color:#6b6b6b}
+.escena.sueno{background:radial-gradient(circle at 50% 40%,#4B2E83,#2B1D4F);border:6px dashed #C084FC;border-radius:60px;box-shadow:0 0 40px rgba(192,132,252,.45)}
+.escena.sueno::after{content:"💭 Es un sueño";position:absolute;bottom:12px;font-family:'Space Mono';font-size:16px;color:#E9D5FF}
+.escena.sueno .emo-carta{animation:flotar 2s ease-in-out infinite}
+.escena .frase{font-family:'Fredoka';font-weight:600;font-size:clamp(26px,4.4vw,40px);margin:12px 0 16px}
+.hueco{display:inline-block;min-width:4.6em;border-bottom:5px solid currentColor;padding:0 6px}
+.hueco.lleno{border:none;background:var(--hc);color:#111;border-radius:14px;animation:pop .4s}
+
+/* ── 3 · ordenar ── */
+.huecos-fila{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;min-height:86px;margin:14px 0 20px;padding:14px;border-radius:26px;background:rgba(255,255,255,.05);border:4px dashed rgba(255,255,255,.18)}
+.ranura{min-width:90px;height:64px;border-radius:18px;border:4px dashed rgba(255,255,255,.25)}
+.pieza{font-family:'Fredoka';font-weight:600;font-size:clamp(20px,3vw,28px);padding:10px 22px;border-radius:18px;border:5px solid #fff;background:var(--c);color:#111;box-shadow:0 6px 0 rgba(0,0,0,.35);transition:transform .15s}
+.pieza:hover{transform:translateY(-4px) rotate(-2deg)}
+.pieza.puesta{box-shadow:none;pointer-events:none}
+.piezas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.pieza.mal{background:var(--no)!important;color:#fff}
+
+/* ── 4 · carrera ── */
+.pista{position:relative;height:64px;background:linear-gradient(90deg,#1F4E8C,#2B2F66);border-radius:999px;border:5px solid #fff;margin:10px 0 18px;overflow:hidden}
+.pista .llena{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#FFD23F,#FF7A59);width:0}
+.pista .avion{position:absolute;top:50%;left:0;font-size:44px;transform:translate(-10%,-55%)}
+.pista .meta{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:36px}
+.marcador{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-family:'Space Mono';font-size:18px}
+.marcador span{background:var(--carta2);padding:8px 16px;border-radius:999px;border:3px solid rgba(255,255,255,.2)}
+.opciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+.op{display:flex;align-items:center;gap:14px;font-family:'Fredoka';font-weight:600;font-size:clamp(20px,2.8vw,26px);color:var(--tinta);background:var(--carta);
+  border:6px solid var(--c);border-radius:26px;padding:14px 18px;transition:transform .15s}
+.op:hover{transform:translateY(-4px)}
+.op.bien{background:var(--ok)!important;animation:pop .4s}
+.op.malo{background:var(--no)!important}
+
+/* ── 5 · ruleta ── */
+.ruleta-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px;align-items:center}
+.ruleta-caja{position:relative;max-width:470px;margin:auto;width:100%}
+#rueda{width:100%;height:auto;display:block;transition:transform 4.2s cubic-bezier(.12,.75,.12,1);filter:drop-shadow(0 12px 0 rgba(0,0,0,.35))}
+.puntero{position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-size:54px;z-index:2;filter:drop-shadow(0 4px 0 rgba(0,0,0,.4))}
+.puntero.tic{animation:tic .15s infinite}
+@keyframes tic{50%{transform:translateX(-50%) rotate(-12deg)}}
+.pregunta{font-family:'Fredoka';font-weight:600;font-size:clamp(28px,4.4vw,42px);line-height:1.15;margin:10px 0}
+.ayuda{font-family:'Space Mono',monospace;font-size:17px;background:rgba(255,255,255,.08);padding:10px 14px;border-radius:14px;color:var(--caribe);display:inline-block;margin-top:6px}
+
+/* ── 6 · comida ── */
+.plato{display:grid;place-items:center;text-align:center}
+.plato .emo-grande{animation:llegar .8s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes llegar{from{transform:translateX(-60vw) rotate(-200deg)}}
+.plato h3{font-family:'Fredoka';font-size:clamp(32px,5vw,50px);color:var(--c)}
+.mi-menu{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px;min-height:50px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--carta2);border:4px solid var(--c,#fff);border-radius:999px;padding:6px 14px;font-weight:800;font-size:18px}
+
+/* ── 7 · memoria ── */
+.duelo{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.jug{font-family:'Fredoka';font-weight:700;font-size:clamp(20px,3vw,28px);padding:10px 26px;border-radius:24px;border:5px solid rgba(255,255,255,.2);background:var(--carta);transition:all .3s}
+.jug.turno{border-color:var(--amarilloB);background:#3a2e00;transform:scale(1.08);box-shadow:0 0 30px rgba(224,168,0,.5)}
+.jug b{font-size:1.3em;margin-left:10px}
+.tablero{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:760px;margin:auto;perspective:1000px}
+.mcarta{aspect-ratio:1/0.82;position:relative;border:none;background:none;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.4,.5,1)}
+.mcarta.vuelta{transform:rotateY(180deg)}
+.mcarta .cara{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:grid;place-items:center;border:6px solid #fff;padding:6px}
+.mcarta .dorso{background:repeating-linear-gradient(45deg,#FF7A59 0 14px,#FF8A3D 14px 28px);font-size:clamp(34px,6vw,54px)}
+.mcarta .frente{transform:rotateY(180deg);background:var(--carta);border-color:var(--c);text-align:center;font-weight:800;font-size:clamp(13px,1.8vw,18px);line-height:1.1;color:var(--tinta)}
+.mcarta .frente .ico{font-size:clamp(34px,6vw,58px)}
+.mcarta.hecha .frente{background:color-mix(in srgb,var(--c) 40%,var(--carta));animation:bump .6s}
+.modal{position:fixed;inset:0;background:rgba(8,10,24,.75);display:none;place-items:center;z-index:80;padding:16px}
+.modal.ver{display:grid;animation:entrar .3s}
+.modal .carta{max-width:620px;width:100%;text-align:center}
+
+/* ── 8 · postal ── */
+.postal-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.paso{margin-bottom:18px}
+.paso h4{font-family:'Space Mono';font-size:16px;color:var(--caribe);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.elige{display:flex;gap:10px;flex-wrap:wrap}
+.elige button{font-family:'Nunito';font-weight:800;font-size:18px;color:var(--tinta);background:var(--carta);border:4px solid var(--c,#fff);border-radius:999px;padding:8px 14px;display:inline-flex;align-items:center;gap:8px;transition:transform .15s}
+.elige button:hover{transform:translateY(-3px)}
+.elige button.sel{background:var(--c);color:#111;transform:scale(1.06)}
+.postal-col{position:sticky;top:90px}
+.postal-3d{perspective:1400px}
+.postal{position:relative;aspect-ratio:1.45;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,1.3,.5,1)}
+.postal.girada{transform:rotateY(180deg)}
+.postal .lado{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;background:#FFF8EA;color:#2a2340;box-shadow:0 16px 0 rgba(0,0,0,.35);border:8px solid #fff;overflow:hidden}
+.postal .delante{padding:20px 22px;display:grid;grid-template-columns:1fr 110px;gap:12px;background:repeating-linear-gradient(#FFF8EA 0 38px,#EFE2C8 38px 40px)}
+.postal .texto{font-family:'Fredoka';font-weight:500;font-size:clamp(16px,2.2vw,22px);line-height:1.62}
+.postal .texto div{animation:entrar .4s}
+.postal .sellopost{width:100px;height:120px;border:4px dashed #c9b48a;border-radius:8px;display:grid;place-items:center;font-size:44px;background:#fff}
+.postal .detras{transform:rotateY(180deg);display:grid;place-items:center;text-align:center;background:linear-gradient(135deg,var(--c,#2DD4BF),#1b1f3a)}
+.postal .detras .emo-grande{filter:drop-shadow(0 8px 0 rgba(0,0,0,.3))}
+.postal .detras h3{font-family:'Fredoka';font-size:clamp(28px,4vw,44px);color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.4)}
+.matasellos{position:absolute;right:18px;top:18px;border:5px solid #E0523F;color:#E0523F;border-radius:50%;width:120px;height:120px;display:grid;place-items:center;
+  font-family:'Space Mono';font-size:13px;text-align:center;transform:rotate(-18deg);opacity:0;background:rgba(255,255,255,.85)}
+.postal.girada .matasellos{animation:matasellar .5s .9s forwards cubic-bezier(.2,1.6,.4,1)}
+@keyframes matasellar{from{opacity:0;transform:scale(3) rotate(-40deg)}to{opacity:1;transform:scale(1) rotate(-18deg)}}
+
+/* ── certificado ── */
+.cert{background:#FFFDF6;color:#1f2340;border-radius:24px;padding:12px;max-width:900px;margin:auto;box-shadow:0 18px 0 rgba(0,0,0,.35)}
+.cert-in{border:6px double #A855F7;outline:4px solid #FF7A59;outline-offset:6px;border-radius:18px;padding:26px 24px;text-align:center;
+  background:radial-gradient(circle at 10% 10%,#FFE9E1,transparent 40%),radial-gradient(circle at 90% 90%,#DDFBF4,transparent 40%)}
+.cert .lbl{color:#7a6ea0}
+.cert h2{font-family:'Fredoka';font-size:clamp(28px,4vw,40px);color:#A855F7}
+.cert .nombre{font-family:'Fredoka';font-weight:700;font-size:clamp(44px,8vw,80px);color:#FF4D6D;line-height:1;margin:8px 0}
+.cert .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 16px}
+.cert .chip{background:#fff;color:#1f2340;border-color:var(--c)}
+.cert .chip .ico{font-size:26px}
+.cert h4{font-family:'Space Mono';font-size:14px;color:#7a6ea0;letter-spacing:.08em;text-transform:uppercase;margin-top:10px}
+.deber{background:#FFF3C4;border:4px dashed #E0A800;border-radius:18px;padding:14px 18px;text-align:left;font-weight:700;font-size:18px;margin-top:14px}
+.cert .pita-slot{width:130px;height:110px;margin:0 auto}
+
+/* ── plan ── */
+.plan{background:var(--carta);border:7px solid var(--amarilloB);border-radius:28px;padding:22px}
+.plan table{width:100%;border-collapse:collapse;font-size:17px;margin-top:12px}
+.plan td,.plan th{padding:10px;border-bottom:2px solid rgba(255,255,255,.1);text-align:left;vertical-align:top}
+.plan th{font-family:'Space Mono';font-size:14px;color:var(--caribe);text-transform:uppercase}
+
+.fin{text-align:center;padding:30px 10px}
+.fin .emo-grande{animation:bump 1s infinite}
+.fin h3{font-family:'Fredoka';font-size:clamp(30px,5vw,48px)}
+
+@media (max-width:820px){
+  .inicio,.mapa-grid,.ruleta-grid,.postal-grid{grid-template-columns:1fr}
+  .llaves{grid-template-columns:1fr}
+  .postal-col{position:static}
+  .tablero{gap:8px}
+  .postal .delante{grid-template-columns:1fr 70px}
+  .postal .sellopost{width:66px;height:80px;font-size:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media print{
+  body{background:#fff!important}
+  header,#cielo,#confeti,.no-print,.pantalla:not(#cert){display:none!important}
+  #cert{display:block!important}
+  .cert{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div id="cielo"></div>
+<canvas id="confeti"></canvas>
+
+<header>
+  <div class="marca"><div class="pita-slot" data-mini></div>El Vuelo de Pita</div>
+  <div class="herr">
+    <div id="contador" aria-live="polite">⭐ 0</div>
+    <button class="hbtn" id="bMenu" onclick="ir('menu')">🏠 Menú</button>
+    <button class="hbtn on" id="bVoz" onclick="alternarVoz()">🔊 Voz</button>
+    <button class="hbtn" id="bEn" onclick="alternar('apoyo','bEn')">🇬🇧 English</button>
+    <button class="hbtn" id="bProfe" onclick="alternar('profe','bProfe')">👩‍🏫 Modo profe</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ═════════ INICIO ═════════ -->
+<section id="inicio" class="pantalla activa">
+  <div class="inicio">
+    <div>
+      <div class="titulo-gordo">El Vuelo<br>de Pita</div>
+      <div class="sub">✈ SI PUDIERA… ME GUSTARÍA… ✈</div>
+      <div class="burbuja" style="margin-bottom:20px">¡Hola! Yo soy Pita, un colibrí. Me gustaría volar por toda Latinoamérica… ¿vienes conmigo?
+        <div class="en">Hi! I'm Pita, a hummingbird. I would like to fly all over Latin America… are you coming with me?</div></div>
+      <label class="lbl" for="nombre">¿Cómo te llamas?</label>
+      <input id="nombre" class="campo" autocomplete="off" placeholder="Tu nombre" maxlength="24">
+      <button class="btn" style="--c:var(--coral)" onclick="empezar()">¡Despegar! ✈️</button>
+      <div class="nota"><span class="t">Modo profe · antes de empezar</span>
+        Escribe su nombre (o que lo escriba ella). Di: <q>Hoy vamos a viajar con Pita por Latinoamérica. Pero es un viaje de sueño: vamos a hablar de lo que <b>nos gustaría</b> hacer.</q>
+        Botones de arriba: <b>🇬🇧 English</b> muestra la traducción (úsalo solo si se bloquea), <b>🔊 Voz</b> lee las frases en voz alta. Las actividades se pueden hacer en cualquier orden. El orden recomendado está en la tarjeta <b>Plan de clase</b>.
+      </div>
+    </div>
+    <div class="pita-slot" data-grande></div>
+  </div>
+</section>
+
+<!-- ═════════ MENÚ ═════════ -->
+<section id="menu" class="pantalla">
+  <h2 class="menu-tit" id="menuTit">¿A dónde volamos?</h2>
+  <div class="rejilla" id="rejilla"></div>
+</section>
+
+<!-- ═════════ 1 · MAPA ═════════ -->
+<section id="a1" class="pantalla" style="--c:#38BDF8">
+  <div class="act-cab"><span class="num">1</span><h2 class="orden">Toca un país</h2></div>
+  <div class="pita-fila"><div class="pita-slot"></div><div class="burbuja" id="b1"></div></div>
+  <div class="nota"><span class="t">Modo profe · 1 · El mapa de Pita · 9 min</span>
+    Di: <q>Mira el mapa. Toca un país. ¿Qué le gustaría hacer a Pita allí?</q> Deja que ella elija el orden.
+    En cada país, antes de que pulse Sí o No, pregúntale tú: <q>¿Y a ti? ¿Te gustaría <b>ver pingüinos</b>?</q> Tiene que contestar con la frase entera: <q>Sí, me gustaría ver pingüinos</q>. Si dice solo «sí», repite tú la frase entera y espera a que la diga.
+    <b>Criterio:</b> si a los 9 minutos no ha visitado 6 países, pasa a la actividad 4 y vuelve aquí al final. Si ha visitado los 10 antes de tiempo, pregúntale: <q>¿Cuál es tu favorito? ¿Por qué?</q>
+  </div>
+  <div class="mapa-grid">
+    <div>
+      <div class="mapa-caja"><svg id="mapa" viewBox="0 0 840 900" role="img" aria-label="Mapa de Latinoamérica"></svg></div>
+      <div class="cont-visitas" id="visitas">PAÍSES VISITADOS: 0 / 10</div>
+    </div>
+    <div class="ficha" id="ficha"></div>
+  </div>
+</section>
+
+<!-- ═════════ 2 · GUSTA / GUSTARÍA ═════════ -->
+<section id="a2" class="pantalla" style="--c:#C084FC">
+  <div class="act-cab"><span class="num">2</span><h2 class="orden">¿Gusta o gustaría?</h2></div>
+  <div class="pita-fila"><div class="pita-slot"></div><div class="burbuja" id="b2"></div></div>
+  <div class="nota"><span class="t">Modo profe · 2 · La llave mágica · 6 min</span>
+    Antes de la primera frase, señala las dos llaves y di: <q><b>Me gusta</b> es de verdad: ya lo hago, hoy. <b>Me gustaría</b> es un sueño: todavía no.</q> Pon un ejemplo tuyo: <q>Me gusta el café. Me gustaría ver pingüinos.</q>
+    La pista está en el marco: foto de papel = real; nube morada = sueño. Después de cada acierto, que lea la frase completa en voz alta.
+    <b>Criterio:</b> si falla 3 seguidas, para y di solo <q>¿Foto o nube?</q> antes de cada frase. Si hace las 5 primeras sin fallar, pulsa «Siguiente actividad» y ve a la 3.
+  </div>
+  <div class="llaves">
+    <div class="llave real"><span class="e">📷</span><div>Me gusta = ya lo hago<span class="en">I like = I already do it</span></div></div>
+    <div class="llave sueno"><span class="e">💭</span><div>Me gustaría = es un sueño<span class="en">I would like = it's a dream</span></div></div>
+  </div>
+  <div class="progreso" id="p2"></div>
+  <div id="z2"></div>
+</section>
+
+<!-- ═════════ 3 · ORDENA ═════════ -->
+<section id="a3" class="pantalla" style="--c:#FACC15">
+  <div class="act-cab"><span class="num">3</span><h2 class="orden">Ordena la frase</h2></div>
+  <div class="pita-fila"><div class="pita-slot"></div><div class="burbuja" id="b3"></div></div>
+  <div class="nota"><span class="t">Modo profe · 3 · La frase de Pita · 6 min</span>
+    En cada frase hay una pieza trampa (nado, bailas, pruebo…). Di al empezar: <q>Después de <b>gustaría</b>, el verbo va entero: nadar, no nado.</q>
+    Cuando termine una frase, que la lea en voz alta y después la cambie a su gusto: <q>Me gustaría nadar con… ¿con quién?</q>
+    <b>Criterio:</b> si toca la trampa dos veces en la misma frase, di el verbo entero en voz alta y que lo repita. Si hace las 4 primeras sin tocar ninguna trampa, salta a la actividad 5.
+  </div>
+  <div class="progreso" id="p3"></div>
+  <div id="z3"></div>
+</section>
+
+<!-- ═════════ 4 · CARRERA ═════════ -->
+<section id="a4" class="pantalla" style="--c:#FF8A3D">
+  <div class="act-cab"><span class="num">4</span><h2 class="orden">¿En qué país?</h2></div>
+  <div class="pita-fila"><div class="pita-slot"></div><div class="burbuja" id="b4"></div></div>
+  <div class="nota"><span class="t">Modo profe · 4 · Carrera de vuelos · 7 min</span>
+    Di: <q>¡Carrera! Pita dice un sueño. Tú tocas el país. ¡Rápido, antes de que llegue el avión!</q> Cada acierto hace el avión más rápido.
+    Al terminar la ronda, pregúntale por una frase que falló: <q>¿Dónde le gustaría a Pita ver pingüinos?</q> → <q>En Chile.</q>
+    <b>Criterio:</b> si acierta menos de 5 de 10, vuelve 3 minutos al mapa (actividad 1) y repite la carrera. Si acierta 9 o 10, di <q>¿Otra vez? ¡Más rápido!</q> una sola vez y sigue a la 5.
+  </div>
+  <div id="z4"></div>
+</section>
+
+<!-- ═════════ 5 · RULETA ═════════ -->
+<section id="a5" class="pantalla" style="--c:#FF4D6D">
+  <div class="act-cab"><span class="num">5</span><h2 class="orden">Gira y responde</h2></div>
+  <div class="pita-fila"><div class="pita-slot"></div><div class="burbuja" id="b5"></div></div>
+  <div class="nota"><span class="t">Modo profe · 5 · La ruleta de los sueños · 11 min · LA MÁS IMPORTANTE</span>
+    Di: <q>Gira la ruleta. Contesta con <b>me gustaría</b>. Si dices <b>porque</b>, ganas dos estrellas.</q>
+    Pulsa <b>Lo dijo ✓</b> solo si la frase lleva «me gustaría» + verbo. Si dice «me gusta ir», no cuenta: di <q>¿Me gusta o me gustaría?</q> y espera a que lo corrija.
+    Haz SIEMPRE una repregunta antes de volver a girar: <q>¿Y por qué?</q>, <q>¿Con quién?</q>, <q>¿Cuándo?</q>. Aquí es donde se conversa: no corras.
+    Cuando salga 🔄 <b>¡Pregúntale al profe!</b>, contesta tú con una frase larga y equivócate a propósito una vez («me gusta ir a Perú») para que ella te corrija.
+    <b>Criterio:</b> si vas justo de tiempo, recorta la 6 o la 7, nunca esta. Si se bloquea en una pregunta, pulsa 🇬🇧 English solo para esa pregunta y vuelve a quitarlo.
+  </div>
+  <div class="ruleta-grid">
+    <div>
+      <div class="ruleta-caja"><div class="puntero" id="puntero">🔻</div><svg id="rueda" viewBox="-210 -210 420 420"></svg></div>
+      <div class="fila-btn"><button class="btn" style="--c:#FF4D6D" id="bGirar" onclick="girar()">🎡 ¡Girar!</button></div>
+    </div>
+    <div id="z5"></div>
+  </div>
+</section>
+
+<!-- ═════════ 6 · COMIDA ═════════ -->
+<section id="a6" class="pantalla" style="--c:#22C55E">
+  <div class="act-cab"><span class="num">6</span><h2 class="orden">¿Te gustaría probarlo?</h2></div>
+  <div class="pita-fila"><div class="pita-slot"></div><div class="burbuja" id="b6"></div></div>
+  <div class="nota"><span class="t">Modo profe · 6 · El menú latino · 7 min</span>
+    Aquí no hay respuesta buena o mala: es su opinión. Di: <q>¿Te gustaría probarlo? ¿Por qué?</q> Después de que pulse Sí o No, tiene que decir la frase entera con <b>porque</b>: <q>Sí, me gustaría probarlo porque me gusta el queso.</q>
+    Fíjate: aquí aparecen juntos <b>me gusta</b> (real) y <b>me gustaría</b> (sueño). Si los mezcla, señala la llave de la actividad 2 con el dedo.
+    Después pulsa <b>¿Y el profe?</b>: ella te pregunta <q>¿Te gustaría probarlo?</q> y tú contestas.
+    <b>Criterio:</b> si dice la frase con «porque» en 4 platos seguidos, deja los demás y pasa a la 7. Si no le salen los platos, que se invente: <q>Me gustaría probar… ¡pizza con arepa!</q>
+  </div>
+  <div id="z6"></div>
+  <h4 class="lbl" style="text-align:center;margin-top:18px">🍽️ Mi menú latino</h4>
+  <div class="mi-menu" id="miMenu"></div>
+</section>
+
+<!-- ═════════ 7 · MEMORIA ═════════ -->
+<section id="a7" class="pantalla" style="--c:#6366F1">
+  <div class="act-cab"><span class="num">7</span><h2 class="orden">Encuentra las parejas</h2></div>
+  <div class="pita-fila"><div class="pita-slot"></div><div class="burbuja" id="b7"></div></div>
+  <div class="nota"><span class="t">Modo profe · 7 · Memoria contra el profe · 8 min</span>
+    Di: <q>Jugamos tú contra mí. Si encuentras una pareja, dices la frase: <b>En Perú me gustaría conocer Machu Picchu</b>. Si la dices bien, es tu punto y juegas otra vez.</q>
+    Tú también juegas (tocas las cartas en tu turno). Equivócate a propósito una vez («En Chile me gusta ver pingüinos») y pregúntale <q>¿Está bien?</q>: si te corrige, pulsa «No cuenta» en tu turno y dale ánimos.
+    <b>Criterio:</b> déjala ganar por poco si va perdiendo por 3 o más. Si la partida pasa de 8 minutos, pulsa «Otra partida» solo si sobra tiempo; si no, ve a la 8.
+  </div>
+  <div class="duelo"><div class="jug" id="jA">🧒 <span id="nomA">Tú</span><b id="ptA">0</b></div><div class="jug" id="jP">👩‍🏫 Profe<b id="ptP">0</b></div></div>
+  <div class="tablero" id="tablero"></div>
+  <div class="fila-btn"><button class="btn sec" onclick="iniciarMemoria()">🔄 Otra partida</button></div>
+</section>
+
+<!-- ═════════ 8 · POSTAL ═════════ -->
+<section id="a8" class="pantalla" style="--c:#2DD4BF">
+  <div class="act-cab"><span class="num">8</span><h2 class="orden">Crea tu postal</h2></div>
+  <div class="pita-fila"><div class="pita-slot"></div><div class="burbuja" id="b8"></div></div>
+  <div class="nota"><span class="t">Modo profe · 8 · Mi postal soñada · 6 min</span>
+    Di: <q>Vamos a escribir una postal. Si pudieras, ¿a qué país te gustaría ir?</q> Que elija ella: país, dos cosas y una comida.
+    Cuando la postal esté completa, pídele: <q>Léela en voz alta, como si me la mandaras.</q> Pulsa <b>Lo dijo ✓</b> cuando la lea entera sin ayuda.
+    Después pídele UNA frase que no esté en la postal: <q>¿Y con quién te gustaría ir?</q>, <q>¿Cuántos días?</q>
+    <b>Criterio:</b> si duda en más de 3 palabras, léela tú primero y que te repita frase a frase. Si la lee de corrido, dale la vuelta a la postal y pasa al certificado.
+  </div>
+  <div class="postal-grid">
+    <div id="pasos"></div>
+    <div class="postal-col">
+      <div class="postal-3d"><div class="postal" id="postal">
+        <div class="lado delante"><div class="texto" id="ptexto"></div><div class="sellopost" id="psello">✉️</div></div>
+        <div class="lado detras" id="pdetras"></div>
+      </div></div>
+      <div class="fila-btn" id="pbotones"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ CERTIFICADO ═════════ -->
+<section id="cert" class="pantalla">
+  <div class="nota no-print"><span class="t">Modo profe · Certificado · 2 min</span>
+    Lee el certificado con ella en voz alta. Luego lee el deber y di: <q>La próxima clase me lees tu postal para Pita.</q> Pulsa 🖨️ Imprimir o haz captura de pantalla y mándasela a la familia.
+  </div>
+  <div class="cert">
+    <div class="cert-in">
+      <div class="pita-slot"></div>
+      <div class="lbl">Certificado de vuelo</div>
+      <h2>Pasaporte de Latinoamérica</h2>
+      <div class="nombre" id="cNombre">¡Viajera!</div>
+      <div style="font-weight:800;font-size:19px">ha volado con Pita por 10 países y sabe decir lo que le gustaría hacer.</div>
+      <div style="font-family:'Fredoka';font-size:26px;margin-top:8px" id="cEstrellas">⭐ 0 estrellas</div>
+      <h4>Ya sé decir: me gustaría…</h4>
+      <div class="chips" id="cVocab"></div>
+      <h4>La llave</h4>
+      <div class="chips" id="cGram"></div>
+      <h4>Repaso</h4>
+      <div class="chips" id="cRepaso"></div>
+      <div class="deber"><b>📝 Deber:</b> Escribe una postal a Pita de 5 frases. ¿A qué país de Latinoamérica te gustaría ir? ¿Qué te gustaría hacer y probar allí? Usa <b>me gustaría</b> tres veces y <b>porque</b> una vez. La próxima clase me la lees en voz alta.
+        <div class="en">Homework: Write Pita a 5-sentence postcard. Which Latin American country would you like to visit? What would you like to do and try there? Use "me gustaría" three times and "porque" once.</div></div>
+      <div class="lbl" style="margin-top:14px" id="cFecha"></div>
+    </div>
+  </div>
+  <div class="fila-btn no-print"><button class="btn" style="--c:#A855F7" onclick="window.print()">🖨️ Imprimir</button></div>
+</section>
+
+<!-- ═════════ PLAN ═════════ -->
+<section id="plan" class="pantalla">
+  <div class="plan">
+    <div class="act-cab"><span class="num" style="--c:var(--amarilloB)">📋</span><h2 class="orden">Plan de clase</h2></div>
+    <p style="font-size:18px;margin:14px 0"><b>Objetivo (can-do):</b> dice a qué país de Latinoamérica le gustaría viajar y qué le gustaría hacer allí con tres frases seguidas, pregunta <q>¿Te gustaría…?</q> y no confunde <b>me gusta</b> (real) con <b>me gustaría</b> (sueño).</p>
+    <p style="font-size:17px;color:var(--suave)"><b>Alumna:</b> 10 años, A2 con vocabulario amplio. <b>Un solo punto nuevo:</b> me / te / le gustaría + infinitivo. «Si pudiera» y «si pudieras» entran como bloque fijo, sin explicarlo. <b>Repaso:</b> me gusta.</p>
+    <table>
+      <tr><th>Min</th><th>Actividad</th><th>Para qué</th></tr>
+      <tr><td>0-2</td><td>Inicio · nombre</td><td>Presentar a Pita y el viaje de sueño</td></tr>
+      <tr><td>2-11</td><td>1 · El mapa de Pita</td><td>Input: 10 países, 10 sueños. Primera producción: «Sí, me gustaría…»</td></tr>
+      <tr><td>11-17</td><td>2 · La llave mágica</td><td>Me gusta (real) frente a me gustaría (sueño)</td></tr>
+      <tr><td>17-23</td><td>3 · La frase de Pita</td><td>Gustaría + verbo entero; te / le gustaría</td></tr>
+      <tr><td>23-30</td><td>4 · Carrera de vuelos</td><td>Fijar país ↔ experiencia con presión de tiempo</td></tr>
+      <tr><td>30-41</td><td>5 · La ruleta de los sueños</td><td><b>Conversación libre</b> con repreguntas. No se recorta.</td></tr>
+      <tr><td>41-48</td><td>6 · El menú latino</td><td>Opinar con porque; ella pregunta al profe</td></tr>
+      <tr><td>48-56</td><td>7 · Memoria contra el profe</td><td>Producir la frase completa para ganar el punto</td></tr>
+      <tr><td>56-60</td><td>8 · Mi postal + certificado</td><td>Producción final de 4 frases seguidas y deber</td></tr>
+    </table>
+    <p style="font-size:17px;margin-top:14px"><b>Si sobra tiempo:</b> otra vuelta a la ruleta (actividad 5). <b>Si falta:</b> recorta la 6 y la 7. <b>Gancho para la próxima clase:</b> <q>Pita quiere saber qué harías tú <b>si pudieras</b> vivir un día en uno de estos países. ¡Tráeme tu postal!</q></p>
+  </div>
+</section>
+
+<!-- modal -->
+<div class="modal" id="modal"><div class="carta" id="modalIn" style="--c:#FFD23F"></div></div>
+
+</main>
+
+<script>
+/* ═══════════════ DATOS ═══════════════ */
+const PAISES = [
+ {id:'mx',pais:'México',c:'#FF4D6D',lon:-88.6,lat:20.7,ico:'svg:piramide',corta:'subir a una pirámide',en:'climb a pyramid',lugar:'Chichén Itzá',dato:'Chichén Itzá es una ciudad maya muy, muy antigua.',datoEn:'Chichén Itzá is a very, very old Mayan city.'},
+ {id:'cu',pais:'Cuba',c:'#FF8A3D',lon:-82.4,lat:23.1,ico:'🚗',corta:'pasear en un coche antiguo',en:'ride in an old car',lugar:'La Habana',dato:'En La Habana hay coches antiguos de muchos colores.',datoEn:'In Havana there are colorful old cars.'},
+ {id:'cr',pais:'Costa Rica',c:'#22C55E',lon:-84.1,lat:9.9,ico:'🦥',corta:'ver perezosos en la selva',en:'see sloths in the jungle',lugar:'la selva',dato:'Los perezosos duermen casi todo el día. ¡Como yo los domingos!',datoEn:'Sloths sleep almost all day. Like me on Sundays!'},
+ {id:'co',pais:'Colombia',c:'#FACC15',lon:-73.8,lat:2.2,ico:'🌈',corta:'ver el río de cinco colores',en:'see the river of five colors',lugar:'Caño Cristales',dato:'Caño Cristales es un río rojo, amarillo, verde, azul y negro.',datoEn:'Caño Cristales is a red, yellow, green, blue and black river.'},
+ {id:'ve',pais:'Venezuela',c:'#38BDF8',lon:-62.5,lat:5.97,ico:'🏞️',corta:'ver la cascada más alta del mundo',en:'see the highest waterfall in the world',lugar:'el Salto Ángel',dato:'El Salto Ángel mide casi mil metros. ¡Es altísimo!',datoEn:'Angel Falls is almost one thousand meters tall!'},
+ {id:'ec',pais:'Ecuador',c:'#2DD4BF',lon:-90.5,lat:-0.7,ico:'🐢',corta:'nadar con tortugas',en:'swim with turtles',lugar:'las islas Galápagos',dato:'En las islas Galápagos hay tortugas gigantes.',datoEn:'There are giant tortoises in the Galápagos Islands.'},
+ {id:'pe',pais:'Perú',c:'#A855F7',lon:-72.5,lat:-13.2,ico:'🦙',corta:'conocer Machu Picchu',en:'visit Machu Picchu',lugar:'Machu Picchu',dato:'Machu Picchu está en las montañas… ¡y hay llamas!',datoEn:'Machu Picchu is in the mountains… and there are llamas!'},
+ {id:'bo',pais:'Bolivia',c:'#F472B6',lon:-67.5,lat:-20.1,ico:'🪞',corta:'caminar sobre un espejo gigante',en:'walk on a giant mirror',lugar:'el Salar de Uyuni',dato:'Cuando llueve, el Salar de Uyuni parece un espejo enorme.',datoEn:'When it rains, the Uyuni Salt Flat looks like a huge mirror.'},
+ {id:'cl',pais:'Chile',c:'#6366F1',lon:-71,lat:-53,ico:'🐧',corta:'ver pingüinos',en:'see penguins',lugar:'la Patagonia',dato:'En el sur de Chile viven muchos pingüinos.',datoEn:'Lots of penguins live in the south of Chile.'},
+ {id:'ar',pais:'Argentina',c:'#A3E635',lon:-58.4,lat:-34.6,ico:'💃',corta:'bailar tango',en:'dance tango',lugar:'Buenos Aires',dato:'El tango nació en Buenos Aires hace más de cien años.',datoEn:'Tango was born in Buenos Aires more than 100 years ago.'},
+];
+const PX = Object.fromEntries(PAISES.map(p=>[p.id,p]));
+
+const COMIDAS = [
+ {id:'tacos',n:'los tacos',e:'🌮',p:'mx',d:'tortilla de maíz con carne',en:'corn tortilla with meat',pita:'¡A mí me gustaría probarlos con guacamole!',g:'m'},
+ {id:'arepa',n:'la arepa',e:'🫓',p:'ve',d:'pan redondo de maíz, con queso',en:'round corn bread with cheese',pita:'¡A mí me gustaría probarla con queso y aguacate!',g:'f'},
+ {id:'ceviche',n:'el ceviche',e:'🐟',p:'pe',d:'pescado con limón',en:'fish with lime',pita:'Mmm… pescado con limón. ¡A mí me gustaría probarlo!',g:'m'},
+ {id:'empanadas',n:'las empanadas',e:'🥟',p:'ar',d:'masa rellena de carne',en:'pastry filled with meat',pita:'¡A mí me gustaría comer diez!',g:'m'},
+ {id:'completo',n:'el completo',e:'🌭',p:'cl',d:'perro caliente con aguacate y tomate',en:'hot dog with avocado and tomato',pita:'¿Un perro caliente con aguacate? ¡Me gustaría probarlo ya!',g:'m'},
+ {id:'ropavieja',n:'la ropa vieja',e:'🍲',p:'cu',d:'carne con tomate… ¡no es ropa de verdad!',en:'meat with tomato… not real clothes!',pita:'¡Ja, ja! No me gustaría comer mis calcetines… ¡pero esto sí!',g:'f'},
+ {id:'gallopinto',n:'el gallo pinto',e:'🍛',p:'cr',d:'arroz con frijoles… ¡no es un gallo!',en:'rice with beans… not a rooster!',pita:'A mí me gustaría probarlo en el desayuno.',g:'m'},
+ {id:'helado',n:'el helado de paila',e:'🍨',p:'ec',d:'helado de fruta, hecho en una olla grande',en:'fruit ice cream made in a big pot',pita:'¡Helado! Me gustaría probarlo ahora mismo.',g:'m'},
+];
+
+const GG = [
+ {t:'sueno',e:'🐧',f:'ver pingüinos en Chile.',en:'…to see penguins in Chile.'},
+ {t:'real',e:'🍫',f:'el chocolate.',en:'…chocolate.'},
+ {t:'sueno',e:'🐢',f:'nadar con tortugas.',en:'…to swim with turtles.'},
+ {t:'real',e:'🎨',f:'dibujar.',en:'…drawing.'},
+ {t:'sueno',e:'🦙',f:'conocer Machu Picchu.',en:'…to visit Machu Picchu.'},
+ {t:'real',e:'🎵',f:'la música.',en:'…music.'},
+ {t:'sueno',e:'💃',f:'bailar tango en Argentina.',en:'…to dance tango in Argentina.'},
+ {t:'real',e:'🍦',f:'el helado.',en:'…ice cream.'},
+ {t:'sueno',e:'🫓',f:'probar una arepa en Venezuela.',en:'…to try an arepa in Venezuela.'},
+ {t:'real',e:'⚽',f:'jugar con mis amigos.',en:'…playing with my friends.'},
+];
+
+const ORD = [
+ {p:['Me','gustaría','nadar','con tortugas.'],x:'nado',e:'🐢',en:'I would like to swim with turtles.'},
+ {p:['¿Te','gustaría','bailar','tango?'],x:'bailas',e:'💃',en:'Would you like to dance tango?'},
+ {p:['A Pita','le','gustaría','ver','pingüinos.'],x:'ve',e:'🐧',en:'Pita would like to see penguins.'},
+ {p:['Me','gustaría','probar','una arepa.'],x:'pruebo',e:'🫓',en:'I would like to try an arepa.'},
+ {p:['¿Te','gustaría','subir','a una pirámide?'],x:'subes',e:'svg:piramide',en:'Would you like to climb a pyramid?'},
+ {p:['Me','gustaría','conocer','Machu Picchu.'],x:'conozco',e:'🦙',en:'I would like to visit Machu Picchu.'},
+ {p:['A mi profe','le','gustaría','ir','a Cuba.'],x:'va',e:'🚗',en:'My teacher would like to go to Cuba.'},
+];
+const COLS_PIEZA = ['#FF4D6D','#FFD23F','#2DD4BF','#A3E635','#F472B6','#38BDF8'];
+
+const RULETA = [
+ {e:'🌎',q:'Si pudieras, ¿a qué país te gustaría ir?',en:'If you could, which country would you like to go to?',a:'Me gustaría ir a… porque…'},
+ {e:'🍽️',q:'¿Qué comida te gustaría probar?',en:'What food would you like to try?',a:'Me gustaría probar… porque…'},
+ {e:'🦥',q:'¿Qué animal te gustaría ver?',en:'What animal would you like to see?',a:'Me gustaría ver… porque…'},
+ {e:'👨‍👩‍👧',q:'¿Con quién te gustaría viajar?',en:'Who would you like to travel with?',a:'Me gustaría viajar con… porque…'},
+ {e:'🧳',q:'¿Qué te gustaría llevar en la maleta?',en:'What would you like to take in your suitcase?',a:'Me gustaría llevar…'},
+ {e:'🏡',q:'¿Te gustaría vivir en otro país? ¿Por qué?',en:'Would you like to live in another country? Why?',a:'Sí / No, (no) me gustaría vivir en… porque…'},
+ {e:'🗣️',q:'¿Qué idioma te gustaría aprender?',en:'Which language would you like to learn?',a:'Me gustaría aprender… porque…'},
+ {e:'🦸',q:'Si pudieras, ¿qué superpoder te gustaría tener?',en:'If you could, what superpower would you like to have?',a:'Me gustaría… (volar, ser invisible…)'},
+ {e:'🏖️',q:'¿Te gustaría ir a la playa o a la montaña?',en:'Would you like to go to the beach or to the mountains?',a:'Me gustaría ir a… porque…'},
+ {e:'📅',q:'¿Qué te gustaría hacer este fin de semana?',en:'What would you like to do this weekend?',a:'Este fin de semana me gustaría…'},
+ {e:'✈️',q:'¿Te gustaría viajar en avión, en barco o en tren?',en:'Would you like to travel by plane, boat or train?',a:'Me gustaría viajar en… porque…'},
+ {e:'🔄',q:'¡Pregúntale al profe!',en:'Ask your teacher!',a:'¿Te gustaría…?',profe:true},
+];
+const COLS_RUEDA = ['#FF4D6D','#FF8A3D','#FACC15','#A3E635','#22C55E','#2DD4BF','#38BDF8','#6366F1','#A855F7','#F472B6','#FB7185','#FFD23F'];
+
+const EXTRA = [
+ {id:'x1',ico:'🏄',corta:'aprender a surfear',c:'#38BDF8'},
+ {id:'x2',ico:'🌊',corta:'ver el mar',c:'#2DD4BF'},
+ {id:'x3',ico:'🤝',corta:'hacer amigos nuevos',c:'#FACC15'},
+ {id:'x4',ico:'📸',corta:'sacar muchas fotos',c:'#F472B6'},
+];
+
+/* ═══════════════ UTILIDADES ═══════════════ */
+const $ = s => document.querySelector(s);
+const MENOS_MOV = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const barajar = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let nombre = '', estrellas = 0, vozOn = true;
+const hechas = new Set();
+
+function pitaSVG(){
+ return `<svg class="pita" viewBox="0 0 120 100" aria-hidden="true">
+  <path d="M34 60 L4 76 L13 63 L2 55 L30 51 Z" fill="#0EA5A4"/>
+  <path d="M34 60 L12 70 L18 62 Z" fill="#FF3D8B" opacity=".8"/>
+  <ellipse cx="54" cy="57" rx="26" ry="17" transform="rotate(-18 54 57)" fill="#19C3A0"/>
+  <ellipse cx="61" cy="64" rx="16" ry="8.5" transform="rotate(-18 61 64)" fill="#B9F5E4"/>
+  <path d="M52 72 l-3 9 M60 72 l-1 9" stroke="#2B2D42" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="80" cy="38" r="15" fill="#19C3A0"/>
+  <path d="M72 25 Q73 14 81 21" stroke="#0EA5A4" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M69 45 Q80 60 93 43 Q82 51 69 45Z" fill="#FF3D8B"/>
+  <path d="M93 35 L119 30 L93 40 Z" fill="#2B2D42"/>
+  <circle cx="84" cy="34" r="5.2" fill="#fff"/><circle cx="85.6" cy="34.3" r="3.1" fill="#1b1b2f"/><circle cx="86.7" cy="33" r="1.1" fill="#fff"/>
+  <ellipse cx="79" cy="44" rx="3.6" ry="2" fill="#FF8FB8" opacity=".85"/>
+  <g class="ala"><path d="M50 49 Q28 8 63 6 Q68 30 59 51 Z" fill="#7CE8D0" stroke="#0EA5A4" stroke-width="2.2"/>
+   <path d="M54 44 Q46 24 60 14" stroke="#0EA5A4" stroke-width="1.6" fill="none" opacity=".7"/></g>
+ </svg>`;
+}
+function piramideSVG(){
+ return `<svg viewBox="0 0 110 96" aria-label="pirámide"><circle cx="86" cy="22" r="14" fill="#FFD23F"/>
+  <rect x="4" y="76" width="102" height="16" rx="2" fill="#C98E4B"/><rect x="15" y="62" width="80" height="15" rx="2" fill="#D9A15C"/>
+  <rect x="26" y="48" width="58" height="15" rx="2" fill="#E6B470"/><rect x="36" y="35" width="38" height="14" rx="2" fill="#EFC585"/>
+  <rect x="42" y="18" width="26" height="18" rx="2" fill="#D9A15C"/><rect x="51" y="25" width="8" height="11" fill="#6B4423"/>
+  <rect x="49" y="36" width="12" height="56" fill="#F6D8A6" opacity=".85"/>
+  <path d="M49 44h12M49 52h12M49 60h12M49 68h12M49 76h12M49 84h12" stroke="#C98E4B" stroke-width="1.5"/></svg>`;
+}
+function ico(v){ return `<span class="ico">${String(v).startsWith('svg:') ? piramideSVG() : v}</span>`; }
+
+function estrellaPts(cx,cy,r){ let s=''; for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5, rr=i%2?r*.42:r; s+=`${(cx+rr*Math.cos(a)).toFixed(2)},${(cy+rr*Math.sin(a)).toFixed(2)} `;} return s; }
+function bandera(id, w=60){
+ const h = w*2/3; let g='';
+ const R=(x,y,ww,hh,c)=>`<rect x="${x}" y="${y}" width="${ww}" height="${hh}" fill="${c}"/>`;
+ switch(id){
+  case 'mx': g=R(0,0,10,20,'#006847')+R(10,0,10,20,'#fff')+R(20,0,10,20,'#CE1126')+'<circle cx="15" cy="10" r="2.6" fill="#8B5A2B"/><path d="M12.6 11.6 Q15 14 17.4 11.6" stroke="#2E7D32" stroke-width=".9" fill="none"/>'; break;
+  case 'cu': g=R(0,0,30,20,'#fff')+R(0,0,30,4,'#002A8F')+R(0,8,30,4,'#002A8F')+R(0,16,30,4,'#002A8F')+'<path d="M0 0 L17.3 10 L0 20Z" fill="#CF142B"/>'+`<polygon points="${estrellaPts(5.8,10,3)}" fill="#fff"/>`; break;
+  case 'cr': g=R(0,0,30,20,'#002B7F')+R(0,3.33,30,13.34,'#fff')+R(0,6.66,30,6.68,'#CE1126'); break;
+  case 'co': g=R(0,0,30,10,'#FCD116')+R(0,10,30,5,'#003893')+R(0,15,30,5,'#CE1126'); break;
+  case 've': { g=R(0,0,30,6.67,'#FFCC00')+R(0,6.67,30,6.67,'#00247D')+R(0,13.33,30,6.67,'#CF142B');
+     for(let i=0;i<8;i++){const ang=(-70+i*20)*Math.PI/180; g+=`<polygon points="${estrellaPts(15+5.4*Math.sin(ang),12.6-5.4*Math.cos(ang),.85)}" fill="#fff"/>`;}
+     break; }
+  case 'ec': g=R(0,0,30,10,'#FFDD00')+R(0,10,30,5,'#034EA2')+R(0,15,30,5,'#ED1C24')+'<ellipse cx="15" cy="10" rx="2.4" ry="3" fill="#6FA8DC" stroke="#8B5A2B" stroke-width=".7"/>'; break;
+  case 'pe': g=R(0,0,10,20,'#D91023')+R(10,0,10,20,'#fff')+R(20,0,10,20,'#D91023'); break;
+  case 'bo': g=R(0,0,30,6.67,'#D52B1E')+R(0,6.67,30,6.67,'#F9E300')+R(0,13.33,30,6.67,'#007934'); break;
+  case 'cl': g=R(0,0,30,10,'#fff')+R(0,10,30,10,'#D52B1E')+R(0,0,10,10,'#0039A6')+`<polygon points="${estrellaPts(5,5,2.6)}" fill="#fff"/>`; break;
+  case 'ar': g=R(0,0,30,6.67,'#74ACDF')+R(0,6.67,30,6.67,'#fff')+R(0,13.33,30,6.67,'#74ACDF')+'<circle cx="15" cy="10" r="2.1" fill="#F6B40E" stroke="#85340A" stroke-width=".4"/>'; break;
+ }
+ return `<span class="bandera"><svg width="${w}" height="${h}" viewBox="0 0 30 20" aria-label="bandera">${g}</svg></span>`;
+}
+
+/* ── voz ── */
+let vozES = null;
+function cargarVoz(){ const vs = speechSynthesis.getVoices(); const pref=['es-MX','es-US','es-419','es-CO','es-ES'];
+ for(const p of pref){ const v=vs.find(v=>v.lang.replace('_','-')===p); if(v){vozES=v;return;} } vozES = vs.find(v=>v.lang.startsWith('es'))||null; }
+if('speechSynthesis' in window){ cargarVoz(); speechSynthesis.onvoiceschanged = cargarVoz; }
+function hablar(t, forzar=false){
+ if(!('speechSynthesis' in window) || (!vozOn && !forzar)) return;
+ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.replace(/[¿¡…]/g,' ')); u.lang='es-MX'; if(vozES) u.voice=vozES; u.rate=.88; speechSynthesis.speak(u);
+}
+function alternarVoz(){ vozOn=!vozOn; const b=$('#bVoz'); b.classList.toggle('on',vozOn); b.textContent = vozOn?'🔊 Voz':'🔇 Voz'; if(!vozOn) speechSynthesis.cancel(); }
+function alternar(cls,btn){ document.body.classList.toggle(cls); $('#'+btn).classList.toggle('on'); }
+
+/* ── Pita habla ── */
+const tokens = {};
+function decir(n, es, en='', voz=false){
+ const b = $('#b'+n); if(!b) return;
+ b.innerHTML = `<span class="es"></span>${en?`<div class="en">${esc(en)}</div>`:''}`;
+ const s = b.querySelector('.es'); const tk = (tokens[n]||0)+1; tokens[n]=tk;
+ if(MENOS_MOV){ s.textContent=es; } else { let i=0; (function paso(){ if(tokens[n]!==tk) return; ++i; s.innerHTML=esc(es.slice(0,i))+'<span style="opacity:0">'+esc(es.slice(i))+'</span>'; if(i<es.length) setTimeout(paso,16); })(); }
+ if(voz) hablar(es);
+}
+
+/* ── estrellas + confeti ── */
+function ganar(n=1, ev){
+ const cont=$('#contador').getBoundingClientRect();
+ let x = innerWidth/2, y = innerHeight/2;
+ if(ev && ev.clientX){ x=ev.clientX; y=ev.clientY; } else if(ev && ev.target){ const r=ev.target.getBoundingClientRect(); x=r.left+r.width/2; y=r.top+r.height/2; }
+ confeti(x,y);
+ for(let i=0;i<n;i++){
+  setTimeout(()=>{
+   const s=document.createElement('span'); s.className='estrella-vuela'; s.textContent='⭐'; s.style.left=x+'px'; s.style.top=y+'px'; document.body.appendChild(s);
+   if(MENOS_MOV){ s.remove(); sumar(); return; }
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{ s.style.left=(cont.left+cont.width/2)+'px'; s.style.top=(cont.top+cont.height/2)+'px'; s.style.transform='translate(-50%,-50%) scale(.5) rotate(360deg)'; }));
+   setTimeout(()=>{ s.remove(); sumar(); }, 820);
+  }, i*160);
+ }
+}
+function sumar(){ estrellas++; const c=$('#contador'); c.textContent='⭐ '+estrellas; c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }
+
+const cv = $('#confeti'), cx = cv.getContext('2d'); let parts=[], animando=false;
+function tamCanvas(){ cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio; cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+addEventListener('resize', tamCanvas); tamCanvas();
+function confeti(x,y,cant=40){
+ if(MENOS_MOV) return;
+ const cols=['#FF4D6D','#FFD23F','#2DD4BF','#A855F7','#38BDF8','#A3E635','#FF8A3D','#F472B6'];
+ for(let i=0;i<cant;i++){ const a=Math.random()*Math.PI*2, v=4+Math.random()*8;
+  parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],w:6+Math.random()*6,h:8+Math.random()*8,vida:90}); }
+ if(!animando){ animando=true; requestAnimationFrame(bucle); }
+}
+function bucle(){
+ cx.clearRect(0,0,innerWidth,innerHeight);
+ parts.forEach(p=>{ p.vy+=.28; p.vx*=.985; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.vida--;
+  cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.globalAlpha=Math.max(0,Math.min(1,p.vida/30)); cx.fillStyle=p.c; cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.restore(); });
+ parts = parts.filter(p=>p.vida>0 && p.y<innerHeight+40);
+ if(parts.length) requestAnimationFrame(bucle); else { animando=false; cx.clearRect(0,0,innerWidth,innerHeight); }
+}
+function fiesta(){ for(let i=0;i<5;i++) setTimeout(()=>confeti(Math.random()*innerWidth, innerHeight*.3+Math.random()*innerHeight*.3, 60), i*220); }
+function sacudir(el){ el.classList.remove('sacudir'); void el.offsetWidth; el.classList.add('sacudir'); }
+function progreso(id, total, hechos, actual){ $(id).innerHTML = Array.from({length:total},(_,i)=>`<i class="${i<hechos?'si':(i===actual?'ahora':'')}"></i>`).join(''); }
+
+/* ═══════════════ NAVEGACIÓN ═══════════════ */
+const ACTS = [
+ {id:'a1',e:'🗺️',t:'El mapa de Pita',l:'Toca un país y escucha su sueño',m:9,c:'#38BDF8'},
+ {id:'a2',e:'🔑',t:'La llave mágica',l:'¿Me gusta o me gustaría?',m:6,c:'#C084FC'},
+ {id:'a3',e:'🧩',t:'La frase de Pita',l:'Ordena las piezas… ¡cuidado con la trampa!',m:6,c:'#FACC15'},
+ {id:'a4',e:'✈️',t:'Carrera de vuelos',l:'Toca el país antes que el avión',m:7,c:'#FF8A3D'},
+ {id:'a5',e:'🎡',t:'La ruleta de los sueños',l:'Gira, responde y gana hablando',m:11,c:'#FF4D6D'},
+ {id:'a6',e:'🍽️',t:'El menú latino',l:'¿Te gustaría probarlo? ¿Por qué?',m:7,c:'#22C55E'},
+ {id:'a7',e:'🃏',t:'Memoria contra el profe',l:'Encuentra parejas y di la frase',m:8,c:'#6366F1'},
+ {id:'a8',e:'✉️',t:'Mi postal soñada',l:'Escribe y lee tu viaje de sueño',m:6,c:'#2DD4BF'},
+ {id:'cert',e:'🏅',t:'Mi certificado',l:'Tu pasaporte de Latinoamérica',m:0,c:'#FFD23F'},
+ {id:'plan',e:'📋',t:'Plan de clase',l:'Para el profe: minutos y objetivo',m:0,c:'#E0A800',profe:true},
+];
+function pintarMenu(){
+ $('#menuTit').textContent = nombre ? `¿A dónde volamos, ${nombre}?` : '¿A dónde volamos?';
+ $('#rejilla').innerHTML = ACTS.map((a,i)=>`<button class="tarjeta ${a.profe?'profe-card':''} ${hechas.has(a.id)?'completa':''}" style="--c:${a.c};animation-delay:${i*60}ms" onclick="ir('${a.id}')">
+   ${a.m?`<span class="min">${a.m} min</span>`:''}<span class="tem">${a.e}</span><h3>${a.id.startsWith('a')?a.id.slice(1)+'. ':''}${a.t}</h3><p>${a.l}</p><span class="hecho">✅</span></button>`).join('');
+}
+const INITS = {}; const iniciadas = new Set();
+function ir(id){
+ document.querySelectorAll('.pantalla').forEach(p=>p.classList.remove('activa'));
+ const p = document.getElementById(id); p.classList.add('activa'); scrollTo({top:0,behavior:MENOS_MOV?'auto':'smooth'});
+ if(id==='menu') pintarMenu();
+ if(id==='cert') pintarCert();
+ if(INITS[id] && !iniciadas.has(id)){ iniciadas.add(id); INITS[id](); }
+ speechSynthesis && speechSynthesis.cancel();
+}
+function completar(id){ hechas.add(id); }
+function empezar(){
+ nombre = $('#nombre').value.trim(); $('#nomA').textContent = nombre || 'Tú';
+ hablar(nombre?`¡Hola, ${nombre}! ¡Vamos a volar!`:'¡Vamos a volar!');
+ fiesta(); ir('menu');
+}
+$('#nombre').addEventListener('keydown', e=>{ if(e.key==='Enter') empezar(); });
+function botonesFin(sig){ return `<div class="fila-btn"><button class="btn sec" onclick="ir('menu')">🏠 Menú</button>${sig?`<button class="btn" style="--c:var(--caribe)" onclick="ir('${sig}')">Siguiente actividad →</button>`:''}</div>`; }
+
+/* ═══════════════ 1 · MAPA ═══════════════ */
+const proj = (lon,lat)=>[(lon+118)*10,(33-lat)*10];
+const COSTA = [[-117,32.5],[-114.8,32.5],[-111,31.3],[-108,31.3],[-106.5,31.8],[-104.5,29.5],[-101,29.8],[-99.5,27.5],[-97.2,25.9],[-97.8,22.5],[-96.5,19.5],[-94.5,18.2],[-92,18.6],[-90.5,19.8],[-90.3,21],[-87,21.5],[-87.5,18.5],[-88.3,16],[-86,15.9],[-83.4,15],[-83.6,11],[-82,9],[-79.5,9.4],[-77.4,8.7],[-75.5,10.5],[-72,12.3],[-71.5,10.8],[-70,12.2],[-66,10.6],[-62,10.6],[-60,8.5],[-57,6],[-54,5.8],[-51.5,4.2],[-50,1.8],[-48.5,-1],[-44,-2.5],[-40,-2.9],[-35.2,-5.5],[-34.8,-7.5],[-35.5,-9.5],[-38.5,-13],[-39,-17.5],[-40.8,-21.5],[-43,-23],[-46.5,-24],[-48.5,-26.5],[-48.8,-28.5],[-51,-31],[-53,-33.8],[-55,-34.9],[-57.5,-35.5],[-57.5,-38],[-62,-39],[-65,-41],[-65,-42.5],[-67.5,-46],[-65.8,-47.8],[-68.5,-50.5],[-68.4,-52.4],[-68.5,-54.8],[-71,-55],[-72,-53.5],[-74.5,-51],[-75.5,-47],[-74,-43.5],[-73.5,-40],[-73.6,-37],[-71.5,-33],[-71.5,-28],[-70.5,-23],[-70.2,-18.4],[-71.5,-17.5],[-76,-14],[-78,-10],[-79.5,-7],[-81.3,-4.5],[-80.3,-2.5],[-80.5,0],[-79.5,1.5],[-78.8,2],[-77.3,4],[-77.4,7],[-78.5,8],[-80.5,7.3],[-82,8.2],[-84.8,9.8],[-85.8,11],[-87.5,13],[-91,14],[-92.3,14.5],[-94.5,16.1],[-97,15.8],[-100,17],[-104,19],[-105.7,20.5],[-105.3,22.5],[-108.3,25.2],[-111,27.9],[-112.8,30],[-114.7,31.7],[-113,29],[-111.5,26],[-110,24],[-109.5,23],[-112,24.7],[-114,27.5],[-115.8,30.5]];
+const CUBA = [[-84.9,21.9],[-83,23],[-80,23.2],[-77.5,21.8],[-74.2,20.2],[-77.5,19.9],[-78.5,21.2],[-81.5,22.2],[-84,21.8]];
+const ESPANOLA = [[-74.5,18.4],[-72.8,19.9],[-70,19.8],[-68.4,18.6],[-70,18.2],[-71.5,17.6],[-74.4,18.1]];
+function suave(ll){
+ const p = ll.map(([a,b])=>proj(a,b)), n=p.length; let d=`M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;
+ for(let i=0;i<n;i++){ const p0=p[(i-1+n)%n],p1=p[i],p2=p[(i+1)%n],p3=p[(i+2)%n];
+  const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6], c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
+  d+=` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`; }
+ return d+'Z';
+}
+const visitados = new Set(); const respondidos = new Set();
+let pitaPos = [20,540], volando=false;
+INITS.a1 = function(){
+ const svg = $('#mapa');
+ let olas=''; for(let i=0;i<14;i++){ const x=30+(i*137)%780, y=60+(i*211)%820; olas+=`<path class="ola" style="animation-delay:${i*.3}s" d="M${x},${y} q10,-8 20,0 t20,0"/>`; }
+ const gal = [[-91.2,-0.5],[-90.4,-0.9],[-89.6,-0.8]].map(([a,b])=>{const [x,y]=proj(a,b); return `<circle cx="${x}" cy="${y}" r="6" class="tierra" style="stroke-width:2"/>`}).join('');
+ const [prx,pry]=proj(-66.5,18.2);
+ svg.innerHTML = `<defs><linearGradient id="gTierra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FAE7A"/><stop offset=".5" stop-color="#1F8F6A"/><stop offset="1" stop-color="#3C7FA8"/></linearGradient></defs>
+  ${olas}
+  <text x="40" y="880" font-family="Space Mono" font-size="20" fill="rgba(255,255,255,.35)">OCÉANO PACÍFICO</text>
+  <text x="640" y="560" font-family="Space Mono" font-size="20" fill="rgba(255,255,255,.35)" transform="rotate(-70 640 560)">OCÉANO ATLÁNTICO</text>
+  <path class="tierra" d="${suave(COSTA)}"/><path class="tierra" d="${suave(CUBA)}"/><path class="tierra" d="${suave(ESPANOLA)}"/>
+  <ellipse cx="${prx}" cy="${pry}" rx="10" ry="4" class="tierra" style="stroke-width:2"/>${gal}
+  <g id="estelas"></g>
+  ${PAISES.map(p=>{ const [x,y]=proj(p.lon,p.lat); const izq = ['ec','mx','cr'].includes(p.id);
+    return `<g class="punto" id="pt-${p.id}" tabindex="0" role="button" aria-label="${p.pais}" data-id="${p.id}">
+     <circle class="aro" cx="${x}" cy="${y}" r="16" stroke="${p.c}"/>
+     <circle class="centro" cx="${x}" cy="${y}" r="15" fill="${p.c}"/>
+     <text x="${izq?x-24:x+24}" y="${y+8}" text-anchor="${izq?'end':'start'}">${p.pais}${p.id==='ec'?' (Galápagos)':''}</text>
+     <text class="sello" x="${x}" y="${y+9}" text-anchor="middle" style="font-size:24px;stroke-width:0">✓</text></g>`; }).join('')}
+  <svg id="pitaMapa" x="${pitaPos[0]-50}" y="${pitaPos[1]-42}" width="100" height="84" viewBox="0 0 120 100" style="overflow:visible"><g id="pitaGiro">${pitaSVG().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g></svg>`;
+ svg.querySelectorAll('.punto').forEach(g=>{
+  g.addEventListener('click', e=>tocarPais(g.dataset.id, e));
+  g.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tocarPais(g.dataset.id, e); } });
+ });
+ $('#ficha').innerHTML = `<div class="ficha-vacia"><div><div class="gran">👆</div>Toca un punto del mapa<div class="en">Tap a dot on the map</div></div></div>`;
+ decir(1, `¡Hola${nombre?', '+nombre:''}! Toca un país. Te cuento qué me gustaría hacer allí.`, 'Tap a country. I\'ll tell you what I would like to do there.');
+};
+function tocarPais(id, ev){
+ if(volando) return;
+ const p = PX[id]; const destino = proj(p.lon,p.lat);
+ volar(destino, ()=>{
+  if(!visitados.has(id)){ visitados.add(id); $('#pt-'+id).classList.add('visto'); }
+  $('#visitas').textContent = `PAÍSES VISITADOS: ${visitados.size} / 10`;
+  mostrarFicha(p);
+  if(innerWidth<820) $('#ficha').scrollIntoView({behavior:MENOS_MOV?'auto':'smooth',block:'start'});
+  if(visitados.size===10 && respondidos.size>=10) completar('a1');
+ });
+}
+function volar(dest, fin){
+ const [x0,y0]=pitaPos, [x1,y1]=[dest[0]-38,dest[1]-58];
+ const el=$('#pitaMapa'), giro=$('#pitaGiro');
+ const izquierda = x1 < x0; giro.setAttribute('transform', izquierda?'translate(120,0) scale(-1,1)':'');
+ const cxp=(x0+x1)/2, cyp=Math.min(y0,y1)-140;
+ if(!MENOS_MOV){
+  const tr=document.createElementNS('http://www.w3.org/2000/svg','path');
+  tr.setAttribute('class','estela'); tr.setAttribute('d',`M${x0+50},${y0+42} Q${cxp+50},${cyp+42} ${x1+50},${y1+42}`);
+  $('#estelas').appendChild(tr); if($('#estelas').children.length>4) $('#estelas').firstChild.remove();
+ }
+ if(MENOS_MOV){ el.setAttribute('x',x1); el.setAttribute('y',y1); pitaPos=[x1,y1]; fin(); return; }
+ volando=true; const dur=1100, t0=performance.now();
+ (function paso(t){ let k=Math.min(1,(t-t0)/dur); const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  const x=(1-e)*(1-e)*x0+2*(1-e)*e*cxp+e*e*x1, y=(1-e)*(1-e)*y0+2*(1-e)*e*cyp+e*e*y1;
+  el.setAttribute('x',x); el.setAttribute('y',y);
+  if(k<1) requestAnimationFrame(paso); else { pitaPos=[x1,y1]; volando=false; fin(); } })(t0);
+}
+function mostrarFicha(p){
+ const frase = `Me gustaría ${p.corta}.`;
+ $('#ficha').innerHTML = `<div class="carta" style="--c:${p.c}">
+  <div class="pais-cab">${bandera(p.id,78)}<div><h3>${p.pais}</h3><div class="lugar">📍 ${esc(p.lugar)}</div></div></div>
+  <div style="text-align:center" class="emo-grande pop">${ico(p.ico)}</div>
+  <div class="frase-grande"><button class="altavoz" aria-label="Escuchar" onclick="hablar('${esc(frase)}',true)">🔊</button>
+   <div><div class="txt-carta">${frase}</div><div class="en">I would like to ${esc(p.en)}.</div></div></div>
+  <div class="dato">💡 ${esc(p.dato)}<div class="en">${esc(p.datoEn)}</div></div>
+  <div class="txt-carta" style="text-align:center">¿Y a ti? ¿Te gustaría ${p.corta}?</div><div class="en" style="text-align:center">And you? Would you like to ${esc(p.en)}?</div>
+  <div class="fila-btn"><button class="btn ok" onclick="responderPais('${p.id}',true,event)">👍 ¡Sí, me gustaría!</button><button class="btn no" onclick="responderPais('${p.id}',false,event)">👎 No, no me gustaría</button></div>
+ </div>`;
+ decir(1, `¡Estoy en ${p.pais}! Me gustaría ${p.corta}.`, `I'm in ${p.pais}! I would like to ${p.en}.`, true);
+}
+function responderPais(id, si, ev){
+ const p=PX[id];
+ hablar(si?`¡Sí, me gustaría ${p.corta}!`:`No, no me gustaría ${p.corta}.`);
+ decir(1, si?`¡A mí también! ¿Y por qué te gustaría?`:`¿No? ¿Por qué no? ¿Qué te gustaría hacer en ${p.pais}?`, si?'Me too! And why would you like to?':'No? Why not? What would you like to do there?');
+ if(!respondidos.has(id)){ respondidos.add(id); ganar(1,ev); }
+ if(visitados.size===10 && respondidos.size>=10){ completar('a1'); setTimeout(()=>{ fiesta(); decir(1,'¡Diez países! ¿Cuál es tu favorito?','Ten countries! Which one is your favourite?',true); }, 900); }
+ ev.target.closest('.fila-btn').querySelectorAll('button').forEach(b=>b.disabled=true);
+}
+
+/* ═══════════════ 2 · GUSTA / GUSTARÍA ═══════════════ */
+let g2 = {orden:[],i:0,fallos:0};
+INITS.a2 = function(){ g2 = {orden:barajar(GG),i:0}; decir(2,'Mira el marco. ¿Es real o es un sueño?','Look at the frame. Is it real or a dream?'); pintarG2(); };
+function pintarG2(){
+ progreso('#p2', g2.orden.length, g2.i, g2.i);
+ if(g2.i>=g2.orden.length){ completar('a2'); fiesta();
+  $('#z2').innerHTML = `<div class="fin"><div class="emo-grande">🔑</div><h3>¡Ya tienes la llave!</h3><div class="txt-carta">Me gusta = real · Me gustaría = sueño</div>
+   <div class="fila-btn"><button class="btn sec" onclick="INITS.a2()">🔄 Otra vez</button></div>${botonesFin('a3')}</div>`;
+  decir(2,'¡Genial! Ahora tú: dime algo que te gusta y algo que te gustaría.','Great! Now you: tell me something you like and something you would like.',true); return; }
+ const it = g2.orden[g2.i];
+ $('#z2').innerHTML = `<div class="escena ${it.t} pop"><div class="emo-carta">${it.e}</div>
+   <div class="frase"><span class="hueco" id="hueco2">&nbsp;</span> ${it.f}</div><div class="en" style="${it.t==='real'?'color:#555':''}">${it.t==='real'?'I like':'I would like'} ${esc(it.en)}</div></div>
+  <div class="fila-btn"><button class="btn" style="--c:#16A34A" onclick="elegirG2('real',event)">📷 Me gusta</button><button class="btn" style="--c:#9333EA" onclick="elegirG2('sueno',event)">💭 Me gustaría</button></div>`;
+}
+function elegirG2(r, ev){
+ const it = g2.orden[g2.i]; const h=$('#hueco2');
+ if(r===it.t){
+  const pal = it.t==='real'?'Me gusta':'Me gustaría'; h.textContent=pal; h.classList.add('lleno'); h.style.setProperty('--hc', it.t==='real'?'#86EFAC':'#E9D5FF');
+  hablar(`${pal} ${it.f}`); ganar(1,ev);
+  decir(2, it.t==='real'?'¡Sí! Es real: ya lo haces.':'¡Sí! Es un sueño… todavía no.', it.t==='real'?'Yes! It\'s real: you already do it.':'Yes! It\'s a dream… not yet.');
+  document.querySelectorAll('#z2 .fila-btn button').forEach(b=>b.disabled=true);
+  setTimeout(()=>{ g2.i++; pintarG2(); }, 1700);
+ } else { sacudir($('#z2 .escena')); decir(2,'¡Uy! Mira el marco: ¿foto o nube?','Oops! Look at the frame: photo or cloud?'); }
+}
+
+/* ═══════════════ 3 · ORDENA ═══════════════ */
+let g3 = {i:0, pos:0, trampas:0};
+INITS.a3 = function(){ g3={i:0,pos:0,orden:barajar(ORD)}; decir(3,'Toca las piezas en orden. ¡Cuidado! Hay una pieza trampa.','Tap the pieces in order. Careful! There is a trick piece.'); pintarG3(); };
+function pintarG3(){
+ progreso('#p3', g3.orden.length, g3.i, g3.i);
+ if(g3.i>=g3.orden.length){ completar('a3'); fiesta();
+  $('#z3').innerHTML = `<div class="fin"><div class="emo-grande">🧩</div><h3>¡Siete frases perfectas!</h3><div class="txt-carta">Después de <b>gustaría</b>: verbo entero ✨</div>${botonesFin('a4')}</div>`;
+  decir(3,'¡Perfecto! Después de «gustaría», el verbo va entero.','Perfect! After "gustaría", the verb stays whole.',true); return; }
+ const it=g3.orden[g3.i]; g3.pos=0;
+ const piezas = barajar([...it.p.map((t,k)=>({t,k})), {t:it.x,k:-1}]);
+ $('#z3').innerHTML = `<div class="carta" style="--c:#FACC15;text-align:center"><div class="emo-carta pop">${ico(it.e)}</div>
+   <div class="huecos-fila" id="huecos3">${it.p.map(()=>`<div class="ranura"></div>`).join('')}</div>
+   <div class="en" style="margin-bottom:12px">${esc(it.en)}</div>
+   <div class="piezas" id="piezas3">${piezas.map((pz,j)=>`<button class="pieza" data-k="${pz.k}" style="--c:${COLS_PIEZA[j%COLS_PIEZA.length]}" onclick="tocarPieza(this,event)">${esc(pz.t)}</button>`).join('')}</div></div>
+  <div id="sig3"></div>`;
+}
+function tocarPieza(b, ev){
+ const it=g3.orden[g3.i]; const k=+b.dataset.k;
+ if(k===g3.pos){
+  const ran = $('#huecos3').children[g3.pos];
+  const r0=b.getBoundingClientRect(); ran.replaceWith(b); b.classList.add('puesta');
+  if(!MENOS_MOV){ const r1=b.getBoundingClientRect(); b.animate([{transform:`translate(${r0.left-r1.left}px,${r0.top-r1.top}px) scale(1.1)`},{transform:'translate(0,0) scale(1)'}],{duration:420,easing:'cubic-bezier(.2,.9,.3,1.3)'}); }
+  g3.pos++;
+  if(g3.pos===it.p.length){
+   const frase = it.p.join(' '); hablar(frase); ganar(1,ev);
+   const trampa = [...document.querySelectorAll('#piezas3 .pieza')][0]; if(trampa) trampa.animate([{opacity:1},{opacity:0,transform:'scale(0) rotate(90deg)'}],{duration:400,fill:'forwards'});
+   decir(3,'¡Muy bien! Léela en voz alta.','Great! Read it out loud.');
+   $('#sig3').innerHTML = `<div class="fila-btn"><button class="altavoz" onclick="hablar('${esc(frase)}',true)">🔊</button><button class="btn" style="--c:#CA8A04" onclick="g3.i++;pintarG3()">Siguiente →</button></div>`;
+  }
+ } else {
+  sacudir(b);
+  if(k===-1){ const ig = it.p.indexOf('gustaría'); const verbo = it.p[ig+1];
+   b.classList.add('mal'); setTimeout(()=>b.classList.remove('mal'),600);
+   decir(3,`¡Es la trampa! Después de «gustaría», el verbo va entero: ${verbo}.`,`That's the trick! After "gustaría" the verb stays whole: ${verbo}.`); }
+  else decir(3,'Casi… ¿qué pieza va ahora?','Almost… which piece goes next?');
+ }
+}
+
+/* ═══════════════ 4 · CARRERA ═══════════════ */
+let g4 = {};
+INITS.a4 = function(){ g4={}; decir(4,'Yo digo mi sueño. Tú tocas el país. ¡Antes que el avión!','I say my dream. You tap the country. Before the plane arrives!');
+ $('#z4').innerHTML = `<div class="fin"><div class="emo-grande">✈️</div><h3>10 vuelos · cada vez más rápido</h3><div class="fila-btn"><button class="btn" style="--c:#FF8A3D" onclick="empezarCarrera()">¡Despegar! 🛫</button></div></div>`; };
+function empezarCarrera(){ g4={ronda:0,ok:0,racha:0,mejor:0,t:9,orden:barajar(PAISES)}; rondaCarrera(); }
+function rondaCarrera(){
+ clearInterval(g4.timer);
+ if(g4.ronda>=10){ completar('a4'); if(g4.ok>=7) fiesta();
+  $('#z4').innerHTML = `<div class="fin"><div class="emo-grande">${g4.ok>=9?'🏆':g4.ok>=6?'🥈':'🛬'}</div><h3>${g4.ok} de 10 · racha máxima 🔥 ${g4.mejor}</h3>
+   <div class="fila-btn"><button class="btn" style="--c:#FF8A3D" onclick="empezarCarrera()">🔄 ¡Otra vez, más rápido!</button></div>${botonesFin('a5')}</div>`;
+  decir(4, g4.ok>=9?'¡Eres una piloto increíble!':'¡Buen vuelo! ¿Otra vez?', g4.ok>=9?'You are an amazing pilot!':'Nice flight! Again?', true); return; }
+ const p = g4.orden[g4.ronda]; const ops = barajar([p, ...barajar(PAISES.filter(x=>x.id!==p.id)).slice(0,3)]);
+ const frase = `Me gustaría ${p.corta}.`;
+ $('#z4').innerHTML = `<div class="marcador"><span>VUELO ${g4.ronda+1}/10</span><span>✅ ${g4.ok}</span><span>🔥 ${g4.racha}</span><span>⏱ ${g4.t.toFixed(1)} s</span></div>
+  <div class="pista"><div class="llena" id="llena"></div><span class="avion" id="avion">✈️</span><span class="meta">🏁</span></div>
+  <div class="carta" style="--c:#FF8A3D;text-align:center"><div class="emo-carta pop">${ico(p.ico)}</div>
+   <div class="frase-grande" style="justify-content:center"><button class="altavoz" onclick="hablar('${esc(frase)}',true)">🔊</button><div class="txt-carta">${frase}</div></div>
+   <div class="en">I would like to ${esc(p.en)}.</div></div>
+  <div class="opciones">${ops.map(o=>`<button class="op" style="--c:${o.c}" data-id="${o.id}" onclick="responderCarrera(this,event)">${bandera(o.id,54)} ${o.pais}</button>`).join('')}</div>`;
+ hablar(frase);
+ const t0=performance.now(), dur=g4.t*1000; g4.activa=true;
+ g4.timer=setInterval(()=>{ const k=Math.min(1,(performance.now()-t0)/dur);
+  const l=$('#llena'), a=$('#avion'); if(!l){clearInterval(g4.timer);return;}
+  l.style.width=(k*100)+'%'; a.style.left=`calc(${k*100}% - ${k*60}px)`;
+  if(k>=1){ clearInterval(g4.timer); fallarCarrera(null); } }, 40);
+}
+function responderCarrera(b, ev){
+ if(!g4.activa) return; g4.activa=false; clearInterval(g4.timer);
+ const p = g4.orden[g4.ronda];
+ if(b.dataset.id===p.id){ b.classList.add('bien'); g4.ok++; g4.racha++; g4.mejor=Math.max(g4.mejor,g4.racha); g4.t=Math.max(4,g4.t-.6); ganar(1,ev);
+  decir(4,`¡Sí! En ${p.pais}.`,`Yes! In ${p.pais}.`); }
+ else { b.classList.add('malo'); fallarCarrera(b); return; }
+ setTimeout(()=>{ g4.ronda++; rondaCarrera(); }, 1000);
+}
+function fallarCarrera(b){
+ g4.activa=false; const p=g4.orden[g4.ronda]; g4.racha=0;
+ document.querySelectorAll('#z4 .op').forEach(x=>{ if(x.dataset.id===p.id) x.classList.add('bien'); });
+ decir(4,`¡Era ${p.pais}! Me gustaría ${p.corta} en ${p.pais}.`,`It was ${p.pais}!`);
+ setTimeout(()=>{ g4.ronda++; rondaCarrera(); }, 1900);
+}
+
+/* ═══════════════ 5 · RULETA ═══════════════ */
+let rot=0, girando=false; const usadas=new Set();
+INITS.a5 = function(){
+ const n=RULETA.length, R=200; let s='';
+ RULETA.forEach((q,i)=>{ const a0=(i*360/n-90)*Math.PI/180, a1=((i+1)*360/n-90)*Math.PI/180;
+  s+=`<path id="seg${i}" d="M0,0 L${(R*Math.cos(a0)).toFixed(1)},${(R*Math.sin(a0)).toFixed(1)} A${R},${R} 0 0,1 ${(R*Math.cos(a1)).toFixed(1)},${(R*Math.sin(a1)).toFixed(1)} Z" fill="${COLS_RUEDA[i]}" stroke="#fff" stroke-width="4"/>`;
+  const am=((i+.5)*360/n-90)*Math.PI/180; s+=`<text x="${(140*Math.cos(am)).toFixed(1)}" y="${(140*Math.sin(am)).toFixed(1)}" font-size="38" text-anchor="middle" dominant-baseline="central" transform="rotate(${(i+.5)*360/n} ${(140*Math.cos(am)).toFixed(1)} ${(140*Math.sin(am)).toFixed(1)})">${q.e}</text>`; });
+ s+=`<circle r="44" fill="#10142A" stroke="#fff" stroke-width="6"/><text font-size="44" text-anchor="middle" dominant-baseline="central">🌎</text>`;
+ $('#rueda').innerHTML = s;
+ $('#z5').innerHTML = `<div class="ficha-vacia" style="min-height:300px"><div><div class="gran">🎡</div>Gira la ruleta<div class="en">Spin the wheel</div></div></div>`;
+ decir(5,'Gira la ruleta. Contesta con «me gustaría». ¡Con «porque» ganas dos estrellas!','Spin the wheel. Answer with "me gustaría". With "porque" you win two stars!');
+};
+function girar(){
+ if(girando) return;
+ let libres = RULETA.map((_,i)=>i).filter(i=>!usadas.has(i)); if(!libres.length){ usadas.clear(); libres=RULETA.map((_,i)=>i); document.querySelectorAll('#rueda path').forEach(p=>p.style.opacity=1); }
+ const i = libres[Math.floor(Math.random()*libres.length)]; const n=RULETA.length;
+ const objetivo = (360 - (i+.5)*360/n) % 360; const actual = ((rot%360)+360)%360;
+ rot += 360*5 + ((objetivo-actual+360)%360);
+ girando=true; $('#bGirar').disabled=true; $('#puntero').classList.add('tic');
+ $('#rueda').style.transform=`rotate(${rot}deg)`;
+ setTimeout(()=>{ girando=false; $('#bGirar').disabled=false; $('#puntero').classList.remove('tic'); usadas.add(i); $('#seg'+i).style.opacity=.35; mostrarPregunta(i); }, MENOS_MOV?50:4300);
+}
+function mostrarPregunta(i){
+ const q=RULETA[i]; confeti(innerWidth*.3, innerHeight*.45, 25);
+ $('#z5').innerHTML = `<div class="carta pop" style="--c:${COLS_RUEDA[i]}">
+  <div class="emo-carta">${q.e}</div>
+  <div class="frase-grande"><button class="altavoz" onclick="hablar('${esc(q.q)}',true)">🔊</button><div class="pregunta">${q.q}</div></div>
+  <div class="en">${esc(q.en)}</div>
+  <div class="ayuda">💬 ${esc(q.a)}</div>
+  ${q.profe?`<div class="txt-carta" style="margin-top:10px">Tú preguntas: «¿Te gustaría…?»</div><div class="en">You ask: "Would you like…?"</div>`:''}
+  <div class="fila-btn"><button class="btn ok" onclick="puntuar5(1,event)">Lo dijo ✓</button>${q.profe?'':'<button class="btn" style="--c:#CA8A04" onclick="puntuar5(2,event)">¡Con porque! ✓✓</button>'}<button class="btn sec" onclick="otraVez5()">Otra vez</button></div></div>`;
+ hablar(q.q);
+ decir(5, q.profe?'¡Ahora tú preguntas al profe!':'¡Tu turno! Contesta con «me gustaría».', q.profe?'Now you ask the teacher!':'Your turn! Answer with "me gustaría".');
+}
+function puntuar5(n, ev){ ganar(n,ev); if(usadas.size>=6) completar('a5'); document.querySelectorAll('#z5 .fila-btn button').forEach(b=>b.disabled=true);
+ decir(5, n===2?'¡Wow! ¡Con porque! Gira otra vez.':'¡Muy bien! Gira otra vez.', 'Great! Spin again.'); }
+function otraVez5(){ decir(5,'Otra vez: empieza con «Me gustaría…».','Again: start with "Me gustaría…"'); sacudir($('#z5 .carta')); }
+
+/* ═══════════════ 6 · COMIDA ═══════════════ */
+let g6={}; const menuSi=[];
+INITS.a6 = function(){ g6={i:0,orden:barajar(COMIDAS)}; menuSi.length=0; $('#miMenu').innerHTML=''; decir(6,'¡Tengo hambre! ¿Te gustaría probar esto?','I\'m hungry! Would you like to try this?'); pintarG6(); };
+function pintarG6(){
+ if(g6.i>=g6.orden.length){ completar('a6'); fiesta();
+  $('#z6').innerHTML = `<div class="fin"><div class="emo-grande">🍽️</div><h3>¡Tu menú latino está listo!</h3>${botonesFin('a7')}</div>`;
+  decir(6,'¿Qué plato te gustaría probar primero?','Which dish would you like to try first?',true); return; }
+ const f=g6.orden[g6.i], p=PX[f.p];
+ $('#z6').innerHTML = `<div class="carta plato" style="--c:${p.c}">
+  <div class="lugar">${g6.i+1} / ${g6.orden.length}</div>
+  <div class="emo-grande">${f.e}</div>
+  <h3>${f.n.replace(/^(el|la|los|las) /,'')}</h3>
+  <div style="display:flex;gap:10px;align-items:center;justify-content:center;font-weight:800;font-size:20px">${bandera(p.id,48)} ${p.pais}</div>
+  <div class="dato" style="margin-top:12px">${esc(f.d)}<div class="en">${esc(f.en)}</div></div>
+  <div class="txt-carta">¿Te gustaría probar ${f.n}?</div>
+  <div id="r6" class="fila-btn"><button class="btn ok" onclick="opinar6(true,event)">😋 ¡Sí, me gustaría!</button><button class="btn no" onclick="opinar6(false,event)">🙅 No, no me gustaría</button></div></div>`;
+ hablar(`¿Te gustaría probar ${f.n}?`);
+}
+function opinar6(si, ev){
+ const f=g6.orden[g6.i], p=PX[f.p];
+ const lo = f.n.startsWith('las')?'las':f.n.startsWith('los')?'los':f.g==='f'?'la':'lo';
+ hablar(si?`¡Sí, me gustaría probar${lo}!`:`No, no me gustaría probar${lo}.`);
+ if(si){ menuSi.push(f); $('#miMenu').insertAdjacentHTML('beforeend',`<span class="chip pop" style="--c:${p.c}">${f.e} ${f.n}</span>`); }
+ $('#r6').outerHTML = `<div class="ayuda" style="display:block;text-align:center;font-size:19px">💬 ${si?'Sí, me gustaría probar'+lo:'No, no me gustaría probar'+lo} porque…</div>
+  <div class="fila-btn"><button class="btn ok" onclick="dijo6(event)">Lo dijo ✓</button><button class="btn" style="--c:#6366F1" onclick="profe6()">👩‍🏫 ¿Y el profe?</button><button class="btn sec" onclick="g6.i++;pintarG6()">Siguiente →</button></div>`;
+ decir(6, f.pita, '');
+}
+function dijo6(ev){ ganar(1,ev); ev.target.disabled=true; }
+function profe6(){ const f=g6.orden[g6.i]; decir(6,`Pregúntale al profe: «¿Te gustaría probar ${f.n}?»`,`Ask your teacher: "Would you like to try ${f.n}?"`); }
+
+/* ═══════════════ 7 · MEMORIA ═══════════════ */
+let g7={};
+INITS.a7 = function(){ iniciarMemoria(); };
+function iniciarMemoria(){
+ const elegidos = barajar(PAISES).slice(0,8);
+ const cartas = barajar(elegidos.flatMap(p=>[{id:p.id,tipo:'pais'},{id:p.id,tipo:'sueno'}]));
+ g7 = {cartas, abiertas:[], bloqueo:false, turno:'A', pts:{A:0,P:0}, hechas:0};
+ $('#tablero').innerHTML = cartas.map((c,i)=>{ const p=PX[c.id];
+  return `<button class="mcarta" style="--c:${p.c}" data-i="${i}" onclick="voltear(this)" aria-label="carta"><div class="cara dorso">🐦</div>
+   <div class="cara frente">${c.tipo==='pais'?`<div>${bandera(p.id,64)}<div style="margin-top:6px">${p.pais}</div></div>`:`<div>${ico(p.ico)}<div>${p.corta}</div></div>`}</div></button>`; }).join('');
+ pintarTurno(); decir(7,'Tú contra el profe. ¡Si encuentras una pareja, di la frase!','You against the teacher. If you find a pair, say the sentence!');
+}
+function pintarTurno(){ $('#jA').classList.toggle('turno',g7.turno==='A'); $('#jP').classList.toggle('turno',g7.turno==='P'); $('#ptA').textContent=g7.pts.A; $('#ptP').textContent=g7.pts.P; }
+function voltear(b){
+ if(g7.bloqueo || b.classList.contains('vuelta')) return;
+ b.classList.add('vuelta'); g7.abiertas.push(b);
+ if(g7.abiertas.length<2) return;
+ g7.bloqueo=true; const [x,y]=g7.abiertas; const cx_=g7.cartas[x.dataset.i], cy_=g7.cartas[y.dataset.i];
+ if(cx_.id===cy_.id){
+  const p=PX[cx_.id]; setTimeout(()=>{ x.classList.add('hecha'); y.classList.add('hecha'); confeti(innerWidth/2,innerHeight/2,30); abrirModal7(p); }, 600);
+ } else {
+  setTimeout(()=>{ x.classList.remove('vuelta'); y.classList.remove('vuelta'); g7.abiertas=[]; g7.bloqueo=false; g7.turno = g7.turno==='A'?'P':'A'; pintarTurno();
+   decir(7, g7.turno==='A'?`¡Tu turno${nombre?', '+nombre:''}!`:'¡Turno del profe!', g7.turno==='A'?'Your turn!':'Teacher\'s turn!'); }, 1200);
+ }
+}
+function abrirModal7(p){
+ const quien = g7.turno==='A'?(nombre||'Tú'):'Profe'; const frase=`En ${p.pais} me gustaría ${p.corta}.`;
+ $('#modalIn').style.setProperty('--c',p.c);
+ $('#modalIn').innerHTML = `<div class="lbl">¡Pareja! · ${esc(quien)}</div><div class="emo-carta pop">${ico(p.ico)}</div>
+  <div class="orden" style="font-size:clamp(26px,4vw,38px)">¡Dilo!</div>
+  <div class="txt-carta" style="margin:10px 0">«En ${p.pais} me gustaría ${p.corta}.»</div><div class="en">In ${p.pais} I would like to ${esc(p.en)}.</div>
+  <div class="fila-btn"><button class="btn ok" onclick="cerrarModal7(true,event)">Lo dijo ✓</button><button class="btn no" onclick="cerrarModal7(false,event)">No cuenta</button></div>
+  <button class="altavoz" onclick="hablar('${esc(frase)}',true)">🔊</button>`;
+ $('#modal').classList.add('ver');
+}
+function cerrarModal7(ok, ev){
+ $('#modal').classList.remove('ver');
+ if(ok){ g7.pts[g7.turno]++; if(g7.turno==='A') ganar(1,ev); decir(7, g7.turno==='A'?'¡Punto para ti! Juegas otra vez.':'Punto para el profe. Juega otra vez.', 'Point! Play again.'); }
+ else { g7.turno = g7.turno==='A'?'P':'A'; decir(7,'¡No cuenta! Cambio de turno.','It doesn\'t count! Switch turns.'); }
+ g7.hechas++; g7.abiertas=[]; g7.bloqueo=false; pintarTurno();
+ if(g7.hechas===8){ completar('a7'); fiesta(); const gana = g7.pts.A>g7.pts.P?(nombre||'¡Tú')+' gana!':g7.pts.A<g7.pts.P?'¡Gana el profe!':'¡Empate!';
+  setTimeout(()=>{ $('#modalIn').innerHTML=`<div class="emo-grande">${g7.pts.A>=g7.pts.P?'🏆':'👩‍🏫'}</div><div class="orden">${esc(gana)}</div><div class="txt-carta">${g7.pts.A} – ${g7.pts.P}</div>
+   <div class="fila-btn"><button class="btn sec" onclick="$('#modal').classList.remove('ver');iniciarMemoria()">🔄 Otra partida</button><button class="btn" style="--c:var(--caribe)" onclick="$('#modal').classList.remove('ver');ir('a8')">Siguiente →</button></div>`;
+   $('#modal').classList.add('ver'); }, 700); }
+}
+
+/* ═══════════════ 8 · POSTAL ═══════════════ */
+let g8={pais:null,cosas:[],comida:null,leida:false};
+INITS.a8 = function(){
+ g8={pais:null,cosas:[],comida:null,leida:false}; $('#postal').classList.remove('girada');
+ const cosas=[...PAISES.map(p=>({id:p.id,ico:p.ico,corta:p.corta,c:p.c})),...EXTRA];
+ $('#pasos').innerHTML = `
+  <div class="paso"><h4>1 · ¿A qué país?</h4><div class="elige" id="e8p">${PAISES.map(p=>`<button style="--c:${p.c}" data-id="${p.id}" onclick="elegir8('pais','${p.id}',this)">${bandera(p.id,30)} ${p.pais}</button>`).join('')}</div></div>
+  <div class="paso"><h4>2 · Dos cosas que te gustaría hacer</h4><div class="elige" id="e8c">${cosas.map(c=>`<button style="--c:${c.c}" data-id="${c.id}" onclick="elegir8('cosa','${c.id}',this)">${c.ico.startsWith('svg:')?'🔺':c.ico} ${c.corta}</button>`).join('')}</div></div>
+  <div class="paso"><h4>3 · Una comida</h4><div class="elige" id="e8f">${COMIDAS.map(f=>`<button style="--c:${PX[f.p].c}" data-id="${f.id}" onclick="elegir8('comida','${f.id}',this)">${f.e} ${f.n}</button>`).join('')}</div></div>`;
+ pintarPostal(); decir(8,'Si pudieras, ¿a qué país te gustaría ir? ¡Escríbeme una postal!','If you could, which country would you like to go to? Write me a postcard!');
+};
+function elegir8(tipo,id,b){
+ if(tipo==='pais'){ g8.pais=id; document.querySelectorAll('#e8p button').forEach(x=>x.classList.toggle('sel',x===b)); hablar(`Me gustaría ir a ${PX[id].pais}.`); }
+ if(tipo==='cosa'){ const k=g8.cosas.indexOf(id); if(k>=0){ g8.cosas.splice(k,1); b.classList.remove('sel'); } else { if(g8.cosas.length>=2){ const q=g8.cosas.shift(); document.querySelector(`#e8c button[data-id="${q}"]`).classList.remove('sel'); } g8.cosas.push(id); b.classList.add('sel'); } }
+ if(tipo==='comida'){ g8.comida=id; document.querySelectorAll('#e8f button').forEach(x=>x.classList.toggle('sel',x===b)); }
+ pintarPostal();
+}
+function cosaTxt(id){ return (PX[id]||EXTRA.find(e=>e.id===id)).corta; }
+function textoPostal(){
+ const l=[`¡Hola, profe!`];
+ if(g8.pais) l.push(`Si pudiera, me gustaría ir a ${PX[g8.pais].pais}.`);
+ if(g8.cosas.length) l.push(`Me gustaría ${g8.cosas.map(cosaTxt).join(' y ')}.`);
+ if(g8.comida) l.push(`¡Y me gustaría probar ${COMIDAS.find(f=>f.id===g8.comida).n}!`);
+ l.push(`Un abrazo,`, nombre||'…'); return l;
+}
+function pintarPostal(){
+ const t=$('#ptexto'); const l=textoPostal(); const antes=t.children.length;
+ t.innerHTML = l.map((x,i)=>`<div style="${i<antes-2&&i<l.length-2?'animation:none':''}">${esc(x)}</div>`).join('');
+ $('#psello').innerHTML = g8.pais?bandera(g8.pais,74):'✉️';
+ const listo = g8.pais && g8.cosas.length===2 && g8.comida;
+ $('#pbotones').innerHTML = listo ? `<button class="altavoz" onclick="hablar(textoPostal().join(' '),true)">🔊</button><button class="btn ok" onclick="leida8(event)" ${g8.leida?'disabled':''}>Lo dijo ✓ ¡La leyó!</button>` : `<div class="lbl">Elige país, dos cosas y una comida</div>`;
+ if(listo && !g8.leida) decir(8,'¡Qué postal tan bonita! Léela en voz alta.','What a beautiful postcard! Read it out loud.');
+}
+function leida8(ev){
+ g8.leida=true; const p=PX[g8.pais]; ganar(3,ev); completar('a8');
+ $('#pdetras').style.setProperty('--c',p.c);
+ $('#pdetras').innerHTML = `<div><div class="emo-grande">${ico(p.ico)}</div><h3>¡Saludos desde ${p.pais}!</h3><div style="margin-top:10px">${bandera(p.id,90)}</div></div>
+  <div class="matasellos">CORREO<br>PITA ✈<br>${new Date().toLocaleDateString('es')}</div>`;
+ $('#postal').classList.add('girada'); setTimeout(fiesta, 900);
+ decir(8,'¡Me encanta! ¿Y con quién te gustaría ir?','I love it! And who would you like to go with?',true);
+ $('#pbotones').innerHTML = `<button class="btn sec" onclick="$('#postal').classList.toggle('girada')">🔄 Dar la vuelta</button><button class="btn" style="--c:#FFD23F;color:#111" onclick="ir('cert')">🏅 Mi certificado</button>`;
+}
+
+/* ═══════════════ CERTIFICADO ═══════════════ */
+function pintarCert(){
+ $('#cNombre').textContent = nombre || '¡Viajera!';
+ $('#cEstrellas').textContent = `⭐ ${estrellas} estrellas`;
+ $('#cVocab').innerHTML = PAISES.map(p=>`<span class="chip" style="--c:${p.c}">${ico(p.ico)} ${p.corta}</span>`).join('');
+ $('#cGram').innerHTML = [['💭','me gustaría','#A855F7'],['❓','¿te gustaría…?','#FF4D6D'],['🐦','le gustaría','#2DD4BF'],['🌎','si pudiera…','#FF8A3D']].map(([e,t,c])=>`<span class="chip" style="--c:${c}">${e} ${t}</span>`).join('');
+ $('#cRepaso').innerHTML = `<span class="chip" style="--c:#22C55E">📷 me gusta</span>` + COMIDAS.map(f=>`<span class="chip" style="--c:${PX[f.p].c}">${f.e} ${f.n}</span>`).join('');
+ $('#cFecha').textContent = new Date().toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'});
+ fiesta();
+}
+
+/* ═══════════════ ARRANQUE ═══════════════ */
+document.querySelectorAll('.pita-slot').forEach(s=>s.innerHTML=pitaSVG());
+(function cielo(){ const c=$('#cielo'); let h='';
+ for(let i=0;i<40;i++) h+=`<span class="brillo" style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s"></span>`;
+ ['☁️','☁️','☁️'].forEach((n,i)=>h+=`<span class="nube" style="top:${10+i*30}%;animation-delay:${-i*20}s;animation-duration:${50+i*15}s">${n}</span>`);
+ c.innerHTML=h; })();
+</script>
+</body>
+</html>

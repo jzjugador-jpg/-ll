@@ -1,0 +1,20 @@
+{
+ "head": "head3.html",
+ "js": "plim3.js",
+ "ph": {
+  "ASTRO1": "🎬",
+  "ASTRO2": "⭐",
+  "ASTRO3": "🎥",
+  "MARCA": "Te lo describo · 3",
+  "INICIO_ESCENA": "",
+  "TITULO": "¡Es alto, tiene el pelo rizado!",
+  "SUBT": "El cásting de Plim · personas de verdad",
+  "HOLA": "¡Hola! Voy a hacer una película. Necesito actores… ¡y tú me ayudas a describirlos!",
+  "HOLA_EN": "Hi! I'm making a film. I need actors… and you'll help me describe them!",
+  "NOTA_INICIO": "<b>Inicio (3 min):</b> pide la foto del deber de la clase 2 (una persona de su familia y cuatro frases). Que la enseñe y la lea. No corrijas aún «es / tiene»: <b>apunta sus errores</b>, porque son justo el tema de hoy.<span class=\"guion\">\"¿Quién es? ¿Cómo es? Hoy vamos a aprender a describir personas de verdad.\"</span>Clase de <b>75 min</b>, 12 juegos. Si tienes 60, salta la 5 y la 6.",
+  "LEYENDA": "<span class=\"es-chip\">ES</span> la persona entera &nbsp;·&nbsp; <span class=\"tiene-chip\">TIENE</span> una parte o una cosa",
+  "NOTA_MENU": "<b>Orden recomendado:</b> 1 → 12. El hilo: Plim hace un cásting (1-6), luego personas reales (7-8, 11), repaso de las clases 1 y 2 (9) y producción libre (10, 12).<b>Salida de la clase:</b> la 7 (dos personas de su vida, tres frases cada una).",
+  "NOTA_CERT": "El certificado enseña a las personas de la actividad 7 y el cartel de la 12. Lee con él el deber."
+ },
+ "out": "../../clases/clase-describir-plim-es-alto-tiene-el-pelo-rizado.html"
+}

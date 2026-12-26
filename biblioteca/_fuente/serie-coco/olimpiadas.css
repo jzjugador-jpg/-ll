@@ -1,0 +1,71 @@
+/* ══════════ CLASE 3 · ¡Empate en la selva! ══════════ */
+.chiqui{--piel:#8D99AE;--cabeza:#A3AEC2;--mochila:#38BDF8}
+.simbolos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+@media (max-width:760px){.simbolos{grid-template-columns:1fr}}
+.simbolo{background:var(--carta);border:7px solid var(--c);border-radius:26px;padding:14px;text-align:center}
+.simbolo .s{font-family:'Space Mono';font-weight:700;font-size:clamp(54px,9vw,84px);line-height:1;color:var(--c)}
+.simbolo .f{font-size:clamp(20px,2.8vw,26px);font-weight:900;margin-top:6px}
+.menos{font-weight:900;color:#fff;background:#8B5CF6;padding:0 .3em;border-radius:.35em;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.tan{font-weight:900;color:#0B1F1A;background:#2DD4BF;padding:0 .3em;border-radius:.35em;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.prueba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;margin-top:12px}
+@media (max-width:760px){.prueba{grid-template-columns:1fr}}
+.pruebas-btn{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.pruebas-btn button{font-family:'Fredoka';font-size:clamp(19px,2.6vw,24px);padding:10px 20px;border-radius:999px;background:var(--carta2);border:4px solid rgba(255,255,255,.3)}
+.pruebas-btn button.visto{background:#2DD4BF;color:#0B1F1A}
+/* balanza grande */
+.balanza-g{position:relative;background:linear-gradient(180deg,#0B2B3A,#123F2F);border:7px solid #2DD4BF;border-radius:28px;min-height:300px;overflow:hidden}
+.balanza-g svg{display:block;width:100%;max-width:560px;margin:0 auto;overflow:visible}
+.balanza-g .brazo{transform-box:view-box;transform-origin:280px 140px;transition:transform 1.4s cubic-bezier(.3,1.5,.5,1)}
+.balanza-g .platillo{transition:transform 1.4s cubic-bezier(.3,1.5,.5,1)}
+.datos{display:flex;justify-content:space-around;font-family:'Space Mono';font-weight:700;font-size:clamp(16px,2.2vw,20px);padding:6px 0 12px}
+.botones-sim{display:flex;gap:14px;justify-content:center;margin-top:14px}
+.bsim{font-family:'Space Mono';font-weight:700;font-size:clamp(40px,7vw,60px);width:clamp(84px,14vw,120px);aspect-ratio:1;border-radius:24px;border:6px solid #fff;color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.35)}
+.bsim:hover{transform:translateY(-3px)}
+.bsim.mal{animation:temblar .45s}
+/* barras de estadísticas */
+.fichas-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.fichas-stats{grid-template-columns:1fr}}
+.ficha-st{background:var(--carta);border:7px solid var(--c);border-radius:26px;padding:14px 16px}
+.ficha-st .cab{display:flex;align-items:center;gap:12px;font-family:'Fredoka';font-size:clamp(22px,3vw,30px)}
+.ficha-st .cab .em{font-size:clamp(50px,8vw,72px)}
+.stat{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;margin-top:8px;font-weight:800}
+.stat .tira{height:22px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.stat .tira i{display:block;height:100%;background:var(--c);border-radius:999px;transition:width 1s cubic-bezier(.3,1.3,.5,1)}
+.stat-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.stat-btns button{font-family:'Fredoka';font-size:clamp(19px,2.6vw,24px);padding:10px 20px;border-radius:999px;background:var(--carta2);border:4px solid rgba(255,255,255,.3)}
+.stat-btns button.bien{background:#2DD4BF;color:#0B1F1A}
+.stat-btns button.mal{animation:temblar .45s}
+/* alturas de ciudades */
+.alturas{position:relative;display:flex;align-items:flex-end;justify-content:space-around;gap:6px;height:340px;padding:10px 8px 0;border-radius:26px;background:linear-gradient(180deg,#BAE6FD 0%,#E0F2FE 60%,#86EFAC 100%);border:7px solid #38BDF8;overflow:hidden}
+.ciudad{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:1;min-width:0;height:100%}
+.ciudad .monte{width:100%;max-width:90px;height:0;background:linear-gradient(180deg,#fff 0 10%,#78716C 10%,#57534E);clip-path:polygon(50% 0,100% 100%,0 100%);transition:height 1.6s cubic-bezier(.3,1.2,.5,1)}
+.ciudad .alt{font-family:'Space Mono';font-weight:700;font-size:13px;color:#0B1F1A;background:rgba(255,255,255,.85);border-radius:8px;padding:1px 5px;margin-bottom:4px}
+.ciudad .nom{font-family:'Fredoka';font-size:clamp(13px,1.6vw,17px);color:#0B1F1A;text-align:center;line-height:1.05;padding:4px 0 6px;background:#86EFAC;width:100%}
+.ciudad.sel .alt{background:#FACC15}
+/* tú y yo */
+.yo-tu{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:8px 14px;align-items:center;background:var(--carta);border:7px solid #F472B6;border-radius:26px;padding:14px 18px}
+.yo-tu .h{font-family:'Fredoka';font-size:22px;text-align:center}
+.yo-tu .lbl2{font-weight:900;font-size:clamp(17px,2.2vw,21px)}
+.estrellas5{display:flex;gap:2px;justify-content:center}
+.estrellas5 button{font-size:clamp(22px,3.2vw,30px);background:none;filter:grayscale(1);opacity:.35;padding:0 1px}
+.estrellas5 button.on{filter:none;opacity:1}
+/* medallero */
+.medallero{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.medalla-c{background:var(--carta);border:6px solid #FACC15;border-radius:22px;padding:12px 14px}
+.medalla-c select,.medalla-c input{font-family:'Fredoka';font-size:18px;padding:6px 8px;border-radius:10px;border:3px solid rgba(255,255,255,.3);background:var(--carta2);color:var(--tinta);width:100%;margin-top:6px}
+.medalla-c.ok{border-color:#22C55E;animation:saltito .6s}
+.duo-in{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.duo-in input{font-family:'Fredoka';font-size:22px;padding:10px 14px;border-radius:16px;border:4px solid #2DD4BF;background:var(--carta);color:var(--tinta)}
+.certificado .medallas-c{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:720px;margin:10px auto;text-align:left}
+.certificado .medallas-c div{background:#ECFEFF;border:3px solid #14B8A6;border-radius:12px;padding:6px 10px;font-weight:800}
+.certificado .menos,.certificado .tan{box-shadow:none}
+.duo-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.duo-in input{min-width:0;width:100%}
+@media (max-width:600px){
+  .coco-fila{flex-wrap:wrap}
+  .coco-fila .burbuja{min-width:0;flex-basis:100%}
+  .coco-fila .burbuja::before{display:none}
+  .yo-tu{padding:10px;gap:6px}
+  .estrellas5 button{font-size:16px}
+  .yo-tu .lbl2{font-size:15px}
+}

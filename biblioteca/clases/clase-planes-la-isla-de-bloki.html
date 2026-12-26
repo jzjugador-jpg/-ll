@@ -1,0 +1,753 @@
+<!--META
+titulo: La Isla de Bloki · ¿Qué vas a hacer?
+tema: hacer planes con voy a / vas a + verbo (repaso: me gusta, tengo, juego)
+objetivo: Cuenta sus planes con «voy a + verbo», pregunta «¿Vas a…?» al profe y mantiene una conversación de preguntas y respuestas sobre su fin de semana.
+nivel: A1
+edad: 8
+duracion: 50
+personaje: Bloki
+serie: ninguna
+mecanicas: ruleta de preguntas, toca y escucha, mochila misteriosa hablando, frase de bloques, memoria, adivina el plan contra el profe, cuento con decisiones, planear el fin de semana hablando
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Isla de Bloki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#2A2342;
+  --rojo:#FF4D6D; --naranja:#FF8A00; --amarillo:#FFC300; --verde:#2DC653;
+  --turquesa:#06D6A0; --celeste:#00B4D8; --azul:#3A86FF; --morado:#8338EC;
+  --rosa:#F72585; --lila:#9D4EDD; --mar:#118AB2; --fuego:#FB5607;
+  --papel:#FFFBF2;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:'Nunito',system-ui,sans-serif; color:var(--tinta); min-height:100vh;
+  background:
+    radial-gradient(circle at 8% 12%, #FFE3A3 0, transparent 32%),
+    radial-gradient(circle at 92% 8%, #C9F2FF 0, transparent 34%),
+    radial-gradient(circle at 85% 88%, #D6F5D6 0, transparent 36%),
+    radial-gradient(circle at 12% 90%, #FFD6E5 0, transparent 34%),
+    radial-gradient(circle at 50% 50%, #EFE4FF 0, transparent 50%),
+    #FFF8EC;
+}
+h1,h2,h3,.baloo{font-family:'Baloo 2',cursive;margin:0;line-height:1.05}
+button{font-family:'Baloo 2',cursive;cursor:pointer;border:none}
+:focus-visible{outline:5px solid var(--azul);outline-offset:4px;border-radius:14px}
+
+/* ---------- barra superior ---------- */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 16px;background:rgba(255,251,242,.92);backdrop-filter:blur(6px);border-bottom:5px solid var(--tinta)}
+.top .marca{display:flex;align-items:center;gap:10px;font-family:'Baloo 2';font-weight:800;font-size:clamp(20px,3vw,28px);margin-right:auto}
+.pill{font-size:clamp(16px,2.2vw,20px);padding:8px 16px;border-radius:999px;border:4px solid var(--tinta);background:#fff;color:var(--tinta);font-weight:800}
+.pill.on{background:var(--amarillo)}
+.pill.profe.on{background:#FFE45C}
+.estrellas{font-family:'Baloo 2';font-weight:800;font-size:clamp(20px,3vw,28px);background:var(--tinta);color:#FFD43B;padding:4px 16px;border-radius:999px}
+.estrellas.pop{animation:pop .5s}
+@keyframes pop{50%{transform:scale(1.35)}}
+
+main{max-width:1150px;margin:0 auto;padding:18px 16px 60px}
+
+/* ---------- Bloki ---------- */
+.bloki{--s:90px;position:relative;width:var(--s);height:var(--s);flex:none;
+  background:linear-gradient(180deg,#FF9F1C 0 22%,#FF7B00 22% 100%);
+  border:calc(var(--s)*.07) solid var(--tinta);border-radius:calc(var(--s)*.14);
+  box-shadow:inset calc(var(--s)*-.1) calc(var(--s)*-.1) 0 rgba(0,0,0,.15);animation:bote 2.4s ease-in-out infinite}
+.bloki::before{content:"";position:absolute;left:50%;top:calc(var(--s)*-.33);width:calc(var(--s)*.07);height:calc(var(--s)*.26);background:var(--tinta);transform:translateX(-50%)}
+.bloki::after{content:"";position:absolute;left:50%;top:calc(var(--s)*-.45);width:calc(var(--s)*.18);height:calc(var(--s)*.18);background:#3AF2FF;border:calc(var(--s)*.04) solid var(--tinta);transform:translateX(-50%);border-radius:3px}
+.bloki .ojo{position:absolute;top:34%;width:18%;height:22%;background:var(--tinta);animation:parpadeo 4s infinite}
+.bloki .ojo.i{left:20%}.bloki .ojo.d{right:20%}
+.bloki .ojo::after{content:"";position:absolute;top:12%;right:12%;width:35%;height:35%;background:#fff}
+.bloki .boca{position:absolute;left:32%;bottom:18%;width:36%;height:10%;background:var(--tinta);border-radius:0 0 6px 6px}
+@keyframes bote{50%{transform:translateY(-6px)}}
+@keyframes parpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+
+.escena{display:flex;align-items:flex-end;gap:18px;margin:10px 0 18px}
+.bocadillo{position:relative;background:#fff;border:5px solid var(--tinta);border-radius:26px;padding:14px 22px;
+  font-family:'Baloo 2';font-weight:700;font-size:clamp(20px,3.2vw,30px);box-shadow:6px 6px 0 var(--tinta);flex:1}
+.bocadillo::before{content:"";position:absolute;left:-22px;bottom:18px;border:12px solid transparent;border-right:14px solid var(--tinta)}
+.bocadillo .en{font-family:'Nunito';font-size:.6em}
+
+/* ---------- textos ---------- */
+.orden{font-family:'Baloo 2';font-weight:800;font-size:clamp(28px,6vw,48px);text-align:center;margin:6px 0 4px}
+.en{display:none;color:#6B5E8C;font-style:italic;font-weight:700;font-size:clamp(15px,2vw,19px)}
+body.apoyo .en{display:block}
+.centro{text-align:center}
+
+/* ---------- botones ---------- */
+.btn{font-size:clamp(20px,3.2vw,28px);padding:16px 40px;border-radius:22px;border:6px solid var(--tinta);
+  background:var(--amarillo);color:var(--tinta);font-weight:800;box-shadow:0 7px 0 var(--tinta);transition:transform .1s}
+.btn:active{transform:translateY(5px);box-shadow:0 2px 0 var(--tinta)}
+.btn.verde{background:var(--verde);color:#fff}
+.btn.rojo{background:var(--rojo);color:#fff}
+.btn.azul{background:var(--azul);color:#fff}
+.btn.blanco{background:#fff}
+.fila{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.audio{font-size:clamp(22px,3vw,30px);width:64px;height:64px;border-radius:50%;border:5px solid var(--tinta);background:#fff;box-shadow:0 5px 0 var(--tinta)}
+
+/* ---------- inicio ---------- */
+.inicio{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding-top:30px}
+.inicio .bloki{--s:150px;margin-top:60px}
+.inicio h1{font-size:clamp(44px,9vw,86px);color:var(--tinta);text-shadow:4px 4px 0 var(--amarillo),8px 8px 0 var(--rojo)}
+.inicio input{font-family:'Baloo 2';font-weight:800;font-size:clamp(26px,5vw,40px);text-align:center;padding:12px 20px;border:6px solid var(--tinta);border-radius:22px;width:min(420px,90vw)}
+
+/* ---------- menú ---------- */
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.tarjeta{position:relative;text-align:left;border:7px solid var(--tinta);border-radius:28px;padding:18px 20px 16px;color:var(--tinta);
+  background:var(--c);box-shadow:0 8px 0 var(--tinta);transition:transform .15s;min-height:190px}
+.tarjeta:hover{transform:translateY(-4px) rotate(-1deg)}
+.tarjeta .emo{font-size:clamp(52px,8vw,72px);line-height:1}
+.tarjeta h3{font-size:clamp(24px,3vw,30px);margin:6px 0 2px}
+.tarjeta p{margin:0;font-weight:800;font-size:clamp(16px,2vw,19px)}
+.tarjeta .min{position:absolute;top:14px;right:16px;background:#fff;border:4px solid var(--tinta);border-radius:999px;padding:2px 12px;font-weight:900;font-size:16px}
+.tarjeta .num{position:absolute;bottom:12px;right:18px;font-family:'Baloo 2';font-weight:800;font-size:40px;opacity:.35}
+.tarjeta.hecha::after{content:"⭐";position:absolute;top:-16px;left:-12px;font-size:40px}
+.tarjeta.profeT{background:repeating-linear-gradient(45deg,#FFF3A0 0 18px,#FFE45C 18px 36px)}
+
+/* ---------- nota profe ---------- */
+.nota{display:none;background:#FFF59D;border:4px dashed #B89500;border-radius:18px;padding:14px 18px;margin:0 0 16px;font-size:17px;font-weight:700;line-height:1.45}
+.nota b{font-weight:900}
+.nota::before{content:"👩‍🏫 MODO PROFE";display:block;font-family:'Baloo 2';font-weight:800;font-size:15px;letter-spacing:1px;color:#8A6D00;margin-bottom:4px}
+body.profe .nota{display:block}
+
+/* ---------- cabecera de actividad ---------- */
+.cab{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.cab .emo{font-size:clamp(46px,7vw,64px)}
+.cab h2{font-size:clamp(28px,4.5vw,42px)}
+.contador{margin-left:auto;font-family:'Baloo 2';font-weight:800;font-size:clamp(20px,3vw,28px);background:#fff;border:5px solid var(--tinta);border-radius:999px;padding:4px 18px}
+
+/* ---------- cartas de vocabulario ---------- */
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.carta{border:7px solid var(--c);border-radius:28px;background:#fff;padding:14px 10px 16px;text-align:center;color:var(--tinta);box-shadow:0 7px 0 var(--c);transition:transform .15s,background .2s}
+.carta .emo{font-size:clamp(56px,13vw,100px);line-height:1.1}
+.carta .txt{font-family:'Baloo 2';font-weight:800;font-size:clamp(19px,3vw,26px);line-height:1.1}
+.carta .voy{display:block;font-size:.75em;color:var(--c)}
+.carta.vista{background:color-mix(in srgb,var(--c) 18%,#fff)}
+.carta.brilla{animation:brilla .6s}
+@keyframes brilla{40%{transform:scale(1.08) rotate(-2deg)}}
+.formula{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-family:'Baloo 2';font-weight:800;font-size:clamp(26px,5vw,44px);margin:0 0 18px}
+.bloque{display:inline-block;padding:6px 20px;border:6px solid var(--tinta);border-radius:12px;background:var(--c,#fff);box-shadow:inset -6px -6px 0 rgba(0,0,0,.15)}
+
+/* ---------- ruleta ---------- */
+.ruletaWrap{position:relative;width:min(420px,82vw);aspect-ratio:1;margin:0 auto}
+.ruleta{width:100%;height:100%;border-radius:50%;border:8px solid var(--tinta);position:relative;transition:transform 3.2s cubic-bezier(.17,.67,.2,1)}
+.ruleta span{position:absolute;left:50%;top:50%;font-size:clamp(34px,7vw,52px);transform-origin:0 0}
+.flecha{position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-size:56px;z-index:2;filter:drop-shadow(0 3px 0 var(--tinta))}
+.pregunta{background:#fff;border:7px solid var(--tinta);border-radius:30px;padding:20px;text-align:center;box-shadow:0 8px 0 var(--tinta);margin:20px auto;max-width:760px}
+.pregunta .emo{font-size:clamp(80px,20vw,130px);line-height:1}
+.pregunta .q{font-family:'Baloo 2';font-weight:800;font-size:clamp(28px,6vw,48px)}
+.pregunta.reves{background:linear-gradient(135deg,#FFE0F0,#E0F0FF)}
+
+/* ---------- mochila ---------- */
+.hotbar{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;background:#5C5470;border:6px solid var(--tinta);border-radius:14px;padding:8px;margin:0 auto 18px;width:fit-content}
+.slot{width:clamp(48px,7vw,66px);aspect-ratio:1;background:#8B8599;border:4px solid #3C3650;display:grid;place-items:center;font-size:clamp(26px,4vw,38px);border-radius:6px}
+.slot.act{border-color:#fff;background:#B3ADC2;transform:scale(1.12)}
+.slot.ok{opacity:.35}
+.itemGrande{font-size:clamp(100px,24vw,170px);text-align:center;line-height:1.1;animation:bote 2s ease-in-out infinite}
+.revela{text-align:center;font-family:'Baloo 2';font-weight:800;font-size:clamp(28px,6vw,48px);min-height:1.3em}
+.pista{text-align:center;font-size:clamp(50px,10vw,80px);min-height:1.2em}
+
+/* ---------- frase de bloques ---------- */
+.construida{min-height:110px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;border:6px dashed var(--tinta);border-radius:22px;padding:14px;margin:10px 0 20px;background:rgba(255,255,255,.6)}
+.piezas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.pieza{font-family:'Baloo 2';font-weight:800;font-size:clamp(24px,4.5vw,38px);padding:10px 22px;border:6px solid var(--tinta);border-radius:12px;background:var(--c);color:var(--tinta);box-shadow:inset -6px -6px 0 rgba(0,0,0,.15),0 6px 0 var(--tinta)}
+.pieza.usada{visibility:hidden}
+.pieza.mal{animation:tiembla .4s}
+@keyframes tiembla{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+
+/* ---------- memoria ---------- */
+.memo{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:880px;margin:0 auto}
+@media (max-width:640px){.memo{grid-template-columns:repeat(3,1fr)}}
+.mc{aspect-ratio:3/3.4;border:7px solid var(--tinta);border-radius:22px;background:repeating-linear-gradient(45deg,var(--morado) 0 16px,var(--lila) 16px 32px);display:grid;place-items:center;font-size:44px;color:#fff;padding:6px}
+.mc.abierta,.mc.ok{background:#fff;border-color:var(--c);color:var(--tinta)}
+.mc.ok{background:color-mix(in srgb,var(--c) 22%,#fff)}
+.mc .emo{font-size:clamp(50px,10vw,84px)}
+.mc .txt{font-family:'Baloo 2';font-weight:800;font-size:clamp(17px,2.6vw,24px);text-align:center;line-height:1.1}
+
+/* ---------- duelo ---------- */
+.marcador{display:flex;justify-content:center;gap:20px;margin:6px 0 14px;flex-wrap:wrap}
+.equipo{border:6px solid var(--tinta);border-radius:24px;padding:8px 24px;text-align:center;background:#fff;min-width:170px}
+.equipo.turno{background:var(--amarillo);transform:scale(1.07)}
+.equipo .n{font-family:'Baloo 2';font-weight:800;font-size:clamp(40px,7vw,60px);line-height:1}
+.equipo .l{font-weight:900;font-size:19px}
+.carta.fuera{opacity:.3;filter:grayscale(1)}
+.carta.fuera::after{content:"NO";display:block;font-family:'Baloo 2';font-weight:800;color:var(--rojo);font-size:26px}
+.secreto{position:fixed;inset:0;background:rgba(42,35,66,.9);display:none;place-items:center;z-index:50}
+.secreto.ver{display:grid}
+.secreto .carta{transform:scale(1.4)}
+
+/* ---------- cuento ---------- */
+.cuento{background:#fff;border:7px solid var(--tinta);border-radius:30px;padding:22px;box-shadow:0 8px 0 var(--tinta);max-width:900px;margin:0 auto}
+.cuento .escenaE{font-size:clamp(80px,20vw,140px);text-align:center;line-height:1.1}
+.cuento .texto{font-family:'Baloo 2';font-weight:700;font-size:clamp(24px,4vw,36px);text-align:center}
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+@media (max-width:560px){.opciones{grid-template-columns:1fr}}
+
+/* ---------- fin de semana ---------- */
+.dias{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:860px;margin:0 auto}
+@media (max-width:560px){.dias{grid-template-columns:1fr}}
+.hueco{border:7px dashed var(--tinta);border-radius:26px;background:rgba(255,255,255,.75);padding:14px;text-align:center;min-height:190px;color:var(--tinta)}
+.hueco .cuando{font-family:'Baloo 2';font-weight:800;font-size:clamp(20px,3vw,26px)}
+.hueco .emo{font-size:clamp(60px,12vw,96px);line-height:1.1}
+.hueco.lleno{border-style:solid;border-color:var(--c);background:color-mix(in srgb,var(--c) 15%,#fff)}
+.selector{position:fixed;inset:0;background:rgba(42,35,66,.85);z-index:40;display:none;overflow:auto;padding:30px 16px}
+.selector.ver{display:block}
+.selector .rejilla{max-width:1000px;margin:0 auto}
+.linea{font-family:'Baloo 2';font-weight:800;font-size:clamp(24px,4.5vw,38px);background:#fff;border:6px solid var(--c,var(--tinta));border-radius:22px;padding:12px 18px;margin:12px auto;max-width:860px;display:flex;align-items:center;gap:14px}
+.linea .emo{font-size:clamp(46px,8vw,64px)}
+.linea.hecha{background:color-mix(in srgb,var(--c) 20%,#fff)}
+
+/* ---------- certificado ---------- */
+.cert{background:#fff;border:10px double var(--tinta);outline:8px solid var(--amarillo);outline-offset:6px;border-radius:24px;padding:30px 24px;text-align:center;max-width:960px;margin:20px auto}
+.cert h2{font-size:clamp(36px,6vw,58px)}
+.cert .nombre{font-family:'Baloo 2';font-weight:800;font-size:clamp(48px,10vw,90px);color:var(--rosa);line-height:1;margin:10px 0}
+.cert .palabras{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+.cert .pal{border:4px solid var(--c);color:var(--tinta);background:color-mix(in srgb,var(--c) 15%,#fff);border-radius:999px;padding:6px 16px;font-weight:900;font-size:clamp(16px,2.2vw,20px)}
+.cert .deber{background:#FFF3C4;border:4px solid var(--naranja);border-radius:18px;padding:14px;font-weight:800;font-size:clamp(18px,2.5vw,22px);margin-top:14px}
+
+/* ---------- plan ---------- */
+.plan{background:#fff;border:6px solid var(--tinta);border-radius:22px;padding:20px 24px;max-width:900px;margin:0 auto;font-size:18px;line-height:1.5}
+.plan table{width:100%;border-collapse:collapse;margin:10px 0}
+.plan td,.plan th{border-bottom:2px solid #eee;padding:8px;text-align:left;vertical-align:top}
+
+/* ---------- celebración ---------- */
+.confeti{position:fixed;top:-40px;font-size:34px;z-index:60;pointer-events:none;animation:cae 1.8s linear forwards}
+@keyframes cae{to{transform:translateY(110vh) rotate(540deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+@media print{
+  .top,.nota,.noPrint{display:none!important}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="marca"><div class="bloki" style="--s:38px;margin-top:14px"><i class="ojo i"></i><i class="ojo d"></i><i class="boca"></i></div> La Isla de Bloki</div>
+  <span class="estrellas" id="estrellas">⭐ 0</span>
+  <button class="pill" id="bMenu" onclick="menu()">🏠 Menú</button>
+  <button class="pill" id="bApoyo" onclick="toggle('apoyo')">🇬🇧 English</button>
+  <button class="pill profe" id="bProfe" onclick="toggle('profe')">👩‍🏫 Modo profe</button>
+</header>
+<main id="app"></main>
+<div class="secreto" id="secreto" onclick="this.classList.remove('ver')"></div>
+<div class="selector" id="selector"></div>
+
+<script>
+/* ============ DATOS ============ */
+const V = [
+ {id:'casa',   t:'construir una casa', e:'🏠', c:'#FF4D6D', en:'build a house',     item:'🧱'},
+ {id:'tunel',  t:'cavar un túnel',     e:'⛏️', c:'#FF8A00', en:'dig a tunnel',      item:'🪏'},
+ {id:'cueva',  t:'explorar una cueva', e:'🔦', c:'#8338EC', en:'explore a cave',    item:'🗺️'},
+ {id:'futbol', t:'jugar al fútbol',    e:'⚽', c:'#2DC653', en:'play football',     item:'👟'},
+ {id:'gol',    t:'marcar un gol',      e:'🥅', c:'#118AB2', en:'score a goal',      item:'🏆'},
+ {id:'perro',  t:'cuidar a mi perro',  e:'🐕', c:'#FB5607', en:'look after my dog', item:'🦴'},
+ {id:'caballo',t:'montar a caballo',   e:'🐴', c:'#9D4EDD', en:'ride a horse',      item:'🥕'},
+ {id:'pescar', t:'pescar',             e:'🎣', c:'#00B4D8', en:'go fishing',        item:'🪱'},
+ {id:'nadar',  t:'nadar',              e:'🏊', c:'#3A86FF', en:'swim',              item:'🥽'},
+ {id:'arbol',  t:'plantar un árbol',   e:'🌳', c:'#06D6A0', en:'plant a tree',      item:'🌱'},
+ {id:'zoo',    t:'ir al zoo',          e:'🦁', c:'#FFC300', en:'go to the zoo',     item:'🎟️'},
+ {id:'pizza',  t:'comer una pizza',    e:'🍕', c:'#F72585', en:'eat a pizza',       item:'🧀'}
+];
+const byId = id => V.find(v=>v.id===id);
+const REPASO = [
+ {t:'me gusta',e:'❤️',c:'#FF4D6D'},{t:'tengo',e:'🎒',c:'#FF8A00'},{t:'juego',e:'🎮',c:'#2DC653'},{t:'mi animal favorito',e:'🐾',c:'#8338EC'}
+];
+
+/* ============ ESTADO (solo en memoria) ============ */
+let nombre = '';
+let estrellas = 0;
+const hechas = new Set();
+
+/* ============ UTILIDADES ============ */
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+
+let vozES = null;
+function cargarVoz(){
+  if(!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices();
+  vozES = vs.find(v=>/es[-_](ES|MX|US)/i.test(v.lang)) || vs.find(v=>/^es/i.test(v.lang)) || null;
+}
+if('speechSynthesis' in window){ cargarVoz(); speechSynthesis.onvoiceschanged = cargarVoz; }
+function say(txt){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt.replace(/[^\p{L}\p{N}¿?¡!,. ]/gu,''));
+  u.lang='es-ES'; if(vozES) u.voice=vozES; u.rate=.9;
+  speechSynthesis.speak(u);
+}
+function toggle(cl){
+  document.body.classList.toggle(cl);
+  $(cl==='apoyo'?'#bApoyo':'#bProfe').classList.toggle('on');
+}
+function star(n=1){
+  estrellas+=n; const e=$('#estrellas'); e.textContent='⭐ '+estrellas;
+  e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop');
+}
+function fiesta(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const em=['⭐','🎉','🧱','💎','✨','🟧','🟩'];
+  for(let i=0;i<22;i++){
+    const d=document.createElement('div'); d.className='confeti';
+    d.textContent=em[i%em.length]; d.style.left=Math.random()*100+'vw';
+    d.style.animationDelay=Math.random()*.6+'s';
+    document.body.appendChild(d); setTimeout(()=>d.remove(),2600);
+  }
+}
+const blokiHTML = (s=90) => `<div class="bloki" style="--s:${s}px"><i class="ojo i"></i><i class="ojo d"></i><i class="boca"></i></div>`;
+function escena(txt, en=''){ return `<div class="escena">${blokiHTML()}<div class="bocadillo" id="bocadillo">${txt}${en?`<span class="en">${en}</span>`:''}</div></div>`; }
+function habla(txt,en=''){ const b=$('#bocadillo'); if(b) b.innerHTML = txt+(en?`<span class="en">${en}</span>`:''); }
+function cabecera(a, extra=''){
+  return `<div class="cab"><span class="emo">${a.e}</span><h2>${a.n}. ${a.t}</h2>${extra}</div><div class="nota">${a.nota}</div>`;
+}
+function cartaHTML(v, attrs=''){
+  return `<button class="carta" style="--c:${v.c}" ${attrs}><div class="emo">${v.e}</div><div class="txt"><span class="voy">voy a</span>${v.t}</div><div class="en">${v.en}</div></button>`;
+}
+/* Botones «Lo dijo ✓ / Otra vez» — el profe decide */
+function botonesHablar(ok, otra){
+  return `<div class="fila"><button class="btn verde" id="bOk">Lo dijo ✓</button><button class="btn blanco" id="bOtra">🔁 Otra vez</button></div>`;
+}
+function conectarHablar(ok, otra){
+  $('#bOk').onclick = ok; $('#bOtra').onclick = otra || (()=>{});
+}
+function terminar(id, txt='¡Genial! 🎉'){
+  if(!hechas.has(id)){ hechas.add(id); star(2); }
+  fiesta();
+  return `<div class="centro" style="margin-top:20px"><div class="orden">${txt}</div><div class="fila"><button class="btn azul" onclick="menu()">🏠 Volver al menú</button></div></div>`;
+}
+
+/* ============ ACTIVIDADES ============ */
+const ACTS = [
+ {id:'ruleta', e:'🎡', t:'Ruleta de preguntas', d:'Gira y contesta. ¡Y pregunta tú!', m:5, c:'#FFD6A5', run:ruleta,
+  nota:`<b>Objetivo:</b> calentar motores hablando de él (repaso: me gusta, tengo, juego). Aquí aún no aparece «voy a».<br>
+  <b>Guion:</b> «Hola. Hoy vamos a hablar muchísimo. Gira la ruleta.» Tras cada respuesta corta, <b>pide una frase más</b>: «¿Por qué?», «¿Y qué más?».<br>
+  <b>Cuenta ✓</b> si contesta con frase entera (verbo incluido): «Mi animal favorito es el lobo», no solo «lobo». Si dice una palabra suelta, pulsa «Otra vez» y dale el principio: «Mi animal favorito es…».<br>
+  <b>Casilla 🔄:</b> ahora pregunta él. Tú contestas largo, como modelo.<br>
+  <b>Decisión:</b> 6 giros y al menú. Si está muy callado a los 3 min, salta directo a la 2.`},
+ {id:'aprende', e:'🧱', t:'Voy a…', d:'Toca, escucha y repite los planes', m:6, c:'#FFADAD', run:aprende,
+  nota:`<b>Lo único nuevo de hoy:</b> VOY A + verbo = mi plan. VAS A = tu plan.<br>
+  <b>Guion:</b> señala la fórmula y di: «Mira. Voy a… jugar al fútbol. Es mi plan. ¿Y tú? ¿Qué vas a hacer hoy?».<br>
+  Que toque cada carta y <b>repita en voz alta</b> la frase entera «Voy a construir una casa». Cada 3 cartas, pregúntale: «¿Vas a nadar hoy?» → «No, no voy a nadar».<br>
+  <b>Decisión:</b> si repite bien 8 seguidas sin ayuda, no esperes a las 12: pasa a la 3.`},
+ {id:'mochila', e:'🎒', t:'La mochila de Bloki', d:'Mira el objeto y di tu plan', m:6, c:'#CAFFBF', run:mochila,
+  nota:`<b>Ganar hablando.</b> Sale un objeto de la mochila (una caña 🪱, unas botas 👟…). Él dice el plan: «¡Voy a pescar!».<br>
+  <b>Guion:</b> «¿Qué vas a hacer con esto?».<br>
+  <b>Cuenta ✓</b> solo con «voy a + verbo». «Pescar» a secas = Otra vez. Si dice otro plan que tenga sentido (con las botas: «voy a correr»), <b>cuenta ✓</b>: lo importante es la estructura.<br>
+  «Otra vez» muestra una pista: 1.ª vez el dibujo, 2.ª vez la frase.<br>
+  <b>Decisión:</b> si necesita la pista escrita 3 veces, vuelve a la actividad 2 dos minutos.`},
+ {id:'bloques', e:'🧩', t:'Frase de bloques', d:'Ordena los bloques de la frase', m:6, c:'#9BF6FF', run:bloques,
+  nota:`<b>Objetivo:</b> ver el orden «voy + a + verbo» y la pregunta «¿Vas a…?».<br>
+  <b>Guion:</b> «Construye la frase. Luego la dices tú.» Al terminar cada frase, <b>si es pregunta, contéstala tú de verdad</b> y después pregúntasela a él.<br>
+  <b>Decisión:</b> si coloca «a» antes de «voy» dos veces, para y di despacio: «voy… a… nadar». Si va rapidísimo, pídele que invente una frase nueva con los mismos bloques.`},
+ {id:'memoria', e:'🃏', t:'Memoria', d:'Encuentra las parejas', m:5, c:'#BDB2FF', run:memoria,
+  nota:`<b>Guion:</b> «Busca el dibujo y su frase.» Cada vez que abra una pareja, <b>que diga la frase en voz alta</b> antes de seguir: «Voy a montar a caballo».<br>
+  <b>Para subir el reto:</b> juega tú también por turnos (él abre dos, tú abres dos) y contad parejas a mano.<br>
+  <b>Decisión:</b> si termina en menos de 2 min, pulsa «Otra partida».`},
+ {id:'duelo', e:'🕵️', t:'¿Vas a…? Duelo', d:'Adivina el plan secreto. ¡Contra el profe!', m:9, c:'#FFC6FF', run:duelo,
+  nota:`<b>El juego estrella. Pura conversación.</b> Es como «¿Quién es quién?» pero con planes.<br>
+  <b>Cómo va:</b> el que CONTESTA pulsa 👀 y mira el plan secreto (el otro no mira). El que PREGUNTA dice: «¿Vas a nadar?». Respuesta obligatoria con frase entera: «No, no voy a nadar» / «¡Sí, voy a nadar!». Luego se toca la carta: si no es, se tacha.<br>
+  <b>Puntos:</b> acierta con 1 pregunta = 3 puntos · con 2-4 = 2 · más = 1.<br>
+  <b>Regla de oro:</b> tocar una carta sin decir la pregunta en voz alta <b>no vale</b>. Si contesta «no» a secas, «¡Frase entera!» y lo repite.<br>
+  <b>Guion para ti cuando preguntes:</b> exagera, piensa en voz alta: «Mmm… ¿Vas a comer una pizza? ¿Sí? ¿No?».<br>
+  <b>Decisión:</b> 6 rondas (3 cada uno). Déjale ganar por poco si está desanimado; si está muy seguro, gana tú una.`},
+ {id:'cuento', e:'🏝️', t:'Un día en la isla', d:'Tú decides el plan de Bloki', m:6, c:'#FDFFB6', run:cuento,
+  nota:`<b>Cuento con decisiones.</b> En cada paso él elige y DICE su plan: «¡Voy a explorar una cueva!».<br>
+  <b>Después de cada resultado, hazle una pregunta real:</b> «¿Te gusta pescar? ¿Con quién?», «¿Tienes un perro?», «¿Te gusta la pizza con piña?». Deja que hable 30 segundos.<br>
+  Al final hay que contar el día entero: «Primero voy a…, después voy a…». Ayúdale con «primero» y «después» señalando la pantalla.<br>
+  <b>Decisión:</b> si le encanta, juégalo otra vez eligiendo lo contrario.`},
+ {id:'finde', e:'🗓️', t:'Mi fin de semana', d:'Planea tu sábado y domingo. ¡Cuéntalo!', m:5, c:'#A0C4FF', run:finde,
+  nota:`<b>Su plan real.</b> Elige 4 planes (vale inventar). Luego lo cuenta: «El sábado por la mañana voy a…».<br>
+  <b>Cuenta ✓</b> con la frase completa. Tras cada frase pregunta algo: «¿Con quién?», «¿Dónde?».<br>
+  <b>Final 🔄:</b> él te pregunta «¿Qué vas a hacer el sábado?» y tú contestas con 2-3 planes. Si se queda callado, susúrrale: «¿Y tú…?».<br>
+  <b>Decisión:</b> si vas justo de tiempo, que cuente solo 2 de los 4.`},
+ {id:'cert', e:'🏆', t:'Certificado', d:'¡Mira todo lo que sabes!', m:2, c:'#FFE066', run:certificado,
+  nota:`<b>Guion:</b> «Lee conmigo tus planes.» Que lea 3 en voz alta. Explica el deber: le pregunta a papá «¿Qué vas a hacer el sábado?» y él le cuenta su plan en español. Pulsa Imprimir o haz captura.`},
+ {id:'plan', e:'📋', t:'Plan de clase', d:'Solo para el profe', m:0, c:'#FFF3A0', run:plan, profeT:true,
+  nota:`Resumen para dar la clase sin haberla preparado.`}
+];
+ACTS.forEach((a,i)=>a.n=i+1);
+
+/* ============ PANTALLAS ============ */
+function inicio(){
+  app.innerHTML = `<div class="inicio">
+    ${blokiHTML(150)}
+    <h1>La Isla de Bloki</h1>
+    <div class="bocadillo" style="flex:none;max-width:680px">¡Hola! Yo soy Bloki. En mi isla hay bloques, animales y fútbol. ¿Cómo te llamas?<span class="en">Hi! I'm Bloki. What's your name?</span></div>
+    <input id="nom" placeholder="Tu nombre" maxlength="20" aria-label="Tu nombre">
+    <button class="btn verde" id="empezar">¡A jugar! ▶</button>
+  </div>`;
+  say('¡Hola! Yo soy Bloki. ¿Cómo te llamas?');
+  const go=()=>{ nombre=($('#nom').value.trim()||'Explorador'); menu(); };
+  $('#empezar').onclick=go; $('#nom').onkeydown=e=>{if(e.key==='Enter')go()};
+}
+function menu(){
+  if(!nombre) return inicio();
+  speechSynthesis && speechSynthesis.cancel();
+  app.innerHTML = escena(`¡Hola, ${nombre}! Hoy hacemos <b>planes</b>. ¿Qué vas a hacer? Elige un juego.`, 'Today we make plans. Pick a game!') +
+  `<div class="menu">${ACTS.map(a=>`<button class="tarjeta ${a.profeT?'profeT':''} ${hechas.has(a.id)?'hecha':''}" style="--c:${a.c}" onclick="abrir('${a.id}')">
+     ${a.m?`<span class="min">${a.m} min</span>`:''}<div class="emo">${a.e}</div><h3>${a.t}</h3><p>${a.d}</p><span class="num">${a.n}</span></button>`).join('')}</div>`;
+  window.scrollTo(0,0);
+}
+function abrir(id){ const a=ACTS.find(x=>x.id===id); a.run(a); window.scrollTo(0,0); }
+
+/* ---------- 1. Ruleta ---------- */
+function ruleta(a){
+  const P = [
+    {e:'🐶',q:'¿Cuál es tu animal favorito?',en:"What's your favourite animal?"},
+    {e:'🐱',q:'¿Tienes una mascota?',en:'Do you have a pet?'},
+    {e:'⚽',q:'¿Juegas al fútbol?',en:'Do you play football?'},
+    {e:'🏆',q:'¿Cuál es tu equipo favorito?',en:"What's your favourite team?"},
+    {e:'🧱',q:'¿Qué construyes en tus videojuegos?',en:'What do you build in your video games?'},
+    {e:'🔄',q:'¡Tú preguntas! Pregúntale al profe.',en:'Your turn: ask the teacher a question!',rev:true},
+    {e:'🍕',q:'¿Qué te gusta comer?',en:'What do you like to eat?'},
+    {e:'👫',q:'¿Con quién juegas?',en:'Who do you play with?'}
+  ];
+  const cols=['#FF4D6D','#FF8A00','#FFC300','#2DC653','#00B4D8','#F72585','#8338EC','#3A86FF'];
+  const seg=360/P.length;
+  let giros=0, rot=0; const META=6;
+  app.innerHTML = cabecera(a, `<span class="contador" id="cont">0 / ${META}</span>`) + escena('¡Gira la ruleta y contesta!','Spin and answer!') +
+   `<div class="orden">Gira y contesta</div>
+   <div class="ruletaWrap"><div class="flecha">🔻</div><div class="ruleta" id="rul" style="background:conic-gradient(${cols.map((c,i)=>`${c} ${i*seg}deg ${(i+1)*seg}deg`).join(',')})">
+   ${P.map((p,i)=>{const ang=(i+.5)*seg-90;return `<span style="transform:rotate(${ang}deg) translate(28%, -50%) rotate(${-ang}deg)">${p.e}</span>`}).join('')}</div></div>
+   <div class="fila"><button class="btn" id="girar">🎡 ¡Girar!</button></div><div id="zona"></div>`;
+  // colocar emojis con posición polar real
+  document.querySelectorAll('#rul span').forEach((s,i)=>{
+    const ang=((i+.5)*seg-90)*Math.PI/180, r=36;
+    s.style.transform='translate(-50%,-50%)'; s.style.left=(50+r*Math.cos(ang))+'%'; s.style.top=(50+r*Math.sin(ang))+'%';
+  });
+  $('#girar').onclick=()=>{
+    $('#girar').disabled=true; $('#zona').innerHTML='';
+    const idx=Math.floor(Math.random()*P.length);
+    const objetivo = 360 - (idx+.5)*seg;
+    rot += 360*4 + ((objetivo - rot%360)+360)%360;
+    $('#rul').style.transform=`rotate(${rot}deg)`;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(()=>mostrar(P[idx]), reduce?50:3300);
+  };
+  function mostrar(p){
+    say(p.q);
+    $('#zona').innerHTML = `<div class="pregunta ${p.rev?'reves':''}"><div class="emo">${p.e}</div><div class="q">${p.q}</div><div class="en">${p.en}</div>
+      <button class="audio" onclick="say('${p.q.replace(/'/g,"\\'")}')" aria-label="Escuchar">🔊</button></div>` + botonesHablar();
+    $('#zona').scrollIntoView({behavior:'smooth',block:'center'});
+    conectarHablar(()=>{
+      star(); giros++; $('#cont').textContent=`${giros} / ${META}`;
+      habla(['¡Qué bien!','¡Me gusta!','¡Súper!','¡Muy bien dicho!'][giros%4]);
+      if(giros>=META){ $('#zona').innerHTML = terminar(a.id,'¡Seis respuestas! 🎉'); $('#girar').remove(); }
+      else { $('#zona').innerHTML=''; $('#girar').disabled=false; }
+    }, ()=>{ habla('Una frase entera, por favor 😉','A full sentence, please'); say(p.q); });
+  }
+}
+
+/* ---------- 2. Aprende ---------- */
+function aprende(a){
+  const vistas=new Set();
+  app.innerHTML = cabecera(a, `<span class="contador" id="cont">0 / 12</span>`) +
+   escena('Yo tengo muchos planes. <b>Voy a</b> nadar. <b>Voy a</b> pescar. ¿Y tú? ¿Qué <b>vas a</b> hacer?','I have lots of plans. What are you going to do?') +
+   `<div class="formula"><span class="bloque" style="--c:#FFC300">voy a</span> + <span class="bloque" style="--c:#06D6A0">nadar</span> = <span>mi plan 😎</span>
+     <button class="audio" onclick="say('Voy a nadar')" aria-label="Escuchar">🔊</button></div>
+   <div class="formula" style="font-size:clamp(22px,4vw,34px)"><span class="bloque" style="--c:#9BF6FF">¿vas a</span> + <span class="bloque" style="--c:#FFADAD">nadar?</span> = <span>tu plan 🤔</span>
+     <button class="audio" onclick="say('¿Vas a nadar?')" aria-label="Escuchar">🔊</button></div>
+   <div class="orden">Toca y repite</div><div class="en centro">Tap, listen and repeat</div>
+   <div class="rejilla" id="rej">${V.map(v=>cartaHTML(v,`data-id="${v.id}"`)).join('')}</div><div id="fin"></div>`;
+  document.querySelectorAll('#rej .carta').forEach(b=>b.onclick=()=>{
+    const v=byId(b.dataset.id); say('Voy a '+v.t);
+    b.classList.add('vista'); b.classList.remove('brilla'); void b.offsetWidth; b.classList.add('brilla');
+    vistas.add(v.id); $('#cont').textContent=`${vistas.size} / 12`;
+    habla(`Voy a <b>${v.t}</b> ${v.e}. ¡Repite!`, `I'm going to ${v.en}`);
+    if(vistas.size===12 && !$('#fin').innerHTML) $('#fin').innerHTML = terminar(a.id,'¡Ya sabes 12 planes!');
+  });
+}
+
+/* ---------- 3. Mochila ---------- */
+function mochila(a){
+  const lista=shuffle(V).slice(0,10); let i=0, fallos=0;
+  app.innerHTML = cabecera(a, `<span class="contador" id="cont">1 / 10</span>`) +
+    escena('¡Mi mochila está llena! Mira el objeto. ¿Qué vas a hacer?','My backpack is full! Look at the item. What are you going to do?') +
+    `<div class="hotbar" id="hot">${lista.map((v,k)=>`<div class="slot" id="s${k}">${v.item}</div>`).join('')}</div>
+     <div class="orden">¿Qué vas a hacer?</div><div class="en centro">Say it out loud: «Voy a…»</div>
+     <div class="itemGrande" id="item"></div><div class="pista" id="pista"></div><div class="revela" id="rev"></div>
+     <div id="zona">${botonesHablar()}</div>`;
+  function pinta(){
+    const v=lista[i]; fallos=0;
+    lista.forEach((_,k)=>{$('#s'+k).classList.toggle('act',k===i)});
+    $('#item').textContent=v.item; $('#pista').textContent=''; $('#rev').textContent='';
+    $('#cont').textContent=`${i+1} / 10`;
+    conectarHablar(()=>{
+      $('#s'+i).classList.add('ok'); star();
+      $('#rev').innerHTML=`<span style="color:${v.c}">¡Voy a ${v.t}! ${v.e}</span>`; say('¡Voy a '+v.t+'!');
+      habla(['¡Sí!','¡Buen plan!','¡Me gusta tu plan!','¡Genial!'][i%4]);
+      i++;
+      setTimeout(()=>{ if(i<lista.length) pinta(); else $('#zona').innerHTML=terminar(a.id,'¡Mochila vacía! 🎒'); }, 1500);
+    }, ()=>{
+      fallos++;
+      if(fallos===1){ $('#pista').textContent=v.e; habla('Una pista… 🤫'); }
+      else { $('#rev').innerHTML=`<span style="color:${v.c}">Voy a ${v.t}</span>`; say('Voy a '+v.t); habla('¡Ahora tú! Dilo.','Now you say it!'); }
+    });
+  }
+  pinta();
+}
+
+/* ---------- 4. Frase de bloques ---------- */
+function bloques(a){
+  const F=[
+    {p:['Hoy','voy','a','pescar'],e:'🎣'},
+    {p:['¿Vas','a','nadar?'],e:'🏊'},
+    {p:['Mañana','voy','a','jugar','al fútbol'],e:'⚽'},
+    {p:['¿Qué','vas','a','hacer?'],e:'🤔'},
+    {p:['Yo','voy','a','construir','una casa'],e:'🏠'},
+    {p:['¿Vas','a','explorar','una cueva?'],e:'🔦'},
+    {p:['El sábado','voy','a','ir','al zoo'],e:'🦁'}
+  ];
+  const cols=['#FFC300','#FF8A00','#2DC653','#00B4D8','#F72585','#9D4EDD','#FF4D6D'];
+  let n=0;
+  app.innerHTML = cabecera(a, `<span class="contador" id="cont">1 / ${F.length}</span>`) +
+    escena('Toca los bloques en orden. ¡Construye la frase!','Tap the blocks in order to build the sentence.') +
+    `<div class="orden">Ordena los bloques</div><div class="itemGrande" id="emo" style="font-size:clamp(70px,14vw,110px)"></div>
+     <div class="construida" id="cons"></div><div class="piezas" id="piezas"></div><div id="zona"></div>`;
+  function pinta(){
+    const f=F[n]; let pos=0;
+    $('#cont').textContent=`${n+1} / ${F.length}`; $('#emo').textContent=f.e; $('#cons').innerHTML=''; $('#zona').innerHTML='';
+    const piezas=shuffle(f.p.map((t,k)=>({t,k})));
+    $('#piezas').innerHTML=piezas.map(x=>`<button class="pieza" style="--c:${cols[x.k%cols.length]}" data-k="${x.k}">${x.t}</button>`).join('');
+    document.querySelectorAll('#piezas .pieza').forEach(b=>b.onclick=()=>{
+      const k=+b.dataset.k;
+      if(f.p[k]===f.p[pos]){ // vale también si hay palabras repetidas
+        b.classList.add('usada');
+        $('#cons').insertAdjacentHTML('beforeend',`<span class="pieza" style="--c:${b.style.getPropertyValue('--c')}">${f.p[pos]}</span>`);
+        pos++;
+        if(pos===f.p.length){
+          const frase=f.p.join(' '); say(frase); star();
+          habla(`<b>${frase}</b> — ¡Dilo tú!`, 'Now say it!');
+          $('#zona').innerHTML=`<div class="fila"><button class="btn verde" id="sig">${n<F.length-1?'Siguiente ▶':'¡Terminé! 🏁'}</button></div>`;
+          $('#sig').onclick=()=>{ n++; if(n<F.length) pinta(); else { $('#piezas').innerHTML=''; $('#cons').innerHTML=''; $('#zona').innerHTML=terminar(a.id,'¡Maestro constructor! 🧱'); } };
+        }
+      } else { b.classList.remove('mal'); void b.offsetWidth; b.classList.add('mal'); }
+    });
+  }
+  pinta();
+}
+
+/* ---------- 5. Memoria ---------- */
+function memoria(a){
+  function partida(){
+    const sel=shuffle(V).slice(0,6);
+    const cartas=shuffle(sel.flatMap(v=>[{v,tipo:'e'},{v,tipo:'t'}]));
+    let abiertas=[], bloqueo=false, pares=0;
+    app.innerHTML = cabecera(a, `<span class="contador" id="cont">0 / 6</span>`) +
+      escena('Busca el dibujo y su frase. ¡Y dila en voz alta!','Find the picture and its phrase. Say it out loud!') +
+      `<div class="orden">Encuentra las parejas</div>
+       <div class="memo" id="memo">${cartas.map((c,k)=>`<button class="mc" style="--c:${c.v.c}" data-k="${k}" aria-label="carta">🧱</button>`).join('')}</div><div id="zona"></div>`;
+    document.querySelectorAll('.mc').forEach(b=>b.onclick=()=>{
+      const c=cartas[+b.dataset.k];
+      if(bloqueo||b.classList.contains('abierta')||b.classList.contains('ok')) return;
+      b.classList.add('abierta');
+      b.innerHTML = c.tipo==='e' ? `<span class="emo">${c.v.e}</span>` : `<span class="txt">voy a<br>${c.v.t}</span>`;
+      abiertas.push(b);
+      if(abiertas.length===2){
+        const [x,y]=abiertas.map(el=>cartas[+el.dataset.k]);
+        if(x.v.id===y.v.id){
+          abiertas.forEach(el=>{el.classList.remove('abierta');el.classList.add('ok')});
+          abiertas=[]; pares++; $('#cont').textContent=`${pares} / 6`;
+          say('Voy a '+x.v.t); habla(`¡Pareja! <b>Voy a ${x.v.t}</b>. ¡Dilo!`); star();
+          if(pares===6){ $('#zona').innerHTML = terminar(a.id,'¡Todas las parejas!') ; $('#zona .fila').insertAdjacentHTML('afterbegin','<button class="btn" id="otra">🔁 Otra partida</button>'); $('#otra').onclick=partida; }
+        } else {
+          bloqueo=true;
+          setTimeout(()=>{ abiertas.forEach(el=>{el.classList.remove('abierta');el.innerHTML='🧱'}); abiertas=[]; bloqueo=false; }, 1100);
+        }
+      }
+    });
+  }
+  partida();
+}
+
+/* ---------- 6. Duelo ¿Vas a…? ---------- */
+function duelo(a){
+  const R=6; let ronda=0, pts={al:0,pr:0}, turno='al', secreto, intentos, acabada;
+  const nomAl = () => nombre;
+  function pinta(){
+    secreto=V[Math.floor(Math.random()*V.length)]; intentos=0; acabada=false;
+    const pregunta = turno==='al' ? nomAl() : 'El profe';
+    const contesta = turno==='al' ? 'el profe' : nomAl();
+    app.innerHTML = cabecera(a, `<span class="contador">Ronda ${ronda+1} / ${R}</span>`) +
+     `<div class="marcador"><div class="equipo ${turno==='al'?'turno':''}"><div class="l">🧒 ${nomAl()}</div><div class="n">${pts.al}</div></div>
+       <div class="equipo ${turno==='pr'?'turno':''}"><div class="l">👩‍🏫 Profe</div><div class="n">${pts.pr}</div></div></div>` +
+     escena(`Pregunta: <b>${pregunta}</b>. Contesta: <b>${contesta}</b>.<br>«¿Vas a nadar?» — «No, no voy a nadar.»`,
+            `${pregunta} asks, ${contesta} answers with a full sentence.`) +
+     `<div class="orden">Pregunta: ¿Vas a…?</div>
+      <div class="fila"><button class="btn rojo" id="ver">👀 Ver el secreto</button></div>
+      <div class="en centro">Only the one who answers looks!</div>
+      <div class="rejilla" id="rej">${V.map(v=>cartaHTML(v,`data-id="${v.id}"`)).join('')}</div><div id="zona"></div>`;
+    $('#ver').onclick=()=>{
+      const s=$('#secreto'); s.innerHTML=`<div class="centro"><div class="orden" style="color:#fff">🤫 El plan secreto</div>${cartaHTML(secreto)}<div class="orden" style="color:#fff;font-size:24px">Toca para cerrar</div></div>`;
+      s.classList.add('ver'); setTimeout(()=>s.classList.remove('ver'),3000);
+    };
+    document.querySelectorAll('#rej .carta').forEach(b=>b.onclick=()=>{
+      if(acabada||b.classList.contains('fuera')) return;
+      const v=byId(b.dataset.id); intentos++;
+      if(v.id===secreto.id){
+        acabada=true; const p = intentos===1?3:intentos<=4?2:1;
+        pts[turno]+=p; if(turno==='al') star(p);
+        b.classList.add('vista','brilla'); say('¡Sí! Voy a '+v.t);
+        habla(`¡Sí! <b>Voy a ${v.t}</b> ${v.e}. ¡${p} punto${p>1?'s':''}!`);
+        fiesta(); ronda++;
+        document.querySelectorAll('.equipo .n')[0].textContent=pts.al; document.querySelectorAll('.equipo .n')[1].textContent=pts.pr;
+        if(ronda<R){
+          $('#zona').innerHTML=`<div class="fila"><button class="btn verde" id="sig">Siguiente ronda ▶</button></div>`;
+          $('#sig').onclick=()=>{ turno = turno==='al'?'pr':'al'; pinta(); window.scrollTo(0,0); };
+        } else final();
+        $('#zona').scrollIntoView({behavior:'smooth',block:'center'});
+      } else {
+        b.classList.add('fuera'); say('No, no voy a '+v.t);
+        habla(`No, no voy a ${v.t}. ¡Otra pregunta!`);
+      }
+    });
+  }
+  function final(){
+    const gana = pts.al>pts.pr ? `¡Gana ${nombre}! 🏆` : pts.al<pts.pr ? '¡Gana el profe! 😎 ¿Revancha?' : '¡Empate! 🤝';
+    $('#zona').innerHTML = `<div class="orden">${gana}</div>` + terminar(a.id,'¡Fin del duelo!');
+    $('#zona .fila').insertAdjacentHTML('afterbegin','<button class="btn" id="rev">🔁 Revancha</button>');
+    $('#rev').onclick=()=>{ ronda=0; pts={al:0,pr:0}; turno='al'; pinta(); };
+  }
+  pinta();
+}
+
+/* ---------- 7. Cuento ---------- */
+function cuento(a){
+  const PASOS=[
+    {esc:'🏝️☀️',txt:'¡Es sábado en la isla! Bloki pregunta: ¿Qué vas a hacer?',en:"It's Saturday on the island! What are you going to do?",
+     op:[{id:'futbol',res:'⚽ ¡Gol! Bloki es el portero… y no para nada. 😂'},{id:'pescar',res:'🐟 ¡Un pez enorme! Pero… ¡el pez habla! Dice: «¡Hola!»'}]},
+    {esc:'🐕❓',txt:'¡Oh! Hay un perro perdido. ¿Qué vas a hacer?',en:'Oh! There is a lost dog. What are you going to do?',
+     op:[{id:'perro',res:'🐕 El perro está feliz. Se llama Pixel. ¡Ahora es tu amigo!'},{id:'casa',res:'🏠 Una casa de bloques para el perro. ¡Con piscina! 🏊'}]},
+    {esc:'🌙⛰️',txt:'Ya es de noche. ¿Qué vas a hacer?',en:"It's night now. What are you going to do?",
+     op:[{id:'cueva',res:'🔦 En la cueva hay… ¡un tesoro! 💎💎💎'},{id:'pizza',res:'🍕 Bloki come pizza… ¡con piña! 🍍 ¿Te gusta?'}]},
+    {esc:'🌅🗺️',txt:'Último plan. Mañana… ¿qué vas a hacer?',en:'Last plan. Tomorrow… what are you going to do?',
+     op:[{id:'zoo',res:'🦁 En el zoo hay un león. ¡Y el león juega al fútbol!'},{id:'caballo',res:'🐴 El caballo corre rapidísimo. ¡Hasta la playa!'}]}
+  ];
+  let p=0; const elegidos=[];
+  function pinta(){
+    const P=PASOS[p];
+    app.innerHTML = cabecera(a, `<span class="contador">${p+1} / ${PASOS.length}</span>`) +
+      `<div class="cuento"><div class="escenaE">${P.esc}</div><div class="texto">${P.txt}</div><div class="en centro">${P.en}</div>
+       <div class="orden" style="margin-top:12px">¿Qué vas a hacer?</div>
+       <div class="opciones">${P.op.map(o=>cartaHTML(byId(o.id),`data-id="${o.id}"`)).join('')}</div><div id="zona"></div></div>`;
+    say(P.txt);
+    document.querySelectorAll('.opciones .carta').forEach(b=>b.onclick=()=>{
+      const o=P.op.find(x=>x.id===b.dataset.id), v=byId(o.id);
+      document.querySelectorAll('.opciones .carta').forEach(x=>{if(x!==b)x.classList.add('fuera')});
+      b.classList.add('vista');
+      $('#zona').innerHTML=`<div class="orden">Dilo: «Voy a ${v.t}»</div>`+botonesHablar();
+      conectarHablar(()=>{
+        star(); elegidos.push(v); say(o.res);
+        $('#zona').innerHTML=`<div class="texto" style="margin-top:14px">${o.res}</div><div class="fila"><button class="btn verde" id="sig">${p<PASOS.length-1?'Sigue ▶':'Fin ▶'}</button></div>`;
+        $('#sig').onclick=()=>{ p++; if(p<PASOS.length) pinta(); else fin(); };
+      }, ()=>say('Voy a '+v.t));
+    });
+  }
+  function fin(){
+    const pal=['Primero','Después','Por la noche','Y mañana'];
+    app.innerHTML = cabecera(a) + escena('¡Qué día! Ahora cuéntalo tú.','What a day! Now tell the whole story.') +
+      `<div class="orden">Cuenta tu día</div>` +
+      elegidos.map((v,k)=>`<div class="linea" style="--c:${v.c}"><span class="emo">${v.e}</span><span>${pal[k]} voy a ${v.t}.</span></div>`).join('') +
+      `<div id="zona">${botonesHablar()}</div>`;
+    conectarHablar(()=>{ star(3); $('#zona').innerHTML=terminar(a.id,'¡Gran historia! 📖'); }, ()=>say(elegidos.map((v,k)=>`${pal[k]} voy a ${v.t}.`).join(' ')));
+  }
+  pinta();
+}
+
+/* ---------- 8. Mi fin de semana ---------- */
+function finde(a){
+  const H=[{k:'sm',c:'El sábado por la mañana',e:'☀️'},{k:'st',c:'El sábado por la tarde',e:'🌇'},{k:'dm',c:'El domingo por la mañana',e:'☀️'},{k:'dt',c:'El domingo por la tarde',e:'🌇'}];
+  const plan={};
+  function pinta(){
+    app.innerHTML = cabecera(a) + escena('¿Qué vas a hacer el fin de semana? Toca un hueco y elige.','What are you going to do this weekend? Tap a slot and choose.') +
+      `<div class="orden">Planea tu fin de semana</div>
+       <div class="dias">${H.map(h=>{const v=plan[h.k];return `<button class="hueco ${v?'lleno':''}" style="--c:${v?v.c:'#000'}" data-k="${h.k}">
+         <div class="cuando">${h.e} ${h.c}</div><div class="emo">${v?v.e:'❔'}</div>${v?`<div class="baloo" style="font-size:clamp(20px,3vw,26px)">voy a ${v.t}</div>`:''}</button>`}).join('')}</div>
+       <div id="zona"></div>`;
+    document.querySelectorAll('.hueco').forEach(b=>b.onclick=()=>elegir(b.dataset.k));
+    if(H.every(h=>plan[h.k])) $('#zona').innerHTML=`<div class="fila"><button class="btn verde" id="cuenta">🎤 ¡Cuéntalo!</button></div>`, $('#cuenta').onclick=contar;
+  }
+  function elegir(k){
+    const s=$('#selector');
+    s.innerHTML=`<div class="orden" style="color:#fff">Elige tu plan</div><div class="rejilla">${V.map(v=>cartaHTML(v,`data-id="${v.id}"`)).join('')}</div>
+      <div class="fila"><button class="btn blanco" id="cerrar">✖ Cerrar</button></div>`;
+    s.classList.add('ver'); s.scrollTop=0;
+    s.querySelectorAll('.carta').forEach(b=>b.onclick=()=>{ plan[k]=byId(b.dataset.id); say('Voy a '+plan[k].t); s.classList.remove('ver'); pinta(); });
+    $('#cerrar').onclick=()=>s.classList.remove('ver');
+  }
+  function contar(){
+    let i=0;
+    app.innerHTML = cabecera(a) + escena('¡Cuéntale tu plan al profe!','Tell the teacher your plan!') +
+      `<div class="orden">Dilo en voz alta</div><div id="lineas"></div><div id="zona"></div>`;
+    function linea(){
+      if(i<H.length){
+        const h=H[i], v=plan[h.k];
+        $('#lineas').insertAdjacentHTML('beforeend',`<div class="linea" id="l${i}" style="--c:${v.c}"><span class="emo">${v.e}</span><span>${h.c} voy a ${v.t}.</span></div>`);
+        $('#zona').innerHTML=botonesHablar();
+        conectarHablar(()=>{ $('#l'+i).classList.add('hecha'); star(); i++; linea(); }, ()=>say(`${h.c} voy a ${v.t}`));
+      } else {
+        $('#lineas').insertAdjacentHTML('beforeend',`<div class="pregunta reves"><div class="emo">🔄</div><div class="q">¡Ahora tú! Pregúntale al profe:<br>«¿Qué vas a hacer el sábado?»</div><div class="en">Now ask the teacher!</div></div>`);
+        $('#zona').innerHTML=botonesHablar();
+        conectarHablar(()=>{ star(2); $('#zona').innerHTML=terminar(a.id,'¡Qué buen fin de semana! 🗓️'); }, ()=>say('¿Qué vas a hacer el sábado?'));
+        habla('Ahora pregunta tú. 🎤');
+      }
+    }
+    linea();
+  }
+  pinta();
+}
+
+/* ---------- 9. Certificado ---------- */
+function certificado(a){
+  if(!hechas.has(a.id)){ hechas.add(a.id); }
+  app.innerHTML = cabecera(a) + `<div class="cert">
+    ${blokiHTML(90).replace('class="bloki"','class="bloki" style="margin:30px auto 10px;--s:90px"')}
+    <h2>🏆 Certificado de Explorador 🏆</h2>
+    <div style="font-size:clamp(18px,2.5vw,22px);font-weight:800">La Isla de Bloki certifica que</div>
+    <div class="nombre">${nombre}</div>
+    <div style="font-size:clamp(18px,2.5vw,24px);font-weight:900">sabe contar sus planes con <span style="color:var(--naranja)">VOY A</span> y preguntar <span style="color:var(--azul)">¿VAS A…?</span></div>
+    <div class="palabras">${V.map(v=>`<span class="pal" style="--c:${v.c}">${v.e} voy a ${v.t}</span>`).join('')}</div>
+    <div style="font-weight:900;margin-top:8px">También repasamos:</div>
+    <div class="palabras">${REPASO.map(r=>`<span class="pal" style="--c:${r.c}">${r.e} ${r.t}</span>`).join('')}</div>
+    <div style="font-family:'Baloo 2';font-weight:800;font-size:28px">⭐ ${estrellas} estrellas</div>
+    <div class="deber">📝 <b>Deber:</b> pregúntale a papá «¿Qué vas a hacer el sábado?» y cuéntale tu plan en español: «El sábado voy a…». ¡Tres planes!</div>
+    <div class="fila noPrint"><button class="btn" onclick="print()">🖨️ Imprimir</button><button class="btn azul" onclick="menu()">🏠 Menú</button></div>
+  </div>`;
+  fiesta(); say('¡Felicidades, '+nombre+'!');
+}
+
+/* ---------- 10. Plan de clase ---------- */
+function plan(a){
+  app.innerHTML = cabecera(a) + `<div class="plan">
+   <h3 class="baloo" style="font-size:28px">📋 Plan de clase · 50 min</h3>
+   <p><b>Alumno:</b> 8 años, A1 avanzado, lengua materna inglés. Le gustan los animales, los videojuegos de construir y el fútbol.<br>
+   <b>Petición de la familia:</b> que hable más en clase. Por eso 8 de las 10 actividades se ganan <b>hablando</b>, y el profe decide con «Lo dijo ✓ / Otra vez».</p>
+   <p><b>Objetivo (lo que sabe hacer al terminar):</b> cuenta sus planes con «voy a + verbo», pregunta «¿Vas a…?» y mantiene una conversación sobre su fin de semana.</p>
+   <p><b>Un solo punto nuevo:</b> voy a / vas a + infinitivo. Repaso: me gusta, tengo, juego.</p>
+   <table><tr><th>Min</th><th>Actividad</th><th>Él…</th></tr>
+   ${ACTS.filter(x=>x.m).map(x=>`<tr><td>${x.m}</td><td>${x.e} ${x.n}. ${x.t}</td><td>${x.d}</td></tr>`).join('')}
+   <tr><th>${ACTS.reduce((s,x)=>s+x.m,0)}</th><th colspan="2">Total</th></tr></table>
+   <p><b>Regla de la clase:</b> <b>frase entera siempre</b>. Si contesta con una palabra, pulsa «Otra vez» y dale el principio de la frase. Habla tú poco y pregunta mucho: «¿Por qué?», «¿Con quién?», «¿Y qué más?».</p>
+   <p><b>Si falta tiempo:</b> sáltate la 4 (Frase de bloques) y la 5 (Memoria). <b>Nunca</b> te saltes la 6 (Duelo) ni la 8 (Fin de semana): son las de conversación.</p>
+   <p><b>Si sobra tiempo:</b> revancha del Duelo, o el Cuento eligiendo las opciones contrarias.</p>
+   <p><b>Botones:</b> 🇬🇧 muestra la ayuda en inglés (úsalo solo si se bloquea) · 🔊 lee en voz alta · 👩‍🏫 muestra estas notas.</p>
+  </div>`;
+}
+
+inicio();
+</script>
+</body>
+</html>

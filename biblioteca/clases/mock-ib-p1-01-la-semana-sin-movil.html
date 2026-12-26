@@ -1,0 +1,575 @@
+<!--META
+titulo: Mock 01 · Paper 1 con el reloj puesto
+tema: IB Spanish B Paper 1, tipos de texto y criterios oficiales
+objetivo: Resuelve un Paper 1 completo en 75 minutos y se puntúa a sí mismo con los tres criterios oficiales.
+nivel: B1-B2
+edad: 16-18
+duracion: 75
+personaje: ninguno
+serie: Banco de mocks IB (1 de 12)
+mecanicas: consola de examen, reloj de tres fases, drill de convenciones, rubrica interactiva, modelo anotado, guia del profe aparte
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock 01 — Paper 1 · La semana sin móvil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FCFBF7; --ink:#161C2B; --ink-soft:#5A6779; --rule:#E1E4EC;
+
+  /* cuatro colores semánticos, ahora en versión saturada */
+  --mark:#0E7C5A;  --mark-soft:#E4F4EC;  --mark-line:#9AD5BB;   /* lo que ya domina */
+  --gain:#C2700B;  --gain-soft:#FDF0DC;  --gain-line:#F0C989;   /* lo que gana hoy */
+  --no:#C0392B;    --no-soft:#FCEAE7;    --no-line:#EEB6AE;     /* el error */
+  --cool:#2B5FA8;  --cool-soft:#E6EEFA;  --cool-line:#B6CDEC;   /* datos y registro */
+  --plum:#6A4C93;  --plum-soft:#F0EAF8;  --plum-line:#C9B6E4;   /* el examen: reglas, rúbrica */
+
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Literata",Georgia,serif;
+  --hand:"Caveat",cursive;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:var(--body);color:var(--ink);line-height:1.55;overflow:hidden;
+  background:
+    radial-gradient(1100px 520px at 8% -8%, #F3ECFB 0%, transparent 62%),
+    radial-gradient(900px 480px at 100% 0%, #E4F1FA 0%, transparent 58%),
+    var(--paper);
+}
+h1,h2,h3,.d{font-family:var(--display);font-weight:800;letter-spacing:-.025em}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--plum);outline-offset:2px;border-radius:6px}
+
+/* ── cabecera ── */
+header{display:flex;align-items:center;gap:14px;padding:12px 28px;
+  border-bottom:1px solid var(--rule);background:rgba(252,251,247,.86);backdrop-filter:blur(10px)}
+.chip{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.13em;
+  text-transform:uppercase;padding:5px 11px;border-radius:999px;
+  background:var(--plum);color:#fff}
+#etapa{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-soft)}
+#clock{margin-left:auto;font-family:var(--display);font-weight:800;font-size:17px;
+  background:var(--ink);color:var(--paper);padding:5px 14px;border-radius:8px;letter-spacing:.02em}
+.hb{border:1.5px solid var(--rule);background:#fff;font-family:var(--display);font-weight:600;
+  font-size:13px;padding:6px 14px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.hb:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#barra{height:4px;background:var(--rule)}
+#barra i{display:block;height:100%;width:0;transition:width .35s ease;
+  background:linear-gradient(90deg,var(--plum),var(--cool),var(--mark),var(--gain))}
+
+/* ── cuerpo ── */
+main{height:calc(100vh - 116px);overflow:auto;padding:32px 28px 56px}
+.s{display:none;max-width:980px;margin:0 auto}
+.s.on{display:block;animation:e .34s ease}
+@keyframes e{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kicker{font-family:var(--display);font-size:12.5px;font-weight:800;letter-spacing:.13em;
+  text-transform:uppercase;margin-bottom:10px;display:inline-block;
+  padding:5px 12px;border-radius:999px;background:var(--plum-soft);color:var(--plum)}
+.kicker.k2{background:var(--cool-soft);color:var(--cool)}
+.kicker.k3{background:var(--gain-soft);color:var(--gain)}
+.kicker.k4{background:var(--mark-soft);color:var(--mark)}
+.kicker.k5{background:var(--no-soft);color:var(--no)}
+h2{font-size:clamp(28px,5.2vw,54px);line-height:1.02;margin-bottom:16px}
+h2 em{font-style:normal;
+  background:linear-gradient(180deg,transparent 62%,var(--gain-line) 62%);padding:0 .06em}
+h2 u{text-decoration:none;color:var(--plum)}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--ink-soft);max-width:70ch;margin-bottom:22px}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.box{border:1.5px solid var(--rule);border-radius:16px;padding:20px;background:#fff;
+  box-shadow:0 1px 0 rgba(22,28,43,.04)}
+.box h3{font-size:19px;margin-bottom:8px}
+.box.mark{background:var(--mark-soft);border-color:var(--mark-line)}
+.box.gain{background:var(--gain-soft);border-color:var(--gain-line)}
+.box.no{background:var(--no-soft);border-color:var(--no-line)}
+.box.cool{background:var(--cool-soft);border-color:var(--cool-line)}
+.box.plum{background:var(--plum-soft);border-color:var(--plum-line)}
+.box.tope{border-top-width:6px}
+.box.mark.tope{border-top-color:var(--mark)}
+.box.gain.tope{border-top-color:var(--gain)}
+.box.no.tope{border-top-color:var(--no)}
+.box.cool.tope{border-top-color:var(--cool)}
+.box.plum.tope{border-top-color:var(--plum)}
+.tag{font-family:var(--display);font-size:11.5px;font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:7px}
+.mano{font-family:var(--hand);font-size:23px;line-height:1.25;color:var(--no)}
+.mano.v{color:var(--mark)} .mano.a{color:var(--cool)} .mano.p{color:var(--plum)}
+ul.lista{margin:10px 0 0 20px}ul.lista li{margin-bottom:9px;font-size:17px}
+.puntos{font-family:var(--display);font-weight:800;font-size:32px;line-height:1}
+
+/* ── tareas del examen ── */
+.tarea{border:1.5px solid var(--rule);border-left:8px solid var(--plum);border-radius:14px;
+  padding:20px 22px;background:#fff;margin-bottom:14px}
+.tarea.t-b{border-left-color:var(--cool)}
+.tarea.t-c{border-left-color:var(--mark)}
+.tarea .num{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-soft)}
+.tarea p.enun{font-size:18px;margin:6px 0 12px}
+.tipos{display:flex;gap:8px;flex-wrap:wrap}
+.tipo{font-family:var(--display);font-weight:800;font-size:13.5px;padding:6px 14px;border-radius:999px;
+  background:var(--paper);border:1.5px solid var(--rule);color:var(--ink)}
+
+/* ── franja del reloj ── */
+.tira{display:flex;border-radius:14px;overflow:hidden;margin:18px 0;border:1.5px solid var(--rule)}
+.tira div{padding:16px 12px;text-align:center;font-size:14.5px;border-right:1.5px solid var(--rule)}
+.tira div:last-child{border-right:0}
+.tira b{font-family:var(--display);display:block;font-size:22px;margin-bottom:2px}
+.t1{background:var(--plum-soft);flex:.35;color:var(--plum)}
+.t2{background:var(--cool-soft);flex:1;color:var(--cool)}
+.t3{background:var(--gain-soft);flex:.28;color:var(--gain)}
+
+/* ── drill ── */
+.drill{display:grid;gap:10px}
+.item{border:1.5px solid var(--rule);border-radius:12px;padding:14px 18px;background:#fff;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:17px}
+.op{font-family:var(--display);font-weight:800;border:1.5px solid var(--rule);background:var(--paper);
+  padding:7px 15px;border-radius:9px;cursor:pointer;font-size:14.5px;color:var(--ink)}
+.op:hover{border-color:var(--ink)}
+.op.bien{background:var(--mark);border-color:var(--mark);color:#fff}
+.op.mal{background:var(--no-soft);border-color:var(--no-line);color:var(--no);opacity:.65}
+.por{width:100%;font-size:15.5px;color:var(--ink-soft);display:none;padding-top:4px;
+  border-top:1px dashed var(--rule);margin-top:4px}
+.item.res .por{display:block}
+
+/* ── plan de 15 minutos ── */
+.plan{display:grid;gap:10px}
+.pp{display:flex;align-items:flex-start;gap:14px;border:1.5px solid var(--rule);border-radius:12px;
+  padding:14px 16px;background:#fff;cursor:pointer;text-align:left;width:100%}
+.pp .n{font-family:var(--display);font-weight:800;font-size:15px;color:#fff;background:var(--ink-soft);
+  border-radius:8px;padding:3px 10px;flex:none}
+.pp span.t{font-size:17px}
+.pp.ok{background:var(--mark-soft);border-color:var(--mark-line)}
+.pp.ok .n{background:var(--mark)}
+#planmin{font-family:var(--display);font-weight:800;font-size:15px;color:var(--ink-soft);margin-top:12px}
+
+/* ── modelo anotado ── */
+.modelo{background:#fff;border:1.5px solid var(--rule);border-radius:16px;padding:24px 26px;font-size:17.5px}
+.modelo p{margin-bottom:12px}
+.modelo .cab{font-family:var(--display);font-weight:800;font-size:20px;margin-bottom:4px}
+.modelo .meta{font-family:var(--display);font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:16px}
+mark.a{background:var(--cool-soft);border-bottom:2px solid var(--cool)}
+mark.b{background:var(--mark-soft);border-bottom:2px solid var(--mark)}
+mark.c{background:var(--gain-soft);border-bottom:2px solid var(--gain)}
+.leyenda{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:14.5px}
+.leyenda span{padding:6px 13px;border-radius:999px;font-family:var(--display);font-weight:800;font-size:13px}
+.la{background:var(--cool-soft);color:var(--cool)}
+.lb{background:var(--mark-soft);color:var(--mark)}
+.lc{background:var(--gain-soft);color:var(--gain)}
+
+/* ── cronómetro ── */
+#crono{font-family:var(--display);font-weight:800;font-size:clamp(62px,15vw,144px);line-height:1;
+  text-align:center;letter-spacing:-.045em;color:var(--plum)}
+#crono.f2{color:var(--cool)} #crono.f3{color:var(--gain)} #crono.rojo{color:var(--no)}
+#fase{text-align:center;font-family:var(--display);font-weight:800;font-size:21px;
+  color:var(--ink-soft);margin-top:2px}
+#sub{text-align:center;font-size:16px;color:var(--ink-soft);margin-top:6px}
+.cbtn{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.cb{font-family:var(--display);font-weight:800;font-size:16px;border:1.5px solid var(--ink);
+  background:var(--ink);color:var(--paper);padding:12px 30px;border-radius:10px;cursor:pointer}
+.cb.s{background:#fff;color:var(--ink)}
+.cb.p{background:var(--plum);border-color:var(--plum);color:#fff}
+
+/* ── rúbrica interactiva ── */
+.crit{border:1.5px solid var(--rule);border-radius:16px;padding:18px 20px;background:#fff;margin-bottom:12px}
+.crit .cab{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.crit h3{font-size:19px}
+.crit .max{font-family:var(--display);font-weight:800;font-size:13px;color:var(--ink-soft);margin-left:auto}
+.bandas{display:grid;gap:8px}
+.banda{border:1.5px solid var(--rule);border-radius:10px;padding:11px 14px;background:var(--paper);
+  cursor:pointer;font-size:16px;display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%}
+.banda b{font-family:var(--display);font-weight:800;flex:none;color:var(--ink-soft)}
+.banda:hover{border-color:var(--ink)}
+.banda.sel{background:var(--plum-soft);border-color:var(--plum)}
+.banda.sel b{color:var(--plum)}
+#total{margin-top:16px;border-radius:16px;padding:20px 24px;background:var(--ink);color:var(--paper);
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#total .n{font-family:var(--display);font-weight:800;font-size:44px;line-height:1}
+#total .txt{font-size:16.5px;max-width:52ch}
+
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:11px 28px;border-top:1px solid var(--rule);background:rgba(252,251,247,.86)}
+.nb{font-family:var(--display);font-weight:800;font-size:14px;border:1.5px solid var(--rule);
+  background:#fff;padding:9px 20px;border-radius:9px;cursor:pointer;color:var(--ink)}
+.nb:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#pos{font-family:var(--display);font-weight:800;font-size:13px;color:var(--ink-soft);letter-spacing:.12em}
+
+@media(max-width:780px){.g2,.g3{grid-template-columns:1fr}.tira{flex-direction:column}
+  main{padding:24px 18px 44px}header,footer{padding-left:16px;padding-right:16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="chip">Mock 01 · Paper 1</span>
+  <span id="etapa">Encuadre</span>
+  <span id="clock">00:00</span>
+  <button class="hb" id="b-clock">Empezar</button>
+</header>
+<div id="barra"><i></i></div>
+
+<main>
+
+<!-- 1 -->
+<section class="s on">
+  <div class="kicker">Banco de mocks · 1 de 12</div>
+  <h2>Hoy no doy clase.<br><em>Te tomo el tiempo.</em></h2>
+  <p class="lead">Un Paper 1 completo: setenta y cinco minutos, tres tareas, eliges una. Igual que en mayo. La diferencia es que hoy, cuando suene el reloj, sabrás exactamente qué nota te habrías puesto y por qué.</p>
+  <div class="g2">
+    <div class="box plum tope">
+      <span class="tag">Lo que pasa hoy</span>
+      <p>Escribes con el reloj corriendo, sin diccionario y sin parar. Después te corriges tú con los criterios de verdad.</p>
+    </div>
+    <div class="box cool tope">
+      <span class="tag">Yo también lo hice</span>
+      <p>Esta misma tarea la escribí yo con el cronómetro puesto. En la slide 8 la vas a ver entera, con los fallos incluidos.</p>
+      <p class="mano a">Nadie escribe limpio a la primera. Ni yo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="s">
+  <div class="kicker k2">Las reglas, en treinta segundos</div>
+  <h2>Setenta y cinco minutos.<br>Un texto. <u>Tres criterios.</u></h2>
+  <div class="g3">
+    <div class="box cool tope"><span class="tag">Duración</span><p class="puntos">75'</p><p style="margin-top:6px">Sin diccionario. Una sola tarea de las tres.</p></div>
+    <div class="box mark tope"><span class="tag">Extensión</span><p class="puntos">250–400</p><p style="margin-top:6px">Palabras en NM. En NS, de 450 a 600.</p></div>
+    <div class="box gain tope"><span class="tag">Puntos</span><p class="puntos">30</p><p style="margin-top:6px">Lengua 12 · Mensaje 12 · Comprensión conceptual 6.</p></div>
+  </div>
+  <div class="box no" style="margin-top:18px">
+    <span class="tag">El malentendido caro</span>
+    <p>Casi todo el mundo cree que Paper 1 mide español. Mide <b>tres cosas a la vez</b>, y la lengua es solo una. Puedes escribir un español impecable en el formato equivocado y perder un tercio de la nota sin cometer una sola falta.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="s">
+  <div class="kicker k3">Elige una · no se cambia después</div>
+  <h2>Las tres tareas.</h2>
+  <p class="lead">Lee las tres una vez. Elige en menos de dos minutos: dudar cuesta más nota que elegir regular.</p>
+
+  <div class="tarea">
+    <span class="num">Tarea 1 · Identidades</span>
+    <p class="enun">Tu instituto ha propuesto una semana entera sin teléfonos móviles. Tú la has vivido. Escribe un texto para la revista del centro en el que cuentes tu experiencia y expliques si la repetirías.</p>
+    <div class="tipos"><span class="tipo">Entrada de blog</span><span class="tipo">Artículo</span><span class="tipo">Carta al director</span></div>
+  </div>
+
+  <div class="tarea t-b">
+    <span class="num">Tarea 2 · Organización social</span>
+    <p class="enun">El ayuntamiento de tu ciudad quiere cerrar al tráfico la calle donde está tu instituto. Escribe un texto dirigido a las autoridades defendiendo tu postura, a favor o en contra.</p>
+    <div class="tipos"><span class="tipo">Carta formal</span><span class="tipo">Discurso</span><span class="tipo">Propuesta</span></div>
+  </div>
+
+  <div class="tarea t-c">
+    <span class="num">Tarea 3 · Experiencias</span>
+    <p class="enun">Has pasado un mes viviendo con una familia en otro país. Escribe un texto para tus compañeros contando qué te sorprendió y qué te llevas de esa experiencia.</p>
+    <div class="tipos"><span class="tipo">Entrada de diario</span><span class="tipo">Entrada de blog</span><span class="tipo">Correo personal</span></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="s">
+  <div class="kicker k4">Los quince minutos que deciden la nota</div>
+  <h2>No empieces<br>a escribir <em>todavía</em>.</h2>
+  <p class="lead">Cinco decisiones. Ninguna es de gramática. Púlsalas solo cuando las tengas resueltas en voz alta.</p>
+  <div class="plan" id="plan"></div>
+  <p id="planmin">0 de 5 decisiones tomadas</p>
+  <div class="box gain" style="margin-top:16px">
+    <p class="mano">Quince minutos planificando y cincuenta escribiendo rinden más que setenta y cinco escribiendo.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="s">
+  <div class="kicker k2">Drill · seis frases</div>
+  <h2>¿Convención<br>o <u>relleno</u>?</h2>
+  <p class="lead">El criterio C no premia lo bonito: premia lo que <b>solo aparece en ese tipo de texto</b>. Dilo en voz alta antes de pulsar.</p>
+  <div class="drill" id="drill"></div>
+</section>
+
+<!-- 6 -->
+<section class="s">
+  <div class="kicker k3">El registro</div>
+  <h2>Formal no significa<br><em>vago</em>.</h2>
+  <div class="g2">
+    <div class="box no tope">
+      <span class="tag">Lo que suena a manual</span>
+      <p>«En mi opinión, el uso del teléfono móvil tiene aspectos positivos y aspectos negativos. Hay gente que piensa una cosa y gente que piensa otra.»</p>
+      <p class="mano">No dice nada. El examinador no puede puntuar una idea que no existe.</p>
+    </div>
+    <div class="box mark tope">
+      <span class="tag">Lo mismo, con postura</span>
+      <p>«Estimado director: la semana sin móvil funcionó, pero no por lo que usted cree. No aprendimos a concentrarnos. Aprendimos a aburrirnos juntos.»</p>
+      <p class="mano v">Formal, y con algo que defender. Eso es criterio B.</p>
+    </div>
+  </div>
+  <div class="box plum" style="margin-top:18px">
+    <span class="tag">La regla de hoy</span>
+    <p style="font-size:19px"><b>Una postura discutible en las tres primeras líneas.</b> Si nadie puede estar en desacuerdo con tu primer párrafo, ese párrafo no puntúa.</p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="s">
+  <div class="kicker">Ahora tú · silencio total</div>
+  <h2>El reloj.</h2>
+  <div class="tira">
+    <div class="t1"><b>15'</b>Planificar</div>
+    <div class="t2"><b>50'</b>Escribir sin parar</div>
+    <div class="t3"><b>10'</b>Revisar</div>
+  </div>
+  <div id="crono">75:00</div>
+  <div id="fase">Pulsa empezar</div>
+  <div id="sub">Sin diccionario. Sin preguntar. Sin borrar párrafos enteros.</div>
+  <div class="cbtn">
+    <button class="cb p" id="c-go">Empezar</button>
+    <button class="cb s" id="c-reset">Reiniciar</button>
+    <button class="cb s" id="c-demo">Modo demostración (3 min)</button>
+  </div>
+  <div class="box no" style="margin-top:22px">
+    <span class="tag">En los últimos diez minutos</span>
+    <p>No reescribas. Revisa solo tres cosas: <b>concordancias</b>, <b>tiempos verbales</b> y que el <b>formato</b> esté completo (encabezado, firma, fecha, lo que pida tu tipo de texto).</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="s">
+  <div class="kicker k2">Hecho por mí, con el reloj puesto</div>
+  <h2>Mi versión.<br><em>Fallos incluidos.</em></h2>
+  <p class="lead">Escribí la tarea 1 en cincuenta minutos, sin diccionario. Esto es lo que salió. Los colores son los tres criterios.</p>
+  <div class="modelo">
+    <div class="cab">Siete días sin pantalla (y lo que nadie contó)</div>
+    <div class="meta">Entrada de blog · revista del centro · 6 de octubre</div>
+    <p><mark class="c">El lunes por la mañana entregamos los móviles en una caja de cartón.</mark> Sonaba a castigo y, sinceramente, yo pensaba durar dos días como mucho.</p>
+    <p><mark class="b">Duré los siete, y lo peor no fue lo que esperaba.</mark> No eché de menos las redes ni los vídeos. Lo que me descolocó fue el silencio del autobús: cuarenta minutos cada mañana mirando por la ventana, sin nada que hacer con las manos.</p>
+    <p>El miércoles pasó algo raro. <mark class="a">Como no teníamos nada que mirar, empezamos a hablar</mark> — y no de cosas importantes, sino de tonterías, de profesores, de la comida del comedor. <mark class="b">Descubrí que a mi compañero de al lado le gusta el mismo grupo que a mí. Llevábamos dos años sentados juntos.</mark></p>
+    <p><mark class="c">¿La repetiría? Sí, pero no por los motivos que da la dirección.</mark> <mark class="b">No aprendimos a concentrarnos mejor: aprendimos a aburrirnos juntos, que es distinto y probablemente más útil.</mark></p>
+    <div class="leyenda">
+      <span class="la">A · Lengua</span>
+      <span class="lb">B · Mensaje con postura</span>
+      <span class="lc">C · Convenciones del blog</span>
+    </div>
+  </div>
+  <div class="g2" style="margin-top:18px">
+    <div class="box no"><span class="tag">Lo que me falló a mí</span><p>Empecé sin título y lo puse al final, con prisa. Y en el minuto 40 me di cuenta de que no había dado ninguna fecha concreta.</p></div>
+    <div class="box mark"><span class="tag">Lo que sí hice bien</span><p>La postura está en la línea dos y se sostiene hasta el final. El cierre no resume: añade.</p></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="s">
+  <div class="kicker k5">Te corriges tú</div>
+  <h2>Ponte la nota.<br><u>Con los criterios de verdad.</u></h2>
+  <p class="lead">Lee tu texto una vez por criterio, no los tres a la vez. Elige la banda que describa lo que hay escrito, no lo que querías escribir.</p>
+  <div id="rubrica"></div>
+  <div id="total"><span class="n">—</span><span class="txt">Elige una banda en cada criterio.</span></div>
+</section>
+
+<!-- 10 -->
+<section class="s">
+  <div class="kicker k5">Los cuatro fallos caros</div>
+  <h2>Dónde se cae<br>la nota.</h2>
+  <ul class="lista">
+    <li><b>Formato incompleto.</b> Un blog sin título, una carta sin despedida. Es el punto más barato del examen y es el que más se pierde.</li>
+    <li><b>Neutralidad.</b> «Hay opiniones para todos los gustos» no es una idea. Si nadie puede discutirlo, no puntúa.</li>
+    <li><b>El párrafo eterno.</b> Cuatro párrafos con aire se leen mejor que dos bloques. El examinador lee cientos.</li>
+    <li><b>Corregirte a media frase.</b> Tacha, sigue y no vuelvas. Parar cuesta más minutos que el error que ibas a evitar.</li>
+  </ul>
+  <div class="box gain" style="margin-top:18px">
+    <p class="mano">Si te sobran cinco minutos, cuenta párrafos. No busques faltas.</p>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="s">
+  <div class="kicker k4">Lo que te llevas</div>
+  <h2>Tres cosas.<br>Y el <em>siguiente mock</em>.</h2>
+  <div class="g3">
+    <div class="box plum tope"><span class="tag">01</span><p><b>Elige en dos minutos y planifica en quince.</b> El tiempo se gana antes de escribir, no escribiendo rápido.</p></div>
+    <div class="box mark tope"><span class="tag">02</span><p><b>Postura discutible en las tres primeras líneas.</b> Es lo que separa un 4 de un 6 en el criterio B.</p></div>
+    <div class="box gain tope"><span class="tag">03</span><p><b>El formato es nota regalada.</b> Título, fecha, firma, cierre: se comprueban en treinta segundos.</p></div>
+  </div>
+  <div class="box" style="margin-top:20px">
+    <span class="tag">Tarea</span>
+    <p>Reescribe <b>solo el primer párrafo</b> de tu texto, con la postura en la línea dos. Nada más. Diez minutos. Ese párrafo es el material con el que abrimos la próxima sesión.</p>
+  </div>
+  <div class="box cool" style="margin-top:14px">
+    <span class="tag">Mock 02</span>
+    <p>Paper 2, comprensión de lectura, con el mismo reloj. Cómo atacar un texto que no entiendes entero y aun así contestar bien.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <button class="nb" id="prev">← Anterior</button>
+  <span id="pos">01 / 11</span>
+  <button class="nb" id="next">Siguiente →</button>
+</footer>
+
+<script>
+/* ── navegación ── */
+const S=[...document.querySelectorAll('.s')];
+const ETAPAS=['Encuadre','Las reglas','Las tareas','Planificar','Drill','Registro','Escribe él','Modelo del profe','Rúbrica','Fallos caros','Cierre'];
+let i=0;
+function ir(n){
+  i=Math.max(0,Math.min(S.length-1,n));
+  S.forEach((s,k)=>s.classList.toggle('on',k===i));
+  document.getElementById('pos').textContent=String(i+1).padStart(2,'0')+' / '+String(S.length).padStart(2,'0');
+  document.getElementById('etapa').textContent=ETAPAS[i]||'';
+  document.querySelector('#barra i').style.width=((i)/(S.length-1)*100)+'%';
+  document.querySelector('main').scrollTop=0;
+}
+document.getElementById('next').onclick=()=>ir(i+1);
+document.getElementById('prev').onclick=()=>ir(i-1);
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+  if(e.key==='ArrowRight')ir(i+1);
+  if(e.key==='ArrowLeft')ir(i-1);
+});
+
+/* ── reloj de sesión ── */
+let seg=0,va=false,idr=null;
+document.getElementById('b-clock').onclick=function(){
+  va=!va;this.textContent=va?'Pausa':'Seguir';
+  if(va)idr=setInterval(()=>{seg++;
+    document.getElementById('clock').textContent=
+      String(Math.floor(seg/60)).padStart(2,'0')+':'+String(seg%60).padStart(2,'0');},1000);
+  else clearInterval(idr);
+};
+
+/* ── plan de 15 minutos ── */
+const PLAN=[
+ ['Tarea','¿Cuál de las tres? Decidido y no se vuelve atrás.'],
+ ['Tipo de texto','¿Blog, carta o discurso? De él salen el formato y medio criterio C.'],
+ ['Destinatario','¿A quién le hablas? Eso fija el tú o el usted de todo el texto.'],
+ ['Postura','Una frase que alguien pueda discutir. Escríbela literal en el margen.'],
+ ['Cuatro párrafos','Cuatro etiquetas de tres palabras. No frases: etiquetas.']
+];
+const cp=document.getElementById('plan');
+PLAN.forEach((p,k)=>{
+  const b=document.createElement('button');b.className='pp';
+  b.innerHTML=`<span class="n">${k+1}</span><span class="t"><b>${p[0]}.</b> ${p[1]}</span>`;
+  b.onclick=()=>{b.classList.toggle('ok');
+    document.getElementById('planmin').textContent=
+      document.querySelectorAll('.pp.ok').length+' de 5 decisiones tomadas';};
+  cp.appendChild(b);
+});
+
+/* ── drill ── */
+const D=[
+ {f:'«Estimado señor director:»',ok:'Convención',por:'Encabezado con destinatario nombrado. Es carta y se ve en la primera línea.'},
+ {f:'«En conclusión, hay muchos aspectos que considerar.»',ok:'Relleno',por:'Cierra sin añadir nada. Ocupa líneas y no puntúa en ningún criterio.'},
+ {f:'«Publicado el 6 de octubre · 4 comentarios»',ok:'Convención',por:'Solo existe en un blog. Criterio C casi gratis.'},
+ {f:'«Como todos sabemos, la tecnología avanza muy rápido.»',ok:'Relleno',por:'Frase de arranque comodín. El examinador la ha leído doscientas veces hoy.'},
+ {f:'«Buenos días a todos los presentes. Gracias por estar aquí.»',ok:'Convención',por:'Apertura de discurso: hay público y hay voz. El tipo de texto se identifica solo.'},
+ {f:'«Este tema es muy interesante e importante para los jóvenes.»',ok:'Relleno',por:'Adjetivos sin contenido. Sustitúyelo por un dato o un ejemplo tuyo.'}
+];
+const dr=document.getElementById('drill');
+D.forEach(x=>{
+  const d=document.createElement('div');d.className='item';
+  d.innerHTML=`<span style="flex:1;min-width:250px">${x.f}</span>`;
+  ['Convención','Relleno'].forEach(o=>{
+    const b=document.createElement('button');b.className='op';b.textContent=o;
+    b.onclick=()=>{d.classList.add('res');
+      [...d.querySelectorAll('.op')].forEach(z=>z.className='op'+(z.textContent===x.ok?' bien':' mal'));};
+    d.appendChild(b);
+  });
+  const p=document.createElement('span');p.className='por';p.textContent=x.por;d.appendChild(p);
+  dr.appendChild(d);
+});
+
+/* ── cronómetro de examen ── */
+const FASES=[[900,'Planificar','Nada de escribir todavía. Las cinco decisiones.'],
+             [3000,'Escribir sin parar','Si te trabas, deja un hueco y sigue.'],
+             [600,'Revisar','Concordancias, tiempos y formato. No reescribas.']];
+let TOT=4500,rest=TOT,cva=false,cid=null;
+function pintaC(){
+  const m=Math.floor(rest/60),s=rest%60;
+  const el=document.getElementById('crono');
+  el.textContent=m+':'+String(s).padStart(2,'0');
+  let ac=TOT,txt='Tiempo.',sub='',cl=3;
+  const esc=TOT/4500;
+  for(let k=0;k<FASES.length;k++){
+    const dur=FASES[k][0]*esc;
+    if(rest>ac-dur-0.5){txt=FASES[k][1];sub=FASES[k][2];cl=k+1;break}
+    ac-=dur;
+  }
+  el.className=rest<=60*esc&&rest>0?'rojo':'f'+cl;
+  document.getElementById('fase').textContent=rest>0?txt:'Tiempo. Bolígrafos abajo.';
+  document.getElementById('sub').textContent=rest>0?sub:'Ahora vas a corregirte tú.';
+}
+function arranca(){
+  cva=!cva;const b=document.getElementById('c-go');b.textContent=cva?'Pausa':'Seguir';
+  if(cva)cid=setInterval(()=>{if(rest>0){rest--;pintaC()}else{clearInterval(cid);cva=false;
+    document.getElementById('c-go').textContent='Empezar'}},1000);
+  else clearInterval(cid);
+}
+document.getElementById('c-go').onclick=arranca;
+document.getElementById('c-reset').onclick=()=>{
+  clearInterval(cid);cva=false;TOT=4500;rest=TOT;pintaC();
+  document.getElementById('c-go').textContent='Empezar';};
+document.getElementById('c-demo').onclick=()=>{
+  clearInterval(cid);cva=false;TOT=180;rest=TOT;pintaC();
+  document.getElementById('c-go').textContent='Empezar';};
+
+/* ── rúbrica interactiva ── */
+const R=[
+ {id:'A',n:'Criterio A · Lengua',max:12,
+  b:[[3,'Vocabulario básico y errores que a veces impiden entender.'],
+     [6,'Vocabulario suficiente; los errores no impiden entender.'],
+     [9,'Vocabulario variado y estructuras complejas que casi siempre funcionan.'],
+     [12,'Vocabulario preciso y variedad de estructuras; los errores son raros.']]},
+ {id:'B',n:'Criterio B · Mensaje',max:12,
+  b:[[3,'Las ideas están, pero sueltas y sin desarrollo.'],
+     [6,'Ideas relevantes con algún desarrollo; el orden se sigue.'],
+     [9,'Ideas desarrolladas con ejemplos propios y una línea clara.'],
+     [12,'Postura sostenida de principio a fin, con ejemplos concretos y cierre que añade.']]},
+ {id:'C',n:'Criterio C · Comprensión conceptual',max:6,
+  b:[[2,'El tipo de texto apenas se reconoce; registro inestable.'],
+     [4,'Tipo de texto reconocible y registro adecuado casi siempre.'],
+     [6,'Convenciones completas, registro constante y destinatario claro en todo el texto.']]}
+];
+const cont=document.getElementById('rubrica');
+const puntos={};
+R.forEach(c=>{
+  const d=document.createElement('div');d.className='crit';
+  d.innerHTML=`<div class="cab"><h3>${c.n}</h3><span class="max">de ${c.max}</span></div>`;
+  const bs=document.createElement('div');bs.className='bandas';
+  c.b.forEach(([v,txt])=>{
+    const b=document.createElement('button');b.className='banda';
+    b.innerHTML=`<b>${v}</b><span>${txt}</span>`;
+    b.onclick=()=>{[...bs.children].forEach(z=>z.classList.remove('sel'));
+      b.classList.add('sel');puntos[c.id]=v;pintaTotal();};
+    bs.appendChild(b);
+  });
+  d.appendChild(bs);cont.appendChild(d);
+});
+function pintaTotal(){
+  const t=document.getElementById('total');
+  const ks=Object.keys(puntos);
+  if(ks.length<3){t.querySelector('.n').textContent='—';
+    t.querySelector('.txt').textContent='Elige una banda en cada criterio. Faltan '+(3-ks.length)+'.';return}
+  const s=puntos.A+puntos.B+puntos.C;
+  t.querySelector('.n').textContent=s+' / 30';
+  let msg;
+  if(s>=25)msg='Nivel de 6-7. Lo que te queda no es lengua: es precisión y cierres que añadan.';
+  else if(s>=19)msg='Nivel de 5. El salto está casi siempre en el criterio B: postura y ejemplos propios.';
+  else if(s>=13)msg='Nivel de 4. Mira primero el criterio C: el formato completo son puntos rápidos.';
+  else msg='Todavía no. Elige un solo criterio para las próximas tres sesiones y olvida los otros dos.';
+  t.querySelector('.txt').textContent=msg;
+}
+
+pintaC();ir(0);
+</script>
+</body>
+</html>

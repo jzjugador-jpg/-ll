@@ -1,0 +1,17 @@
+{
+ "head": "head2.html",
+ "css": "lalo2.css",
+ "js": "lalo2.js",
+ "out": "../../clases/clase-cuerpo-lalo-mueve-los-brazos.html",
+ "ph": {
+  "MARCA": "El gimnasio de Lalo",
+  "TITULO": "El gimnasio de Lalo",
+  "SUBT": "¡Mueve los brazos! 💪",
+  "VAMOS": "💪",
+  "HOLA": "¡Hola! Soy Lalo. ¡Hoy soy entrenador! ¿Estás listo para moverte?",
+  "HOLA_EN": "Hi! I'm Lalo. Today I'm a coach! Ready to move?",
+  "NOTA_INICIO": "<b>Inicio (2 min): el deber de la clase 1.</b> Si trae la cara que pintó su familia, que la enseñe y diga dos órdenes: <q>Pinta el pelo de azul.</q><span class=\"guion\">\"¡Qué cara tan loca! Hoy no pintamos caras… ¡hoy nos movemos! Lalo es entrenador.\"</span>Prueba el sonido con 🔊 Probar. Hay música en las actividades 8 y 9: en Preply, comparte la pestaña <b>con audio</b>.",
+  "NOTA_MENU": "<b>Cómo va la clase:</b> 9 juegos cortos, cada uno se cierra solo y da una estrella. La frase de hoy es una sola: <b>«Mueve + los brazos»</b>, la misma forma que «Pinta…» de la clase 1.<span class=\"guion\">\"Nueve juegos, nueve estrellas… ¡y certificado de entrenador!\"</span><b>Criterio general:</b> a los 7 años la atención dura unos 5 minutos: no alargues ningún juego. Si se cansa, ve al 8 (baile, de pie). Se pueden saltar el 3 y el 5.",
+  "NOTA_CERT": "<b>Cierre:</b> haced juntos su baile una vez más, de pie, diciendo las órdenes.<span class=\"guion\">\"¡Eres un entrenador! En casa, tú mandas: «¡Mueve la cabeza!».\"</span>"
+ }
+}

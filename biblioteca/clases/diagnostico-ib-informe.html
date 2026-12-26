@@ -1,0 +1,544 @@
+<!--META
+titulo: Diagnóstico IB · 45 minutos y un informe
+tema: diagnostico IB Spanish B, las cuatro pruebas, banda prevista e informe para la familia
+objetivo: Sale con un informe escrito que dice su banda prevista, sus tres puntos débiles y por qué sesión empieza.
+nivel: B1-B2
+edad: 15-18
+duracion: 45
+personaje: ninguno
+serie: Banco de mocks IB (0 de 12)
+mecanicas: consola de diagnostico, cuatro pruebas cronometradas, panel de bandas, informe imprimible, guia del profe aparte
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnóstico IB Spanish B · 45 minutos y un informe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FCFBF7; --ink:#161C2B; --ink-soft:#5A6779; --rule:#E1E4EC;
+  --mark:#0E7C5A; --mark-soft:#E4F4EC; --mark-line:#9AD5BB;
+  --gain:#C2700B; --gain-soft:#FDF0DC; --gain-line:#F0C989;
+  --no:#C0392B;   --no-soft:#FCEAE7;   --no-line:#EEB6AE;
+  --cool:#2B5FA8; --cool-soft:#E6EEFA; --cool-line:#B6CDEC;
+  --plum:#6A4C93; --plum-soft:#F0EAF8; --plum-line:#C9B6E4;
+  --teal:#0E6E86; --teal-soft:#E3F1F5; --teal-line:#A6D0DC;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Literata",Georgia,serif;
+  --hand:"Caveat",cursive;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:var(--body);color:var(--ink);line-height:1.55;overflow:hidden;
+  background:
+   radial-gradient(1000px 500px at 0% -6%, #E9F2F6 0%, transparent 60%),
+   radial-gradient(900px 460px at 100% 0%, #F3ECFB 0%, transparent 58%),
+   var(--paper)}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.025em}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
+
+header{display:flex;align-items:center;gap:14px;padding:12px 28px;border-bottom:1px solid var(--rule);
+  background:rgba(252,251,247,.86);backdrop-filter:blur(10px)}
+.chip{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.13em;text-transform:uppercase;
+  padding:5px 11px;border-radius:999px;background:var(--teal);color:#fff}
+#etapa{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-soft)}
+#nom{margin-left:auto;border:1.5px solid var(--rule);border-radius:9px;padding:6px 12px;
+  font-family:var(--body);font-size:14px;background:#fff;color:var(--ink);width:190px}
+#clock{font-family:var(--display);font-weight:800;font-size:17px;background:var(--ink);color:var(--paper);
+  padding:5px 14px;border-radius:8px}
+.hb{border:1.5px solid var(--rule);background:#fff;font-family:var(--display);font-weight:600;font-size:13px;
+  padding:6px 14px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.hb:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#barra{height:4px;background:var(--rule)}
+#barra i{display:block;height:100%;width:0;transition:width .35s ease;
+  background:linear-gradient(90deg,var(--teal),var(--cool),var(--plum),var(--gain),var(--mark))}
+
+main{height:calc(100vh - 116px);overflow:auto;padding:32px 28px 56px}
+.s{display:none;max-width:980px;margin:0 auto}
+.s.on{display:block;animation:e .34s ease}
+@keyframes e{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kicker{font-family:var(--display);font-size:12.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+  margin-bottom:10px;display:inline-block;padding:5px 12px;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
+.kicker.k2{background:var(--cool-soft);color:var(--cool)}
+.kicker.k3{background:var(--gain-soft);color:var(--gain)}
+.kicker.k4{background:var(--plum-soft);color:var(--plum)}
+.kicker.k5{background:var(--mark-soft);color:var(--mark)}
+h2{font-size:clamp(28px,5.2vw,54px);line-height:1.02;margin-bottom:16px}
+h2 em{font-style:normal;background:linear-gradient(180deg,transparent 62%,var(--teal-line) 62%);padding:0 .06em}
+h2 u{text-decoration:none;color:var(--plum)}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--ink-soft);max-width:70ch;margin-bottom:22px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.box{border:1.5px solid var(--rule);border-radius:16px;padding:20px;background:#fff}
+.box.tope{border-top-width:6px}
+.box.mark{background:var(--mark-soft);border-color:var(--mark-line)} .box.mark.tope{border-top-color:var(--mark)}
+.box.gain{background:var(--gain-soft);border-color:var(--gain-line)} .box.gain.tope{border-top-color:var(--gain)}
+.box.no{background:var(--no-soft);border-color:var(--no-line)}       .box.no.tope{border-top-color:var(--no)}
+.box.cool{background:var(--cool-soft);border-color:var(--cool-line)} .box.cool.tope{border-top-color:var(--cool)}
+.box.plum{background:var(--plum-soft);border-color:var(--plum-line)} .box.plum.tope{border-top-color:var(--plum)}
+.box.teal{background:var(--teal-soft);border-color:var(--teal-line)} .box.teal.tope{border-top-color:var(--teal)}
+.tag{font-family:var(--display);font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-soft);display:block;margin-bottom:7px}
+.mano{font-family:var(--hand);font-size:23px;line-height:1.25;color:var(--no)}
+.mano.v{color:var(--mark)} .mano.a{color:var(--cool)} .mano.t{color:var(--teal)}
+ul.lista{margin:10px 0 0 20px} ul.lista li{margin-bottom:9px;font-size:17px}
+.puntos{font-family:var(--display);font-weight:800;font-size:34px;line-height:1}
+
+/* texto de lectura */
+.texto{background:#fff;border:1.5px solid var(--rule);border-left:8px solid var(--cool);border-radius:14px;
+  padding:22px 24px;font-size:17.5px}
+.texto p{margin-bottom:11px}
+.preg{display:grid;gap:9px;margin-top:16px}
+.preg div{background:#fff;border:1.5px solid var(--rule);border-radius:11px;padding:12px 16px;font-size:16.5px}
+.preg b{font-family:var(--display);color:var(--cool);margin-right:8px}
+
+/* cronómetro */
+#crono{font-family:var(--display);font-weight:800;font-size:clamp(58px,13vw,120px);line-height:1;
+  text-align:center;letter-spacing:-.045em;color:var(--teal)}
+#crono.rojo{color:var(--no)}
+#fase{text-align:center;font-family:var(--display);font-weight:800;font-size:19px;color:var(--ink-soft);margin-top:2px}
+.cbtn{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.cb{font-family:var(--display);font-weight:800;font-size:15.5px;border:1.5px solid var(--ink);background:var(--ink);
+  color:var(--paper);padding:11px 26px;border-radius:10px;cursor:pointer}
+.cb.s{background:#fff;color:var(--ink)}
+.cb.t{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* radar de gramática */
+.drill{display:grid;gap:10px}
+.item{border:1.5px solid var(--rule);border-radius:12px;padding:13px 17px;background:#fff;display:flex;
+  align-items:center;gap:12px;flex-wrap:wrap;font-size:17px}
+.op{font-family:var(--display);font-weight:800;border:1.5px solid var(--rule);background:var(--paper);
+  padding:7px 15px;border-radius:9px;cursor:pointer;font-size:14.5px;color:var(--ink)}
+.op:hover{border-color:var(--ink)}
+.op.bien{background:var(--mark);border-color:var(--mark);color:#fff}
+.op.mal{background:var(--no-soft);border-color:var(--no-line);color:var(--no);opacity:.65}
+.por{width:100%;font-size:15.5px;color:var(--ink-soft);display:none;border-top:1px dashed var(--rule);
+  margin-top:4px;padding-top:4px}
+.item.res .por{display:block}
+#marcador{font-family:var(--display);font-weight:800;font-size:16px;color:var(--ink-soft);margin-top:14px}
+
+/* panel de bandas */
+.crit{border:1.5px solid var(--rule);border-radius:16px;padding:16px 18px;background:#fff;margin-bottom:11px}
+.crit .cab{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+.crit h3{font-size:18px}
+.crit .not{font-size:14.5px;color:var(--ink-soft);margin-left:auto}
+.bandas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.banda{border:1.5px solid var(--rule);border-radius:10px;padding:11px 13px;background:var(--paper);cursor:pointer;
+  font-size:15.5px;text-align:left}
+.banda b{font-family:var(--display);display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:3px}
+.banda:hover{border-color:var(--ink)}
+.banda.sel{background:var(--teal-soft);border-color:var(--teal)}
+.banda.sel b{color:var(--teal)}
+
+/* informe */
+#informe{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:30px 32px}
+#informe .cabi{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);
+  padding-bottom:16px;margin-bottom:20px}
+#informe h3{font-size:26px}
+#informe .fecha{font-family:var(--display);font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);margin-left:auto;text-align:right}
+.banda-grande{display:flex;align-items:center;gap:20px;background:var(--plum-soft);border:1.5px solid var(--plum-line);
+  border-radius:14px;padding:18px 22px;margin-bottom:18px;flex-wrap:wrap}
+.banda-grande .n{font-family:var(--display);font-weight:800;font-size:60px;line-height:1;color:var(--plum)}
+.banda-grande .t{font-size:17px;max-width:52ch}
+#informe h4{font-family:var(--display);font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);margin:18px 0 8px}
+#informe ol{margin-left:20px} #informe ol li{font-size:17px;margin-bottom:7px}
+.plan-tabla{width:100%;border-collapse:collapse;margin-top:6px}
+.plan-tabla td{border-bottom:1px solid var(--rule);padding:9px 6px;font-size:16px;vertical-align:top}
+.plan-tabla td:first-child{font-family:var(--display);font-weight:800;color:var(--teal);width:92px;white-space:nowrap}
+.firma{font-family:var(--hand);font-size:26px;color:var(--ink);margin-top:22px}
+
+@media print{
+  body{overflow:visible;background:#fff}
+  header,footer,#barra,.noimp{display:none!important}
+  main{height:auto;overflow:visible;padding:0}
+  .s{display:none!important} .s.imp{display:block!important}
+  #informe{border:none;padding:0}
+}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 28px;
+  border-top:1px solid var(--rule);background:rgba(252,251,247,.86)}
+.nb{font-family:var(--display);font-weight:800;font-size:14px;border:1.5px solid var(--rule);background:#fff;
+  padding:9px 20px;border-radius:9px;cursor:pointer;color:var(--ink)}
+.nb:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#pos{font-family:var(--display);font-weight:800;font-size:13px;color:var(--ink-soft);letter-spacing:.12em}
+@media(max-width:780px){.g2,.g3,.g4,.bandas{grid-template-columns:1fr}
+  main{padding:24px 18px 44px}header,footer{padding-left:16px;padding-right:16px}#nom{width:130px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="chip">Diagnóstico IB</span>
+  <span id="etapa">Encuadre</span>
+  <input id="nom" placeholder="Nombre del alumno">
+  <span id="clock">00:00</span>
+  <button class="hb" id="b-clock">Empezar</button>
+</header>
+<div id="barra"><i></i></div>
+
+<main>
+
+<!-- 1 -->
+<section class="s on">
+  <div class="kicker">Sesión 0 · antes de empezar el curso</div>
+  <h2>Cuarenta y cinco minutos.<br>Y un <em>informe</em>.</h2>
+  <p class="lead">Hoy no aprendes nada. Hago cuatro pruebas cortas, una por cada cosa que mide el examen, y al terminar sales con un documento escrito: tu banda prevista hoy, tus tres puntos débiles y por qué sesión empieza tu curso.</p>
+  <div class="g3">
+    <div class="box teal tope"><span class="tag">Lo que no es</span><p>No es una clase de prueba en la que intento venderte algo mientras hablamos de tus aficiones.</p></div>
+    <div class="box cool tope"><span class="tag">Lo que sí es</span><p>Cuatro tareas reales del examen, cronometradas, puntuadas delante de ti con los criterios oficiales.</p></div>
+    <div class="box plum tope"><span class="tag">Lo que te llevas</span><p>Un informe de una página. Es tuyo aunque no vuelvas.</p></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="s">
+  <div class="kicker k2">El mapa de los 45 minutos</div>
+  <h2>Cuatro pruebas.<br>Ninguna <u>sorpresa</u>.</h2>
+  <div class="g4">
+    <div class="box cool tope"><span class="tag">10 min</span><h3>Lectura</h3><p>Un texto auténtico y cuatro preguntas. Mide si aguantas un texto que no entiendes entero.</p></div>
+    <div class="box gain tope"><span class="tag">12 min</span><h3>Escritura</h3><p>Un párrafo con el reloj puesto. Mide postura, registro y control del tiempo.</p></div>
+    <div class="box mark tope"><span class="tag">8 min</span><h3>Oral</h3><p>Dos minutos hablando de una imagen. Mide si describes o si cuentas.</p></div>
+    <div class="box plum tope"><span class="tag">8 min</span><h3>Radar</h3><p>Ocho frases. Localiza en qué punto exacto de la gramática se te va la nota.</p></div>
+  </div>
+  <div class="box no" style="margin-top:18px">
+    <p class="mano">Nada de lo de hoy se corrige mientras lo haces. Si me preguntas si está bien, te voy a decir que sigas.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="s">
+  <div class="kicker k2">Prueba 1 · lectura · diez minutos</div>
+  <h2>Un texto que<br>no vas a entender <em>entero</em>.</h2>
+  <div class="texto">
+    <p><b>Los pueblos que se apagan los domingos</b></p>
+    <p>En algunas comarcas del interior peninsular, el domingo por la tarde se ha convertido en un espejo incómodo. Los jóvenes que estudian fuera recogen sus cosas, cargan el coche y desaparecen hasta el viernes. Lo que queda es un pueblo que funciona a media máquina: la panadería abre, el bar abre, pero la plaza se queda en silencio.</p>
+    <p>No es un fenómeno nuevo, aunque sí más visible desde que el teletrabajo prometió lo contrario. Algunos ayuntamientos han intentado revertirlo con alquileres casi simbólicos y fibra óptica en cada casa. Los resultados son desiguales: llegan familias, sí, pero pocas se quedan más de dos inviernos.</p>
+    <p>Los que sí se quedan cuentan casi siempre lo mismo. No los retuvo el precio de la vivienda ni la conexión a internet, sino haber encontrado a alguien con quien hablar los domingos por la tarde.</p>
+  </div>
+  <div class="preg">
+    <div><b>01</b>¿Qué queda en el pueblo el domingo por la tarde, según el texto?</div>
+    <div><b>02</b>¿Qué han hecho algunos ayuntamientos para atraer gente?</div>
+    <div><b>03</b>«Los resultados son desiguales.» ¿Qué quiere decir aquí «desiguales»?</div>
+    <div><b>04</b>Según el último párrafo, ¿qué hace que una familia se quede?</div>
+  </div>
+  <p class="lead" style="margin-top:16px">Contesta en español, con tus palabras. Si una palabra no la conoces, sáltala y sigue: eso también lo estoy midiendo.</p>
+</section>
+
+<!-- 4 -->
+<section class="s">
+  <div class="kicker k3">Prueba 2 · escritura · doce minutos</div>
+  <h2>Escribe.<br>Sin parar y sin <em>diccionario</em>.</h2>
+  <div class="box gain tope" style="margin-bottom:16px">
+    <span class="tag">La tarea</span>
+    <p style="font-size:19px">Tu instituto quiere prohibir los móviles durante todo el día. Escribe una entrada de blog para la revista del centro con tu postura. Entre 120 y 150 palabras.</p>
+  </div>
+  <div id="crono">12:00</div>
+  <div id="fase">Pulsa empezar</div>
+  <div class="cbtn noimp">
+    <button class="cb t" id="c-go">Empezar</button>
+    <button class="cb s" id="c-12">12 min · escritura</button>
+    <button class="cb s" id="c-2">2 min · oral</button>
+  </div>
+  <div class="box cool" style="margin-top:20px">
+    <p class="mano a">Si te trabas con una palabra, escríbela en inglés entre corchetes y sigue. Perder treinta segundos buscando una palabra cuesta más que la palabra.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="s">
+  <div class="kicker k5">Prueba 3 · oral · dos minutos</div>
+  <h2>Ahora <u>en voz alta</u>.</h2>
+  <div class="box mark tope" style="margin-bottom:16px">
+    <span class="tag">La imagen</span>
+    <p style="font-size:19px"><b>Una parada de autobús a primera hora de la mañana.</b> Gente esperando en fila, mochilas, alguien mirando el móvil, está lloviendo.</p>
+    <p class="mano v">Dos minutos seguidos. No pares aunque te equivoques.</p>
+  </div>
+  <p class="lead">Usa el mismo cronómetro de la prueba anterior: pulsa <b>2 min · oral</b> en la pantalla anterior, o vuelve aquí con las flechas.</p>
+  <div class="g2">
+    <div class="box"><span class="tag">Lo que miro</span><p>En qué segundo dejas de describir lo que ves y empiezas a contar algo tuyo.</p></div>
+    <div class="box"><span class="tag">Lo que no miro</span><p>Tu acento, ni si te has parado a buscar una palabra. Eso no puntúa en ningún criterio.</p></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="s">
+  <div class="kicker k4">Prueba 4 · radar · ocho frases</div>
+  <h2>Dónde exactamente<br>se te <em>va la nota</em>.</h2>
+  <p class="lead">Elige en voz alta antes de pulsar. No busco cuántas aciertas: busco <b>de qué tipo</b> son los fallos.</p>
+  <div class="drill" id="drill"></div>
+  <p id="marcador">0 de 8 contestadas</p>
+</section>
+
+<!-- 7 -->
+<section class="s">
+  <div class="kicker">Panel del profesor · no se comparte pantalla aquí</div>
+  <h2>Las cuatro bandas.</h2>
+  <p class="lead">Una banda por prueba, elegida con lo que hay, no con lo que prometió. El informe se rellena solo.</p>
+  <div id="panel"></div>
+</section>
+
+<!-- 8 -->
+<section class="s imp">
+  <div class="kicker k4 noimp">El documento que se lleva</div>
+  <h2 class="noimp">El informe.</h2>
+  <div id="informe">
+    <div class="cabi">
+      <div>
+        <h3>Informe de diagnóstico · IB Spanish B</h3>
+        <p style="color:var(--ink-soft);font-size:16px" id="i-nombre">Alumno</p>
+      </div>
+      <div class="fecha" id="i-fecha">—</div>
+    </div>
+
+    <div class="banda-grande">
+      <span class="n" id="i-banda">—</span>
+      <span class="t"><b>Banda prevista hoy.</b> Es la nota que sacaría si el examen fuera esta semana. No es su techo: es el punto de partida desde el que se mide el progreso.</span>
+    </div>
+
+    <h4>Cómo ha ido cada prueba</h4>
+    <table class="plan-tabla" id="i-pruebas"></table>
+
+    <h4>Los tres puntos por los que se pierde nota</h4>
+    <ol id="i-debiles"></ol>
+
+    <h4>Por dónde empieza el curso</h4>
+    <table class="plan-tabla" id="i-plan"></table>
+
+    <h4>Lo que se necesita para subir una banda</h4>
+    <p id="i-subir" style="font-size:17px">—</p>
+
+    <div class="firma">Diagnóstico realizado en 45 minutos, con tareas y criterios del examen.</div>
+  </div>
+  <div class="cbtn noimp" style="justify-content:flex-start">
+    <button class="cb t" id="b-imp">Imprimir o guardar en PDF</button>
+    <button class="cb s" id="b-refresh">Recalcular</button>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="s">
+  <div class="kicker k5">Lo que viene después</div>
+  <h2>Tres cosas.<br>Y la <em>siguiente sesión</em>.</h2>
+  <div class="g3">
+    <div class="box teal tope"><span class="tag">01</span><p><b>Ya sabemos la banda de salida.</b> Todo lo que venga se mide contra ese número, no contra una sensación.</p></div>
+    <div class="box gain tope"><span class="tag">02</span><p><b>Los puntos débiles son tres, no doce.</b> El curso ataca esos tres y deja el resto en paz.</p></div>
+    <div class="box plum tope"><span class="tag">03</span><p><b>El informe es tuyo.</b> Sirve para enseñárselo a tu profesor del colegio o para nada. Lo decides tú.</p></div>
+  </div>
+  <div class="box cool" style="margin-top:20px">
+    <span class="tag">La ruta</span>
+    <p>Nueve sesiones que cubren las cuatro pruebas, y un banco de doce simulacros cronometrados con corrección por criterios. Se repite este mismo diagnóstico al final: la banda de hoy y la de entonces, una al lado de la otra.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <button class="nb" id="prev">← Anterior</button>
+  <span id="pos">01 / 09</span>
+  <button class="nb" id="next">Siguiente →</button>
+</footer>
+
+<script>
+const S=[...document.querySelectorAll('.s')];
+const ETAPAS=['Encuadre','El mapa','Lectura','Escritura','Oral','Radar','Panel del profe','Informe','Cierre'];
+let i=0;
+function ir(n){
+  i=Math.max(0,Math.min(S.length-1,n));
+  S.forEach((s,k)=>s.classList.toggle('on',k===i));
+  document.getElementById('pos').textContent=String(i+1).padStart(2,'0')+' / '+String(S.length).padStart(2,'0');
+  document.getElementById('etapa').textContent=ETAPAS[i]||'';
+  document.querySelector('#barra i').style.width=(i/(S.length-1)*100)+'%';
+  if(i===7)pintaInforme();
+  document.querySelector('main').scrollTop=0;
+}
+document.getElementById('next').onclick=()=>ir(i+1);
+document.getElementById('prev').onclick=()=>ir(i-1);
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+  if(e.key==='ArrowRight')ir(i+1);
+  if(e.key==='ArrowLeft')ir(i-1);
+});
+
+/* reloj de sesión */
+let seg=0,va=false,idr=null;
+document.getElementById('b-clock').onclick=function(){
+  va=!va;this.textContent=va?'Pausa':'Seguir';
+  if(va)idr=setInterval(()=>{seg++;document.getElementById('clock').textContent=
+    String(Math.floor(seg/60)).padStart(2,'0')+':'+String(seg%60).padStart(2,'0');},1000);
+  else clearInterval(idr);
+};
+
+/* cronómetro de prueba */
+let TOT=720,rest=TOT,cva=false,cid=null;
+function pintaC(){
+  const el=document.getElementById('crono');
+  el.textContent=Math.floor(rest/60)+':'+String(rest%60).padStart(2,'0');
+  el.classList.toggle('rojo',rest<=30);
+  document.getElementById('fase').textContent=rest>0?(TOT===720?'Escribiendo · sin parar':'Hablando · sin parar'):'Tiempo.';
+}
+function setT(v){clearInterval(cid);cva=false;TOT=v;rest=v;pintaC();
+  document.getElementById('c-go').textContent='Empezar';}
+document.getElementById('c-go').onclick=function(){
+  cva=!cva;this.textContent=cva?'Pausa':'Seguir';
+  if(cva)cid=setInterval(()=>{if(rest>0){rest--;pintaC()}else{clearInterval(cid);cva=false;
+    document.getElementById('c-go').textContent='Empezar'}},1000);
+  else clearInterval(cid);
+};
+document.getElementById('c-12').onclick=()=>setT(720);
+document.getElementById('c-2').onclick=()=>setT(120);
+
+/* radar de gramática: 8 ítems, 4 familias de error */
+const D=[
+ {f:'«Ayer ___ mucho frío en la calle.»',o:['hacía','hizo'],ok:'hacía',fam:'tiempos',por:'Decorado de la escena: imperfecto.'},
+ {f:'«El martes pasado ___ el autobús y llegué tarde.»',o:['perdí','perdía'],ok:'perdí',fam:'tiempos',por:'Hecho único con fecha: pretérito.'},
+ {f:'«No creo que la prohibición ___ la solución.»',o:['sea','es'],ok:'sea',fam:'subjuntivo',por:'Opinión negada: subjuntivo. Es el punto que más separa un 5 de un 6.'},
+ {f:'«Es evidente que el problema ___ más profundo.»',o:['es','sea'],ok:'es',fam:'subjuntivo',por:'Certeza afirmada: indicativo. No todo lo que suena formal es subjuntivo.'},
+ {f:'«Estimado director: le escribo para ___ mi opinión.»',o:['exponerle','exponerte'],ok:'exponerle',fam:'registro',por:'Ha abierto con usted. Un solo resbalón rompe el criterio C entero.'},
+ {f:'«Muchas gracias por tu tiempo. Atentamente,»',o:['su tiempo','tu tiempo'],ok:'su tiempo',fam:'registro',por:'La despedida formal choca con el tuteo. Es el fallo más frecuente en la carta.'},
+ {f:'«___, creo que la medida tiene sentido; ___, es difícil de aplicar.»',o:['Por un lado / por otro','Además / también'],ok:'Por un lado / por otro',fam:'conectores',por:'Marca contraste. «Además» suma, no contrasta.'},
+ {f:'«La plaza estaba vacía ___ era domingo.»',o:['porque','para que'],ok:'porque',fam:'conectores',por:'Causa, no finalidad. Confundirlos cambia el sentido de la frase.'}
+];
+const FAM={tiempos:0,subjuntivo:0,registro:0,conectores:0};
+const FAMTOT={tiempos:0,subjuntivo:0,registro:0,conectores:0};
+D.forEach(x=>FAMTOT[x.fam]++);
+let hechas=0;
+const dr=document.getElementById('drill');
+D.forEach(x=>{
+  const d=document.createElement('div');d.className='item';
+  d.innerHTML=`<span style="flex:1;min-width:250px">${x.f}</span>`;
+  const ops=[...new Set(x.o)];
+  ops.forEach(o=>{
+    const b=document.createElement('button');b.className='op';b.textContent=o;
+    b.onclick=()=>{
+      if(d.classList.contains('res'))return;
+      d.classList.add('res');hechas++;
+      if(o===x.ok)FAM[x.fam]++;
+      [...d.querySelectorAll('.op')].forEach(z=>z.className='op'+(z.textContent===x.ok?' bien':' mal'));
+      document.getElementById('marcador').textContent=hechas+' de 8 contestadas';
+    };
+    d.appendChild(b);
+  });
+  const p=document.createElement('span');p.className='por';p.textContent=x.por;d.appendChild(p);
+  dr.appendChild(d);
+});
+
+/* panel de bandas */
+const P=[
+ {id:'lectura',n:'Prueba 1 · Lectura',not:'¿contesta con sus palabras o copia el texto?',
+  b:[[1,'Bajo','Copia frases del texto o se pierde con el vocabulario nuevo.'],
+     [2,'Medio','Contesta tres de cuatro; falla la de inferencia.'],
+     [3,'Alto','Contesta las cuatro con sus palabras, incluida la de significado por contexto.']]},
+ {id:'escritura',n:'Prueba 2 · Escritura',not:'¿hay postura en las tres primeras líneas?',
+  b:[[1,'Bajo','No llega a 120 palabras o no se distingue el tipo de texto.'],
+     [2,'Medio','Llega y se entiende, pero la postura es neutra y falta formato.'],
+     [3,'Alto','Postura clara, formato completo y párrafos separados.']]},
+ {id:'oral',n:'Prueba 3 · Oral',not:'¿en qué segundo deja de describir?',
+  b:[[1,'Bajo','Se seca antes del minuto o pasa al inglés.'],
+     [2,'Medio','Aguanta los dos minutos pero solo describiendo.'],
+     [3,'Alto','Describe y pasa a contar algo propio, con un ejemplo concreto.']]},
+ {id:'radar',n:'Prueba 4 · Radar',not:'se rellena solo con el drill, ajústalo si hace falta',
+  b:[[1,'Bajo','0 a 3 aciertos.'],[2,'Medio','4 a 6 aciertos.'],[3,'Alto','7 u 8 aciertos.']]}
+];
+const B={};
+const panel=document.getElementById('panel');
+P.forEach(c=>{
+  const d=document.createElement('div');d.className='crit';
+  d.innerHTML=`<div class="cab"><h3>${c.n}</h3><span class="not">${c.not}</span></div>`;
+  const bs=document.createElement('div');bs.className='bandas';
+  c.b.forEach(([v,et,txt])=>{
+    const b=document.createElement('button');b.className='banda';b.dataset.v=v;
+    b.innerHTML=`<b>${et}</b><span>${txt}</span>`;
+    b.onclick=()=>{[...bs.children].forEach(z=>z.classList.remove('sel'));b.classList.add('sel');B[c.id]=v;};
+    bs.appendChild(b);
+  });
+  d.appendChild(bs);d.dataset.id=c.id;panel.appendChild(d);
+});
+
+/* informe */
+const NOMFAM={tiempos:'Pretérito e imperfecto',subjuntivo:'Subjuntivo de opinión',
+  registro:'Registro formal sostenido',conectores:'Conectores de contraste y causa'};
+const REMEDIO={tiempos:'La cámara y el decorado — sesión 2',subjuntivo:'El subjuntivo de opinión — sesión 6',
+  registro:'El correo formal — sesión 3',conectores:'Los conectores que puntúan — sesión 7'};
+const ETIQ={lectura:'Lectura',escritura:'Escritura',oral:'Oral',radar:'Gramática'};
+const NIVEL={1:'Bajo',2:'Medio',3:'Alto'};
+function pintaInforme(){
+  const nom=document.getElementById('nom').value.trim();
+  document.getElementById('i-nombre').textContent=nom||'Alumno';
+  const f=new Date();
+  document.getElementById('i-fecha').textContent=
+    f.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+
+  /* la banda del radar se propone sola */
+  if(hechas===8&&!B.radar){
+    const ac=Object.values(FAM).reduce((a,b)=>a+b,0);
+    B.radar=ac>=7?3:(ac>=4?2:1);
+    const cont=[...panel.children].find(x=>x.dataset.id==='radar');
+    [...cont.querySelectorAll('.banda')].forEach(z=>z.classList.toggle('sel',+z.dataset.v===B.radar));
+  }
+
+  const ks=['lectura','escritura','oral','radar'].filter(k=>B[k]);
+  const tp=document.getElementById('i-pruebas');tp.innerHTML='';
+  ['lectura','escritura','oral','radar'].forEach(k=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${ETIQ[k]}</td><td>${B[k]?NIVEL[B[k]]:'sin marcar'}</td>`;
+    tp.appendChild(tr);
+  });
+
+  if(ks.length<4){
+    document.getElementById('i-banda').textContent='—';
+    document.getElementById('i-debiles').innerHTML='<li>Marca las cuatro bandas en el panel del profesor.</li>';
+    document.getElementById('i-plan').innerHTML='';
+    document.getElementById('i-subir').textContent='—';
+    return;
+  }
+
+  const suma=ks.reduce((a,k)=>a+B[k],0);              /* 4 a 12 */
+  const banda=Math.min(7,Math.max(2,Math.round((suma-4)/8*5)+2));
+  document.getElementById('i-banda').textContent=banda;
+
+  /* débiles: familias con más fallos + pruebas más bajas */
+  const debiles=[];
+  Object.keys(FAM).sort((a,b)=>(FAM[a]/FAMTOT[a])-(FAM[b]/FAMTOT[b])).forEach(f=>{
+    if(FAM[f]<FAMTOT[f]&&debiles.length<3)debiles.push(NOMFAM[f]);
+  });
+  const bajas=ks.filter(k=>B[k]===Math.min(...ks.map(x=>B[x])));
+  const TXTBAJA={lectura:'Comprensión de textos largos sin apoyo',
+    escritura:'Postura y formato del tipo de texto',oral:'Sostener el oral más allá de la descripción',
+    radar:'Precisión gramatical bajo reloj'};
+  bajas.forEach(k=>{if(debiles.length<3)debiles.push(TXTBAJA[k])});
+  while(debiles.length<3)debiles.push('Control del tiempo en las tareas cronometradas');
+  document.getElementById('i-debiles').innerHTML=debiles.slice(0,3).map(x=>`<li>${x}</li>`).join('');
+
+  /* plan: tres primeras sesiones */
+  const orden=Object.keys(FAM).sort((a,b)=>(FAM[a]/FAMTOT[a])-(FAM[b]/FAMTOT[b]));
+  const plan=[['Sesión 1',REMEDIO[orden[0]]],['Sesión 2',REMEDIO[orden[1]]],
+    ['Sesión 3',B.oral<=B.escritura?'El oral individual con cronómetro — sesión 4':'Mock 01 · Paper 1 con el reloj puesto']];
+  document.getElementById('i-plan').innerHTML=plan.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td></tr>`).join('');
+
+  const SUBIR={
+   2:'Primero, terminar las tareas dentro del tiempo aunque salgan imperfectas. La extensión mínima puntúa; la perfección a medias, no.',
+   3:'Escribir con postura desde la primera línea y cerrar el formato del tipo de texto: son los puntos más rápidos de recuperar.',
+   4:'Sostener el registro sin resbalones y añadir ejemplos concretos propios. Aquí es donde se queda la mayoría.',
+   5:'Precisión bajo reloj: subjuntivo de opinión y contraste de pasados sin pensarlo, más cierres que añadan algo.',
+   6:'Variedad de estructuras y matices. A esta altura el trabajo es de afinado, con simulacros cronometrados y corrección por criterios.',
+   7:'Mantener el nivel y automatizar el tiempo. El riesgo ya no es la lengua, es el reloj.'};
+  document.getElementById('i-subir').textContent=SUBIR[banda]||SUBIR[4];
+}
+document.getElementById('b-imp').onclick=()=>{pintaInforme();window.print()};
+document.getElementById('b-refresh').onclick=pintaInforme;
+
+pintaC();ir(0);
+</script>
+</body>
+</html>

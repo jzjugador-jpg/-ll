@@ -1,0 +1,371 @@
+<!--META
+titulo: Sesión 2 · La cámara y el cambio
+tema: escritura de blog, pretérito e imperfecto
+objetivo: Escribe una entrada de blog con voz personal y sostiene el contraste pretérito-imperfecto.
+nivel: B1
+edad: 16-18
+duracion: 50
+personaje: ninguno
+serie: Akshat IB (2 de 9)
+mecanicas: consola de sesion, guia del profe aparte
+tarea_pdf: no
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 2 — Akshat · La cámara y el cambio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#FBFBF8; --rule:#DDE4EA; --ink:#16202B; --ink-soft:#5D6E7C;
+  --mark:#1B8256; --mark-soft:#E8F3ED;
+  --gain:#B5651D; --gain-soft:#FAEFE3;
+  --no:#B03A2E; --no-soft:#FBEBE9;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Literata",Georgia,serif;
+  --hand:"Caveat",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:clamp(17px,1.15vw,21px);line-height:1.55;overflow:hidden;-webkit-font-smoothing:antialiased}
+
+.rail{position:fixed;left:0;top:0;bottom:0;width:58px;border-right:1px solid var(--rule);
+  background:linear-gradient(to right,transparent 54px,#F3CFD2 54px,#F3CFD2 55px,transparent 55px);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0;z-index:20}
+.rail-num{font-family:var(--display);font-weight:800;font-size:15px}
+.rail-sec{writing-mode:vertical-rl;font-family:var(--display);font-size:11px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.rail-min{font-family:var(--display);font-size:11px;font-weight:600;color:var(--mark)}
+
+.slide{position:fixed;inset:0 0 0 58px;padding:clamp(28px,4vh,54px) clamp(38px,6vw,105px);
+  display:none;flex-direction:column;justify-content:center;opacity:0;transition:opacity .28s ease}
+.slide.on{display:flex;opacity:1}
+.wrap{width:100%;max-width:1180px;margin:0 auto}
+
+.eyebrow{font-family:var(--display);font-size:12px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--mark);margin-bottom:16px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,5.4vw,74px);line-height:.98;letter-spacing:-.035em}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(27px,3.4vw,47px);line-height:1.03;
+  letter-spacing:-.03em;margin-bottom:24px}
+h3{font-family:var(--display);font-weight:700;font-size:clamp(16px,1.45vw,21px);margin-bottom:8px}
+.lede{font-size:clamp(18px,1.5vw,25px);color:var(--ink-soft);max-width:48ch;margin-top:20px}
+.note{font-size:.86em;color:var(--ink-soft)}
+strong{font-weight:600}
+.hand{font-family:var(--hand);color:var(--mark);font-size:clamp(20px,1.9vw,29px);line-height:1.12}
+
+.cards{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:1fr 1fr}
+.card{border:1px solid var(--rule);border-radius:3px;padding:22px 24px;background:#fff}
+.card-mark{border-left:3px solid var(--mark)}
+.card-gain{border-left:3px solid var(--gain);background:var(--gain-soft)}
+.card-no{border-left:3px solid var(--no);background:var(--no-soft)}
+
+/* las dos preguntas */
+.qbox{border:1px solid var(--rule);background:#fff;padding:28px 30px;border-radius:3px}
+.qbox .lab{font-family:var(--display);font-weight:800;font-size:clamp(20px,2.1vw,30px);letter-spacing:-.02em;margin-bottom:6px}
+.qbox .q{font-size:clamp(19px,1.7vw,27px);font-weight:600;line-height:1.3;margin:12px 0 16px}
+.qbox .fail{font-family:var(--display);font-size:13px;font-weight:600;color:var(--no);letter-spacing:.02em}
+.qbox.a{border-left:3px solid var(--gain)}
+.qbox.b{border-left:3px solid var(--mark)}
+
+/* drill cámara */
+.drill{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dcard{border:1px solid var(--rule);background:#fff;border-radius:3px;padding:14px 17px;
+  cursor:pointer;font-size:clamp(15px,1.1vw,18px);line-height:1.4;
+  display:flex;justify-content:space-between;gap:14px;align-items:center;text-align:left;
+  font-family:var(--body);color:var(--ink)}
+.dcard:hover{border-color:var(--ink-soft)}
+.dcard:focus-visible{outline:3px solid var(--gain);outline-offset:2px}
+.dcard .v{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.1em;
+  opacity:0;white-space:nowrap;transition:opacity .2s}
+.dcard.done .v{opacity:1}
+.dcard.done.yes{background:var(--mark-soft);border-color:var(--mark)}
+.dcard.done.yes .v{color:var(--mark)}
+.dcard.done.no{background:var(--no-soft);border-color:var(--no)}
+.dcard.done.no .v{color:var(--no)}
+
+/* estructuras */
+.frames{display:grid;gap:12px}
+.frame{border:1px solid var(--rule);background:#fff;border-left:3px solid var(--gain);
+  padding:16px 20px;border-radius:3px;font-size:clamp(16px,1.35vw,22px);line-height:1.45}
+.frame b{color:var(--gain);font-weight:600}
+.frame .ex{display:block;font-size:.74em;color:var(--ink-soft);margin-top:7px;font-style:italic}
+
+.pad{width:100%;min-height:74px;resize:vertical;font-family:var(--body);font-size:16px;
+  line-height:1.6;color:var(--ink);background:#fff;border:1px solid var(--rule);
+  border-radius:3px;padding:13px 15px}
+.pad:focus{outline:2px solid var(--mark);outline-offset:-1px}
+
+.btn{font-family:var(--display);font-size:13px;font-weight:700;letter-spacing:.05em;
+  background:var(--ink);color:var(--paper);border:0;border-radius:2px;padding:11px 22px;cursor:pointer;margin-top:20px}
+.btn:hover{background:var(--mark)}
+.btn:focus-visible{outline:3px solid var(--gain);outline-offset:2px}
+
+.timer{font-family:var(--display);font-weight:800;font-size:clamp(60px,10vw,140px);
+  letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--gain)}
+.timer-ctl{display:flex;gap:10px;justify-content:center}
+.timer-ctl .btn{margin-top:18px}
+
+.beforeafter{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:center}
+.arrow{font-family:var(--display);font-size:32px;font-weight:800;color:var(--gain)}
+
+.nav{position:fixed;right:22px;bottom:18px;display:flex;gap:6px;z-index:20}
+.nav button{width:30px;height:30px;border:1px solid var(--rule);background:#fff;color:var(--ink);
+  border-radius:2px;cursor:pointer;font-size:13px;line-height:1}
+.nav button:hover{border-color:var(--mark);color:var(--mark)}
+.nav button:focus-visible{outline:3px solid var(--gain);outline-offset:2px}
+
+@media (max-width:900px){
+  .g3,.g2,.drill,.beforeafter{grid-template-columns:1fr}
+  .arrow{transform:rotate(90deg)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="rail">
+  <div class="rail-num" id="rNum">01</div>
+  <div class="rail-sec" id="rSec">Devolución</div>
+  <div class="rail-min" id="rMin">00'</div>
+</div>
+
+<!-- 1 -->
+<section class="slide" data-sec="Devolución" data-min="00">
+  <div class="wrap">
+    <div class="eyebrow">Sesión 2 · escritura</div>
+    <h1>Hoy solo<br>dos preguntas.</h1>
+    <p class="lede">Las vas a poder usar tú solo, sin mí, en cada párrafo que escribas de aquí a 2028.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-sec="Devolución" data-min="00">
+  <div class="wrap">
+    <div class="eyebrow">Tu párrafo de la semana pasada</div>
+    <h2>Esto ya lo conseguiste.</h2>
+    <div class="cards g3">
+      <div class="card card-mark"><h3>Un martes concreto</h3><p class="note"><em>«El martes pasado la campana sonó a las once y media.»</em> Día, hora, sonido. Eso es MOSTRAR.</p></div>
+      <div class="card card-mark"><h3>Condicional + subjuntivo</h3><p class="note"><em>«Si pasara un día… lo sorprendería.»</em> Estructura de nivel 7. La usaste sola.</p></div>
+      <div class="card card-mark"><h3>«Lo + adjetivo + que»</h3><p class="note"><em>«Lo temprano que almorzamos.»</em> Dos veces. Muy poco común en DP1.</p></div>
+    </div>
+    <p class="lede" style="max-width:60ch">El Mensaje te subió casi dos puntos y la Lengua no cambió. Justo lo que dijimos que pasaría.</p>
+    <div class="hand" style="margin-top:20px">pero hay dos sitios donde el párrafo se apaga →</div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-sec="Las dos preguntas" data-min="05">
+  <div class="wrap">
+    <div class="eyebrow">Toda la clase de hoy cabe aquí</div>
+    <h2>Dos preguntas de sí o no.</h2>
+    <div class="cards g2">
+      <div class="qbox a">
+        <div class="lab">MUESTRO</div>
+        <div class="q">¿Esto lo puede grabar una cámara?</div>
+        <p class="fail">Si NO → no es un ejemplo, es información.</p>
+        <p class="note" style="margin-top:14px">Una cámara no puede grabar <em>«tuvimos que darnos prisa»</em>. Sí puede grabar <em>«dejé medio plato y salí corriendo»</em>.</p>
+      </div>
+      <div class="qbox b">
+        <div class="lab">EXPLICO</div>
+        <div class="q">¿Alguien podría no estar de acuerdo?</div>
+        <p class="fail">Si NO → no es una conclusión, es relleno.</p>
+        <p class="note" style="margin-top:14px">Nadie va a discutir <em>«cada cultura es diferente»</em>. Por eso no vale ni medio punto.</p>
+      </div>
+    </div>
+    <p class="lede" style="max-width:62ch">No te estoy pidiendo que escribas mejor. Te estoy dando dos preguntas que puedes contestar tú solo antes de entregar.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-sec="Cámara" data-min="09">
+  <div class="wrap">
+    <div class="eyebrow">Clic en cada una · ¿la puede grabar una cámara?</div>
+    <h2 style="margin-bottom:20px">Entrena el ojo.</h2>
+    <div class="drill" id="drill">
+      <button class="dcard" data-v="no">La comida en España es muy diferente.<span class="v">No es escena</span></button>
+      <button class="dcard" data-v="yes">Mi madre puso cuatro platos en la mesa a las diez de la noche.<span class="v">Escena</span></button>
+      <button class="dcard" data-v="no">Mis compañeros estaban estresados.<span class="v">No es escena</span></button>
+      <button class="dcard" data-v="yes">El profesor miró el reloj tres veces en un minuto.<span class="v">Escena</span></button>
+      <button class="dcard" data-v="no">Tuvimos que darnos prisa.<span class="v">No es escena</span></button>
+      <button class="dcard" data-v="yes">Nadie se levantó hasta que la abuela terminó su café.<span class="v">Escena</span></button>
+      <button class="dcard" data-v="no">La gente allí es muy amable.<span class="v">No es escena</span></button>
+      <button class="dcard" data-v="yes">Dejé la mochila en el suelo y me senté en el escalón.<span class="v">Escena</span></button>
+    </div>
+    <p class="note" style="margin-top:18px">Las rojas no están mal escritas. Están <strong>vacías</strong>. El examinador no ve nada.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-sec="Cámara" data-min="14">
+  <div class="wrap">
+    <div class="eyebrow">Tu frase · la arreglamos ahora</div>
+    <h2>«Tuvimos que darnos prisa.»</h2>
+    <p class="lede" style="margin-top:0;margin-bottom:22px">Cierra los ojos. Es el martes pasado, son las once y media, suena la campana. <strong>¿Qué ve la cámara?</strong></p>
+    <div class="cards" style="gap:12px">
+      <div><p class="note" style="margin-bottom:6px">¿Qué tenías en las manos?</p><textarea class="pad" rows="1" style="min-height:52px"></textarea></div>
+      <div><p class="note" style="margin-bottom:6px">¿Qué hacían los de al lado?</p><textarea class="pad" rows="1" style="min-height:52px"></textarea></div>
+      <div><p class="note" style="margin-bottom:6px">¿Qué quedó sin terminar?</p><textarea class="pad" rows="1" style="min-height:52px"></textarea></div>
+    </div>
+    <p class="note" style="margin-top:16px">Ninguna de estas respuestas necesita una palabra que no sepas.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-sec="El cambio" data-min="22">
+  <div class="wrap">
+    <div class="eyebrow">Y ahora la parte difícil · pero tiene truco</div>
+    <h2>EXPLICO no es explicar.<br>Es contar un cambio en ti.</h2>
+    <div class="beforeafter">
+      <div class="card card-no">
+        <h3 style="color:var(--no)">Lo que escribiste</h3>
+        <p style="font-size:.95em"><em>«Esta diferencia de culturas demuestra cómo la rutina diaria cambia según la cultura.»</em></p>
+        <p class="note" style="margin-top:12px">Verdad, pero nadie lo discute. Cierra el párrafo sin decir nada.</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="card card-gain">
+        <h3 style="color:var(--gain)">Lo que busca el examinador</h3>
+        <p style="font-size:.95em"><em>«A un español eso le parecería un castigo; a mí ya me parece normal. Y eso es lo que de verdad me sorprende: la rapidez con la que uno deja de notarlo.»</em></p>
+        <p class="note" style="margin-top:12px">Ahí hay alguien pensando. Eso sí se puede discutir.</p>
+      </div>
+    </div>
+    <p class="lede" style="max-width:64ch">La pregunta no es <em>«¿por qué es importante?»</em>. La pregunta es: <strong>¿qué entendiste tú que antes no entendías?</strong></p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-sec="El cambio" data-min="26">
+  <div class="wrap">
+    <div class="eyebrow">Cuatro estructuras · memorízalas y ya no te bloqueas</div>
+    <h2>El final del párrafo, resuelto.</h2>
+    <div class="frames">
+      <div class="frame"><b>Antes pensaba que</b> ___ ; <b>ahora sé que</b> ___ .
+        <span class="ex">Antes pensaba que comer rápido era una falta de respeto; ahora sé que aquí es simplemente el ritmo de todos.</span></div>
+      <div class="frame"><b>Tardé</b> ___ <b>en entender que</b> ___ .
+        <span class="ex">Tardé un año entero en entender que nadie me estaba metiendo prisa a mí.</span></div>
+      <div class="frame"><b>Lo raro no es</b> ___ , <b>sino</b> ___ .
+        <span class="ex">Lo raro no es comer a las once y media, sino que ya no me parezca raro.</span></div>
+      <div class="frame"><b>Y eso es lo que de verdad me sorprende: no</b> ___ , <b>sino</b> ___ .
+        <span class="ex">Y eso es lo que de verdad me sorprende: no que cada país coma a una hora, sino lo rápido que uno se adapta.</span></div>
+    </div>
+    <p class="note" style="margin-top:18px">Fíjate: las cuatro comparan un <strong>antes</strong> con un <strong>ahora</strong>. Ese contraste es lo que el examinador llama «ideas desarrolladas».</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-sec="El cambio" data-min="30">
+  <div class="wrap">
+    <div class="eyebrow">Pruébalas · en voz alta, rápido, sin pensarlo mucho</div>
+    <h2>Tres finales en tres minutos.</h2>
+    <div class="cards" style="gap:14px">
+      <div class="card">
+        <p class="note" style="margin-bottom:8px">Escena: comiste en veinte minutos y volviste a clase con hambre.</p>
+        <p style="font-family:var(--display);font-weight:700;margin-bottom:8px">Antes pensaba que… ahora sé que…</p>
+        <textarea class="pad" rows="1" style="min-height:52px"></textarea>
+      </div>
+      <div class="card">
+        <p class="note" style="margin-bottom:8px">Escena: un amigo español te saludó con dos besos y te apartaste.</p>
+        <p style="font-family:var(--display);font-weight:700;margin-bottom:8px">Lo raro no es… sino…</p>
+        <textarea class="pad" rows="1" style="min-height:52px"></textarea>
+      </div>
+      <div class="card">
+        <p class="note" style="margin-bottom:8px">Escena: tu primera clase de español, sin entender nada.</p>
+        <p style="font-family:var(--display);font-weight:700;margin-bottom:8px">Tardé… en entender que…</p>
+        <textarea class="pad" rows="1" style="min-height:52px"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-sec="Escribes tú" data-min="34">
+  <div class="wrap">
+    <div class="eyebrow">Siete minutos</div>
+    <h2 style="margin-bottom:18px">Algo que te pareció raro<br>y ya no te lo parece.</h2>
+    <div class="cards g2" style="align-items:start">
+      <div>
+        <div class="card card-gain">
+          <h3>Un párrafo de blog</h3>
+          <p>Cualquier cosa: comida, saludos, horarios, cómo se habla a los profesores.</p>
+          <p style="margin-top:14px"><strong>Antes de entregar, contéstate:</strong></p>
+          <p class="note" style="margin-top:6px">1. ¿La cámara puede grabar mi ejemplo?<br>2. ¿Alguien podría discutir mi final?</p>
+        </div>
+        <p class="note" style="margin-top:14px">Si las dos son «sí», ya has ganado.</p>
+      </div>
+      <div style="text-align:center">
+        <div class="timer" id="clock">07:00</div>
+        <div class="timer-ctl">
+          <button class="btn" id="tGo">Empezar</button>
+          <button class="btn" id="tRe" style="background:#fff;color:var(--ink);border:1px solid var(--rule)">Reiniciar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-sec="Te corriges tú" data-min="41">
+  <div class="wrap">
+    <div class="eyebrow">Esta vez te corriges tú primero</div>
+    <h2>Las dos preguntas, sobre tu texto.</h2>
+    <textarea class="pad" rows="4" placeholder="Pego aquí tu párrafo…"></textarea>
+    <div class="cards g2" style="margin-top:16px">
+      <div class="card card-gain">
+        <h3 style="color:var(--gain)">¿La cámara lo graba?</h3>
+        <textarea class="pad" rows="2" style="min-height:0" placeholder="Subraya tu ejemplo y decide…"></textarea>
+      </div>
+      <div class="card card-mark">
+        <h3 style="color:var(--mark)">¿Alguien lo discutiría?</h3>
+        <textarea class="pad" rows="2" style="min-height:0" placeholder="Lee tu última frase y decide…"></textarea>
+      </div>
+    </div>
+    <p class="lede" style="max-width:64ch">Acabas de hacer solo lo que la semana pasada hice yo. Eso es lo que se lleva al examen: no un profesor al lado, sino dos preguntas en la cabeza.</p>
+  </div>
+</section>
+
+<div class="nav">
+  <button id="prev" aria-label="Anterior">‹</button>
+  <button id="next" aria-label="Siguiente">›</button>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+const rNum=document.getElementById('rNum'),rSec=document.getElementById('rSec'),rMin=document.getElementById('rMin');
+function show(n){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  const s=slides[i];
+  rNum.textContent=String(i+1).padStart(2,'0');
+  rSec.textContent=s.dataset.sec; rMin.textContent=s.dataset.min+"'";
+}
+document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('prev').onclick=()=>show(i-1);
+addEventListener('keydown',e=>{
+  const t=e.target.tagName; if(t==='TEXTAREA'||t==='INPUT')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(i+1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+});
+show(0);
+
+document.getElementById('drill').addEventListener('click',e=>{
+  const c=e.target.closest('.dcard'); if(!c)return;
+  c.classList.add('done',c.dataset.v);
+});
+
+let left=420,tick=null;
+const clock=document.getElementById('clock'),go=document.getElementById('tGo'),re=document.getElementById('tRe');
+function paint(){
+  clock.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+  clock.classList.toggle('low',left<=60);
+}
+go.onclick=()=>{
+  if(tick){clearInterval(tick);tick=null;go.textContent='Continuar';return}
+  go.textContent='Pausar';
+  tick=setInterval(()=>{if(left<=0){clearInterval(tick);tick=null;go.textContent='Empezar';return}left--;paint()},1000);
+};
+re.onclick=()=>{clearInterval(tick);tick=null;left=420;go.textContent='Empezar';paint()};
+paint();
+</script>

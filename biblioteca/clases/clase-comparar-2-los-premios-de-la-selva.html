@@ -1,0 +1,1182 @@
+<!--META
+titulo: Los Premios de la Selva · mejor, peor, mayor, menor
+tema: los comparativos irregulares mejor, peor, mayor y menor (no «más bueno», nunca «más mejor») y el récord «el mejor del mundo / la mayor de mi familia» (repaso: más… que, el más… del mundo, porque)
+objetivo: Compara con mejor, peor, mayor y menor sin decir «más bueno» ni «más mejor», dice el récord de su vida (el mejor…, la mayor de mi familia) y defiende su opinión en un duelo contra el profe.
+nivel: A2
+edad: 9-11
+duracion: 75
+ruta: La Expedición de Coco
+ruta_objetivo: comparar personas, animales, lugares y opiniones con todas las formas de la comparación
+orden: 2 de 5
+tipo: clase
+requisitos: compara con «más… que» y dice «el más… del mundo» (clase 1, La Expedición de Coco)
+salida: presenta cuatro premios propios con mejor / peor / mayor / menor y una comparación con «que» en cada uno, sin «más bueno» ni «más mejor»
+personaje: Coco (un chigüire explorador, hoy presentador de gala)
+serie: La Expedición de Coco (2 de 3)
+mecanicas: gala con telón y sobres, alarma del jurado, tartas con velas, cata de comida latinoamericana, laboratorio de código con bloque trampa, ruleta de premios, memoria de parejas, álbum de la familia real, duelo de opiniones contra el profe, termómetro para ordenar, entrevista en la alfombra roja, presenta tu propia gala
+tarea_pdf: si
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Los Premios de la Selva · mejor, peor, mayor, menor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --tinta:#F2FBF5; --suave:#A9C4B8; --papel:#0B1F1A; --carta:#14302A; --carta2:#1D4038;
+  --selva:#34D399; --sol:#FFB020;
+  --amarillo:#FFF3C4; --amarilloB:#E0A800;
+  --ok:#22C55E; --no:#F43F5E;
+}
+html{background:#0A1C17}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--tinta);min-height:100vh;overflow-x:hidden;
+  background:
+    radial-gradient(circle at 10% 6%, rgba(52,211,153,.26) 0, transparent 40%),
+    radial-gradient(circle at 90% 12%, rgba(255,176,32,.22) 0, transparent 40%),
+    radial-gradient(circle at 75% 90%, rgba(56,189,248,.20) 0, transparent 45%),
+    radial-gradient(circle at 15% 88%, rgba(244,63,94,.16) 0, transparent 40%),
+    linear-gradient(180deg,#0F2A23 0%,#0A1C17 100%);
+  background-attachment:fixed}
+button{font-family:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:4px solid var(--amarillo);outline-offset:4px;border-radius:14px}
+
+/* hojas que caen */
+#selva{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.hoja{position:absolute;top:-60px;font-size:34px;opacity:.16;animation:caer linear infinite}
+@keyframes caer{to{transform:translateY(115vh) rotate(360deg)}}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:90;width:100%;height:100%}
+
+/* cabecera */
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:8px 16px;background:rgba(11,31,26,.85);backdrop-filter:blur(10px);border-bottom:3px solid rgba(255,255,255,.08)}
+.marca{display:flex;align-items:center;gap:8px;font-family:'Fredoka';font-weight:700;font-size:clamp(18px,2.6vw,26px)}
+.marca .mini{width:62px;height:48px}
+.herr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hbtn{font-family:'Space Mono',monospace;font-size:15px;font-weight:700;background:var(--carta2);
+  border:3px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 16px;transition:transform .15s,background .2s}
+.hbtn:hover{transform:translateY(-2px)}
+.hbtn.on{background:var(--amarilloB);color:#1a1300;border-color:var(--amarillo)}
+#contador{font-family:'Fredoka';font-weight:700;font-size:24px;background:linear-gradient(135deg,#FFD23F,#FF8A3D);color:#2a1600;
+  padding:6px 18px;border-radius:999px;border:3px solid #FFF3C4;min-width:100px;text-align:center}
+#contador.bump{animation:bump .6s}
+@keyframes bump{40%{transform:scale(1.4) rotate(-8deg)}}
+
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:20px 16px 80px}
+.pantalla{display:none}
+.pantalla.activa{display:block;animation:entrar .5s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes entrar{from{opacity:0;transform:translateY(24px) scale(.98)}}
+
+/* Coco */
+.coco{width:100%;height:100%;overflow:visible}
+.coco .cuerpo{animation:respirar 2.6s ease-in-out infinite;transform-origin:110px 150px}
+@keyframes respirar{50%{transform:translateY(-4px) scaleY(1.02)}}
+.coco .ojo{transform-box:fill-box;transform-origin:center;animation:parpadeo 4s infinite}
+@keyframes parpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.coco .sombrero{transform-box:fill-box;transform-origin:50% 100%}
+.coco.salta .cuerpo{animation:saltar .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes saltar{40%{transform:translateY(-34px) rotate(-6deg)}}
+.coco.salta .sombrero{animation:sombrerazo .7s}
+@keyframes sombrerazo{40%{transform:translateY(-16px) rotate(-18deg)}}
+.coco.camina .pata{transform-box:fill-box;transform-origin:50% 0;animation:paso .22s ease-in-out infinite alternate}
+.coco.camina .p2,.coco.camina .p4{animation-delay:.11s}
+@keyframes paso{from{transform:rotate(16deg)}to{transform:rotate(-16deg)}}
+.coco.triste .cuerpo{animation:negar .6s}
+@keyframes negar{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+
+.coco-fila{display:flex;align-items:center;gap:14px;margin:10px 0 18px}
+.coco-fila .slot{width:clamp(100px,15vw,150px);height:clamp(78px,12vw,118px);flex:none}
+.burbuja{position:relative;background:#fff;color:#123129;border-radius:26px;padding:14px 22px;font-weight:800;
+  font-size:clamp(19px,2.6vw,25px);line-height:1.35;box-shadow:0 8px 0 rgba(0,0,0,.25);min-height:58px;flex:1}
+.burbuja::before{content:"";position:absolute;left:-14px;top:50%;margin-top:-12px;border:12px solid transparent;border-right:16px solid #fff;border-left:0}
+.burbuja .en{color:#4d6b60;font-size:.78em;margin-top:4px}
+.burbuja .adj{color:#123129;background:color-mix(in srgb,var(--c) 45%,#fff)}
+
+/* palabras pintadas */
+.adj{color:var(--c);font-weight:900;padding:0 .18em;border-radius:.3em;background:color-mix(in srgb,var(--c) 18%,transparent)}
+.mas{font-weight:900;color:#1a1300;background:linear-gradient(135deg,#FFE066,#FFB020);padding:0 .3em;border-radius:.35em;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.que{font-weight:900;color:#fff;background:#0EA5E9;padding:0 .3em;border-radius:.35em;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.del{font-weight:900;color:#fff;background:#A855F7;padding:0 .3em;border-radius:.35em;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+
+/* inglés y notas */
+.en{display:none;font-style:italic;font-weight:700;color:var(--suave)}
+body.apoyo .en{display:block}
+body.apoyo span.en{display:inline}
+.nota{display:none;background:var(--amarillo);color:#3a2c00;border:4px dashed var(--amarilloB);border-radius:22px;padding:16px 20px;margin:12px 0 20px;
+  font-size:17px;line-height:1.5;font-weight:700}
+.nota b{font-weight:900}
+.nota .t{font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px;color:#8a6500}
+.nota q{font-style:italic}
+.nota ul{margin:6px 0 0 22px}
+.nota .mini-btn{font-size:15px;padding:6px 14px;border-radius:999px;border:3px solid #8a6500;background:#fff;color:#3a2c00;font-weight:900;margin:4px 4px 0 0}
+.nota .mini-btn.on{background:#8a6500;color:#fff}
+body.profe .nota{display:block;animation:entrar .3s}
+.solo-profe{display:none}
+body.profe .solo-profe{display:inline-flex}
+
+/* inicio */
+.inicio{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;min-height:72vh}
+.inicio .slot{width:min(100%,460px);aspect-ratio:1.3;margin:auto}
+.titulo-gordo{font-family:'Fredoka';font-weight:700;font-size:clamp(44px,7.5vw,88px);line-height:.95;
+  background:linear-gradient(90deg,#34D399,#FFD23F 35%,#FB923C 65%,#38BDF8);-webkit-background-clip:text;background-clip:text;color:transparent;
+  background-size:200% 100%;animation:degradar 6s ease-in-out infinite alternate}
+@keyframes degradar{to{background-position:100% 0}}
+.sub{font-family:'Space Mono',monospace;font-size:clamp(15px,2vw,19px);color:var(--selva);margin:14px 0 22px;letter-spacing:.04em}
+.campo{display:block;width:100%;max-width:440px;font-family:'Fredoka';font-size:clamp(24px,3.4vw,32px);padding:14px 22px;border-radius:22px;
+  border:5px solid var(--selva);background:var(--carta);color:var(--tinta);margin:10px 0 16px}
+.lbl{font-family:'Space Mono',monospace;font-size:15px;color:var(--suave);letter-spacing:.06em;text-transform:uppercase}
+.genero{display:flex;gap:12px;margin:6px 0 20px;flex-wrap:wrap}
+.genero button{font-family:'Fredoka';font-size:clamp(19px,2.6vw,24px);padding:10px 22px;border-radius:999px;border:4px solid rgba(255,255,255,.3);background:var(--carta2)}
+.genero button.on{border-color:var(--sol);background:color-mix(in srgb,var(--sol) 35%,var(--carta2))}
+
+.btn{font-family:'Fredoka';font-weight:600;font-size:clamp(20px,3.2vw,28px);padding:16px 40px;border-radius:999px;border:5px solid rgba(255,255,255,.85);
+  background:var(--c,#10B981);color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.35);transition:transform .12s,box-shadow .12s,filter .2s;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.btn.sec{background:var(--carta2)}
+.btn.ok{background:var(--ok)}
+.btn.no{background:var(--no)}
+.btn.peq{font-size:clamp(17px,2.2vw,21px);padding:10px 22px;border-width:4px}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.fila-btn{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+
+/* menú */
+.menu-tit{font-family:'Fredoka';font-weight:700;font-size:clamp(32px,5vw,52px);text-align:center}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;margin-top:22px}
+.tarjeta{position:relative;text-align:left;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 32%,var(--carta)) 0%,var(--carta) 72%);
+  border:7px solid var(--c);border-radius:28px;padding:16px 20px 16px;min-height:168px;transition:transform .2s,box-shadow .2s;
+  animation:aparecer .6s cubic-bezier(.2,.9,.3,1.3) backwards}
+.tarjeta:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 14px 0 color-mix(in srgb,var(--c) 45%,transparent)}
+.tarjeta:hover .tem{animation:menear .6s}
+@keyframes menear{25%{transform:rotate(-14deg) scale(1.1)}75%{transform:rotate(12deg) scale(1.1)}}
+@keyframes aparecer{from{opacity:0;transform:translateY(40px) scale(.8)}}
+.tarjeta .tem{font-size:clamp(46px,7vw,62px);display:inline-block}
+.tarjeta h3{font-family:'Fredoka';font-weight:700;font-size:clamp(22px,2.6vw,28px);margin:4px 0 2px}
+.tarjeta p{font-size:17px;color:var(--suave);font-weight:700}
+.tarjeta .min{position:absolute;top:14px;right:16px;font-family:'Space Mono';font-size:14px;background:rgba(0,0,0,.3);padding:4px 10px;border-radius:999px}
+.tarjeta.hecha{filter:grayscale(.85);opacity:.6}
+.tarjeta.hecha::after{content:"✓";position:absolute;right:14px;bottom:8px;font-size:54px;font-weight:900;color:var(--ok);text-shadow:0 3px 0 #000}
+.tarjeta.extra{--c:#64748B}
+.tarjeta.cert{--c:#FFB020}
+.tarjeta.cert.cerrada .tem::after{content:" 🔒";font-size:.6em}
+
+/* cabecera de actividad */
+.act-cab{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.act-tit{font-family:'Fredoka';font-weight:700;font-size:clamp(24px,3.6vw,38px);flex:1;min-width:200px}
+.prog{display:flex;align-items:center;gap:10px;font-family:'Space Mono';font-weight:700;font-size:20px}
+.barra{width:150px;height:18px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;border:3px solid rgba(255,255,255,.2)}
+.barra i{display:block;height:100%;width:0;background:var(--c);transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+.orden{font-family:'Fredoka';font-weight:700;font-size:clamp(28px,6vw,48px);text-align:center;margin:8px 0 14px;line-height:1.1}
+.orden .en{font-size:.45em}
+
+/* 1 · tablero */
+.tablero{position:relative;width:100%;aspect-ratio:16/8;border-radius:30px;overflow:hidden;border:7px solid #34D399;
+  background:linear-gradient(180deg,#7DD3FC 0%,#BAE6FD 30%,#86EFAC 31%,#4ADE80 60%,#16A34A 100%)}
+.tablero svg.camino{position:absolute;inset:0;width:100%;height:100%}
+.deco{position:absolute;font-size:clamp(26px,4vw,46px);opacity:.75;pointer-events:none}
+.parada{position:absolute;transform:translate(-50%,-50%);width:clamp(58px,8vw,92px);height:clamp(58px,8vw,92px);border-radius:50%;
+  border:6px solid #fff;background:var(--c);font-size:clamp(28px,4.4vw,48px);display:grid;place-items:center;box-shadow:0 8px 0 rgba(0,0,0,.3);
+  transition:transform .2s;animation:latido 2s ease-in-out infinite}
+.parada:hover{transform:translate(-50%,-50%) scale(1.12)}
+.parada.vista{animation:none}
+.parada.vista::after{content:"✓";position:absolute;right:-10px;top:-12px;background:var(--ok);color:#fff;font-size:20px;width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;border:3px solid #fff;font-weight:900}
+@keyframes latido{50%{box-shadow:0 8px 0 rgba(0,0,0,.3),0 0 0 12px rgba(255,255,255,.35)}}
+.ficha-coco{position:absolute;width:clamp(80px,11vw,130px);height:clamp(62px,8.5vw,100px);transform:translate(-50%,-92%);
+  transition:left 1.1s ease-in-out,top 1.1s ease-in-out;z-index:3;pointer-events:none}
+.ficha{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin-top:18px;background:var(--carta);border:7px solid var(--c,#34D399);
+  border-radius:30px;padding:18px 24px;min-height:200px}
+.ficha .grande{font-size:clamp(80px,16vw,140px);line-height:1;width:clamp(110px,18vw,170px);text-align:center}
+.ficha .grande .slot{width:100%;aspect-ratio:1.3}
+.ficha h3{font-family:'Fredoka';font-size:clamp(28px,4.4vw,44px)}
+.ficha .pais{font-family:'Space Mono';color:var(--suave);font-size:16px;margin-bottom:6px}
+.ficha .frase{font-size:clamp(22px,3.2vw,32px);font-weight:900;line-height:1.35}
+.ficha .dato{font-size:clamp(18px,2.4vw,23px);font-weight:700;margin-top:8px;color:#E7F6EF}
+.ficha .vacia{font-size:clamp(20px,3vw,28px);color:var(--suave);grid-column:1/-1;text-align:center}
+.altavoz{font-size:28px;background:var(--carta2);border:4px solid rgba(255,255,255,.3);border-radius:50%;width:58px;height:58px;margin-left:8px;vertical-align:middle}
+.formula{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:20px 0 4px;font-size:clamp(20px,3vw,28px);font-weight:900}
+.formula .pieza{padding:8px 16px;border-radius:16px;background:var(--carta2);border:4px solid rgba(255,255,255,.25)}
+
+/* 2 · verdad o mentira */
+.vs{display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,46px);margin:6px 0}
+.vs .e{font-size:clamp(80px,17vw,150px);line-height:1;filter:drop-shadow(0 8px 0 rgba(0,0,0,.3))}
+.vs .x{font-family:'Fredoka';font-size:clamp(28px,4vw,40px);color:var(--suave)}
+.frase-grande{font-size:clamp(26px,4.4vw,44px);font-weight:900;text-align:center;line-height:1.45;margin:8px 0}
+.reloj{height:22px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;border:3px solid rgba(255,255,255,.25);max-width:640px;margin:10px auto}
+.reloj i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#F43F5E,#FFB020,#22C55E)}
+.fb{text-align:center;font-size:clamp(22px,3.2vw,30px);font-weight:900;min-height:48px;margin:6px 0}
+.fb.bien{color:#4ADE80}.fb.mal{color:#FB7185}
+.marcador{text-align:center;font-family:'Space Mono';font-size:18px;color:var(--suave)}
+
+/* 3 · laboratorio */
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.escenario{position:relative;background:linear-gradient(180deg,#0B2B3A,#123F2F);border:7px solid #38BDF8;border-radius:28px;min-height:330px;overflow:hidden}
+.escenario .etq{position:absolute;left:14px;top:10px;font-family:'Space Mono';font-size:14px;color:#7DD3FC}
+.editor{background:#0B1220;border:7px solid #A855F7;border-radius:28px;padding:16px 18px;font-family:'Space Mono',monospace;display:flex;flex-direction:column;gap:10px}
+.editor .barra-ed{display:flex;gap:7px;align-items:center;color:#94A3B8;font-size:14px}
+.editor .barra-ed i{width:13px;height:13px;border-radius:50%;display:inline-block}
+.linea{display:flex;gap:10px;align-items:flex-start;font-size:clamp(16px,2vw,20px)}
+.linea .num{color:#475569;min-width:22px;text-align:right;padding-top:8px}
+.coment{color:#64748B;font-size:clamp(16px,2vw,20px)}
+.coment .mis{font-size:clamp(30px,4vw,42px);letter-spacing:.1em}
+.codigo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:62px;padding:6px 8px;border-radius:14px;border:3px dashed #334155;flex:1}
+.codigo .kw{color:#F472B6}.codigo .fn{color:#38BDF8}
+.bloque{font-family:'Fredoka';font-weight:600;font-size:clamp(19px,2.6vw,25px);padding:8px 16px;border-radius:14px;border:4px solid rgba(255,255,255,.6);
+  background:#E2E8F0;color:#0F172A;box-shadow:0 5px 0 rgba(0,0,0,.4);transition:transform .15s}
+.bloque:hover{transform:translateY(-3px)}
+.bloque.fijo{background:#94A3B8;cursor:default}
+.bloque.b-mas{background:linear-gradient(135deg,#FFE066,#FFB020)}
+.bloque.b-que{background:#0EA5E9;color:#fff}
+.bloque.b-de{background:#64748B;color:#fff}
+.bloque.b-es{background:#F472B6;color:#fff}
+.bloque.b-adj{background:var(--c);color:#0F172A}
+.paleta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:12px;border-radius:20px;background:rgba(255,255,255,.05);min-height:70px}
+.consola{background:#020617;border-radius:14px;padding:10px 14px;min-height:92px;font-size:clamp(15px,1.8vw,18px);color:#94A3B8;line-height:1.5}
+.consola .ok{color:#4ADE80}.consola .err{color:#FB7185}
+.carril{position:absolute;left:4%;right:4%;height:30%;border-bottom:4px dashed rgba(255,255,255,.3)}
+.corredor{position:absolute;bottom:4px;left:0;font-size:clamp(50px,7vw,76px);transform:scaleX(-1);transition:left linear}
+.meta{position:absolute;right:5%;top:12%;bottom:8%;width:12px;background:repeating-linear-gradient(0deg,#fff 0 12px,#111 12px 24px);border-radius:4px}
+.columnas{position:absolute;inset:40px 10% 50px;display:flex;align-items:flex-end;justify-content:space-around}
+.columna{display:flex;flex-direction:column;align-items:center;gap:6px;width:36%}
+.columna .tubo{width:100%;height:0;border-radius:16px 16px 0 0;background:var(--c);transition:height 1.6s cubic-bezier(.3,1.2,.5,1);border:4px solid rgba(255,255,255,.6);border-bottom:0}
+.columna .em{font-size:clamp(44px,6vw,66px)}
+.columna .val,.fila-larga .val{font-family:'Space Mono';font-weight:700;font-size:18px}
+.filas-largas{position:absolute;inset:50px 6% 30px;display:flex;flex-direction:column;justify-content:space-around}
+.fila-larga{display:flex;align-items:center;gap:10px}
+.fila-larga .em{font-size:clamp(40px,5vw,56px)}
+.fila-larga .tira{height:30px;width:0;border-radius:999px;background:var(--c);transition:width 1.8s cubic-bezier(.3,1.1,.5,1);border:4px solid rgba(255,255,255,.6)}
+.balanza{position:absolute;inset:0;display:grid;place-items:center}
+.balanza svg{width:90%;max-width:440px;overflow:visible}
+.balanza .brazo{transform-box:view-box;transform-origin:200px 120px;transition:transform 1.4s cubic-bezier(.3,1.5,.5,1)}
+.tam{position:absolute;inset:40px 0 20px;display:flex;align-items:center;justify-content:space-around}
+.tam .em{transition:font-size 1.4s cubic-bezier(.3,1.5,.5,1);font-size:70px;line-height:1}
+
+/* 4 · escucha */
+.opciones{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px}
+.op{background:var(--carta);border:7px solid var(--c,#38BDF8);border-radius:28px;padding:14px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s}
+.op:hover{transform:translateY(-5px)}
+.op .em{font-size:clamp(56px,11vw,104px);line-height:1}
+.op .nom{font-size:clamp(17px,2.4vw,23px);font-weight:900}
+.op.bien{background:color-mix(in srgb,#22C55E 40%,var(--carta));border-color:#22C55E;animation:saltito .6s}
+.op.mal{animation:temblar .45s}
+@keyframes saltito{40%{transform:translateY(-20px) scale(1.08)}}
+@keyframes temblar{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.escuchar{display:block;margin:0 auto;font-size:clamp(46px,8vw,70px);width:clamp(110px,16vw,150px);height:clamp(110px,16vw,150px);border-radius:50%;
+  border:7px solid #fff;background:linear-gradient(135deg,#38BDF8,#6366F1);box-shadow:0 8px 0 rgba(0,0,0,.35);animation:latido 1.6s infinite}
+.oculto-txt{text-align:center;font-size:clamp(24px,4vw,40px);font-weight:900;min-height:56px;margin-top:10px}
+
+/* 5 · podio */
+.podio-cartas{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;min-height:190px}
+.pcarta{background:var(--carta);border:7px solid var(--c);border-radius:26px;padding:14px 18px;min-width:170px;display:flex;flex-direction:column;align-items:center;transition:transform .2s,opacity .3s}
+.pcarta .em{font-size:clamp(60px,11vw,100px);line-height:1}
+.pcarta .nom{font-size:clamp(18px,2.4vw,23px);font-weight:900}
+.pcarta.usada{opacity:.15;pointer-events:none;transform:scale(.8)}
+.pcarta.mal{animation:temblar .45s}
+.podio{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin-top:clamp(110px,14vw,130px)}
+.escalon{width:clamp(110px,20vw,190px);border-radius:18px 18px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  font-family:'Fredoka';font-size:clamp(30px,5vw,46px);color:#fff;border:5px solid rgba(255,255,255,.7);border-bottom:0;padding-top:6px;position:relative}
+.escalon .ocupa{position:absolute;bottom:100%;display:flex;flex-direction:column;align-items:center;animation:aparecer .5s cubic-bezier(.2,.9,.3,1.4)}
+.escalon .ocupa .em{font-size:clamp(50px,8vw,80px);line-height:1}
+.escalon .ocupa .val{font-family:'Space Mono';font-size:15px;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:999px}
+.e1{height:150px;background:linear-gradient(#FFD23F,#E0A800)}
+.e2{height:110px;background:linear-gradient(#CBD5E1,#94A3B8)}
+.e3{height:80px;background:linear-gradient(#FDBA74,#C2410C)}
+
+/* 6 · ruleta */
+.ruleta-zona{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:26px;align-items:center}
+.ruleta{position:relative;width:100%;aspect-ratio:1}
+.ruleta svg{width:100%;height:100%}
+.ruleta .rueda{transform-origin:200px 200px;transition:transform 3.4s cubic-bezier(.15,.85,.2,1)}
+.ruleta .flecha{position:absolute;left:50%;top:-12px;transform:translateX(-50%);font-size:48px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.4));z-index:2}
+.pregunta{background:var(--carta);border:7px solid #FB923C;border-radius:30px;padding:20px 24px;min-height:260px}
+.pregunta .turno{font-family:'Space Mono';font-weight:700;font-size:16px;display:inline-block;padding:6px 14px;border-radius:999px;background:#FB923C;color:#1a0d00;margin-bottom:10px}
+.pregunta .turno.profe{background:#38BDF8}
+.pregunta .q{font-size:clamp(24px,3.6vw,36px);font-weight:900;line-height:1.3}
+.pregunta .dos{font-size:clamp(60px,10vw,96px);text-align:center;margin:6px 0}
+.molde{margin-top:10px;font-size:clamp(18px,2.4vw,23px);font-weight:800;background:rgba(255,255,255,.06);border-radius:18px;padding:10px 16px;border:3px dashed rgba(255,255,255,.25)}
+
+/* 7 · lienzo */
+.taller{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start}
+.lienzo-marco{background:#fff;border:7px solid #F472B6;border-radius:28px;overflow:hidden;touch-action:none;position:relative}
+canvas#lienzo{display:block;width:100%;aspect-ratio:8/5;cursor:crosshair}
+.herramientas{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.color{width:48px;height:48px;border-radius:50%;border:5px solid rgba(255,255,255,.4);background:var(--c)}
+.color.on{border-color:#fff;transform:scale(1.15);box-shadow:0 0 0 4px var(--c)}
+.grosor{width:48px;height:48px;border-radius:14px;background:var(--carta2);border:4px solid rgba(255,255,255,.25);display:grid;place-items:center}
+.grosor.on{border-color:#fff}
+.grosor i{display:block;border-radius:50%;background:#fff}
+.decir{display:flex;flex-direction:column;gap:12px}
+.decir .paso{background:var(--carta);border:6px solid var(--c);border-radius:22px;padding:12px 16px;font-size:clamp(18px,2.4vw,22px);font-weight:800}
+.decir .paso.hecho{background:color-mix(in srgb,#22C55E 30%,var(--carta));border-color:#22C55E}
+.decir .paso .fila-btn{justify-content:flex-start;margin:8px 0 0}
+
+/* 8 · memoria */
+.memoria{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;perspective:900px}
+.mcarta{position:relative;aspect-ratio:1.05;border:0;background:none;transform-style:preserve-3d;transition:transform .5s}
+.mcarta.vuelta,.mcarta.hecha{transform:rotateY(180deg)}
+.mcarta .cara{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;text-align:center}
+.mcarta .dorso{background:linear-gradient(135deg,#065F46,#10B981);border:6px solid #A7F3D0;font-size:clamp(40px,7vw,64px)}
+.mcarta .frente{transform:rotateY(180deg);background:var(--carta);border:6px solid var(--c)}
+.mcarta .frente .em{font-size:clamp(40px,7vw,70px);line-height:1}
+.mcarta .frente .tx{font-size:clamp(15px,2.1vw,21px);font-weight:900;line-height:1.25}
+.mcarta.hecha .frente{background:color-mix(in srgb,var(--c) 30%,var(--carta))}
+
+/* 9 · entrevista */
+.entrevista .q{font-size:clamp(26px,4.2vw,42px);font-weight:900;text-align:center;line-height:1.3;margin:10px 0}
+.pista{display:none;text-align:center}
+.pista.ver{display:block}
+
+/* plan y certificado */
+.plan{background:var(--carta);border-radius:26px;padding:20px 24px;border:6px solid #64748B}
+.plan table{width:100%;border-collapse:collapse;font-size:17px}
+.plan td,.plan th{padding:9px 10px;border-bottom:2px solid rgba(255,255,255,.1);text-align:left;vertical-align:top}
+.plan th{font-family:'Space Mono';font-size:14px;color:var(--suave);text-transform:uppercase}
+.plan h3{font-family:'Fredoka';font-size:26px;margin:14px 0 6px}
+.plan p,.plan li{font-size:17px;line-height:1.5}
+.plan ul{margin-left:22px}
+
+.certificado{background:#FFFBEB;color:#3B2412;border:12px double #B45309;outline:6px solid #FFB020;outline-offset:-26px;border-radius:20px;padding:46px 40px;
+  text-align:center;max-width:980px;margin:0 auto;position:relative}
+.certificado .top{font-family:'Space Mono';letter-spacing:.2em;font-size:15px;color:#92400E}
+.certificado h2{font-family:'Fredoka';font-size:clamp(34px,5vw,54px);color:#065F46;margin:6px 0}
+.certificado .nombre{font-family:'Fredoka';font-size:clamp(46px,8vw,86px);color:#B45309;line-height:1;margin:12px 0;border-bottom:4px dotted #B45309;display:inline-block;padding:0 20px}
+.certificado .cando{font-size:clamp(18px,2.4vw,22px);font-weight:800;max-width:720px;margin:8px auto 16px}
+.certificado .adjs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}
+.certificado .adjs span{font-weight:900;font-size:20px;padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--c) 30%,#fff);border:3px solid var(--c)}
+.certificado .recs{font-size:30px;letter-spacing:.15em;margin:6px 0}
+.certificado .repaso{font-size:16px;color:#78350F;margin:6px 0}
+.certificado .dibujo{max-width:300px;border:5px solid #F472B6;border-radius:16px;margin:10px auto;display:block;background:#fff}
+.certificado .deber{text-align:left;background:#FEF3C7;border:3px dashed #B45309;border-radius:16px;padding:12px 18px;margin:16px auto 0;max-width:720px;font-size:17px;font-weight:700}
+.certificado .firma{display:flex;justify-content:space-around;margin-top:22px;font-family:'Space Mono';font-size:14px}
+.certificado .slot{width:130px;height:100px;margin:0 auto}
+
+@media (max-width:820px){
+  .inicio,.lab,.ruleta-zona,.taller{grid-template-columns:1fr}
+  .opciones{grid-template-columns:repeat(2,1fr)}
+  .memoria{grid-template-columns:repeat(3,1fr)}
+  .ficha{grid-template-columns:1fr;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media print{
+  body{background:#fff}
+  header,#selva,#confeti,.no-print,.nota{display:none!important}
+  .pantalla{display:none!important}
+  #p-cert{display:block!important}
+  main{padding:0}
+}
+
+/* ══════════ SERIE COCO · piezas comunes a partir de la clase 2 ══════════ */
+.como{font-weight:900;color:#fff;background:#14B8A6;padding:0 .3em;border-radius:.35em;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.rebelde{font-weight:900;color:#1a0d00;background:var(--c);padding:0 .3em;border-radius:.35em;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.tachado{text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:#F43F5E;opacity:.7}
+.marcador-pro{display:flex;justify-content:center;align-items:center;gap:14px;font-family:'Fredoka';font-size:clamp(20px,3vw,28px);margin:8px 0 14px}
+.marcador-pro span{background:var(--carta2);border:4px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 18px}
+.marcador-pro .mc-al{border-color:#FACC15}.marcador-pro .mc-pr{border-color:#38BDF8}
+.marcador-pro .mc-vs{background:none;border:0;color:var(--suave)}
+.marcador-pro b{font-size:1.25em;margin-left:6px}
+.panel-oscuro{background:var(--carta);border:7px solid var(--c,#34D399);border-radius:30px;padding:18px 22px}
+.cartas-ops{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:14px}
+.carta-op{font-family:'Fredoka';font-weight:600;font-size:clamp(22px,3.4vw,32px);padding:12px 26px;border-radius:22px;background:var(--carta2);color:var(--tinta);border:5px solid rgba(255,255,255,.35);box-shadow:0 6px 0 rgba(0,0,0,.35);transition:transform .12s}
+.carta-op:hover{transform:translateY(-3px)}
+.carta-op.bien{background:var(--ok);border-color:#fff}
+.carta-op.mal{background:var(--no);animation:temblar .45s}
+.dicho-ok{font-size:clamp(20px,2.8vw,26px);font-weight:800;margin-top:8px}
+/* ══════════ CLASE 2 · Los Premios de la Selva ══════════ */
+.escenario-gala{position:relative;border-radius:30px;overflow:hidden;border:7px solid #FACC15;background:radial-gradient(ellipse at 50% 0%,#7C2D12 0%,#2A0A12 70%);min-height:420px;padding:22px 16px}
+.telon{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#B91C1C 0 26px,#991B1B 26px 52px);z-index:5;transition:transform 1.6s cubic-bezier(.6,.05,.3,1);box-shadow:inset 0 -30px 40px rgba(0,0,0,.35)}
+.telon.izq{left:0;transform-origin:left}.telon.der{right:0}
+.escenario-gala.abierto .telon.izq{transform:translateX(-96%)}
+.escenario-gala.abierto .telon.der{transform:translateX(96%)}
+.foco{position:absolute;top:-40px;width:220px;height:520px;background:radial-gradient(ellipse at 50% 0%,rgba(255,240,180,.35),transparent 70%);pointer-events:none;animation:barrido 6s ease-in-out infinite alternate}
+@keyframes barrido{from{left:5%;transform:rotate(12deg)}to{left:65%;transform:rotate(-12deg)}}
+.sobres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative;z-index:2}
+@media (max-width:820px){.sobres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sobre{position:relative;aspect-ratio:1.4;background:linear-gradient(160deg,#FDE68A,#F59E0B);border:5px solid #fff;border-radius:16px;box-shadow:0 8px 0 rgba(0,0,0,.35);font-family:'Fredoka';font-size:clamp(17px,2.2vw,22px);color:#3B1D00;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .2s}
+.sobre:before{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(160deg,#FCD34D,#D97706);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:12px 12px 0 0;transition:transform .5s;transform-origin:top}
+.sobre:hover{transform:translateY(-5px) rotate(-2deg)}
+.sobre .sello{position:relative;z-index:1;font-size:clamp(36px,6vw,54px)}
+.sobre.abierto:before{transform:rotateX(180deg)}
+.sobre.abierto{background:linear-gradient(160deg,#fff,#FEF3C7)}
+.revelado{margin-top:18px;background:var(--carta);border:7px solid var(--c,#FACC15);border-radius:30px;padding:18px 22px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;position:relative;z-index:2}
+.revelado .grande{font-size:clamp(80px,14vw,130px);line-height:1}
+.revelado h3{font-family:'Fredoka';font-size:clamp(26px,4vw,40px)}
+.revelado .frase{font-size:clamp(22px,3.2vw,32px);font-weight:900;line-height:1.35}
+.cambio{display:inline-flex;align-items:center;gap:12px;font-size:clamp(24px,3.4vw,34px);font-weight:900;margin-top:8px;background:rgba(255,255,255,.06);border-radius:16px;padding:6px 16px}
+@media (max-width:820px){.revelado{grid-template-columns:1fr;text-align:center}}
+
+/* tartas con velas */
+.duelo{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:end;margin:8px 0}
+.persona-card{background:var(--carta);border:7px solid var(--c,#38BDF8);border-radius:28px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s}
+.persona-card:hover{transform:translateY(-5px)}
+.persona-card .em{font-size:clamp(70px,13vw,120px);line-height:1}
+.persona-card .nom{font-family:'Fredoka';font-size:clamp(22px,3vw,30px)}
+.persona-card.bien{background:color-mix(in srgb,#22C55E 40%,var(--carta));border-color:#22C55E;animation:saltito .6s}
+.persona-card.mal{animation:temblar .45s}
+.tarta{display:flex;flex-direction:column;align-items:center}
+.tarta .velas{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:150px;min-height:26px}
+.tarta .vela{width:7px;height:20px;background:repeating-linear-gradient(0deg,#F472B6 0 4px,#fff 4px 8px);border-radius:2px;position:relative;animation:aparecer .3s backwards}
+.tarta .vela:after{content:"";position:absolute;left:-2px;top:-9px;width:11px;height:11px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#FACC15;box-shadow:0 0 8px #FB923C;animation:llama .5s ease-in-out infinite alternate}
+@keyframes llama{to{transform:rotate(-45deg) scale(.75)}}
+.tarta .base{width:clamp(110px,16vw,150px);height:38px;border-radius:10px 10px 6px 6px;background:linear-gradient(#F9A8D4 0 30%,#A16207 30%);border:4px solid #fff}
+.tarta .edad{font-family:'Space Mono';font-weight:700;font-size:20px;margin-top:4px}
+.vs-grande{font-family:'Fredoka';font-size:clamp(30px,5vw,46px);color:var(--suave);padding-bottom:60px}
+
+/* la cata */
+.platos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.plato{background:var(--carta);border:7px solid var(--c);border-radius:30px;padding:16px;text-align:center}
+.plato .em{font-size:clamp(64px,11vw,100px);line-height:1;display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:radial-gradient(circle,#fff 0 60%,#E5E7EB 61% 70%,transparent 71%)}
+.plato .em.come{animation:mordisco .5s 3}
+@keyframes mordisco{50%{transform:scale(.85) rotate(-8deg)}}
+.plato .nom{font-family:'Fredoka';font-size:clamp(22px,3vw,30px);margin-top:6px}
+.plato .pais{font-family:'Space Mono';font-size:14px;color:var(--suave)}
+.reaccion{font-size:46px;text-align:center;min-height:56px}
+
+/* álbum de familia */
+.album-in{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.miembro{display:grid;grid-template-columns:auto 1fr 84px;gap:8px;align-items:center;background:var(--carta2);border-radius:18px;padding:8px 10px;border:4px solid rgba(255,255,255,.18)}
+.miembro select,.miembro input{font-family:'Fredoka';font-size:18px;padding:8px 10px;border-radius:12px;border:3px solid rgba(255,255,255,.3);background:var(--carta);color:var(--tinta);min-width:0}
+.miembro select{font-size:26px;padding:4px}
+
+/* termómetro */
+.termo-zona{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:stretch}
+@media (max-width:700px){.termo-zona{grid-template-columns:1fr}}
+.termometro{position:relative;border-radius:999px;background:linear-gradient(180deg,#22C55E,#FACC15 50%,#F43F5E);border:7px solid #fff;min-height:380px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:16px 0;font-family:'Fredoka';font-weight:700;color:#0B1F1A}
+.termometro span{background:rgba(255,255,255,.85);border-radius:999px;padding:2px 10px;font-size:16px}
+.ranking{display:flex;flex-direction:column;gap:10px}
+.rango{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center;min-height:74px;border:4px dashed rgba(255,255,255,.3);border-radius:20px;padding:6px 12px}
+.rango .num{font-family:'Fredoka';font-size:30px;text-align:center}
+.rango.lleno{border-style:solid;background:var(--carta);animation:aparecer .4s}
+.rango .item{display:flex;align-items:center;gap:10px;font-size:clamp(18px,2.4vw,23px);font-weight:800}
+.rango .item .em{font-size:40px}
+.situaciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.situ{display:flex;align-items:center;gap:8px;font-family:'Fredoka';font-size:clamp(18px,2.4vw,22px);padding:10px 16px;border-radius:18px;background:var(--carta2);border:4px solid rgba(255,255,255,.3)}
+.situ .em{font-size:34px}
+.situ.usada{opacity:.2;pointer-events:none}
+
+/* tus premios */
+.trofeos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:12px}
+.trofeo{background:var(--carta);border:6px solid #FACC15;border-radius:24px;padding:12px 14px;text-align:center}
+.trofeo .copa{font-size:56px;display:block}
+.trofeo.ok .copa{animation:saltito .7s}
+.trofeo .cat{font-family:'Fredoka';font-size:20px;color:#FACC15}
+.trofeo input{width:100%;font-family:'Fredoka';font-size:20px;padding:8px 10px;border-radius:12px;border:3px solid rgba(255,255,255,.3);background:var(--carta2);color:var(--tinta);margin-top:6px}
+.chips-cat{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip-cat{font-family:'Fredoka';font-size:17px;padding:7px 13px;border-radius:999px;background:var(--carta2);border:3px solid rgba(255,255,255,.3)}
+.chip-cat.on{background:#FACC15;color:#1a1300;border-color:#fff}
+.certificado .premios-c{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:720px;margin:10px auto;text-align:left}
+.certificado .premios-c div{background:#FEF3C7;border:3px solid #F59E0B;border-radius:12px;padding:6px 10px;font-weight:800}
+
+</style>
+</head>
+<body>
+<div id="selva" aria-hidden="true"></div>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<header>
+  <div class="marca"><span class="mini" id="cocoMini"></span>Los Premios de la Selva</div>
+  <div class="herr">
+    <button class="hbtn" onclick="irMenu()">🏠 Menú</button>
+    <button class="hbtn" id="bSon" onclick="toggleSonido()" title="Sonido">🔊</button>
+    <button class="hbtn" id="bApoyo" onclick="toggleApoyo()">🔤 English</button>
+    <button class="hbtn" id="bProfe" onclick="toggleProfe()">🍎 Modo profe</button>
+    <span id="contador" aria-live="polite">⭐ 0 / 12</span>
+  </div>
+</header>
+<main>
+  <section class="pantalla activa" id="p-inicio">
+    <div class="nota"><span class="t">Modo profe · antes de empezar</span>Segunda expedición de Coco: hoy es el <b>presentador de una gala de premios</b>. Un solo punto de lengua: los cuatro rebeldes <b>mejor, peor, mayor, menor</b>.<br>Antes de empezar, escucha el reto de voz de la clase 1: si dijo «más bueno», ese es el gancho. <q>¿Sabes que «más bueno» tiene un nombre secreto? Hoy lo descubrimos.</q><br>La clase dura <b>75 minutos</b> y tiene 12 actividades; el Plan de clase dice cuáles saltar si tienes 60.</div>
+    <div class="inicio">
+      <div>
+        <div class="titulo-gordo">Los Premios de la Selva</div>
+        <div class="sub">// expedición 2 · mejor · peor · mayor · menor</div>
+        <label class="lbl" for="nombre">¿Cómo te llamas?</label>
+        <input class="campo" id="nombre" placeholder="Tu nombre" autocomplete="off">
+        <div class="genero" role="group" aria-label="exploradora o explorador">
+          <button id="gA" class="on" onclick="setGenero('a')">👧 Soy exploradora</button>
+          <button id="gO" onclick="setGenero('o')">👦 Soy explorador</button>
+        </div>
+        <button class="btn" style="--c:#10B981" onclick="empezar()">¡Vamos! 🧭</button>
+      </div>
+      <div>
+        <div class="slot" id="cocoInicio"></div>
+        <div class="coco-fila" style="margin-top:-6px"><div class="burbuja">¡Bienvenidos a la gala! Hoy yo soy el presentador… ¡y tú eres la estrella invitada! 🎩<div class="en">Welcome to the awards gala! Today I'm the host… and you're my special guest!</div></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="pantalla" id="p-menu">
+    <div class="coco-fila"><div class="slot" id="cocoMenu"></div><div class="burbuja" id="bMenu"></div></div>
+    <div class="nota"><span class="t">Modo profe · el menú</span>12 actividades que se cierran solas. Orden recomendado en el Plan de clase: <b>1 → 2 → 3 → 5 → 4 → 7 → 8 → 10 → 6 → 9 → 11 → 12</b>. Las de conversar (4, 6, 8, 9, 11, 12) no se saltan; se pueden saltar la 7 y la 10. Todo lo jugable sale al azar: la clase cambia cada vez que la abres.<br><button class="mini-btn" onclick="abrirCert(true)">🔓 Abrir certificado</button></div>
+    <div class="rejilla" id="rejilla"></div>
+  </section>
+  <section class="pantalla" id="p-act"></section>
+  <section class="pantalla" id="p-plan">
+    <div class="act-cab"><button class="btn sec peq" onclick="irMenu()">⬅ Menú</button><div class="act-tit">📋 Plan de clase</div></div>
+    <div class="plan" id="planCaja"></div>
+  </section>
+  <section class="pantalla" id="p-cert">
+    <div class="fila-btn no-print"><button class="btn sec peq" onclick="irMenu()">⬅ Menú</button><button class="btn peq" style="--c:#B45309" onclick="window.print()">🖨️ Imprimir</button></div>
+    <div class="certificado" id="certCaja"></div>
+  </section>
+</main>
+<script>
+"use strict";
+/* ════════════════════════════════════════════════════════════════
+   NÚCLEO DE LA SERIE «LA EXPEDICIÓN DE COCO»
+   Es el mismo motor que la clase 1 (Coco, estrellas, Modo profe,
+   certificado) generalizado a N actividades. Cada clase aporta:
+   N, ACTS, PALABRAS (qué se pinta y de qué color), DISPARA (palabras
+   que encienden «que» / «como»), planHTML() y certHTML().
+   ════════════════════════════════════════════════════════════════ */
+const E = {nombre:'', g:'a', hechas:{}, apoyo:false, profe:false, forzado:false, extra:{}};
+const g = (a,o) => E.g === 'a' ? a : o;
+const $ = s => document.querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mezcla = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const azar = a => a[Math.floor(Math.random()*a.length)];
+const espera = ms => new Promise(r => setTimeout(r, ms));
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* pinta: colorea las palabras de la clase en cualquier frase.
+   PALABRAS = { palabra: 'clase-css' o {cls, c} } ; DISPARA = palabras tras las que «que»/«como» se encienden */
+function pinta(txt){
+  const partes = String(txt).split(/([A-Za-zÁÉÍÓÚáéíóúÑñÜü]+)/);
+  let encendido = false;
+  return partes.map(w => {
+    const l = w.toLowerCase(), p = PALABRAS[l];
+    if (p){ if (DISPARA.includes(l)) encendido = true;
+      return typeof p === 'string' ? `<span class="${p}">${w}</span>` : `<span class="${p.cls}" style="--c:${p.c}">${w}</span>`; }
+    if ((l === 'que' || l === 'como') && encendido){ encendido = false; return `<span class="${l === 'que' ? 'que' : 'como'}">${w}</span>`; }
+    if (l === 'del' && encendido) return `<span class="del">${w}</span>`;
+    return esc(w);
+  }).join('');
+}
+
+/* voz */
+let VOZ = null;
+function elegirVoz(){ const vs = window.speechSynthesis ? speechSynthesis.getVoices() : []; VOZ = vs.find(v => /es[-_](MX|US|419|CO|VE|AR)/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null; }
+if ('speechSynthesis' in window){ elegirVoz(); speechSynthesis.onvoiceschanged = elegirVoz; }
+let SONIDO = true;
+function habla(t){
+  if (!('speechSynthesis' in window) || !SONIDO) return;
+  try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g,' ').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}«»]/gu,'').replace(/\s+/g,' '));
+    u.lang = VOZ ? VOZ.lang : 'es-MX'; if (VOZ) u.voice = VOZ; u.rate = .9; u.pitch = 1.08; speechSynthesis.speak(u); }catch(e){}
+}
+/* sonidos */
+let AC = null;
+function tono(f1, f2, d, tipo, vol, t0){
+  if (!SONIDO) return; try{ if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); }catch(e){ return; }
+  const o = AC.createOscillator(), gn = AC.createGain(), t = AC.currentTime + (t0||0);
+  o.type = tipo || 'sine'; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2 || f1, t + d);
+  gn.gain.setValueAtTime(vol || .15, t); gn.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(gn); gn.connect(AC.destination); o.start(t); o.stop(t + d + .02);
+}
+const sOk = () => { tono(523,523,.1,'triangle'); tono(659,659,.1,'triangle',.15,.09); tono(784,1046,.22,'triangle',.15,.18); };
+const sMal = () => tono(220,120,.3,'sawtooth',.08);
+const sPop = () => tono(900,300,.1,'square',.07);
+const sFanfarria = () => [392,523,659,784,1046].forEach((f,i) => tono(f,f,.2,'triangle',.15,i*.11));
+
+/* Coco (el mismo SVG de la clase 1) */
+function cocoSVG(id, sombrero){
+  return `<svg class="coco" ${id?`id="${id}"`:''} viewBox="0 0 230 175" aria-label="Coco, el chigüire">
+  <ellipse cx="110" cy="166" rx="74" ry="8" fill="rgba(0,0,0,.25)"/>
+  <g class="cuerpo">
+    <g class="patas" fill="#7A4A26">
+      <rect class="pata p1" x="58" y="120" width="17" height="38" rx="8"/><rect class="pata p2" x="82" y="122" width="17" height="36" rx="8"/>
+      <rect class="pata p3" x="124" y="122" width="17" height="36" rx="8"/><rect class="pata p4" x="148" y="120" width="17" height="38" rx="8"/>
+    </g>
+    <ellipse cx="104" cy="106" rx="68" ry="44" fill="var(--piel,#A86B3C)"/>
+    <ellipse cx="110" cy="124" rx="52" ry="20" fill="#C08350" opacity=".6"/>
+    <rect x="50" y="62" width="46" height="42" rx="13" fill="var(--mochila,#F43F5E)" stroke="#9F1239" stroke-width="3"/>
+    <rect x="57" y="78" width="32" height="13" rx="6" fill="#FDA4AF"/>
+    <path d="M96 70 Q120 88 112 116" stroke="#9F1239" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <rect x="138" y="54" width="72" height="60" rx="27" fill="var(--cabeza,#B5753F)"/>
+    <ellipse cx="146" cy="68" rx="9" ry="8" fill="#7A4A26"/>
+    <rect x="176" y="70" width="42" height="44" rx="19" fill="#8E5A30"/>
+    <ellipse cx="205" cy="81" rx="3.6" ry="2.6" fill="#3B2412"/><ellipse cx="195" cy="81" rx="3.6" ry="2.6" fill="#3B2412"/>
+    <path d="M190 102 Q199 109 208 102" stroke="#3B2412" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <g class="ojo"><circle cx="168" cy="76" r="7" fill="#1B1206"/><circle cx="170.5" cy="73.5" r="2.4" fill="#fff"/></g>
+    <circle cx="172" cy="95" r="6" fill="#F9A8D4" opacity=".75"/>
+    ${sombrero === 'copa' ? `<g class="sombrero"><rect x="146" y="12" width="40" height="38" rx="4" fill="#1F2937"/><rect x="146" y="38" width="40" height="7" fill="#F43F5E"/><ellipse cx="166" cy="51" rx="34" ry="7" fill="#111827"/></g>`
+      : `<g class="sombrero"><ellipse cx="166" cy="56" rx="42" ry="8.5" fill="#C9A94F"/><path d="M132 56 Q136 16 166 16 Q196 16 200 56 Z" fill="#E6CC72"/><rect x="133" y="45" width="66" height="9" fill="#7C5E1C"/></g>`}
+  </g></svg>`;
+}
+function cocoAccion(el, cls){
+  const s = (typeof el === 'string' ? document.getElementById(el) : el);
+  const svg = s && (s.tagName === 'svg' ? s : s.querySelector('svg.coco'));
+  if (!svg) return; svg.classList.remove(cls); void svg.getBoundingClientRect(); svg.classList.add(cls); setTimeout(() => svg.classList.remove(cls), 800);
+}
+
+/* confeti */
+const cv = $('#confeti'), cx = cv.getContext('2d'); let piezas = [];
+function confeti(n=120){
+  if (REDUCE) return; cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ['#F43F5E','#FB923C','#FACC15','#4ADE80','#2DD4BF','#38BDF8','#C084FC','#fff'];
+  const vacio = !piezas.length;
+  for (let i=0;i<n;i++) piezas.push({x:innerWidth/2+(Math.random()-.5)*240, y:innerHeight*.35, vx:(Math.random()-.5)*16, vy:-Math.random()*16-4, r:Math.random()*8+5, c:cols[i%cols.length], a:Math.random()*6, va:(Math.random()-.5)*.4, t:0});
+  if (vacio) requestAnimationFrame(paso);
+}
+function paso(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  piezas.forEach(p => { p.vy += .45; p.x += p.vx; p.y += p.vy; p.a += p.va; p.t++; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); cx.restore(); });
+  piezas = piezas.filter(p => p.y < innerHeight + 40 && p.t < 260);
+  if (piezas.length) requestAnimationFrame(paso); else cx.clearRect(0,0,cv.width,cv.height);
+}
+(function(){ const s = $('#selva'), hs = ['🍃','🌿','🍂','🌺','🦋']; for (let i=0;i<14;i++){ const h = document.createElement('span'); h.className = 'hoja'; h.textContent = hs[i%hs.length];
+  h.style.left = (Math.random()*100)+'vw'; h.style.animationDuration = (16+Math.random()*18)+'s'; h.style.animationDelay = (-Math.random()*30)+'s'; s.appendChild(h); } })();
+
+/* navegación */
+let TIMERS = [], SALIR = null;
+function limpiaTimers(){ TIMERS.forEach(t => { clearTimeout(t); clearInterval(t); cancelAnimationFrame(t); }); TIMERS = []; if (SALIR){ SALIR(); SALIR = null; } }
+function ver(id){
+  $$('.pantalla').forEach(p => p.classList.remove('activa')); $('#'+id).classList.add('activa');
+  scrollTo({top:0, behavior: REDUCE ? 'auto' : 'smooth'});
+  if ('speechSynthesis' in window) speechSynthesis.cancel(); limpiaTimers();
+}
+function setGenero(x){ E.g = x; $('#gA').classList.toggle('on', x==='a'); $('#gO').classList.toggle('on', x==='o'); }
+function empezar(){ E.nombre = $('#nombre').value.trim() || g('Exploradora','Explorador'); irMenu(); confeti(60); habla(SALUDO()); }
+function toggleApoyo(){ E.apoyo = !E.apoyo; document.body.classList.toggle('apoyo', E.apoyo); $('#bApoyo').classList.toggle('on', E.apoyo); }
+function toggleProfe(){ E.profe = !E.profe; document.body.classList.toggle('profe', E.profe); $('#bProfe').classList.toggle('on', E.profe); }
+function toggleSonido(){ SONIDO = !SONIDO; $('#bSon').textContent = SONIDO ? '🔊' : '🔇'; }
+function nEstrellas(){ return Object.keys(E.hechas).length; }
+function pintaContador(){ const c = $('#contador'); c.textContent = `⭐ ${nEstrellas()} / ${N}`; c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }
+function estrella(id, msg){
+  const nueva = !E.hechas[id]; E.hechas[id] = true; pintaContador(); confeti(); sFanfarria();
+  const caja = document.createElement('div'); caja.className = 'fb bien'; caja.style.fontSize = 'clamp(30px,5vw,48px)';
+  caja.innerHTML = (nueva ? '⭐ ¡Una estrella más! ' : '⭐ ¡Muy bien! ') + (msg||'');
+  $('#p-act').appendChild(caja); caja.scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth', block:'center'});
+  habla(nueva ? '¡Una estrella más!' : '¡Muy bien!');
+  TIMERS.push(setTimeout(() => { irMenu(); if (nEstrellas() === N && nueva) setTimeout(() => abrirCert(), 900); }, 2600));
+}
+function prog(i, n){ const t = $('#progTxt'), b = $('#progBar'); if (t) t.textContent = `${i} / ${n}`; if (b) b.style.width = (100*i/n)+'%'; }
+function marco(a, cuerpo){
+  return `<div class="act-cab" style="--c:${a.c}"><button class="btn sec peq" onclick="irMenu()">⬅ Menú</button>
+      <div class="act-tit">${a.emo} ${a.tit}</div><div class="prog"><span id="progTxt">0 / ${a.n}</span><div class="barra"><i id="progBar"></i></div></div></div>
+    <div class="nota"><span class="t">Modo profe · ${a.tit} · ${a.min} min</span>${a.nota}</div>${cuerpo}`;
+}
+function bocadillo(id, es, en, sombrero){ return `<div class="coco-fila"><div class="slot" id="${id}">${cocoSVG(null, sombrero)}</div><div class="burbuja" id="${id}-b">${es}<div class="en">${en||''}</div></div></div>`; }
+function dice(id, es, en, hablar=true){ const b = document.getElementById(id+'-b'); if (!b) return; b.innerHTML = es + `<div class="en">${en||''}</div>`; if (hablar) habla(es); }
+
+/* el marcador contra el profe (sistema extra de la serie a partir de la clase 2) */
+function marcador(el){
+  const m = {a:0, p:0, pinta(){ $(el).innerHTML = `<span class="mc-al">⭐ ${esc(E.nombre || g('Alumna','Alumno'))} <b>${m.a}</b></span><span class="mc-vs">vs</span><span class="mc-pr">🍎 Profe <b>${m.p}</b></span>`; },
+    punto(q){ m[q]++; m.pinta(); const s = $(el + (q === 'a' ? ' .mc-al' : ' .mc-pr')); if (s) s.animate([{transform:'scale(1.4)'},{transform:'scale(1)'}], {duration:400}); }};
+  m.pinta(); return m;
+}
+
+/* menú, plan y certificado */
+function irMenu(){
+  ver('p-menu');
+  const n = nEstrellas();
+  $('#bMenu').innerHTML = (n === 0 ? MENU_HOLA() : n < N ? `¡Llevas ${n} estrella${n>1?'s':''}! ¿Qué hacemos ahora?` : '¡Lo tienes todo! Abre tu certificado. 🏅') +
+    `<div class="en">${n === 0 ? 'Pick a game.' : n < N ? `You have ${n} star${n>1?'s':''}!` : 'Open your certificate!'}</div>`;
+  $('#rejilla').innerHTML = ACTS.map((a,i) => `<button class="tarjeta ${E.hechas[a.id]?'hecha':''}" style="--c:${a.c};animation-delay:${i*.04}s" onclick="abrir('${a.id}')">
+      <span class="min">${a.min} min</span><span class="tem">${a.emo}</span><h3>${i+1}. ${a.tit}</h3><p>${a.desc}</p><p class="en">${a.en}</p></button>`).join('') +
+    `<button class="tarjeta cert ${n<N && !E.forzado?'cerrada':''}" onclick="abrirCert()"><span class="tem">🏅</span><h3>Certificado</h3><p>${n<N && !E.forzado ? `Consigue las ${N} estrellas (${n}/${N})` : '¡Ábrelo!'}</p></button>
+     <button class="tarjeta extra" onclick="abrirPlan()"><span class="tem">📋</span><h3>Plan de clase</h3><p>Para el profe: minutos y objetivo</p></button>`;
+}
+function abrir(id){ const a = ACTS.find(x => x.id === id); if (!a) return; ver('p-act'); a.init($('#p-act'), a); }
+function abrirPlan(){ ver('p-plan'); $('#planCaja').innerHTML = planHTML(); }
+function abrirCert(forzar){
+  if (forzar) E.forzado = true;
+  const n = nEstrellas();
+  if (n < N && !E.forzado){ irMenu(); $('#bMenu').innerHTML = `¡Todavía no! Te faltan ${N-n} estrella${N-n>1?'s':''}. 🔒<div class="en">Not yet!</div>`; habla('¡Todavía no!'); return; }
+  ver('p-cert'); confeti(160); sFanfarria(); $('#certCaja').innerHTML = certHTML();
+}
+
+/* ════════════════════════════════════════════════════════════════
+   CLASE 2 · LOS PREMIOS DE LA SELVA · mejor, peor, mayor, menor
+   ════════════════════════════════════════════════════════════════ */
+const N = 12;
+const R = {   // los cuatro rebeldes y su color fijo (se mantiene en la tarea)
+  mejor: {c:'#FACC15', no:'más bueno', e:'🥇', en:'better'},
+  peor:  {c:'#F43F5E', no:'más malo',  e:'🙈', en:'worse'},
+  mayor: {c:'#38BDF8', no:'más viejo', e:'🎂', en:'older'},
+  menor: {c:'#4ADE80', no:'más joven', e:'🍼', en:'younger'}
+};
+const PALABRAS = {más:'mas'};
+for (const k in R){ PALABRAS[k] = {cls:'rebelde', c:R[k].c}; PALABRAS[k + (k.endsWith('r') ? 'es' : 's')] = {cls:'rebelde', c:R[k].c}; }
+const DISPARA = ['más','mejor','peor','mayor','menor','mejores','peores','mayores','menores'];
+const reb = k => `<span class="rebelde" style="--c:${R[k].c}">${k}</span>`;
+const SALUDO = () => `¡Bienvenid${g('a','o')}, ${E.nombre}! ¡Empiezan los Premios de la Selva!`;
+const MENU_HOLA = () => `¡Bienvenid${g('a','o')} a la gala, ${esc(E.nombre || '')}! Elige un premio. 🎩`;
+
+/* la familia de Coco: edades para «mayor / menor» */
+const FAM = [
+  {e:'👴', n:'el abuelo Tito', a:81}, {e:'👵', n:'la abuela Rosa', a:78}, {e:'👨', n:'el papá', a:45}, {e:'👩', n:'la mamá', a:42},
+  {e:'🧑', n:'la tía Marta', a:36}, {e:'👦', n:'Pablo', a:13}, {e:'👧', n:'Sofía', a:10}, {e:'👶', n:'la bebé Lulú', a:1}, {e:'🐢', n:'la tortuga Manuela', a:102}
+];
+const may = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+const ACTS = [
+/* ───────────── 1 · LA GALA ───────────── */
+{id:'gala', emo:'🎩', tit:'¡Empieza la gala!', desc:'Abre los sobres de los cuatro premios', en:'Open the four award envelopes', min:6, c:'#FACC15', n:4,
+ nota:`<b>Objetivo:</b> descubrir los cuatro rebeldes. Cada sobre enseña el premio, la frase y el cambio: <b>más bueno → mejor</b>.<br>
+  Guion: <q>¡Bienvenidos a los Premios de la Selva! Coco es el presentador. Abre el primer sobre… ¡Y el premio al MEJOR cocinero es para…!</q> Que lo lea con voz de presentador.<br>
+  Al terminar, la regla sale sola: <b>nunca «más mejor»</b>. Di: <q>Mejor ya lleva el «más» dentro.</q><br>
+  <b>Matiz para ti:</b> «más viejo» y «más joven» no son incorrectos, pero con personas lo normal es <b>mayor / menor</b>. «Más grande / más pequeño» siguen siendo para el tamaño.<br>
+  <b>Si</b> en el sobre 3 no entiende «mayor», señala tu pelo blanco imaginario y di <q>mayor = más años</q>.`,
+ init(el, a){
+  const S = [
+    {k:'mejor', cat:'al MEJOR cocinero', e:'👵🫓', quien:'la abuela de Coco', f:'Sus arepas son mejores que las de un restaurante.', en:'Her arepas are better than a restaurant’s.'},
+    {k:'peor', cat:'al PEOR cantante', e:'🦫🎤', quien:'el tío Chucho', f:'¡Canta peor que una rana!', en:'He sings worse than a frog!'},
+    {k:'mayor', cat:'al animal MAYOR', e:'🐢', quien:'la tortuga Manuela', f:'Tiene 102 años: es mayor que todos los animales de la selva.', en:'She’s 102: older than every animal in the jungle.'},
+    {k:'menor', cat:'a la MENOR del público', e:'👶', quien:'la bebé Lulú', f:'Tiene un año: es la menor de la familia.', en:'She’s one: the youngest in the family.'}
+  ];
+  const vistos = new Set();
+  el.innerHTML = marco(a, `${bocadillo('c1','¡Damas y caballeros! ¡Empiezan los Premios de la Selva! 🎩','Ladies and gentlemen! The Jungle Awards begin!','copa')}
+    <div class="escenario-gala" id="gala"><div class="telon izq"></div><div class="telon der"></div><div class="foco"></div>
+      <div class="sobres">${S.map((s,i) => `<button class="sobre" data-i="${i}"><span class="sello">✉️</span>Premio ${i+1}</button>`).join('')}</div>
+      <div id="revelado"></div>
+      <div id="regla"></div></div>`);
+  TIMERS.push(setTimeout(() => { $('#gala').classList.add('abierto'); sFanfarria(); }, 500));
+  $$('.sobre').forEach(b => b.onclick = () => {
+    const s = S[+b.dataset.i]; b.classList.add('abierto'); b.innerHTML = `<span class="sello">${s.e}</span>${reb(s.k)}`;
+    sFanfarria(); cocoAccion('c1','salta'); confeti(40);
+    $('#revelado').innerHTML = `<div class="revelado" style="--c:${R[s.k].c}"><div class="grande">${s.e}</div><div>
+      <h3>Y el premio ${s.cat} es para… ¡${s.quien}!</h3>
+      <div class="frase">${pinta(s.f)}</div><div class="en">${s.en}</div>
+      <div class="cambio"><span class="tachado">${R[s.k].no}</span> ➜ ${reb(s.k)}</div></div></div>`;
+    habla(`Y el premio ${s.cat.toLowerCase()} es para ${s.quien}. ${s.f}`);
+    vistos.add(s.k); prog(vistos.size, 4);
+    if (vistos.size === 4 && !$('#regla').innerHTML){
+      TIMERS.push(setTimeout(() => {
+        $('#regla').innerHTML = `<div class="revelado" style="--c:#fff;margin-top:14px"><div class="grande">🚫</div><div><h3>La regla de oro de la gala</h3>
+          <div class="frase"><span class="tachado">más mejor</span> · <span class="tachado">más peor</span><br>${reb('mejor')} y ${reb('peor')} ya llevan el «más» dentro.</div>
+          <div class="en">Never say «más mejor»: mejor already means «more good».</div></div></div>`;
+        habla('¡Atención! Nunca decimos más mejor. Mejor ya lleva el más dentro.');
+        $('#regla').scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth', block:'center'});
+        TIMERS.push(setTimeout(() => estrella('gala','¡Cuatro premios entregados!'), 6500));
+      }, 4200));
+    }
+  });
+ }},
+
+/* ───────────── 2 · LA ALARMA DEL JURADO ───────────── */
+{id:'alarma', emo:'🚨', tit:'La alarma del jurado', desc:'¿Está bien dicho o suena la alarma?', en:'Correct, or sound the alarm?', min:5, c:'#F43F5E', n:10,
+ nota:`<b>Objetivo:</b> reconocer los errores típicos: <i>más bueno, más malo, más mejor, el más mejor</i>.<br>
+  Guion: <q>Tú eres el jurado. Si la frase está bien, ✅. Si tiene un error, ¡alarma! 🚨</q> Después de cada una, que lea en voz alta la frase buena.<br>
+  <b>Criterio:</b> no hay reloj: el reto es la racha. <b>Si</b> falla tres «más bueno» seguidos, vuelve al sobre 1 de la gala. Las frases salen al azar de un banco de diecisiete.`,
+ init(el, a){
+  const B = [
+    ['Las arepas de mi abuela son mejores que las de la tienda.', null], ['Mi hermano es mayor que yo.', null], ['Este examen es peor que el de ayer.', null],
+    ['Mi prima es menor que mi hermana.', null], ['Para mí, el fútbol es mejor que el tenis.', null], ['La tortuga es mayor que el perro.', null], ['Hoy hace peor tiempo que ayer.', null], ['Mi casa es más grande que la tuya.', null], ['El jaguar es más rápido que el perezoso.', null], ['Mi hermana es más alta que yo.', null],
+    ['El helado de chocolate es más bueno que el de fresa.', 'El helado de chocolate es mejor que el de fresa.'], ['Esta película es más mejor que la otra.', 'Esta película es mejor que la otra.'],
+    ['La pizza fría es más mala que la caliente.', 'La pizza fría es peor que la caliente.'], ['Mi equipo juega más peor que el tuyo.', 'Mi equipo juega peor que el tuyo.'],
+    ['Messi es el más mejor del mundo.', 'Messi es el mejor del mundo.'], ['La sopa de hoy es más buena que la de ayer.', 'La sopa de hoy es mejor que la de ayer.'],
+    ['Este es el videojuego más malo de todos.', 'Este es el peor videojuego de todos.']
+  ];
+  const bien = mezcla(B.filter(x => !x[1])).slice(0,5), malas = mezcla(B.filter(x => x[1])).slice(0,5), IT = mezcla(bien.concat(malas));
+  let i = 0, ok = 0, racha = 0, mejorRacha = 0, bloq = false;
+  el.innerHTML = marco(a, `${bocadillo('c2','Eres el jurado. ¿Está bien dicho… o suena la alarma?','You are the judge. Is it right… or does the alarm go off?','copa')}
+    <div class="orden">¿Bien o alarma?<div class="en">Correct or alarm?</div></div>
+    <div class="frase-grande" id="aF"></div>
+    <div class="fila-btn"><button class="btn ok" id="aB">✅ ¡Bien dicho!</button><button class="btn no" id="aA">🚨 ¡Alarma!</button></div>
+    <div class="fb" id="aFb"></div><div class="marcador" id="aM">racha: 0</div>`);
+  const muestra = () => { bloq = false; $('#aF').innerHTML = pinta(IT[i][0]); $('#aFb').textContent = ''; habla(IT[i][0]); };
+  const resp = alarma => {
+    if (bloq) return; bloq = true; const it = IT[i], esMala = !!it[1];
+    if (alarma === esMala){ ok++; racha++; mejorRacha = Math.max(racha, mejorRacha); sOk(); cocoAccion('c2','salta');
+      $('#aFb').className = 'fb bien'; $('#aFb').innerHTML = esMala ? '🚨 ¡Bien visto! → ' + pinta(it[1]) : '✅ ¡Perfecto!'; if (esMala){ habla(it[1]); tono(880,660,.15,'square',.1); tono(880,660,.15,'square',.1,.2); } }
+    else { racha = 0; sMal(); cocoAccion('c2','triste'); $('#aFb').className = 'fb mal'; $('#aFb').innerHTML = esMala ? '🙈 ¡Había error! → ' + pinta(it[1]) : '🙈 Estaba bien dicha.'; }
+    i++; prog(i, 10); $('#aM').textContent = `aciertos: ${ok} / ${i} · racha: ${racha} · mejor racha: ${mejorRacha}`;
+    if (i < 10) TIMERS.push(setTimeout(muestra, 2600)); else TIMERS.push(setTimeout(() => estrella('alarma', `${ok} de 10.`), 2200));
+  };
+  $('#aB').onclick = () => resp(false); $('#aA').onclick = () => resp(true);
+  muestra();
+ }},
+
+/* ───────────── 3 · ¿QUIÉN ES MAYOR? ───────────── */
+{id:'mayor', emo:'🎂', tit:'¿Quién es mayor?', desc:'Cuenta las velas de la familia de Coco', en:'Count the candles in Coco’s family', min:6, c:'#38BDF8', n:8,
+ nota:`<b>Objetivo:</b> <b>mayor / menor</b> con edades de verdad (números visibles).<br>
+  Guion: <q>Mira las velas. ¿Quién es mayor?</q> Al acertar, que diga la frase entera: <q>El abuelo Tito es mayor que la mamá.</q><br>
+  <b>Criterio:</b> la pregunta alterna mayor / menor. <b>Si</b> confunde las dos palabras, gesto fijo: mano arriba = mayor, mano abajo = menor. Las parejas salen al azar.`,
+ init(el, a){
+  let i = 0, bloq = false, par;
+  el.innerHTML = marco(a, `${bocadillo('c3','¡Mi familia es muy grande! ¿Quién es mayor?','My family is huge! Who is older?','copa')}
+    <div class="orden" id="mQ"></div><div class="duelo" id="mD"></div><div class="fb" id="mFb"></div>`);
+  const tarta = n => `<div class="tarta"><div class="velas">${Array.from({length: Math.min(n, 30)}, (_,j) => `<i class="vela" style="animation-delay:${j*.02}s"></i>`).join('')}${n > 30 ? '<b style="font-size:14px">+' + (n-30) + '</b>' : ''}</div><div class="base"></div><div class="edad">${n} ${n === 1 ? 'año' : 'años'}</div></div>`;
+  const ronda = () => {
+    bloq = false; do { par = mezcla(FAM).slice(0,2); } while (Math.abs(par[0].a - par[1].a) < 2);
+    const q = i % 2 === 0 ? 'mayor' : 'menor'; par.q = q;
+    $('#mQ').innerHTML = `${R[q].e} ¿Quién es ${reb(q)}?<div class="en">Who is ${R[q].en}?</div>`;
+    $('#mD').innerHTML = `<button class="persona-card" data-j="0" style="--c:#38BDF8"><span class="em">${par[0].e}</span><span class="nom">${may(par[0].n)}</span>${tarta(par[0].a)}</button>
+      <div class="vs-grande">vs</div><button class="persona-card" data-j="1" style="--c:#4ADE80"><span class="em">${par[1].e}</span><span class="nom">${may(par[1].n)}</span>${tarta(par[1].a)}</button>`;
+    $('#mFb').textContent = ''; habla('¿Quién es ' + q + '?');
+    $$('#mD .persona-card').forEach(b => b.onclick = () => toca(+b.dataset.j, b));
+  };
+  const toca = (j, b) => {
+    if (bloq) return; const q = par.q, ganador = (q === 'mayor') === (par[0].a > par[1].a) ? 0 : 1;
+    if (j !== ganador){ sMal(); b.classList.remove('mal'); void b.offsetWidth; b.classList.add('mal'); $('#mFb').className = 'fb mal'; $('#mFb').textContent = '¡Cuenta las velas! 🕯️'; return; }
+    bloq = true; b.classList.add('bien'); sOk(); cocoAccion('c3','salta');
+    const f = `${may(par[j].n)} es ${q} que ${par[1-j].n}.`;
+    $('#mFb').className = 'fb bien'; $('#mFb').innerHTML = pinta(f) + '<div class="en">Now you say it!</div>'; habla(f + ' ¡Dilo tú!');
+    i++; prog(i, 8); if (i < 8) TIMERS.push(setTimeout(ronda, 3200)); else TIMERS.push(setTimeout(() => estrella('mayor','¡Toda la familia ordenada!'), 2600));
+  };
+  ronda();
+ }},
+
+/* ───────────── 4 · LA GRAN CATA ───────────── */
+{id:'cata', emo:'🍽️', tit:'La gran cata', desc:'Comida de Latinoamérica: ¿cuál es mejor?', en:'Latin American food: which is better?', min:7, c:'#FB923C', n:6,
+ nota:`<b>Objetivo: ganar hablando</b> con <b>mejor / peor</b> + porque (repaso). Comidas de verdad de Latinoamérica.<br>
+  Guion: <q>Coco prueba los dos platos. ¿Y tú? ¿Cuál es mejor para ti? ¿Por qué?</q> Que conteste con frase entera: <q>Para mí, las empanadas son mejores que los tacos porque…</q><br>
+  Si no conoce un plato, cuéntaselo en una frase (<q>La arepa es un pan de maíz de Venezuela y Colombia</q>) y que opine igual: <q>Creo que…</q><br>
+  <b>Cuenta como ✓:</b> mejor/peor + que + porque. <b>No corrijas</b> «son mejor» (concordancia en plural); sí «más bueno».`,
+ init(el, a){
+  const P = [['🫓','las arepas','Venezuela · Colombia'],['🌮','los tacos','México'],['🥟','las empanadas','Argentina · Chile'],['🐟','el ceviche','Perú'],
+    ['🍩','los churros','España · México'],['🧀','los tequeños','Venezuela'],['🍮','el flan','toda Latinoamérica'],['🌽','las pupusas','El Salvador'],
+    ['🍫','el dulce de leche','Argentina · Uruguay'],['🍕','la pizza','Italia (¡y todo el mundo!)'],['🥗','la ensalada','todo el mundo'],['🍔','la hamburguesa','EE. UU.']];
+  const pares = []; const lista = mezcla(P); for (let k=0;k<12;k+=2) pares.push([lista[k], lista[k+1]]);
+  let i = 0;
+  el.innerHTML = marco(a, `${bocadillo('c4','¡Hora de la cata! Yo pruebo… ¡y tú opinas!','Tasting time! I taste… and you give your opinion!','copa')}
+    <div class="platos" id="cP"></div><div class="reaccion" id="cR"></div>
+    <div class="molde">Para mí, ______ ${g('es','es')} <span class="rebelde" style="--c:#FACC15">mejor</span> / <span class="rebelde" style="--c:#F43F5E">peor</span> <span class="que">que</span> ______ porque…</div>
+    <div class="fila-btn"><button class="btn ok" id="cOk">✓ ¡Lo dijo!</button><button class="btn sec" id="cOtra">↻ Otra vez</button></div>`);
+  const ronda = () => {
+    const [x, y] = pares[i];
+    $('#cP').innerHTML = [x,y].map((p,j) => `<div class="plato" style="--c:${j?'#4ADE80':'#FB923C'}"><span class="em" id="pl${j}">${p[0]}</span><div class="nom">${may(p[1])}</div><div class="pais">📍 ${p[2]}</div></div>`).join('');
+    $('#cR').textContent = ''; habla(`${may(x[1])} o ${y[1]}. ¿Qué es mejor?`);
+    TIMERS.push(setTimeout(() => { $('#pl0').classList.add('come'); tono(300,200,.1,'square',.06); }, 900));
+    TIMERS.push(setTimeout(() => { $('#pl1').classList.add('come'); tono(300,200,.1,'square',.06); }, 2600));
+    TIMERS.push(setTimeout(() => { const r = azar(['😋 ¡Mmm! ¡Los dos son buenísimos!','🤔 Uf… ¡qué difícil!','😍 ¡Me encantan!']); $('#cR').textContent = r; cocoAccion('c4','salta'); dice('c4','¿Y para ti? ¿Cuál es mejor? ¿Por qué?','And for you? Which is better? Why?'); }, 4200));
+  };
+  $('#cOk').onclick = () => { if (i >= 6) return; i++; prog(i, 6); sOk(); confeti(30); if (i < 6) ronda(); else estrella('cata','¡Qué buen crítico de comida!'); };
+  $('#cOtra').onclick = () => { sMal(); dice('c4','¡Otra vez! «Para mí, … es mejor que…»','Again!'); };
+  ronda();
+ }},
+
+/* ───────────── 5 · EL LABORATORIO DE CÓDIGO 2.0 ───────────── */
+{id:'lab', emo:'💻', tit:'Laboratorio de código 2.0', desc:'Programa la frase. ¡Cuidado con el «más»!', en:'Code the sentence. Watch out for «más»!', min:7, c:'#A855F7', n:6,
+ nota:`<b>Objetivo:</b> montar la frase entera sin el bloque trampa <b>más</b> (ni «bueno / malo»). Es la mecánica de la clase 1 con bloques nuevos.<br>
+  Guion: <q>Coco necesita otro programa. ¡Ojo! Ahora hay un bloque trampa.</q> El programa 5 es el récord: «la mayor <b>de</b> la selva» (aquí sí va «de»).<br>
+  <b>Criterio:</b> que lea el bug sola antes de ayudar. <b>Si</b> falla dos veces, pulsa tú el primer bloque. Al acertar, que diga la frase en voz alta.`,
+ init(el, a){
+  const P = [
+    {s:'El abuelo Tito', ok:['es','mayor','que','la abuela Rosa'], x:['más','viejo'], tipo:'edad', A:['👴',81], B:['👵',78], m:'👴 🎂 > 👵'},
+    {s:'La bebé Lulú', ok:['es','menor','que','Sofía'], x:['más','de'], tipo:'edad', A:['👶',1], B:['👧',10], m:'👶 🍼 < 👧'},
+    {s:'El Real Chigüire', ok:['juega','mejor','que','el Atlético Ratón'], x:['más','bueno'], tipo:'partido', A:['🦫',3], B:['🐭',0], m:'🦫 3 - 0 🐭'},
+    {s:'La pizza quemada', ok:['es','peor','que','la pizza normal'], x:['más','mala'], tipo:'cata', A:['🍕🔥','🤢'], B:['🍕','😋'], m:'🍕🔥 🤢 < 🍕 😋'},
+    {s:'La tortuga Manuela', ok:['es','la','mayor','de','la selva'], x:['más','que'], tipo:'record', A:['🐢',102], m:'🐢 🏆 102'},
+    {s:'Mi examen de hoy', ok:['es','peor','que','el de ayer'], x:['más','malo'], tipo:'notas', A:['📝',4], B:['📄',8], m:'📝 4 < 📄 8'}
+  ];
+  let k = 0, linea = [], pal = [], fallos = 0;
+  el.innerHTML = marco(a, `${bocadillo('c5','¡Hola de nuevo, programador' + g('a','') + '! Hoy hay un bloque trampa…','Hello again, coder! Today there is a trap block…','copa')}
+    <div class="lab"><div class="escenario" id="esc"><span class="etq">▶ simulador</span></div>
+      <div class="editor"><div class="barra-ed"><i style="background:#F43F5E"></i><i style="background:#FACC15"></i><i style="background:#22C55E"></i>&nbsp; coco2.exe</div>
+        <div class="coment">// misión: <span class="mis" id="mis"></span></div>
+        <div class="linea"><span class="num">1</span><div class="codigo" id="cod"></div></div>
+        <div class="paleta" id="pal"></div>
+        <div class="fila-btn" style="margin:4px 0"><button class="btn ok peq" id="run">▶ EJECUTAR</button><button class="btn sec peq" id="bor">⌫ Borrar</button></div>
+        <div class="consola" id="con">&gt; esperando programa…</div></div></div>`);
+  const clase = b => b === 'más' ? 'b-mas' : b === 'que' ? 'b-que' : (b === 'de' ? 'b-de' : (b === 'es' || b === 'juega') ? 'b-es' : R[b] ? 'b-adj' : '');
+  const blq = (b, i, donde) => `<button class="bloque ${clase(b)}" style="${R[b] ? `--c:${R[b].c}` : ''}" data-i="${i}" data-d="${donde}">${esc(b)}</button>`;
+  const pintaLab = () => {
+    const p = P[k];
+    $('#cod').innerHTML = `<span class="fn">coco.di(</span><span class="bloque fijo">${esc(p.s)}</span>` + linea.map((b,i) => blq(b,i,'q')).join('') + `<span class="fn">)</span>`;
+    $('#pal').innerHTML = pal.map((b,i) => b === null ? '' : blq(b,i,'p')).join('') || '<span class="coment">// ¡todo puesto! pulsa ▶</span>';
+    $$('#cod .bloque[data-d], #pal .bloque[data-d]').forEach(x => x.onclick = () => {
+      const i = +x.dataset.i;
+      if (x.dataset.d === 'p'){ linea.push(pal[i]); pal[i] = null; } else { const b = linea.splice(i,1)[0]; const h = pal.indexOf(null); if (h >= 0) pal[h] = b; else pal.push(b); }
+      sPop(); pintaLab();
+    });
+  };
+  const escena = animar => {
+    const p = P[k], e = $('#esc'); let h = '<span class="etq">▶ simulador</span>';
+    if (p.tipo === 'edad') h += `<div class="columnas"><div class="columna"><span class="em">${p.A[0]}</span><span class="val">${p.A[1]} años</span><div class="tubo" id="tA" style="--c:#38BDF8"></div></div><div class="columna"><span class="em">${p.B[0]}</span><span class="val">${p.B[1]} años</span><div class="tubo" id="tB" style="--c:#4ADE80"></div></div></div>`;
+    else if (p.tipo === 'partido' || p.tipo === 'notas') h += `<div class="tam"><span class="em" id="sA">${p.A[0]}</span><span class="em" style="font-size:60px;font-family:Space Mono">${p.A[1]}-${p.B[1]}</span><span class="em" id="sB">${p.B[0]}</span></div>`;
+    else if (p.tipo === 'cata') h += `<div class="tam"><span class="em" id="sA">${p.A[0]}</span><span class="em" id="sB">${p.B[0]}</span></div>`;
+    else h += `<div class="tam"><span class="em" id="sA">${p.A[0]}</span></div>`;
+    e.innerHTML = h;
+    if (!animar) return;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (p.tipo === 'edad'){ const mx = Math.max(p.A[1], p.B[1]); $('#tA').style.height = Math.round(200*p.A[1]/mx) + 'px'; $('#tB').style.height = Math.max(8, Math.round(200*p.B[1]/mx)) + 'px'; }
+      else if (p.tipo === 'cata'){ $('#sA').textContent = p.A[0] + ' ' + p.A[1]; $('#sB').textContent = p.B[0] + ' ' + p.B[1]; $('#sB').style.fontSize = '110px'; }
+      else if (p.tipo === 'record'){ $('#sA').textContent = '🏆' + p.A[0]; $('#sA').style.fontSize = '140px'; }
+      else { const ganaA = p.tipo === 'partido'; $(ganaA ? '#sA' : '#sB').style.fontSize = '130px'; $(ganaA ? '#sA' : '#sB').textContent += '🏆'; }
+    }));
+  };
+  const cargar = () => { const p = P[k]; linea = []; pal = mezcla(p.ok.concat(p.x)); fallos = 0; $('#mis').textContent = p.m; $('#con').innerHTML = '&gt; esperando programa…'; escena(false); pintaLab(); };
+  $('#bor').onclick = () => { const p = P[k]; linea = []; pal = mezcla(p.ok.concat(p.x)); pintaLab(); };
+  $('#run').onclick = async () => {
+    const p = P[k], con = $('#con'); con.innerHTML = '&gt; compilando…'; await espera(450);
+    let bug = null;
+    if (linea.includes('más') && linea.some(b => R[b])) bug = '🐞 Bug: «más ' + linea.find(b => R[b]) + '» no existe. ¡Ya lleva el «más» dentro!';
+    else if (linea.some(b => ['bueno','malo','mala','viejo'].includes(b))) bug = '🐞 Bug: «más ' + linea.find(b => ['bueno','malo','mala','viejo'].includes(b)) + '» → usa el rebelde: ' + p.ok.find(b => R[b]) + '.';
+    else if (p.tipo !== 'record' && linea.includes('de')) bug = '🐞 Bug: para comparar dos cosas va <b>QUE</b>, no «de».';
+    else if (p.tipo === 'record' && linea.includes('que')) bug = '🐞 Bug: el récord va con <b>DE</b> la selva, no «que».';
+    else if (linea.length < p.ok.length) bug = '🐞 Bug: faltan bloques.';
+    else if (linea.join('|') !== p.ok.join('|')) bug = '🐞 Bug: revisa el orden.';
+    if (bug){ fallos++; con.innerHTML = `&gt; compilando…<br><span class="err">${bug}</span>`; cocoAccion('c5','triste'); sMal(); return; }
+    const frase = p.s + ' ' + p.ok.join(' ') + '.';
+    con.innerHTML = `&gt; compilando…<br><span class="ok">✓ 0 errores</span><br>&gt; ${pinta(frase)}`; habla(frase); escena(true); sOk(); cocoAccion('c5','salta');
+    k++; prog(k, 6);
+    if (k < P.length){ dice('c5','¡Funciona! 🎉 Dilo tú en voz alta.','It works! Say it out loud.', false); TIMERS.push(setTimeout(() => { con.insertAdjacentHTML('beforeend', `<br><button class="btn peq" style="--c:#A855F7;margin-top:8px" id="sig">Siguiente programa ▶</button>`); $('#sig').onclick = cargar; }, 1300)); }
+    else TIMERS.push(setTimeout(() => estrella('lab','¡Seis programas sin bugs!'), 3200));
+  };
+  cargar();
+ }},
+
+/* ───────────── 6 · LA RULETA DE LOS PREMIOS ───────────── */
+{id:'ruleta', emo:'🎡', tit:'La ruleta de los premios', desc:'¿El mejor, el peor, el mayor…? ¡Tu vida!', en:'The best, the worst, the oldest…? Your life!', min:7, c:'#2DD4BF', n:6,
+ nota:`<b>Objetivo: ganar hablando</b> con el superlativo sobre su vida: <b>el mejor… del mundo / la mayor de mi familia</b>.<br>
+  Guion: <q>Gira… ¡La mejor comida del mundo! Para ti, ¿cuál es? ¿Por qué?</q> Después, contesta tú también: es una conversación, no un examen.<br>
+  <b>Cuenta como ✓:</b> el/la + rebelde + (del mundo / de mi familia) + es… Si dice «la más buena comida», di solo <q>la… mejor</q> y que repita.`,
+ init(el, a){
+  const Q = [['🍽️','la mejor comida del mundo','the best food in the world'],['📅','el peor día de la semana','the worst day of the week'],['👴','la persona mayor de tu familia','the oldest person in your family'],
+    ['👶','la persona menor de tu familia','the youngest person in your family'],['🎬','la mejor película del mundo','the best film in the world'],['🏃','el peor deporte','the worst sport'],
+    ['🏙️','el mejor lugar de tu ciudad','the best place in your town'],['🧹','la peor tarea de casa','the worst chore']];
+  const COL = ['#FACC15','#F43F5E','#38BDF8','#4ADE80','#FB923C','#C084FC','#2DD4BF','#F472B6'];
+  let ronda = 0, giro = 0, usadas = {}, actual = -1, girando = false;
+  const seg = Q.map((q,i) => { const a0 = (i*45-90)*Math.PI/180, a1 = ((i+1)*45-90)*Math.PI/180, am = ((i+.5)*45-90)*Math.PI/180;
+    const tx = 200+128*Math.cos(am), ty = 200+128*Math.sin(am);
+    return `<path d="M200 200 L${200+190*Math.cos(a0)} ${200+190*Math.sin(a0)} A190 190 0 0 1 ${200+190*Math.cos(a1)} ${200+190*Math.sin(a1)} Z" fill="${COL[i]}" stroke="#fff" stroke-width="4"/>
+      <text x="${tx}" y="${ty}" font-size="40" text-anchor="middle" dominant-baseline="middle" transform="rotate(${(i+.5)*45} ${tx} ${ty})">${q[0]}</text>`; }).join('');
+  el.innerHTML = marco(a, `${bocadillo('c6','¡Gira la ruleta y entrega un premio de tu vida!','Spin the wheel and give an award from your life!','copa')}
+    <div class="ruleta-zona"><div><div class="ruleta"><span class="flecha">🔻</span><svg viewBox="0 0 400 400"><g class="rueda" id="rueda">${seg}</g><circle cx="200" cy="200" r="34" fill="#0B1F1A" stroke="#fff" stroke-width="6"/><text x="200" y="202" font-size="34" text-anchor="middle" dominant-baseline="middle">🏆</text></svg></div>
+      <div class="fila-btn"><button class="btn" style="--c:#0D9488" id="gira">🎡 ¡Gira!</button></div></div>
+      <div class="pregunta" id="rQ"><div class="q" style="color:var(--suave)">👈 Gira la ruleta<div class="en">Spin the wheel</div></div></div></div>`);
+  $('#gira').onclick = () => {
+    if (girando || ronda >= 6) return; const libres = Q.map((_,i) => i).filter(i => !usadas[i]); actual = azar(libres); usadas[actual] = true; girando = true;
+    giro = giro - (giro % 360) + 1800 + (360 - (actual*45 + 22.5)); $('#rueda').style.transform = `rotate(${giro}deg)`; tono(400,900,1.5,'triangle',.05);
+    TIMERS.push(setTimeout(() => { girando = false; const q = Q[actual];
+      $('#rQ').innerHTML = `<span class="turno">🏆 Premio a…</span><div class="dos">${q[0]}</div><div class="q">${pinta(may(q[1]))}</div><div class="en">${q[2]}</div>
+        <div class="molde">Para mí, ${pinta(q[1].replace(' de tu ', ' de mi '))} es… porque…</div>
+        <div class="fila-btn"><button class="btn ok peq" id="rOk">✓ ¡Lo dijo!</button><button class="btn sec peq" id="rOt">↻ Otra vez</button></div>`;
+      habla('El premio a ' + q[1] + '. ¿Para ti cuál es?');
+      $('#rOk').onclick = () => { ronda++; prog(ronda, 6); sOk(); confeti(30); cocoAccion('c6','salta'); $('#rQ').innerHTML = '<div class="q">🎉 ¡Premio entregado!</div>'; if (ronda >= 6) TIMERS.push(setTimeout(() => estrella('ruleta','¡Seis premios!'), 900)); };
+      $('#rOt').onclick = () => { sMal(); habla('¡Otra vez! Para mí…'); };
+    }, REDUCE ? 50 : 3500));
+  };
+ }},
+
+/* ───────────── 7 · MEMORIA ───────────── */
+{id:'memoria', emo:'🃏', tit:'Parejas rebeldes', desc:'Une la forma larga con el rebelde', en:'Match the long form with the rebel', min:4, c:'#C084FC', n:6,
+ nota:`<b>Objetivo:</b> fijar la equivalencia <i>más bueno = mejor</i> en las seis formas. Repaso tranquilo entre dos actividades de hablar.<br>
+  Guion: <q>Encuentra la pareja: la forma larga y el rebelde.</q> Juega contra ella por turnos y contad parejas.<br>
+  <b>Recuerda:</b> «más viejo» y «más joven» existen; la pareja dice qué se usa normalmente con personas.`,
+ init(el, a){
+  const PA = [['más bueno','mejor'],['más malo','peor'],['más viejo (persona)','mayor'],['más joven','menor'],['el más bueno','el mejor'],['la más mala','la peor']];
+  const cartas = mezcla(PA.flatMap((p,i) => [{i,t:0},{i,t:1}])); let abiertas = [], hechas = 0, bloq = false, intentos = 0;
+  el.innerHTML = marco(a, `${bocadillo('c7','¿Te acuerdas? Cada forma larga tiene su rebelde.','Do you remember? Every long form has its rebel.','copa')}
+    <div class="orden">Encuentra las parejas<div class="en">Find the pairs</div></div>
+    <div class="memoria">${cartas.map((c,n) => { const p = PA[c.i], k = p[1].replace(/^(el|la) /,''); return `<button class="mcarta" data-n="${n}" style="--c:${R[k].c}"><span class="cara dorso">🎩</span><span class="cara frente">${c.t ? `<span class="em">${R[k].e}</span><span class="tx">${pinta(p[1])}</span>` : `<span class="tx"><span class="tachado">${p[0]}</span></span>`}</span></button>`; }).join('')}</div>
+    <div class="marcador" id="mM">intentos: 0</div>`);
+  $$('.mcarta').forEach(b => b.onclick = () => {
+    if (bloq || b.classList.contains('vuelta') || b.classList.contains('hecha')) return;
+    b.classList.add('vuelta'); sPop(); abiertas.push(+b.dataset.n); if (abiertas.length < 2) return;
+    intentos++; $('#mM').textContent = 'intentos: ' + intentos; const [x, y] = abiertas; abiertas = [];
+    if (cartas[x].i === cartas[y].i){ [x,y].forEach(n => { const c = $(`.mcarta[data-n="${n}"]`); c.classList.remove('vuelta'); c.classList.add('hecha'); });
+      hechas++; prog(hechas, 6); sOk(); cocoAccion('c7','salta'); const p = PA[cartas[x].i]; habla(p[0].replace(' (persona)','') + '… ' + p[1]);
+      if (hechas === 6) TIMERS.push(setTimeout(() => estrella('memoria', `¡En ${intentos} intentos!`), 1800)); }
+    else { bloq = true; TIMERS.push(setTimeout(() => { [x,y].forEach(n => $(`.mcarta[data-n="${n}"]`).classList.remove('vuelta')); bloq = false; }, 1100)); }
+  });
+ }},
+
+/* ───────────── 8 · EL ÁLBUM DE TU FAMILIA ───────────── */
+{id:'album', emo:'📸', tit:'El álbum de tu familia', desc:'Tu familia de verdad: ¿quién es mayor?', en:'Your real family: who is older?', min:7, c:'#38BDF8', n:6,
+ nota:`<b>Objetivo:</b> pasar a <b>personas de verdad</b>: su familia. Es el referente real de la clase.<br>
+  Primero escribe tú lo que ella te dicte: quién es y cuántos años tiene (si no sabe la edad, que la invente; no pasa nada). Si lo deja vacío, sale una familia de ejemplo.<br>
+  Guion: <q>¿Quién es mayor, tu padre o tu madre?</q> → <q>Mi padre es mayor que mi madre.</q> La última pregunta es el récord: <q>¿Quién es el mayor de tu familia?</q><br>
+  <b>Cuenta como ✓:</b> la frase entera con mi + persona + mayor/menor + que. La pantalla enseña la frase buena después.`,
+ init(el, a){
+  const EMO = ['👴','👵','👨','👩','🧑','👦','👧','👶','🐶','🐱'];
+  const EJ = [['👨','mi padre',44],['👩','mi madre',41],['👵','mi abuela',70],['👦','mi hermano',14],['👧','yo',10],['🐶','mi perro',5]];
+  el.innerHTML = marco(a, `${bocadillo('c8','¡Ahora tu familia de verdad! ¿Quién es quién?','Now your real family! Who is who?','copa')}
+    <div id="alIn"><div class="album-in">${EJ.map((x,i) => `<div class="miembro"><select data-i="${i}">${EMO.map(e => `<option ${e===x[0]?'selected':''}>${e}</option>`).join('')}</select><input data-n="${i}" placeholder="${x[1]}"><input data-a="${i}" type="number" min="0" max="120" placeholder="${x[2]}"></div>`).join('')}</div>
+      <div class="fila-btn"><button class="btn" style="--c:#0284C7" id="alGo">📸 ¡Listo! Empezamos</button></div></div>
+    <div id="alJ" style="display:none"><div class="orden" id="alQ"></div><div class="duelo" id="alD"></div>
+      <div class="fila-btn"><button class="btn sec peq" id="alV">👀 Ver la frase</button><button class="btn ok" id="alOk">✓ ¡Lo dijo!</button></div><div class="fb bien" id="alF"></div></div>`);
+  let fam = [], i = 0, actual = null;
+  $('#alGo').onclick = () => {
+    fam = EJ.map((x,j) => ({e: $(`select[data-i="${j}"]`).value, n: ($(`input[data-n="${j}"]`).value.trim() || x[1]), a: +($(`input[data-a="${j}"]`).value || x[2])}));
+    $('#alIn').style.display = 'none'; $('#alJ').style.display = ''; ronda();
+  };
+  const tarta = n => `<div class="tarta"><div class="base"></div><div class="edad">${n} ${n === 1 ? 'año' : 'años'}</div></div>`;
+  const frase = (q, A, B) => { const s = A.n.toLowerCase() === 'yo' ? 'Yo soy' : may(A.n) + ' es'; return `${s} ${q} que ${B.n.toLowerCase() === 'yo' ? 'yo' : B.n}.`; };
+  const ronda = () => {
+    $('#alF').innerHTML = '';
+    if (i === 5){ const viejo = fam.filter(x => !/perro|gato/i.test(x.n)).sort((x,y) => y.a - x.a)[0];
+      actual = {f: `${may(viejo.n)} es ${viejo.n.startsWith('mi ') ? (/(abuela|madre|hermana|tía|prima)/.test(viejo.n) ? 'la' : 'el') : 'el'} mayor de mi familia.`};
+      $('#alQ').innerHTML = `🏆 ¿Quién es ${reb('mayor')} de tu familia?`; $('#alD').innerHTML = `<div></div><div class="persona-card" style="--c:#FACC15"><span class="em">${viejo.e}</span><span class="nom">❓</span></div><div></div>`;
+      habla('¿Quién es el mayor de tu familia?'); return; }
+    let A, B; do { [A, B] = mezcla(fam).slice(0,2); } while (A.a === B.a);
+    const q = i % 2 === 0 ? 'mayor' : 'menor';
+    const gana = (q === 'mayor') === (A.a > B.a) ? A : B, pierde = gana === A ? B : A; actual = {f: frase(q, gana, pierde)};
+    $('#alQ').innerHTML = `¿Quién es ${reb(q)}?<div class="en">Who is ${R[q].en}?</div>`;
+    $('#alD').innerHTML = `<div class="persona-card" style="--c:#38BDF8"><span class="em">${A.e}</span><span class="nom">${esc(may(A.n))}</span>${tarta(A.a)}</div><div class="vs-grande">vs</div><div class="persona-card" style="--c:#4ADE80"><span class="em">${B.e}</span><span class="nom">${esc(may(B.n))}</span>${tarta(B.a)}</div>`;
+    habla(`¿Quién es ${q}, ${A.n} o ${B.n}?`);
+  };
+  $('#alV').onclick = () => { if (actual) $('#alF').innerHTML = pinta(actual.f); };
+  $('#alOk').onclick = () => { if (!actual) return; $('#alF').innerHTML = pinta(actual.f); habla(actual.f); actual = null; i++; prog(i, 6); sOk(); cocoAccion('c8','salta');
+    if (i < 6) TIMERS.push(setTimeout(ronda, 2000)); else { E.extra.familia = fam; TIMERS.push(setTimeout(() => estrella('album','¡Qué familia!'), 1800)); } };
+ }},
+
+/* ───────────── 9 · EL DUELO CONTRA EL PROFE ───────────── */
+{id:'duelo', emo:'⚔️', tit:'El duelo de opiniones', desc:'Tú contra el profe: ¿qué es mejor?', en:'You vs your teacher: what is better?', min:8, c:'#F472B6', n:6,
+ nota:`<b>Objetivo: conversar y escuchar.</b> Es el sistema extra de esta clase: el <b>marcador contra el profe</b>.<br>
+  Cada tema: ella defiende uno («Los perros son mejores que los gatos porque…») y tú el otro. Punto para quien lo diga bien.<br>
+  <b>Tu trampa:</b> una de cada tres veces di «más bueno» o «más mejor» a propósito. Si ella te pilla (🚨), punto para ella.<br>
+  <span class="guion">"Pues yo creo que los gatos son… más mejores. ¿Qué? ¿Me has pillado?"</span>
+  <b>Criterio:</b> seis temas. Si va perdiendo de mucho, equivócate más.`,
+ init(el, a){
+  const T = [['🐶','🐱','los perros','los gatos'],['🎬','📖','las películas','los libros'],['☀️','❄️','el verano','el invierno'],['🏖️','⛰️','la playa','la montaña'],
+    ['🎮','🎲','los videojuegos','los juegos de mesa'],['🍕','🍔','la pizza','la hamburguesa'],['⚽','🏀','el fútbol','el baloncesto'],['🌅','🌙','la mañana','la noche']];
+  const temas = mezcla(T).slice(0,6); let i = 0;
+  el.innerHTML = marco(a, `${bocadillo('c9','¡Duelo de opiniones! ¿Qué es mejor?','Opinion duel! Which is better?','copa')}
+    <div class="marcador-pro" id="dM"></div>
+    <div class="panel-oscuro" style="--c:#F472B6"><div class="vs" id="dV"></div><div class="frase-grande" id="dQ"></div>
+      <div class="molde">… es / son <span class="rebelde" style="--c:#FACC15">mejor(es)</span> <span class="que">que</span> … porque…</div>
+      <div class="fila-btn"><button class="btn peq" style="--c:#CA8A04" id="dA">⭐ ¡Bien dicho! +1</button><button class="btn peq" style="--c:#0284C7" id="dP">🍎 El profe lo dijo bien +1</button><button class="btn peq no" id="dT">🚨 ¡Pilló al profe! +1</button></div>
+      <div class="fila-btn"><button class="btn ok" id="dS">Siguiente tema ▶</button></div></div>`);
+  const M = marcador('#dM');
+  const tema = () => { const t = temas[i]; $('#dV').innerHTML = `<span class="e">${t[0]}</span><span class="x">vs</span><span class="e">${t[1]}</span>`;
+    $('#dQ').innerHTML = `¿Qué es ${reb('mejor')}: ${t[2]} o ${t[3]}?`; habla(`¿Qué es mejor: ${t[2]} o ${t[3]}?`); };
+  $('#dA').onclick = () => { M.punto('a'); sOk(); cocoAccion('c9','salta'); };
+  $('#dP').onclick = () => { M.punto('p'); sPop(); };
+  $('#dT').onclick = () => { M.punto('a'); sOk(); confeti(30); dice('c9','¡Te pillé, profe! 🚨','Caught you!'); };
+  $('#dS').onclick = () => { i++; prog(i, 6); if (i < 6) tema(); else { E.extra.duelo = [M.a, M.p]; estrella('duelo', M.a >= M.p ? '¡Has ganado el duelo!' : '¡Qué duelo tan reñido!'); } };
+  tema();
+ }},
+
+/* ───────────── 10 · EL TERMÓMETRO ───────────── */
+{id:'termo', emo:'🌡️', tit:'El termómetro', desc:'Ordena de lo mejor a lo peor', en:'Rank from best to worst', min:5, c:'#4ADE80', n:4,
+ nota:`<b>Objetivo:</b> ordenar por opinión y decir <b>lo mejor es… / lo peor es…</b> (lo = la cosa en general).<br>
+  Guion: <q>¿Qué es lo mejor de la lista? Tócalo primero.</q> No hay orden correcto: es su opinión. Al final, que lo diga: <q>Lo mejor es mi cumpleaños y lo peor es perder el autobús.</q><br>
+  <b>Criterio:</b> ✓ cuando diga las dos frases. Pregúntale una: <q>¿Por qué es peor que…?</q>`,
+ init(el, a){
+  const SETS = [[['🎂','tu cumpleaños'],['📝','un examen sorpresa'],['🏖️','el primer día de vacaciones'],['🚌','perder el autobús']],
+    [['🍕','pizza para cenar'],['🥦','brócoli para cenar'],['🍦','helado de postre'],['🐟','pescado con espinas']],
+    [['☀️','un día de sol'],['🌧️','un día de lluvia'],['❄️','un día de nieve'],['🌪️','un huracán']],
+    [['🎮','jugar a la consola'],['🧹','limpiar tu cuarto'],['📚','hacer los deberes'],['⚽','jugar al fútbol']],
+    [['🐶','un perro en casa'],['🕷️','una araña en tu cama'],['🐠','un pez en el salón'],['🦜','un loro que habla']],
+    [['🎢','una montaña rusa'],['🦷','ir al dentista'],['🎁','abrir regalos'],['⏰','despertarte a las 6']]];
+  const sets = mezcla(SETS).slice(0,4); let r = 0, orden = [];
+  el.innerHTML = marco(a, `${bocadillo('c10','¿Qué es lo mejor? ¿Y lo peor? ¡Tú decides!','What’s the best? And the worst? You decide!','copa')}
+    <div class="termo-zona"><div><div class="ranking" id="tR"></div><div class="situaciones" id="tS"></div></div>
+      <div class="termometro"><span>😍 lo mejor</span><span>🙂</span><span>😕</span><span>😱 lo peor</span></div></div>
+    <div class="fb bien" id="tF"></div><div class="fila-btn" id="tB" style="display:none"><button class="btn ok" id="tOk">✓ ¡Lo dijo!</button></div>`);
+  const carga = () => { orden = []; $('#tF').innerHTML = ''; $('#tB').style.display = 'none';
+    $('#tR').innerHTML = [1,2,3,4].map(n => `<div class="rango" data-n="${n-1}"><span class="num">${['🥇','🥈','🥉','💩'][n-1]}</span><span class="item"></span></div>`).join('');
+    $('#tS').innerHTML = mezcla(sets[r].map((s,j) => [s,j])).map(([s,j]) => `<button class="situ" data-j="${j}"><span class="em">${s[0]}</span>${s[1]}</button>`).join('');
+    $$('#tS .situ').forEach(b => b.onclick = () => { const s = sets[r][+b.dataset.j]; b.classList.add('usada'); const ra = $(`.rango[data-n="${orden.length}"]`); ra.classList.add('lleno'); ra.querySelector('.item').innerHTML = `<span class="em">${s[0]}</span>${s[1]}`; orden.push(s); sPop();
+      if (orden.length === 4){ const f = `Lo mejor es ${orden[0][1]} y lo peor es ${orden[3][1]}.`; $('#tF').innerHTML = pinta(f) + '<div class="en">Now say it!</div>'; habla(f); $('#tB').style.display = ''; } }); };
+  $('#tOk').onclick = () => { r++; prog(r, 4); sOk(); confeti(30); if (r < 4) carga(); else estrella('termo','¡Qué buen termómetro!'); };
+  carga();
+ }},
+
+/* ───────────── 11 · LA ENTREVISTA ───────────── */
+{id:'entrevista', emo:'🎤', tit:'La entrevista de la gala', desc:'Coco te entrevista en la alfombra roja', en:'Coco interviews you on the red carpet', min:6, c:'#FB923C', n:6,
+ nota:`<b>Objetivo:</b> conversar sobre su vida con los cuatro rebeldes. <b>Haz siempre una repregunta tuya</b> después de cada respuesta.<br>
+  <b>Cuenta como ✓:</b> respuesta con mejor/peor/mayor/menor bien usado. <b>Si</b> contesta con una palabra, pide la frase: <q>Dilo entero: mi mejor amiga es…</q>`,
+ init(el, a){
+  const P = [['👨‍👩‍👧','¿Quién es el mayor de tu familia? ¿Y el menor?','El mayor es… y la menor es…'],['🤝','¿Quién es tu mejor amigo o amiga? ¿Por qué?','Mi mejor amiga es… porque…'],
+    ['🥦','¿Cuál es la peor comida para ti?','Para mí, la peor comida es…'],['🏫','¿Qué es mejor: el colegio o las vacaciones? ¿Por qué?','Las vacaciones son mejores que… porque…'],
+    ['📚','¿Qué asignatura es mejor para ti? ¿Y cuál es peor?','La mejor es… y la peor es…'],['🧒','¿Eres mayor o menor que tu mejor amigo o amiga?','Soy mayor / menor que…'],
+    ['🌎','¿Cuál es el mejor país del mundo para unas vacaciones?','El mejor país es… porque…']];
+  const Q = mezcla(P).slice(0,6); let i = 0, bloq = false;
+  el.innerHTML = marco(a, `${bocadillo('c11','¡Estamos en la alfombra roja! ¿Puedo hacerte unas preguntas? 🎤','We are on the red carpet! Can I ask you some questions?','copa')}
+    <div class="entrevista"><div class="vs"><span class="e" id="eE"></span></div><div class="q" id="eQ"></div>
+      <div class="fila-btn"><button class="btn sec peq" id="eP">💡 Pista</button><button class="btn sec peq" id="eO">🔊</button></div>
+      <div class="pista molde" id="ePi"></div><div class="fila-btn"><button class="btn ok" id="eOk">✓ ¡Lo dijo!</button></div></div>`);
+  const carga = () => { bloq = false; const q = Q[i]; $('#eE').textContent = q[0]; $('#eQ').innerHTML = pinta(q[1]); $('#ePi').innerHTML = pinta(q[2]); $('#ePi').classList.remove('ver'); habla(q[1]); };
+  $('#eP').onclick = () => $('#ePi').classList.add('ver'); $('#eO').onclick = () => { if (Q[i]) habla(Q[i][1]); };
+  $('#eOk').onclick = () => { if (bloq || i >= 6) return; bloq = true; i++; prog(i, 6); sOk(); cocoAccion('c11','salta');
+    if (i < 6){ dice('c11', azar(['¡Qué interesante!','¡Me encanta!','¡No me digas!','¡Genial!']) + ' Siguiente pregunta…','Next question…'); TIMERS.push(setTimeout(carga, 1500)); }
+    else TIMERS.push(setTimeout(() => estrella('entrevista','¡Gran entrevista!'), 1200)); };
+  carga();
+ }},
+
+/* ───────────── 12 · TUS PROPIOS PREMIOS ───────────── */
+{id:'tuspremios', emo:'🏆', tit:'Tus propios premios', desc:'Presenta tu gala: cuatro premios tuyos', en:'Host your own gala: four awards', min:8, c:'#FACC15', n:4,
+ nota:`<b>Objetivo: la salida de la clase.</b> Ella presenta su propia gala: <b>cuatro premios</b> con mejor / peor / mayor / menor, uno de cada si puede.<br>
+  1. Elige cuatro categorías (o inventa) y escribe tú los ganadores que diga. 2. Pulsa «¡A presentar!». 3. Presenta cada uno con voz de gala:
+  <q>Y el premio a la mejor comida es para… ¡las arepas! Porque son mejores que la pizza.</q><br>
+  <b>Cuenta como ✓:</b> el premio + ganador + una comparación con que. Los premios salen en el certificado.`,
+ init(el, a){
+  const CAT = ['la mejor comida','la peor comida','el mejor deporte','el peor deporte','la mejor película','la persona mayor de mi familia','la persona menor de mi familia','el mejor amigo','el mejor lugar','la peor tarea de casa','el mejor animal','el peor día'];
+  let elegidas = [], j = 0;
+  el.innerHTML = marco(a, `${bocadillo('c12', g('¡Ahora la presentadora eres tú!','¡Ahora el presentador eres tú!') + ' Elige cuatro premios.','Now you are the host! Choose four awards.','copa')}
+    <div id="tpElige"><div class="chips-cat" id="tpC">${CAT.map(c => `<button class="chip-cat" data-c="${c}">${pinta(c)}</button>`).join('')}</div>
+      <div class="trofeos" id="tpT"></div><div class="fila-btn"><button class="btn" style="--c:#CA8A04" id="tpGo">🎤 ¡A presentar!</button></div></div>
+    <div id="tpPres" style="display:none"><div class="escenario-gala abierto" style="min-height:0"><div class="foco"></div><div class="trofeos" id="tpL"></div></div>
+      <div class="fila-btn"><button class="btn ok" id="tpOk">✓ ¡Premio entregado!</button><button class="btn sec" id="tpOt">↻ Otra vez</button></div></div>`);
+  const pintaT = () => { $('#tpT').innerHTML = elegidas.map((c,i) => `<div class="trofeo"><span class="copa">🏆</span><div class="cat">${pinta(may(c))}</div><input data-i="${i}" placeholder="¿Para quién es?"></div>`).join(''); };
+  $$('#tpC .chip-cat').forEach(b => b.onclick = () => { const c = b.dataset.c;
+    if (elegidas.includes(c)){ elegidas = elegidas.filter(x => x !== c); b.classList.remove('on'); } else if (elegidas.length < 4){ elegidas.push(c); b.classList.add('on'); sPop(); } else sMal();
+    const vals = $$('#tpT input').map(x => x.value); pintaT(); $$('#tpT input').forEach((x,i) => x.value = vals[i] || ''); });
+  $('#tpGo').onclick = () => {
+    if (elegidas.length < 4){ sMal(); dice('c12','¡Elige cuatro premios!','Choose four awards!'); return; }
+    E.extra.premios = elegidas.map((c,i) => [c, ($(`#tpT input[data-i="${i}"]`).value.trim() || '…')]);
+    $('#tpElige').style.display = 'none'; $('#tpPres').style.display = '';
+    $('#tpL').innerHTML = E.extra.premios.map((p,i) => `<div class="trofeo" id="tr${i}"><span class="copa">🏆</span><div class="cat">${pinta(may(p[0]))}</div><div class="dicho-ok">${esc(p[1])}</div></div>`).join('');
+    $('#tr0').style.outline = '6px solid #fff'; sFanfarria(); dice('c12','¡Empieza tu gala! «Y el premio a… es para…»','Your gala begins!');
+  };
+  $('#tpOk').onclick = () => { if (j >= 4) return; $('#tr'+j).classList.add('ok'); $('#tr'+j).style.outline = ''; sFanfarria(); confeti(60); j++; prog(j, 4);
+    if (j < 4) $('#tr'+j).style.outline = '6px solid #fff'; else TIMERS.push(setTimeout(() => estrella('tuspremios','¡Qué gala tan increíble!'), 1200)); };
+  $('#tpOt').onclick = () => { sMal(); habla('¡Otra vez! Y el premio a…'); };
+ }}
+];
+
+/* ───────────── PLAN Y CERTIFICADO ───────────── */
+function planHTML(){ return `
+  <h3>🎯 Objetivo (can-do)</h3>
+  <p>Al terminar, ${g('la alumna','el alumno')} <b>compara con mejor, peor, mayor y menor sin decir «más bueno» ni «más mejor»</b>, dice el récord (<i>el mejor del mundo, la mayor de mi familia</i>) y defiende su opinión en un duelo.</p>
+  <h3>🧩 Un solo punto de lengua</h3>
+  <p>Los cuatro rebeldes de la comparación: ${reb('mejor')} (no «más bueno»), ${reb('peor')} (no «más malo»), ${reb('mayor')} y ${reb('menor')} (edad de personas). <b>Nunca «más mejor».</b> No cambian con chico / chica: <i>la arepa es mejor</i>; en plural, <i>mejores</i>.<br>
+  Repaso de la clase 1: <span class="mas">más</span> … <span class="que">que</span>, el más … <span class="del">del</span> mundo, porque.<br>
+  <b>Matiz:</b> «más viejo» y «más joven» son correctos, pero con personas lo normal es mayor / menor. Para el tamaño se sigue diciendo más grande / más pequeño.</p>
+  <h3>⏱️ Reparto de 75 minutos</h3>
+  <table><tr><th>Min</th><th>Actividad</th><th>Para qué</th></tr>
+    <tr><td>0-3</td><td>Inicio + reto de voz de la clase 1</td><td>Escuchar si dijo «más bueno»: es el gancho</td></tr>
+    <tr><td>3-9</td><td>1 · ¡Empieza la gala!</td><td>Descubrir los cuatro rebeldes</td></tr>
+    <tr><td>9-14</td><td>2 · La alarma del jurado</td><td>Reconocer los errores típicos</td></tr>
+    <tr><td>14-20</td><td>3 · ¿Quién es mayor?</td><td>mayor / menor con edades</td></tr>
+    <tr><td>20-27</td><td>5 · Laboratorio 2.0</td><td>Construir la frase sin el «más» trampa</td></tr>
+    <tr><td>27-34</td><td>4 · La gran cata</td><td><b>Hablar:</b> opinar sobre comida latinoamericana</td></tr>
+    <tr><td>34-38</td><td>7 · Parejas rebeldes</td><td>Repaso tranquilo (se puede saltar)</td></tr>
+    <tr><td>38-45</td><td>8 · El álbum de tu familia</td><td>Personas de verdad</td></tr>
+    <tr><td>45-50</td><td>10 · El termómetro</td><td>Lo mejor / lo peor (se puede saltar)</td></tr>
+    <tr><td>50-57</td><td>6 · La ruleta de los premios</td><td>El récord de su vida</td></tr>
+    <tr><td>57-65</td><td>9 · El duelo de opiniones</td><td><b>Conversar</b> contra el profe</td></tr>
+    <tr><td>65-71</td><td>11 · La entrevista</td><td><b>Conversar</b> con repreguntas</td></tr>
+    <tr><td>71-75</td><td>12 · Tus propios premios + certificado</td><td>Salida: su propia gala</td></tr></table>
+  <p>Si la clase es de 60 minutos, salta la 7 y la 10 y acorta la 11 a tres preguntas.</p>
+  <h3>✅ Criterio de salida</h3>
+  <p>Presenta cuatro premios propios con mejor / peor / mayor / menor y una comparación con <i>que</i> en cada uno, sin «más bueno» ni «más mejor».</p>
+  <h3>🧠 Los tres fallos que vas a oír</h3>
+  <ul><li><b>«más bueno / más malo»</b> con cosas → corrige siempre: <q>más bueno… ¡mejor!</q></li>
+    <li><b>«más mejor»</b> → <q>Mejor ya lleva el más dentro.</q></li>
+    <li><b>«mayor» para el tamaño</b> («el elefante es mayor que el ratón») → <q>Mayor = años. Tamaño = más grande.</q></li></ul>
+  <h3>Sistemas</h3><p>Estrellas (${N}) y certificado. Sistema extra: <b>el marcador contra el profe</b> (actividad 9). La clase cambia cada vez: alarma, edades, cata, ruleta, duelo, termómetro y entrevista salen al azar.</p>
+  <h3>📝 Tarea</h3><p>La tarea en PDF y el reto de voz: 45 segundos presentando «Los premios de mi casa».</p>
+  <h3>➡️ Gancho para la clase 3</h3><p>En el duelo seguro que algo quedó «igual de bueno»: ese es el tema de la siguiente expedición, <b>¡Empate en la selva!</b> (tan… como, menos… que).</p>`; }
+function certHTML(){
+  const hoy = new Date().toLocaleDateString('es', {day:'numeric', month:'long', year:'numeric'});
+  const pr = E.extra.premios;
+  return `<div class="slot">${cocoSVG(null,'copa')}</div><div class="top">★ LOS PREMIOS DE LA SELVA ★</div>
+    <h2>Certificado de ${g('Presentadora','Presentador')} de Gala</h2><div>Este certificado es para</div>
+    <div class="nombre">${esc(E.nombre || '__________')}</div>
+    <div class="cando">porque ya compara con los cuatro rebeldes, sin decir «más bueno» ni «más mejor»:</div>
+    <div class="adjs">${Object.keys(R).map(k => `<span style="--c:${R[k].c}">${R[k].e} ${k} <s style="opacity:.55;font-weight:700">${R[k].no}</s></span>`).join('')}</div>
+    ${pr ? `<div style="font-weight:900;margin-top:10px">🏆 Sus premios</div><div class="premios-c">${pr.map(p => `<div>${pinta(may(p[0]))}: ${esc(p[1])}</div>`).join('')}</div>` : ''}
+    <div class="repaso"><b>Repaso de la clase 1:</b> más … que · el más … del mundo · porque</div>
+    <div class="deber">📝 <b>Deberes:</b><br>1. La tarea en PDF «Los Premios de la Selva».<br>
+      2. 🎤 <b>Reto de voz:</b> 45 segundos presentando «Los premios de mi casa»: el mejor, el peor, el mayor y el menor de algo de tu casa. Sin leer.</div>
+    <div class="firma"><span>Coco 🎩 · presentador</span><span>${hoy}</span><span>Profe: __________</span></div>`;
+}
+
+/* arranque */
+$('#cocoInicio').innerHTML = cocoSVG('cocoGrande', 'copa');
+$('#cocoMini').innerHTML = cocoSVG(null, 'copa');
+$('#cocoMenu').innerHTML = cocoSVG(null, 'copa');
+$('#contador').textContent = '⭐ 0 / ' + N;
+$('#nombre').addEventListener('keydown', e => { if (e.key === 'Enter') empezar(); });
+$('#cocoInicio').addEventListener('click', () => { cocoAccion('cocoGrande','salta'); habla(SALUDO()); });
+</script>
+</body>
+</html>

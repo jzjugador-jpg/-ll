@@ -1,0 +1,616 @@
+<!--META
+titulo: IB ab initio · 1. La imagen se cuenta en presente
+tema: oral individual ab initio parte 1, presente en tercera persona, cero ingles
+objetivo: Describe una imagen que no ha visto durante un minuto usando -a / -an y sin pasarse al inglés.
+nivel: A1
+edad: 15-18
+duracion: 50
+ruta: IB Spanish ab initio · del cero al oral
+ruta_objetivo: llegar al oral interno hablando diez minutos en español
+orden: 1 de 15
+tipo: clase
+requisitos: ha hecho el diagnóstico y sabe que su examen tiene tres partes
+salida: habla un minuto de una imagen nueva con 0 o 1 palabras en inglés
+personaje: ninguno
+serie: IB ab initio (1 de 15)
+mecanicas: consola de sesion, drill, contadores en vivo, simulacro con dos imagenes, resumen copiable
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 1 · La imagen se cuenta en presente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Caveat:wght@500&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFBF8; --ink:#16202B; --ink-soft:#5D6E7C; --rule:#DDE4EA;
+  --mark:#1B8256; --mark-soft:#E8F3ED;
+  --gain:#B5651D; --gain-soft:#FAEFE3;
+  --no:#B03A2E;   --no-soft:#FBEBE9;
+  --cool:#2C5F8A; --cool-soft:#E7EFF6;
+  --head:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Literata", Georgia, "Times New Roman", serif;
+  --hand:"Caveat", "Comic Sans MS", cursive;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:clamp(17px,1.35vw,21px);line-height:1.55;display:flex;flex-direction:column}
+button,textarea,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cool);outline-offset:3px;border-radius:4px}
+
+/* barra superior */
+.top{display:flex;align-items:center;gap:1rem;padding:.7rem 1.4rem;border-bottom:1px solid var(--rule);font-family:var(--head);font-size:.85rem;flex-wrap:wrap}
+.top .name{font-weight:700;margin-right:auto}
+.clock{display:flex;align-items:center;gap:.5rem}
+.clock output{font-variant-numeric:tabular-nums;font-size:1.25rem;font-weight:700;min-width:4.2ch}
+.franja{padding:.2rem .65rem;border-radius:99px;background:var(--cool-soft);color:var(--cool)}
+.franja.late{background:var(--gain-soft);color:var(--gain)}
+.tbtn{border:1px solid var(--rule);background:#fff;border-radius:6px;padding:.3rem .75rem;cursor:pointer}
+.tbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* slides */
+main{flex:1;overflow:auto}
+.slide{display:none;max-width:980px;margin:0 auto;padding:2.2rem 1.6rem 3rem}
+.slide.on{display:block}
+h1,h2{font-family:var(--head);font-weight:700;line-height:1.08;letter-spacing:-.01em;margin:0 0 .5rem}
+h1{font-size:clamp(2.2rem,5vw,3.8rem)}
+h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
+.lead{font-size:1.15em;color:var(--ink-soft);max-width:62ch;margin:.3rem 0 1.4rem}
+.en{display:none;font-family:var(--head);font-size:.78em;color:var(--cool);margin:.15rem 0 .6rem}
+body.showen .en{display:block}
+.hand{font-family:var(--hand);font-size:1.5em;color:var(--gain);line-height:1.1}
+p{max-width:68ch}
+.muted{color:var(--ink-soft)}
+
+/* mapa del examen */
+.map{display:flex;border-radius:10px;overflow:hidden;margin:1rem 0 .4rem;min-height:120px;border:1px solid var(--rule)}
+.map > div{padding:1rem;display:flex;flex-direction:column;justify-content:space-between}
+.map b{font-family:var(--head);font-size:2rem;line-height:1}
+.map small{font-family:var(--head);font-size:.85rem}
+.m1{flex:25;background:var(--gain-soft)}
+.m2{flex:50;background:var(--cool-soft)}
+.m3{flex:25;background:var(--mark-soft)}
+
+/* chips */
+.q{margin:1.1rem 0 .3rem;font-family:var(--head);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1.5px solid var(--rule);background:#fff;border-radius:99px;padding:.4rem 1rem;cursor:pointer;font-family:var(--head);font-size:.92rem}
+.chip:hover{border-color:var(--ink-soft)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chips.obs .chip[aria-pressed="true"]{background:var(--gain);border-color:var(--gain)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+
+/* preguntas orales */
+.ladder{list-style:none;padding:0;margin:1rem 0}
+.ladder li{display:flex;gap:1rem;align-items:baseline;padding:.7rem 0;border-bottom:1px solid var(--rule);font-size:1.15em}
+.lvl{font-family:var(--head);font-size:.75rem;font-weight:700;padding:.15rem .5rem;border-radius:4px;background:var(--cool-soft);color:var(--cool);flex:none;min-width:3.2rem;text-align:center}
+
+/* imagen */
+.stim{display:grid;grid-template-columns:1.35fr 1fr;gap:1.6rem;align-items:start}
+@media (max-width:760px){.stim{grid-template-columns:1fr}}
+.stim svg{width:100%;height:auto;border-radius:10px;border:1px solid var(--rule);background:#fff}
+.steps{padding-left:1.2rem;margin:.4rem 0}
+.steps li{margin:.35rem 0}
+
+/* lectura */
+.reading{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+@media (max-width:860px){.reading{grid-template-columns:1fr}}
+.text{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:1.2rem 1.4rem;font-size:.98em}
+.text h3{font-family:var(--head);margin:0 0 .1rem;font-size:1.3rem}
+.text .by{color:var(--ink-soft);font-size:.85em;margin:0 0 .8rem}
+.text p{margin:.6rem 0}
+.text sup{font-family:var(--head);color:var(--ink-soft);font-size:.65em;margin-right:.3rem}
+.items{list-style:none;padding:0;margin:0;counter-reset:it}
+.items li{padding:.7rem 0;border-bottom:1px solid var(--rule);counter-increment:it}
+.items li::before{content:counter(it) ". ";font-family:var(--head);font-weight:700}
+.ans{display:none;margin-top:.4rem;padding:.5rem .8rem;border-left:3px solid var(--mark);background:var(--mark-soft);font-size:.92em}
+.ans.on{display:block}
+.row{display:flex;gap:.4rem;align-items:center;margin-top:.4rem;flex-wrap:wrap}
+.sbtn{border:1px solid var(--rule);background:#fff;border-radius:6px;padding:.2rem .6rem;cursor:pointer;font-family:var(--head);font-size:.8rem}
+.sbtn.ok[aria-pressed="true"]{background:var(--mark);color:#fff;border-color:var(--mark)}
+.sbtn.ko[aria-pressed="true"]{background:var(--no);color:#fff;border-color:var(--no)}
+
+/* drill */
+.drill{list-style:none;padding:0;margin:1rem 0}
+.drill li{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:.75rem 0;border-bottom:1px solid var(--rule)}
+@media (max-width:700px){.drill li{grid-template-columns:1fr}}
+.opts{display:flex;gap:.5rem}
+.opt{border:1.5px solid var(--rule);background:#fff;border-radius:8px;padding:.45rem .9rem;cursor:pointer;font-family:var(--head);font-size:.9rem;min-width:9.5rem}
+.opt.right{background:var(--mark-soft);border-color:var(--mark);color:var(--mark)}
+.opt.wrong{background:var(--no-soft);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.score{font-family:var(--head);font-size:1.1rem;margin-top:.6rem}
+
+/* escritura */
+.prompt{background:var(--cool-soft);border-radius:10px;padding:1.1rem 1.3rem;margin:1rem 0;font-size:1.1em}
+textarea{width:100%;min-height:150px;border:1px solid var(--rule);border-radius:8px;padding:.8rem 1rem;background:#fff;resize:vertical;line-height:1.5}
+.count{font-family:var(--head);font-size:.85rem;color:var(--ink-soft);margin-top:.3rem}
+.timer{display:inline-flex;gap:.6rem;align-items:center;font-family:var(--head)}
+.timer output{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* confianza */
+.sliders{display:grid;gap:.9rem;margin:1.2rem 0;max-width:640px}
+.sl{display:grid;grid-template-columns:8rem 1fr 2rem;gap:1rem;align-items:center;font-family:var(--head)}
+.sl input{width:100%;accent-color:var(--cool)}
+.sl output{font-weight:700;text-align:right}
+
+/* resumen */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.2rem 0}
+@media (max-width:760px){.three{grid-template-columns:1fr}}
+.three > div{padding:1rem 1.1rem;border-radius:10px}
+.three b{font-family:var(--head);display:block;font-size:.85rem;margin-bottom:.3rem}
+.k1{background:var(--mark-soft)}.k2{background:var(--gain-soft)}.k3{background:var(--cool-soft)}
+pre#summary{white-space:pre-wrap;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:1rem 1.2rem;font-family:var(--body);font-size:.85em;max-height:340px;overflow:auto}
+.cta{background:var(--ink);color:var(--paper);border:0;border-radius:8px;padding:.6rem 1.2rem;cursor:pointer;font-family:var(--head);font-weight:700}
+details{margin-top:1rem}
+summary{cursor:pointer;font-family:var(--head)}
+
+/* pie */
+.foot{display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.4rem;border-top:1px solid var(--rule);font-family:var(--head);gap:1rem}
+.nav{border:1px solid var(--rule);background:#fff;border-radius:8px;padding:.45rem 1.1rem;cursor:pointer}
+.nav:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center}
+.dots span{width:9px;height:9px;border-radius:50%;background:var(--rule)}
+.dots span.on{background:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.slide.on{animation:in .25s ease-out}@keyframes in{from{opacity:0}to{opacity:1}}}
+
+/* sesión 1 */
+.ev{list-style:none;padding:0;margin:1.2rem 0;display:grid;gap:.8rem}
+.ev li{padding:.9rem 1.1rem;border-left:4px solid var(--mark);background:var(--mark-soft);border-radius:0 8px 8px 0}
+.ev small{display:block;font-family:var(--head);color:var(--mark);font-size:.8rem}
+.io{display:flex;gap:.5rem;margin:1.2rem 0;flex-wrap:wrap}
+.io > div{padding:.9rem 1rem;border-radius:10px;border:1px solid var(--rule);background:#fff;flex:1 1 150px}
+.io b{font-family:var(--head);display:block;font-size:1.05rem}
+.io .t{font-family:var(--head);font-size:.8rem;color:var(--ink-soft)}
+.io .you{background:var(--gain-soft);border-color:var(--gain)}
+.rule{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.2rem 0}
+@media (max-width:700px){.rule{grid-template-columns:1fr}}
+.rule > div{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:1rem 1.2rem;font-size:1.15em}
+.rule .inf{font-family:var(--head);color:var(--ink-soft);font-size:.8rem;display:block;margin-bottom:.3rem}
+.rule em{font-style:normal;color:var(--gain);font-weight:600}
+.big{font-family:var(--head);font-size:1.4em;font-weight:700}
+.orig{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:1.1rem 1.3rem;font-size:1.1em;line-height:1.9}
+.eng{background:var(--no-soft);color:var(--no);border-bottom:2px solid var(--no);padding:0 .15rem;border-radius:3px}
+.swaps{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.swap{border:1.5px solid var(--rule);background:#fff;border-radius:8px;padding:.5rem .9rem;cursor:pointer;font-family:var(--head)}
+.swap .es{display:none;color:var(--mark);font-weight:700}
+.swap.on .es{display:inline}
+.swap.on{border-color:var(--mark);background:var(--mark-soft)}
+.frames{list-style:none;padding:0;margin:.6rem 0;counter-reset:f}
+.frames li{counter-increment:f;padding:.45rem 0 .45rem 2.2rem;position:relative;border-bottom:1px solid var(--rule)}
+.frames li::before{content:counter(f);position:absolute;left:0;top:.45rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ink);color:var(--paper);font-family:var(--head);font-size:.8rem;display:grid;place-items:center}
+.frames b{font-family:var(--head)}
+.dato{background:var(--cool-soft);border-radius:8px;padding:.7rem 1rem;font-size:.92em;margin-top:.8rem}
+.tallies{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+.tally{display:flex;align-items:center;gap:.6rem;border:1px solid var(--rule);background:#fff;border-radius:10px;padding:.5rem .8rem;font-family:var(--head)}
+.tally output{font-size:1.6rem;font-weight:700;min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.tally.eng output{color:var(--no)}.tally.verb output{color:var(--mark)}
+.tally button{border:1px solid var(--rule);background:var(--paper);border-radius:6px;width:2.2rem;height:2.2rem;cursor:pointer;font-weight:700}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1rem 0}
+@media (max-width:700px){.pick{grid-template-columns:1fr}}
+.card{border:2px solid var(--rule);border-radius:12px;background:#fff;padding:.6rem;cursor:pointer;text-align:left}
+.card svg{width:100%;height:auto;display:block;border-radius:8px}
+.card .th{font-family:var(--head);font-weight:700;display:block;margin:.5rem .2rem .1rem}
+.card[aria-pressed="true"]{border-color:var(--gain);box-shadow:0 0 0 3px var(--gain-soft)}
+.pick.chosen .card[aria-pressed="false"]{opacity:.3}
+.phase{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}
+.cmp{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1.2rem 0;max-width:720px}
+.cmp > div{border-radius:10px;padding:1rem 1.2rem}
+.cmp .n{font-family:var(--head);font-size:2.2rem;font-weight:700;line-height:1}
+.checks{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.5rem;max-width:720px}
+.checks li{padding:.8rem 1rem;border:1px solid var(--rule);border-radius:8px;background:#fff;font-size:1.1em}
+.checks li.cost{border:2px solid var(--no);background:var(--no-soft)}
+.checks li.cost u{text-decoration-color:var(--no);text-decoration-thickness:3px}
+</style>
+</head>
+<body class="showen">
+
+<header class="top">
+  <span class="name">Sesión 1 · El oral</span>
+  <span class="franja" id="franja">min 0–3</span>
+  <div class="clock"><output id="clock">00:00</output><button class="tbtn" id="clockBtn">Empezar</button></div>
+  <button class="tbtn" id="enBtn" aria-pressed="true" title="Apoyo en inglés">EN</button>
+</header>
+
+<main id="main">
+
+<!-- 1 -->
+<section class="slide" data-from="0" data-to="3">
+  <h2>¿Te acuerdas de la cena?</h2>
+  <p class="en">Remember the dinner picture? Tell me what's in it — in Spanish only.</p>
+  <div class="stim">
+    <svg viewBox="0 0 600 400" role="img" aria-label="La familia cenando de la clase anterior"><use href="#cena"/></svg>
+    <div>
+      <p class="q">¿Qué hay en la imagen?</p>
+      <p class="en">What is there in the picture?</p>
+      <p class="hand">Solo español. Si no sabes una palabra, señálala.</p>
+      <div class="tallies">
+        <div class="tally verb" data-t="rec"><span>Palabras en español</span><button aria-label="restar">−</button><output>0</output><button aria-label="sumar">+</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-from="3" data-to="5">
+  <h2>Esto ya lo haces bien.</h2>
+  <p class="en">This you already do well.</p>
+  <ul class="ev">
+    <li><small>El oral</small>Con la imagen de la cena diste tu opinión. En el IB, eso es lo más difícil de la parte 1, y tú lo hiciste.</li>
+    <li><small>Paper 1</small>Reconociste 5 de 6 tipos de texto: correo formal, discurso, blog, artículo, folleto.</li>
+    <li><small>Tu correo</small>Empezaste con un saludo al director y tu opinión era clara.</li>
+  </ul>
+  <p class="lead">Dices que hablar es lo que mejor se te da. Por ahí empezamos: tu oral es lo primero que llega.</p>
+  <p class="en">You say speaking is your strongest skill. Good: the oral is your first exam.</p>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-from="5" data-to="8">
+  <h2>Tu oral dura diez minutos. Solo dos son tuyos solo.</h2>
+  <p class="en">Your oral lasts about 10 minutes. You talk alone for only 1–2 of them.</p>
+  <div class="io">
+    <div><span class="t">15 min</span><b>Preparación</b>Ves dos imágenes, eliges una. Escribes notas cortas.</div>
+    <div class="you"><span class="t">1–2 min</span><b>Parte 1 · tú solo</b>Describes la imagen, dices el tema y hablas de la cultura hispana.</div>
+    <div><span class="t">3–4 min</span><b>Parte 2</b>El profesor te pregunta sobre la imagen.</div>
+    <div><span class="t">3–4 min</span><b>Parte 3</b>Conversación sobre otro tema del curso.</div>
+  </div>
+  <p class="lead">No puedes aprender un texto de memoria: el examinador lo nota y baja la nota. Pero sí puedes aprender <strong>una estructura</strong> que sirve para cualquier imagen. Hoy: la parte 1.</p>
+  <p class="en">You can't memorise a speech (it's penalised). You CAN memorise a structure that works for any picture. Today: part 1.</p>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-from="8" data-to="13">
+  <h2>En la imagen, la gente hace cosas: -a, -an.</h2>
+  <p class="en">People in the picture do things. You are the sports commentator: say what's happening NOW.</p>
+  <p class="big">Eres el narrador del partido. Cuentas lo que pasa ahora.</p>
+  <div class="rule">
+    <div><span class="inf">mirar</span>la abuela mir<em>a</em><br>los chicos mir<em>an</em></div>
+    <div><span class="inf">comer</span>el niño com<em>e</em><br>ellos com<em>en</em></div>
+    <div><span class="inf">escribir</span>el padre escrib<em>e</em><br>ellos escrib<em>en</em></div>
+  </div>
+  <p>Una persona: <strong>-a / -e</strong>. Dos o más: <strong>-an / -en</strong>. Nunca <em>-o</em>: la <em>-o</em> es para <strong>yo</strong>.</p>
+  <p class="en">One person: -a/-e. Two or more: -an/-en. Never -o (that's "I").</p>
+  <p class="hand">Y para empezar, siempre la misma puerta: «En la imagen hay…»</p>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-from="13" data-to="16">
+  <h2>Seis frases de la cena. Dilo antes del clic.</h2>
+  <p class="en">Six sentences. Say your answer out loud first.</p>
+  <ul class="drill" id="drill"></ul>
+  <p class="score" id="drillScore"></p>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-from="16" data-to="21">
+  <h2>Trece palabras en inglés. Cambiamos cinco.</h2>
+  <p class="en">Your email from last class had 13 English words. Let's fix five.</p>
+  <div class="orig">Hola senor<br>Yo espero tu <span class="eng">are</span> <span class="eng">doing</span> bien<br>Yo <span class="eng">want</span> <span class="eng">to</span> hablar <span class="eng">about</span> el prohibir telefono durante el recreo. Yo <span class="eng">think</span> hace <span class="eng">unfair</span> <span class="eng">for</span> estudiante <span class="eng">to</span> <span class="eng">be</span> prohibir telefono <span class="eng">use</span> en escuela. Por favor <span class="eng">think</span> <span class="eng">about</span></div>
+  <p class="q">¿Cómo se dice en español? Piensa y luego toca.</p>
+  <div class="swaps">
+    <button class="swap">I want → <span class="es">quiero</span></button>
+    <button class="swap">I think → <span class="es">creo que</span></button>
+    <button class="swap">about → <span class="es">sobre</span></button>
+    <button class="swap">unfair → <span class="es">injusto</span></button>
+    <button class="swap">you are doing well → <span class="es">está bien</span></button>
+  </div>
+  <p class="q">Ahora dilo otra vez, sin inglés:</p>
+  <textarea id="reescritura" style="min-height:90px" placeholder="Estimado señor director: Espero que esté bien. Quiero hablar sobre…"></textarea>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-from="21" data-to="30">
+  <h2>Una imagen nueva, la misma estructura.</h2>
+  <p class="en">New picture, same structure. Follow the five steps.</p>
+  <div class="stim">
+    <svg viewBox="0 0 600 400" role="img" aria-label="Dos jóvenes limpian una playa y meten botellas en bolsas"><use href="#playa"/></svg>
+    <div>
+      <p class="q" style="margin-top:0">Tema: Compartir el planeta</p>
+      <ol class="frames">
+        <li><b>En la imagen hay…</b></li>
+        <li><b>La chica / los chicos…</b> -a / -an</li>
+        <li><b>El tema es… porque…</b></li>
+        <li><b>En España / en México…</b></li>
+        <li><b>Creo que… / Para mí…</b></li>
+      </ol>
+      <div class="dato">En muchas playas de España y de México, grupos de voluntarios limpian la arena los fines de semana.</div>
+    </div>
+  </div>
+  <div class="tallies">
+    <div class="tally verb" data-t="verb1"><span>Verbos -a/-an</span><button aria-label="restar">−</button><output>0</output><button aria-label="sumar">+</button></div>
+    <div class="tally eng" data-t="eng1"><span>Palabras en inglés</span><button aria-label="restar">−</button><output>0</output><button aria-label="sumar">+</button></div>
+  </div>
+  <details>
+    <summary>Preguntas de parte 2 (profe)</summary>
+    <ol class="steps">
+      <li>¿Qué hacen los chicos?</li>
+      <li>¿Hay mucha basura en las playas de tu país?</li>
+      <li>¿Reciclas en casa? ¿Qué reciclas?</li>
+      <li>¿Qué haces tú para el medio ambiente?</li>
+    </ol>
+  </details>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-from="30" data-to="32">
+  <h2>Cuatro cosas antes de hablar.</h2>
+  <p class="en">Four things before you speak. The last one costs the most marks.</p>
+  <ul class="checks">
+    <li>Empiezo con <strong>«En la imagen hay…»</strong></li>
+    <li>Lo que hacen las personas: <strong>-a / -an</strong></li>
+    <li>Digo <strong>el tema</strong> y hablo de <strong>un país hispano</strong></li>
+    <li class="cost"><u>Cero inglés.</u> Si no sé una palabra: <strong>«No sé cómo se dice, pero es como…»</strong></li>
+  </ul>
+  <p class="en">If you don't know a word: "No sé cómo se dice, pero es como…" (I don't know how to say it, but it's like…)</p>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-from="32" data-to="42">
+  <h2>Ahora como en el examen: dos imágenes, eliges una.</h2>
+  <p class="en">Now like the real exam: two pictures, you choose one. 4 minutes of notes (single words only), then 2 minutes talking.</p>
+  <div class="pick" id="pick">
+    <button class="card" aria-pressed="false" data-img="Mercado (Identidades)">
+      <svg viewBox="0 0 600 400" aria-hidden="true"><use href="#mercado"/></svg>
+      <span class="th">Identidades</span>
+    </button>
+    <button class="card" aria-pressed="false" data-img="Clase (Organización social)">
+      <svg viewBox="0 0 600 400" aria-hidden="true"><use href="#clase"/></svg>
+      <span class="th">Organización social</span>
+    </button>
+  </div>
+  <div class="phase">
+    <div class="timer"><span>Notas</span><output id="t1">4:00</output><button class="tbtn" data-timer="t1" data-secs="240">Empezar</button></div>
+    <div class="timer"><span>Parte 1</span><output id="t2">2:00</output><button class="tbtn" data-timer="t2" data-secs="120">Empezar</button></div>
+  </div>
+  <div class="tallies">
+    <div class="tally verb" data-t="verb2"><span>Verbos -a/-an</span><button aria-label="restar">−</button><output>0</output><button aria-label="sumar">+</button></div>
+    <div class="tally eng" data-t="eng2"><span>Palabras en inglés</span><button aria-label="restar">−</button><output>0</output><button aria-label="sumar">+</button></div>
+  </div>
+  <details>
+    <summary>Preguntas de parte 2 (profe)</summary>
+    <p class="q">Mercado</p>
+    <ol class="steps"><li>¿Qué compra la mujer?</li><li>¿Cuál es tu fruta favorita?</li><li>¿Dónde compra comida tu familia?</li><li>¿Qué comes normalmente en el desayuno?</li></ol>
+    <p class="q">Clase</p>
+    <ol class="steps"><li>¿Qué hace la profesora?</li><li>¿Cómo es tu colegio?</li><li>¿Cuál es tu asignatura favorita? ¿Por qué?</li><li>¿Llevas uniforme?</li></ol>
+  </details>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-from="42" data-to="46">
+  <h2>Tus números, antes y después.</h2>
+  <p class="en">Your numbers: practice picture vs. exam simulation.</p>
+  <div class="cmp">
+    <div class="k1" style="background:var(--mark-soft)"><b>Verbos -a/-an</b><div class="n"><span id="cv1">0</span> → <span id="cv2">0</span></div></div>
+    <div style="background:var(--no-soft)"><b>Palabras en inglés</b><div class="n"><span id="ce1">0</span> → <span id="ce2">0</span></div></div>
+  </div>
+  <p class="q">Tres preguntas para ti:</p>
+  <ol class="steps">
+    <li>¿Qué palabra en inglés dijiste? ¿Cómo se dice en español?</li>
+    <li>¿Dijiste el tema y un país hispano?</li>
+    <li>¿Qué frase te salió mejor?</li>
+  </ol>
+  <p class="en">1 Which English word did you use — how do you say it in Spanish? 2 Did you say the theme and a Spanish-speaking country? 3 Your best sentence?</p>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-from="46" data-to="50">
+  <h2>Hoy te llevas tres cosas.</h2>
+  <p class="en">Three things you take home today.</p>
+  <div class="three">
+    <div class="k1"><b>La puerta</b>«En la imagen hay…»</div>
+    <div class="k2"><b>El motor</b>La gente hace cosas: -a / -an.</div>
+    <div class="k3"><b>El salvavidas</b>«No sé cómo se dice, pero es como…»</div>
+  </div>
+  <p class="lead">Próxima clase: las partes 2 y 3. Las preguntas que te va a hacer tu profesor, y cómo contestar con más de una frase.</p>
+  <p class="en">Next class: parts 2 and 3 — the teacher's questions, and how to answer with more than one sentence.</p>
+  <details>
+    <summary>Resumen para el profe (copiar y enviar)</summary>
+    <textarea id="notas" rows="3" style="min-height:80px" placeholder="Qué le costó, qué le gustó, qué imagen eligió y por qué…"></textarea>
+    <pre id="summary"></pre>
+    <button class="cta" id="copyBtn">Copiar resumen</button> <span class="muted" id="copied"></span>
+  </details>
+</section>
+
+</main>
+
+<footer class="foot">
+  <button class="nav" id="prev">← Anterior</button>
+  <div><span id="count">1 / 11</span></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <button class="nav" id="next">Siguiente →</button>
+</footer>
+
+<!-- dibujos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="cena">
+  <rect width="600" height="400" fill="#EEF1EC"/>
+  <rect x="400" y="40" width="150" height="120" fill="#CFE0EC" stroke="#9FB2C1" stroke-width="4"/><line x1="475" y1="40" x2="475" y2="160" stroke="#9FB2C1" stroke-width="4"/>
+  <circle cx="120" cy="80" r="30" fill="#fff" stroke="#5D6E7C" stroke-width="4"/><line x1="120" y1="80" x2="120" y2="62" stroke="#16202B" stroke-width="3"/><line x1="120" y1="80" x2="134" y2="86" stroke="#16202B" stroke-width="3"/>
+  <rect x="250" y="190" width="90" height="100" rx="30" fill="#8A6BA8"/><circle cx="295" cy="160" r="30" fill="#E8B996"/>
+  <path d="M265 150 Q295 115 325 150 Q320 135 295 132 Q270 135 265 150Z" fill="#D9D9D9"/><circle cx="295" cy="125" r="11" fill="#D9D9D9"/>
+  <circle cx="284" cy="162" r="3" fill="#16202B"/><circle cx="306" cy="162" r="3" fill="#16202B"/><path d="M285 178 Q295 172 305 178" stroke="#16202B" stroke-width="2.5" fill="none"/>
+  <rect x="40" y="270" width="520" height="30" rx="6" fill="#B98B5E"/><rect x="70" y="300" width="18" height="100" fill="#9A7049"/><rect x="512" y="300" width="18" height="100" fill="#9A7049"/>
+  <ellipse cx="295" cy="268" rx="40" ry="9" fill="#fff" stroke="#9FB2C1" stroke-width="3"/><ellipse cx="160" cy="268" rx="34" ry="8" fill="#fff" stroke="#9FB2C1" stroke-width="3"/><ellipse cx="440" cy="268" rx="34" ry="8" fill="#fff" stroke="#9FB2C1" stroke-width="3"/>
+  <rect x="90" y="200" width="80" height="85" rx="26" fill="#2C5F8A"/><circle cx="130" cy="172" r="27" fill="#C68E62"/><path d="M103 168 Q130 132 158 168 L158 158 Q130 136 103 158Z" fill="#3A2A1F"/>
+  <circle cx="140" cy="180" r="2.5" fill="#16202B"/><circle cx="124" cy="180" r="2.5" fill="#16202B"/>
+  <rect x="138" y="215" width="20" height="34" rx="4" fill="#16202B" transform="rotate(-18 148 232)"/><rect x="141" y="219" width="14" height="24" rx="2" fill="#9FD3F5" transform="rotate(-18 148 232)"/>
+  <rect x="400" y="195" width="90" height="90" rx="28" fill="#1B8256"/><circle cx="445" cy="165" r="28" fill="#E3AE87"/><path d="M418 158 Q445 130 472 158 L470 150 Q445 132 420 150Z" fill="#4A3A2E"/>
+  <circle cx="435" cy="174" r="2.5" fill="#16202B"/><circle cx="452" cy="174" r="2.5" fill="#16202B"/>
+  <rect x="418" y="215" width="20" height="34" rx="4" fill="#16202B" transform="rotate(16 428 232)"/><rect x="421" y="219" width="14" height="24" rx="2" fill="#9FD3F5" transform="rotate(16 428 232)"/>
+  <rect x="505" y="225" width="60" height="62" rx="20" fill="#B5651D"/><circle cx="535" cy="203" r="21" fill="#C68E62"/><path d="M514 198 Q535 172 556 198 L555 190 Q535 176 515 190Z" fill="#2B1D14"/>
+  <circle cx="528" cy="210" r="2" fill="#16202B"/><circle cx="541" cy="210" r="2" fill="#16202B"/><rect x="512" y="238" width="44" height="30" rx="4" fill="#16202B"/><rect x="515" y="241" width="38" height="24" rx="2" fill="#9FD3F5"/>
+</g>
+<g id="playa">
+  <rect width="600" height="400" fill="#D8ECF6"/>
+  <circle cx="500" cy="70" r="36" fill="#F4C95D"/>
+  <rect y="170" width="600" height="80" fill="#6FA8C9"/>
+  <path d="M0 175 Q50 165 100 175 T200 175 T300 175 T400 175 T500 175 T600 175" stroke="#fff" stroke-width="4" fill="none"/>
+  <rect y="240" width="600" height="160" fill="#EAD7A8"/>
+  <rect x="330" y="330" width="22" height="10" rx="3" fill="#7FB6A0" transform="rotate(20 340 335)"/>
+  <rect x="450" y="300" width="24" height="10" rx="3" fill="#9FD3F5" transform="rotate(-30 462 305)"/>
+  <rect x="520" y="350" width="18" height="8" rx="2" fill="#B03A2E"/>
+  <rect x="110" y="215" width="70" height="95" rx="24" fill="#B5651D"/><circle cx="145" cy="188" r="26" fill="#C68E62"/>
+  <path d="M118 184 Q145 150 172 184 L175 215 L165 190 Q145 165 125 190 L115 215Z" fill="#2B1D14"/>
+  <circle cx="137" cy="192" r="2.5" fill="#16202B"/><circle cx="153" cy="192" r="2.5" fill="#16202B"/><path d="M137 203 Q145 209 153 203" stroke="#16202B" stroke-width="2.5" fill="none"/>
+  <rect x="120" y="310" width="16" height="50" fill="#2C5F8A"/><rect x="155" y="310" width="16" height="50" fill="#2C5F8A"/>
+  <path d="M180 250 L215 262 L200 330 L170 330Z" fill="#16202B"/>
+  <rect x="195" y="232" width="10" height="24" rx="2" fill="#9FD3F5"/>
+  <rect x="300" y="225" width="70" height="90" rx="24" fill="#1B8256"/><circle cx="335" cy="198" r="26" fill="#E8B996"/>
+  <path d="M308 192 Q335 162 362 192 L360 182 Q335 166 310 182Z" fill="#8A5A2B"/>
+  <circle cx="327" cy="202" r="2.5" fill="#16202B"/><circle cx="343" cy="202" r="2.5" fill="#16202B"/>
+  <rect x="310" y="315" width="16" height="45" fill="#16202B"/><rect x="345" y="315" width="16" height="45" fill="#16202B"/>
+  <line x1="370" y1="260" x2="400" y2="340" stroke="#5D6E7C" stroke-width="5"/>
+</g>
+<g id="mercado">
+  <rect width="600" height="400" fill="#F3EEE4"/>
+  <path d="M60 60 L540 60 L560 120 L40 120Z" fill="#B03A2E"/>
+  <path d="M100 60 L90 120 M180 60 L175 120 M260 60 L258 120 M340 60 L342 120 M420 60 L425 120 M500 60 L510 120" stroke="#fff" stroke-width="18"/>
+  <rect x="70" y="120" width="12" height="200" fill="#9A7049"/><rect x="518" y="120" width="12" height="200" fill="#9A7049"/>
+  <rect x="60" y="250" width="480" height="40" fill="#B98B5E"/>
+  <g fill="#E07A2F"><circle cx="110" cy="240" r="16"/><circle cx="140" cy="240" r="16"/><circle cx="125" cy="222" r="16"/></g>
+  <g fill="#B03A2E"><circle cx="200" cy="240" r="15"/><circle cx="228" cy="240" r="15"/><circle cx="214" cy="223" r="15"/></g>
+  <g fill="#F4C95D"><ellipse cx="300" cy="238" rx="30" ry="10" transform="rotate(-15 300 238)"/><ellipse cx="305" cy="226" rx="30" ry="10" transform="rotate(-15 305 226)"/></g>
+  <g fill="#1B8256"><circle cx="390" cy="240" r="17"/><circle cx="422" cy="240" r="17"/><circle cx="406" cy="221" r="17"/></g>
+  <rect x="240" y="150" width="70" height="80" rx="22" fill="#2C5F8A"/><circle cx="275" cy="125" r="24" fill="#C68E62"/>
+  <path d="M251 120 Q275 92 299 120 L297 112 Q275 98 253 112Z" fill="#16202B"/>
+  <circle cx="267" cy="128" r="2.5" fill="#16202B"/><circle cx="283" cy="128" r="2.5" fill="#16202B"/><path d="M267 138 Q275 144 283 138" stroke="#16202B" stroke-width="2.5" fill="none"/>
+  <rect x="440" y="270" width="80" height="110" rx="26" fill="#8A6BA8"/><circle cx="480" cy="240" r="27" fill="#E8B996"/>
+  <path d="M452 236 Q480 202 508 236 L512 270 L500 244 Q480 218 460 244 L448 270Z" fill="#6B3E1F"/>
+  <circle cx="471" cy="244" r="2.5" fill="#16202B"/><circle cx="489" cy="244" r="2.5" fill="#16202B"/>
+  <path d="M430 300 L460 300 L455 345 L435 345Z" fill="#D9C39A" stroke="#9A7049" stroke-width="3"/>
+</g>
+<g id="clase">
+  <rect width="600" height="400" fill="#EEF1EC"/>
+  <rect x="150" y="40" width="300" height="130" rx="6" fill="#1F4A3A" stroke="#9A7049" stroke-width="8"/>
+  <path d="M180 80 L260 80 M180 105 L300 105 M180 130 L240 130" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+  <rect x="470" y="110" width="60" height="100" rx="20" fill="#B03A2E"/><circle cx="500" cy="85" r="23" fill="#E3AE87"/>
+  <path d="M477 82 Q500 52 523 82 L526 110 L516 88 Q500 68 484 88 L474 110Z" fill="#4A3A2E"/>
+  <circle cx="492" cy="88" r="2.5" fill="#16202B"/><circle cx="508" cy="88" r="2.5" fill="#16202B"/>
+  <line x1="470" y1="135" x2="430" y2="110" stroke="#E3AE87" stroke-width="10" stroke-linecap="round"/>
+  <rect x="470" y="210" width="14" height="60" fill="#16202B"/><rect x="516" y="210" width="14" height="60" fill="#16202B"/>
+  <g>
+    <rect x="60" y="250" width="110" height="18" fill="#B98B5E"/><rect x="70" y="268" width="10" height="70" fill="#9A7049"/><rect x="150" y="268" width="10" height="70" fill="#9A7049"/>
+    <rect x="85" y="195" width="60" height="60" rx="20" fill="#2C5F8A"/><circle cx="115" cy="175" r="22" fill="#C68E62"/><path d="M93 170 Q115 142 137 170 L136 162 Q115 148 94 162Z" fill="#16202B"/>
+    <rect x="95" y="240" width="40" height="12" fill="#fff"/>
+  </g>
+  <g>
+    <rect x="245" y="265" width="110" height="18" fill="#B98B5E"/><rect x="255" y="283" width="10" height="70" fill="#9A7049"/><rect x="335" y="283" width="10" height="70" fill="#9A7049"/>
+    <rect x="270" y="210" width="60" height="60" rx="20" fill="#2C5F8A"/><circle cx="300" cy="190" r="22" fill="#E8B996"/><path d="M278 185 Q300 155 322 185 L326 210 L316 192 Q300 172 284 192 L274 210Z" fill="#8A5A2B"/>
+    <line x1="315" y1="225" x2="335" y2="185" stroke="#E8B996" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect x="410" y="290" width="110" height="18" fill="#B98B5E"/><rect x="420" y="308" width="10" height="70" fill="#9A7049"/><rect x="500" y="308" width="10" height="70" fill="#9A7049"/>
+    <rect x="435" y="235" width="60" height="60" rx="20" fill="#2C5F8A"/><circle cx="465" cy="215" r="22" fill="#9C6B45"/><path d="M443 210 Q465 182 487 210 L486 202 Q465 188 444 202Z" fill="#2B1D14"/>
+    <rect x="445" y="280" width="40" height="12" fill="#fff"/>
+  </g>
+</g>
+</defs>
+</svg>
+
+<script>
+(function(){
+  const S={drill:{},tally:{rec:0,verb1:0,eng1:0,verb2:0,eng2:0},img:''};
+  const slides=[...document.querySelectorAll('.slide')];let cur=0;
+  const dots=document.getElementById('dots');slides.forEach(()=>dots.appendChild(document.createElement('span')));
+  function go(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
+    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===cur));
+    document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+    document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===slides.length-1;
+    document.getElementById('main').scrollTop=0;updFranja();updCmp();
+    if(cur===slides.length-1) buildSummary();
+  }
+  document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+  document.addEventListener('keydown',e=>{const t=e.target.tagName;if(t==='TEXTAREA'||t==='INPUT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+
+  let secs=0,run=false,iv;const clock=document.getElementById('clock'),cb=document.getElementById('clockBtn');
+  const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  cb.onclick=()=>{run=!run;cb.textContent=run?'Pausa':'Seguir';if(run)iv=setInterval(()=>{secs++;clock.textContent=fmt(secs);updFranja();},1000);else clearInterval(iv);};
+  function updFranja(){const s=slides[cur],f=document.getElementById('franja');f.textContent='min '+s.dataset.from+'–'+s.dataset.to;f.classList.toggle('late',secs>s.dataset.to*60);}
+
+  const enBtn=document.getElementById('enBtn');
+  enBtn.onclick=()=>{const on=document.body.classList.toggle('showen');enBtn.setAttribute('aria-pressed',on);};
+
+  /* contadores */
+  document.querySelectorAll('.tally').forEach(t=>{
+    const k=t.dataset.t,[minus,plus]=t.querySelectorAll('button'),out=t.querySelector('output');
+    const set=v=>{S.tally[k]=Math.max(0,v);out.textContent=S.tally[k];};
+    minus.onclick=()=>set(S.tally[k]-1);plus.onclick=()=>set(S.tally[k]+1);
+  });
+  function updCmp(){['v1','v2','e1','e2'].forEach(x=>{const k=(x[0]==='v'?'verb':'eng')+x[1];document.getElementById('c'+x).textContent=S.tally[k];});}
+
+  /* drill */
+  const drill=[
+    {t:'La abuela ___ a su familia. (mirar)',o:['miro','mira'],c:1},
+    {t:'Los chicos ___ el móvil. (usar)',o:['usan','usa'],c:0},
+    {t:'El padre no ___ con la abuela. (hablar)',o:['habla','hablan'],c:0},
+    {t:'La familia ___ sopa. (comer)',o:['comen','come'],c:1},
+    {t:'El niño ___ en la tableta. (escribir)',o:['escribo','escribe'],c:1},
+    {t:'La abuela y el niño ___ agua. (beber)',o:['beben','bebe'],c:0}
+  ];
+  const ul=document.getElementById('drill');
+  drill.forEach((d,i)=>{
+    const li=document.createElement('li');li.innerHTML='<span>'+d.t+'</span><div class="opts"></div>';
+    const box=li.querySelector('.opts');
+    d.o.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.style.minWidth='6rem';b.textContent=o;
+      b.onclick=()=>{if(i in S.drill)return;S.drill[i]={ok:k===d.c,chosen:o,right:d.o[d.c],t:d.t};box.children[d.c].classList.add('right');if(k!==d.c)b.classList.add('wrong');
+        const n=Object.values(S.drill);document.getElementById('drillScore').textContent=n.filter(x=>x.ok).length+' de '+n.length;};
+      box.appendChild(b);});
+    ul.appendChild(li);
+  });
+
+  /* cambios */
+  document.querySelectorAll('.swap').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+
+  /* elegir imagen */
+  const pick=document.getElementById('pick');
+  pick.querySelectorAll('.card').forEach(c=>c.onclick=()=>{
+    const was=c.getAttribute('aria-pressed')==='true';
+    pick.querySelectorAll('.card').forEach(x=>x.setAttribute('aria-pressed','false'));
+    if(!was){c.setAttribute('aria-pressed','true');S.img=c.dataset.img;pick.classList.add('chosen');}else{S.img='';pick.classList.remove('chosen');}
+  });
+
+  /* temporizadores */
+  document.querySelectorAll('[data-timer]').forEach(b=>{
+    const out=document.getElementById(b.dataset.timer);let left=+b.dataset.secs,t=null;
+    b.onclick=()=>{if(t){clearInterval(t);t=null;b.textContent='Seguir';return;}b.textContent='Pausa';
+      t=setInterval(()=>{left--;out.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=0){clearInterval(t);t=null;b.textContent='Tiempo';b.disabled=true;}},1000);};
+  });
+
+  /* resumen */
+  function buildSummary(){
+    const dv=Object.values(S.drill),ok=dv.filter(x=>x.ok).length;
+    const fails=dv.filter(x=>!x.ok).map(x=>x.t+' → dijo «'+x.chosen+'»');
+    const lines=[
+      'SESIÓN 1 · ab initio · oral parte 1',
+      '',
+      'Recuperación (imagen cena): '+S.tally.rec+' palabras en español',
+      'Drill -a/-an: '+(dv.length?ok+'/'+dv.length:'sin hacer'),
+      'Fallos drill: '+(fails.length?fails.join('; '):'—'),
+      'Cambios de inglés que supo solo: '+[...document.querySelectorAll('.swap.on')].length+'/5 revelados',
+      'Reescritura del correo: '+(document.getElementById('reescritura').value.trim()||'—'),
+      '',
+      'Imagen playa (guiada): verbos -a/-an '+S.tally.verb1+' · palabras en inglés '+S.tally.eng1,
+      'Simulacro: eligió '+(S.img||'—')+' · verbos -a/-an '+S.tally.verb2+' · palabras en inglés '+S.tally.eng2,
+      '',
+      'NOTAS DEL PROFE',
+      document.getElementById('notas').value.trim()||'—'
+    ];
+    document.getElementById('summary').textContent=lines.join('\n');
+  }
+  document.getElementById('notas').addEventListener('input',buildSummary);
+  document.getElementById('copyBtn').onclick=()=>{buildSummary();const t=document.getElementById('summary').textContent,m=document.getElementById('copied');
+    const fb=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('summary'));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Seleccionado: pulsa Ctrl+C / Cmd+C';};
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>m.textContent='Copiado.',fb);else fb();};
+
+  go(0);
+})();
+</script>
+</body>
+</html>

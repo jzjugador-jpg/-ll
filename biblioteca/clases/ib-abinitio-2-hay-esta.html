@@ -1,0 +1,752 @@
+<!--META
+titulo: IB ab initio · 2. Lo que veo y dónde está
+tema: oral individual ab initio parte 1, hay / está / están, palabras de lugar para describir una imagen
+objetivo: Describe una imagen nueva durante más de un minuto presentando cosas con «hay» y situándolas con «está / están» y siete palabras de lugar.
+nivel: A1
+edad: 15-18
+duracion: 50
+ruta: IB Spanish ab initio · del cero al oral
+ruta_objetivo: llegar al oral interno hablando diez minutos en español
+orden: 2 de 15
+tipo: clase
+requisitos: usa -a / -an para lo que hace la gente de la imagen (sesión 1)
+salida: habla más de un minuto de una imagen nueva sin decir «es» para situar algo
+personaje: ninguno
+serie: IB ab initio (2 de 15)
+mecanicas: consola de sesion, cronometro de habla, drill, mapa de lugares, inventario contrarreloj, simulacro con dos imagenes, resumen copiable
+tarea_pdf: si
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 2 · Lo que veo y dónde está</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Caveat:wght@500&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFBF8; --ink:#16202B; --ink-soft:#5D6E7C; --rule:#DDE4EA;
+  --mark:#1B8256; --mark-soft:#E8F3ED;
+  --gain:#B5651D; --gain-soft:#FAEFE3;
+  --no:#B03A2E;   --no-soft:#FBEBE9;
+  --cool:#2C5F8A; --cool-soft:#E7EFF6;
+  --head:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Literata", Georgia, "Times New Roman", serif;
+  --hand:"Caveat", "Comic Sans MS", cursive;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:clamp(17px,1.35vw,21px);line-height:1.55;display:flex;flex-direction:column}
+button,textarea,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cool);outline-offset:3px;border-radius:4px}
+
+/* barra superior */
+.top{display:flex;align-items:center;gap:1rem;padding:.7rem 1.4rem;border-bottom:1px solid var(--rule);font-family:var(--head);font-size:.85rem;flex-wrap:wrap}
+.top .name{font-weight:700;margin-right:auto}
+.clock{display:flex;align-items:center;gap:.5rem}
+.clock output{font-variant-numeric:tabular-nums;font-size:1.25rem;font-weight:700;min-width:4.2ch}
+.franja{padding:.2rem .65rem;border-radius:99px;background:var(--cool-soft);color:var(--cool)}
+.franja.late{background:var(--gain-soft);color:var(--gain)}
+.tbtn{border:1px solid var(--rule);background:#fff;border-radius:6px;padding:.3rem .75rem;cursor:pointer}
+.tbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* slides */
+main{flex:1;overflow:auto}
+.slide{display:none;max-width:980px;margin:0 auto;padding:2.2rem 1.6rem 3rem}
+.slide.on{display:block}
+h1,h2{font-family:var(--head);font-weight:700;line-height:1.08;letter-spacing:-.01em;margin:0 0 .5rem}
+h1{font-size:clamp(2.2rem,5vw,3.8rem)}
+h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
+.lead{font-size:1.15em;color:var(--ink-soft);max-width:62ch;margin:.3rem 0 1.4rem}
+.en{display:none;font-family:var(--head);font-size:.78em;color:var(--cool);margin:.15rem 0 .6rem}
+body.showen .en{display:block}
+.hand{font-family:var(--hand);font-size:1.5em;color:var(--gain);line-height:1.1}
+p{max-width:68ch}
+.muted{color:var(--ink-soft)}
+
+/* mapa del examen */
+.map{display:flex;border-radius:10px;overflow:hidden;margin:1rem 0 .4rem;min-height:120px;border:1px solid var(--rule)}
+.map > div{padding:1rem;display:flex;flex-direction:column;justify-content:space-between}
+.map b{font-family:var(--head);font-size:2rem;line-height:1}
+.map small{font-family:var(--head);font-size:.85rem}
+.m1{flex:25;background:var(--gain-soft)}
+.m2{flex:50;background:var(--cool-soft)}
+.m3{flex:25;background:var(--mark-soft)}
+
+/* chips */
+.q{margin:1.1rem 0 .3rem;font-family:var(--head);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1.5px solid var(--rule);background:#fff;border-radius:99px;padding:.4rem 1rem;cursor:pointer;font-family:var(--head);font-size:.92rem}
+.chip:hover{border-color:var(--ink-soft)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chips.obs .chip[aria-pressed="true"]{background:var(--gain);border-color:var(--gain)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+
+/* preguntas orales */
+.ladder{list-style:none;padding:0;margin:1rem 0}
+.ladder li{display:flex;gap:1rem;align-items:baseline;padding:.7rem 0;border-bottom:1px solid var(--rule);font-size:1.15em}
+.lvl{font-family:var(--head);font-size:.75rem;font-weight:700;padding:.15rem .5rem;border-radius:4px;background:var(--cool-soft);color:var(--cool);flex:none;min-width:3.2rem;text-align:center}
+
+/* imagen */
+.stim{display:grid;grid-template-columns:1.35fr 1fr;gap:1.6rem;align-items:start}
+@media (max-width:760px){.stim{grid-template-columns:1fr}}
+.stim svg{width:100%;height:auto;border-radius:10px;border:1px solid var(--rule);background:#fff}
+.steps{padding-left:1.2rem;margin:.4rem 0}
+.steps li{margin:.35rem 0}
+
+/* lectura */
+.reading{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+@media (max-width:860px){.reading{grid-template-columns:1fr}}
+.text{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:1.2rem 1.4rem;font-size:.98em}
+.text h3{font-family:var(--head);margin:0 0 .1rem;font-size:1.3rem}
+.text .by{color:var(--ink-soft);font-size:.85em;margin:0 0 .8rem}
+.text p{margin:.6rem 0}
+.text sup{font-family:var(--head);color:var(--ink-soft);font-size:.65em;margin-right:.3rem}
+.items{list-style:none;padding:0;margin:0;counter-reset:it}
+.items li{padding:.7rem 0;border-bottom:1px solid var(--rule);counter-increment:it}
+.items li::before{content:counter(it) ". ";font-family:var(--head);font-weight:700}
+.ans{display:none;margin-top:.4rem;padding:.5rem .8rem;border-left:3px solid var(--mark);background:var(--mark-soft);font-size:.92em}
+.ans.on{display:block}
+.row{display:flex;gap:.4rem;align-items:center;margin-top:.4rem;flex-wrap:wrap}
+.sbtn{border:1px solid var(--rule);background:#fff;border-radius:6px;padding:.2rem .6rem;cursor:pointer;font-family:var(--head);font-size:.8rem}
+.sbtn.ok[aria-pressed="true"]{background:var(--mark);color:#fff;border-color:var(--mark)}
+.sbtn.ko[aria-pressed="true"]{background:var(--no);color:#fff;border-color:var(--no)}
+
+/* drill */
+.drill{list-style:none;padding:0;margin:1rem 0}
+.drill li{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:.75rem 0;border-bottom:1px solid var(--rule)}
+@media (max-width:700px){.drill li{grid-template-columns:1fr}}
+.opts{display:flex;gap:.5rem}
+.opt{border:1.5px solid var(--rule);background:#fff;border-radius:8px;padding:.45rem .9rem;cursor:pointer;font-family:var(--head);font-size:.9rem;min-width:9.5rem}
+.opt.right{background:var(--mark-soft);border-color:var(--mark);color:var(--mark)}
+.opt.wrong{background:var(--no-soft);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.score{font-family:var(--head);font-size:1.1rem;margin-top:.6rem}
+
+/* escritura */
+.prompt{background:var(--cool-soft);border-radius:10px;padding:1.1rem 1.3rem;margin:1rem 0;font-size:1.1em}
+textarea{width:100%;min-height:150px;border:1px solid var(--rule);border-radius:8px;padding:.8rem 1rem;background:#fff;resize:vertical;line-height:1.5}
+.count{font-family:var(--head);font-size:.85rem;color:var(--ink-soft);margin-top:.3rem}
+.timer{display:inline-flex;gap:.6rem;align-items:center;font-family:var(--head)}
+.timer output{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* confianza */
+.sliders{display:grid;gap:.9rem;margin:1.2rem 0;max-width:640px}
+.sl{display:grid;grid-template-columns:8rem 1fr 2rem;gap:1rem;align-items:center;font-family:var(--head)}
+.sl input{width:100%;accent-color:var(--cool)}
+.sl output{font-weight:700;text-align:right}
+
+/* resumen */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.2rem 0}
+@media (max-width:760px){.three{grid-template-columns:1fr}}
+.three > div{padding:1rem 1.1rem;border-radius:10px}
+.three b{font-family:var(--head);display:block;font-size:.85rem;margin-bottom:.3rem}
+.k1{background:var(--mark-soft)}.k2{background:var(--gain-soft)}.k3{background:var(--cool-soft)}
+pre#summary{white-space:pre-wrap;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:1rem 1.2rem;font-family:var(--body);font-size:.85em;max-height:340px;overflow:auto}
+.cta{background:var(--ink);color:var(--paper);border:0;border-radius:8px;padding:.6rem 1.2rem;cursor:pointer;font-family:var(--head);font-weight:700}
+details{margin-top:1rem}
+summary{cursor:pointer;font-family:var(--head)}
+
+/* pie */
+.foot{display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.4rem;border-top:1px solid var(--rule);font-family:var(--head);gap:1rem}
+.nav{border:1px solid var(--rule);background:#fff;border-radius:8px;padding:.45rem 1.1rem;cursor:pointer}
+.nav:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center}
+.dots span{width:9px;height:9px;border-radius:50%;background:var(--rule)}
+.dots span.on{background:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.slide.on{animation:in .25s ease-out}@keyframes in{from{opacity:0}to{opacity:1}}}
+
+/* sesión 1 */
+.ev{list-style:none;padding:0;margin:1.2rem 0;display:grid;gap:.8rem}
+.ev li{padding:.9rem 1.1rem;border-left:4px solid var(--mark);background:var(--mark-soft);border-radius:0 8px 8px 0}
+.ev small{display:block;font-family:var(--head);color:var(--mark);font-size:.8rem}
+.io{display:flex;gap:.5rem;margin:1.2rem 0;flex-wrap:wrap}
+.io > div{padding:.9rem 1rem;border-radius:10px;border:1px solid var(--rule);background:#fff;flex:1 1 150px}
+.io b{font-family:var(--head);display:block;font-size:1.05rem}
+.io .t{font-family:var(--head);font-size:.8rem;color:var(--ink-soft)}
+.io .you{background:var(--gain-soft);border-color:var(--gain)}
+.rule{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.2rem 0}
+@media (max-width:700px){.rule{grid-template-columns:1fr}}
+.rule > div{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:1rem 1.2rem;font-size:1.15em}
+.rule .inf{font-family:var(--head);color:var(--ink-soft);font-size:.8rem;display:block;margin-bottom:.3rem}
+.rule em{font-style:normal;color:var(--gain);font-weight:600}
+.big{font-family:var(--head);font-size:1.4em;font-weight:700}
+.orig{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:1.1rem 1.3rem;font-size:1.1em;line-height:1.9}
+.eng{background:var(--no-soft);color:var(--no);border-bottom:2px solid var(--no);padding:0 .15rem;border-radius:3px}
+.swaps{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.swap{border:1.5px solid var(--rule);background:#fff;border-radius:8px;padding:.5rem .9rem;cursor:pointer;font-family:var(--head)}
+.swap .es{display:none;color:var(--mark);font-weight:700}
+.swap.on .es{display:inline}
+.swap.on{border-color:var(--mark);background:var(--mark-soft)}
+.frames{list-style:none;padding:0;margin:.6rem 0;counter-reset:f}
+.frames li{counter-increment:f;padding:.45rem 0 .45rem 2.2rem;position:relative;border-bottom:1px solid var(--rule)}
+.frames li::before{content:counter(f);position:absolute;left:0;top:.45rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ink);color:var(--paper);font-family:var(--head);font-size:.8rem;display:grid;place-items:center}
+.frames b{font-family:var(--head)}
+.dato{background:var(--cool-soft);border-radius:8px;padding:.7rem 1rem;font-size:.92em;margin-top:.8rem}
+.tallies{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+.tally{display:flex;align-items:center;gap:.6rem;border:1px solid var(--rule);background:#fff;border-radius:10px;padding:.5rem .8rem;font-family:var(--head)}
+.tally output{font-size:1.6rem;font-weight:700;min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.tally.eng output{color:var(--no)}.tally.verb output{color:var(--mark)}
+.tally button{border:1px solid var(--rule);background:var(--paper);border-radius:6px;width:2.2rem;height:2.2rem;cursor:pointer;font-weight:700}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1rem 0}
+@media (max-width:700px){.pick{grid-template-columns:1fr}}
+.card{border:2px solid var(--rule);border-radius:12px;background:#fff;padding:.6rem;cursor:pointer;text-align:left}
+.card svg{width:100%;height:auto;display:block;border-radius:8px}
+.card .th{font-family:var(--head);font-weight:700;display:block;margin:.5rem .2rem .1rem}
+.card[aria-pressed="true"]{border-color:var(--gain);box-shadow:0 0 0 3px var(--gain-soft)}
+.pick.chosen .card[aria-pressed="false"]{opacity:.3}
+.phase{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}
+.cmp{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1.2rem 0;max-width:720px}
+.cmp > div{border-radius:10px;padding:1rem 1.2rem}
+.cmp .n{font-family:var(--head);font-size:2.2rem;font-weight:700;line-height:1}
+.checks{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.5rem;max-width:720px}
+.checks li{padding:.8rem 1rem;border:1px solid var(--rule);border-radius:8px;background:#fff;font-size:1.1em}
+.checks li.cost{border:2px solid var(--no);background:var(--no-soft)}
+.checks li.cost u{text-decoration-color:var(--no);text-decoration-thickness:3px}
+/* sesión 2 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1.2rem 0}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.two > div{border-radius:12px;padding:1.1rem 1.3rem;font-size:1.12em;line-height:1.8}
+.two .tag{font-family:var(--head);font-weight:700;font-size:2rem;line-height:1;display:block;margin-bottom:.2rem}
+.two .job{font-family:var(--head);font-size:.85rem;display:block;margin-bottom:.6rem}
+.two .hay{background:var(--gain-soft)}.two .hay .tag,.two .hay .job{color:var(--gain)}
+.two .est{background:var(--cool-soft)}.two .est .tag,.two .est .job{color:var(--cool)}
+.two em{font-style:normal;font-weight:700}
+.hay em{color:var(--gain)}.est em{color:var(--cool)}
+.never{border:2px solid var(--no);background:var(--no-soft);border-radius:10px;padding:.8rem 1.1rem;max-width:720px;font-size:1.05em}
+.never s{color:var(--no);text-decoration-thickness:2px}
+.words{display:flex;flex-wrap:wrap;gap:.45rem;margin:.8rem 0}
+.words span{font-family:var(--head);padding:.3rem .8rem;border-radius:99px;background:#fff;border:1.5px solid var(--cool);color:var(--cool);font-size:.92rem}
+.where{list-style:none;padding:0;margin:0}
+.where li{padding:.55rem 0;border-bottom:1px solid var(--rule)}
+.where button{border:1.5px solid var(--rule);background:#fff;border-radius:8px;padding:.35rem .8rem;cursor:pointer;font-family:var(--head);font-size:.95rem;text-align:left;width:100%}
+.where button .a{display:none;color:var(--cool);font-weight:700}
+.where button.on{border-color:var(--cool);background:var(--cool-soft)}
+.where button.on .a{display:inline}
+.hl{fill:none;stroke:var(--gain);stroke-width:6;opacity:0;transition:opacity .2s}
+.hl.on{opacity:1}
+.fixes{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.6rem;max-width:760px}
+.fixes button{width:100%;text-align:left;border:1.5px solid var(--rule);background:#fff;border-radius:10px;padding:.7rem 1rem;cursor:pointer;font-size:1.05em;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:700px){.fixes button{grid-template-columns:1fr}}
+.fixes .bad{color:var(--no)}
+.fixes .good{visibility:hidden;color:var(--mark);font-weight:600}
+.fixes button.on{border-color:var(--mark)}
+.fixes button.on .good{visibility:visible}
+.fixes button.on .bad{text-decoration:line-through}
+.stopw{display:flex;align-items:center;gap:.6rem;border:1px solid var(--rule);background:#fff;border-radius:10px;padding:.5rem .8rem;font-family:var(--head)}
+.stopw output{font-size:1.6rem;font-weight:700;min-width:3.2ch;text-align:center;font-variant-numeric:tabular-nums;color:var(--cool)}
+.stopw button{border:1px solid var(--rule);background:var(--paper);border-radius:6px;padding:.3rem .7rem;cursor:pointer}
+.stopw button[aria-pressed="true"]{background:var(--cool);color:#fff;border-color:var(--cool)}
+.tally.he output{color:var(--cool)}
+.cmp3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.2rem 0}
+@media (max-width:760px){.cmp3{grid-template-columns:1fr}}
+.cmp3 > div{border-radius:10px;padding:1rem 1.2rem}
+.cmp3 b{font-family:var(--head);font-size:.9rem}
+.cmp3 .n{font-family:var(--head);font-size:2.1rem;font-weight:700;line-height:1.1}
+.cmp3 small{font-family:var(--head);color:var(--ink-soft);font-size:.78rem;display:block}
+.stepsbig{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0}
+.stepsbig > div{flex:1 1 140px;border:1px solid var(--rule);background:#fff;border-radius:10px;padding:.8rem .9rem;font-size:.95em}
+.stepsbig b{font-family:var(--head);display:block}
+.stepsbig .grow{background:var(--gain-soft);border-color:var(--gain);flex-grow:2}
+.stepsbig .n{font-family:var(--head);font-size:.75rem;color:var(--ink-soft)}
+</style>
+</head>
+<body class="showen">
+
+<header class="top">
+  <span class="name">Sesión 2 · El oral</span>
+  <span class="franja" id="franja">min 0–4</span>
+  <div class="clock"><output id="clock">00:00</output><button class="tbtn" id="clockBtn">Empezar</button></div>
+  <button class="tbtn" id="enBtn" aria-pressed="true" title="Apoyo en inglés">EN</button>
+</header>
+
+<main id="main">
+
+<!-- 1 -->
+<section class="slide" data-from="0" data-to="4">
+  <h2>Tu foto, otra vez. Sin notas.</h2>
+  <p class="en">Your photo from the voice note. Describe it again, no notes.</p>
+  <p class="lead">Abre la foto de tu nota de voz y cuéntamela otra vez. Los cinco pasos. Hablas hasta que no te quede nada.</p>
+  <ol class="frames" style="max-width:520px">
+    <li><b>En la imagen hay…</b></li>
+    <li><b>La chica / los chicos…</b> -a / -an</li>
+    <li><b>El tema es… porque…</b></li>
+    <li><b>En España / en México…</b></li>
+    <li><b>Creo que… / Para mí…</b></li>
+  </ol>
+  <div class="tallies">
+    <div class="stopw" data-w="w1"><span>Hablando</span><output>0 s</output><button aria-pressed="false">Empezar</button></div>
+    <div class="tally verb" data-t="verb0"><span>Verbos -a/-an</span><button aria-label="restar">−</button><output>0</output><button aria-label="sumar">+</button></div>
+    <div class="tally eng" data-t="eng0"><span>Palabras en inglés</span><button aria-label="restar">−</button><output>0</output><button aria-label="sumar">+</button></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-from="4" data-to="6">
+  <h2>Esto ya lo haces bien.</h2>
+  <p class="en">This you already do well.</p>
+  <ul class="ev">
+    <li><small>El motor</small>Lo que hace la gente de la imagen lo dices con <strong>-a / -an</strong>: «la abuela mira», «los chicos usan el móvil».</li>
+    <li><small>La puerta</small>Empiezas con <strong>«En la imagen hay…»</strong>. Ya no te quedas callado al principio.</li>
+    <li><small>El salvavidas</small>Tienes una frase para cuando no sabes una palabra: <strong>«No sé cómo se dice, pero es como…»</strong></li>
+  </ul>
+  <p class="lead">Con eso ya tienes el principio y el final. Hoy llenamos el medio.</p>
+  <p class="en">You have the start and the end. Today we fill the middle.</p>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-from="6" data-to="9">
+  <h2>A los treinta segundos, te quedas sin cosas que decir.</h2>
+  <p class="en">After about 30 seconds you run out of things to say. That's normal — and fixable.</p>
+  <div class="stepsbig">
+    <div class="grow"><span class="n">Paso 1</span><b>Qué hay y dónde está</b>Aquí puedes hablar 40 segundos.</div>
+    <div><span class="n">Paso 2</span><b>Qué hacen</b>-a / -an</div>
+    <div><span class="n">Paso 3</span><b>El tema</b></div>
+    <div><span class="n">Paso 4</span><b>País hispano</b></div>
+    <div><span class="n">Paso 5</span><b>Opinión</b></div>
+  </div>
+  <p class="lead">El paso 1 no es una frase. Es un <strong>recorrido</strong>: izquierda, centro, derecha, al fondo. Cada cosa que ves, la presentas y la colocas. Así una imagen te da treinta segundos más, sin inventar nada.</p>
+  <p class="en">Step 1 is not one sentence, it's a tour: left, centre, right, background. Introduce each thing, then place it.</p>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-from="9" data-to="14">
+  <h2>«Hay» presenta. «Está» coloca.</h2>
+  <p class="en">"Hay" introduces something new. "Está / están" says where something already known is.</p>
+  <p class="big">Eres el guía de un museo. Primero enseñas el cuadro. Después dices dónde está.</p>
+  <div class="two">
+    <div class="hay"><span class="tag">hay</span><span class="job">algo nuevo · un, una, dos, muchos</span>
+      <em>Hay</em> una mesa.<br><em>Hay</em> cuatro personas.<br>Al fondo <em>hay</em> una ventana.</div>
+    <div class="est"><span class="tag">está · están</span><span class="job">algo que ya conoces · el, la, los, las</span>
+      La mesa <em>está</em> en el centro.<br>Las personas <em>están</em> en casa.<br>La ventana <em>está</em> al fondo.</div>
+  </div>
+  <p class="never">Para decir dónde, <strong>nunca <s>es</s></strong>. «The phone <u>is</u> on the table» → el móvil <strong>está</strong> en la mesa.</p>
+  <p class="en">"There is / there are" = hay (never changes). "It is + place" = está / están — never "es".</p>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-from="14" data-to="18">
+  <h2>Siete palabras de sitio. Con eso recorres cualquier imagen.</h2>
+  <p class="en">Seven place words. Enough for any picture.</p>
+  <div class="words"><span>a la izquierda</span><span>a la derecha</span><span>en el centro</span><span>al fondo</span><span>delante de</span><span>encima de</span><span>al lado de</span></div>
+  <div class="stim">
+    <svg viewBox="0 0 600 400" role="img" aria-label="La familia cenando de la sesión 1, con las posiciones marcadas">
+      <use href="#cena"/>
+      <ellipse class="hl" data-h="0" cx="295" cy="215" rx="62" ry="100"/>
+      <ellipse class="hl" data-h="1" cx="130" cy="220" rx="58" ry="90"/>
+      <ellipse class="hl" data-h="2" cx="295" cy="268" rx="200" ry="26"/>
+      <ellipse class="hl" data-h="3" cx="120" cy="80" rx="45" ry="45"/>
+      <ellipse class="hl" data-h="4" cx="475" cy="100" rx="90" ry="75"/>
+      <ellipse class="hl" data-h="5" cx="535" cy="240" rx="45" ry="65"/>
+    </svg>
+    <ul class="where" id="where">
+      <li><button data-h="0">¿Dónde está la abuela? <span class="a">→ En el centro.</span></button></li>
+      <li><button data-h="1">¿Dónde está el chico de azul? <span class="a">→ A la izquierda.</span></button></li>
+      <li><button data-h="2">¿Dónde están los platos? <span class="a">→ Encima de la mesa.</span></button></li>
+      <li><button data-h="3">¿Dónde está el reloj? <span class="a">→ Al fondo, a la izquierda.</span></button></li>
+      <li><button data-h="4">¿Dónde está la ventana? <span class="a">→ Al fondo, a la derecha.</span></button></li>
+      <li><button data-h="5">¿Dónde está el niño pequeño? <span class="a">→ A la derecha, al lado del chico de verde.</span></button></li>
+    </ul>
+  </div>
+  <p class="hand">Contesta tú primero. Luego toca.</p>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-from="18" data-to="21">
+  <h2>Seis frases. ¿Presentas o colocas?</h2>
+  <p class="en">Six sentences. Introducing (hay) or placing (está/están)? Say it before the click.</p>
+  <ul class="drill" id="drill"></ul>
+  <p class="score" id="drillScore"></p>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-from="21" data-to="25">
+  <h2>«Is» no siempre es «es».</h2>
+  <p class="en">English "is" becomes three different things in Spanish. These are the typical mistakes. Fix them before you click.</p>
+  <ul class="fixes" id="fixes">
+    <li><button><span class="bad">Es una mesa en el centro.</span><span class="good">Hay una mesa en el centro.</span></button></li>
+    <li><button><span class="bad">El móvil es en la mano del chico.</span><span class="good">El móvil está en la mano del chico.</span></button></li>
+    <li><button><span class="bad">Hay la abuela en el centro.</span><span class="good">La abuela está en el centro.</span></button></li>
+    <li><button><span class="bad">Están dos chicos a la izquierda.</span><span class="good">Hay dos chicos a la izquierda.</span></button></li>
+  </ul>
+  <p class="q">De tu nota de voz, tal cual:</p>
+  <textarea id="suyas" style="min-height:90px" placeholder="(Profe: copia aquí antes de clase dos frases literales de su nota de voz. Él las corrige en voz alta.)"></textarea>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-from="25" data-to="33">
+  <h2>Noventa segundos: todo lo que hay y dónde está.</h2>
+  <p class="en">90 seconds: everything there is and where it is. Only step 1. Then the five steps.</p>
+  <div class="stim">
+    <svg viewBox="0 0 600 400" role="img" aria-label="Un parque: un árbol a la izquierda, una mujer lee en un banco en el centro, un perro delante del banco, dos chicos juegan al fútbol al fondo y un carrito de helados a la derecha"><use href="#parque"/></svg>
+    <div>
+      <p class="q" style="margin-top:0">Tema: Experiencias</p>
+      <div class="phase">
+        <div class="timer"><span>Inventario</span><output id="t0">1:30</output><button class="tbtn" data-timer="t0" data-secs="90">Empezar</button></div>
+      </div>
+      <p class="hand">Izquierda, centro, derecha, al fondo.</p>
+      <p class="muted" style="font-size:.9em">Después: los cinco pasos completos, del 1 al 5.</p>
+    </div>
+  </div>
+  <div class="tallies">
+    <div class="tally he" data-t="he1"><span>hay / está bien</span><button aria-label="restar">−</button><output>0</output><button aria-label="sumar">+</button></div>
+    <div class="tally eng" data-t="es1"><span>«es» para dónde</span><button aria-label="restar">−</button><output>0</output><button aria-label="sumar">+</button></div>
+    <div class="tally eng" data-t="eng1"><span>Palabras en inglés</span><button aria-label="restar">−</button><output>0</output><button aria-label="sumar">+</button></div>
+  </div>
+  <details>
+    <summary>Preguntas de parte 2 (profe)</summary>
+    <ol class="steps">
+      <li>¿Dónde está el perro?</li>
+      <li>¿Qué hay en tu barrio? ¿Hay un parque?</li>
+      <li>¿Qué haces tú los domingos?</li>
+      <li>¿Te gusta el helado? ¿De qué sabor?</li>
+    </ol>
+  </details>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-from="33" data-to="35">
+  <h2>Cuatro cosas antes de hablar.</h2>
+  <p class="en">Four things before you speak. The red one costs the most marks today.</p>
+  <ul class="checks">
+    <li>Hago el <strong>recorrido</strong>: izquierda, centro, derecha, al fondo.</li>
+    <li>Algo nuevo: <strong>hay</strong>. Algo que ya dije: <strong>está / están</strong>.</li>
+    <li>Lo que hacen las personas: <strong>-a / -an</strong>.</li>
+    <li class="cost"><u>Para decir dónde, nunca «es».</u> Siempre <strong>está / están</strong>.</li>
+  </ul>
+  <p class="en">And still: zero English. "No sé cómo se dice, pero es como…"</p>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-from="35" data-to="44">
+  <h2>Como en el examen: dos imágenes, eliges una.</h2>
+  <p class="en">Like the real exam: choose one picture. 4 minutes of notes (single words), 2 minutes talking, then questions.</p>
+  <div class="pick" id="pick">
+    <button class="card" aria-pressed="false" data-img="Cocina (Identidades)">
+      <svg viewBox="0 0 600 400" aria-hidden="true"><use href="#cocina"/></svg>
+      <span class="th">Identidades</span>
+    </button>
+    <button class="card" aria-pressed="false" data-img="Calle con bicis (Compartir el planeta)">
+      <svg viewBox="0 0 600 400" aria-hidden="true"><use href="#calle"/></svg>
+      <span class="th">Compartir el planeta</span>
+    </button>
+  </div>
+  <div class="phase">
+    <div class="timer"><span>Notas</span><output id="t1">4:00</output><button class="tbtn" data-timer="t1" data-secs="240">Empezar</button></div>
+    <div class="timer"><span>Parte 1</span><output id="t2">2:00</output><button class="tbtn" data-timer="t2" data-secs="120">Empezar</button></div>
+  </div>
+  <div class="tallies">
+    <div class="stopw" data-w="w2"><span>Hablando</span><output>0 s</output><button aria-pressed="false">Empezar</button></div>
+    <div class="tally he" data-t="he2"><span>hay / está bien</span><button aria-label="restar">−</button><output>0</output><button aria-label="sumar">+</button></div>
+    <div class="tally eng" data-t="es2"><span>«es» para dónde</span><button aria-label="restar">−</button><output>0</output><button aria-label="sumar">+</button></div>
+    <div class="tally eng" data-t="eng2"><span>Palabras en inglés</span><button aria-label="restar">−</button><output>0</output><button aria-label="sumar">+</button></div>
+  </div>
+  <details>
+    <summary>Preguntas de parte 2 (profe)</summary>
+    <p class="q">Cocina</p>
+    <ol class="steps"><li>¿Dónde está la niña?</li><li>¿Quién cocina en tu casa?</li><li>¿Qué hay en tu nevera ahora?</li><li>¿Cuál es tu comida favorita?</li></ol>
+    <p class="q">Calle con bicis</p>
+    <ol class="steps"><li>¿Qué hay a la derecha?</li><li>¿Cómo vas al colegio?</li><li>¿Hay mucho tráfico en tu ciudad?</li><li>¿Tienes bici? ¿Cuándo la usas?</li></ol>
+  </details>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-from="44" data-to="47">
+  <h2>Tus números, al principio y ahora.</h2>
+  <p class="en">Your numbers: your photo at the start vs. the exam simulation.</p>
+  <div class="cmp3">
+    <div style="background:var(--cool-soft)"><b>Segundos hablando</b><div class="n"><span id="cw1">0</span> → <span id="cw2">0</span></div><small>tu foto → simulacro</small></div>
+    <div style="background:var(--mark-soft)"><b>hay / está bien</b><div class="n"><span id="ch1">0</span> → <span id="ch2">0</span></div><small>parque → simulacro</small></div>
+    <div style="background:var(--no-soft)"><b>Palabras en inglés</b><div class="n"><span id="ce0">0</span> → <span id="ce2">0</span></div><small>tu foto → simulacro</small></div>
+  </div>
+  <p class="q">Tres preguntas para ti:</p>
+  <ol class="steps">
+    <li>¿Qué hay a la izquierda de tu imagen? ¿Y al fondo?</li>
+    <li>¿Dijiste «es» para decir dónde? ¿Cómo se dice bien?</li>
+    <li>¿Qué parte de la imagen no describiste?</li>
+  </ol>
+  <p class="en">1 What's on the left of your picture? And in the background? 2 Did you use "es" for a place? Fix it. 3 Which part of the picture did you skip?</p>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-from="47" data-to="50">
+  <h2>Hoy te llevas tres cosas.</h2>
+  <p class="en">Three things you take home today.</p>
+  <div class="three">
+    <div class="k1"><b>Presentar</b>«Hay una mesa.» Algo nuevo, <em>hay</em>.</div>
+    <div class="k2"><b>Colocar</b>«La mesa está en el centro.» Nunca <em>es</em>.</div>
+    <div class="k3"><b>El recorrido</b>Izquierda, centro, derecha, al fondo.</div>
+  </div>
+  <p class="lead">Próxima clase: el paso 3 y el paso 4. Cómo unir tu imagen con el tema y con un país hispano: es lo que separa un 3 de un 5.</p>
+  <p class="en">Next class: steps 3 and 4 — linking the picture to the theme and to a Spanish-speaking country. That's what moves you from a 3 to a 5.</p>
+  <details>
+    <summary>Resumen para el profe (copiar y enviar)</summary>
+    <textarea id="notas" rows="3" style="min-height:80px" placeholder="Qué le costó, si hizo la nota de voz, qué imagen eligió y por qué…"></textarea>
+    <pre id="summary"></pre>
+    <button class="cta" id="copyBtn">Copiar resumen</button> <span class="muted" id="copied"></span>
+  </details>
+</section>
+
+</main>
+
+<footer class="foot">
+  <button class="nav" id="prev">← Anterior</button>
+  <div><span id="count">1 / 12</span></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <button class="nav" id="next">Siguiente →</button>
+</footer>
+
+<!-- dibujos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="cena">
+  <rect width="600" height="400" fill="#EEF1EC"/>
+  <rect x="400" y="40" width="150" height="120" fill="#CFE0EC" stroke="#9FB2C1" stroke-width="4"/><line x1="475" y1="40" x2="475" y2="160" stroke="#9FB2C1" stroke-width="4"/>
+  <circle cx="120" cy="80" r="30" fill="#fff" stroke="#5D6E7C" stroke-width="4"/><line x1="120" y1="80" x2="120" y2="62" stroke="#16202B" stroke-width="3"/><line x1="120" y1="80" x2="134" y2="86" stroke="#16202B" stroke-width="3"/>
+  <rect x="250" y="190" width="90" height="100" rx="30" fill="#8A6BA8"/><circle cx="295" cy="160" r="30" fill="#E8B996"/>
+  <path d="M265 150 Q295 115 325 150 Q320 135 295 132 Q270 135 265 150Z" fill="#D9D9D9"/><circle cx="295" cy="125" r="11" fill="#D9D9D9"/>
+  <circle cx="284" cy="162" r="3" fill="#16202B"/><circle cx="306" cy="162" r="3" fill="#16202B"/><path d="M285 178 Q295 172 305 178" stroke="#16202B" stroke-width="2.5" fill="none"/>
+  <rect x="40" y="270" width="520" height="30" rx="6" fill="#B98B5E"/><rect x="70" y="300" width="18" height="100" fill="#9A7049"/><rect x="512" y="300" width="18" height="100" fill="#9A7049"/>
+  <ellipse cx="295" cy="268" rx="40" ry="9" fill="#fff" stroke="#9FB2C1" stroke-width="3"/><ellipse cx="160" cy="268" rx="34" ry="8" fill="#fff" stroke="#9FB2C1" stroke-width="3"/><ellipse cx="440" cy="268" rx="34" ry="8" fill="#fff" stroke="#9FB2C1" stroke-width="3"/>
+  <rect x="90" y="200" width="80" height="85" rx="26" fill="#2C5F8A"/><circle cx="130" cy="172" r="27" fill="#C68E62"/><path d="M103 168 Q130 132 158 168 L158 158 Q130 136 103 158Z" fill="#3A2A1F"/>
+  <circle cx="140" cy="180" r="2.5" fill="#16202B"/><circle cx="124" cy="180" r="2.5" fill="#16202B"/>
+  <rect x="138" y="215" width="20" height="34" rx="4" fill="#16202B" transform="rotate(-18 148 232)"/><rect x="141" y="219" width="14" height="24" rx="2" fill="#9FD3F5" transform="rotate(-18 148 232)"/>
+  <rect x="400" y="195" width="90" height="90" rx="28" fill="#1B8256"/><circle cx="445" cy="165" r="28" fill="#E3AE87"/><path d="M418 158 Q445 130 472 158 L470 150 Q445 132 420 150Z" fill="#4A3A2E"/>
+  <circle cx="435" cy="174" r="2.5" fill="#16202B"/><circle cx="452" cy="174" r="2.5" fill="#16202B"/>
+  <rect x="418" y="215" width="20" height="34" rx="4" fill="#16202B" transform="rotate(16 428 232)"/><rect x="421" y="219" width="14" height="24" rx="2" fill="#9FD3F5" transform="rotate(16 428 232)"/>
+  <rect x="505" y="225" width="60" height="62" rx="20" fill="#B5651D"/><circle cx="535" cy="203" r="21" fill="#C68E62"/><path d="M514 198 Q535 172 556 198 L555 190 Q535 176 515 190Z" fill="#2B1D14"/>
+  <circle cx="528" cy="210" r="2" fill="#16202B"/><circle cx="541" cy="210" r="2" fill="#16202B"/><rect x="512" y="238" width="44" height="30" rx="4" fill="#16202B"/><rect x="515" y="241" width="38" height="24" rx="2" fill="#9FD3F5"/>
+</g>
+<g id="parque">
+  <rect width="600" height="400" fill="#D8ECF6"/>
+  <circle cx="540" cy="60" r="30" fill="#F4C95D"/>
+  <rect y="190" width="600" height="210" fill="#A9CF8E"/>
+  <path d="M0 190 Q150 175 300 190 T600 185 L600 200 L0 200Z" fill="#94C07A"/>
+  <!-- árbol izquierda -->
+  <rect x="62" y="170" width="26" height="150" fill="#8A5A2B"/>
+  <circle cx="75" cy="140" r="70" fill="#4E8F4A"/><circle cx="35" cy="175" r="40" fill="#5B9E55"/><circle cx="118" cy="170" r="42" fill="#5B9E55"/>
+  <!-- chicos al fondo con balón -->
+  <g transform="translate(300 150) scale(.55)">
+    <rect x="-80" y="30" width="40" height="55" rx="14" fill="#B03A2E"/><circle cx="-60" cy="15" r="16" fill="#C68E62"/>
+    <rect x="-78" y="85" width="10" height="35" fill="#16202B"/><rect x="-52" y="85" width="10" height="35" fill="#16202B" transform="rotate(25 -47 85)"/>
+    <rect x="60" y="30" width="40" height="55" rx="14" fill="#2C5F8A"/><circle cx="80" cy="15" r="16" fill="#E8B996"/>
+    <rect x="62" y="85" width="10" height="35" fill="#16202B"/><rect x="88" y="85" width="10" height="35" fill="#16202B"/>
+    <circle cx="5" cy="112" r="12" fill="#fff" stroke="#16202B" stroke-width="3"/>
+  </g>
+  <!-- banco centro con mujer leyendo -->
+  <rect x="215" y="285" width="170" height="14" rx="4" fill="#9A7049"/>
+  <rect x="215" y="255" width="170" height="10" rx="4" fill="#9A7049"/><rect x="215" y="270" width="170" height="8" rx="4" fill="#9A7049"/>
+  <rect x="228" y="299" width="10" height="45" fill="#5D6E7C"/><rect x="362" y="299" width="10" height="45" fill="#5D6E7C"/>
+  <rect x="270" y="215" width="62" height="75" rx="22" fill="#8A6BA8"/><circle cx="301" cy="190" r="24" fill="#E3AE87"/>
+  <path d="M277 186 Q301 156 325 186 L328 212 L318 192 Q301 172 284 192 L274 212Z" fill="#6B3E1F"/>
+  <circle cx="293" cy="194" r="2.5" fill="#16202B"/><circle cx="309" cy="194" r="2.5" fill="#16202B"/>
+  <path d="M282 238 L301 248 L320 238 L320 262 L301 272 L282 262Z" fill="#fff" stroke="#5D6E7C" stroke-width="2"/>
+  <rect x="280" y="290" width="16" height="45" fill="#16202B"/><rect x="306" y="290" width="16" height="45" fill="#16202B"/>
+  <!-- perro delante del banco -->
+  <ellipse cx="235" cy="360" rx="34" ry="16" fill="#C69A5B"/><circle cx="200" cy="345" r="15" fill="#C69A5B"/>
+  <ellipse cx="192" cy="340" rx="6" ry="11" fill="#8A5A2B"/><circle cx="196" cy="344" r="2.2" fill="#16202B"/>
+  <rect x="212" y="368" width="7" height="18" fill="#C69A5B"/><rect x="250" y="368" width="7" height="18" fill="#C69A5B"/>
+  <path d="M268 355 Q282 340 285 330" stroke="#C69A5B" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- carrito de helados derecha -->
+  <rect x="440" y="250" width="110" height="70" rx="6" fill="#fff" stroke="#2C5F8A" stroke-width="4"/>
+  <path d="M430 220 L560 220 L550 200 L440 200Z" fill="#E07A6F"/><path d="M455 200 L450 220 M485 200 L482 220 M515 200 L515 220 M540 200 L545 220" stroke="#fff" stroke-width="7"/>
+  <line x1="495" y1="220" x2="495" y2="250" stroke="#5D6E7C" stroke-width="4"/>
+  <circle cx="460" cy="330" r="14" fill="#16202B"/><circle cx="530" cy="330" r="14" fill="#16202B"/>
+  <path d="M478 270 L488 300 L498 270Z" fill="#E0B070"/><circle cx="488" cy="265" r="10" fill="#F2A7C3"/>
+  <!-- niña comprando -->
+  <rect x="395" y="275" width="40" height="55" rx="14" fill="#F4C95D"/><circle cx="415" cy="258" r="17" fill="#9C6B45"/>
+  <path d="M398 255 Q415 232 432 255 L433 275 L425 258 Q415 245 405 258 L397 275Z" fill="#2B1D14"/>
+  <rect x="400" y="330" width="9" height="30" fill="#2C5F8A"/><rect x="420" y="330" width="9" height="30" fill="#2C5F8A"/>
+</g>
+<g id="cocina">
+  <rect width="600" height="400" fill="#F3EEE4"/>
+  <!-- ventana al fondo centro -->
+  <rect x="230" y="40" width="140" height="100" fill="#CFE0EC" stroke="#9FB2C1" stroke-width="5"/><line x1="300" y1="40" x2="300" y2="140" stroke="#9FB2C1" stroke-width="4"/>
+  <!-- nevera derecha al fondo -->
+  <rect x="490" y="60" width="90" height="220" rx="8" fill="#E7EFF6" stroke="#9FB2C1" stroke-width="4"/><line x1="490" y1="140" x2="580" y2="140" stroke="#9FB2C1" stroke-width="4"/>
+  <rect x="566" y="90" width="6" height="30" rx="3" fill="#5D6E7C"/><rect x="566" y="160" width="6" height="40" rx="3" fill="#5D6E7C"/>
+  <!-- encimera -->
+  <rect x="0" y="230" width="480" height="20" fill="#B98B5E"/><rect x="0" y="250" width="480" height="150" fill="#D9C39A"/>
+  <path d="M120 250 L120 400 M240 250 L240 400 M360 250 L360 400" stroke="#B98B5E" stroke-width="3"/>
+  <!-- fuego y olla derecha -->
+  <rect x="360" y="222" width="100" height="10" rx="3" fill="#5D6E7C"/>
+  <path d="M375 222 L375 185 L445 185 L445 222Z" fill="#8A8F96"/><rect x="368" y="180" width="84" height="8" rx="3" fill="#5D6E7C"/>
+  <path d="M395 170 Q390 155 400 145 M415 170 Q410 150 422 140" stroke="#9FB2C1" stroke-width="3" fill="none"/>
+  <!-- padre cortando izquierda -->
+  <rect x="60" y="145" width="80" height="90" rx="26" fill="#1B8256"/><circle cx="100" cy="115" r="27" fill="#C68E62"/>
+  <path d="M74 110 Q100 82 126 110 L124 100 Q100 86 76 100Z" fill="#16202B"/>
+  <circle cx="92" cy="120" r="2.5" fill="#16202B"/><circle cx="108" cy="120" r="2.5" fill="#16202B"/><path d="M92 131 Q100 136 108 131" stroke="#16202B" stroke-width="2.5" fill="none"/>
+  <rect x="120" y="222" width="80" height="10" rx="3" fill="#E8D5B0" stroke="#9A7049" stroke-width="2"/>
+  <circle cx="150" cy="217" r="7" fill="#B03A2E"/><circle cx="168" cy="219" r="6" fill="#E07A2F"/>
+  <line x1="130" y1="200" x2="180" y2="214" stroke="#5D6E7C" stroke-width="4"/>
+  <line x1="130" y1="185" x2="140" y2="205" stroke="#C68E62" stroke-width="10" stroke-linecap="round"/>
+  <!-- frutero centro -->
+  <path d="M250 220 Q280 235 310 220 L305 230 Q280 240 255 230Z" fill="#8A6BA8"/>
+  <circle cx="268" cy="212" r="10" fill="#B03A2E"/><circle cx="286" cy="210" r="11" fill="#F4C95D"/><circle cx="300" cy="214" r="9" fill="#1B8256"/>
+  <!-- niña removiendo derecha -->
+  <rect x="330" y="160" width="55" height="70" rx="18" fill="#B5651D"/><circle cx="357" cy="138" r="21" fill="#E8B996"/>
+  <path d="M337 134 Q357 108 377 134 L380 158 L371 140 Q357 122 344 140 L335 158Z" fill="#8A5A2B"/>
+  <circle cx="350" cy="142" r="2.2" fill="#16202B"/><circle cx="364" cy="142" r="2.2" fill="#16202B"/>
+  <line x1="378" y1="190" x2="410" y2="168" stroke="#E8B996" stroke-width="9" stroke-linecap="round"/><line x1="410" y1="168" x2="418" y2="195" stroke="#9A7049" stroke-width="4"/>
+</g>
+<g id="calle">
+  <rect width="600" height="400" fill="#D8ECF6"/>
+  <!-- edificios al fondo -->
+  <rect x="20" y="60" width="110" height="170" fill="#C9B8A6"/><rect x="140" y="30" width="90" height="200" fill="#B7C4CF"/><rect x="380" y="50" width="100" height="180" fill="#D6C3A0"/><rect x="490" y="80" width="100" height="150" fill="#B7C4CF"/>
+  <g fill="#fff" opacity=".8"><rect x="40" y="80" width="20" height="24"/><rect x="85" y="80" width="20" height="24"/><rect x="40" y="130" width="20" height="24"/><rect x="85" y="130" width="20" height="24"/><rect x="160" y="55" width="18" height="22"/><rect x="195" y="55" width="18" height="22"/><rect x="160" y="105" width="18" height="22"/><rect x="195" y="105" width="18" height="22"/><rect x="400" y="75" width="22" height="24"/><rect x="440" y="75" width="22" height="24"/><rect x="400" y="125" width="22" height="24"/><rect x="440" y="125" width="22" height="24"/><rect x="510" y="100" width="20" height="22"/><rect x="550" y="100" width="20" height="22"/></g>
+  <!-- árbol centro fondo -->
+  <rect x="295" y="150" width="14" height="80" fill="#8A5A2B"/><circle cx="302" cy="130" r="40" fill="#4E8F4A"/>
+  <!-- acera y calle -->
+  <rect y="230" width="600" height="30" fill="#DDE4EA"/>
+  <rect y="260" width="600" height="140" fill="#6B7784"/>
+  <rect y="300" width="600" height="46" fill="#1B8256" opacity=".75"/>
+  <path d="M40 323 L100 323 M160 323 L220 323 M280 323 L340 323 M400 323 L460 323 M520 323 L580 323" stroke="#fff" stroke-width="4"/>
+  <!-- autobús a la izquierda -->
+  <rect x="20" y="360" width="190" height="40" rx="6" fill="#F4C95D"/><rect x="30" y="366" width="170" height="16" fill="#CFE0EC"/>
+  <!-- ciclista centro -->
+  <g transform="translate(300 300)">
+    <circle cx="-38" cy="30" r="20" fill="none" stroke="#16202B" stroke-width="5"/><circle cx="38" cy="30" r="20" fill="none" stroke="#16202B" stroke-width="5"/>
+    <path d="M-38 30 L-5 30 L15 0 L-20 0 Z M15 0 L38 30" stroke="#B03A2E" stroke-width="5" fill="none"/>
+    <rect x="-22" y="-55" width="36" height="50" rx="12" fill="#2C5F8A" transform="rotate(15 -4 -30)"/>
+    <circle cx="5" cy="-70" r="16" fill="#C68E62"/><path d="M-12 -74 Q5 -94 22 -74Z" fill="#F4C95D"/>
+    <line x1="-5" y1="-10" x2="-12" y2="25" stroke="#16202B" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <!-- chica con bici a la derecha, en la acera -->
+  <rect x="505" y="170" width="40" height="55" rx="14" fill="#8A6BA8"/><circle cx="525" cy="152" r="17" fill="#E8B996"/>
+  <path d="M508 150 Q525 126 542 150 L544 170 L535 154 Q525 140 515 154 L506 170Z" fill="#6B3E1F"/>
+  <rect x="510" y="225" width="9" height="28" fill="#16202B"/><rect x="530" y="225" width="9" height="28" fill="#16202B"/>
+  <circle cx="450" cy="245" r="15" fill="none" stroke="#16202B" stroke-width="4"/><circle cx="500" cy="245" r="15" fill="none" stroke="#16202B" stroke-width="4"/>
+  <path d="M450 245 L475 245 L488 225 L462 225Z M488 225 L500 245" stroke="#1B8256" stroke-width="4" fill="none"/>
+  <!-- señal bici -->
+  <rect x="244" y="175" width="6" height="60" fill="#5D6E7C"/><circle cx="247" cy="170" r="18" fill="#2C5F8A"/>
+  <circle cx="239" cy="174" r="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="255" cy="174" r="5" fill="none" stroke="#fff" stroke-width="2"/><path d="M239 174 L247 164 L255 174" stroke="#fff" stroke-width="2" fill="none"/>
+</g>
+</defs>
+</svg>
+
+<script>
+(function(){
+  const S={drill:{},tally:{verb0:0,eng0:0,he1:0,es1:0,eng1:0,he2:0,es2:0,eng2:0},w:{w1:0,w2:0},img:''};
+  const slides=[...document.querySelectorAll('.slide')];let cur=0;
+  const dots=document.getElementById('dots');slides.forEach(()=>dots.appendChild(document.createElement('span')));
+  function go(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
+    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===cur));
+    document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+    document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===slides.length-1;
+    document.getElementById('main').scrollTop=0;updFranja();updCmp();
+    if(cur===slides.length-1) buildSummary();
+  }
+  document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+  document.addEventListener('keydown',e=>{const t=e.target.tagName;if(t==='TEXTAREA'||t==='INPUT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+
+  let secs=0,run=false,iv;const clock=document.getElementById('clock'),cb=document.getElementById('clockBtn');
+  const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  cb.onclick=()=>{run=!run;cb.textContent=run?'Pausa':'Seguir';if(run)iv=setInterval(()=>{secs++;clock.textContent=fmt(secs);updFranja();},1000);else clearInterval(iv);};
+  function updFranja(){const s=slides[cur],f=document.getElementById('franja');f.textContent='min '+s.dataset.from+'–'+s.dataset.to;f.classList.toggle('late',secs>s.dataset.to*60);}
+
+  const enBtn=document.getElementById('enBtn');
+  enBtn.onclick=()=>{const on=document.body.classList.toggle('showen');enBtn.setAttribute('aria-pressed',on);};
+
+  /* contadores */
+  document.querySelectorAll('.tally').forEach(t=>{
+    const k=t.dataset.t,[minus,plus]=t.querySelectorAll('button'),out=t.querySelector('output');
+    const set=v=>{S.tally[k]=Math.max(0,v);out.textContent=S.tally[k];};
+    minus.onclick=()=>set(S.tally[k]-1);plus.onclick=()=>set(S.tally[k]+1);
+  });
+
+  /* cronómetros de habla */
+  document.querySelectorAll('.stopw').forEach(w=>{
+    const k=w.dataset.w,out=w.querySelector('output'),b=w.querySelector('button');let t=null;
+    b.onclick=()=>{
+      if(t){clearInterval(t);t=null;b.textContent='Seguir';b.setAttribute('aria-pressed','false');return;}
+      b.textContent='Parar';b.setAttribute('aria-pressed','true');
+      t=setInterval(()=>{S.w[k]++;out.textContent=S.w[k]+' s';},1000);
+    };
+  });
+
+  function updCmp(){
+    const m={cw1:S.w.w1,cw2:S.w.w2,ch1:S.tally.he1,ch2:S.tally.he2,ce0:S.tally.eng0,ce2:S.tally.eng2};
+    for(const id in m) document.getElementById(id).textContent=m[id];
+  }
+
+  /* dónde está */
+  const hls=[...document.querySelectorAll('.hl')];
+  document.querySelectorAll('#where button').forEach(b=>b.onclick=()=>{
+    const on=b.classList.toggle('on');
+    hls.forEach(h=>h.classList.remove('on'));
+    if(on) hls[+b.dataset.h].classList.add('on');
+  });
+
+  /* drill */
+  const drill=[
+    {t:'En la imagen ___ una familia.',o:['hay','está'],c:0},
+    {t:'La abuela ___ en el centro.',o:['hay','está'],c:1},
+    {t:'___ cuatro platos en la mesa.',o:['Hay','Están'],c:0},
+    {t:'Los platos ___ encima de la mesa.',o:['hay','están'],c:1},
+    {t:'El móvil ___ en la mano del chico.',o:['es','está'],c:1},
+    {t:'Al fondo ___ una ventana.',o:['hay','está'],c:0}
+  ];
+  const ul=document.getElementById('drill');
+  drill.forEach((d,i)=>{
+    const li=document.createElement('li');li.innerHTML='<span>'+d.t+'</span><div class="opts"></div>';
+    const box=li.querySelector('.opts');
+    d.o.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.style.minWidth='6rem';b.textContent=o;
+      b.onclick=()=>{if(i in S.drill)return;S.drill[i]={ok:k===d.c,chosen:o,right:d.o[d.c],t:d.t};box.children[d.c].classList.add('right');if(k!==d.c)b.classList.add('wrong');
+        const n=Object.values(S.drill);document.getElementById('drillScore').textContent=n.filter(x=>x.ok).length+' de '+n.length;};
+      box.appendChild(b);});
+    ul.appendChild(li);
+  });
+
+  /* correcciones */
+  document.querySelectorAll('#fixes button').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+
+  /* elegir imagen */
+  const pick=document.getElementById('pick');
+  pick.querySelectorAll('.card').forEach(c=>c.onclick=()=>{
+    const was=c.getAttribute('aria-pressed')==='true';
+    pick.querySelectorAll('.card').forEach(x=>x.setAttribute('aria-pressed','false'));
+    if(!was){c.setAttribute('aria-pressed','true');S.img=c.dataset.img;pick.classList.add('chosen');}else{S.img='';pick.classList.remove('chosen');}
+  });
+
+  /* temporizadores */
+  document.querySelectorAll('[data-timer]').forEach(b=>{
+    const out=document.getElementById(b.dataset.timer);let left=+b.dataset.secs,t=null;
+    b.onclick=()=>{if(t){clearInterval(t);t=null;b.textContent='Seguir';return;}b.textContent='Pausa';
+      t=setInterval(()=>{left--;out.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=0){clearInterval(t);t=null;b.textContent='Tiempo';b.disabled=true;}},1000);};
+  });
+
+  /* resumen */
+  function buildSummary(){
+    const dv=Object.values(S.drill),ok=dv.filter(x=>x.ok).length;
+    const fails=dv.filter(x=>!x.ok).map(x=>x.t+' → dijo «'+x.chosen+'»');
+    const lines=[
+      'SESIÓN 2 · ab initio · hay / está / están',
+      '',
+      'Su foto (nota de voz, sin notas): '+S.w.w1+' s hablando · verbos -a/-an '+S.tally.verb0+' · palabras en inglés '+S.tally.eng0,
+      'Dónde está (cena): '+document.querySelectorAll('#where button.on').length+'/6 revelados',
+      'Drill hay/está: '+(dv.length?ok+'/'+dv.length:'sin hacer'),
+      'Fallos drill: '+(fails.length?fails.join('; '):'—'),
+      'Frases de su nota de voz: '+(document.getElementById('suyas').value.trim()||'—'),
+      '',
+      'Parque (inventario 90 s): hay/está bien '+S.tally.he1+' · «es» para dónde '+S.tally.es1+' · inglés '+S.tally.eng1,
+      'Simulacro: eligió '+(S.img||'—')+' · '+S.w.w2+' s hablando · hay/está bien '+S.tally.he2+' · «es» para dónde '+S.tally.es2+' · inglés '+S.tally.eng2,
+      '',
+      'NOTAS DEL PROFE',
+      document.getElementById('notas').value.trim()||'—'
+    ];
+    document.getElementById('summary').textContent=lines.join('\n');
+  }
+  document.getElementById('notas').addEventListener('input',buildSummary);
+  document.getElementById('copyBtn').onclick=()=>{buildSummary();const t=document.getElementById('summary').textContent,m=document.getElementById('copied');
+    const fb=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('summary'));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Seleccionado: pulsa Ctrl+C / Cmd+C';};
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>m.textContent='Copiado.',fb);else fb();};
+
+  go(0);
+})();
+</script>
+</body>
+</html>

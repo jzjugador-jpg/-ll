@@ -1,0 +1,858 @@
+<!--META
+titulo: El gimnasio de Lalo · ¡Mueve los brazos!
+tema: el cuerpo (la cabeza, los brazos, las manos, la barriga, las piernas, los pies) dentro de la orden «Mueve + parte» (repaso: la cara y «Pinta + parte + de + color» de la clase 1)
+objetivo: Señala y nombra seis partes del cuerpo y da órdenes para moverlas: «¡Mueve los brazos! ¡Mueve la barriga!».
+nivel: A1
+edad: 6-8
+duracion: 45
+ruta: El taller de Lalo
+orden: 2 de 4
+tipo: clase
+personaje: Lalo (un camaleón que cambia de color), ahora entrenador de gimnasio
+serie: El taller de Lalo (2)
+mecanicas: niño en SVG cuyas partes se mueven al tocarlas, carrera de obstáculos (escucha y toca), muñeco desmontado (puzle), globos que suben, memoria de parejas, ¿pinta o mueve? (repaso), el profe robot (ganar hablando), baile congelado (de pie), mi baile de cuatro pasos
+requisitos: las partes de la cara y «Pinta… de… color» (clase 1)
+salida: inventa un baile de cuatro pasos con cuatro órdenes «Mueve + parte», las dos últimas sin mirar
+tarea_pdf: si
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El gimnasio de Lalo — ¡Mueve los brazos! (45 min)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --tinta:#2B2340; --crema:#FFF8EC; --sol:#FFD60A; --ok:#22C55E; --mal:#FF4D4D;
+  --sombra:0 7px 0 var(--tinta);
+  /* un color fijo por parte de la cara */
+  --c-cara:#9B6BFF; --c-pelo:#FFC300; --c-ojos:#3EA0FF; --c-nariz:#FF9F1C; --c-boca:#FF5A5F; --c-orejas:#FF6FB5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Nunito',system-ui,sans-serif;font-weight:800;color:var(--tinta);min-height:100vh;overflow-x:hidden;
+  background:
+    radial-gradient(520px 380px at 6% 8%, #FFE1EF 0%, transparent 62%),
+    radial-gradient(560px 400px at 96% 6%, #D9F2FF 0%, transparent 60%),
+    radial-gradient(520px 420px at 92% 92%, #E3FBD9 0%, transparent 62%),
+    radial-gradient(520px 380px at 8% 94%, #FFF0C9 0%, transparent 62%),
+    var(--crema);
+  background-attachment:fixed}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;font-weight:800;margin:0;line-height:1}
+button{font-family:inherit;cursor:pointer;border:none;color:inherit}
+:focus-visible{outline:5px solid #2F7BFF;outline-offset:4px;border-radius:14px}
+
+/* manchas de pintura que flotan */
+.mancha{position:fixed;z-index:0;pointer-events:none;border-radius:46% 54% 40% 60% / 55% 40% 60% 45%;opacity:.22;animation:flotar 14s ease-in-out infinite}
+@keyframes flotar{50%{transform:translateY(-30px) rotate(20deg) scale(1.08)}}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:12px 16px 100px}
+
+/* cabecera */
+header.top{position:sticky;top:8px;z-index:30;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,.9);
+  border:4px solid var(--tinta);border-radius:22px;padding:8px 12px;box-shadow:0 5px 0 var(--tinta)}
+.marca{display:flex;align-items:center;gap:8px;margin-right:auto;font-family:'Baloo 2';font-size:1.35rem}
+.marca .mini{width:58px;height:44px}
+.chip{background:var(--sol);border:4px solid var(--tinta);border-radius:99px;padding:4px 14px;font-family:'Baloo 2';font-size:1.3rem}
+.chip.salta{animation:salta .6s}
+@keyframes salta{40%{transform:scale(1.4) rotate(-8deg)}}
+.hbtn{background:#fff;border:3px solid var(--tinta);padding:7px 13px;border-radius:14px;font-weight:900;font-size:.95rem}
+.hbtn[aria-pressed="true"]{background:var(--sol)}
+
+.pant{display:none}
+.pant.on{display:block;animation:entra .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes entra{from{opacity:0;transform:translateY(24px) scale(.97)}}
+
+/* Lalo */
+.lalo{width:100%;height:auto;overflow:visible;display:block}
+.lalo .piel{fill:var(--piel,#22C55E);transition:fill .7s ease}
+.lalo .piel-s{stroke:var(--piel,#22C55E);transition:stroke .7s ease}
+.lalo .todo{animation:respira 2.4s ease-in-out infinite;transform-origin:130px 160px}
+@keyframes respira{50%{transform:translateY(-5px)}}
+.lalo .pupila{animation:mira 5s ease-in-out infinite}
+@keyframes mira{0%,100%{transform:translate(0,0)}25%{transform:translate(5px,-3px)}50%{transform:translate(-5px,2px)}75%{transform:translate(3px,4px)}}
+.lalo .cola{transform-origin:62px 112px;animation:cola 3s ease-in-out infinite}
+@keyframes cola{50%{transform:rotate(-8deg)}}
+.lalo .lengua{transform-origin:222px 112px;transform:scaleX(0)}
+.lalo.lengua-fuera .lengua{animation:lengua .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes lengua{40%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.lalo.salta .todo{animation:brinco .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes brinco{40%{transform:translateY(-34px) rotate(-6deg)}}
+.lalo.no .todo{animation:niega .5s}
+@keyframes niega{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+
+.charla{display:flex;align-items:center;gap:12px;margin:12px 0 8px}
+.charla .cara-lalo{flex:0 0 auto;width:clamp(96px,14vw,130px)}
+.bocadillo{position:relative;flex:1;background:#fff;border:5px solid var(--tinta);border-radius:26px;padding:12px 20px;font-family:'Baloo 2';font-size:clamp(22px,3.2vw,30px);line-height:1.15;box-shadow:var(--sombra)}
+.bocadillo:before{content:"";position:absolute;left:-18px;top:50%;margin-top:-12px;border:12px solid transparent;border-right:16px solid var(--tinta);border-left:0}
+.bocadillo.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.8)}}
+.en{display:none;font-family:'Nunito';font-size:.6em;color:#7A7193;margin-top:2px}
+body.en-on .en{display:block}
+
+/* inicio */
+.inicio{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;min-height:74vh}
+@media (max-width:820px){.inicio{grid-template-columns:1fr}}
+.titulo{font-family:'Baloo 2';font-size:clamp(48px,9vw,100px);line-height:.92}
+.titulo span{display:inline-block;-webkit-text-stroke:3px var(--tinta);paint-order:stroke fill;text-shadow:0 6px 0 var(--tinta);animation:letra 2.4s ease-in-out infinite}
+@keyframes letra{50%{transform:translateY(-8px) rotate(-3deg)}}
+.subt{font-family:'Baloo 2';font-size:clamp(24px,3.4vw,34px);margin:8px 0 14px}
+.nombre-in{font-family:'Baloo 2';font-size:clamp(24px,3.4vw,32px);padding:10px 18px;border-radius:20px;border:5px solid var(--tinta);width:100%;max-width:420px;box-shadow:var(--sombra)}
+.fila{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+.big{font-family:'Baloo 2';font-weight:800;font-size:clamp(22px,3.4vw,30px);padding:14px 40px;border-radius:24px;border:5px solid var(--tinta);background:var(--sol);box-shadow:var(--sombra);transition:transform .12s}
+.big:hover{transform:translateY(-3px) rotate(-1deg)}
+.big:active{transform:translateY(4px);box-shadow:0 3px 0 var(--tinta)}
+.big.blanco{background:#fff}.big.verde{background:var(--ok);color:#fff}.big.rojo{background:var(--mal);color:#fff}
+
+/* menú */
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:14px}
+.tarjeta{position:relative;text-align:left;border-radius:30px;padding:16px 18px;border:6px solid var(--tinta);box-shadow:var(--sombra);min-height:170px;display:flex;flex-direction:column;gap:2px;transition:transform .15s;animation:aparece .5s backwards}
+.tarjeta:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.tarjeta .e{font-size:clamp(56px,8vw,72px);line-height:1;display:inline-block;animation:bota 2.4s ease-in-out infinite}
+@keyframes bota{50%{transform:translateY(-6px)}}
+.tarjeta b{font-family:'Baloo 2';font-size:clamp(23px,2.8vw,28px);line-height:1}
+.tarjeta .d{font-size:1.02rem}
+.tarjeta .min{position:absolute;top:12px;right:14px;font-size:.8rem;background:rgba(255,255,255,.75);padding:2px 9px;border-radius:99px}
+.tarjeta.hecha{filter:grayscale(.95);opacity:.55}
+.tarjeta.hecha:after{content:"✓";position:absolute;right:16px;bottom:4px;font-family:'Baloo 2';font-size:60px}
+.tarjeta.candado{background:#E8E3F5!important}
+.tarjeta.especial{background:#fff}
+@keyframes aparece{from{opacity:0;transform:translateY(30px) scale(.9)}}
+
+/* barra de actividad */
+.actbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 4px}
+.volver{font-family:'Baloo 2';font-size:clamp(19px,2.6vw,23px);padding:6px 18px;border-radius:16px;background:#fff;border:4px solid var(--tinta);box-shadow:0 4px 0 var(--tinta)}
+.actbar h2{font-size:clamp(24px,3.4vw,34px);margin-right:auto}
+.prog{display:flex;align-items:center;gap:10px;font-family:'Baloo 2';font-size:1.3rem}
+.prog .pista{width:clamp(110px,22vw,200px);height:20px;border-radius:99px;background:#fff;border:4px solid var(--tinta);overflow:hidden}
+.prog .pista i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FF3B3B,#FF8A1C,#FFD60A,#22C55E,#2F7BFF,#9B5DE5);transition:width .4s}
+.orden{font-family:'Baloo 2';font-size:clamp(30px,6vw,50px);text-align:center;margin:6px 0 12px}
+
+/* escenario y la cara para colorear */
+.lab{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.lab{grid-template-columns:1fr}}
+.stage{position:relative;background:#fff;border:6px solid var(--tinta);border-radius:34px;box-shadow:var(--sombra);padding:10px;overflow:hidden}
+.panel{background:#fff;border:6px solid var(--tinta);border-radius:32px;box-shadow:var(--sombra);padding:clamp(14px,2.4vw,24px);text-align:center}
+.carabox svg{display:block;width:100%;max-width:440px;margin:0 auto;height:auto}
+.carabox [data-f]{transition:fill .6s ease}
+.carabox .parte{cursor:pointer;transform-box:fill-box;transform-origin:50% 50%}
+.parte.menea{animation:menea .7s ease-in-out}
+@keyframes menea{20%{transform:rotate(-9deg) scale(1.12)}45%{transform:rotate(7deg) scale(1.06)}70%{transform:rotate(-4deg)}}
+.parte.brilla{animation:brilla 1s}
+@keyframes brilla{40%{filter:drop-shadow(0 0 14px #FFD60A) brightness(1.1)}}
+.parte.sel{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 10px #2F7BFF)}
+.carabox .blink{transform-box:fill-box;transform-origin:50% 50%;animation:parpadea 4s infinite}
+@keyframes parpadea{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+
+/* palabras */
+.w{display:inline-block;padding:0 .25em;border-radius:.3em;border:4px solid var(--tinta);color:var(--tinta);margin:.06em 0}
+.col{display:inline-block;padding:0 .25em;border-radius:.3em;background:#fff;border:4px solid var(--tinta);border-bottom:10px solid var(--h);margin:.06em 0}
+.pinta{display:inline-block;padding:0 .25em;border-radius:.3em;background:var(--tinta);color:#fff}
+.frase{font-family:'Baloo 2';font-size:clamp(28px,5vw,46px);line-height:1.2}
+.etiqueta{display:inline-flex;align-items:center;gap:10px;font-family:'Baloo 2';font-size:clamp(34px,6vw,56px);padding:6px 26px;border-radius:24px;border:6px solid var(--tinta);box-shadow:var(--sombra);animation:pop .5s cubic-bezier(.2,1.8,.4,1)}
+.palabras{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.pal{font-family:'Baloo 2';font-size:clamp(20px,2.6vw,25px);padding:4px 14px;border-radius:14px;border:4px dashed #CFC6E6;color:#B4AACB;background:#FAF7FF}
+.pal.si{color:var(--tinta);border-style:solid;border-color:var(--tinta);transform:rotate(-2deg)}
+
+/* gotas de color */
+.gotas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
+.gota{min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;padding:4px;border-radius:20px;transition:transform .15s}
+.gota:hover{transform:translateY(-5px) scale(1.05)}
+.gota i{display:block;width:clamp(44px,9vw,88px);aspect-ratio:1;background:var(--h);border:5px solid var(--tinta);border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:3px 5px 0 var(--tinta)}
+.gota b{font-family:'Baloo 2';font-size:clamp(16px,2.6vw,25px);max-width:100%;overflow-wrap:anywhere}
+.gota.vista i{outline:5px solid var(--sol);outline-offset:4px}
+.gota.sel i{animation:late .8s infinite}
+@keyframes late{50%{transform:rotate(-45deg) scale(1.15)}}
+
+.msg{min-height:1.4em;font-family:'Baloo 2';font-size:clamp(23px,3.4vw,32px);margin-top:10px;text-align:center}
+.ops{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:14px}
+.op{font-family:'Baloo 2';font-size:clamp(24px,3.8vw,34px);padding:10px 28px;border-radius:22px;background:#fff;border:5px solid var(--tinta);box-shadow:var(--sombra)}
+.op.verde{background:var(--ok);color:#fff}
+.escuchar{display:block;margin:0 auto;font-size:clamp(50px,8vw,72px);width:clamp(120px,16vw,150px);aspect-ratio:1;border-radius:50%;border:6px solid var(--tinta);background:#D9F2FF;box-shadow:var(--sombra);animation:latido 1.6s infinite}
+@keyframes latido{50%{transform:scale(1.07)}}
+.botones-partes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pbtn{font-family:'Baloo 2';font-size:clamp(19px,2.4vw,23px);padding:4px 14px;border-radius:16px;border:4px solid var(--tinta);box-shadow:0 4px 0 var(--tinta)}
+.pbtn[aria-pressed="true"]{outline:5px solid #2F7BFF;transform:translateY(-4px)}
+
+/* la lengua de Lalo */
+.campo{position:relative;height:clamp(400px,56vh,520px);border:6px solid var(--tinta);border-radius:34px;overflow:hidden;box-shadow:var(--sombra);
+  background:linear-gradient(180deg,#BDEBFF 0%,#E4F9FF 55%,#9BE38A 56%,#5CC85A 100%)}
+.campo .lalo-campo{position:absolute;left:2%;bottom:4%;width:clamp(170px,26vw,260px);z-index:3}
+.bicho{position:absolute;width:clamp(64px,8vw,84px);aspect-ratio:1.2;border:5px solid var(--tinta);border-radius:50%;background:var(--h);box-shadow:0 4px 0 var(--tinta);will-change:transform;z-index:2}
+.bicho:before,.bicho:after{content:"";position:absolute;top:-22px;width:46%;height:60%;background:rgba(255,255,255,.75);border:4px solid var(--tinta);border-radius:50%;animation:aletea .12s infinite alternate}
+.bicho:before{left:-2px;transform-origin:100% 100%}.bicho:after{right:-2px;transform-origin:0 100%}
+@keyframes aletea{to{transform:scaleY(.4)}}
+.bicho .ojito{position:absolute;top:28%;width:22%;aspect-ratio:1;background:#fff;border:3px solid var(--tinta);border-radius:50%}
+.bicho.atrapado{transition:transform .45s cubic-bezier(.5,0,.8,.5),opacity .45s;opacity:0}
+
+/* el escondite */
+.escondite{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px;margin:0 auto}
+.zona{position:relative;aspect-ratio:1.5;border:6px solid var(--tinta);border-radius:30px;background:var(--h);box-shadow:var(--sombra);overflow:hidden}
+.zona .hoja{position:absolute;font-size:44px;opacity:.35}
+.zona .escondido{position:absolute;width:46%;opacity:.95}
+.zona .escondido .lalo .linea{stroke:rgba(0,0,0,.18)}
+.zona.mal{animation:temblor .4s}
+@keyframes temblor{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* Lalo dice */
+.dice{font-family:'Baloo 2';font-size:clamp(36px,7vw,64px);line-height:1.05;text-align:center}
+.dice small{display:block;font-size:.5em;color:#22C55E}
+.dice.sin small{color:#FF4D4D}
+.dice .emo{display:block;font-size:clamp(90px,16vw,150px);animation:bota 1.2s ease-in-out infinite}
+
+/* tarjetas para presentar */
+.pres{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:12px}
+.prescard{border:5px solid var(--tinta);border-radius:22px;padding:10px;font-family:'Baloo 2';font-size:1.35rem;box-shadow:0 5px 0 var(--tinta);background:#fff}
+.prescard.ok{opacity:.5}
+.prescard.ahora{outline:6px solid #2F7BFF;outline-offset:3px;animation:bota 1.2s infinite}
+
+/* efectos */
+.confeti{position:fixed;z-index:90;font-size:32px;pointer-events:none}
+.elogio{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:95;font-family:'Baloo 2';font-size:clamp(56px,12vw,120px);pointer-events:none;-webkit-text-stroke:4px var(--tinta);paint-order:stroke fill;animation:elogio 1.4s forwards;white-space:nowrap}
+@keyframes elogio{0%{transform:translate(-50%,-50%) scale(.3) rotate(-10deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15) rotate(3deg);opacity:1}75%{opacity:1}100%{transform:translate(-50%,-80%);opacity:0}}
+
+/* Modo profe */
+.profe{display:none;border:4px dashed #C49A00;background:#FFF6C9;border-radius:20px;padding:12px 16px;margin:18px 0 6px;font-family:'Nunito';font-weight:700;font-size:1rem;line-height:1.55}
+body.profe-on .profe{display:block}
+.profe .guion{display:block;background:#fff;border-radius:12px;padding:8px 12px;margin:6px 0;font-style:italic;border:2px solid #E7D27A}
+
+/* certificado y plan */
+.cert{background:#fff;border:12px double #FF5A5F;outline:6px solid #FFD60A;outline-offset:6px;border-radius:16px;padding:clamp(18px,4vw,38px);max-width:900px;margin:18px auto;text-align:center}
+.cert .t{font-size:.85rem;letter-spacing:.2em;color:#7A7193;text-transform:uppercase}
+.cert h2{font-size:clamp(34px,5.4vw,54px);color:#9B5DE5;margin:4px 0}
+.cert .nom{font-family:'Baloo 2';font-size:clamp(46px,8vw,76px);color:#FF5A5F;border-bottom:5px dotted #FFC300;display:inline-block;padding:0 22px;margin:4px 0 8px}
+.cert .lista{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.cert .lista span{font-family:'Baloo 2';font-size:1.3rem;padding:2px 14px;border-radius:14px;border:4px solid var(--tinta)}
+.cert .obra{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:center;text-align:left;background:#FAF7FF;border-radius:20px;padding:10px 16px;margin:12px 0}
+@media (max-width:600px){.cert .obra{grid-template-columns:1fr;text-align:center}}
+.cert .obra svg{width:100%;max-width:220px;height:auto}
+.cert .deber{background:#FFF6C9;border-radius:16px;padding:12px 16px;text-align:left;font-size:1.05rem}
+.plan{background:#fff;border:5px solid var(--tinta);border-radius:26px;padding:clamp(16px,3vw,28px);font-family:'Nunito';font-weight:700;line-height:1.55}
+.plan h3{color:#9B5DE5;margin:16px 0 6px;font-size:1.6rem}
+.plan table{width:100%;border-collapse:collapse}
+.plan td,.plan th{padding:8px;border-bottom:2px solid #EFE9FA;text-align:left;vertical-align:top}
+.plan th{font-size:.75rem;text-transform:uppercase;color:#7A7193}
+@media print{
+  body{background:#fff}
+  .mancha,header.top,.actbar,.profe,.noimp{display:none!important}
+  .pant{display:none!important}
+  #p-cert{display:block!important}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* ═══ esta clase ═══ */
+.nino{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;overflow:visible}
+.nino .bp{cursor:pointer;transform-box:fill-box}
+.nino .cabeza{transform-origin:50% 100%}
+.nino .brazo{transform-origin:50% 4%}
+.nino .mano{transform-origin:50% 30%}
+.nino .barriga{transform-origin:50% 60%}
+.nino .pierna{transform-origin:50% 0%}
+.nino .pie{transform-origin:30% 50%}
+.nino .todo{transform-box:fill-box;transform-origin:50% 100%;animation:respiraN 3s ease-in-out infinite}
+@keyframes respiraN{50%{transform:scaleY(1.015) translateY(-2px)}}
+.nino .blink{transform-box:fill-box;transform-origin:50% 50%;animation:parpadea 4.2s infinite}
+.nino.m-cabeza .cabeza{animation:cabeceo .5s ease-in-out 3}
+@keyframes cabeceo{25%{transform:rotate(-16deg)}75%{transform:rotate(16deg)}}
+.nino.m-brazos .brazo.izq{animation:brazoI .5s ease-in-out 4 alternate}
+.nino.m-brazos .brazo.der{animation:brazoD .5s ease-in-out 4 alternate}
+@keyframes brazoI{to{transform:rotate(130deg)}}
+@keyframes brazoD{to{transform:rotate(-130deg)}}
+.nino.m-manos .mano{animation:manoT .16s linear 9}
+@keyframes manoT{25%{transform:rotate(-28deg)}75%{transform:rotate(28deg)}}
+.nino.m-barriga .barriga{animation:panza .32s ease-in-out 5}
+@keyframes panza{50%{transform:scale(1.13,1.04)}}
+.nino.m-piernas .pierna.izq{animation:patadaI .5s ease-in-out 2}
+.nino.m-piernas .pierna.der{animation:patadaD .5s ease-in-out .5s 2}
+@keyframes patadaI{50%{transform:rotate(34deg)}}
+@keyframes patadaD{50%{transform:rotate(-34deg)}}
+.nino.m-pies .pie{animation:pieT .2s ease-in-out 8}
+@keyframes pieT{50%{transform:rotate(-22deg)}}
+.nino .bp.marca>*:not(g){filter:drop-shadow(0 0 0 transparent)}
+.nino .bp.marca{filter:drop-shadow(0 0 8px var(--h,#FFD60A)) drop-shadow(0 0 3px var(--h,#FFD60A))}
+.nino .bp.oculta{opacity:0;transform:scale(.3)}
+.nino .bp.aparece{animation:apareceP .55s cubic-bezier(.34,1.7,.5,1)}
+@keyframes apareceP{from{opacity:0;transform:scale(.3)}}
+.etq-grande{font-family:'Baloo 2';font-size:clamp(36px,7vw,62px);line-height:1.05;text-align:center;min-height:1.1em}
+.bparte{font-family:'Baloo 2';font-size:clamp(20px,2.8vw,27px);padding:8px 16px;border-radius:20px;border:5px solid var(--tinta);box-shadow:0 5px 0 var(--tinta);color:var(--tinta)}
+.bparte .e{display:block;font-size:clamp(34px,5vw,48px);line-height:1.1}
+.bpartes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.bparte.malo{animation:temblor .4s}.bparte.bien{outline:6px solid var(--ok);outline-offset:2px}
+/* carrera */
+.pista-c{position:relative;height:240px;border:6px solid var(--tinta);border-radius:30px;overflow:hidden;box-shadow:var(--sombra);background:linear-gradient(#BDEBFF 0 62%,#7ED957 62% 100%)}
+.pista-c .suelo{position:absolute;left:0;right:0;bottom:0;height:38%;background:repeating-linear-gradient(90deg,#6CC94A 0 40px,#5DB83E 40px 80px);animation:corre 1.2s linear infinite}
+.pista-c.parada .suelo{animation-play-state:paused}
+@keyframes corre{to{background-position:-80px 0}}
+.pista-c .nube{position:absolute;top:18px;font-size:46px;animation:nubeC 9s linear infinite}
+@keyframes nubeC{from{transform:translateX(110vw)}to{transform:translateX(-120px)}}
+.pista-c .corredor{position:absolute;left:6%;bottom:12px;width:110px}
+.pista-c .obst{position:absolute;bottom:40px;right:8%;font-size:clamp(56px,9vw,84px);transition:transform .9s ease-in,opacity .9s}
+.pista-c .obst.llega{animation:llegaO .9s cubic-bezier(.3,1.3,.5,1)}
+@keyframes llegaO{from{transform:translateX(70vw)}}
+.pista-c .obst.pasa{transform:translateX(-80vw) rotate(-30deg);opacity:0}
+/* globos */
+.cielo-g{position:relative;height:clamp(380px,55vh,500px);border:6px solid var(--tinta);border-radius:34px;overflow:hidden;box-shadow:var(--sombra);background:linear-gradient(#9EE4FF,#E4F9FF)}
+.globo-b{position:absolute;bottom:-160px;width:120px;text-align:center;font-family:'Baloo 2';font-size:1.25rem;color:var(--tinta)}
+.globo-b .bola{display:grid;place-items:center;width:110px;height:130px;margin:0 auto;border-radius:50% 50% 46% 46%;border:5px solid var(--tinta);font-size:48px;box-shadow:inset -12px -12px 0 rgba(0,0,0,.08)}
+.globo-b .hilo{display:block;width:3px;height:40px;margin:0 auto;background:var(--tinta)}
+.globo-b.pum .bola{animation:pum .3s forwards}
+@keyframes pum{to{transform:scale(1.6);opacity:0}}
+/* memoria */
+.memo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:600px){.memo{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.carta-m{aspect-ratio:1;perspective:600px;border:none;background:none;padding:0}
+.carta-m .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.carta-m.vuelta .in,.carta-m.hecha .in{transform:rotateY(180deg)}
+.carta-m .fr,.carta-m .dt{position:absolute;inset:0;border:5px solid var(--tinta);border-radius:22px;display:grid;place-items:center;backface-visibility:hidden;box-shadow:0 5px 0 var(--tinta)}
+.carta-m .fr{background:repeating-linear-gradient(45deg,#22C55E 0 14px,#2BD46A 14px 28px);font-size:44px}
+.carta-m .dt{background:#fff;transform:rotateY(180deg);font-family:'Baloo 2';font-size:clamp(17px,2.6vw,24px);padding:4px;text-align:center;line-height:1.05}
+.carta-m .dt .e{font-size:clamp(40px,7vw,64px)}
+.carta-m.hecha .dt{background:#C9F7D8}
+/* tarjetas de órdenes */
+.ordenes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.ordenes span{font-family:'Baloo 2';font-size:1.2rem;border:4px solid var(--tinta);border-radius:14px;padding:2px 10px;animation:pop .3s;background:#fff}
+.paso{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+@media (max-width:600px){.paso{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.paso div{min-height:110px;border:5px dashed #CFC6E6;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Baloo 2';font-size:1.15rem;background:#fff;text-align:center}
+.paso div.lleno{border-style:solid;border-color:var(--tinta);animation:pop .3s}
+.paso div.ahora{outline:5px solid var(--sol);outline-offset:2px}
+.paso div .e{font-size:44px;line-height:1.1}
+.congela{font-family:'Baloo 2';font-size:clamp(50px,11vw,96px);text-align:center;line-height:1;min-height:1.1em}
+.congela.quieto{color:#2F7BFF;animation:temblor .3s 2}
+.notas-m{font-size:40px;text-align:center;min-height:1.2em}
+.notas-m span{display:inline-block;animation:bota 0.6s infinite}
+@media (max-width:820px){.nino{max-width:190px}.stage .nino{max-width:190px}}
+</style>
+</head>
+<body>
+<div class="mancha" style="width:180px;height:150px;background:#FF3B3B;top:12%;left:-40px"></div>
+<div class="mancha" style="width:220px;height:180px;background:#2F7BFF;top:55%;right:-60px;animation-delay:-4s"></div>
+<div class="mancha" style="width:160px;height:140px;background:#FFD60A;bottom:4%;left:8%;animation-delay:-8s"></div>
+<div class="mancha" style="width:140px;height:120px;background:#22C55E;top:6%;right:18%;animation-delay:-2s"></div>
+<div class="wrap">
+<header class="top">
+  <div class="marca"><span class="mini" id="lalo-mini"></span> El gimnasio de Lalo</div>
+  <div class="chip" id="chip">⭐ <span id="est">0</span> / <span id="est-tot">9</span></div>
+  <button class="hbtn" id="b-son" aria-pressed="true" title="Sonido">🔊</button>
+  <button class="hbtn" id="b-en" aria-pressed="false">English</button>
+  <button class="hbtn" id="b-profe" aria-pressed="false">Modo profe</button>
+</header>
+<section class="pant on" id="p-inicio">
+  <div class="inicio">
+    <div class="stage" style="background:linear-gradient(180deg,#E4F9FF,#FFF8EC)"><div id="inicio-escena" style="max-width:460px;margin:0 auto"></div></div>
+    <div>
+      <h1 class="titulo" id="titulo">El gimnasio de Lalo</h1>
+      <div class="subt">¡Mueve los brazos! 💪</div>
+      <div class="bocadillo pop">¡Hola! Soy Lalo. ¡Hoy soy entrenador! ¿Estás listo para moverte?<span class="en">Hi! I'm Lalo. Today I'm a coach! Ready to move?</span></div>
+      <p style="font-family:'Baloo 2';font-size:1.5rem;margin:18px 0 6px">¿Cómo te llamas?</p>
+      <input class="nombre-in" id="nombre" placeholder="Tu nombre" aria-label="Nombre del alumno">
+      <div class="fila"><button class="big" id="b-vamos">¡Vamos! 💪</button><button class="big blanco" id="b-probar">🔊 Probar</button></div>
+    </div>
+  </div>
+  <div class="profe"><b>Inicio (2 min): el deber de la clase 1.</b> Si trae la cara que pintó su familia, que la enseñe y diga dos órdenes: <q>Pinta el pelo de azul.</q><span class="guion">"¡Qué cara tan loca! Hoy no pintamos caras… ¡hoy nos movemos! Lalo es entrenador."</span>Prueba el sonido con 🔊 Probar. Hay música en las actividades 8 y 9: en Preply, comparte la pestaña <b>con audio</b>.</div>
+</section>
+<section class="pant" id="p-menu">
+  <div class="charla"><div class="cara-lalo" id="lalo-menu"></div><div class="bocadillo" id="bm"></div></div>
+  <div class="menu" id="menu"></div>
+  <div class="profe"><b>Cómo va la clase:</b> 9 juegos cortos, cada uno se cierra solo y da una estrella. La frase de hoy es una sola: <b>«Mueve + los brazos»</b>, la misma forma que «Pinta…» de la clase 1.<span class="guion">"Nueve juegos, nueve estrellas… ¡y certificado de entrenador!"</span><b>Criterio general:</b> a los 7 años la atención dura unos 5 minutos: no alargues ningún juego. Si se cansa, ve al 8 (baile, de pie). Se pueden saltar el 3 y el 5.</div>
+</section>
+<section class="pant" id="p-act"></section>
+<section class="pant" id="p-cert">
+  <div class="actbar noimp"><button class="volver" onclick="ir('menu')">← Menú</button><h2>Certificado</h2></div>
+  <div class="cert" id="cert-caja"></div>
+  <div class="profe"><b>Cierre:</b> haced juntos su baile una vez más, de pie, diciendo las órdenes.<span class="guion">"¡Eres un entrenador! En casa, tú mandas: «¡Mueve la cabeza!»."</span><div style="margin-top:8px"><button class="hbtn" id="c-forzar">Abrir el certificado sin todas las ⭐</button></div></div>
+</section>
+<section class="pant" id="p-plan">
+  <div class="actbar"><button class="volver" onclick="ir('menu')">← Menú</button><h2>Plan de clase</h2></div>
+  <div class="plan" id="plan-caja"></div>
+</section>
+</div>
+<script>
+(function(){
+"use strict";
+
+const $ = s => document.querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const azar = a => a[Math.floor(Math.random() * a.length)];
+const baraja = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ════════ LENGUA ════════ */
+const P = {
+  cara:   { t: 'la cara',    e: '🙂', c: '#9B6BFF', n: 's', en: 'face' },
+  pelo:   { t: 'el pelo',    e: '💇', c: '#FFC300', n: 's', en: 'hair' },
+  ojos:   { t: 'los ojos',   e: '👀', c: '#3EA0FF', n: 'p', en: 'eyes' },
+  nariz:  { t: 'la nariz',   e: '👃', c: '#FF9F1C', n: 's', en: 'nose' },
+  boca:   { t: 'la boca',    e: '👄', c: '#FF5A5F', n: 's', en: 'mouth' },
+  orejas: { t: 'las orejas', e: '👂', c: '#FF6FB5', n: 'p', en: 'ears' }
+};
+const ORDEN = Object.keys(P);
+const COL = {
+  rojo:     { h: '#FF3B3B', en: 'red' },    azul:   { h: '#2F7BFF', en: 'blue' },
+  verde:    { h: '#22C55E', en: 'green' },  amarillo: { h: '#FFD60A', en: 'yellow' },
+  rosa:     { h: '#FF7EC4', en: 'pink' },   naranja:  { h: '#FF8A1C', en: 'orange' },
+  morado:   { h: '#9B5DE5', en: 'purple' }, negro:    { h: '#2A2A3E', en: 'black' }
+};
+const COLS = Object.keys(COL);
+const palabra = k => '<span class="w" style="background:' + P[k].c + '">' + P[k].t + '</span>';
+const colw = c => '<span class="col" style="--h:' + COL[c].h + '">' + c + '</span>';
+const orden = (k, c) => '<span class="pinta">Pinta</span> ' + palabra(k) + ' de ' + colw(c);
+const ordenTxt = (k, c) => 'Pinta ' + P[k].t + ' de ' + c;
+const tuParte = k => ({ cara: 'tu cara', pelo: 'tu pelo', ojos: 'tus ojos', nariz: 'tu nariz', boca: 'tu boca', orejas: 'tus orejas' })[k];
+
+/* ════════ ESTADO ════════ */
+const S = { nombre: '', est: 0, hechas: {}, sonido: true, forzado: false, obra: null, obraNombre: '', ordenes: [] };
+
+/* ════════ SONIDO ════════ */
+let AC = null;
+function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (AC.state === 'suspended') AC.resume(); return AC; }
+function tono(f1, f2, dur, tipo, vol, t0) {
+  if (!S.sonido) return; const a = ac(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + (t0 || 0);
+  o.type = tipo || 'sine'; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2 || f1, t + dur);
+  g.gain.setValueAtTime(vol || .18, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + .02);
+}
+const sOk = () => { tono(523, 523, .12, 'triangle', .2); tono(659, 659, .12, 'triangle', .2, .1); tono(784, 1046, .25, 'triangle', .2, .2); };
+const sMal = () => tono(220, 130, .3, 'sawtooth', .09);
+const sPop = () => tono(900, 300, .12, 'square', .09);
+const sPinta = () => { tono(300, 900, .18, 'sine', .18); tono(900, 1300, .1, 'triangle', .1, .12); };
+const sLengua = () => tono(1400, 200, .25, 'sawtooth', .08);
+const sEstrella = () => [523, 659, 784, 1046, 1318].forEach((f, i) => tono(f, f, .18, 'triangle', .18, i * .09));
+let VOZ = null;
+function cargaVoces() { if (!window.speechSynthesis) return; const vs = speechSynthesis.getVoices(); VOZ = vs.find(v => /^es[-_](ES|MX|US)/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null; }
+if (window.speechSynthesis) { cargaVoces(); speechSynthesis.onvoiceschanged = cargaVoces; }
+const limpia = t => String(t).replace(/<[^>]+>/g, ' ').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
+function habla(t) {
+  if (!window.speechSynthesis || !S.sonido) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(limpia(t)); u.lang = VOZ ? VOZ.lang : 'es-ES'; if (VOZ) u.voice = VOZ; u.pitch = 1.3; u.rate = .82; speechSynthesis.speak(u); } catch (e) {}
+}
+
+/* ════════ EFECTOS ════════ */
+const ELOGIOS = ['¡Muy bien!', '¡Bravo!', '¡Genial!', '¡Súper!', '¡Olé!', '¡Eso es!'];
+const ARCO = ['#FF3B3B', '#FF8A1C', '#FFD60A', '#22C55E', '#2F7BFF', '#9B5DE5', '#FF7EC4'];
+function elogio(t) {
+  const d = document.createElement('div'); d.className = 'elogio';
+  d.innerHTML = Array.from(t || azar(ELOGIOS)).map((l, i) => '<span style="color:' + ARCO[i % ARCO.length] + '">' + (l === ' ' ? '&nbsp;' : l) + '</span>').join('');
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1500);
+}
+function confeti(n, em) {
+  if (REDUCE) return;
+  em = em || ['⭐', '🎨', '🖍️', '🦎', '🎉', '💧'];
+  for (let i = 0; i < (n || 18); i++) {
+    const s = document.createElement('span'); s.className = 'confeti'; s.textContent = azar(em);
+    s.style.left = (Math.random() * 100) + 'vw'; s.style.top = '-50px'; document.body.appendChild(s);
+    s.animate([{ transform: 'translateY(0) rotate(0)' }, { transform: 'translateY(' + (innerHeight + 100) + 'px) rotate(' + (Math.random() * 720 - 360) + 'deg)' }],
+      { duration: 1600 + Math.random() * 1300, easing: 'cubic-bezier(.3,.6,.6,1)', delay: Math.random() * 300 }).onfinish = () => s.remove();
+  }
+}
+
+/* ════════ LALO, EL CAMALEÓN ════════ */
+const L = 'stroke="#2B2340" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+function laloSVG(color) {
+  return '<svg class="lalo" viewBox="0 0 280 200" style="--piel:' + (color || '#22C55E') + '" role="img" aria-label="Lalo, el camaleón"><g class="todo">' +
+    '<g class="cola"><path class="piel-s linea" d="M76 116 Q20 124 20 86 Q22 54 52 56 Q76 60 72 84 Q68 102 50 96 Q38 90 46 80" fill="none" stroke-width="22" stroke-linecap="round"/>' +
+      '<path d="M76 116 Q20 124 20 86 Q22 54 52 56 Q76 60 72 84 Q68 102 50 96 Q38 90 46 80" fill="none" stroke="#2B2340" stroke-width="3" stroke-dasharray="2 10" opacity=".35"/></g>' +
+    '<path class="piel linea" d="M96 150 L86 182 L104 182 M168 150 L172 182 L190 182" fill="none" stroke="#2B2340" stroke-width="6"/>' +
+    '<ellipse class="piel linea" cx="132" cy="118" rx="66" ry="42" ' + L + '/>' +
+    '<path d="M86 104 Q132 88 178 104" fill="none" stroke="#fff" stroke-width="6" opacity=".35" stroke-linecap="round"/>' +
+    '<path class="piel linea" d="M84 84 L94 66 L104 80 L114 62 L124 78 L134 60 L144 78 L154 62 L162 82" ' + L + '/>' +
+    '<path class="lengua" d="M222 112 L272 112" stroke="#FF5A8A" stroke-width="9" stroke-linecap="round"/><circle class="lengua" cx="272" cy="112" r="9" fill="#FF5A8A"/>' +
+    '<path class="piel linea" d="M170 90 Q214 70 238 104 Q232 128 196 132 Q172 130 166 112 Z" ' + L + '/>' +
+    '<path d="M206 118 Q222 120 234 112" fill="none" stroke="#2B2340" stroke-width="4" stroke-linecap="round"/>' +
+    '<circle class="piel linea" cx="200" cy="92" r="21" ' + L + '/><circle cx="200" cy="92" r="12" fill="#fff" stroke="#2B2340" stroke-width="4"/>' +
+    '<g class="pupila"><circle cx="203" cy="92" r="6" fill="#2B2340"/><circle cx="205" cy="90" r="2" fill="#fff"/></g>' +
+    '<circle cx="186" cy="118" r="6" fill="#FF8FB1" opacity=".55"/>' +
+  '</g></svg>';
+}
+function lalo(cont, color) {
+  cont.innerHTML = laloSVG(color); const svg = cont.querySelector('svg');
+  return {
+    svg,
+    color(c) { svg.style.setProperty('--piel', c in COL ? COL[c].h : c); },
+    accion(cls, ms) { svg.classList.remove(cls); void svg.getBoundingClientRect(); svg.classList.add(cls); setTimeout(() => svg.classList.remove(cls), ms || 800); }
+  };
+}
+/* caras de Lalo en los bocadillos: cada una con un color distinto */
+$$('.charla .cara-lalo').forEach((c, i) => { c.innerHTML = laloSVG(COL[COLS[i % COLS.length]].h); });
+
+/* ════════ LA CARA PARA COLOREAR ════════ */
+const T = 'stroke="#2B2340" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"';
+function caraSVG() {
+  const B = '#FFFFFF';
+  return '<svg viewBox="0 0 320 340" role="img" aria-label="una cara para colorear" style="overflow:visible">' +
+    '<g class="parte" data-parte="orejas"><ellipse data-f="orejas" cx="40" cy="196" rx="32" ry="42" fill="' + B + '" ' + T + '/><path d="M30 178 Q48 196 30 214" fill="none" stroke="#2B2340" stroke-width="4"/>' +
+      '<ellipse data-f="orejas" cx="280" cy="196" rx="32" ry="42" fill="' + B + '" ' + T + '/><path d="M290 178 Q272 196 290 214" fill="none" stroke="#2B2340" stroke-width="4"/></g>' +
+    '<g class="parte" data-parte="cara"><ellipse data-f="cara" cx="160" cy="196" rx="108" ry="122" fill="' + B + '" ' + T + '/></g>' +
+    '<g class="parte" data-parte="pelo"><path data-f="pelo" d="M50 160 Q36 66 108 54 Q116 14 160 40 Q204 10 214 56 Q288 66 270 160 Q246 104 204 110 Q182 72 160 108 Q134 74 116 110 Q76 100 50 160 Z" fill="' + B + '" ' + T + '/></g>' +
+    '<g class="parte" data-parte="ojos"><g class="blink"><ellipse cx="116" cy="186" rx="26" ry="30" fill="#fff" ' + T + '/><circle data-f="ojos" cx="118" cy="190" r="14" fill="' + B + '" ' + T + '/><circle cx="120" cy="192" r="6" fill="#2B2340"/><circle cx="114" cy="185" r="4" fill="#fff"/></g>' +
+      '<g class="blink"><ellipse cx="204" cy="186" rx="26" ry="30" fill="#fff" ' + T + '/><circle data-f="ojos" cx="202" cy="190" r="14" fill="' + B + '" ' + T + '/><circle cx="204" cy="192" r="6" fill="#2B2340"/><circle cx="198" cy="185" r="4" fill="#fff"/></g></g>' +
+    '<g class="parte" data-parte="nariz"><path data-f="nariz" d="M160 206 Q146 240 150 246 Q160 252 170 246 Q174 240 160 206 Z" fill="' + B + '" ' + T + '/></g>' +
+    '<g class="parte" data-parte="boca"><path data-f="boca" d="M106 266 Q160 326 214 266 Q160 284 106 266 Z" fill="' + B + '" ' + T + '/><path d="M146 292 Q160 304 174 292" fill="none" stroke="#2B2340" stroke-width="4" stroke-linecap="round"/></g>' +
+  '</svg>';
+}
+function crearCara(cont) {
+  cont.innerHTML = caraSVG(); const svg = cont.querySelector('svg'), col = {};
+  return {
+    svg, col,
+    pinta(k, c, mudo) { if (c) col[k] = c; else delete col[k]; $$('[data-f="' + k + '"]', svg).forEach(e => e.setAttribute('fill', c ? COL[c].h : '#FFFFFF')); if (!mudo) { sPinta(); this.efecto(k, 'brilla'); } },
+    borra() { ORDEN.forEach(k => this.pinta(k, null, true)); },
+    colores(o) { this.borra(); Object.keys(o).forEach(k => this.pinta(k, o[k], true)); },
+    efecto(k, cls) { const g = svg.querySelector('[data-parte="' + k + '"]'); if (!g) return; g.classList.remove('menea', 'brilla'); void g.getBoundingClientRect(); g.classList.add(cls); setTimeout(() => g.classList.remove(cls), 1000); },
+    sel(k) { $$('.parte', svg).forEach(g => g.classList.toggle('sel', g.dataset.parte === k)); },
+    onTap(fn) { svg.addEventListener('click', e => { const g = e.target.closest('.parte'); if (g) fn(g.dataset.parte); }); }
+  };
+}
+const igual = (a, b) => { const ks = new Set(Object.keys(a).concat(Object.keys(b))); for (const k of ks) if (a[k] !== b[k]) return false; return true; };
+function gotas(cont, alTocar, cols) {
+  cont.innerHTML = (cols || COLS).map(c => '<button class="gota" data-c="' + c + '" style="--h:' + COL[c].h + '"><i></i><b>' + c + '</b></button>').join('');
+  $$('.gota', cont).forEach(b => b.onclick = () => alTocar(b.dataset.c, b));
+}
+function botonesPartes(cont, alTocar) {
+  cont.innerHTML = ORDEN.map(k => '<button class="pbtn" data-k="' + k + '" style="background:' + P[k].c + '" aria-pressed="false">' + P[k].e + ' ' + P[k].t + '</button>').join('');
+  $$('.pbtn', cont).forEach(b => b.onclick = () => { $$('.pbtn', cont).forEach(x => x.setAttribute('aria-pressed', x === b)); sPop(); alTocar(b.dataset.k); });
+}
+
+
+/* ════════════════════════════════════════════════════════════════
+   EL TALLER DE LALO · 2 · ¡MUEVE LOS BRAZOS!   (el cuerpo + «Mueve…»)
+   ════════════════════════════════════════════════════════════════ */
+const MENU_HOLA = '¡Bienvenido a mi gimnasio! Yo soy el entrenador. ¡Elige un juego! 💪';
+const CONFE = ['⭐', '💪', '🦶', '👐', '🦎', '🎉'];
+const G = {};
+const B = {
+  cabeza:  { t: 'la cabeza',  e: '🙆', c: '#B79BFF', en: 'head' },
+  brazos:  { t: 'los brazos', e: '💪', c: '#2EC4B6', en: 'arms' },
+  manos:   { t: 'las manos',  e: '👐', c: '#7ED957', en: 'hands' },
+  barriga: { t: 'la barriga', e: '🍩', c: '#FF9F1C', en: 'tummy' },
+  piernas: { t: 'las piernas', e: '🦵', c: '#4D7CFE', en: 'legs' },
+  pies:    { t: 'los pies',   e: '🦶', c: '#FF7A45', en: 'feet' }
+};
+const BK = Object.keys(B);
+const wB = k => '<span class="w" style="background:' + B[k].c + '">' + B[k].t + '</span>';
+const mueve = k => '<span class="pinta">Mueve</span> ' + wB(k);
+const mueveTxt = k => 'Mueve ' + B[k].t;
+const tuB = k => ({ cabeza: 'tu cabeza', brazos: 'tus brazos', manos: 'tus manos', barriga: 'tu barriga', piernas: 'tus piernas', pies: 'tus pies' })[k];
+
+/* ── el niño del gimnasio: cada parte se mueve sola ── */
+const K = 'stroke="#2B2340" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+function ninoSVG(o) {
+  o = o || {}; const piel = o.piel || '#F6C9A0', pelo = o.pelo || '#5B3A1E';
+  const pierna = (lado, x) => '<g class="bp pierna ' + lado + '" data-b="piernas" style="--h:' + B.piernas.c + '"><rect x="' + x + '" y="228" width="30" height="96" rx="12" fill="#4D7CFE" ' + K + '/>' +
+    '<g class="bp pie" data-b="pies" style="--h:' + B.pies.c + '"><path d="M' + (x - (lado === 'izq' ? 14 : 2)) + ' 344 Q' + (x - (lado === 'izq' ? 14 : 2)) + ' 320 ' + (x + 15) + ' 320 Q' + (x + 44 - (lado === 'izq' ? 12 : 0)) + ' 322 ' + (x + 44 - (lado === 'izq' ? 12 : 0)) + ' 344 Z" fill="#FF7A45" ' + K + '/></g></g>';
+  const brazo = (lado, x, mx) => '<g class="bp brazo ' + lado + '" data-b="brazos" style="--h:' + B.brazos.c + '"><rect x="' + x + '" y="146" width="24" height="84" rx="12" fill="#2EC4B6" ' + K + '/>' +
+    '<g class="bp mano" data-b="manos" style="--h:' + B.manos.c + '"><circle cx="' + mx + '" cy="236" r="15" fill="' + piel + '" ' + K + '/><path d="M' + (mx - 6) + ' 244 v8 M' + mx + ' 246 v8 M' + (mx + 6) + ' 244 v8" ' + K + '/></g></g>';
+  return '<svg class="nino" viewBox="0 0 240 360" role="img" aria-label="un niño en el gimnasio"><ellipse cx="120" cy="350" rx="80" ry="8" fill="rgba(0,0,0,.12)"/><g class="todo">' +
+    pierna('izq', 88) + pierna('der', 122) +
+    brazo('izq', 52, 64) + brazo('der', 164, 176) +
+    '<g class="bp barriga" data-b="barriga" style="--h:' + B.barriga.c + '"><path d="M74 150 Q120 128 166 150 L162 236 Q120 248 78 236 Z" fill="#FF9F1C" ' + K + '/><circle cx="120" cy="206" r="4" fill="#2B2340"/><path d="M96 170 h48" stroke="#fff" stroke-width="5" opacity=".5" stroke-linecap="round"/></g>' +
+    '<g class="bp cabeza" data-b="cabeza" style="--h:' + B.cabeza.c + '"><rect x="110" y="122" width="20" height="20" fill="' + piel + '" ' + K + '/>' +
+      '<ellipse data-f="orejas" cx="78" cy="88" rx="10" ry="14" fill="' + piel + '" ' + K + '/><ellipse data-f="orejas" cx="162" cy="88" rx="10" ry="14" fill="' + piel + '" ' + K + '/>' +
+      '<circle cx="120" cy="84" r="44" fill="' + piel + '" ' + K + '/>' +
+      '<path data-f="pelo" d="M76 80 Q72 34 120 34 Q170 34 164 80 Q150 58 128 62 Q112 50 98 64 Q86 62 76 80 Z" fill="' + pelo + '" ' + K + '/>' +
+      '<g class="blink"><circle cx="104" cy="86" r="9" fill="#fff" stroke="#2B2340" stroke-width="3"/><circle data-f="ojos" cx="105" cy="87" r="5" fill="#3B2F2F"/><circle cx="136" cy="86" r="9" fill="#fff" stroke="#2B2340" stroke-width="3"/><circle data-f="ojos" cx="137" cy="87" r="5" fill="#3B2F2F"/></g>' +
+      '<path data-f="nariz" d="M120 92 Q114 104 120 106 Q126 104 120 92 Z" fill="#E9A57E" stroke="#2B2340" stroke-width="3"/>' +
+      '<path data-f="boca" d="M104 112 Q120 126 136 112 Q120 118 104 112 Z" fill="#FF5A5F" stroke="#2B2340" stroke-width="3.5" stroke-linejoin="round"/>' +
+      '<circle cx="94" cy="104" r="6" fill="#FF8FB1" opacity=".5"/><circle cx="146" cy="104" r="6" fill="#FF8FB1" opacity=".5"/></g>' +
+    '</g></svg>';
+}
+function nino(cont, o) {
+  cont.innerHTML = ninoSVG(o); const svg = cont.querySelector('svg');
+  const api = {
+    svg,
+    mueve(k, mudo) { svg.classList.remove('m-' + k); void svg.getBoundingClientRect(); svg.classList.add('m-' + k); if (!mudo) sMueve(k); clearTimeout(api['t' + k]); api['t' + k] = setTimeout(() => svg.classList.remove('m-' + k), 1700); },
+    marca(k) { $$('.bp', svg).forEach(g => g.classList.toggle('marca', g.dataset.b === k)); },
+    pinta(f, c) { $$('[data-f="' + f + '"]', svg).forEach(e => e.setAttribute('fill', COL[c].h)); sPinta(); },
+    oculta(k, si) { $$('.bp[data-b="' + k + '"]', svg).forEach(g => { g.classList.toggle('oculta', si); if (!si) { g.classList.remove('aparece'); void g.getBoundingClientRect(); g.classList.add('aparece'); } }); },
+    onTap(fn) { svg.addEventListener('click', e => { const g = e.target.closest('.bp'); if (g) { e.stopPropagation(); fn(g.dataset.b); } }); }
+  };
+  return api;
+}
+const sMueve = k => ({ cabeza: () => tono(500, 700, .2, 'sine', .15), brazos: () => { tono(300, 900, .25, 'triangle', .14); tono(900, 300, .25, 'triangle', .14, .25); }, manos: () => { for (let i = 0; i < 5; i++) tono(1200, 1500, .05, 'square', .05, i * .08); },
+  barriga: () => { tono(160, 120, .2, 'sine', .25); tono(160, 120, .2, 'sine', .25, .3); }, piernas: () => tono(200, 600, .3, 'sawtooth', .08), pies: () => { for (let i = 0; i < 4; i++) tono(180, 90, .07, 'square', .1, i * .2); } })[k]();
+function botonesB(cont, alTocar, lista) {
+  cont.innerHTML = (lista || BK).map(k => '<button class="bparte" data-k="' + k + '" style="background:' + B[k].c + '"><span class="e">' + B[k].e + '</span>' + B[k].t + '</button>').join('');
+  $$('.bparte', cont).forEach(b => b.onclick = () => alTocar(b.dataset.k, b));
+}
+
+/* la música del gimnasio (para el baile congelado y mi baile) */
+let MUSICA = null;
+function musica(on) {
+  if (MUSICA) { clearInterval(MUSICA); MUSICA = null; } if (!on) return;
+  const N = [523, 659, 784, 659, 587, 698, 880, 698]; let i = 0;
+  MUSICA = setInterval(() => { tono(N[i % 8], N[i % 8], .18, 'triangle', .1); if (i % 2 === 0) tono(131, 131, .12, 'square', .06); i++; }, 230);
+}
+
+const ACTS = [
+/* ─── 1 · ¡HOLA, CUERPO! ─── */
+{ id: 'hola', e: '🙆', t: '¡Hola, cuerpo!', d: 'Toca y repite', min: 5, c: '#D9C8FF', n: 6,
+  bo: '¡Toca al niño! ¡Se mueve!', boEn: 'Tap the boy! He moves!', orden: 'Toca y repite',
+  nota: '<b>Objetivo:</b> las seis palabras nuevas con su referente: <b>la cabeza, los brazos, las manos, la barriga, las piernas, los pies</b>. Es lo único nuevo de la clase.<span class="guion">"Toca… ¡los brazos! ¡Mueve tus brazos! Repite: los brazos."</span>Cada vez que toque una parte, sale «¡Mueve tus…!»: <b>que la mueva de verdad</b> delante de la cámara (y tú también). Así el cuerpo aprende la palabra.<b>Criterio:</b> que repita cada palabra con su <i>el / la / los / las</i> pegado (no lo expliques). Si dice solo «brazos», vale.',
+  init(z) {
+    const vistos = new Set();
+    z.innerHTML = '<div class="lab"><div class="stage" id="hn"></div><div class="panel"><div class="etq-grande" id="he">👆</div><div class="msg" id="ht"></div><div class="palabras" id="hp">' + BK.map(k => '<span class="pal" data-k="' + k + '">' + B[k].t + '</span>').join('') + '</div></div></div>';
+    const ni = nino($('#hn'));
+    const toca = k => { ni.mueve(k); ni.marca(k); $('#he').innerHTML = B[k].e + ' ' + wB(k); $('#ht').innerHTML = '¡' + mueve(k).replace('</span> ', '</span> ') + '!'; $('#ht').innerHTML = '🙋 ¡Mueve ' + tuB(k) + '!';
+      habla(B[k].t + '. ¡Mueve ' + tuB(k) + '!'); const p = $('#hp .pal[data-k="' + k + '"]'); p.classList.add('si'); p.style.background = B[k].c; p.style.color = 'var(--tinta)'; p.style.borderStyle = 'solid'; p.style.borderColor = 'var(--tinta)';
+      vistos.add(k); prog(vistos.size); if (vistos.size === 6 && !z.dataset.fin) { z.dataset.fin = 1; TIMERS.push(setTimeout(() => cerrar('¡Seis partes!'), 3000)); } };
+    ni.onTap(toca); window._hola = toca;
+  } },
+
+/* ─── 2 · LA CARRERA ─── */
+{ id: 'carrera', e: '🏃', t: 'La carrera', d: 'Escucha y mueve', min: 6, c: '#BFE6FF', n: 8,
+  bo: '¡A correr! Escucha lo que digo y toca la parte.', boEn: 'Let\'s run! Listen and tap the body part.', orden: 'Escucha y toca',
+  nota: '<b>Objetivo:</b> entender la orden de hoy de oído: <b>«¡Mueve las piernas!»</b>. El niño corre y en cada obstáculo Lalo grita una orden; si toca bien, salta el obstáculo.<span class="guion">"¡Un río! Lalo dice: ¡mueve las piernas! ¿Dónde están las piernas?"</span>Las palabras de los botones también se leen, pero lo que cuenta es el oído: pulsa 🔊 las veces que haga falta.<b>Criterio:</b> si toca bien a la primera 6 de 8, sigue. Si no, repite la actividad 1.',
+  init(z) {
+    const OB = { piernas: ['🌊', '¡Un río!'], pies: ['⚽', '¡Una pelota!'], brazos: ['🍎', '¡Una manzana arriba!'], manos: ['🥁', '¡Un tambor!'], barriga: ['🎵', '¡Música!'], cabeza: ['🌿', '¡Una rama!'] };
+    const R = baraja(BK).concat(baraja(BK).slice(0, 2)); let i = 0, bloq;
+    z.innerHTML = '<div class="pista-c parada" id="cp"><div class="suelo"></div><span class="nube">☁️</span><div class="corredor" id="cn"></div><div class="obst" id="co"></div></div>' +
+      '<div class="ops"><button class="op" id="cr">🔊</button></div><div class="bpartes" id="cb"></div><div class="msg" id="cm"></div>';
+    const ni = nino($('#cn'));
+    const ronda = () => { bloq = false; const k = R[i]; $('#cp').classList.remove('parada'); const o = $('#co'); o.className = 'obst'; o.textContent = OB[k][0]; void o.offsetWidth; o.classList.add('llega'); $('#cm').textContent = '';
+      TIMERS.push(setTimeout(() => { $('#cp').classList.add('parada'); habla(OB[k][1] + ' ¡Mueve ' + B[k].t + '!'); $('#cm').innerHTML = OB[k][1]; }, 950)); };
+    botonesB($('#cb'), (k, b) => {
+      if (bloq || $('#cp').classList.contains('parada') === false) return; const ok = R[i];
+      if (k !== ok) { sMal(); b.classList.add('malo'); setTimeout(() => b.classList.remove('malo'), 450); habla('¡Mueve ' + B[ok].t + '!'); return; }
+      bloq = true; sOk(); ni.mueve(k); $('#cm').innerHTML = '¡' + mueve(k) + '!'; TIMERS.push(setTimeout(() => $('#co').classList.add('pasa'), 600));
+      i++; prog(i); if (i < R.length) TIMERS.push(setTimeout(ronda, 1900)); else TIMERS.push(setTimeout(() => cerrar('¡Carrera terminada!'), 1700));
+    });
+    $('#cr').onclick = () => { if (R[i]) habla('¡Mueve ' + B[R[i]].t + '!'); };
+    window._carrera = () => R[i];
+    ronda();
+  } },
+
+/* ─── 3 · EL MUÑECO DESMONTADO ─── */
+{ id: 'puzle', e: '🧩', t: 'El muñeco desmontado', d: '¡Ponle las piezas!', min: 5, c: '#FFE7A3', n: 6,
+  bo: '¡Oh, no! Al muñeco le faltan piezas. ¡Ayúdame!', boEn: 'Oh no! The doll is missing pieces. Help me!', orden: '¿Dónde está…?',
+  nota: '<b>Objetivo:</b> reconocer las palabras de oído y verlas en su sitio del cuerpo.<span class="guion">"¡La barriga! ¿Dónde está la barriga? ¡Tócala!"</span>Al poner la pieza, que diga <q>¡Aquí! La barriga.</q> y se toque la suya.<b>Criterio:</b> si duda, pulsa 🔊 otra vez. No es una actividad de lectura: puedes tapar las palabras con la mano.',
+  init(z) {
+    const R = baraja(['cabeza', 'barriga', 'brazos', 'piernas']);   /* las manos van después de los brazos y los pies después de las piernas */
+    R.splice(R.indexOf('brazos') + 1 + Math.floor(Math.random() * (R.length - R.indexOf('brazos'))), 0, 'manos');
+    R.splice(R.indexOf('piernas') + 1 + Math.floor(Math.random() * (R.length - R.indexOf('piernas'))), 0, 'pies');
+    let i = 0, bloq;
+    z.innerHTML = '<div class="lab"><div class="stage" id="pn"></div><div class="panel"><div class="ops"><button class="op" id="po">🔊</button></div><div class="bpartes" id="pb"></div><div class="msg" id="pm"></div></div></div>';
+    const ni = nino($('#pn')); BK.forEach(k => ni.oculta(k, true)); $$('.bp', ni.svg).forEach(g => g.classList.remove('aparece'));
+    const pide = () => { bloq = false; habla('¿Dónde está ' + B[R[i]].t + '?'); $('#pm').textContent = '🔊 ¿…?'; };
+    botonesB($('#pb'), (k, b) => {
+      if (bloq || b.disabled) return; if (k !== R[i]) { sMal(); b.classList.add('malo'); setTimeout(() => b.classList.remove('malo'), 450); return; }
+      bloq = true; b.disabled = true; b.style.opacity = .35; sPinta(); ni.oculta(k, false); if (k === 'brazos') ni.oculta('manos', $$('#pb .bparte[data-k="manos"]')[0].disabled === false); if (k === 'piernas') ni.oculta('pies', $$('#pb .bparte[data-k="pies"]')[0].disabled === false);
+      $('#pm').innerHTML = '✅ ' + wB(k); habla('¡Aquí! ' + B[k].t); i++; prog(i);
+      if (i < 6) TIMERS.push(setTimeout(pide, 1600)); else TIMERS.push(setTimeout(() => { ni.mueve('brazos'); ni.mueve('piernas', true); cerrar('¡Muñeco completo!'); }, 1300));
+    });
+    $('#po').onclick = () => { if (R[i]) habla('¿Dónde está ' + B[R[i]].t + '?'); };
+    window._puzle = () => R[i];
+    TIMERS.push(setTimeout(pide, 700));
+  } },
+
+/* ─── 4 · LOS GLOBOS ─── */
+{ id: 'globos', e: '🎈', t: 'Los globos', d: '¡Pincha el globo!', min: 4, c: '#FFD3E8', n: 8,
+  bo: '¡Globos! Pincha el globo que digo. ¡Rápido, que se van!', boEn: 'Balloons! Pop the one I say. Quick, before they fly away!', orden: '¡Pincha el globo!',
+  nota: '<b>Objetivo:</b> reconocer la palabra deprisa, con movimiento. Los globos suben y se escapan: <b>la dificultad está en la velocidad</b>, no en la palabra.<span class="guion">"¡Las manos! ¡Rápido, pínchalo!"</span><b>Criterio:</b> al pinchar, que diga la palabra en voz alta. Si se le escapan muchos, pulsa 🐢 abajo.<div style="margin-top:6px"><button class="mini-b hbtn" onclick="window.GLOBO_LENTO=true">🐢 Lento</button> <button class="mini-b hbtn" onclick="window.GLOBO_LENTO=false">🎈 Normal</button></div>',
+  init(z) {
+    let n = 0, meta = null, anims = [], gen = null;
+    z.innerHTML = '<div class="cielo-g" id="gc"></div><div class="ops"><button class="op" id="go">🔊</button></div><div class="msg" id="gm"></div>';
+    const nuevaMeta = () => { meta = azar(BK); habla('¡' + B[meta].t + '!'); };
+    const suelta = (forzar) => {
+      const W = $('#gc').clientWidth, k = forzar || azar(BK), g = document.createElement('button');
+      g.className = 'globo-b'; g.style.left = Math.max(0, Math.random() * (W - 120)) + 'px'; g.dataset.k = k;
+      g.innerHTML = '<span class="bola" style="background:' + B[k].c + '">' + B[k].e + '</span><span class="hilo"></span>' + B[k].t; $('#gc').appendChild(g);
+      if (REDUCE) { g.style.bottom = (40 + Math.random() * 200) + 'px'; return; }
+      const H = $('#gc').clientHeight + 220, a = g.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-' + H + 'px)' }], { duration: window.GLOBO_LENTO ? 9500 : 6500, easing: 'linear' });
+      anims.push(a); a.onfinish = () => g.remove();
+      g.onclick = () => {
+        if (g.classList.contains('pum')) return;
+        if (k !== meta) { sMal(); g.style.filter = 'grayscale(1)'; setTimeout(() => g.style.filter = '', 400); return; }
+        a.pause(); g.classList.add('pum'); sPop(); tono(1200, 300, .2, 'square', .1); $('#gm').innerHTML = '💥 ' + wB(k); setTimeout(() => g.remove(), 320); n++; prog(n);
+        if (n >= 8) { clearInterval(gen); TIMERS.push(setTimeout(() => cerrar('¡Ocho globos!'), 900)); } else TIMERS.push(setTimeout(() => { nuevaMeta(); suelta(meta); }, 700));
+      };
+    };
+    $('#go').onclick = () => { if (meta) habla('¡' + B[meta].t + '!'); };
+    gen = setInterval(() => suelta(Math.random() < .35 ? meta : null), 1100); TIMERS.push(gen);
+    SALIR = () => { anims.forEach(a => { try { a.cancel(); } catch (e) {} }); };
+    nuevaMeta(); suelta(meta);
+    window._globo = () => { const g = $$('#gc .globo-b').find(x => x.dataset.k === meta && !x.classList.contains('pum')); if (g) g.click(); else { suelta(meta); $$('#gc .globo-b').filter(x => x.dataset.k === meta).pop().click(); } };
+  } },
+
+/* ─── 5 · MEMORIA ─── */
+{ id: 'memoria', e: '🃏', t: 'Memoria del cuerpo', d: 'Encuentra las parejas', min: 5, c: '#C8F7E6', n: 6,
+  bo: '¡Encuentra las parejas! El dibujo y su palabra.', boEn: 'Find the pairs! The picture and its word.', orden: 'Encuentra las parejas',
+  nota: '<b>Objetivo:</b> leer las seis palabras (dibujo ↔ palabra).<span class="guion">"Levanta una… ¿qué es? ¡Los pies! ¿Dónde está la otra?"</span>Al levantar cada carta, <b>que diga la palabra en voz alta</b> antes de levantar la segunda. Puedes jugar contra él: un turno cada uno (tú tocas en su pantalla cuando te toque).<b>Criterio:</b> no hay fallo posible; si se atasca, dale una pista señalando tu propio cuerpo.',
+  init(z) {
+    const cartas = baraja(BK.flatMap(k => [{ k, t: 'e' }, { k, t: 'w' }])); let abiertas = [], hechas = 0, bloq = false;
+    z.innerHTML = '<div class="memo" id="mm">' + cartas.map((c, i) => '<button class="carta-m" data-i="' + i + '"><div class="in"><div class="fr">🦎</div><div class="dt">' + (c.t === 'e' ? '<span class="e">' + B[c.k].e + '</span>' : '<span style="background:' + B[c.k].c + ';border-radius:10px;padding:2px 6px;border:3px solid #2B2340">' + B[c.k].t + '</span>') + '</div></div></button>').join('') + '</div><div class="msg" id="mg"></div>';
+    $$('#mm .carta-m').forEach(b => b.onclick = () => {
+      const c = cartas[+b.dataset.i]; if (bloq || b.classList.contains('vuelta') || b.classList.contains('hecha')) return;
+      b.classList.add('vuelta'); sPop(); habla(B[c.k].t); abiertas.push(b);
+      if (abiertas.length === 2) { bloq = true; const [x, y] = abiertas.map(e => cartas[+e.dataset.i]);
+        if (x.k === y.k) { TIMERS.push(setTimeout(() => { abiertas.forEach(e => { e.classList.remove('vuelta'); e.classList.add('hecha'); }); abiertas = []; bloq = false; sOk(); hechas++; prog(hechas); $('#mg').innerHTML = '✅ ' + wB(x.k);
+            if (hechas === 6) TIMERS.push(setTimeout(() => cerrar('¡Todas las parejas!'), 900)); }, 600)); }
+        else TIMERS.push(setTimeout(() => { abiertas.forEach(e => e.classList.remove('vuelta')); abiertas = []; bloq = false; }, 1100)); }
+    });
+    window._memo = () => BK.forEach(k => { cartas.forEach((c, i) => { if (c.k === k) $('#mm .carta-m[data-i="' + i + '"]').classList.add('hecha'); }); });
+  } },
+
+/* ─── 6 · ¿PINTA O MUEVE? (repaso de la clase 1) ─── */
+{ id: 'pintamueve', e: '🎨', t: '¿Pinta o mueve?', d: 'La cara de la clase 1 + el cuerpo', min: 5, c: '#FFC9B8', n: 8,
+  bo: '¡Mira qué pasa! ¿Qué orden di yo?', boEn: 'Look what happens! Which order did I give?', orden: '¿Qué dijo Lalo?',
+  nota: '<b>Objetivo:</b> <b>reaparición forzada de la clase 1</b>: unas veces el niño <i>se pinta</i> la cara (Pinta la nariz de verde) y otras <i>se mueve</i> (Mueve los pies). Mira lo que pasa y elige la orden.<span class="guion">"¿Qué ha pasado? ¡La nariz es verde! Entonces… Pinta la nariz de verde."</span><b>Criterio:</b> que diga la orden en voz alta antes de tocar. Si se lía con «pinta / mueve», haz tú el gesto de pintar o de moverte.',
+  init(z) {
+    let i = 0, bloq, ni;
+    z.innerHTML = '<div class="lab"><div class="stage" id="xn"></div><div class="panel"><div class="ops"><button class="op" id="xv">👀 Otra vez</button></div><div class="ops" id="xo" style="flex-direction:column"></div><div class="msg" id="xm"></div></div></div>';
+    const CARA = ['pelo', 'ojos', 'nariz', 'boca', 'orejas'];
+    let actual = null;
+    const hace = () => { if (!actual) return; if (actual.tipo === 'm') ni.mueve(actual.k); else ni.pinta(actual.k, actual.c); };
+    const ronda = () => {
+      bloq = false; ni = nino($('#xn')); const tipo = i % 2 ? 'p' : 'm';
+      if (tipo === 'm') { const k = azar(BK); actual = { tipo, k, html: mueve(k), txt: mueveTxt(k) }; const otros = baraja(BK.filter(x => x !== k)).slice(0, 1).map(x => ({ html: mueve(x) })).concat([{ html: orden(azar(CARA), azar(COLS)) }]); actual.ops = baraja([actual].concat(otros)); }
+      else { const k = azar(CARA), c = azar(COLS.filter(x => x !== 'negro')); actual = { tipo, k, c, html: orden(k, c), txt: ordenTxt(k, c) }; const c2 = azar(COLS.filter(x => x !== c && x !== 'negro')), k2 = azar(CARA.filter(x => x !== k));
+        actual.ops = baraja([actual, { html: orden(k, c2) }, { html: orden(k2, c) }]); }
+      $('#xm').textContent = ''; $('#xo').innerHTML = actual.ops.map((o, j) => '<button class="op" data-j="' + j + '" style="font-size:clamp(18px,2.6vw,26px)">' + o.html + '</button>').join('');
+      $$('#xo .op').forEach(b => b.onclick = () => {
+        if (bloq) return; if (actual.ops[+b.dataset.j] !== actual) { sMal(); b.style.animation = 'temblor .4s'; setTimeout(() => b.style.animation = '', 450); return; }
+        bloq = true; sOk(); b.style.background = '#C9F7D8'; habla(actual.txt); i++; prog(i); if (i < 8) TIMERS.push(setTimeout(ronda, 1700)); else TIMERS.push(setTimeout(() => cerrar('¡Pintor y entrenador!'), 1400));
+      });
+      TIMERS.push(setTimeout(hace, 500));
+    };
+    $('#xv').onclick = () => { if (actual && actual.tipo === 'm') ni.mueve(actual.k); else if (actual) { ni = nino($('#xn')); setTimeout(hace, 200); } };
+    window._pm = () => { const j = actual.ops.indexOf(actual); $('#xo .op[data-j="' + j + '"]').click(); };
+    ronda();
+  } },
+
+/* ─── 7 · EL PROFE ROBOT ─── */
+{ id: 'robot', e: '🤖', t: 'El profe robot', d: '¡Tú mandas!', min: 6, c: '#E6F99B', n: 6,
+  bo: '¡El profe es un robot! Tú das las órdenes. ¡Dilo en voz alta!', boEn: 'Your teacher is a robot! You give the orders. Say them out loud!', orden: '¡Tú mandas!',
+  nota: '<b>Objetivo: ganar hablando.</b> Él da la orden («¡Mueve los brazos!»), tú la haces delante de la cámara como un robot <b>y</b> tocas la parte en el niño de la pantalla. Después pulsas ✓.<span class="guion">"Soy un robot… bip bip… ¿Qué muevo?"</span><b>Haz solo lo que diga.</b> Si dice «brazos» sin «mueve», quédate quieto y espera: <q>¿Qué hago con los brazos?</q><b>Cuenta como ✓:</b> «Mueve + parte». A partir de la tercera, que no mire los botones.',
+  init(z) {
+    let n = 0, k = null;
+    z.innerHTML = '<div class="lab"><div class="stage" id="rn"></div><div class="panel"><div style="font-size:70px">🤖</div><div class="bpartes" id="rb"></div><div class="ordenes" id="ro"></div><div class="ops"><button class="op verde" id="rok">✓ ¡Lo dijo!</button></div><div class="msg" id="rm"></div></div></div>';
+    const ni = nino($('#rn'));
+    const pon = kk => { k = kk; ni.mueve(kk); ni.marca(kk); tono(800, 400, .1, 'square', .06); tono(400, 800, .1, 'square', .06, .12); };
+    botonesB($('#rb'), pon); ni.onTap(pon);
+    $('#rok').onclick = () => { if (n >= 6) return; if (!k) { sMal(); $('#rm').textContent = '👆 Profe: toca la parte que ha dicho.'; return; } $('#ro').insertAdjacentHTML('beforeend', '<span style="background:' + B[k].c + '">Mueve ' + B[k].t + '</span>'); k = null; ni.marca(null); $('#rm').textContent = ''; n++; prog(n); sOk(); if (n >= 6) TIMERS.push(setTimeout(() => cerrar('¡Buen jefe de robots!'), 1200)); };
+  } },
+
+/* ─── 8 · EL BAILE CONGELADO ─── */
+{ id: 'baile', e: '🕺', t: 'El baile congelado', d: '¡De pie! Baila y… ¡quieto!', min: 4, c: '#FFB8D9', n: 6,
+  bo: '¡De pie! Cuando suena la música, mueve lo que digo. Cuando para… ¡QUIETO!', boEn: 'Stand up! When the music plays, move what I say. When it stops… FREEZE!', orden: '¡De pie!',
+  nota: '<b>Objetivo:</b> descanso activo con el cuerpo de verdad. Sale una parte; suena la música y la mueve; cuando para, se queda <b>congelado</b>.<span class="guion">"¡Mueve la barriga! ♪… ¡Quieto!"</span>Baila tú también. Pulsa ✓ si se congeló a tiempo (y si se movió la parte correcta). Al final, que diga él la orden y bailes tú.<b>Criterio:</b> diversión. Si ya lo hace perfecto, pide dos partes a la vez.',
+  init(z) {
+    let n = 0, k, fase = 0;
+    z.innerHTML = '<div class="lab"><div class="stage" id="bn"></div><div class="panel"><div class="notas-m" id="bmu"></div><div class="congela" id="bc">🎵</div><div class="ops"><button class="big" id="bgo">▶ ¡Música!</button></div><div class="ops"><button class="op verde" id="bok">✓ ¡Se congeló!</button></div></div></div>';
+    const ni = nino($('#bn')); let iv = null;
+    $('#bgo').onclick = () => {
+      if (fase === 1 || n >= 6) return; fase = 1; k = azar(BK); $('#bc').className = 'congela'; $('#bc').innerHTML = B[k].e + ' ' + mueve(k); habla('¡Mueve ' + B[k].t + '!'); musica(true); $('#bmu').innerHTML = '<span>🎵</span><span style="animation-delay:.2s">🎶</span><span style="animation-delay:.4s">🎵</span>';
+      iv = setInterval(() => ni.mueve(k, true), 900); TIMERS.push(iv);
+      TIMERS.push(setTimeout(() => { musica(false); clearInterval(iv); fase = 2; $('#bmu').innerHTML = ''; $('#bc').className = 'congela quieto'; $('#bc').textContent = '🧊 ¡QUIETO!'; habla('¡Quieto!'); }, REDUCE ? 1500 : 3500 + Math.random() * 3000));
+    };
+    $('#bok').onclick = () => { if (fase !== 2) return; fase = 0; n++; prog(n); sOk(); elogio(); $('#bc').textContent = '🎵'; if (n >= 6) TIMERS.push(setTimeout(() => cerrar('¡Grandes bailarines!'), 1000)); };
+    SALIR = () => { musica(false); clearInterval(iv); };
+  } },
+
+/* ─── 9 · MI BAILE ─── */
+{ id: 'mibaile', e: '💃', t: 'Mi baile', d: 'Inventa un baile de 4 pasos', min: 6, c: '#B8F2C9', n: 4,
+  bo: '¡Ahora inventas tú un baile! Cuatro pasos. ¡Dímelos!', boEn: 'Now you invent a dance! Four steps. Tell me!', orden: '¡Inventa tu baile!',
+  nota: '<b>Objetivo: la salida de la clase.</b> Inventa un baile de cuatro pasos diciendo cuatro órdenes «¡Mueve + parte!». Tú tocas la parte que dice y pulsas ✓. Al final, ▶ y el niño de la pantalla baila su coreografía (¡y vosotros dos también!).<span class="guion">"Paso uno… ¿qué movemos?"</span><b>Criterio de salida:</b> las dos últimas órdenes, sin mirar los botones. El baile va al certificado.',
+  init(z) {
+    const pasos = []; let sel = null;
+    z.innerHTML = '<div class="lab"><div class="stage" id="mn"></div><div class="panel"><div class="paso" id="mp"></div><div class="bpartes" id="mb"></div><div class="ops"><button class="op verde" id="mok">✓ ¡Lo dijo!</button><button class="big" id="mgo" style="display:none">▶ ¡A bailar!</button></div></div></div>';
+    const ni = nino($('#mn'));
+    const pinta = () => { $('#mp').innerHTML = [0, 1, 2, 3].map(j => pasos[j] ? '<div class="lleno" style="background:' + B[pasos[j]].c + '"><span class="e">' + B[pasos[j]].e + '</span>Mueve ' + B[pasos[j]].t + '</div>' : '<div class="' + (j === pasos.length ? 'ahora' : '') + '">' + (j === pasos.length && sel ? '<span class="e">' + B[sel].e + '</span>' + B[sel].t : 'Paso ' + (j + 1)) + '</div>').join(''); };
+    botonesB($('#mb'), k => { if (pasos.length >= 4) return; sel = k; ni.mueve(k); pinta(); }); ni.onTap(k => { if (pasos.length >= 4) return; sel = k; ni.mueve(k); pinta(); });
+    const baila = () => { musica(true); pasos.forEach((k, j) => TIMERS.push(setTimeout(() => { ni.mueve(k, true); habla('¡' + B[k].t + '!'); }, j * 1700))); TIMERS.push(setTimeout(() => musica(false), pasos.length * 1700 + 400)); };
+    $('#mok').onclick = () => { if (pasos.length >= 4) return; if (!sel) { sMal(); return; } pasos.push(sel); sel = null; sOk(); prog(pasos.length); pinta();
+      if (pasos.length === 4) { G.baile = pasos.slice(); $('#mok').style.display = 'none'; $('#mgo').style.display = ''; baila(); TIMERS.push(setTimeout(() => cerrar('¡Qué baile!'), 7400)); } };
+    $('#mgo').onclick = baila; SALIR = () => musica(false);
+    pinta();
+  } }
+];
+
+function planHTML() { return '<p><b>Ruta:</b> El taller de Lalo · <b>clase 2</b> · A1 · 6-8 años (pensada para un niño de 7) · <b>45 min</b> · personaje: Lalo, el camaleón (ahora entrenador de gimnasio).</p>' +
+  '<p><b>Objetivo (can-do):</b> nombra seis partes del cuerpo y da órdenes para moverlas: «¡Mueve los brazos! ¡Mueve la barriga!».</p>' +
+  '<p><b>Salida:</b> inventa un baile de cuatro pasos con cuatro órdenes «Mueve + parte», las dos últimas sin mirar.</p>' +
+  '<table><tr><th>Min</th><th>Juego</th><th>Para qué</th></tr>' +
+  [['0-2', 'Inicio: el dibujo del deber', 'La cara que pintó su familia (deber de la clase 1)'], ['2-7', '1 · ¡Hola, cuerpo!', 'Lo nuevo: seis partes, moviendo la suya'], ['7-13', '2 · La carrera', 'Entender la orden de oído'],
+   ['13-18', '3 · El muñeco desmontado', 'Reconocer y colocar (se puede saltar)'], ['18-22', '4 · Los globos', 'Juego de movimiento'], ['22-27', '5 · Memoria del cuerpo', 'Leer las palabras (se puede saltar)'],
+   ['27-32', '6 · ¿Pinta o mueve?', 'Repaso de la clase 1 (la cara)'], ['32-37', '7 · El profe robot', 'Ganar hablando: él manda'], ['37-39', '8 · El baile congelado', 'De pie'],
+   ['39-45', '9 · Mi baile + certificado', 'Producción final']].map(r => '<tr><td>' + r.join('</td><td>') + '</td></tr>').join('') + '</table>' +
+  '<h3>Por qué «Mueve…»</h3><p>Es la misma forma que <i>Pinta</i> de la clase 1: una orden al principio y la palabra detrás. El niño no aprende una frase nueva, solo cambia el verbo, y todas las palabras del cuerpo caben en ella sin tocar la concordancia.</p>' +
+  '<h3>Las palabras de hoy</h3><p>' + BK.map(k => B[k].e + ' ' + B[k].t).join(' · ') + ' · mueve. Repaso: la cara (el pelo, los ojos, la nariz, la boca, las orejas), pinta… de… y los colores.</p>' +
+  '<h3>Lo que NO se corrige hoy</h3><p>Los artículos (<i>la pies</i>) ni que diga «muevo» o «mueve» mezclados. Solo que la orden tenga las dos cosas: el verbo y la parte.</p>' +
+  '<h3>Sistemas</h3><p>Estrellas (9) y certificado. Sin sistema extra: el reto está en el movimiento (la carrera, los globos, el baile). Todo sale al azar cada vez.</p>' +
+  '<h3>Deber</h3><p>La tarea en PDF: unir, colorear y dibujar el cuerpo, y el juego de casa: «Lalo entrenador» (él da las órdenes y la familia se mueve).</p>'; }
+function pintaCert() {
+  $('#cert-caja').innerHTML = '<div class="t">El taller de Lalo · clase 2 · A1 · 6-8 años</div><h2>Certificado de entrenador/a</h2><div>Este certificado es para</div><div class="nom">' + esc(S.nombre || '________') + '</div>' +
+    '<div style="font-size:1.15rem;max-width:60ch;margin:0 auto">que ya sabe las partes del cuerpo y da órdenes de entrenador: <i>¡Mueve los brazos!</i></div>' +
+    '<div class="lista">' + BK.map(k => '<span style="background:' + B[k].c + '">' + B[k].e + ' ' + B[k].t + '</span>').join('') + '</div>' +
+    '<div class="lista">' + ORDEN.map(k => '<span style="background:' + P[k].c + '">' + P[k].e + ' ' + P[k].t + '</span>').join('') + '</div>' +
+    (G.baile ? '<div style="font-family:\'Baloo 2\';font-size:1.5rem">💃 Mi baile</div><div class="paso" style="max-width:640px;margin:0 auto">' + G.baile.map((k, j) => '<div class="lleno" style="background:' + B[k].c + '"><span class="e">' + B[k].e + '</span>' + (j + 1) + '. Mueve ' + B[k].t + '</div>').join('') + '</div>' : '') +
+    '<div style="font-family:\'Baloo 2\';font-size:1.5rem">⭐ ' + S.est + ' / ' + N() + ' estrellas</div>' +
+    '<div class="deber"><b>📝 Deber para la próxima clase</b><br>Haz la tarea en PDF. Y juega en casa a <b>«Lalo entrenador»</b>: tú das las órdenes (<i>¡Mueve la cabeza!</i>) y tu familia se mueve. ¡Enseña tu baile a alguien!<br><i>At home: your child gives the orders ("¡Mueve los pies!") and the family moves.</i></div>' +
+    '<div class="noimp" style="margin-top:16px"><button class="big" onclick="window.print()">Imprimir 🖨️</button></div>';
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/* portada: el niño hace gimnasia con Lalo */
+(function () { const c = $('#inicio-escena'); c.innerHTML = '<div style="display:grid;grid-template-columns:1fr 1.2fr;align-items:end;gap:6px"><div id="ini-lalo"></div><div id="ini-nino"></div></div>';
+  $('#ini-lalo').innerHTML = laloSVG('#22C55E'); const ni = nino($('#ini-nino')); let j = 0;
+  const iv = setInterval(() => { if (!$('#p-inicio').classList.contains('on')) { clearInterval(iv); return; } ni.mueve(BK[j++ % 6], true); }, 1800); })();
+
+/* ════════ NAVEGACIÓN COMÚN (serie Lalo) ════════ */
+let SALIR = null, TIMERS = [], ACT = null;
+const N = () => ACTS.length;
+function paraTodo() { TIMERS.forEach(t => { clearTimeout(t); clearInterval(t); }); TIMERS = []; if (SALIR) { try { SALIR(); } catch (e) {} SALIR = null; } }
+function ir(id) {
+  paraTodo(); try { speechSynthesis.cancel(); } catch (e) {}
+  $$('.pant').forEach(s => s.classList.remove('on')); $('#p-' + id).classList.add('on'); scrollTo({ top: 0, behavior: REDUCE ? 'auto' : 'smooth' });
+  if (id === 'menu') pintaMenu(); if (id === 'cert') pintaCert(); if (id === 'plan') $('#plan-caja').innerHTML = planHTML();
+}
+function abrir(id) {
+  const a = ACTS.find(x => x.id === id); if (!a) return; ir('act'); const s = $('#p-act'), i = ACTS.indexOf(a);
+  s.innerHTML = '<div class="actbar"><button class="volver" onclick="ir(\'menu\')">← Menú</button><h2>' + (i + 1) + ' · ' + a.t + '</h2><div class="prog"><span class="cuenta">0 / ' + a.n + '</span><span class="pista"><i></i></span></div></div>' +
+    '<div class="charla"><div class="cara-lalo">' + laloSVG(COL[COLS[i % COLS.length]].h) + '</div><div class="bocadillo" id="bo">' + a.bo + '<span class="en">' + a.boEn + '</span></div></div>' +
+    (a.orden ? '<div class="orden">' + a.orden + '</div>' : '') + '<div id="zona"></div><div class="profe">' + a.nota + '</div>';
+  ACT = a; a.init($('#zona'));
+}
+window.ir = ir; window.abrir = abrir;
+function prog(n) { const s = $('#p-act'); s.querySelector('.cuenta').textContent = n + ' / ' + ACT.n; s.querySelector('.pista i').style.width = Math.min(100, n / ACT.n * 100) + '%'; }
+function cerrar(msg) {
+  const id = ACT.id; sEstrella(); confeti(28, typeof CONFE !== 'undefined' ? CONFE : undefined); elogio('¡Estrella!');
+  if (!S.hechas[id]) { S.hechas[id] = true; S.est++; $('#est').textContent = S.est; const ch = $('#chip'); ch.classList.remove('salta'); void ch.offsetWidth; ch.classList.add('salta'); }
+  if (msg) { const d = document.createElement('div'); d.className = 'msg'; d.textContent = '⭐ ' + msg; $('#zona').appendChild(d); }
+  TIMERS.push(setTimeout(() => { if ($('#p-act').classList.contains('on')) ir('menu'); }, 2300));
+}
+function bo(es, en, voz) { const b = $('#bo'); if (!b) return; b.innerHTML = es + '<span class="en">' + (en || '') + '</span>'; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); if (voz !== false) habla(es); }
+function pintaMenu() {
+  const m = $('#menu'); m.innerHTML = '';
+  ACTS.forEach((a, i) => {
+    const b = document.createElement('button'); b.className = 'tarjeta' + (S.hechas[a.id] ? ' hecha' : ''); b.style.background = a.c; b.style.animationDelay = (i * .05) + 's';
+    b.innerHTML = '<span class="min">' + a.min + ' min</span><span class="e" style="animation-delay:' + (i * .2) + 's">' + a.e + '</span><b>' + (i + 1) + '. ' + a.t + '</b><span class="d">' + a.d + '</span>';
+    b.onclick = () => { sPop(); abrir(a.id); }; m.appendChild(b);
+  });
+  const ab = S.est >= N() || S.forzado;
+  const c = document.createElement('button'); c.className = 'tarjeta especial' + (ab ? '' : ' candado');
+  c.innerHTML = '<span class="e">' + (ab ? '🏆' : '🔒') + '</span><b>Certificado</b><span class="d">' + (ab ? '¡Ya puedes abrirlo!' : 'Se abre con ' + N() + ' ⭐') + '</span>';
+  c.onclick = () => { if (S.est >= N() || S.forzado) ir('cert'); else { sMal(); habla('Te faltan ' + (N() - S.est) + ' estrellas'); } }; m.appendChild(c);
+  const p = document.createElement('button'); p.className = 'tarjeta especial'; p.innerHTML = '<span class="e">📋</span><b>Plan de clase</b><span class="d">Para el profe</span>'; p.onclick = () => ir('plan'); m.appendChild(p);
+  const n = S.est;
+  $('#bm').innerHTML = (n === 0 ? MENU_HOLA : n < N() ? '¡Llevas ' + n + ' estrella' + (n > 1 ? 's' : '') + '! ¿Seguimos?' : '¡Todas! ¡Abre tu certificado! 🏆') + '<span class="en">' + (n === 0 ? 'Pick a game!' : n < N() ? 'Shall we go on?' : 'Open your certificate!') + '</span>';
+}
+$('#est-tot').textContent = N();
+$('#lalo-mini').innerHTML = laloSVG('#22C55E'); $('#lalo-menu').innerHTML = laloSVG('#2F7BFF');
+$('#b-profe').onclick = function () { const on = document.body.classList.toggle('profe-on'); this.setAttribute('aria-pressed', on); };
+$('#b-en').onclick = function () { const on = document.body.classList.toggle('en-on'); this.setAttribute('aria-pressed', on); };
+$('#b-son').onclick = function () { S.sonido = !S.sonido; this.setAttribute('aria-pressed', S.sonido); this.textContent = S.sonido ? '🔊' : '🔇'; };
+$('#nombre').addEventListener('input', e => S.nombre = e.target.value.trim());
+$('#c-forzar').onclick = () => { S.forzado = true; ir('cert'); };
+$('#b-probar').onclick = () => { ac(); habla('¡Hola! Soy Lalo.'); };
+$('#b-vamos').onclick = () => { ac(); habla(S.nombre ? '¡Hola, ' + S.nombre + '!' : '¡Vamos!'); ir('menu'); };
+(function () { const t = $('#titulo'), txt = t.textContent; t.innerHTML = ''; let i = 0;
+  txt.split(' ').forEach(w => { const pw = document.createElement('span'); pw.style.cssText = 'display:inline-block;white-space:nowrap;margin-right:.25em;animation:none';
+    Array.from(w).forEach(l => { const s = document.createElement('span'); s.textContent = l; s.style.color = ARCO[i % ARCO.length]; s.style.animationDelay = (i++ * .08) + 's'; pw.appendChild(s); }); t.appendChild(pw); }); })();
+pintaMenu();
+
+})();
+</script>
+</body>
+</html>

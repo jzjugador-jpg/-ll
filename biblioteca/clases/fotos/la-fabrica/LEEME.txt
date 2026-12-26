@@ -1,0 +1,18 @@
+FOTOS DE LA CLASE "LA FABRICA DE MONSTRUOS"
+===========================================
+
+Mete aqui tus imagenes con ESTOS NOMBRES EXACTOS (en minusculas, .jpg):
+
+   bici.jpg       perro.jpg      gato.jpg       pizza.jpg
+   cocina.jpg     parque.jpg     libro.jpg      helado.jpg
+   coche.jpg      playa.jpg      escuela.jpg    guitarra.jpg
+
+Reglas:
+- Si una foto no esta, la clase muestra el emoji. No se rompe nada.
+- Da igual el tamano o si es vertical u horizontal: se recorta sola y centrada.
+- Recomendado: unos 600 px de ancho, para que pese poco (~50 KB).
+- Otro tutor puede copiar esta carpeta y poner SUS fotos con los mismos nombres.
+
+Tambien puedes probar fotos sin guardarlas: en la clase, boton
+"Modo profe" -> tarjeta "Mis fotos" -> arrastra imagenes ahi.
+(Esas se pierden al cerrar la pagina; para que queden fijas, el archivo aqui.)

@@ -1,0 +1,1129 @@
+<!--META
+titulo: Misión 2 · El Volcán (versión antigua)
+tema: la familia + grande/pequeño
+objetivo: Presenta a su familia con una frase por persona y usa grande y pequeño para describirlas.
+nivel: A1
+edad: 7-9
+duracion: 50
+personaje: Chispa
+serie: Misiones de Ryan (2 de 4)
+mecanicas: quiz con vidas
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misión 2: El Volcán de las Palabras</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --magma1:#2B0F14; --magma2:#3D1418; --tarjeta:#4A1E22; --tarjeta2:#5C282B;
+  --fuego:#FF7A2F; --lava:#FF4A2F; --oro:#FFC93F; --brasa:#FF9A56;
+  --aqua:#35D0BA; --cielo:#4EA5FF; --verde:#7ED957; --rosa:#FF8FD8;
+  --blanco:#FFF6EE; --tinta:#1E0A0D;
+  --sombra:0 8px 0 rgba(0,0,0,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:'Nunito',sans-serif;color:var(--blanco);
+  background:linear-gradient(180deg,#1A0A10 0%,var(--magma1) 45%,var(--magma2) 80%,#59211B 100%);
+  overflow:hidden;
+}
+h1,h2,h3,.fredoka{font-family:'Fredoka',sans-serif}
+
+/* ====== Fondo: brasas ====== */
+#fondo{position:fixed;inset:0;pointer-events:none;z-index:0}
+.brasa-p{position:absolute;border-radius:50%;background:var(--brasa);opacity:.35;
+  animation:subir linear infinite;filter:blur(1px);box-shadow:0 0 8px var(--fuego)}
+@keyframes subir{from{transform:translateY(105vh) scale(1)}to{transform:translateY(-10vh) scale(.4);opacity:0}}
+.humo{position:absolute;border-radius:50%;background:rgba(255,255,255,.05);animation:subir linear infinite;filter:blur(10px)}
+#resplandor{position:absolute;bottom:-120px;left:50%;transform:translateX(-50%);
+  width:130vw;height:280px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,90,40,.35),transparent 70%);
+  animation:latir-luz 4s ease-in-out infinite}
+@keyframes latir-luz{0%,100%{opacity:.7}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.brasa-p,.humo,#resplandor,.personaje-grande,.chip-mision,#magmor-cara{animation:none !important}}
+
+/* ====== Marco ====== */
+#juego{position:relative;z-index:1;height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px}
+#logo-mini{font-family:'Fredoka';font-weight:700;font-size:1rem;letter-spacing:.5px;
+  background:var(--tinta);padding:8px 14px;border-radius:14px;border:3px solid var(--fuego);white-space:nowrap}
+#jugador-chip{display:flex;align-items:center;gap:8px;background:var(--tarjeta);
+  padding:6px 14px;border-radius:999px;font-weight:800}
+#jugador-avatar{font-size:1.4rem}
+#barra-xp-cont{flex:1;height:26px;background:var(--tinta);border-radius:999px;overflow:hidden;border:3px solid rgba(255,255,255,.15);position:relative}
+#barra-xp{height:100%;width:0%;background:linear-gradient(90deg,var(--lava),var(--fuego),var(--oro));
+  transition:width .8s cubic-bezier(.2,1.4,.4,1);border-radius:999px}
+#xp-texto{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;letter-spacing:1px}
+#vidas{display:flex;gap:4px;font-size:1.5rem;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+#vidas span.rota{filter:grayscale(1);opacity:.35;transform:scale(.85)}
+#racha-chip{display:none;background:var(--oro);color:var(--tinta);font-weight:900;font-family:'Fredoka';
+  padding:5px 14px;border-radius:999px;font-size:.95rem;animation:pop-racha .3s}
+#racha-chip.visible{display:block}
+@keyframes pop-racha{from{transform:scale(.5)}to{transform:scale(1)}}
+
+.boton-icono{background:var(--tarjeta);border:3px solid rgba(255,255,255,.2);color:var(--blanco);
+  font-size:1.05rem;width:44px;height:44px;border-radius:14px;cursor:pointer;font-weight:800;transition:transform .15s}
+.boton-icono:hover{transform:scale(1.1)}
+.boton-icono:focus-visible{outline:3px solid var(--oro)}
+
+main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:6px 24px 24px;overflow:auto}
+.pantalla{display:none;width:min(1000px,100%);text-align:center;animation:aparecer .5s cubic-bezier(.2,1.2,.4,1)}
+.pantalla.activa{display:block}
+@keyframes aparecer{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+
+/* ====== Componentes ====== */
+.titulo-nivel{font-size:clamp(1.4rem,3.4vw,2.3rem);font-weight:700;margin-bottom:4px;text-shadow:0 4px 0 rgba(0,0,0,.4)}
+.subtitulo{font-size:clamp(.95rem,2vw,1.15rem);opacity:.85;font-weight:700;margin-bottom:14px}
+.frase-clave{display:inline-block;background:var(--tinta);border:3px dashed var(--oro);
+  border-radius:18px;padding:12px 26px;font-family:'Fredoka';font-size:clamp(1.15rem,2.7vw,1.75rem);
+  margin-bottom:14px;font-weight:600}
+.chip-reto{display:inline-block;background:var(--lava);color:#fff;font-weight:800;font-family:'Fredoka';
+  padding:6px 18px;border-radius:999px;margin-bottom:10px;letter-spacing:2px;font-size:.85rem;
+  animation:latido 1.4s ease-in-out infinite;box-shadow:0 0 16px rgba(255,74,47,.6)}
+@keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.boton{font-family:'Fredoka';font-weight:700;font-size:1.15rem;color:var(--tinta);
+  background:var(--oro);border:none;border-radius:18px;padding:14px 34px;
+  cursor:pointer;box-shadow:var(--sombra);transition:transform .12s, box-shadow .12s}
+.boton:hover{transform:translateY(-3px)}
+.boton:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.boton:focus-visible{outline:4px solid #fff}
+.boton.secundario{background:var(--tarjeta2);color:var(--blanco);border:3px solid rgba(255,255,255,.25)}
+.fila-botones{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+
+.rejilla{display:grid;gap:14px;justify-content:center;margin:8px auto 14px}
+.carta{background:var(--tarjeta);border:4px solid transparent;border-radius:22px;padding:14px 10px;
+  cursor:pointer;transition:transform .15s,border-color .15s;box-shadow:var(--sombra);
+  display:flex;flex-direction:column;align-items:center;gap:6px;min-width:105px;color:var(--blanco);font-family:'Nunito'}
+.carta:hover{transform:translateY(-6px) rotate(-1deg)}
+.carta:focus-visible{outline:4px solid var(--oro)}
+.carta .emoji{font-size:2.4rem;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35))}
+.carta .nombre{font-family:'Fredoka';font-weight:600;font-size:1rem}
+.carta.correcta{border-color:var(--verde);animation:brinco .5s}
+.carta.incorrecta{animation:temblor .4s;border-color:var(--lava)}
+.carta.elegida{border-color:var(--oro);transform:scale(1.06)}
+@keyframes brinco{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(3deg)}100%{transform:scale(1.06)}}
+@keyframes temblor{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+.globo{position:relative;background:var(--blanco);color:var(--tinta);border-radius:22px;
+  padding:14px 22px;font-weight:800;font-size:clamp(1rem,2.2vw,1.28rem);
+  max-width:620px;margin:0 auto 8px;box-shadow:var(--sombra)}
+.globo::after{content:"";position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);
+  border:14px solid transparent;border-top-color:var(--blanco);border-bottom:none}
+.personaje-grande{font-size:4.4rem;margin-top:12px;display:inline-block;animation:rebote 2.4s ease-in-out infinite}
+@keyframes rebote{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+.pista-en{display:none;margin:12px auto 0;max-width:560px;background:rgba(78,165,255,.14);
+  border:2px solid var(--cielo);border-radius:14px;padding:10px 16px;font-size:.9rem;font-weight:700;color:#CFE4FF;text-align:left}
+body.mostrar-en .pista-en{display:block}
+.etiqueta-en{font-size:.7rem;letter-spacing:2px;color:var(--cielo);font-weight:800;display:block;margin-bottom:2px}
+
+#confeti-capa{position:fixed;inset:0;pointer-events:none;z-index:50}
+.confeti{position:absolute;width:12px;height:12px;border-radius:3px;animation:confeti-caida linear forwards}
+@keyframes confeti-caida{to{transform:translateY(110vh) rotate(720deg);opacity:.8}}
+#flash-danio{position:fixed;inset:0;background:radial-gradient(ellipse,transparent 40%,rgba(255,40,20,.45));
+  pointer-events:none;z-index:49;opacity:0;transition:opacity .15s}
+#flash-danio.activo{opacity:1}
+
+/* ====== Título ====== */
+#p-titulo .logo{font-family:'Fredoka';font-weight:700;font-size:clamp(2rem,6vw,3.9rem);line-height:1.05;text-shadow:0 6px 0 rgba(0,0,0,.4)}
+#p-titulo .logo .l2{color:var(--fuego)}
+#p-titulo .volcan{font-size:clamp(2.6rem,7vw,5rem);margin:10px 0;display:block}
+
+/* ====== Huevo / eclosión ====== */
+#huevo-grande{font-size:6rem;display:inline-block;cursor:pointer;transition:transform .15s;user-select:none}
+#huevo-grande:active{transform:scale(.92)}
+#huevo-grande.temblando{animation:huevo-t .4s infinite}
+@keyframes huevo-t{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+#medidor-calor{width:min(420px,86%);height:34px;margin:14px auto;background:var(--tinta);
+  border-radius:999px;border:3px solid rgba(255,255,255,.2);position:relative;overflow:hidden}
+#zona-caliente{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,rgba(255,201,63,.35),rgba(255,122,47,.65),rgba(255,201,63,.35));
+  border-left:3px solid var(--oro);border-right:3px solid var(--oro)}
+#aguja-calor{position:absolute;top:-4px;bottom:-4px;width:10px;background:#fff;border-radius:6px;box-shadow:0 0 10px #fff;left:0}
+#grietas{font-size:1.6rem;letter-spacing:6px;min-height:34px;margin-top:4px}
+
+/* ====== Familia ====== */
+.rejilla-familia{grid-template-columns:repeat(auto-fit,minmax(115px,145px))}
+#nido{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;min-height:78px;margin:8px 0;
+  padding:12px;border:3px dashed rgba(255,201,63,.4);border-radius:20px;max-width:640px;margin-inline:auto}
+.miembro-nido{font-size:2.6rem;animation:brinco .5s;filter:drop-shadow(0 4px 3px rgba(0,0,0,.4))}
+.miembro-nido small{display:block;font-size:.7rem;font-weight:800;font-family:'Nunito'}
+
+/* ====== Cadena de Fuego (Simon) ====== */
+#cadena-escena{font-size:3rem;min-height:64px;margin:6px 0;letter-spacing:10px}
+#cadena-escena .destello{display:inline-block;animation:destello .55s}
+@keyframes destello{0%{transform:scale(1);filter:brightness(1)}40%{transform:scale(1.45);filter:brightness(1.8) drop-shadow(0 0 14px var(--oro))}100%{transform:scale(1)}}
+.rejilla-cadena{grid-template-columns:repeat(auto-fit,minmax(100px,130px))}
+#cadena-rondas{display:flex;gap:8px;justify-content:center;margin-bottom:10px}
+#cadena-rondas span{width:22px;height:22px;border-radius:50%;background:var(--tinta);border:2px solid rgba(255,255,255,.25);
+  display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900}
+#cadena-rondas span.ok{background:var(--verde);color:var(--tinta);box-shadow:0 0 10px var(--verde)}
+#cadena-rondas span.actual{border-color:var(--oro);box-shadow:0 0 10px var(--oro)}
+
+/* ====== Grande / Pequeño ====== */
+#gp-objeto{font-size:5rem;min-height:96px;transition:transform .3s;display:inline-block}
+#gp-objeto.mini{font-size:2rem}
+.fila-gp{display:flex;gap:22px;justify-content:center;margin-top:12px}
+.boton-gp{font-family:'Fredoka';font-weight:700;border:none;border-radius:24px;
+  padding:18px 40px;cursor:pointer;box-shadow:var(--sombra);transition:transform .12s;color:var(--tinta)}
+.boton-gp:hover{transform:translateY(-4px) scale(1.04)}
+.boton-gp.grande{background:var(--fuego);font-size:2rem;color:#fff}
+.boton-gp.pequeno{background:var(--oro);font-size:1.1rem;padding:14px 26px}
+.boton-gp.correcta{animation:brinco .5s}
+.boton-gp.incorrecta{animation:temblor .4s}
+
+/* ====== Lava que sube ====== */
+#lava-tubo{position:relative;width:min(560px,92%);height:190px;margin:8px auto;border-radius:20px;
+  border:4px solid var(--tinta);overflow:hidden;background:linear-gradient(180deg,#241016,#33151A)}
+#lava-liquida{position:absolute;left:0;right:0;bottom:0;height:12%;transition:height .6s ease;
+  background:linear-gradient(180deg,var(--oro),var(--fuego) 30%,var(--lava));box-shadow:0 -6px 22px rgba(255,90,40,.8)}
+#lava-liquida::before{content:"🔥 🔥 🔥";position:absolute;top:-16px;left:0;right:0;font-size:1rem;letter-spacing:26px;text-align:center}
+#heroe-lava{position:absolute;left:50%;transform:translateX(-50%);bottom:16%;font-size:2.6rem;transition:bottom .6s;filter:drop-shadow(0 4px 4px rgba(0,0,0,.5))}
+.rejilla-lava{grid-template-columns:repeat(auto-fit,minmax(100px,130px))}
+
+/* ====== JEFE: Magmor ====== */
+#magmor-zona{position:relative;margin:4px auto 8px}
+#magmor-cara{font-size:5.2rem;display:inline-block;animation:magmor-flota 3s ease-in-out infinite;
+  filter:drop-shadow(0 0 24px rgba(255,74,47,.7))}
+@keyframes magmor-flota{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.04)}}
+#magmor-cara.golpeado{animation:magmor-golpe .5s}
+@keyframes magmor-golpe{0%{transform:scale(1);filter:brightness(1)}30%{transform:scale(.85) rotate(-6deg);filter:brightness(2)}100%{transform:scale(1)}}
+#magmor-vida-cont{width:min(440px,88%);height:30px;margin:6px auto;background:var(--tinta);
+  border-radius:999px;border:3px solid rgba(255,255,255,.25);overflow:hidden;position:relative}
+#magmor-vida{height:100%;width:100%;background:linear-gradient(90deg,#B32DFF,var(--lava));transition:width .5s;border-radius:999px}
+#magmor-vida-texto{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:900;letter-spacing:1px}
+#reloj-jefe{width:min(440px,88%);height:12px;margin:10px auto 4px;background:var(--tinta);border-radius:999px;overflow:hidden;border:2px solid rgba(255,255,255,.2)}
+#reloj-jefe>div{height:100%;width:100%;background:linear-gradient(90deg,var(--verde),var(--oro),var(--lava));border-radius:999px}
+#reloj-jefe>div.corriendo{transition:width linear}
+.rejilla-jefe{grid-template-columns:repeat(auto-fit,minmax(105px,140px))}
+#jefe-derrota{display:none}
+
+/* ====== Historia corta ====== */
+#historia2-escena{font-size:clamp(2.4rem,6vw,4rem);margin:6px 0;min-height:72px;transition:transform .3s}
+#historia2-escena.impacto{animation:impacto .5s}
+@keyframes impacto{0%{transform:scale(1)}30%{transform:scale(1.25) rotate(-4deg)}60%{transform:scale(.95) rotate(3deg)}100%{transform:scale(1)}}
+.rejilla-historia{grid-template-columns:repeat(auto-fit,minmax(135px,185px))}
+
+/* ====== Mapa ====== */
+#mapa{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.isla-mapa{background:var(--tarjeta);border-radius:22px;padding:16px 12px;width:145px;box-shadow:var(--sombra);position:relative;border:4px solid transparent}
+.isla-mapa .emoji{font-size:2.5rem}
+.isla-mapa .nombre{font-family:'Fredoka';font-weight:600;margin-top:6px;font-size:.95rem}
+.isla-mapa.completada{border-color:var(--verde)}
+.isla-mapa.completada::after{content:"✓";position:absolute;top:-12px;right:-8px;background:var(--verde);color:var(--tinta);
+  width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.2rem}
+.isla-mapa.bloqueada{filter:grayscale(.5);opacity:.75}
+.isla-mapa.bloqueada::after{content:"🔒";position:absolute;top:-12px;right:-8px;font-size:1.5rem}
+.continuara{font-family:'Fredoka';font-weight:700;font-size:clamp(1.5rem,4vw,2.5rem);color:var(--oro);
+  letter-spacing:3px;text-shadow:0 4px 0 rgba(0,0,0,.45);margin-top:10px}
+#chispa-cliff{font-size:4.4rem;display:inline-block;cursor:pointer;transition:transform .2s}
+#chispa-cliff:hover{transform:scale(1.12)}
+
+/* ====== Insignia ====== */
+#insignia{width:min(470px,92%);margin:8px auto;background:linear-gradient(180deg,#FFF6EE,#FFD9B8);
+  color:var(--tinta);border-radius:26px;padding:24px;border:6px solid var(--fuego);box-shadow:0 12px 0 rgba(0,0,0,.35)}
+#insignia .medalla{font-size:3.6rem}
+#insignia h2{font-size:1.7rem;margin:6px 0}
+#insignia .palabras{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+#insignia .palabras span{background:var(--tinta);color:#fff;padding:5px 12px;border-radius:999px;font-size:.85rem;font-weight:800}
+#insignia .fecha{margin-top:12px;font-size:.85rem;font-weight:800;opacity:.7}
+#insignia .estadisticas{display:flex;gap:18px;justify-content:center;margin-top:10px;font-weight:900}
+#insignia .estadisticas b{color:#C2401C}
+
+/* ====== Config ====== */
+#panel-config{position:fixed;inset:0;background:rgba(20,6,10,.88);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
+#panel-config.abierto{display:flex}
+#panel-config .caja{background:var(--tarjeta);border-radius:24px;padding:28px;width:min(520px,100%);
+  border:4px solid var(--oro);max-height:90vh;overflow:auto;text-align:left}
+#panel-config label{display:block;font-weight:800;margin:14px 0 6px;font-size:.9rem}
+#panel-config input,#panel-config select{width:100%;padding:12px 14px;border-radius:12px;border:3px solid rgba(255,255,255,.2);
+  background:var(--tinta);color:#fff;font-family:'Nunito';font-weight:700;font-size:1rem}
+#panel-config input:focus,#panel-config select:focus{outline:3px solid var(--fuego)}
+#panel-config .nota{font-size:.8rem;opacity:.7;margin-top:4px}
+
+/* ====== Guía profe ====== */
+#ayuda-profe{position:fixed;bottom:18px;right:18px;z-index:55;background:var(--tinta);
+  border:3px solid var(--cielo);border-radius:18px;padding:14px 18px;width:min(380px,90vw);
+  display:none;text-align:left;font-size:.87rem;box-shadow:var(--sombra)}
+#ayuda-profe.abierto{display:block}
+#ayuda-profe h4{font-family:'Fredoka';color:var(--cielo);margin-bottom:6px}
+#ayuda-profe ul{padding-left:18px}
+#ayuda-profe li{margin-bottom:4px}
+#ayuda-tiempo{display:inline-block;background:var(--cielo);color:var(--tinta);font-weight:900;
+  padding:2px 10px;border-radius:999px;font-size:.75rem;margin-bottom:6px}
+
+@media print{
+  body{background:#fff;overflow:visible}
+  #fondo,header,#ayuda-profe,#panel-config,.no-imprimir,#flash-danio{display:none !important}
+  .pantalla{display:none}
+  #p-final{display:block !important}
+  #insignia{box-shadow:none;color:#1E0A0D}
+  main{overflow:visible}
+}
+</style>
+</head>
+<body>
+
+<div id="fondo"><div id="resplandor"></div></div>
+<div id="confeti-capa"></div>
+<div id="flash-danio"></div>
+
+<div id="juego">
+  <header>
+    <div id="logo-mini">🌋 MISIÓN 2</div>
+    <div id="jugador-chip"><span id="jugador-avatar">🦸</span><span id="jugador-nombre">Jugador</span></div>
+    <div id="barra-xp-cont"><div id="barra-xp"></div><div id="xp-texto">XP 0%</div></div>
+    <div id="vidas"><span>❤️</span><span>❤️</span><span>❤️</span></div>
+    <div id="racha-chip">🔥 x1</div>
+    <button class="boton-icono" id="btn-en" title="English help">EN</button>
+    <button class="boton-icono" id="btn-profe" title="Guía del profesor">💡</button>
+    <button class="boton-icono" id="btn-config" title="Configuración">⚙️</button>
+  </header>
+
+  <main>
+
+    <!-- ===== 0: TÍTULO ===== -->
+    <section class="pantalla activa" id="p-titulo">
+      <span class="chip-reto">★ MISIÓN 2 · MODO RETO ★</span>
+      <h1 class="logo">MISIÓN 2:<br><span class="l2">EL VOLCÁN DE LAS PALABRAS</span></h1>
+      <span class="volcan">🌋🥚🔥</span>
+      <div class="globo">¡<span class="nombre-jugador">___</span>! Soy Capi. 🤖 El huevo va a abrir… ¡pero el volcán tiene un GUARDIÁN! Esta misión es MÁS DIFÍCIL. ¿Estás listo?</div>
+      <span class="personaje-grande">🤖</span>
+      <div class="pista-en"><span class="etiqueta-en">ENGLISH</span>Mission 2 is HARDER: you have 3 lives ❤️, memory challenges, rising lava, and a BOSS BATTLE at the end. The mystery egg finally hatches — but only a true hero can protect what's inside!</div>
+      <div class="fila-botones">
+        <button class="boton" onclick="irA('p-huevo')">🔥 ¡ACEPTO EL RETO!</button>
+      </div>
+    </section>
+
+    <!-- ===== 1: ECLOSIÓN ===== -->
+    <section class="pantalla" id="p-huevo">
+      <h2 class="titulo-nivel">El huevo misterioso 🥚</h2>
+      <p class="subtitulo">¡Necesita CALOR! Toca el huevo cuando la aguja esté en la <b>zona de fuego</b> 🔥</p>
+      <div><span id="huevo-grande" onclick="golpeCalor()">🥚</span></div>
+      <div id="medidor-calor"><div id="zona-caliente"></div><div id="aguja-calor"></div></div>
+      <div id="grietas"></div>
+      <div class="frase-clave" id="reto-huevo">Di conmigo: «¡UNO… DOS… TRES!» y ¡TOCA! 🎯</div>
+      <div class="pista-en"><span class="etiqueta-en">ENGLISH</span>Timing challenge! The needle moves back and forth. Tap the egg ONLY when the needle is inside the fire zone. You need 3 perfect taps — count each one out loud in Spanish!</div>
+    </section>
+
+    <!-- ===== 2: NACE CHISPA ===== -->
+    <section class="pantalla" id="p-chispa">
+      <h2 class="titulo-nivel">¡¡CRAC!! ✨</h2>
+      <div style="font-size:5.4rem;margin:8px 0">🐣🔥</div>
+      <div class="globo">¡Es <b>CHISPA</b>, un dragón bebé de fuego! Dice: «¿Mamá…? ¿Papá…?» 🥺<br>¡Chispa busca a su <b>FAMILIA</b>!</div>
+      <div class="frase-clave">la familia 👨‍👩‍👧‍👦</div>
+      <div class="pista-en"><span class="etiqueta-en">ENGLISH</span>Meet CHISPA ("Spark"), a baby fire dragon! She's looking for her FAMILY — "la familia". That's our new mission word. Say it: la fa-mi-lia!</div>
+      <div class="fila-botones">
+        <button class="boton" onclick="completarNivel('p-familia',6)">💛 ¡Vamos a buscar a su familia!</button>
+      </div>
+    </section>
+
+    <!-- ===== 3: FAMILIA ===== -->
+    <section class="pantalla" id="p-familia">
+      <h2 class="titulo-nivel">Nivel 1 · La familia de Chispa 🐉</h2>
+      <p class="subtitulo">Capi dice quién falta. ¡Dilo en español y tráelo al nido!</p>
+      <div id="nido"><span class="miembro-nido">🐣🔥<small>Chispa</small></span></div>
+      <div class="frase-clave" id="reto-familia">Busca a…</div>
+      <div class="rejilla rejilla-familia" id="lista-familia"></div>
+      <div class="pista-en"><span class="etiqueta-en">ENGLISH</span>New words: mamá (mom), papá (dad), hermano (brother), hermana (sister), abuela (grandma). Say each one out loud, then bring them to the nest. This is the warm-up — the real challenges come next!</div>
+    </section>
+
+    <!-- ===== 4: RETO 1 — CADENA DE FUEGO ===== -->
+    <section class="pantalla" id="p-cadena">
+      <span class="chip-reto">🔥 RETO 1 · LA CADENA DE FUEGO 🔥</span>
+      <h2 class="titulo-nivel">¡Memoria de dragón!</h2>
+      <p class="subtitulo">El volcán muestra una cadena. ¡Mírala, DILA en voz alta… y repítela en orden!</p>
+      <div id="cadena-rondas"></div>
+      <div id="cadena-escena">👀</div>
+      <div class="frase-clave" id="reto-cadena">Prepárate…</div>
+      <div class="rejilla rejilla-cadena" id="lista-cadena"></div>
+      <div class="pista-en"><span class="etiqueta-en">ENGLISH</span>REAL challenge! Watch the chain of symbols flash, SAY them in Spanish as they appear, then repeat the sequence by tapping in order. It starts with 2 and grows to 5. A mistake costs one life ❤️ — stay focused!</div>
+    </section>
+
+    <!-- ===== 5: GRANDE / PEQUEÑO ===== -->
+    <section class="pantalla" id="p-gp">
+      <h2 class="titulo-nivel">Nivel 2 · ¿Grande o pequeño? 🔍</h2>
+      <p class="subtitulo">Palabras nuevas: <b>GRANDE</b> (big) y <b>pequeño</b> (small)</p>
+      <div><span id="gp-objeto">🐘</span></div>
+      <div class="globo" id="gp-pregunta">¿Es grande o pequeño?</div>
+      <span style="font-size:.85rem;font-weight:800;opacity:.75" id="gp-progreso"></span>
+      <div class="fila-gp">
+        <button class="boton-gp grande" onclick="responderGP('grande')">GRANDE</button>
+        <button class="boton-gp pequeno" onclick="responderGP('pequeño')">pequeño</button>
+      </div>
+      <div class="pista-en"><span class="etiqueta-en">ENGLISH</span>Say it with your ARMS: GRANDE = arms wide open (big voice!), pequeño = tiny fingers (tiny voice!). Answer 6 in a row. Watch out — Chispa's family members appear too!</div>
+    </section>
+
+    <!-- ===== 6: RETO 2 — LA LAVA SUBE ===== -->
+    <section class="pantalla" id="p-lava">
+      <span class="chip-reto">🔥 RETO 2 · ¡LA LAVA SUBE! 🔥</span>
+      <h2 class="titulo-nivel">¡Responde rápido o la lava te alcanza!</h2>
+      <div id="lava-tubo">
+        <div id="heroe-lava">🦸🐣</div>
+        <div id="lava-liquida"></div>
+      </div>
+      <div class="frase-clave" id="reto-lava">…</div>
+      <div class="rejilla rejilla-lava" id="lista-lava"></div>
+      <div class="pista-en"><span class="etiqueta-en">ENGLISH</span>Pressure round! The lava rises every few seconds. Each CORRECT answer pushes you up; a wrong one lets the lava climb. Answer 6 mixed questions (family, colors, numbers) before the lava reaches you. If it does, you lose a life ❤️ and it resets — you can do this!</div>
+    </section>
+
+    <!-- ===== 7: JEFE FINAL — MAGMOR ===== -->
+    <section class="pantalla" id="p-jefe">
+      <span class="chip-reto">⚔️ JEFE FINAL · MAGMOR ⚔️</span>
+      <h2 class="titulo-nivel" id="jefe-titulo">¡El Guardián del Volcán!</h2>
+      <div id="magmor-zona"><span id="magmor-cara">🌋👹</span></div>
+      <div id="magmor-vida-cont"><div id="magmor-vida"></div><div id="magmor-vida-texto">MAGMOR ❤️ 5/5</div></div>
+      <div class="globo" id="jefe-texto">«¿QUIÉN despierta a MAGMOR? Para pasar… ¡responde MIS preguntas!»</div>
+      <div id="reloj-jefe"><div></div></div>
+      <div class="rejilla rejilla-jefe" id="lista-jefe"></div>
+      <div class="fila-botones" id="jefe-inicio">
+        <button class="boton" onclick="empezarJefe()">⚔️ ¡A LA BATALLA!</button>
+      </div>
+      <div class="pista-en"><span class="etiqueta-en">ENGLISH</span>BOSS BATTLE! Magmor has 5 health points. Each correct answer = one hit! But there's a TIMER — answer before it runs out or you lose a life. Questions mix EVERYTHING: family, big/small, colors, numbers. Shout your answers like a battle cry!</div>
+    </section>
+
+    <!-- ===== 8: HISTORIA CORTA ===== -->
+    <section class="pantalla" id="p-historia2">
+      <h2 class="titulo-nivel">La familia reunida 💛</h2>
+      <div id="historia2-escena">🐉</div>
+      <div class="globo" id="historia2-texto">…</div>
+      <span style="font-size:.85rem;font-weight:800;opacity:.75" id="historia2-paso"></span>
+      <div class="rejilla rejilla-historia" id="historia2-opciones"></div>
+      <div class="pista-en"><span class="etiqueta-en">ENGLISH</span><span id="historia2-en"></span></div>
+    </section>
+
+    <!-- ===== 9: MAPA / CLIFFHANGER ===== -->
+    <section class="pantalla" id="p-mapa">
+      <h2 class="titulo-nivel">🗺️ El mapa de la aventura</h2>
+      <div class="globo" id="mapa-texto">¡Mira! Chispa quiere decir algo… ¡Tócala!</div>
+      <div style="margin:12px 0"><span id="chispa-cliff" onclick="tocarChispa()">🐣🔥</span></div>
+      <div id="mapa"></div>
+      <div class="continuara" id="continuara" style="display:none">CONTINUARÁ…</div>
+      <div class="pista-en"><span class="etiqueta-en">ENGLISH</span>Cliffhanger! Chispa tries to say her FIRST WORD… but only half comes out! The complete word — and the strange machine that can help her — are waiting in Mission 3: The Creature Lab. 🧪</div>
+      <div class="fila-botones" id="mapa-boton" style="display:none">
+        <button class="boton" onclick="completarNivel('p-final',5)">🏅 Recibir mi insignia</button>
+      </div>
+    </section>
+
+    <!-- ===== 10: INSIGNIA ===== -->
+    <section class="pantalla" id="p-final">
+      <h2 class="titulo-nivel">🎉 ¡MISIÓN CUMPLIDA! 🎉</h2>
+      <div id="insignia">
+        <div class="medalla">🔥🏅</div>
+        <h2>Insignia del Volcán</h2>
+        <p style="font-weight:800">Se otorga a</p>
+        <h2><span id="insignia-avatar">🦸</span> <span class="nombre-jugador" style="color:#C2401C">___</span></h2>
+        <p style="font-weight:700">por derrotar a Magmor y reunir<br>a la familia de Chispa en la<br><b>Misión 2: El Volcán de las Palabras</b></p>
+        <div class="estadisticas">
+          <span>❤️ Vidas: <b id="stat-vidas">3</b></span>
+          <span>🔥 Mejor racha: <b id="stat-racha">0</b></span>
+        </div>
+        <div class="palabras" id="palabras-aprendidas"></div>
+        <div class="fecha" id="fecha-hoy"></div>
+      </div>
+      <div class="pista-en"><span class="etiqueta-en">ENGLISH</span>Badge #2! You beat the memory chain, escaped the lava, and defeated a BOSS — all in Spanish. Next time: the Creature Lab, where Chispa says her first full word… and YOU design your own creature! 🧪</div>
+      <div class="fila-botones no-imprimir">
+        <button class="boton" onclick="window.print()">🖨 Imprimir insignia</button>
+        <button class="boton secundario" onclick="reiniciar()">↺ Jugar otra vez</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===== CONFIG ===== -->
+<div id="panel-config" role="dialog" aria-label="Configuración">
+  <div class="caja">
+    <h3 class="fredoka" style="font-size:1.4rem">⚙️ Configuración de la clase</h3>
+    <p class="nota">Edita estos datos para reutilizar el juego con cualquier alumno.</p>
+    <label>Nombre del estudiante</label>
+    <input id="cfg-nombre" type="text" placeholder="Ryan">
+    <label>Nombre del profesor / capitán</label>
+    <input id="cfg-profe" type="text" placeholder="José">
+    <label>Avatar del héroe (el de la Misión 1)</label>
+    <select id="cfg-avatar">
+      <option value="🦸">🦸 Súper</option><option value="🥷">🥷 Ninja</option>
+      <option value="🧑‍🚀">🧑‍🚀 Astro</option><option value="🧙">🧙 Mago</option>
+      <option value="🤖">🤖 Robo</option><option value="🦖">🦖 Dino</option>
+    </select>
+    <label>Dificultad</label>
+    <select id="cfg-dificultad">
+      <option value="normal">Normal (recomendada)</option>
+      <option value="suave">Suave (más tiempo, cadena corta)</option>
+      <option value="lava">🔥 Modo Lava (para valientes)</option>
+    </select>
+    <p class="nota">Suave: reloj del jefe 12s y cadena hasta 4. Normal: 9s y cadena hasta 5. Lava: 6s y cadena hasta 6.</p>
+    <label>Idioma de apoyo (botón EN)</label>
+    <select id="cfg-apoyo">
+      <option value="en">Inglés</option>
+      <option value="off">Solo español (ocultar ayuda)</option>
+    </select>
+    <div class="fila-botones" style="justify-content:flex-start">
+      <button class="boton" onclick="guardarConfig()">Guardar ✔</button>
+      <button class="boton secundario" onclick="document.getElementById('panel-config').classList.remove('abierto')">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GUÍA PROFE ===== -->
+<div id="ayuda-profe">
+  <h4>💡 Guía rápida (solo profe)</h4>
+  <span id="ayuda-tiempo"></span>
+  <ul id="ayuda-contenido"></ul>
+  <p style="font-size:.75rem;opacity:.6;margin-top:6px">Atajos: <b>P</b> = esta guía · <b>E</b> = inglés · <b>→</b> = saltar pantalla · <b>V</b> = devolver una vida (emergencia)</p>
+</div>
+
+<script>
+/* ================== ESTADO ================== */
+const estado = {
+  nombre: localStorage.getItem('misla_nombre') || 'Ryan',
+  profe: localStorage.getItem('misla_profe') || 'José',
+  avatar: localStorage.getItem('misla_avatar') || '🦸',
+  dificultad: localStorage.getItem('misla_dif') || 'normal',
+  xp: 0, vidas: 3, racha: 0, mejorRacha: 0
+};
+const DIF = {
+  suave:{reloj:12000, cadenaMax:4, lavaTick:5000},
+  normal:{reloj:9000, cadenaMax:5, lavaTick:4000},
+  lava:{reloj:6000, cadenaMax:6, lavaTick:3000}
+};
+function dif(){ return DIF[estado.dificultad] || DIF.normal; }
+const PALABRAS = ['la familia','mamá','papá','hermano','hermana','abuela','grande','pequeño','repaso: colores','repaso: 1–10','¡otra vez!','¡puedo!'];
+
+/* ================== FONDO ================== */
+(function fondo(){
+  const f = document.getElementById('fondo');
+  for(let i=0;i<22;i++){
+    const b=document.createElement('div');b.className='brasa-p';
+    const s=3+Math.random()*7;
+    b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;
+      animation-duration:${7+Math.random()*10}s;animation-delay:-${Math.random()*15}s`;
+    f.appendChild(b);
+  }
+  for(let i=0;i<6;i++){
+    const h=document.createElement('div');h.className='humo';
+    const s=60+Math.random()*90;
+    h.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;
+      animation-duration:${20+Math.random()*20}s;animation-delay:-${Math.random()*30}s`;
+    f.appendChild(h);
+  }
+})();
+
+/* ================== NAVEGACIÓN, XP, VIDAS, RACHA ================== */
+const ORDEN = ['p-titulo','p-huevo','p-chispa','p-familia','p-cadena','p-gp','p-lava','p-jefe','p-historia2','p-mapa','p-final'];
+function irA(id){
+  document.querySelectorAll('.pantalla').forEach(p=>p.classList.remove('activa'));
+  document.getElementById(id).classList.add('activa');
+  actualizarAyuda(id);
+  if(id==='p-huevo') iniciarHuevo(); else pararHuevo();
+  if(id==='p-familia') iniciarFamilia();
+  if(id==='p-cadena') iniciarCadena();
+  if(id==='p-gp') iniciarGP();
+  if(id==='p-lava') iniciarLava(); else pararLava();
+  if(id!=='p-jefe') pararRelojJefe();
+  if(id==='p-historia2') pintarHistoria2();
+  if(id==='p-mapa') pintarMapa();
+  if(id==='p-final') finalizar();
+}
+function saltar(){
+  const actual=document.querySelector('.pantalla.activa').id;
+  const i=ORDEN.indexOf(actual);
+  if(i<ORDEN.length-1) irA(ORDEN[i+1]);
+}
+function darXP(pts){
+  estado.xp=Math.min(100,estado.xp+pts);
+  document.getElementById('barra-xp').style.width=estado.xp+'%';
+  document.getElementById('xp-texto').textContent='XP '+estado.xp+'%';
+}
+function completarNivel(siguiente, xp){
+  darXP(xp); confeti(30);
+  setTimeout(()=>irA(siguiente),700);
+}
+function subirRacha(){
+  estado.racha++; estado.mejorRacha=Math.max(estado.mejorRacha,estado.racha);
+  const chip=document.getElementById('racha-chip');
+  if(estado.racha>=2){
+    chip.textContent='🔥 x'+estado.racha;
+    chip.classList.remove('visible'); void chip.offsetWidth; chip.classList.add('visible');
+  }
+}
+function romperRacha(){
+  estado.racha=0;
+  document.getElementById('racha-chip').classList.remove('visible');
+}
+function perderVida(){
+  romperRacha();
+  if(estado.vidas<=0) return;
+  estado.vidas--;
+  const corazones=document.querySelectorAll('#vidas span');
+  corazones[estado.vidas].classList.add('rota');
+  const flash=document.getElementById('flash-danio');
+  flash.classList.add('activo'); setTimeout(()=>flash.classList.remove('activo'),350);
+  if(estado.vidas<=0){
+    // Nunca "game over" real: Capi rescata y devuelve 1 vida
+    setTimeout(()=>{
+      recuperarVida();
+      alertaCapi();
+    },500);
+  }
+}
+function recuperarVida(){
+  if(estado.vidas>=3) return;
+  const corazones=document.querySelectorAll('#vidas span');
+  corazones[estado.vidas].classList.remove('rota');
+  estado.vidas++;
+  confeti(10);
+}
+function alertaCapi(){
+  const activa=document.querySelector('.pantalla.activa');
+  const globo=activa.querySelector('.globo, .frase-clave');
+  if(globo){
+    const anterior=globo.innerHTML;
+    globo.innerHTML='🤖 Capi: «¡Tranquilo! Toma un corazón ❤️. Respira… ¡y OTRA VEZ! ¡Tú PUEDES!»';
+    setTimeout(()=>{globo.innerHTML=anterior;},2600);
+  }
+}
+
+/* ================== CONFETI ================== */
+function confeti(n){
+  const capa=document.getElementById('confeti-capa');
+  const cols=['#FF4A2F','#FFC93F','#FF7A2F','#7ED957','#4EA5FF','#FF8FD8'];
+  for(let i=0;i<n;i++){
+    const c=document.createElement('div');c.className='confeti';
+    c.style.cssText=`left:${Math.random()*100}%;top:-20px;background:${cols[i%6]};
+      animation-duration:${1.6+Math.random()*1.6}s;transform:rotate(${Math.random()*360}deg)`;
+    capa.appendChild(c);
+    setTimeout(()=>c.remove(),3400);
+  }
+}
+
+/* ================== VOCABULARIO ================== */
+const FAMILIA=[
+  {es:'mamá', e:'🐉💛'},
+  {es:'papá', e:'🐲💙'},
+  {es:'hermano', e:'🐉💚'},
+  {es:'hermana', e:'🐉💗'},
+  {es:'abuela', e:'🐉👵✨'}
+];
+const COLORES=[
+  {es:'rojo', e:'🔴'},{es:'azul', e:'🔵'},{es:'verde', e:'🟢'},{es:'amarillo', e:'🟡'}
+];
+const NUMEROS=['uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'];
+
+/* ================== 1: ECLOSIÓN (timing) ================== */
+let calorTimer=null, calorPos=0, calorDir=1, calorVel=1.4, aciertos=0, zonaIni=38, zonaFin=62;
+function iniciarHuevo(){
+  aciertos=0; calorVel=1.4; zonaIni=38; zonaFin=62;
+  document.getElementById('grietas').textContent='';
+  document.getElementById('huevo-grande').textContent='🥚';
+  pintarZona();
+  pararHuevo();
+  calorTimer=setInterval(()=>{
+    calorPos+=calorDir*calorVel;
+    if(calorPos>=100){calorPos=100;calorDir=-1;}
+    if(calorPos<=0){calorPos=0;calorDir=1;}
+    document.getElementById('aguja-calor').style.left='calc('+calorPos+'% - 5px)';
+  },16);
+}
+function pararHuevo(){ if(calorTimer){clearInterval(calorTimer);calorTimer=null;} }
+function pintarZona(){
+  const z=document.getElementById('zona-caliente');
+  z.style.left=zonaIni+'%'; z.style.width=(zonaFin-zonaIni)+'%';
+}
+function golpeCalor(){
+  if(!calorTimer) return;
+  const h=document.getElementById('huevo-grande');
+  if(calorPos>=zonaIni && calorPos<=zonaFin){
+    aciertos++;
+    darXP(3); confeti(12); subirRacha();
+    h.classList.add('temblando'); setTimeout(()=>h.classList.remove('temblando'),600);
+    document.getElementById('grietas').textContent='⚡'.repeat(aciertos);
+    if(aciertos===1){h.textContent='🥚💥';document.getElementById('reto-huevo').innerHTML='¡UNO! 🔥 ¡La zona es más pequeña! ¡DOS!';zonaIni=42;zonaFin=58;calorVel=1.8;}
+    if(aciertos===2){h.textContent='🥚⚡';document.getElementById('reto-huevo').innerHTML='¡DOS! 🔥🔥 ¡Última! ¡Más rápida! ¡TRES!';zonaIni=45;zonaFin=55;calorVel=2.3;}
+    if(aciertos>=3){
+      pararHuevo();
+      h.textContent='🥚✨💥';
+      document.getElementById('reto-huevo').innerHTML='¡¡TRES!! ¡¡SE ABRE!! 🎉';
+      confeti(40);
+      setTimeout(()=>completarNivel('p-chispa',3),1200);
+      return;
+    }
+    pintarZona();
+  } else {
+    romperRacha();
+    h.style.transform='rotate(-8deg)';
+    setTimeout(()=>h.style.transform='',200);
+    document.getElementById('reto-huevo').innerHTML='❄️ ¡Frío! Espera la zona de FUEGO… ¡otra vez!';
+  }
+}
+
+/* ================== 3: FAMILIA (warm-up) ================== */
+let famIdx=0, ordenFam=[];
+function iniciarFamilia(){
+  famIdx=0;
+  ordenFam=[...FAMILIA.keys()].sort(()=>Math.random()-.5);
+  const cont=document.getElementById('lista-familia');cont.innerHTML='';
+  document.getElementById('nido').innerHTML='<span class="miembro-nido">🐣🔥<small>Chispa</small></span>';
+  [...FAMILIA].sort(()=>Math.random()-.5).forEach(m=>{
+    const c=document.createElement('button');c.className='carta';
+    c.innerHTML=`<span class="emoji">${m.e}</span><span class="nombre">${m.es}</span>`;
+    c.onclick=()=>elegirFamilia(c,m);
+    cont.appendChild(c);
+  });
+  ponerRetoFamilia();
+}
+function ponerRetoFamilia(){
+  const m=FAMILIA[ordenFam[famIdx]];
+  document.getElementById('reto-familia').innerHTML=`Busca a… <b>${m.es}</b> ${m.e} → Di: «¡Es ${m.es}!»`;
+}
+function elegirFamilia(carta,m){
+  const objetivo=FAMILIA[ordenFam[famIdx]];
+  if(m.es===objetivo.es){
+    carta.classList.add('correcta');carta.disabled=true;
+    const s=document.createElement('span');s.className='miembro-nido';
+    s.innerHTML=`${m.e}<small>${m.es}</small>`;
+    document.getElementById('nido').appendChild(s);
+    darXP(2);confeti(10);subirRacha();famIdx++;
+    if(famIdx>=FAMILIA.length){
+      document.getElementById('reto-familia').innerHTML='💛 ¡La familia está COMPLETA! Chispa dice: «¡GRACIAS!»';
+      setTimeout(()=>completarNivel('p-cadena',3),1400);
+    } else ponerRetoFamilia();
+  } else {
+    carta.classList.add('incorrecta');romperRacha();
+    setTimeout(()=>carta.classList.remove('incorrecta'),450);
+  }
+}
+
+/* ================== 4: RETO 1 — CADENA DE FUEGO (Simon) ================== */
+const CADENA_POOL=[
+  {es:'mamá', e:'🐉💛'},{es:'papá', e:'🐲💙'},{es:'rojo', e:'🔴'},
+  {es:'azul', e:'🔵'},{es:'tres', e:'3️⃣'},{es:'cinco', e:'5️⃣'}
+];
+let cadena=[], cadenaEntrada=0, cadenaRonda=0, cadenaBloqueada=true, mostrandoTimeouts=[];
+function iniciarCadena(){
+  cadenaRonda=0;
+  const rondas=document.getElementById('cadena-rondas');rondas.innerHTML='';
+  const total=dif().cadenaMax-1; // ronda 1 = 2 elementos … hasta cadenaMax
+  for(let i=0;i<total;i++){const s=document.createElement('span');s.textContent=i+2;rondas.appendChild(s);}
+  const cont=document.getElementById('lista-cadena');cont.innerHTML='';
+  CADENA_POOL.forEach(o=>{
+    const c=document.createElement('button');c.className='carta';
+    c.innerHTML=`<span class="emoji">${o.e}</span><span class="nombre">${o.es}</span>`;
+    c.onclick=()=>entradaCadena(c,o);
+    cont.appendChild(c);
+  });
+  nuevaCadena();
+}
+function nuevaCadena(){
+  mostrandoTimeouts.forEach(t=>clearTimeout(t));mostrandoTimeouts=[];
+  const largo=cadenaRonda+2;
+  cadena=[];
+  for(let i=0;i<largo;i++) cadena.push(CADENA_POOL[Math.floor(Math.random()*CADENA_POOL.length)]);
+  cadenaEntrada=0; cadenaBloqueada=true;
+  document.querySelectorAll('#cadena-rondas span').forEach((s,i)=>{
+    s.classList.toggle('actual',i===cadenaRonda);
+  });
+  document.getElementById('reto-cadena').innerHTML='👀 ¡MIRA y DI cada uno en voz alta!';
+  const esc=document.getElementById('cadena-escena');esc.innerHTML='';
+  cadena.forEach((o,i)=>{
+    mostrandoTimeouts.push(setTimeout(()=>{
+      esc.innerHTML+=`<span class="destello">${o.e}</span>`;
+    }, 800*(i+1)));
+  });
+  mostrandoTimeouts.push(setTimeout(()=>{
+    esc.textContent='❓'.repeat(largo);
+    document.getElementById('reto-cadena').innerHTML='🧠 ¡Ahora REPITE la cadena en orden! Dila mientras tocas.';
+    cadenaBloqueada=false;
+  }, 800*(cadena.length+1)+900));
+}
+function entradaCadena(carta,o){
+  if(cadenaBloqueada) return;
+  if(o.es===cadena[cadenaEntrada].es){
+    carta.classList.add('correcta');setTimeout(()=>carta.classList.remove('correcta'),400);
+    const esc=document.getElementById('cadena-escena');
+    const arr=esc.textContent.split('');arr[cadenaEntrada]=cadena[cadenaEntrada].e;
+    esc.textContent='';
+    cadena.forEach((c,i)=>{esc.innerHTML+= i<=cadenaEntrada?`<span>${c.e}</span>`:'❓';});
+    cadenaEntrada++;
+    if(cadenaEntrada>=cadena.length){
+      cadenaBloqueada=true;
+      document.querySelectorAll('#cadena-rondas span')[cadenaRonda].classList.add('ok');
+      darXP(3);confeti(15);subirRacha();
+      cadenaRonda++;
+      if(cadenaRonda>=dif().cadenaMax-1){
+        document.getElementById('reto-cadena').innerHTML='🏆 ¡CADENA COMPLETA! ¡Memoria de DRAGÓN!';
+        setTimeout(()=>completarNivel('p-gp',4),1500);
+      } else {
+        document.getElementById('reto-cadena').innerHTML='✅ ¡Perfecto! La cadena CRECE… 😈';
+        setTimeout(nuevaCadena,1500);
+      }
+    }
+  } else {
+    carta.classList.add('incorrecta');
+    setTimeout(()=>carta.classList.remove('incorrecta'),450);
+    cadenaBloqueada=true;
+    perderVida();
+    document.getElementById('reto-cadena').innerHTML='💔 ¡Uy! Mira la cadena OTRA VEZ… ¡concéntrate!';
+    setTimeout(nuevaCadena,1600);
+  }
+}
+
+/* ================== 5: GRANDE / PEQUEÑO ================== */
+const GP_ITEMS=[
+  {e:'🐘', r:'grande', mini:false},
+  {e:'🐜', r:'pequeño', mini:true},
+  {e:'🌋', r:'grande', mini:false},
+  {e:'🐣🔥', r:'pequeño', mini:true, extra:'¡Es Chispa!'},
+  {e:'🐲💙', r:'grande', mini:false, extra:'¡Es papá!'},
+  {e:'⭐', r:'pequeño', mini:true}
+];
+let gpIdx=0, gpOrden=[];
+function iniciarGP(){
+  gpIdx=0; gpOrden=[...GP_ITEMS].sort(()=>Math.random()-.5);
+  pintarGP();
+}
+function pintarGP(){
+  const it=gpOrden[gpIdx];
+  const o=document.getElementById('gp-objeto');
+  o.textContent=it.e; o.classList.toggle('mini',it.mini);
+  document.getElementById('gp-pregunta').textContent=(it.extra?it.extra+' ':'')+'¿Es GRANDE o pequeño?';
+  document.getElementById('gp-progreso').textContent=`${gpIdx+1} de ${gpOrden.length}`;
+}
+function responderGP(v){
+  const it=gpOrden[gpIdx];
+  const btn=document.querySelector(v==='grande'?'.boton-gp.grande':'.boton-gp.pequeno');
+  if(v===it.r){
+    btn.classList.add('correcta');setTimeout(()=>btn.classList.remove('correcta'),500);
+    darXP(2);confeti(8);subirRacha();gpIdx++;
+    if(gpIdx>=gpOrden.length){
+      document.getElementById('gp-pregunta').textContent='¡PERFECTO! Grande… pequeño… ¡lo tienes! 🎉';
+      setTimeout(()=>completarNivel('p-lava',3),1300);
+    } else pintarGP();
+  } else {
+    btn.classList.add('incorrecta');romperRacha();
+    setTimeout(()=>btn.classList.remove('incorrecta'),450);
+    document.getElementById('gp-pregunta').textContent='🤔 Mmm… ¡mira bien el tamaño! ¿Grande o pequeño?';
+  }
+}
+
+/* ================== 6: RETO 2 — LA LAVA SUBE ================== */
+const LAVA_PREGUNTAS=[
+  {q:'¿Quién es? 🐉💛', ops:['mamá','papá','abuela'], r:'mamá'},
+  {q:'¿Qué color es? 🔵', ops:['rojo','azul','verde'], r:'azul'},
+  {q:'¿Cuántos hay? 🧱🧱🧱🧱', ops:['tres','cuatro','cinco'], r:'cuatro'},
+  {q:'¿Quién es? 🐲💙', ops:['papá','hermana','mamá'], r:'papá'},
+  {q:'El 🐘 es…', ops:['grande','pequeño'], r:'grande'},
+  {q:'¿Quién es? 🐉👵✨', ops:['hermano','abuela','papá'], r:'abuela'}
+];
+let lavaIdx=0, lavaAltura=12, heroeAltura=16, lavaTimer=null;
+function iniciarLava(){
+  lavaIdx=0; lavaAltura=12; heroeAltura=16;
+  pintarLavaEstado();
+  document.getElementById('heroe-lava').textContent=estado.avatar+'🐣';
+  pintarPreguntaLava();
+  pararLava();
+  lavaTimer=setInterval(()=>{
+    lavaAltura=Math.min(85,lavaAltura+4);
+    pintarLavaEstado();
+    if(lavaAltura>=heroeAltura+2){ // la lava lo alcanzó
+      perderVida();
+      lavaAltura=12; heroeAltura=Math.max(16,heroeAltura);
+      pintarLavaEstado();
+      document.getElementById('reto-lava').innerHTML='🔥💔 ¡La lava te tocó! ¡RÁPIDO, responde para SUBIR!';
+    }
+  }, dif().lavaTick);
+}
+function pararLava(){ if(lavaTimer){clearInterval(lavaTimer);lavaTimer=null;} }
+function pintarLavaEstado(){
+  document.getElementById('lava-liquida').style.height=lavaAltura+'%';
+  document.getElementById('heroe-lava').style.bottom=heroeAltura+'%';
+}
+function pintarPreguntaLava(){
+  const p=LAVA_PREGUNTAS[lavaIdx];
+  document.getElementById('reto-lava').innerHTML=`(${lavaIdx+1}/6) ${p.q}`;
+  const cont=document.getElementById('lista-lava');cont.innerHTML='';
+  [...p.ops].sort(()=>Math.random()-.5).forEach(op=>{
+    const c=document.createElement('button');c.className='carta';
+    c.innerHTML=`<span class="nombre" style="font-size:1.25rem">${op}</span>`;
+    c.onclick=()=>{
+      if(op===p.r){
+        c.classList.add('correcta');
+        heroeAltura=Math.min(80,heroeAltura+11);
+        lavaAltura=Math.max(10,lavaAltura-5);
+        pintarLavaEstado();
+        darXP(2);subirRacha();lavaIdx++;
+        if(lavaIdx>=LAVA_PREGUNTAS.length){
+          pararLava();
+          document.getElementById('reto-lava').innerHTML='🏔️ ¡LLEGASTE ARRIBA! ¡Escapaste de la lava! 🎉';
+          document.getElementById('lista-lava').innerHTML='';
+          confeti(30);
+          setTimeout(()=>completarNivel('p-jefe',4),1500);
+        } else setTimeout(pintarPreguntaLava,500);
+      } else {
+        c.classList.add('incorrecta');romperRacha();
+        lavaAltura=Math.min(85,lavaAltura+6);
+        pintarLavaEstado();
+        setTimeout(()=>c.classList.remove('incorrecta'),450);
+      }
+    };
+    cont.appendChild(c);
+  });
+}
+
+/* ================== 7: JEFE — MAGMOR ================== */
+const JEFE_PREGUNTAS=[
+  {q:'«¿Quién es la 🐉💛 de Chispa?»', ops:['mamá','papá','hermano'], r:'mamá'},
+  {q:'«El volcán 🌋 es… ¿GRANDE o pequeño?»', ops:['grande','pequeño'], r:'grande'},
+  {q:'«¿Qué color es el fuego? 🔥»', ops:['azul','rojo','verde'], r:'rojo'},
+  {q:'«¡Cuenta mis ojos! 👁️👁️👁️👁️👁️»', ops:['cuatro','cinco','seis'], r:'cinco'},
+  {q:'«¿Chispa es grande?» (mira: 🐣)', ops:['¡SÍ!','¡NO!'], r:'¡NO!'}
+];
+let jefeIdx=0, jefeVida=5, relojTimer=null;
+function empezarJefe(){
+  jefeIdx=0; jefeVida=5;
+  document.getElementById('jefe-inicio').style.display='none';
+  pintarVidaJefe();
+  pintarPreguntaJefe();
+}
+function pintarVidaJefe(){
+  document.getElementById('magmor-vida').style.width=(jefeVida/5*100)+'%';
+  document.getElementById('magmor-vida-texto').textContent='MAGMOR ❤️ '+jefeVida+'/5';
+}
+function pintarPreguntaJefe(){
+  const p=JEFE_PREGUNTAS[jefeIdx];
+  document.getElementById('jefe-texto').textContent=p.q;
+  const cont=document.getElementById('lista-jefe');cont.innerHTML='';
+  [...p.ops].sort(()=>Math.random()-.5).forEach(op=>{
+    const c=document.createElement('button');c.className='carta';
+    c.innerHTML=`<span class="nombre" style="font-size:1.25rem">${op}</span>`;
+    c.onclick=()=>responderJefe(c,op,p);
+    cont.appendChild(c);
+  });
+  lanzarRelojJefe();
+}
+function lanzarRelojJefe(){
+  pararRelojJefe();
+  const barra=document.querySelector('#reloj-jefe>div');
+  barra.classList.remove('corriendo');barra.style.transition='none';barra.style.width='100%';
+  void barra.offsetWidth;
+  barra.classList.add('corriendo');
+  barra.style.transition='width '+dif().reloj+'ms linear';
+  barra.style.width='0%';
+  relojTimer=setTimeout(()=>{ // se acabó el tiempo
+    perderVida();
+    document.getElementById('jefe-texto').textContent='⏰ «¡JA JA! ¡Muy LENTO!» — ¡Otra vez, más rápido!';
+    document.getElementById('magmor-cara').textContent='🌋😈';
+    setTimeout(()=>{document.getElementById('magmor-cara').textContent='🌋👹';pintarPreguntaJefe();},1400);
+  }, dif().reloj);
+}
+function pararRelojJefe(){ if(relojTimer){clearTimeout(relojTimer);relojTimer=null;} }
+function responderJefe(carta,op,p){
+  if(op===p.r){
+    pararRelojJefe();
+    carta.classList.add('correcta');
+    jefeVida--; pintarVidaJefe();
+    const cara=document.getElementById('magmor-cara');
+    cara.classList.add('golpeado');setTimeout(()=>cara.classList.remove('golpeado'),500);
+    darXP(3);confeti(14);subirRacha();
+    jefeIdx++;
+    if(jefeVida<=0){
+      cara.textContent='🌋😵';
+      document.getElementById('jefe-texto').textContent='«¡NOOO! Eres… ¡MUY FUERTE! Pueden pasar…» 💫';
+      document.getElementById('lista-jefe').innerHTML='';
+      document.querySelector('#reloj-jefe>div').style.width='0%';
+      confeti(60);
+      darXP(5);
+      setTimeout(()=>{
+        cara.textContent='🌋😊';
+        document.getElementById('jefe-texto').textContent='Magmor sonríe: «Chispa y su familia… pueden vivir en MI volcán. 💛 ¡ADIÓS, HÉROE!»';
+        setTimeout(()=>completarNivel('p-historia2',4),2200);
+      },1800);
+    } else {
+      document.getElementById('jefe-texto').textContent='💥 ¡GOLPE! «¡Grrr! ¡Otra pregunta!»';
+      setTimeout(pintarPreguntaJefe,1100);
+    }
+  } else {
+    carta.classList.add('incorrecta');romperRacha();
+    setTimeout(()=>carta.classList.remove('incorrecta'),450);
+  }
+}
+
+/* ================== 8: HISTORIA CORTA ================== */
+function av(){return estado.avatar;}
+const HISTORIA2=[
+  {
+    escena:()=>`${av()} 🐣🔥 🐉💛🐲💙`,
+    texto:()=>`Chispa abraza a su mamá y a su papá. Mira a ${estado.nombre} y dice: «¡GRACIAS!» ¿Qué respondes?`,
+    en:'Chispa hugs her mom and dad and says THANK YOU! What do you answer? All three are correct — say your choice out loud!',
+    opciones:[
+      {e:'😊', t:'¡de nada!', ok:true},
+      {e:'💛', t:'¡adiós, Chispa!', ok:true},
+      {e:'🎉', t:'¡bravo!', ok:true}
+    ],
+    bien:()=>'🐣🔥💛 Chispa salta feliz. ¡La familia está junta!'
+  },
+  {
+    escena:()=>`${av()} 🐉 🐣🔥 ❓`,
+    texto:'De pronto… ¡Chispa abre la boca! Quiere DECIR algo… ¿La escuchas?',
+    en:'Suddenly Chispa opens her mouth — she is trying to SAY something! Do you want to listen? (Say ¡SÍ! loudly!)',
+    opciones:[
+      {e:'👂', t:'¡SÍ!', ok:true},
+      {e:'🙉', t:'¡NO!', ok:false, broma:'🐣😢 Chispa está triste… ¡escúchala, porfa!'}
+    ],
+    bien:()=>'🐣💬 Chispa dice: «Fa… fa… FAMI…» ¡¿Qué?! ¡Casi habla!'
+  }
+];
+let paso2=0;
+function pintarHistoria2(){
+  const h=HISTORIA2[paso2];
+  document.getElementById('historia2-escena').textContent=h.escena();
+  document.getElementById('historia2-texto').textContent=(typeof h.texto==='function')?h.texto():h.texto;
+  document.getElementById('historia2-en').textContent=h.en;
+  document.getElementById('historia2-paso').textContent=`Capítulo ${paso2+1} de ${HISTORIA2.length}`;
+  const cont=document.getElementById('historia2-opciones');cont.innerHTML='';
+  [...h.opciones].sort(()=>Math.random()-.5).forEach(op=>{
+    const c=document.createElement('button');c.className='carta';
+    c.innerHTML=`<span class="emoji">${op.e}</span><span class="nombre">${op.t}</span>`;
+    c.onclick=()=>{
+      if(op.ok){
+        document.getElementById('historia2-texto').textContent=h.bien();
+        cont.innerHTML='';
+        const esc=document.getElementById('historia2-escena');
+        esc.classList.add('impacto');setTimeout(()=>esc.classList.remove('impacto'),500);
+        darXP(3);confeti(15);
+        setTimeout(()=>{
+          paso2++;
+          if(paso2>=HISTORIA2.length) completarNivel('p-mapa',3);
+          else pintarHistoria2();
+        },1900);
+      } else {
+        c.classList.add('incorrecta');
+        if(op.broma) document.getElementById('historia2-texto').textContent=op.broma;
+        setTimeout(()=>{
+          c.classList.remove('incorrecta');
+          document.getElementById('historia2-texto').textContent=(typeof h.texto==='function')?h.texto():h.texto;
+        },1600);
+      }
+    };
+    cont.appendChild(c);
+  });
+}
+
+/* ================== 9: MAPA / CLIFFHANGER ================== */
+const ISLAS=[
+  {e:'🏝️', n:'Isla de los Bloques', estado:'completada'},
+  {e:'🌋', n:'El Volcán', estado:'completada'},
+  {e:'🧪', n:'El Laboratorio', estado:'bloqueada'},
+  {e:'🏀', n:'Isla del Deporte', estado:'bloqueada'}
+];
+function pintarMapa(){
+  const m=document.getElementById('mapa');m.innerHTML='';
+  ISLAS.forEach(i=>{
+    const d=document.createElement('div');d.className='isla-mapa '+i.estado;
+    d.innerHTML=`<div class="emoji">${i.e}</div><div class="nombre">${i.n}</div>`;
+    m.appendChild(d);
+  });
+}
+let toquesChispa=0;
+function tocarChispa(){
+  const c=document.getElementById('chispa-cliff');
+  toquesChispa++;
+  c.style.transform='scale(1.2)';setTimeout(()=>c.style.transform='',200);
+  if(toquesChispa===1){c.textContent='🐣🔥💬';document.getElementById('mapa-texto').innerHTML='Chispa dice: «Fa… fa…» ¡Toca otra vez!';}
+  if(toquesChispa===2){c.textContent='🐣🔥💭';document.getElementById('mapa-texto').innerHTML='«¡FA… MI…!» ¡Casi! ¡Una vez más!';}
+  if(toquesChispa>=3){
+    c.style.cursor='default';c.onclick=null;
+    document.getElementById('mapa-texto').innerHTML=
+      `🐣💬 «FAMI…» …¡y nada más! 😱 Capi dice: «En <b>EL LABORATORIO</b> 🧪 hay una máquina de PALABRAS. ¡Chispa dirá su primera palabra COMPLETA en la <b>MISIÓN 3</b>!» ¿Qué palabra será…?`;
+    document.getElementById('continuara').style.display='block';
+    document.getElementById('mapa-boton').style.display='flex';
+    confeti(25);
+  }
+}
+
+/* ================== 10: FINAL ================== */
+function finalizar(){
+  const cont=document.getElementById('palabras-aprendidas');cont.innerHTML='';
+  PALABRAS.forEach(p=>{const s=document.createElement('span');s.textContent=p;cont.appendChild(s);});
+  document.getElementById('stat-vidas').textContent=estado.vidas;
+  document.getElementById('stat-racha').textContent='x'+Math.max(1,estado.mejorRacha);
+  const f=new Date();
+  document.getElementById('fecha-hoy').textContent=
+    'Otorgada por el profe '+estado.profe+' · '+f.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+  confeti(80);
+  setTimeout(()=>confeti(50),900);
+}
+function reiniciar(){location.reload();}
+
+/* ================== CONFIG ================== */
+function aplicarPerfil(){
+  document.getElementById('jugador-nombre').textContent=estado.nombre;
+  document.getElementById('jugador-avatar').textContent=estado.avatar;
+  document.getElementById('insignia-avatar').textContent=estado.avatar;
+  document.querySelectorAll('.nombre-jugador').forEach(el=>el.textContent=estado.nombre);
+}
+document.getElementById('btn-config').onclick=()=>{
+  document.getElementById('cfg-nombre').value=estado.nombre;
+  document.getElementById('cfg-profe').value=estado.profe;
+  document.getElementById('cfg-avatar').value=estado.avatar;
+  document.getElementById('cfg-dificultad').value=estado.dificultad;
+  document.getElementById('panel-config').classList.add('abierto');
+};
+function guardarConfig(){
+  const n=document.getElementById('cfg-nombre').value.trim();
+  const p=document.getElementById('cfg-profe').value.trim();
+  if(n){estado.nombre=n;localStorage.setItem('misla_nombre',n);}
+  if(p){estado.profe=p;localStorage.setItem('misla_profe',p);}
+  estado.avatar=document.getElementById('cfg-avatar').value;
+  localStorage.setItem('misla_avatar',estado.avatar);
+  estado.dificultad=document.getElementById('cfg-dificultad').value;
+  localStorage.setItem('misla_dif',estado.dificultad);
+  const apoyo=document.getElementById('cfg-apoyo').value;
+  document.getElementById('btn-en').style.display = apoyo==='en' ? '' : 'none';
+  if(apoyo!=='en') document.body.classList.remove('mostrar-en');
+  aplicarPerfil();
+  document.getElementById('panel-config').classList.remove('abierto');
+}
+
+/* ================== EN + AYUDA + ATAJOS ================== */
+document.getElementById('btn-en').onclick=()=>document.body.classList.toggle('mostrar-en');
+document.getElementById('btn-profe').onclick=()=>document.getElementById('ayuda-profe').classList.toggle('abierto');
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  if(e.key==='p'||e.key==='P')document.getElementById('ayuda-profe').classList.toggle('abierto');
+  if(e.key==='e'||e.key==='E')document.body.classList.toggle('mostrar-en');
+  if(e.key==='ArrowRight')saltar();
+  if(e.key==='v'||e.key==='V')recuperarVida();
+});
+
+const GUIA={
+  'p-titulo':{t:'min 0–3',c:['Conecta con la Misión 1: «¿Recuerdas el huevo? 🥚 ¡HOY se abre!»','Presenta el MODO RETO con drama: «Esta misión es difícil… ¿aceptas?» — que él grite «¡SÍ!»','Muestra los 3 corazones ❤️: «Si te equivocas, pierdes uno. ¡Pero Capi siempre te ayuda!»']},
+  'p-huevo':{t:'min 3–8',c:['Reto de puntería: aguja en zona de fuego. Cada golpe exitoso = contar en voz alta (uno, dos, tres).','La zona se ENCOGE y la aguja se acelera cada acierto: nómbralo, «¡más difícil!» crea orgullo.','Si le cuesta mucho, tú marcas el ritmo: «espera… espera… ¡AHORA!»']},
+  'p-chispa':{t:'min 8–10',c:['¡Momento emocional! Voz de bebé para Chispa: «¿Mamá…? ¿Papá…?»','Introduce «la familia» con gesto de abrazo.','Pregúntale en inglés rápido: «Who is in YOUR family?» — puente personal.']},
+  'p-familia':{t:'min 10–16',c:['Warm-up SIN vidas. TPR: mamá = brazos de abrazo, papá = voz grave, abuela = voz dulce.','Él dice la palabra → tú (o él) hace clic. Repite cada palabra 2 veces mínimo.','Personaliza: «¿Tu mamá se llama…?» → «Mi mamá se llama YuHua» si él quiere.']},
+  'p-cadena':{t:'min 16–24',c:['EL GRAN RETO de memoria. Regla de oro: debe DECIR cada símbolo cuando aparece — decir en voz alta ES la estrategia de memoria.','Empieza con 2 y crece. Si pierde una vida, normaliza: «¡los héroes fallan y repiten!»','Celebra la ronda larga como récord mundial: «¡¿CINCO?! ¡NADIE hace cinco!»']},
+  'p-gp':{t:'min 24–29',c:['TPR total: GRANDE = brazos gigantes + vozarrón, pequeño = dedos chiquitos + vocecita.','Que se levante de la silla para GRANDE. Gasta energía = gana foco.','Circling: «¿El elefante es pequeño? ¡NO! ¿Es grande? ¡SÍ, es grande!»']},
+  'p-lava':{t:'min 29–35',c:['Presión de tiempo REAL pero amable: la lava sube sola cada pocos segundos.','Mezcla repaso (colores, números) con familia — la revisión va escondida en el reto.','Narra como comentarista deportivo: «¡La lava sube! ¡¿Podrá escapar?!»']},
+  'p-jefe':{t:'min 35–43',c:['LA BATALLA. Voz de monstruo para Magmor (grave, lento, risa malvada).','Hay CRONÓMETRO: si el reloj lo estresa, cambia a dificultad Suave en ⚙️ (12 seg).','Que GRITE las respuestas como grito de guerra. Cada acierto = golpe al jefe.','Tecla V = devolverle una vida discretamente si lo necesita.']},
+  'p-historia2':{t:'min 43–46',c:['Bajada de adrenalina: momento tierno de la familia reunida.','Capítulo 2 = semilla del cliffhanger: Chispa INTENTA hablar.']},
+  'p-mapa':{t:'min 46–48',c:['EL GANCHO: Chispa dice «FAMI…» y se corta. ¡Deja el misterio!','Pregunta: «¿Qué palabra será? ¿Familia? ¿Fama? 🤔» — que adivine.','Muestra el Laboratorio 🧪 desbloqueándose: Misión 3 = máquina de palabras + diseñar SU criatura.']},
+  'p-final':{t:'min 48–50',c:['Lee la insignia con ceremonia. ¡Esta vez tiene ESTADÍSTICAS (vidas y racha)!','Compara con Misión 1: «La primera misión era fácil… ¡esta era DIFÍCIL y GANASTE!» — mensaje de esfuerzo.','Despedida en personaje: «El Laboratorio te espera… 🧪»']}
+};
+function actualizarAyuda(id){
+  const g=GUIA[id]||{t:'',c:[]};
+  document.getElementById('ayuda-tiempo').textContent='⏱ '+g.t;
+  const ul=document.getElementById('ayuda-contenido');ul.innerHTML='';
+  g.c.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li);});
+}
+
+/* ================== INICIO ================== */
+aplicarPerfil();
+actualizarAyuda('p-titulo');
+
+</script>
+</body>
+</html>

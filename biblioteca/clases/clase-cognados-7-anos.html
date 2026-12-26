@@ -1,0 +1,714 @@
+<!--META
+titulo: ¡Palabras Gemelas!
+tema: los cognados inglés-español
+objetivo: Reconoce que ya sabe cientos de palabras en español y se atreve a decirlas en voz alta.
+nivel: A0
+edad: 6-8
+duracion: 50
+personaje: ninguno
+serie: ninguna
+mecanicas: emparejar, toca el intruso
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¡Palabras Gemelas! · Clase de cognados · 7 años</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2b2350; --ink-2:#5a5185; --ink-3:#918bb3;
+  --paper:#f5f1ff; --card:#ffffff; --line:#e5dcff;
+  --mango:#ff9f1c; --mango-s:#fff0d6;
+  --sandia:#ff5c8a; --sandia-s:#ffe3ec;
+  --cielo:#2ec4ff; --cielo-s:#dcf4ff;
+  --lima:#3fd48b; --lima-s:#dcfaeb;
+  --uva:#8b5cf6; --uva-s:#eee6ff;
+  --disp:'Baloo 2',system-ui,sans-serif;
+  --body:'Nunito',system-ui,sans-serif;
+  --mono:'Space Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(circle at 12% 18%, #ffe9f2 0 22%, transparent 22.5%),
+    radial-gradient(circle at 88% 12%, #ddf5ff 0 18%, transparent 18.5%),
+    radial-gradient(circle at 80% 88%, #e6ffef 0 20%, transparent 20.5%),
+    var(--paper);
+}
+
+/* ---------- barra ---------- */
+#bar{position:fixed;top:0;left:0;right:0;height:62px;z-index:60;display:flex;align-items:center;
+  gap:14px;padding:0 18px;background:rgba(245,241,255,.92);backdrop-filter:blur(10px);
+  border-bottom:3px solid var(--line)}
+.brand{width:40px;height:40px;border-radius:14px;background:var(--uva);color:#fff;flex:none;
+  font-family:var(--disp);font-weight:800;font-size:22px;display:flex;align-items:center;
+  justify-content:center;transform:rotate(-6deg);box-shadow:0 4px 0 #6d3fe0}
+.who{font-family:var(--disp);font-size:16px;font-weight:700;color:var(--ink);flex:none;line-height:1.1}
+.who small{display:block;font-family:var(--body);font-size:11px;font-weight:700;color:var(--ink-3);
+  letter-spacing:.4px;text-transform:uppercase}
+#chips{display:flex;gap:5px;flex:1;justify-content:center;overflow:hidden}
+.chip{width:11px;height:11px;border-radius:50%;background:#d6cdf5;border:none;cursor:pointer;padding:0;
+  transition:.18s}
+.chip:hover{background:var(--uva);transform:scale(1.3)}
+.chip[data-on="1"]{background:var(--mango);width:28px;border-radius:6px}
+.chip:focus-visible{outline:3px solid var(--uva);outline-offset:2px}
+.tools{display:flex;align-items:center;gap:8px;flex:none}
+.tbtn{font-family:var(--body);font-size:12px;font-weight:900;letter-spacing:.4px;background:var(--card);
+  border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:7px 12px;cursor:pointer;
+  color:var(--ink-2);transition:.14s}
+.tbtn:hover{border-color:var(--uva);color:var(--uva)}
+.tbtn[data-on="1"]{background:var(--uva);color:#fff;border-color:#6d3fe0}
+.tbtn:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+#clock{font-family:var(--mono);font-size:13px;font-weight:700;background:var(--card);
+  border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:6px 10px;
+  min-width:68px;text-align:center}
+#clock[data-over="1"]{background:var(--sandia-s);border-color:var(--sandia);color:#c2245a}
+
+/* ---------- escenario ---------- */
+#stage{position:absolute;inset:62px 0 74px;display:flex;align-items:center;justify-content:center;
+  padding:24px 34px;overflow-y:auto}
+.step{display:none;width:100%;max-width:1120px;animation:pop .38s cubic-bezier(.2,.9,.3,1.2)}
+.step[data-live="1"]{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step{animation:none}*{transition:none!important;animation:none!important}}
+
+.kicker{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.kicker .mm{font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;background:var(--ink);
+  border-radius:8px;padding:4px 9px}
+.kicker .lb{font-family:var(--disp);font-size:15px;font-weight:800;color:var(--uva);letter-spacing:.3px}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(30px,4.4vw,56px);line-height:1.02;
+  letter-spacing:-1px;margin-bottom:10px}
+h1 .g{color:var(--ink-3);font-weight:500}
+h1 em{font-style:normal;color:var(--sandia)}
+.sub{font-size:16px;line-height:1.6;color:var(--ink-2);max-width:780px;margin-bottom:20px;font-weight:600}
+.sub b{color:var(--ink);font-weight:900}
+
+.cue{margin-top:20px;border:3px dashed var(--mango);background:var(--mango-s);border-radius:18px;
+  padding:13px 18px;font-size:13.5px;line-height:1.6;color:#8a4d00;max-width:860px;font-weight:600}
+.cue b{color:#5f3500;font-weight:900}
+.cue .tag{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:#c07a10;display:block;margin-bottom:4px}
+
+.badge{display:inline-block;font-family:var(--disp);font-size:14px;font-weight:800;letter-spacing:.4px;
+  border-radius:999px;padding:6px 16px;margin-bottom:14px;transform:rotate(-1.5deg)}
+.b-mango{background:var(--mango-s);color:#b56800;border:2px solid var(--mango)}
+.b-lima{background:var(--lima-s);color:#0f8a50;border:2px solid var(--lima)}
+.b-cielo{background:var(--cielo-s);color:#0b7fa8;border:2px solid var(--cielo)}
+.b-uva{background:var(--uva-s);color:var(--uva);border:2px solid var(--uva)}
+.b-sandia{background:var(--sandia-s);color:#c2245a;border:2px solid var(--sandia)}
+
+/* ---------- palabras que suenan ---------- */
+.say{font-family:var(--disp);cursor:pointer;background:var(--card);border:3px solid var(--line);
+  border-bottom-width:6px;border-radius:18px;transition:.14s;color:var(--ink);display:inline-flex;
+  align-items:center;justify-content:center;text-align:center;gap:8px;line-height:1.1;position:relative;
+  user-select:none;font-weight:800}
+.say:hover{border-color:var(--uva);color:var(--uva);transform:translateY(-3px) rotate(-1deg)}
+.say:active{transform:translateY(1px)}
+.say:focus-visible{outline:3px solid var(--mango);outline-offset:3px}
+.say[data-ring="1"]{border-color:var(--mango);background:var(--mango-s);color:#a85f00;
+  animation:jump .42s cubic-bezier(.3,1.4,.4,1)}
+@keyframes jump{0%{transform:scale(1)}40%{transform:scale(1.12) rotate(2deg)}100%{transform:scale(1)}}
+
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:11px}
+.tiles .say{flex-direction:column;padding:16px 6px 12px;font-size:clamp(13px,1.35vw,18px)}
+.tiles .say .emo{font-size:clamp(26px,3vw,38px);margin-bottom:5px;line-height:1}
+.tiles .say .en{font-family:var(--body);font-size:11px;font-weight:700;color:var(--ink-3);margin-top:5px;
+  opacity:0;height:0;transition:.2s}
+.tiles[data-en="1"] .say .en{opacity:1;height:auto}
+
+.row-w{display:flex;flex-wrap:wrap;gap:11px}
+.row-w .say{font-size:clamp(19px,2.3vw,30px);padding:15px 24px}
+.row-w .say .emo{font-size:1.1em}
+
+.lines{display:flex;flex-direction:column;gap:9px;max-width:900px}
+.lines .say{justify-content:flex-start;text-align:left;font-size:clamp(17px,1.9vw,25px);padding:13px 20px;
+  width:100%}
+.lines .say .en{font-family:var(--body);font-size:12.5px;font-weight:700;color:var(--ink-3);margin-left:auto;
+  flex:none;padding-left:16px}
+
+/* ---------- la máquina (elemento estrella) ---------- */
+.machine{background:var(--card);border:4px solid var(--ink);border-radius:26px;padding:22px;
+  max-width:860px;box-shadow:8px 8px 0 var(--uva)}
+.machine .slot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.mword{font-family:var(--disp);font-size:clamp(22px,3.4vw,44px);font-weight:800;text-align:center;
+  border-radius:18px;padding:18px 10px}
+.mword.in{background:var(--cielo-s);color:#0b7fa8}
+.mword.out{background:var(--mango-s);color:#b56800;cursor:pointer}
+.mword.out[data-new="1"]{animation:jump .5s}
+.gear{font-size:clamp(34px,5vw,60px);animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.machine .foot{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+
+/* ---------- juegos ---------- */
+.hunt{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:900px}
+.hunt button{font-family:var(--disp);font-size:clamp(16px,2vw,26px);font-weight:800;background:var(--card);
+  border:3px solid var(--line);border-bottom-width:6px;border-radius:18px;padding:20px 8px;cursor:pointer;
+  color:var(--ink);transition:.15s}
+.hunt button:hover{transform:translateY(-3px);border-color:var(--uva)}
+.hunt button[data-st="ok"]{background:var(--lima-s);border-color:var(--lima);color:#0f8a50}
+.hunt button[data-st="no"]{background:var(--sandia-s);border-color:var(--sandia);color:#c2245a;
+  animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.scoreline{font-family:var(--disp);font-size:19px;font-weight:800;margin-top:14px;color:var(--ink-2)}
+
+.match{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:820px}
+.mcol{display:flex;flex-direction:column;gap:9px}
+.mcol button{font-family:var(--disp);font-size:clamp(15px,1.8vw,22px);font-weight:800;background:var(--card);
+  border:3px solid var(--line);border-bottom-width:5px;border-radius:14px;padding:13px 12px;cursor:pointer;
+  color:var(--ink);transition:.14s}
+.mcol button:hover{border-color:var(--cielo)}
+.mcol button[data-sel="1"]{background:var(--cielo-s);border-color:var(--cielo);color:#0b7fa8}
+.mcol button[data-done="1"]{background:var(--lima-s);border-color:var(--lima);color:#0f8a50;
+  cursor:default;opacity:.75}
+.mcol button[data-bad="1"]{animation:shake .35s}
+.mhead{font-family:var(--disp);font-weight:800;font-size:15px;color:var(--ink-3);margin-bottom:2px;
+  text-align:center;letter-spacing:.5px}
+
+/* ---------- falsos amigos ---------- */
+.traps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:900px}
+.trap{background:var(--card);border:3px solid var(--sandia);border-radius:20px;padding:16px 18px;
+  display:flex;gap:14px;align-items:center}
+.trap .big{font-size:40px;flex:none}
+.trap .t{font-family:var(--disp);font-size:26px;font-weight:800;color:var(--sandia)}
+.trap p{font-size:13.5px;font-weight:700;color:var(--ink-2);line-height:1.5}
+.trap p b{color:var(--ink)}
+
+/* ---------- otros ---------- */
+.big-num{font-family:var(--disp);font-weight:800;font-size:clamp(90px,15vw,210px);line-height:.82;
+  letter-spacing:-6px;color:var(--mango);text-shadow:7px 7px 0 var(--mango-s)}
+.read-box{background:var(--card);border:4px dashed var(--cielo);border-radius:22px;padding:26px 24px;
+  text-align:center;max-width:900px}
+.read-box .say{border:none;background:transparent;font-size:clamp(20px,2.6vw,34px);padding:9px 10px;
+  display:block;width:100%}
+.read-box .say:hover{background:var(--cielo-s);transform:none}
+.mapq{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1000px}
+.q{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:18px}
+.q .t{font-family:var(--disp);font-weight:800;font-size:34px;line-height:1;color:var(--uva)}
+.q .m{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--ink-3);letter-spacing:1px;
+  margin:6px 0 9px}
+.q p{font-size:13px;line-height:1.55;color:var(--ink-2);font-weight:600}
+.q[data-hot="1"]{background:var(--uva);border-color:#6d3fe0}
+.q[data-hot="1"] .t,.q[data-hot="1"] p{color:#fff}
+.q[data-hot="1"] .m{color:#d9c9ff}
+.note{font-size:13.5px;color:var(--ink-3);margin-top:14px;font-weight:700}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:960px}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:18px 20px}
+.panel h3{font-family:var(--disp);font-size:19px;font-weight:800;margin-bottom:11px}
+.panel .lines .say{font-size:clamp(14px,1.5vw,19px);padding:11px 14px}
+
+/* ---------- pie ---------- */
+#foot{position:fixed;bottom:0;left:0;right:0;height:74px;z-index:60;display:flex;align-items:center;
+  justify-content:space-between;padding:0 18px;background:rgba(245,241,255,.92);backdrop-filter:blur(10px);
+  border-top:3px solid var(--line)}
+.nav{display:flex;gap:9px;align-items:center}
+.nbtn{font-family:var(--disp);font-size:15px;font-weight:800;background:var(--card);border:3px solid var(--line);
+  border-bottom-width:5px;border-radius:14px;padding:9px 18px;cursor:pointer;color:var(--ink-2);transition:.14s}
+.nbtn:hover{border-color:var(--uva);color:var(--uva)}
+.nbtn.pri{background:var(--mango);color:#fff;border-color:#d97d00}
+.nbtn.pri:hover{background:#ff8f00;color:#fff}
+.nbtn:focus-visible{outline:3px solid var(--uva);outline-offset:2px}
+#pos{font-family:var(--mono);font-size:12px;color:var(--ink-3);font-weight:700}
+.stars{display:flex;align-items:center;gap:10px;background:var(--card);border:3px solid var(--line);
+  border-bottom-width:5px;border-radius:16px;padding:6px 8px 6px 14px}
+.stars .lb{font-family:var(--disp);font-size:14px;font-weight:800;color:var(--ink-2)}
+.stars .n{font-family:var(--disp);font-weight:800;font-size:24px;min-width:34px;text-align:center;
+  color:var(--mango)}
+.stars .n[data-hit="1"]{color:var(--lima)}
+.stars button{width:30px;height:30px;border-radius:10px;border:2px solid var(--line);background:var(--paper);
+  cursor:pointer;font-size:16px;font-weight:900;color:var(--ink-2);line-height:1;transition:.13s}
+.stars button:hover{background:var(--mango);color:#fff;border-color:var(--mango)}
+.keys{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);font-weight:700}
+.keys kbd{background:var(--card);border:2px solid var(--line);border-bottom-width:3px;border-radius:6px;
+  padding:2px 6px;font-family:var(--mono);font-size:10px;color:var(--ink-2)}
+
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.conf{position:absolute;width:11px;height:15px;border-radius:3px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+
+@media(max-width:900px){
+  .tiles{grid-template-columns:repeat(3,1fr)}
+  .hunt{grid-template-columns:repeat(2,1fr)}
+  .duo,.traps,.match{grid-template-columns:1fr}
+  .mapq{grid-template-columns:1fr 1fr}
+  .keys{display:none}
+  #stage{padding:16px 14px}
+  .machine .slot{grid-template-columns:1fr;gap:8px}
+  .gear{justify-self:center}
+}
+</style>
+</head>
+<body>
+
+<div id="bar">
+  <div class="brand">¡S!</div>
+  <div class="who">Palabras Gemelas<small>Clase de cognados · 7 años</small></div>
+  <div id="chips"></div>
+  <div class="tools">
+    <button class="tbtn" id="slow" aria-pressed="false" title="Hablar despacito">🐢 DESPACITO</button>
+    <button class="tbtn" id="tstart">▶ RELOJ</button>
+    <div id="clock">00:00</div>
+  </div>
+</div>
+
+<div id="stage"></div>
+<div id="confetti" aria-hidden="true"></div>
+
+<div id="foot">
+  <div class="nav">
+    <button class="nbtn" id="prev">← Atrás</button>
+    <button class="nbtn pri" id="next">Siguiente →</button>
+    <span id="pos"></span>
+  </div>
+  <div class="keys">
+    <kbd>←</kbd> <kbd>→</kbd> cambiar · <kbd>clic</kbd> en una palabra para oírla · <kbd>D</kbd> despacito · <kbd>Espacio</kbd> +1 estrella
+  </div>
+  <div class="stars">
+    <span class="lb">⭐ Estrellas</span>
+    <span class="n" id="tn">0</span>
+    <button id="tplus" title="Sumar estrella (Espacio)">+</button>
+    <button id="tminus" title="Quitar estrella">−</button>
+  </div>
+</div>
+
+<script>
+/* ================= datos ================= */
+const ANIMALES=[["elefante","elephant","🐘"],["tigre","tiger","🐅"],["león","lion","🦁"],
+["gorila","gorilla","🦍"],["jirafa","giraffe","🦒"],["hipopótamo","hippopotamus","🦛"],
+["cocodrilo","crocodile","🐊"],["delfín","dolphin","🐬"],["serpiente","serpent","🐍"],
+["insecto","insect","🐛"],["camello","camel","🐫"],["pingüino","penguin","🐧"]];
+
+const COMIDA=[["chocolate","chocolate","🍫"],["banana","banana","🍌"],["tomate","tomato","🍅"],
+["limón","lemon","🍋"],["melón","melon","🍈"],["pizza","pizza","🍕"],
+["hamburguesa","hamburger","🍔"],["espagueti","spaghetti","🍝"],["cereal","cereal","🥣"],
+["yogur","yogurt","🥛"],["sándwich","sandwich","🥪"],["brócoli","broccoli","🥦"]];
+
+const COSAS=[["teléfono","telephone","📱"],["robot","robot","🤖"],["bicicleta","bicycle","🚲"],
+["tren","train","🚆"],["taxi","taxi","🚕"],["autobús","bus","🚌"],
+["piano","piano","🎹"],["guitarra","guitar","🎸"],["radio","radio","📻"],
+["computadora","computer","💻"],["televisión","television","📺"],["mapa","map","🗺️"]];
+
+const LUGARES=[["hospital","hospital","🏥"],["hotel","hotel","🏨"],["restaurante","restaurant","🍽️"],
+["parque","park","🌳"],["museo","museum","🏛️"],["supermercado","supermarket","🛒"],
+["cine","cinema","🎬"],["zoo","zoo","🦓"]];
+
+const PERSONAS=[["doctor","doctor","🩺"],["actor","actor","🎭"],["artista","artist","🎨"],
+["pirata","pirate","🏴‍☠️"],["princesa","princess","👑"],["dinosaurio","dinosaur","🦕"],
+["monstruo","monster","👾"],["astronauta","astronaut","🚀"],["familia","family","👨‍👩‍👧"],
+["profesor","professor","👩‍🏫"],["gigante","giant","🧌"],["campeón","champion","🏆"]];
+
+const GRANDES=[["fantástico","fantastic"],["importante","important"],["delicioso","delicious"],
+["terrible","terrible"],["famoso","famous"],["especial","special"],["favorito","favourite"],
+["elegante","elegant"],["perfecto","perfect"],["horrible","horrible"]];
+
+const CION=[["invitation","invitación"],["information","información"],["decoration","decoración"],
+["action","acción"],["attention","atención"],["imagination","imaginación"],
+["celebration","celebración"],["television","televisión"]];
+
+/* ================= pasos ================= */
+const STEPS=[];const S=o=>STEPS.push(o);
+
+S({mm:"00–03",lb:"¡Hola!",html:`
+ <h1>¡Hola!<br><span class="g">¿Cómo te llamas?</span></h1>
+ <div class="sub">Toca cada palabra con el dedo o con el ratón y <b>escúchala</b>. Después dila tú, bien fuerte.</div>
+ <div class="row-w">
+   <button class="say"><span class="emo">👋</span>¡Hola!</button>
+   <button class="say"><span class="emo">😊</span>Me llamo…</button>
+   <button class="say"><span class="emo">🤝</span>¡Mucho gusto!</button>
+   <button class="say"><span class="emo">🎈</span>¡Muy bien!</button>
+ </div>
+ <div class="cue"><span class="tag">Para el profe</span>
+  Entra hablando español, sin traducir. Señálate, di tu nombre y <b>espera en silencio 3 segundos</b>.
+  Cuando conteste: aplauso enorme y una estrella. <b>Primera estrella en el minuto uno.</b></div>`});
+
+S({mm:"03–06",lb:"El gran secreto",html:`
+ <span class="badge b-uva">🤫 UN SECRETO MUY GRANDE</span>
+ <h1>Tú ya sabes<br><span class="g">un montón de español.</span></h1>
+ <div class="sub">Hay palabras que son <b>gemelas</b>: se escriben casi igual en inglés y en español.
+   Se llaman <b>cognados</b>. ¡Hoy vamos a cazarlas todas!</div>
+ <div class="row-w">
+   <button class="say"><span class="emo">🍫</span>chocolate</button>
+   <button class="say"><span class="emo">🤖</span>robot</button>
+   <button class="say"><span class="emo">🍕</span>pizza</button>
+   <button class="say"><span class="emo">🏥</span>hospital</button>
+ </div>
+ <div class="cue"><span class="tag">Para el profe</span>
+  Enséñale las cuatro y pregúntale qué significan. Cuando acierte las cuatro:
+  <b>"¡Acabas de leer español!"</b> Ese es el enganche de toda la clase.</div>`});
+
+S({mm:"06–09",lb:"La máquina de gemelas",html:`
+ <h1>La Máquina de<br><span class="g">Palabras Gemelas</span></h1>
+ <div class="sub">Metemos una palabra en <b>inglés</b>… y sale su gemela en <b>español</b>. ¡Dale al botón!</div>
+ <div class="machine">
+   <div class="slot">
+     <div class="mword in" id="m-in">chocolate</div>
+     <div class="gear">⚙️</div>
+     <div class="mword out say" id="m-out" data-say="chocolate">chocolate</div>
+   </div>
+   <div class="foot">
+     <button class="nbtn pri" id="m-go">🎰 ¡Otra palabra!</button>
+     <button class="nbtn" id="m-say">🔊 Oír la gemela</button>
+   </div>
+ </div>
+ <div class="cue"><span class="tag">Para el profe</span>
+  Antes de pulsar, que <b>adivine él</b> cómo suena en español. Adivinar es lo que fija la palabra;
+  la máquina solo confirma.</div>`});
+
+S({mm:"09–14",lb:"Safari de animales",html:`
+ <span class="badge b-lima">🦁 SAFARI DE COGNADOS</span>
+ <h1>Doce animales.<br><span class="g">¿Los entiendes todos?</span></h1>
+ <div class="tiles" id="t-animales"></div>
+ <div style="margin-top:14px"><button class="nbtn" data-en="t-animales">Ver el inglés</button></div>
+ <div class="cue"><span class="tag">Para el profe</span>
+  Que los diga <b>él primero</b> y tú solo confirmas. El botón de inglés, únicamente al final.
+  Una estrella por cada cinco palabras dichas en voz alta.</div>`});
+
+S({mm:"14–18",lb:"Juego 1 · Caza",html:`
+ <span class="badge b-mango">🎯 JUEGO: CAZA LOS COGNADOS</span>
+ <h1>Toca solo las gemelas.<br><span class="g">Hay seis escondidas.</span></h1>
+ <div class="sub">Si la palabra se parece al inglés, ¡es tuya! Si no se parece, no la toques.</div>
+ <div class="hunt" id="hunt"></div>
+ <div class="scoreline" id="hunt-score">Encontradas: 0 de 6</div>`});
+
+S({mm:"18–22",lb:"Comida deliciosa",html:`
+ <span class="badge b-sandia">🍫 ¡QUÉ HAMBRE!</span>
+ <h1>Comida gemela.<br><span class="g">Deliciosa en dos idiomas.</span></h1>
+ <div class="tiles" id="t-comida"></div>
+ <div style="margin-top:14px"><button class="nbtn" data-en="t-comida">Ver el inglés</button></div>
+ <div class="cue"><span class="tag">Para el profe</span>
+  Pregunta cuál le gusta y cuál no: <b>"Me gusta la pizza"</b> / <b>"No me gusta el brócoli"</b>.
+  Primera frase completa del día, y sale sola.</div>`});
+
+S({mm:"22–25",lb:"Máquina de frases",html:`
+ <h1>Fábrica de frases<br><span class="g">un poco locas.</span></h1>
+ <div class="sub">Pulsa el botón y lee la frase en voz alta. Cuanto más rara, mejor.</div>
+ <div class="read-box">
+   <button class="say" id="sent" style="font-size:clamp(22px,3.2vw,40px)">El elefante come chocolate.</button>
+ </div>
+ <div class="row-w" style="margin-top:16px;justify-content:center">
+   <button class="nbtn pri" id="sent-go">🎲 ¡Otra frase!</button>
+ </div>
+ <div class="cue"><span class="tag">Para el profe</span>
+  Que la lea él y luego la <b>dibuje en el aire</b> o la actúe. Reírse aquí vale tanto como repetir.</div>`});
+
+S({mm:"25–29",lb:"Cosas y trastos",html:`
+ <h1>Cosas de casa<br><span class="g">y de la calle.</span></h1>
+ <div class="tiles" id="t-cosas"></div>
+ <div style="margin-top:14px"><button class="nbtn" data-en="t-cosas">Ver el inglés</button></div>`});
+
+S({mm:"29–32",lb:"Lugares",html:`
+ <h1>Sitios a los que<br><span class="g">ya sabes ir.</span></h1>
+ <div class="tiles" id="t-lugares"></div>
+ <div style="margin-top:14px"><button class="nbtn" data-en="t-lugares">Ver el inglés</button></div>
+ <div class="cue"><span class="tag">Para el profe</span>
+  Juego rápido: tú dices <i>"tengo hambre"</i> y él señala <b>restaurante</b>. Tres o cuatro rondas, no más.</div>`});
+
+S({mm:"32–37",lb:"Juego 2 · Parejas",html:`
+ <span class="badge b-cielo">🧩 JUEGO: ENCUENTRA LA PAREJA</span>
+ <h1>Une cada gemela<br><span class="g">con su hermana inglesa.</span></h1>
+ <div class="sub">Toca una palabra de la izquierda y luego su pareja de la derecha.</div>
+ <div class="match">
+   <div><div class="mhead">ESPAÑOL</div><div class="mcol" id="m-es"></div></div>
+   <div><div class="mhead">INGLÉS</div><div class="mcol" id="m-en"></div></div>
+ </div>
+ <div class="scoreline" id="match-score">Parejas: 0 de 6</div>`});
+
+S({mm:"37–41",lb:"Héroes y monstruos",html:`
+ <span class="badge b-uva">🦕 PERSONAJES</span>
+ <h1>Piratas, robots<br><span class="g">y dinosaurios.</span></h1>
+ <div class="tiles" id="t-personas"></div>
+ <div style="margin-top:14px"><button class="nbtn" data-en="t-personas">Ver el inglés</button></div>
+ <div class="cue"><span class="tag">Para el profe · anota esto</span>
+  Pregúntale cuál es su favorito y <b>apúntalo</b>: ese personaje protagoniza las frases de la próxima clase.</div>`});
+
+S({mm:"41–45",lb:"Palabras gigantes",html:`
+ <span class="badge b-mango">🐉 PALABRAS LARGUÍSIMAS</span>
+ <h1>Cuanto más larga,<br><span class="g">más fácil de adivinar.</span></h1>
+ <div class="sub">Las palabras largas casi siempre son gemelas. ¡Léelas como si fueras un dragón!</div>
+ <div class="row-w" id="r-grandes"></div>
+ <div class="cue"><span class="tag">Para el profe</span>
+  Sílaba a sílaba y luego rápido: <b>fan-tás-ti-co</b>. Que le pierda el miedo a las palabras largas hoy.</div>`});
+
+S({mm:"45–49",lb:"El truco mágico",html:`
+ <span class="badge b-lima">✨ TRUCO DE MAGIA</span>
+ <h1>—tion se convierte<br><span class="g">en —ción.</span></h1>
+ <div class="sub">Es una regla mágica: cambias el final y ya tienes la palabra en español. <b>Toca para oírlas.</b></div>
+ <div class="lines" id="l-cion"></div>
+ <div class="cue"><span class="tag">Para el profe</span>
+  Después de tres ejemplos, dale una nueva (<i>"nation"</i>, <i>"station"</i>) y <b>que la invente él</b>.
+  Cuando acierte solo, es el mejor momento para una estrella doble.</div>`});
+
+S({mm:"49–53",lb:"¡Cuidado! Falsos amigos",html:`
+ <span class="badge b-sandia">🚨 PALABRAS TRAMPOSAS</span>
+ <h1>Se parecen…<br><span class="g">pero te engañan.</span></h1>
+ <div class="traps">
+   <div class="trap"><div class="big">🍲</div><div><div class="t say">sopa</div>
+     <p>No es <i>soap</i> (jabón). Es <b>soup</b>. ¡No te la laves!</p></div></div>
+   <div class="trap"><div class="big">👕</div><div><div class="t say">ropa</div>
+     <p>No es <i>rope</i> (cuerda). Es <b>clothes</b>.</p></div></div>
+   <div class="trap"><div class="big">📚</div><div><div class="t say">librería</div>
+     <p>No es <i>library</i>. Es la <b>tienda</b> donde compras libros.</p></div></div>
+   <div class="trap"><div class="big">📁</div><div><div class="t say">carpeta</div>
+     <p>No es <i>carpet</i> (alfombra). Es una <b>folder</b>.</p></div></div>
+ </div>
+ <div class="cue"><span class="tag">Para el profe</span>
+  Son cuatro y son divertidas justo por eso: <b>el error da risa, no vergüenza</b>. Ríete con él, no de él.</div>`});
+
+S({mm:"53–56",lb:"Ahora hablas tú",html:`
+ <h1>Cinco frases tuyas.<br><span class="g">Todas con gemelas.</span></h1>
+ <div class="lines">
+   <button class="say">Me gusta el chocolate.<span class="en">I like chocolate.</span></button>
+   <button class="say">Mi animal favorito es el tigre.<span class="en">My favourite animal is the tiger.</span></button>
+   <button class="say">El robot es fantástico.<span class="en">The robot is fantastic.</span></button>
+   <button class="say">No me gusta el brócoli.<span class="en">I don't like broccoli.</span></button>
+   <button class="say">¡La pizza es deliciosa!<span class="en">Pizza is delicious!</span></button>
+ </div>
+ <div class="cue"><span class="tag">Para el profe</span>
+  Primero los dos a la vez, luego él solo. <b>Nada de gramática hoy.</b> Solo sonar bien y sentirse capaz.</div>`});
+
+S({mm:"56–58",lb:"El recuento",html:`
+ <div class="big-num" id="count">100</div>
+ <h1 style="margin-top:18px">palabras en español.<br><span class="g">Y es tu primera clase.</span></h1>
+ <div class="sub" style="font-size:18px">Y hay <b>miles</b> más que funcionan igual. Cada vez que veas una palabra larga en inglés,
+   prueba a decirla en español: casi siempre acertarás.</div>
+ <div class="cue"><span class="tag">Para el profe</span>
+  Cuenta con él en voz alta las categorías del día. <b>Este es el minuto que decide si quiere volver.</b> No lo aceleres.</div>`});
+
+S({mm:"58–60",lb:"Deberes y adiós",html:`
+ <h1>Tu misión<br><span class="g">de dos minutos.</span></h1>
+ <div class="mapq">
+   <div class="q"><div class="t">1</div><div class="m">EN CASA</div><p>Busca <b>3 cosas</b> en tu casa cuyo nombre suene parecido en español.</p></div>
+   <div class="q"><div class="t">2</div><div class="m">EN VOZ ALTA</div><p>Dilas a alguien de tu familia. <b>Fuerte y sin vergüenza.</b></p></div>
+   <div class="q"><div class="t">3</div><div class="m">DIBUJO</div><p>Dibuja tu palabra gemela favorita de hoy.</p></div>
+   <div class="q" data-hot="1"><div class="t">4</div><div class="m">LA PRÓXIMA</div><p>Traes el dibujo y <b>empezamos por ahí.</b></p></div>
+ </div>
+ <div class="row-w" style="margin-top:18px">
+   <button class="say"><span class="emo">👋</span>¡Adiós!</button>
+   <button class="say"><span class="emo">⭐</span>¡Hasta la próxima!</button>
+   <button class="say"><span class="emo">🎉</span>¡Eres fantástico!</button>
+ </div>
+ <div class="cue"><span class="tag">Para el profe</span>
+  Cierra contando sus estrellas en voz alta y <b>despídete solo en español</b>. Si hace la misión, el curso ya empezó.</div>`});
+
+/* ================= pintar ================= */
+const stage=document.getElementById('stage'),chips=document.getElementById('chips');
+STEPS.forEach((s,i)=>{
+  const d=document.createElement('section');
+  d.className='step';d.dataset.live=i===0?'1':'0';
+  d.innerHTML=`<div class="kicker"><span class="mm">${s.mm} min</span><span class="lb">${s.lb}</span></div>`+s.html;
+  stage.appendChild(d);
+  const c=document.createElement('button');
+  c.className='chip';c.dataset.on=i===0?'1':'0';
+  c.title=`${s.mm} · ${s.lb}`;c.setAttribute('aria-label',s.lb);
+  c.onclick=()=>go(i);chips.appendChild(c);
+});
+
+function fillTiles(id,arr){
+  const box=document.getElementById(id);
+  arr.forEach(([es,en,emo])=>{
+    const b=document.createElement('button');
+    b.className='say';
+    b.innerHTML=`<span class="emo">${emo}</span>${es}<span class="en">${en}</span>`;
+    box.appendChild(b);
+  });
+}
+fillTiles('t-animales',ANIMALES);
+fillTiles('t-comida',COMIDA);
+fillTiles('t-cosas',COSAS);
+fillTiles('t-lugares',LUGARES);
+fillTiles('t-personas',PERSONAS);
+
+const rg=document.getElementById('r-grandes');
+GRANDES.forEach(([es,en])=>{
+  const b=document.createElement('button');
+  b.className='say';b.innerHTML=`${es}<span class="en" style="opacity:0;height:0"></span>`;
+  b.title=en;rg.appendChild(b);
+});
+
+const lc=document.getElementById('l-cion');
+CION.forEach(([en,es])=>{
+  const b=document.createElement('button');
+  b.className='say';b.innerHTML=`${es}<span class="en">${en}</span>`;
+  lc.appendChild(b);
+});
+
+document.querySelectorAll('[data-en]').forEach(btn=>{
+  btn.onclick=()=>{
+    const box=document.getElementById(btn.dataset.en);
+    const on=box.dataset.en==='1';
+    box.dataset.en=on?'0':'1';
+    btn.textContent=on?'Ver el inglés':'Ocultar el inglés';
+  };
+});
+
+/* ================= voz ================= */
+let slow=false,voice=null;
+function pickVoice(){
+  const v=speechSynthesis.getVoices();
+  voice=v.find(x=>x.lang==='es-ES')||v.find(x=>x.lang&&x.lang.startsWith('es'))||null;
+}
+pickVoice();speechSynthesis.onvoiceschanged=pickVoice;
+
+function textOf(el){
+  if(el.dataset.say) return el.dataset.say;
+  const c=el.cloneNode(true);
+  c.querySelectorAll('.en,.emo,small').forEach(n=>n.remove());
+  return c.textContent.replace(/\s+/g,' ').replace(/…/g,'').trim();
+}
+function speak(el){
+  const txt=textOf(el);if(!txt)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);
+  u.lang='es-ES';if(voice)u.voice=voice;
+  u.rate=slow?0.55:0.9;u.pitch=1.1;
+  speechSynthesis.speak(u);
+  el.dataset.ring='1';setTimeout(()=>el.dataset.ring='0',450);
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.say');if(t)speak(t);
+});
+
+const slowBtn=document.getElementById('slow');
+function toggleSlow(){slow=!slow;slowBtn.dataset.on=slow?'1':'0';slowBtn.setAttribute('aria-pressed',slow);}
+slowBtn.onclick=toggleSlow;
+
+/* ================= la máquina ================= */
+const MACHINE=[["chocolate","chocolate"],["elephant","elefante"],["family","familia"],
+["hospital","hospital"],["dinosaur","dinosaurio"],["guitar","guitarra"],["pirate","pirata"],
+["bicycle","bicicleta"],["fantastic","fantástico"],["tomato","tomate"],["penguin","pingüino"],
+["astronaut","astronauta"],["chocolate cake","tarta de chocolate"],["television","televisión"]];
+let mIdx=0;
+const mIn=document.getElementById('m-in'),mOut=document.getElementById('m-out');
+function machine(){
+  const [en,es]=MACHINE[mIdx%MACHINE.length];mIdx++;
+  mIn.textContent=en;mOut.textContent=es;mOut.dataset.say=es;
+  mOut.dataset.new='1';setTimeout(()=>mOut.dataset.new='0',520);
+  speak(mOut);
+}
+document.getElementById('m-go').onclick=machine;
+document.getElementById('m-say').onclick=()=>speak(mOut);
+
+/* ================= juego 1: caza ================= */
+const HUNT=[["chocolate",1],["perro",0],["hospital",1],["mesa",0],["piano",1],["queso",0],
+["tigre",1],["silla",0],["taxi",1],["libro",0],["robot",1],["ventana",0]];
+const huntBox=document.getElementById('hunt'),huntScore=document.getElementById('hunt-score');
+let found=0;
+HUNT.sort(()=>Math.random()-.5).forEach(([w,ok])=>{
+  const b=document.createElement('button');b.textContent=w;
+  b.onclick=()=>{
+    speak(b);
+    if(b.dataset.st==='ok')return;
+    if(ok){b.dataset.st='ok';found++;huntScore.textContent=`Encontradas: ${found} de 6`;bump(1);
+      if(found===6){huntScore.textContent='¡Las seis! 🎉 Eres un cazador de palabras.';party()}}
+    else{b.dataset.st='no';setTimeout(()=>b.dataset.st='',700)}
+  };
+  huntBox.appendChild(b);
+});
+
+/* ================= juego 2: parejas ================= */
+const PAIRS=[["jirafa","giraffe"],["bicicleta","bicycle"],["hospital","hospital"],
+["dinosaurio","dinosaur"],["chocolate","chocolate"],["guitarra","guitar"]];
+const colEs=document.getElementById('m-es'),colEn=document.getElementById('m-en'),
+      mScore=document.getElementById('match-score');
+let pick=null,done=0;
+const shuffle=a=>a.slice().sort(()=>Math.random()-.5);
+shuffle(PAIRS).forEach(([es])=>{
+  const b=document.createElement('button');b.textContent=es;b.dataset.k=es;
+  b.onclick=()=>{
+    if(b.dataset.done)return;speak(b);
+    colEs.querySelectorAll('button').forEach(x=>x.dataset.sel='0');
+    b.dataset.sel='1';pick=b;
+  };
+  colEs.appendChild(b);
+});
+shuffle(PAIRS).forEach(([es,en])=>{
+  const b=document.createElement('button');b.textContent=en;b.dataset.k=es;
+  b.onclick=()=>{
+    if(b.dataset.done||!pick)return;
+    if(pick.dataset.k===b.dataset.k){
+      b.dataset.done='1';pick.dataset.done='1';pick.dataset.sel='0';pick=null;
+      done++;mScore.textContent=`Parejas: ${done} de 6`;bump(1);
+      if(done===6){mScore.textContent='¡Todas las parejas! 🎉';party()}
+    }else{
+      b.dataset.bad='1';setTimeout(()=>b.dataset.bad='',400);
+    }
+  };
+  colEn.appendChild(b);
+});
+
+/* ================= máquina de frases ================= */
+const SUJ=["El elefante","El robot","La princesa","El dinosaurio","El pirata","El gorila","El astronauta"];
+const VER=["come","toca","tiene"];
+const OBJ=["chocolate","pizza","una guitarra","un taxi","un tomate","un teléfono","una banana"];
+const sent=document.getElementById('sent');
+function newSentence(){
+  const pickR=a=>a[Math.floor(Math.random()*a.length)];
+  const t=`${pickR(SUJ)} ${pickR(VER)} ${pickR(OBJ)}.`;
+  sent.textContent=t;sent.dataset.say=t;speak(sent);
+}
+document.getElementById('sent-go').onclick=newSentence;
+
+/* ================= recuento real ================= */
+const total=ANIMALES.length+COMIDA.length+COSAS.length+LUGARES.length+PERSONAS.length+
+            GRANDES.length+CION.length;
+document.getElementById('count').textContent=total;
+
+/* ================= confeti ================= */
+const confBox=document.getElementById('confetti');
+const COLORS=['#ff9f1c','#ff5c8a','#2ec4ff','#3fd48b','#8b5cf6'];
+function party(){
+  for(let i=0;i<70;i++){
+    const c=document.createElement('span');
+    c.className='conf';
+    c.style.left=Math.random()*100+'vw';
+    c.style.top=(-10-Math.random()*30)+'vh';
+    c.style.background=COLORS[i%COLORS.length];
+    c.style.animationDelay=(Math.random()*.7)+'s';
+    confBox.appendChild(c);
+    setTimeout(()=>c.remove(),3600);
+  }
+}
+
+/* ================= navegación ================= */
+let cur=0;
+const steps=[...document.querySelectorAll('.step')],
+      chipEls=[...document.querySelectorAll('.chip')],
+      pos=document.getElementById('pos');
+function go(i){
+  cur=Math.max(0,Math.min(STEPS.length-1,i));
+  steps.forEach((s,k)=>s.dataset.live=k===cur?'1':'0');
+  chipEls.forEach((c,k)=>c.dataset.on=k===cur?'1':'0');
+  pos.textContent=`${cur+1} / ${STEPS.length}`;
+  stage.scrollTop=0;speechSynthesis.cancel();
+}
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('prev').onclick=()=>go(cur-1);
+go(0);
+
+/* ================= estrellas ================= */
+let stars=0;const tn=document.getElementById('tn');
+function bump(n){
+  stars=Math.max(0,stars+n);tn.textContent=stars;
+  tn.dataset.hit=stars>=15?'1':'0';
+  if(n>0&&stars>0&&stars%10===0)party();
+}
+document.getElementById('tplus').onclick=()=>bump(1);
+document.getElementById('tminus').onclick=()=>bump(-1);
+
+/* ================= teclas ================= */
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea'))return;
+  if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}
+  if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}
+  if(e.key===' '){e.preventDefault();bump(1)}
+  if(e.key==='d'||e.key==='D'){toggleSlow()}
+});
+</script>
+</body>
+</html>

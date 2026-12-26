@@ -1,0 +1,17 @@
+FOTOS DE LA CLASE "ES ALTO, TIENE EL PELO RIZADO" (Plim, clase 3)
+===================================================================
+
+Actividad 7 ("Mi gente de verdad"): el alumno describe a dos personas de su vida.
+Si quieres que salga la foto al lado del dibujo, mete aqui:
+
+   persona1.jpg     (la primera persona que va a describir)
+   persona2.jpg     (la segunda)
+
+Reglas:
+- Si una foto no esta, sale solo el dibujo. No se rompe nada.
+- Unos 600 px de ancho es suficiente (~50 KB).
+- Mas rapido en clase: toca el recuadro de la foto y elige una imagen en el momento
+  (por ejemplo, la que te mando el alumno por el chat de Preply). Se ve al instante
+  y se pierde al cerrar la pagina.
+- Son fotos de la familia del alumno: borralas de esta carpeta despues de la clase
+  si vas a compartir la biblioteca con otro tutor.

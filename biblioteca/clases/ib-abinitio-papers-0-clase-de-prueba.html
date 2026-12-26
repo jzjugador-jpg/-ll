@@ -1,0 +1,770 @@
+<!--META
+titulo: IB ab initio · Papers 0. Clase de prueba: desde dónde salimos
+tema: diagnóstico adaptativo de Paper 2 (lectura) y Paper 1 (escritura), tipos de pregunta y criterios A, B y C
+objetivo: Responde preguntas de lectura copiando las palabras exactas del texto y escribe un primer texto de 70-150 palabras que el profesor puntúa con los criterios oficiales.
+nivel: A1-A2
+edad: 16-18
+duracion: 55
+ruta: IB ab initio · los papers hasta mayo
+ruta_objetivo: resolver Paper 1 y Paper 2 de ab initio SL dentro del tiempo en mayo
+orden: 0 de 12
+tipo: diagnostico
+requisitos: ninguno; alumno de DP2 con notas bajas en el colegio
+salida: hay un resumen copiado con su nivel de lectura, su texto escrito y su puntuación sobre 15
+personaje: ninguno
+serie: IB ab initio papers (0 de 12)
+mecanicas: consola de sesion, escalera adaptativa, seleccion de palabras en el texto, escritura con contador, puntuacion A-B-C, resumen copiable
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase de prueba · Paper 1 y Paper 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Caveat:wght@600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFBF8; --ink:#16202B; --ink-soft:#5D6E7C; --rule:#DDE4EA;
+  --mark:#1B8256; --mark-soft:#E8F3ED;
+  --gain:#B5651D; --gain-soft:#FAEFE3;
+  --no:#B03A2E;   --no-soft:#FBEBE9;
+  --cool:#2C5F8A; --cool-soft:#E7EFF6;
+  --card:#FFFFFF; --sel:#FFE9A8;
+  --head:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Literata",Georgia,serif;
+  --hand:"Caveat",cursive;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:clamp(17px,1.35vw,21px);line-height:1.5;display:flex;flex-direction:column;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cool);outline-offset:3px;border-radius:6px}
+.top{display:flex;align-items:center;gap:14px;padding:10px clamp(16px,3vw,36px);border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.top .brand{font-family:var(--head);font-weight:700;font-size:15px;letter-spacing:.02em;color:var(--ink-soft);flex:1;min-width:180px}
+.top .brand b{color:var(--ink)}
+.clock{display:flex;align-items:center;gap:8px;font-family:var(--head);font-variant-numeric:tabular-nums}
+.clock .t{font-size:20px;font-weight:700;min-width:62px;text-align:right}
+.pill{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:6px 14px;font-family:var(--head);font-size:14px;font-weight:600}
+.pill:hover{border-color:var(--ink-soft)}
+.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.counter{font-family:var(--head);font-size:14px;color:var(--ink-soft);min-width:52px;text-align:center}
+main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:clamp(18px,3.5vw,44px) clamp(16px,3vw,36px) 110px}
+.slide{display:none;animation:in .35s ease}
+.slide.active{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.kicker{font-family:var(--head);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px}
+h1,h2{font-family:var(--head);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0 0 .45em}
+h1{font-size:clamp(38px,5.6vw,76px)}
+h2{font-size:clamp(30px,4vw,54px)}
+h3{font-family:var(--head);font-size:clamp(19px,1.7vw,24px);margin:0 0 .4em}
+p{margin:0 0 .8em}
+.lead{font-size:clamp(19px,1.7vw,25px);color:var(--ink-soft);max-width:44ch}
+.en{display:none;font-family:var(--head);font-size:.78em;color:var(--cool);font-weight:500;margin-top:2px}
+body.show-en .en{display:block}
+body.show-en span.en{display:inline}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px 22px}
+.card.mark{background:var(--mark-soft);border-color:#BFDCCB}
+.card.gain{background:var(--gain-soft);border-color:#EED4B6}
+.card.no{background:var(--no-soft);border-color:#EFC7C2}
+.card.cool{background:var(--cool-soft);border-color:#C6D8E8}
+.big{font-family:var(--head);font-size:clamp(40px,5vw,68px);font-weight:800;line-height:1}
+.hand{font-family:var(--hand);font-size:1.45em;color:var(--no);line-height:1.1}
+.tag{display:inline-block;font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px;background:var(--rule);color:var(--ink)}
+.tag.mark{background:var(--mark);color:#fff}.tag.gain{background:var(--gain);color:#fff}.tag.no{background:var(--no);color:#fff}.tag.cool{background:var(--cool);color:#fff}
+.bar{display:flex;height:58px;border-radius:12px;overflow:hidden;font-family:var(--head);font-weight:700;color:#fff;font-size:clamp(13px,1.3vw,17px)}
+.bar>div{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px;line-height:1.1}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{padding:9px 0;border-bottom:1px solid var(--rule)}
+ul.clean li:last-child{border-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{border:1.5px solid var(--rule);background:var(--card);border-radius:999px;padding:8px 16px;font-family:var(--head);font-weight:600;font-size:16px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn{border:0;background:var(--ink);color:#fff;border-radius:12px;padding:12px 22px;font-family:var(--head);font-weight:700;font-size:17px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--ink-soft)}
+.small{font-size:.85em}
+hr.r{border:0;border-top:1px solid var(--rule);margin:22px 0}
+.bottom{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px clamp(16px,3vw,36px);background:rgba(251,251,248,.94);backdrop-filter:blur(6px);border-top:1px solid var(--rule);z-index:5}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dots button{width:11px;height:11px;border-radius:50%;border:0;background:var(--rule);padding:0}
+.dots button.on{background:var(--ink)}
+.dots button.done{background:var(--ink-soft)}
+textarea,input[type=text]{font:inherit;width:100%;border:1.5px solid var(--rule);border-radius:12px;padding:14px 16px;background:var(--card);color:var(--ink)}
+textarea{min-height:260px;line-height:1.6;resize:vertical}
+select{font:inherit;border:1.5px solid var(--rule);border-radius:10px;padding:6px 10px;background:var(--card)}
+
+/* Lectura: texto con líneas y palabras seleccionables */
+.reading{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:860px){.reading{grid-template-columns:1fr}}
+.text{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px 20px 18px 8px;position:sticky;top:74px;max-height:calc(100vh - 190px);overflow:auto}
+@media (max-width:860px){.text{position:static;max-height:none}}
+.text .tt{font-family:var(--head);font-weight:800;font-size:1.15em;margin:0 0 8px 46px;line-height:1.2}
+.text .tsub{font-family:var(--head);font-size:.8em;color:var(--ink-soft);margin:-4px 0 10px 46px}
+.ln{display:flex;gap:10px;line-height:1.7;border-radius:6px;font-size:clamp(15px,1.12vw,18px)}
+.ln .n{flex:0 0 36px;text-align:right;font-family:var(--head);font-size:12px;color:#9AA8B4;padding-top:5px;user-select:none}
+.ln .n.five{color:var(--ink-soft);font-weight:700}
+.ln.q{font-weight:700;font-family:var(--head)}
+.ln.hl{background:var(--cool-soft)}
+.w{border-radius:4px;padding:1px 1px;cursor:pointer}
+.w:hover{background:#F1F4F7}
+.w.s{background:var(--sel)}
+.w.ok{background:#CDEBD9}
+.w.trap{background:var(--gain-soft);box-shadow:inset 0 -2px 0 var(--gain)}
+.selbox{font-family:var(--head);font-size:15px;color:var(--ink-soft);margin:8px 0}
+.selbox q{color:var(--ink);font-family:var(--body);font-size:17px;background:var(--sel);padding:1px 6px;border-radius:4px}
+
+/* Escalera adaptativa */
+.qcard{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px 22px}
+.lvl{display:flex;align-items:center;gap:10px;font-family:var(--head);font-size:13px;color:var(--ink-soft);margin-bottom:12px;flex-wrap:wrap}
+.lvl .steps{display:flex;gap:4px}
+.lvl .steps i{display:block;width:34px;height:7px;border-radius:4px;background:var(--rule)}
+.lvl .steps i.on{background:var(--cool)}
+.lvl .name{font-weight:700;color:var(--cool)}
+.qnum{margin-left:auto}
+.qtext{font-family:var(--head);font-weight:700;font-size:clamp(20px,1.9vw,27px);line-height:1.2;margin:0 0 6px}
+.qlines{font-family:var(--head);font-size:14px;color:var(--ink-soft);margin-bottom:12px}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{text-align:left;border:1.5px solid var(--rule);background:var(--card);border-radius:12px;padding:12px 16px;font-family:var(--body);font-size:1em}
+.opt:hover{border-color:var(--ink-soft)}
+.opt.picked{border-color:var(--ink);background:#F3F5F7}
+.opt.right{border-color:var(--mark);background:var(--mark-soft)}
+.opt.wrong{border-color:var(--no);background:var(--no-soft)}
+.vf{display:flex;gap:10px;margin:8px 0}
+.vf .opt{flex:1;text-align:center;font-family:var(--head);font-weight:700}
+.fb{border-radius:12px;padding:12px 16px;margin-top:12px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--mark-soft);color:#0F5A3A}
+.fb.ko{background:var(--no-soft);color:#7E271F}
+.fb.info{background:var(--gain-soft);color:#7A4210}
+.fb b{font-family:var(--head)}
+.log{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.log span{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:12px;font-weight:700;background:var(--rule);color:var(--ink-soft)}
+.log span.f{background:var(--mark);color:#fff}
+.log span.s{background:var(--gain);color:#fff}
+.log span.x{background:var(--no);color:#fff}
+
+/* Drill de dos opciones */
+.drill{display:grid;gap:12px}
+.ditem{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 18px}
+@media (max-width:700px){.ditem{grid-template-columns:1fr}}
+.ditem .src{font-size:.92em;color:var(--ink-soft)}
+.ditem .st{font-family:var(--head);font-weight:700}
+.ditem .two{display:flex;gap:8px}
+.ditem .two button{min-width:118px;border:1.5px solid var(--rule);background:var(--card);border-radius:10px;padding:10px 14px;font-family:var(--head);font-weight:700}
+.ditem .two button.right{background:var(--mark);color:#fff;border-color:var(--mark)}
+.ditem .two button.wrong{background:var(--no);color:#fff;border-color:var(--no)}
+.ditem .why{grid-column:1/-1;display:none;font-size:.9em;color:var(--ink-soft)}
+.ditem.done .why{display:block}
+mark.trap{background:var(--gain-soft);color:var(--gain);font-weight:700;padding:0 3px;border-radius:3px}
+
+/* Escritura */
+.wbar{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--head);font-size:15px;margin:10px 0}
+.wbar span{padding:6px 12px;border-radius:999px;background:var(--rule)}
+.wbar span.ok{background:var(--mark-soft);color:var(--mark)}
+.wbar span.ko{background:var(--no-soft);color:var(--no)}
+.tmr{font-family:var(--head);font-size:clamp(34px,4vw,56px);font-weight:800;font-variant-numeric:tabular-nums}
+.score{display:grid;grid-template-columns:auto 1fr auto;gap:10px 16px;align-items:center}
+.score .seg{display:flex;gap:4px;flex-wrap:wrap}
+.score .seg button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--rule);background:var(--card);font-family:var(--head);font-weight:700}
+.score .seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.notes{margin-top:20px}
+.notes summary{font-family:var(--head);font-size:13px;color:var(--ink-soft);cursor:pointer}
+.notes div{font-size:.9em;color:var(--ink-soft);padding:8px 0}
+.taskbox{border-left:5px solid var(--cool);background:var(--cool-soft);padding:16px 20px;border-radius:0 12px 12px 0}
+.taskbox .pt{background:transparent;border-radius:4px;cursor:pointer;transition:background .2s}
+.taskbox .pt.on{background:var(--sel);box-shadow:inset 0 -2px 0 var(--gain)}
+.order{display:grid;gap:8px}
+.order button{text-align:left;border:1.5px dashed var(--rule);background:var(--card);border-radius:10px;padding:10px 14px;font-family:var(--body)}
+.order button.used{opacity:.3}
+.built{min-height:120px;border:1.5px solid var(--rule);border-radius:12px;padding:12px 16px;background:var(--card)}
+.built div{padding:4px 0;border-bottom:1px dotted var(--rule)}
+.built div.bad{color:var(--no)}
+.built div.good{color:var(--mark)}
+
+.selbox q,.ctab q{quotes:'«' '»'}
+@media (max-width:700px){
+  .dots{display:none}
+  .bottom .btn{padding:10px 16px;font-size:15px}
+  .top{gap:8px;padding:8px 16px}
+  .top .brand{min-width:0;font-size:13px}
+  .clock .t{font-size:17px;min-width:50px}
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>Spanish ab initio SL</b> · Clase de prueba</div>
+  <button class="pill" id="entoggle" title="Mostrar apoyo en inglés">EN</button>
+  <div class="clock"><span class="t">00:00</span><button class="pill">Empezar</button></div>
+</header>
+<main id="deck">
+<!-- 1 -->
+<section class="slide" data-title="Portada">
+  <p class="kicker">Clase de prueba · Spanish ab initio SL · DP2</p>
+  <h1>Hasta mayo hay tiempo.<br>Hoy vemos desde dónde sales.</h1>
+  <p class="lead">Hoy no te enseño nada nuevo. Hoy lees, escribes y yo miro. Con eso preparo tus clases para tu examen, no para un alumno cualquiera.</p>
+  <p class="en">Today I'm not teaching anything new. You read, you write, I watch. That tells me how to plan your classes for your exam.</p>
+  <div class="grid g3" style="margin-top:34px">
+    <div class="card cool"><div class="big" id="wk">–</div>semanas hasta mayo<div class="en">weeks until May</div></div>
+    <div class="card"><div class="big">2</div>pruebas escritas: Paper 1 y Paper 2<div class="en">two written papers</div></div>
+    <div class="card gain"><div class="big">55</div>minutos para saber tu punto de partida<div class="en">minutes to find your starting point</div></div>
+  </div>
+  <script>(function(){var d=new Date(2027,4,1),n=new Date();document.getElementById("wk").textContent=Math.max(0,Math.round((d-n)/6048e5));})();</script>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="El examen">
+  <p class="kicker">Tu examen por dentro</p>
+  <h2>Tu examen no es un ensayo.</h2>
+  <p class="lead">Leer y escuchar son la mitad de la nota. Y en lectura, casi todas las respuestas ya están escritas en el texto.</p>
+  <p class="en">Reading and listening are half your grade. In reading, almost every answer is already written in the text.</p>
+  <div class="bar" style="margin:26px 0 8px">
+    <div style="flex:25;background:var(--cool)">Paper 2 · Leer<br>25 %</div>
+    <div style="flex:25;background:#4A7FAE">Paper 2 · Escuchar<br>25 %</div>
+    <div style="flex:25;background:var(--gain)">Paper 1 · Escribir<br>25 %</div>
+    <div style="flex:25;background:var(--ink-soft)">Oral interno<br>25 %</div>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card cool"><h3>Paper 2 · Lectura</h3><p>Tres textos, 1 hora, 40 puntos. Preguntas cortas: buscar una palabra, verdadero o falso con justificación, completar frases.</p><p class="en">Three texts, 1 hour, 40 marks. Short answers.</p></div>
+    <div class="card gain"><h3>Paper 1 · Escritura</h3><p>Dos textos de 70 a 150 palabras, uno de cada sección. Eliges entre tres tareas. 1 hora, 30 puntos.</p><p class="en">Two texts of 70–150 words. 1 hour, 30 marks.</p></div>
+    <div class="card"><h3>¿Qué te preocupa más?</h3><p class="en">What worries you most?</p>
+      <div class="chips" data-key="Le preocupa" data-multi><button class="chip">Leer</button><button class="chip">Escuchar</button><button class="chip">Escribir</button><button class="chip">El oral</button><button class="chip">No lo sé</button></div></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="Perfil">
+  <p class="kicker">Dos minutos sobre ti</p>
+  <h2>Hoy no se suspende nada.</h2>
+  <p class="lead">Solo necesito cuatro datos. Contesta en español si puedes; si no, en inglés.</p>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="card">
+      <h3>¿Qué nota tienes ahora en el colegio?</h3><div class="en">Your current grade (1–7)</div>
+      <div class="chips" data-key="Nota actual"><button class="chip">2</button><button class="chip">3</button><button class="chip">4</button><button class="chip">5</button><button class="chip">No lo sé</button></div>
+      <h3>¿Qué nota quieres en mayo?</h3><div class="en">Your target grade</div>
+      <div class="chips" data-key="Nota objetivo"><button class="chip">4</button><button class="chip">5</button><button class="chip">6</button><button class="chip">7</button></div>
+    </div>
+    <div class="card">
+      <h3>¿Ya hiciste el oral interno?</h3><div class="en">Have you done your internal oral?</div>
+      <div class="chips" data-key="Oral"><button class="chip">Sí</button><button class="chip">Antes de marzo</button><button class="chip">No lo sé</button></div>
+      <h3>¿Qué te dice tu profesor que tienes que mejorar?</h3><div class="en">What does your school teacher say you need to improve? (his/her words)</div>
+      <input type="text" data-note="Lo que dice su profe del colegio" placeholder="Con sus palabras exactas">
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Primera lectura">
+  <p class="kicker">Paper 2 · Lectura · tres minutos</p>
+  <h2>Primero, sin diccionario.</h2>
+  <div class="reading">
+    <div class="text" data-text="lucia"></div>
+    <div>
+      <p>Lee el texto entero una vez. No pares en las palabras que no conoces: en el examen tampoco tienes diccionario.</p>
+      <p class="en">Read the whole text once. Don't stop at unknown words.</p>
+      <div class="timer card cool" data-min="3" style="margin:16px 0"></div>
+      <div data-drill="global"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="La regla">
+  <p class="kicker">La regla de hoy</p>
+  <h2>Todas las respuestas ya están en el texto.</h2>
+  <p class="lead">En Paper 2 no escribes tu español. Encuentras el español del texto y lo copias.</p>
+  <p class="en">In Paper 2 you don't write your own Spanish. You find the text's Spanish and copy it.</p>
+  <div class="card" style="margin:22px 0"><p class="qtext" style="margin:0">¿Dónde vive Lucía?</p></div>
+  <div class="grid g3">
+    <div class="card no"><span class="tag no">0 puntos</span><p style="margin-top:10px">«She lives in Spain, in the capital.»</p><p class="small">Respuesta en inglés.</p></div>
+    <div class="card no"><span class="tag no">0 puntos</span><p style="margin-top:10px">«Lucía vive en una ciudad grande de España y ahora está de viaje en México.»</p><p class="small">Sobra información. El esquema dice: si añades detalles que no se piden, no hay punto.</p></div>
+    <div class="card mark"><span class="tag mark">1 punto</span><p style="margin-top:10px">«en Madrid»</p><p class="small">Dos palabras, copiadas. Si escribes «en Madird», también vale: los errores de ortografía que no cambian el sentido se aceptan.</p></div>
+  </div>
+  <p style="margin-top:20px"><b>Cómo se hace aquí:</b> pulsa la primera palabra de tu respuesta y después la última. Así copias exactamente lo que dice el texto.</p>
+  <p class="en">How it works here: click the first word of your answer, then the last word.</p>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="Escalera de lectura">
+  <p class="kicker">Paper 2 · Ocho preguntas</p>
+  <h2>Si aciertas a la primera, sube el nivel.</h2>
+  <div class="reading">
+    <div class="text" data-text="lucia"></div>
+    <div data-ladder="p2"></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="Criterios Paper 1">
+  <p class="kicker">Paper 1 · Escritura</p>
+  <h2>El examinador busca tres cosas, no una.</h2>
+  <p class="lead">Cada texto vale 15 puntos. La gramática es solo una parte.</p>
+  <p class="en">Each text is worth 15 marks. Grammar is only one part.</p>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card"><span class="tag">A · 6 puntos</span><h3 style="margin-top:10px">Lengua</h3><p>Vocabulario variado y frases correctas. Errores pequeños no importan si se entiende.</p><p class="en">Vocabulary and grammar.</p></div>
+    <div class="card gain"><span class="tag gain">B · 6 puntos</span><h3 style="margin-top:10px">Mensaje</h3><p>¿Contestas <b>todos</b> los puntos de la tarea? ¿Con detalles y ejemplos? ¿En párrafos?</p><p class="en">Do you answer every point of the task, with details, in paragraphs?</p></div>
+    <div class="card cool"><span class="tag cool">C · 3 puntos</span><h3 style="margin-top:10px">Tipo de texto</h3><p>Correo, blog, folleto… ¿Eliges bien? ¿Tiene saludo, despedida, título? ¿Tú o usted?</p><p class="en">Right text type, its features, and the right register.</p></div>
+  </div>
+  <p style="margin-top:22px" class="hand">B y C son 9 de 15 puntos. Y se aprenden más rápido que la gramática.</p>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="Escalera Paper 1">
+  <p class="kicker">Paper 1 · Cuatro preguntas</p>
+  <h2>Elige como un examinador.</h2>
+  <div class="grid g2">
+    <div data-ladder="p1"></div>
+    <div class="card cool">
+      <h3>Para recordar</h3>
+      <ul class="clean">
+        <li><b>Correo:</b> asunto, saludo, despedida, nombre.</li>
+        <li><b>Blog:</b> título de la entrada, fecha, cierre que invita a comentar.</li>
+        <li><b>Folleto:</b> título, subtítulos, frases cortas.</li>
+        <li><b>Tú</b> con amigos. <b>Usted</b> con la directora, un jefe, un desconocido.</li>
+      </ul>
+      <p class="en small">Email: subject, greeting, sign-off. Blog: title, date. Leaflet: title, subheadings.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-title="Escribe">
+  <p class="kicker">Paper 1 · Doce minutos</p>
+  <h2>Ahora escribes tú.</h2>
+  <div class="grid g2" style="grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)">
+    <div data-writer="prueba"></div>
+    <div>
+      <div class="timer card" data-min="12"></div>
+      <div class="card" style="margin-top:14px">
+        <p class="small"><b>Elige una tarea.</b> Escribe lo que puedas. Si no sabes una palabra, escríbela en inglés entre paréntesis y sigue.</p>
+        <p class="en small">Pick one task. If you don't know a word, write it in English in brackets and keep going.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="Te revisas">
+  <p class="kicker">Paper 1 · Revisión</p>
+  <h2>Lo miras tú antes que yo.</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Tres preguntas sobre tu texto</h3>
+      <ul class="clean">
+        <li>1. ¿Están los <b>tres puntos</b> de la tarea? Señálalos.</li>
+        <li>2. ¿Tiene <b>saludo y despedida</b>? ¿Tú o usted, el correcto?</li>
+        <li>3. ¿Hay alguna frase con <b>porque</b>? Si no, añade una ahora.</li>
+      </ul>
+      <p class="en small">Are all three points there? Greeting and sign-off? One sentence with "porque"?</p>
+    </div>
+    <div class="card">
+      <h3>Puntuación del profe</h3>
+      <div data-score="prueba"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="Plan">
+  <p class="kicker">Hasta mayo</p>
+  <h2>Tres cosas te llevas hoy.</h2>
+  <div class="grid g3">
+    <div class="card mark"><span class="tag mark">1</span><h3 style="margin-top:10px">En lectura, se copia.</h3><p>Pocas palabras, exactas, del texto.</p></div>
+    <div class="card gain"><span class="tag gain">2</span><h3 style="margin-top:10px">En escritura, la tarea es la lista.</h3><p>Cada punto que falta te baja la nota de B.</p></div>
+    <div class="card cool"><span class="tag cool">3</span><h3 style="margin-top:10px">El tipo de texto se memoriza.</h3><p>Saludo, despedida, título: 3 puntos casi gratis.</p></div>
+  </div>
+  <hr class="r">
+  <div class="grid g2">
+    <div><h3>Próximas dos clases</h3>
+      <p><b>Sesión 1 · Una palabra decide.</b> Verdadero o falso con justificación: el tipo de pregunta que más puntos quita.</p>
+      <p><b>Sesión 2 · Tres puntos, tres párrafos.</b> Tu texto de hoy, reescrito para subir B y C.</p></div>
+    <div class="card"><h3>Tarea</h3><p>Termina el texto de hoy en casa: de 70 a 150 palabras, con <b>tres párrafos</b>. Tráelo a la próxima clase.</p><p class="en">Finish today's text at home: 70–150 words, three paragraphs.</p></div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-title="Para el profe">
+  <p class="kicker">Para el profe · después de clase</p>
+  <h2>Lo que hoy has visto, por escrito.</h2>
+  <p class="muted">Copia este resumen y guárdalo. Lo necesitas para preparar las sesiones 1 y 2: sus fallos de lectura y su texto salen ahí, literales.</p>
+  <div data-summary><textarea style="min-height:340px;font-family:ui-monospace,monospace;font-size:14px"></textarea><div class="row" style="margin-top:10px"><button class="btn">Copiar resumen</button></div></div>
+</section>
+
+</main>
+<nav class="bottom">
+  <button class="btn ghost" id="prev">← Anterior</button>
+  <div class="dots"></div>
+  <span class="counter"></span>
+  <button class="btn" id="next">Siguiente →</button>
+</nav>
+<script>
+window.TEXTS={
+ lucia:{title:"Una semana en Oaxaca",sub:"Blog de Lucía · viajes",lines:[
+  "¡Hola a todos! Me llamo Lucía, tengo dieciséis años y vivo en Madrid.",
+  "Esta semana estoy en Oaxaca, una ciudad del sur de México, con mi clase",
+  "de Historia. Dormimos en casa de familias mexicanas. Mi familia es muy",
+  "simpática: la madre, Rosa, cocina de maravilla y su hijo, Diego, toca la",
+  "guitarra todas las noches.",
+  "El lunes visitamos Monte Albán, una ciudad antigua de los zapotecas. Hacía",
+  "mucho calor y subimos muchas escaleras, pero las vistas son preciosas.",
+  "El miércoles fuimos al mercado. Allí venden de todo: ropa, frutas,",
+  "chocolate y unos insectos fritos que se llaman chapulines. Diego los come",
+  "como si fueran patatas fritas. Yo probé uno… y no me gustó nada.",
+  "Lo más difícil para mí es la comida picante. Lo mejor es la gente: todos",
+  "son amables y hablan despacio conmigo. Ahora entiendo mucho más español",
+  "que antes del viaje.",
+  "Mañana volvemos a España. Estoy un poco triste, pero el año que viene",
+  "voy a volver, ¡seguro! ¿Conocéis otras ciudades bonitas de México?",
+  "¡Escribidme en los comentarios!"]}
+};
+window.DRILLS={
+ global:{items:[{st:"¿De qué habla el texto?",labels:["De un viaje de estudios","De la comida española","De una fiesta"],a:0,why:"Líneas 2–3: «estoy en Oaxaca… con mi clase de Historia». Si lo ha sacado sin ayuda, la comprensión global está."}]}
+};
+window.LADDERS={
+ p2:{title:"Paper 2 · lectura (blog de Lucía)",text:"lucia",start:2,slots:[
+  {1:{k:"mc",q:"En la línea 6, «antigua» significa…",en:"What does «antigua» mean?",lines:[6,6],opts:["vieja","nueva","grande"],a:0},
+   2:{k:"pick",q:"Encuentra la palabra que signifique «vieja».",en:"Find the word that means 'old'.",lines:[6,7],keys:["antigua"],maxExtra:0},
+   3:{k:"pick",q:"Encuentra la expresión que signifique «muy bien».",en:"Find the expression meaning 'very well'.",lines:[1,10],keys:["de maravilla"],maxExtra:0,hint:"Es una expresión de dos palabras. Mira qué hace Rosa."}},
+  {1:{k:"mc",q:"¿Con quién viaja Lucía?",en:"Who is Lucía travelling with?",lines:[2,3],opts:["Con su clase de Historia","Con su familia","Sola"],a:0},
+   2:{k:"pick",q:"¿Con quién está Lucía en Oaxaca?",en:"Who is Lucía with in Oaxaca?",lines:[2,3],keys:["con mi clase de historia","mi clase de historia"],maxExtra:1},
+   3:{k:"pick",q:"¿Dónde duermen los estudiantes?",en:"Where do the students sleep?",lines:[1,5],keys:["en casa de familias mexicanas"],maxExtra:1,hint:"Busca el verbo «dormir» en el texto."}},
+  {1:{k:"tf",q:"Diego toca la guitarra solo los fines de semana.",en:"Diego only plays guitar at weekends.",lines:[4,5],v:false,keys:["todas las noches"],maxExtra:2,hint:"«Solo los fines de semana» es la trampa. ¿Qué dice el texto: cuándo toca?"},
+   2:{k:"tf",q:"En Monte Albán hacía frío.",en:"It was cold in Monte Albán.",lines:[6,7],v:false,keys:["hacía mucho calor","mucho calor"],maxExtra:1},
+   3:{k:"tf",q:"A Lucía le encantaron los chapulines.",en:"Lucía loved the chapulines.",lines:[8,10],v:false,keys:["no me gustó nada"],maxExtra:2,hint:"Diego los come con gusto. ¿Y Lucía?"}},
+  {1:{k:"tf",q:"Lucía vive en Madrid.",en:"Lucía lives in Madrid.",lines:[1,1],v:true,keys:["vivo en madrid"],maxExtra:1},
+   2:{k:"tf",q:"En el mercado solo venden comida.",en:"They only sell food at the market.",lines:[8,10],v:false,keys:["venden de todo","ropa"],maxExtra:2,hint:"La palabra que decide es «solo». ¿Hay algo que no es comida?"},
+   3:{k:"tf",q:"Para Lucía, la gente es lo más positivo del viaje.",en:"For Lucía, people are the best part of the trip.",lines:[11,13],v:true,keys:["lo mejor es la gente"],maxExtra:1,hint:"«Lo más positivo» = otra forma de decir «lo mejor»."}},
+  {1:{k:"mc",q:"¿Qué es difícil para Lucía?",en:"What is hard for Lucía?",lines:[11,11],opts:["La comida picante","El español","Las escaleras"],a:0},
+   2:{k:"pick",q:"¿Qué es lo más difícil para Lucía?",en:"What is the hardest thing for Lucía?",lines:[11,13],keys:["la comida picante"],maxExtra:1},
+   3:{k:"pick",q:"¿Por qué entiende Lucía ahora más español?",en:"Why does Lucía understand more Spanish now?",lines:[11,13],keys:["hablan despacio conmigo"],maxExtra:4,hint:"La razón no tiene «porque». Está justo antes de «Ahora entiendo»."}},
+  {1:{k:"mc",q:"«Triste» (línea 14) es lo contrario de…",en:"«Triste» is the opposite of…",lines:[14,14],opts:["contenta","cansada","tranquila"],a:0},
+   2:{k:"pick",q:"Encuentra la palabra que signifique «sin prisa, lento».",en:"Find the word meaning 'slowly'.",lines:[11,16],keys:["despacio"],maxExtra:0},
+   3:{k:"pick",q:"Encuentra la expresión que signifique «el próximo año».",en:"Find the expression meaning 'next year'.",lines:[11,16],keys:["el año que viene"],maxExtra:0}},
+  {1:{k:"mc",q:"Este texto es…",en:"This text is…",opts:["un blog","una receta","un horario"],a:0},
+   2:{k:"mc",q:"Este texto es…",en:"This text is…",opts:["un blog","un artículo de periódico","un folleto","una carta formal"],a:0,hint:"Mira la última línea: ¿a quién habla Lucía?"},
+   3:{k:"mc",q:"¿Qué frase demuestra mejor que el texto es un blog?",en:"Which line best shows it's a blog?",opts:["«¡Escribidme en los comentarios!»","«Mañana volvemos a España.»","«El lunes visitamos Monte Albán.»"],a:0}},
+  {1:{k:"mc",q:"Lucía escribe para…",en:"Lucía writes to…",opts:["contar su viaje","vender chocolate","explicar una receta"],a:0},
+   2:{k:"mc",q:"El propósito del texto es…",en:"The purpose of the text is…",opts:["compartir una experiencia","criticar","comparar dos países","vender algo"],a:0},
+   3:{k:"mc",q:"El tono del texto es…",en:"The tone of the text is…",opts:["entusiasta","crítico","formal","triste"],a:0,hint:"Una línea dice «triste», pero ¿cómo es el texto entero?"}}
+ ],
+ after:function(l,f,x){
+  if(l===3)return "<b>Para el profe:</b> termina en nivel examen. Lee mejor de lo que dicen sus notas: en la sesión 1 empieza la escalera en <b>Nivel examen</b>.";
+  if(l===2)return "<b>Para el profe:</b> termina en estándar. Entiende, pero pierde puntos en la forma de responder. La sesión 1 va justo a eso.";
+  return "<b>Para el profe:</b> termina con apoyo. El problema es vocabulario base, no técnica. En la sesión 1, activa EN y empieza la escalera en <b>Con apoyo</b>.";
+ }},
+ p1:{title:"Paper 1 · tipo de texto y criterios",start:2,slots:[
+  {1:{k:"mc",q:"Escribes a tu mejor amigo sobre tu fin de semana. ¿Qué tipo de texto?",en:"You write to your best friend about your weekend.",opts:["Correo electrónico","Folleto","Receta"],a:0},
+   2:{k:"mc",q:"Escribes a tu mejor amigo sobre tu fin de semana. ¿Qué tipo de texto?",en:"You write to your best friend about your weekend.",opts:["Correo electrónico","Artículo","Folleto","Conjunto de instrucciones"],a:0},
+   3:{k:"mc",q:"Fuiste a un concierto y quieres contarlo a muchas personas que no conoces. ¿Qué tipo de texto es el más adecuado?",en:"You want to tell many people you don't know about a concert.",opts:["Blog","Postal","Mensaje","Diario personal"],a:0,hint:"Una postal es para una persona. Un diario es solo para ti."}},
+  {1:{k:"mc",q:"Escribes a la directora del colegio. ¿Cómo empiezas?",en:"You write to the head teacher. How do you start?",opts:["Estimada señora directora:","¡Hola, guapa!","¿Qué tal, tía?"],a:0},
+   2:{k:"mc",q:"Escribes a la directora. ¿Qué pregunta es correcta?",en:"Which question is right for the head teacher?",opts:["¿Puede usted ayudarnos?","¿Puedes ayudarnos?","¿Podéis ayudarnos?"],a:0,hint:"Con la directora, usted. El verbo va en la forma de «él/ella»."},
+   3:{k:"mc",q:"¿Qué despedida va con «Estimada señora García:»?",en:"Which sign-off matches «Estimada señora García:»?",opts:["Atentamente,","Un abrazo,","Besos,","¡Chao!"],a:0}},
+  {1:{k:"mc",q:"¿Qué tiene siempre un correo electrónico?",en:"What does an email always have?",opts:["Asunto, saludo y despedida","Título y autor","Ingredientes y pasos"],a:0},
+   2:{k:"mc",q:"¿Qué NO necesita un blog?",en:"What does a blog NOT need?",opts:["Asunto","Título de la entrada","Fecha","Una despedida"],a:0},
+   3:{k:"mc",q:"Un folleto normalmente tiene…",en:"A leaflet usually has…",opts:["título, subtítulos y frases cortas","saludo y firma","asunto y destinatario","fecha y hora"],a:0}},
+  {1:{k:"mc",q:"Tarea: «Escribe a tu amigo: ¿dónde fuiste?, ¿con quién? y ¿qué fue lo mejor?». ¿Cuántos puntos tienes que contestar?",en:"How many points must you answer?",opts:["Tres","Uno","Dos"],a:0},
+   2:{k:"mc",q:"Un alumno dice dónde fue y con quién, pero no dice qué fue lo mejor. ¿Cuál es su máximo en el criterio B?",en:"One point is missing. Maximum in criterion B?",opts:["4 de 6","6 de 6","0 de 6"],a:0,why:"Si falta un punto, el máximo es la banda 3–4."},
+   3:{k:"mc",q:"Un texto contesta los tres puntos, pero está escrito en un solo párrafo. ¿Cuál es su máximo en el criterio B?",en:"All three points, but one single paragraph. Maximum in B?",opts:["5 de 6","6 de 6","4 de 6","3 de 6"],a:0,why:"Sin párrafos, el 6 no es posible."}}
+ ]}
+};
+window.WRITERS={
+ prueba:{min:70,max:150,tasks:[
+  {label:"A · Correo a un amigo",text:"El sábado pasado fuiste a la fiesta de cumpleaños de un amigo. Escribe a otro amigo que no fue: ¿de quién era la fiesta?, ¿dónde fue? y ¿qué fue lo mejor?",en:"Last Saturday you went to a friend's birthday party. Write to another friend who didn't go: whose party, where, and what was best?",types:["Correo electrónico","Postal","Folleto"],points:["De quién era la fiesta","Dónde fue","Qué fue lo mejor"],needs:"asunto"},
+  {label:"B · Correo a la directora",text:"Tu colegio busca estudiantes para ayudar en la biblioteca. Escribe a la directora: preséntate, di qué días puedes ayudar y explica por qué eres la persona ideal.",en:"Your school needs students to help in the library. Write to the head teacher: introduce yourself, say which days you can help and why you're the right person.",types:["Correo electrónico","Mensaje","Blog"],points:["Te presentas","Qué días puedes ayudar","Por qué eres la persona ideal"],needs:"asunto",formal:true}
+ ]}
+};
+window.EXAMS={};window.ORDERS={};
+
+</script>
+<script>
+/* Motor de consola · sesiones IB ab initio. Todo el estado en memoria. */
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const REPORT=window.REPORT={perfil:{},ladders:{},exams:{},writing:{},scores:{},notes:{}};
+const LVL={1:"Con apoyo",2:"Estándar",3:"Nivel examen"};
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[¡!¿?.,:;«»"“”()…\-–—]/g," ").replace(/\s+/g," ").trim();
+const wc=s=>norm(s)?norm(s).split(" ").length:0;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- Navegación ---------- */
+const slides=$$(".slide"); let cur=0;
+const dots=$(".dots");
+slides.forEach((s,i)=>{const b=document.createElement("button");b.setAttribute("aria-label","Slide "+(i+1));b.onclick=()=>go(i);dots.appendChild(b)});
+function go(i){
+  if(i<0||i>=slides.length)return;
+  slides[cur].classList.remove("active");cur=i;slides[cur].classList.add("active");
+  $$(".dots button").forEach((d,k)=>{d.classList.toggle("on",k===cur);d.classList.toggle("done",k<cur)});
+  $(".counter").textContent=(cur+1)+" / "+slides.length;
+  $("#prev").disabled=cur===0;$("#next").disabled=cur===slides.length-1;
+  window.scrollTo({top:0});
+  slides[cur].dispatchEvent(new CustomEvent("enter"));
+}
+window.goSlide=go;
+$("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
+document.addEventListener("keydown",e=>{
+  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  if(e.key==="ArrowRight"||e.key==="PageDown")go(cur+1);
+  if(e.key==="ArrowLeft"||e.key==="PageUp")go(cur-1);
+});
+
+/* ---------- Reloj de sesión ---------- */
+let secs=0,run=null;const ct=$(".clock .t"),cb=$(".clock button");
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+cb.onclick=()=>{if(run){clearInterval(run);run=null;cb.textContent="Seguir";cb.classList.remove("on")}else{run=setInterval(()=>{secs++;ct.textContent=fmt(secs)},1000);cb.textContent="Pausa";cb.classList.add("on")}};
+$("#entoggle").onclick=e=>{document.body.classList.toggle("show-en");e.currentTarget.classList.toggle("on")};
+
+/* ---------- Temporizadores ---------- */
+$$(".timer").forEach(t=>{
+  const total=+t.dataset.min*60;let left=total,iv=null;
+  t.innerHTML='<span class="tmr">'+fmt(left)+'</span><div class="row" style="margin-top:6px"><button class="pill">Empezar</button><button class="pill">Reiniciar</button></div>';
+  const d=$(".tmr",t),[b1,b2]=$$("button",t);
+  b1.onclick=()=>{if(iv){clearInterval(iv);iv=null;b1.textContent="Seguir"}else{iv=setInterval(()=>{left=Math.max(0,left-1);d.textContent=fmt(left);if(!left){clearInterval(iv);iv=null;d.style.color="var(--no)";b1.textContent="Tiempo"}},1000);b1.textContent="Pausa"}};
+  b2.onclick=()=>{clearInterval(iv);iv=null;left=total;d.textContent=fmt(left);d.style.color="";b1.textContent="Empezar"};
+});
+
+/* ---------- Chips (perfil) ---------- */
+$$(".chips[data-key]").forEach(g=>{
+  const multi=g.hasAttribute("data-multi"),k=g.dataset.key;
+  $$(".chip",g).forEach(c=>c.onclick=()=>{
+    if(!multi)$$(".chip",g).forEach(x=>x!==c&&x.classList.remove("on"));
+    c.classList.toggle("on");
+    REPORT.perfil[k]=$$(".chip.on",g).map(x=>x.dataset.v||x.textContent.trim()).join(", ");
+  });
+});
+$$("[data-note]").forEach(i=>{if(i.value)REPORT.notes[i.dataset.note]=i.value;i.addEventListener("input",()=>REPORT.notes[i.dataset.note]=i.value)});
+$$("[data-reveal]").forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.reveal);t.hidden=!t.hidden});
+$$(".taskbox .pt").forEach(p=>p.onclick=()=>p.classList.toggle("on"));
+
+/* ---------- Textos con líneas y palabras clicables ---------- */
+function renderText(box){
+  const T=window.TEXTS[box.dataset.text];box.innerHTML="";
+  if(T.title)box.insertAdjacentHTML("beforeend",'<div class="tt">'+esc(T.title)+'</div>');
+  if(T.sub)box.insertAdjacentHTML("beforeend",'<div class="tsub">'+esc(T.sub)+'</div>');
+  const words=[];
+  T.lines.forEach((ln,li)=>{
+    const row=document.createElement("div");row.className="ln"+((T.q||[]).includes(li+1)?" q":"");row.dataset.l=li+1;
+    row.innerHTML='<span class="n'+((li+1)%5===0?" five":"")+'">'+(li+1)+'</span>';
+    const body=document.createElement("span");
+    ln.split(" ").forEach((w,k)=>{if(k)body.appendChild(document.createTextNode(" "));const s=document.createElement("span");s.className="w";s.textContent=w;s.dataset.i=words.length;s.dataset.l=li+1;words.push(s);body.appendChild(s)});
+    row.appendChild(body);box.appendChild(row);
+  });
+  const st={a:null,b:null,words,lock:false,onchange:null};box._st=st;
+  const paint=()=>{words.forEach((w,i)=>w.classList.toggle("s",st.a!==null&&i>=st.a&&i<=st.b));st.onchange&&st.onchange(selText(box))};
+  words.forEach((w,i)=>w.onclick=()=>{
+    if(st.lock)return;
+    if(st.a===null){st.a=st.b=i}
+    else if(st.a===st.b&&i===st.a){st.a=st.b=null}
+    else if(st.a===st.b){st.a=Math.min(st.a,i);st.b=Math.max(st.b,i)}
+    else{st.a=st.b=i}
+    paint();
+  });
+  box._clear=()=>{st.a=st.b=null;words.forEach(w=>w.classList.remove("s","ok","trap"));$$(".ln",box).forEach(l=>l.classList.remove("hl"));paint()};
+  box._hl=(a,b)=>$$(".ln",box).forEach(l=>l.classList.toggle("hl",a&&+l.dataset.l>=a&&+l.dataset.l<=b));
+  box._show=keys=>{ // marca la respuesta modelo
+    const toks=words.map(w=>norm(w.textContent));
+    for(const k of keys){const kt=norm(k).split(" ");
+      for(let i=0;i<=toks.length-kt.length;i++){let ok=true;for(let j=0;j<kt.length;j++)if(toks[i+j]!==kt[j]){ok=false;break}
+        if(ok){for(let j=0;j<kt.length;j++)words[i+j].classList.add("ok");words[i].scrollIntoView({block:"nearest",behavior:"smooth"});return}}}
+  };
+}
+function selText(box){const st=box._st;if(st.a===null)return"";return st.words.slice(st.a,st.b+1).map(w=>w.textContent).join(" ")}
+$$(".text[data-text]").forEach(renderText);
+
+function checkQuote(sel,keys,maxExtra){
+  const s=" "+norm(sel)+" ";if(!norm(sel))return"empty";
+  let found=null;for(const k of keys){if(s.includes(" "+norm(k)+" ")){found=k;break}}
+  if(!found)return"miss";
+  if(wc(sel)>wc(found)+(maxExtra==null?3:maxExtra))return"long";
+  return"ok";
+}
+
+/* ---------- Escalera adaptativa ---------- */
+$$("[data-ladder]").forEach(el=>{
+  const C=window.LADDERS[el.dataset.ladder],name=el.dataset.ladder;
+  const box=C.text?el.closest(".slide").querySelector(".text"):null;
+  let lvl=C.start||2,i=0,tries=0,done=false,vf=null,pickedOpt=null;const log=[];
+  REPORT.ladders[name]={title:C.title,log,start:lvl};
+  function itm(){const s=C.slots[i];return s[lvl]||s[2]||s[1]}
+  function draw(){
+    const q=itm();tries=0;done=false;vf=null;pickedOpt=null;
+    if(box){box._clear();box._st.lock=false;if(q.lines&&(lvl===1||q.k==="mc"))box._hl(q.lines[0],q.lines[1])}
+    let h='<div class="lvl"><span class="steps">'+[1,2,3].map(n=>'<i class="'+(n<=lvl?"on":"")+'"></i>').join("")+'</span><span class="name">'+LVL[lvl]+'</span><span class="qnum">Pregunta '+(i+1)+' de '+C.slots.length+'</span></div>';
+    h+='<div class="qtext">'+q.q+'</div>'+(q.en?'<div class="en">'+q.en+'</div>':"");
+    if(q.lines)h+='<div class="qlines">Líneas '+q.lines[0]+(q.lines[1]!==q.lines[0]?"–"+q.lines[1]:"")+'</div>';
+    if(q.k==="mc"){h+='<div class="opts">'+shuffle(q.opts.map((o,k)=>({o,k}))).map(x=>'<button class="opt" data-k="'+x.k+'">'+x.o+'</button>').join("")+'</div>'}
+    if(q.k==="tf"){h+='<div class="vf"><button class="opt" data-v="1">Verdadero</button><button class="opt" data-v="0">Falso</button></div><div class="selbox">Justificación: selecciona en el texto la primera y la última palabra. <span class="en">Click the first and last word of your evidence.</span><div class="cur"></div></div>'}
+    if(q.k==="pick"){h+='<div class="selbox">Selecciona la respuesta en el texto. <span class="en">Click the word(s) in the text: first word, then last word.</span><div class="cur"></div></div>'}
+    h+='<div class="row" style="margin-top:12px"><button class="btn chk" disabled>Comprobar</button><button class="btn ghost nx" hidden>Siguiente →</button></div><div class="fb"></div>';
+    h+='<div class="log">'+log.map((r,k)=>'<span class="'+r.r+'" title="Nivel '+r.lvl+'">'+(k+1)+'</span>').join("")+'</div>';
+    el.innerHTML=h;
+    const chk=$(".chk",el),fb=$(".fb",el),curEl=$(".cur",el);
+    const ready=()=>{chk.disabled=!(q.k==="mc"?pickedOpt!==null:q.k==="tf"?(vf!==null&&box&&selText(box)):(box&&selText(box)))};
+    if(box)box._st.onchange=t=>{if(curEl)curEl.innerHTML=t?'<q>'+esc(t)+'</q>':"";ready()};
+    $$(".opt[data-k]",el).forEach(b=>b.onclick=()=>{if(done)return;$$(".opt[data-k]",el).forEach(x=>x.classList.remove("picked","wrong"));b.classList.add("picked");pickedOpt=+b.dataset.k;ready()});
+    $$(".opt[data-v]",el).forEach(b=>b.onclick=()=>{if(done)return;$$(".opt[data-v]",el).forEach(x=>x.classList.remove("picked","wrong"));b.classList.add("picked");vf=b.dataset.v==="1";ready()});
+    chk.onclick=()=>{
+      if(done)return;tries++;let ok=false,msg="";
+      if(q.k==="mc"){ok=pickedOpt===q.a;if(!ok)msg=q.hint||"Vuelve a la línea indicada y busca la misma idea con otras palabras."}
+      else{
+        const res=checkQuote(selText(box),q.keys,q.maxExtra);
+        if(q.k==="tf"&&vf!==q.v){ok=false;msg=(res==="ok"?"La cita es buena, pero mira bien: ¿dice lo mismo o lo contrario? ":"")+(q.hint||"Busca la palabra que decide.")}
+        else if(res==="ok")ok=true;
+        else if(res==="long")msg="La respuesta está dentro, pero <b>sobra texto</b>. En el IB, si añades información extra, pierdes el punto. Selecciona menos.";
+        else msg=(q.k==="tf"?"Verdadero o falso está bien. Ahora la prueba: ":"")+(q.hint||"No está ahí. Vuelve a las líneas indicadas.");
+      }
+      if(ok||tries>=2){
+        done=true;if(box)box._st.lock=true;
+        const r=ok?(tries===1?"f":"s"):"x";log.push({lvl,r,q:q.q,ans:q.k==="mc"?q.opts[pickedOpt]:selText(box)});
+        if(q.k==="mc")$$(".opt[data-k]",el).forEach(b=>{if(+b.dataset.k===q.a)b.classList.add("right");else if(b.classList.contains("picked"))b.classList.add("wrong")});
+        if(q.k==="tf")$$(".opt[data-v]",el).forEach(b=>{if((b.dataset.v==="1")===q.v)b.classList.add("right");else if(b.classList.contains("picked"))b.classList.add("wrong")});
+        if(box&&q.keys){$$(".w.s",box).forEach(w=>w.classList.remove("s"));box._show(q.keys)}
+        const ans=q.keys?' Respuesta del esquema: <b>«'+q.keys[0]+'»</b>.':"";
+        const old=lvl;
+        if(r==="f")lvl=Math.min(3,lvl+1);if(r==="x")lvl=Math.max(1,lvl-1);
+        const move=lvl>old?" La siguiente sube a <b>"+LVL[lvl]+"</b>.":lvl<old?" La siguiente baja a <b>"+LVL[lvl]+"</b>, con más apoyo.":"";
+        fb.className="fb show "+(r==="x"?"ko":"ok");
+        fb.innerHTML=(r==="f"?"<b>A la primera.</b>":r==="s"?"<b>Bien, al segundo intento.</b>":"<b>Esta no.</b>")+ans+(q.why?" "+q.why:"")+move;
+        chk.hidden=true;const nx=$(".nx",el);nx.hidden=false;
+        if(i===C.slots.length-1){nx.textContent="Ver resultado";}
+        nx.onclick=()=>{i++;if(i<C.slots.length)draw();else finish()};
+        REPORT.ladders[name].end=lvl;
+      }else{fb.className="fb show info";fb.innerHTML="<b>Casi.</b> "+msg+" <span class='small'>(Un intento más.)</span>"}
+    };
+  }
+  function finish(){
+    if(box){box._clear();box._st.lock=true}
+    const f=log.filter(r=>r.r==="f").length,s=log.filter(r=>r.r==="s").length,x=log.filter(r=>r.r==="x").length;
+    const top=log.filter(r=>r.lvl===3&&r.r!=="x").length;
+    REPORT.ladders[name].sum={f,s,x,top,end:lvl};
+    el.innerHTML='<div class="kicker">Resultado</div><div class="grid g3" style="margin:10px 0 16px"><div class="card mark"><div class="big">'+f+'</div>a la primera</div><div class="card gain"><div class="big">'+s+'</div>con pista</div><div class="card no"><div class="big">'+x+'</div>no salieron</div></div><p>Preguntas acertadas en <b>nivel examen</b>: <b>'+top+'</b>. Termina en: <b>'+LVL[lvl]+'</b>.</p><div class="log">'+log.map((r,k)=>'<span class="'+r.r+'" title="Nivel '+r.lvl+'">'+(k+1)+'</span>').join("")+'</div>'+(C.after?'<div class="fb show info" style="margin-top:14px">'+C.after(lvl,f,x)+'</div>':"");
+    window.dispatchEvent(new CustomEvent("ladderdone",{detail:{name,lvl,f,s,x}}));
+  }
+  el._restart=n=>{lvl=n;i=0;log.length=0;REPORT.ladders[name].start=n;REPORT.ladders[name].end=n;delete REPORT.ladders[name].sum;draw()};
+  draw();
+});
+$$("[data-ladderstart]").forEach(b=>b.onclick=()=>{const [n,l]=b.dataset.ladderstart.split(":");$$('[data-ladderstart^="'+n+':"]').forEach(x=>x.classList.toggle("on",x===b));$('[data-ladder="'+n+'"]')._restart(+l)});
+
+/* ---------- Examen sin ayuda (contrarreloj) ---------- */
+$$("[data-exam]").forEach(el=>{
+  const name=el.dataset.exam,C=window.EXAMS[name];const box=el.closest(".slide").querySelector(".text");
+  const ans=C.items.map(()=>({vf:null,sel:""}));let act=0;REPORT.exams[name]={C,ans,mode:"examen"};
+  function draw(){
+    const mode=REPORT.exams[name].mode;
+    el.innerHTML=C.items.map((q,k)=>{
+      const ln=q.lines[mode]||q.lines.examen;
+      return '<div class="qcard" data-k="'+k+'" style="margin-bottom:10px;'+(k===act?"border-color:var(--ink);":"opacity:.75;")+'"><div class="qtext" style="font-size:19px">'+(k+1)+'. '+q.q+'</div><div class="qlines">Líneas '+ln[0]+'–'+ln[1]+'</div>'+(q.k==="tf"?'<div class="vf"><button class="opt'+(ans[k].vf===true?" picked":"")+'" data-v="1">V</button><button class="opt'+(ans[k].vf===false?" picked":"")+'" data-v="0">F</button></div>':"")+'<div class="selbox">'+(ans[k].sel?'<q>'+esc(ans[k].sel)+'</q>':(k===act?"Selecciona en el texto.":"—"))+'</div></div>'}).join("");
+    $$(".qcard",el).forEach(c=>{const k=+c.dataset.k;c.onclick=e=>{if(act!==k){act=k;box._clear();draw()}};
+      $$(".opt",c).forEach(b=>b.onclick=e=>{e.stopPropagation();act=k;ans[k].vf=b.dataset.v==="1";draw()})});
+  }
+  box._st.onchange=t=>{if(t){ans[act].sel=t;const sb=$('.qcard[data-k="'+act+'"] .selbox',el);if(sb)sb.innerHTML='<q>'+esc(t)+'</q>'}};
+  el._redraw=draw;draw();
+});
+$$("[data-exammode]").forEach(b=>b.onclick=()=>{const [n,m]=b.dataset.exammode.split(":");REPORT.exams[n].mode=m;$$('[data-exammode^="'+n+':"]').forEach(x=>x.classList.toggle("on",x===b));$('[data-exam="'+n+'"]')._redraw()});
+$$("[data-correct]").forEach(el=>{
+  const n=el.dataset.correct;el.closest(".slide").addEventListener("enter",()=>{
+    const E=REPORT.exams[n];let tot=0;
+    const rows=E.C.items.map((q,k)=>{
+      const a=E.ans[k];const qo=checkQuote(a.sel,q.keys,q.maxExtra)==="ok";const ok=q.k==="tf"?(a.vf===q.v&&qo):qo;if(ok)tot++;
+      return '<tr><td>'+(k+1)+'</td><td>'+(q.k==="tf"?(a.vf===null?"V/F: — · ":a.vf?"V ":"F "):"")+(a.sel?'«'+esc(a.sel)+'»':"<span class=muted>sin respuesta</span>")+'</td><td>'+(q.k==="tf"?(q.v?"V ":"F "):"")+'«'+q.keys[0]+'»</td><td><button class="pill pt'+(ok?" on":"")+'" data-k="'+k+'">'+(ok?"1":"0")+'</button></td></tr>'}).join("");
+    el.innerHTML='<table style="width:100%;border-collapse:collapse" class="ctab"><thead><tr><th>#</th><th>Tu respuesta</th><th>Esquema</th><th>Punto</th></tr></thead><tbody>'+rows+'</tbody></table><p style="margin-top:14px" class="big"><span class="tot">'+tot+'</span><span style="font-size:.4em" class="muted"> / '+E.C.items.length+'</span></p><p class="small muted">El profe puede cambiar un 0 por un 1 (o al revés) pulsando el número: el esquema acepta errores de ortografía que no cambian el sentido.</p>';
+    $$(".ctab td,.ctab th",el).forEach(c=>{c.style.borderBottom="1px solid var(--rule)";c.style.padding="8px 6px";c.style.textAlign="left";c.style.verticalAlign="top"});
+    const upd=()=>{const t=$$(".pt.on",el).length;$(".tot",el).textContent=t;E.total=t};E.total=tot;
+    $$(".pt",el).forEach(b=>b.onclick=()=>{b.classList.toggle("on");b.textContent=b.classList.contains("on")?"1":"0";upd()});
+  });
+});
+
+/* ---------- Drill de dos opciones ---------- */
+$$("[data-drill]").forEach(el=>{
+  const D=window.DRILLS[el.dataset.drill];let ok=0,n=0;
+  el.innerHTML=D.items.map((it,k)=>'<div class="ditem" data-k="'+k+'"><div>'+(it.src?'<div class="src">'+it.src+'</div>':"")+'<div class="st">'+it.st+'</div></div><div class="two">'+(it.labels||D.labels).map((l,j)=>'<button data-j="'+j+'">'+l+'</button>').join("")+'</div><div class="why">'+(it.why||"")+'</div></div>').join("")+'<p class="dres muted small"></p>';
+  $$(".ditem",el).forEach(d=>{const it=D.items[+d.dataset.k];$$("button",d).forEach(b=>b.onclick=()=>{
+    if(d.classList.contains("done"))return;d.classList.add("done");n++;const r=+b.dataset.j===it.a;if(r)ok++;
+    b.classList.add(r?"right":"wrong");if(!r)$$("button",d)[it.a].classList.add("right");
+    if(it.trap)d.querySelectorAll(".src,.st").forEach(x=>x.innerHTML=x.innerHTML.replace(new RegExp("\\b("+it.trap+")\\b","gi"),'<mark class="trap">$1</mark>'));
+    $(".dres",el).textContent=ok+" de "+n+" a la primera"+(n===D.items.length?(ok>=5?" · Sólido: sigue.":ok>=3?" · Aceptable: repasa los fallos en voz alta.":" · No pases todavía: vuelve a la regla."):"");
+    REPORT.notes["drill_"+el.dataset.drill]=ok+"/"+D.items.length;
+  })});
+});
+
+/* ---------- Ordenar piezas ---------- */
+$$("[data-order]").forEach(el=>{
+  const O=window.ORDERS[el.dataset.order];let built=[];
+  function draw(){
+    const pool=shuffle(O.pieces.map((p,k)=>({p,k})));
+    el.innerHTML='<div class="grid g2"><div><div class="kicker">Piezas</div><div class="order">'+pool.map(x=>'<button data-k="'+x.k+'">'+x.p+'</button>').join("")+'</div></div><div><div class="kicker">Tu correo</div><div class="built"></div><div class="row" style="margin-top:10px"><button class="pill rs">Empezar otra vez</button></div><div class="fb"></div></div></div>';
+    $$(".order button",el).forEach(b=>b.onclick=()=>{if(b.classList.contains("used"))return;b.classList.add("used");built.push(+b.dataset.k);paint()});
+    $(".rs",el).onclick=()=>{built=[];draw()};
+  }
+  function paint(){
+    $(".built",el).innerHTML=built.map((k,pos)=>'<div class="'+(k===pos?"good":"bad")+'">'+O.pieces[k]+'</div>').join("");
+    if(built.length===O.pieces.length){const good=built.every((k,p)=>k===p);const fb=$(".fb",el);fb.className="fb show "+(good?"ok":"info");fb.innerHTML=good?"<b>Esqueleto completo.</b> "+O.ok:"<b>Las rojas están fuera de sitio.</b> "+O.ko}
+  }
+  draw();
+});
+
+/* ---------- Escritura ---------- */
+$$("[data-writer]").forEach(el=>{
+  const W=window.WRITERS[el.dataset.writer],name=el.dataset.writer;let task=null;
+  REPORT.writing[name]={task:null,text:""};
+  el.innerHTML='<div class="chips tsel">'+W.tasks.map((t,k)=>'<button class="chip" data-k="'+k+'">'+t.label+'</button>').join("")+'</div><div class="taskbox" hidden></div><div class="wbar"></div><textarea placeholder="Escribe aquí…" spellcheck="false" lang="es"></textarea><div class="pts" style="margin-top:10px"></div>';
+  const ta=$("textarea",el),bar=$(".wbar",el),tb=$(".taskbox",el),pts=$(".pts",el);
+  $$(".tsel .chip",el).forEach(c=>c.onclick=()=>{$$(".tsel .chip",el).forEach(x=>x.classList.remove("on"));c.classList.add("on");task=W.tasks[+c.dataset.k];REPORT.writing[name].task=task.label;
+    tb.hidden=false;tb.innerHTML='<p style="margin:0 0 8px"><b>'+task.text+'</b></p>'+(task.en?'<div class="en">'+task.en+'</div>':"")+'<p class="small" style="margin:6px 0 0">Tipos de texto: '+task.types.join(" · ")+' &nbsp;·&nbsp; '+W.min+'–'+W.max+' palabras</p>';
+    pts.innerHTML='<div class="kicker" style="margin-top:6px">Los tres puntos de la tarea · márcalos cuando estén</div>'+task.points.map(p=>'<label style="display:block;margin:4px 0"><input type="checkbox"> '+p+'</label>').join("");upd()});
+  function upd(){
+    const t=ta.value;REPORT.writing[name].text=t;const n=t.trim()?t.trim().split(/\s+/).length:0;REPORT.writing[name].words=n;
+    const paras=t.split(/\n\s*\n/).filter(x=>x.trim().split(/\s+/).length>=6).length;
+    const greet=/^\s*(asunto[^\n]*\n\s*)?(hola|querid|estimad|buen[oa]s|¡hola)/im.test(t);
+    const bye=/(un abrazo|abrazos|besos|un beso|saludos|un saludo|atentamente|hasta pronto|nos vemos|cordialmente|chao|adiós|hasta luego|un fuerte abrazo)/i.test(t);
+    const asunto=/asunto\s*:/i.test(t);const porque=(t.match(/\bporque\b/gi)||[]).length;
+    const informal=task&&task.formal?(t.match(/\b(tú|tienes|puedes|quieres|te|eres|estás)\b/gi)||[]).length:0;
+    const tag=(ok,txt)=>'<span class="'+(ok?"ok":"ko")+'">'+txt+'</span>';
+    bar.innerHTML=tag(n>=W.min&&n<=W.max,n+" palabras")+tag(paras>=3,paras+" párrafos")+tag(greet,"saludo")+tag(bye,"despedida")+(task&&task.needs==="asunto"?tag(asunto,"asunto"):"")+tag(porque>0,porque+"× porque")+(task&&task.formal?tag(informal===0,informal?informal+" formas de tú":"usted ✓"):"");
+    REPORT.writing[name].checks={n,paras,greet,bye,asunto,porque};
+  }
+  ta.addEventListener("input",upd);upd();
+});
+
+/* ---------- Puntuación A/B/C ---------- */
+$$("[data-score]").forEach(el=>{
+  const n=el.dataset.score;const S=REPORT.scores[n]={A:null,B:null,C:null};
+  const crit=[["A","Lengua",6],["B","Mensaje",6],["C","Tipo de texto",3]];
+  el.innerHTML='<div class="score">'+crit.map(([k,l,m])=>'<b>'+k+'</b><span>'+l+' <span class="muted small">/ '+m+'</span></span><div class="seg" data-c="'+k+'">'+Array.from({length:m+1},(_,v)=>'<button>'+v+'</button>').join("")+'</div>').join("")+'</div><p style="margin-top:12px">Total: <b class="tot big" style="font-size:40px">–</b> <span class="muted">/ 15</span></p>';
+  $$(".seg",el).forEach(sg=>$$("button",sg).forEach((b,v)=>b.onclick=()=>{$$("button",sg).forEach(x=>x.classList.remove("on"));b.classList.add("on");S[sg.dataset.c]=v;
+    const t=["A","B","C"].every(k=>S[k]!==null)?S.A+S.B+S.C:null;S.total=t;$(".tot",el).textContent=t===null?"–":t}));
+});
+
+/* ---------- Resumen copiable ---------- */
+$$("[data-summary]").forEach(el=>{
+  el.closest(".slide").addEventListener("enter",()=>{
+    const R=REPORT,L=[];L.push(document.title+" · "+new Date().toLocaleDateString("es"));L.push("Tiempo de sesión: "+fmt(secs));
+    Object.entries(R.perfil).forEach(([k,v])=>v&&L.push(k+": "+v));
+    Object.entries(R.ladders).forEach(([k,v])=>{if(!v.log.length)return;const s=v.sum||{};L.push("");L.push("["+v.title+"] a la primera "+v.log.filter(r=>r.r==="f").length+" · con pista "+v.log.filter(r=>r.r==="s").length+" · falladas "+v.log.filter(r=>r.r==="x").length+" · termina en: "+LVL[v.end||v.start]);
+      v.log.forEach((r,i)=>{if(r.r!=="f")L.push("  "+(i+1)+". ("+LVL[r.lvl]+") "+r.q.replace(/<[^>]+>/g,"")+" → contestó: "+(r.ans||"—")+(r.r==="x"?" ✗":" (2.º intento)"))})});
+    Object.entries(R.exams).forEach(([k,v])=>{if(v.total!=null)L.push("Contrarreloj ("+v.mode+"): "+v.total+"/"+v.C.items.length)});
+    Object.entries(R.notes).forEach(([k,v])=>v&&L.push(k+": "+v));
+    Object.entries(R.writing).forEach(([k,v])=>{if(!v.text)return;L.push("");L.push("[Texto escrito] "+(v.task||"")+" · "+v.words+" palabras");L.push(v.text)});
+    Object.entries(R.scores).forEach(([k,v])=>{if(v.total!=null)L.push("Puntuación Paper 1 → A "+v.A+" · B "+v.B+" · C "+v.C+" = "+v.total+"/15")});
+    $("textarea",el).value=L.join("\n");
+  });
+  $("button",el).onclick=()=>{const t=$("textarea",el);t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand("copy")}$("button",el).textContent="Copiado"};
+});
+
+go(0);
+})();
+
+</script>
+</body>
+</html>

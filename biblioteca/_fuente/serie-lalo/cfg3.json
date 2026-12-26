@@ -1,0 +1,17 @@
+{
+ "head": "head3.html",
+ "css": "lalo3.css",
+ "js": "lalo3.js",
+ "out": "../../clases/clase-numeros-lalo-cuantos-ojos-tiene.html",
+ "ph": {
+  "MARCA": "Los monstruos de Lalo",
+  "TITULO": "Los monstruos de Lalo",
+  "SUBT": "¿Cuántos ojos tiene? 👀",
+  "VAMOS": "👾",
+  "HOLA": "¡Hola! Soy Lalo. Hoy vienen mis amigos monstruos… ¡tienen muchos ojos!",
+  "HOLA_EN": "Hi! I'm Lalo. My monster friends are coming today… they have lots of eyes!",
+  "NOTA_INICIO": "<b>Inicio (2 min): el deber de la clase 2.</b> Que te enseñe su baile o que te dé tres órdenes: <q>¡Mueve los brazos!</q> (y tú las haces).<span class=\"guion\">\"¡Qué bien te mueves! Hoy vienen los amigos de Lalo… ¡son monstruos! Vamos a contar sus ojos.\"</span>Prueba el sonido con 🔊 Probar.",
+  "NOTA_MENU": "<b>Cómo va la clase:</b> 9 juegos cortos, cada uno se cierra solo y da una estrella. La frase de hoy: <b>«Tiene + tres + ojos»</b>. Con uno es <i>un ojo / una cabeza</i>; con más, la <b>-s</b>.<span class=\"guion\">\"Nueve juegos, nueve estrellas… ¡y certificado de cazamonstruos!\"</span><b>Criterio general:</b> a los 7 años la atención dura unos 5 minutos: no alargues ningún juego. Si se cansa, ve al 8 (el dado loco, de pie). Se pueden saltar el 3 y el 5.",
+  "NOTA_CERT": "<b>Cierre:</b> que presente su monstruo una vez más, sin mirar, y tú lo dibujas en un papel delante de la cámara. ¿Sale igual?<span class=\"guion\">\"¡Eres un cazamonstruos! En casa, juega al monstruo misterioso.\"</span>"
+ }
+}

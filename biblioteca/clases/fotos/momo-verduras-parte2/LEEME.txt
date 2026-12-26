@@ -1,0 +1,7 @@
+FOTOS DE "MOMO Y LA HUERTA · PARTE 2"
+Nombres exactos (minusculas, .jpg):
+  zanahoria.jpg brocoli.jpg  tomate.jpg  maiz.jpg   berenjena.jpg
+  lechuga.jpg   pimiento.jpg cebolla.jpg papa.jpg   chile.jpg
+Si una foto no esta, sale el emoji. No se rompe nada.
+Da igual el tamano o la orientacion: se recorta sola y centrada.
+Recomendado: 600 px de ancho (~50 KB por foto).

@@ -1,0 +1,986 @@
+<!--META
+titulo: La Fábrica de Monstruos
+tema: tener, poder y hacer en yo / tú / él-ella (presente, A1)
+objetivo: Cambia de persona con tener, poder y hacer: dice yo tengo, tú tienes y ella tiene sin mezclarlos.
+nivel: A1
+edad: 9-11
+duracion: 50
+personaje: Bip
+serie: ninguna
+mecanicas: toca y escucha, verdadero-falso relámpago, memoria, panel de formas, máquina de inventar, dibujo a ciegas, toca el intruso, entrevista con el personaje
+tarea_pdf: si
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Fábrica de Monstruos · Español A1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lima:#B8FF3C;
+  --magenta:#FF3FA4;
+  --azul:#3AA0FF;
+  --naranja:#FF9F1C;
+  --morado:#B57BFF;
+  --turquesa:#22E0D6;
+  --rojo:#FF5A5A;
+  --amarillo:#FFD93D;
+  --verde:#4BE07C;
+  --tinta:#0D1220;
+  --panel:#1B2438;
+  --panel2:#232E47;
+  --texto:#EAF0FF;
+  --gris:#8A97B5;
+  --display:"Fredoka",system-ui,sans-serif;
+  --body:"Nunito",system-ui,sans-serif;
+  --mono:"Space Mono",monospace;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:var(--body);color:var(--texto);
+  background:
+    radial-gradient(circle at 10% 8%, rgba(184,255,60,.16) 0%, transparent 40%),
+    radial-gradient(circle at 90% 12%, rgba(255,63,164,.18) 0%, transparent 42%),
+    radial-gradient(circle at 85% 90%, rgba(58,160,255,.16) 0%, transparent 45%),
+    radial-gradient(circle at 8% 92%, rgba(181,123,255,.14) 0%, transparent 45%),
+    var(--tinta);
+  min-height:100vh;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button:focus-visible,input:focus-visible{outline:4px solid var(--lima);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:16px 16px 80px}
+.hidden{display:none !important}
+
+/* ---------- barra superior ---------- */
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.chip{
+  background:var(--panel);border:3px solid #3A4766;border-radius:999px;
+  padding:9px 18px;font-weight:800;font-size:clamp(14px,2vw,18px);color:var(--texto);
+}
+.chip.on{background:var(--lima);color:#0D1220;border-color:var(--lima)}
+.chip.stars{background:var(--panel);border-color:var(--amarillo);color:var(--amarillo);font-family:var(--mono)}
+
+/* ---------- portada ---------- */
+.hero{text-align:center;padding:26px 10px}
+.bip{font-size:clamp(80px,20vw,150px);line-height:1;display:block;animation:flota 3s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+h1{font-size:clamp(34px,8vw,68px);color:var(--lima);letter-spacing:-1px}
+.bocadillo{
+  background:var(--panel);border:3px solid var(--magenta);border-radius:26px;
+  padding:18px 22px;max-width:640px;margin:18px auto;font-size:clamp(17px,2.6vw,22px);font-weight:600;
+}
+.nombre{
+  font-family:var(--body);font-size:clamp(19px,3vw,26px);font-weight:800;text-align:center;
+  padding:14px 20px;border-radius:18px;border:3px solid #3A4766;background:var(--panel2);color:var(--texto);
+  width:min(340px,90%);margin:8px auto;display:block;
+}
+.nombre::placeholder{color:var(--gris)}
+.btn{
+  font-size:clamp(20px,3.2vw,28px);font-weight:800;padding:16px 40px;border-radius:20px;
+  background:var(--lima);color:#0D1220;box-shadow:0 6px 0 #7FB329;margin:8px 6px;font-family:var(--display);
+}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #7FB329}
+.btn.rosa{background:var(--magenta);color:#fff;box-shadow:0 6px 0 #B32872}
+.btn.rosa:active{box-shadow:0 2px 0 #B32872}
+.btn.azul{background:var(--azul);color:#0D1220;box-shadow:0 6px 0 #2470B3}
+.btn.azul:active{box-shadow:0 2px 0 #2470B3}
+.btn.gris{background:var(--panel2);color:var(--gris);box-shadow:0 6px 0 #141B2B}
+
+/* ---------- menú ---------- */
+.orden{font-size:clamp(28px,6vw,48px);text-align:center;margin:6px 0 18px;color:var(--texto)}
+.sub{text-align:center;color:var(--gris);font-weight:700;font-size:clamp(15px,2.2vw,19px);margin-bottom:16px}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.tarjeta{
+  display:flex;gap:14px;align-items:center;text-align:left;
+  background:var(--panel);border:4px solid #3A4766;border-radius:26px;padding:16px;
+  transition:transform .12s;position:relative;
+}
+.tarjeta:hover{transform:translateY(-4px)}
+.tarjeta .emo{font-size:clamp(38px,7vw,52px);line-height:1}
+.tarjeta h3{font-size:clamp(19px,2.6vw,23px)}
+.tarjeta p{margin:4px 0 0;color:var(--gris);font-size:clamp(13px,1.9vw,16px);font-weight:700}
+.t1{border-color:var(--lima)} .t2{border-color:var(--magenta)} .t3{border-color:var(--azul)}
+.t4{border-color:var(--naranja)} .t5{border-color:var(--morado)} .t6{border-color:var(--turquesa)}
+.t7{border-color:var(--rojo)} .t8{border-color:var(--amarillo)} .t9{border-color:var(--verde)}
+.t10{border-color:var(--amarillo)} .tp{border-color:#3A4766}
+.tarjeta.hecha{opacity:.55}
+.tarjeta.hecha::after{
+  content:"✓";position:absolute;top:10px;right:14px;font-size:26px;font-weight:900;color:var(--lima);
+}
+.tarjeta.bloq{opacity:.45}
+.tarjeta.bloq::after{content:"🔒";position:absolute;top:10px;right:14px;font-size:24px}
+
+/* ---------- progreso dentro de la actividad ---------- */
+.prog{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:14px}
+.prog .num{font-family:var(--mono);font-size:clamp(15px,2.2vw,19px);color:var(--gris)}
+.barra{width:min(340px,60%);height:14px;background:var(--panel2);border-radius:999px;overflow:hidden;border:2px solid #3A4766}
+.barra i{display:block;height:100%;background:var(--lima);width:0;transition:width .35s}
+
+/* ---------- figuras (foto o emoji) ---------- */
+.fig{
+  position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1;
+  border-radius:20px;overflow:hidden;background:var(--panel2);
+}
+.fig .emo{font-size:clamp(48px,11vw,86px);line-height:1}
+.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fig.mini{aspect-ratio:1;border-radius:16px}
+.fig.mini .emo{font-size:clamp(34px,7vw,54px)}
+
+/* ---------- rejillas y cartas ---------- */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.carta{
+  background:var(--panel);border:5px solid #3A4766;border-radius:26px;padding:14px;text-align:center;
+}
+.carta .txt{font-size:clamp(19px,3vw,26px);font-weight:800;margin-top:10px}
+.carta.click{transition:transform .12s}
+.carta.click:hover{transform:scale(1.03)}
+.carta.ok{border-color:var(--verde);background:rgba(75,224,124,.14)}
+.carta.mal{border-color:var(--rojo);background:rgba(255,90,90,.14);animation:tiembla .3s}
+@keyframes tiembla{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+.frase{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  background:var(--panel2);border:4px solid #3A4766;border-radius:20px;padding:12px 16px;margin-bottom:10px;
+  font-size:clamp(18px,2.6vw,24px);font-weight:800;
+}
+.frase .em{font-size:clamp(34px,6vw,46px)}
+.frase.dicha{border-color:var(--lima);background:rgba(184,255,60,.12)}
+.verbobox{background:var(--panel);border:5px solid #3A4766;border-radius:26px;padding:16px}
+.verbobox h3{font-size:clamp(22px,3.4vw,30px);text-align:center;margin-bottom:4px}
+
+/* ---------- memoria ---------- */
+.memo{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:760px;margin:0 auto}
+.mcarta{aspect-ratio:1;border-radius:22px;border:5px solid #3A4766;background:var(--panel2);
+  display:grid;place-items:center;font-size:clamp(28px,6vw,44px);font-weight:800;padding:6px;overflow:hidden}
+.mcarta.tapada{background:linear-gradient(135deg,var(--morado),var(--azul));color:#0D1220;font-size:clamp(30px,7vw,50px)}
+.mcarta.hecha{border-color:var(--verde);opacity:.5}
+.mcarta .fig{border-radius:14px}
+.mcarta .palabra{font-size:clamp(15px,2.6vw,22px);text-align:center;line-height:1.15}
+
+/* ---------- máquina ---------- */
+.rodillos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:820px;margin:0 auto}
+.rod{background:var(--panel);border:5px solid var(--morado);border-radius:24px;padding:14px;text-align:center;min-height:190px;display:grid;align-content:center;gap:8px}
+.rod .et{font-family:var(--mono);font-size:13px;color:var(--gris)}
+.rod .val{font-size:clamp(19px,3vw,26px);font-weight:800}
+.rod .ic{font-size:clamp(40px,8vw,60px)}
+.girando .val,.girando .ic{filter:blur(4px);opacity:.6}
+
+/* ---------- monstruo ---------- */
+.monstruo{font-size:clamp(80px,20vw,150px);text-align:center;line-height:1.1}
+.rasgos{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.rasgo{background:var(--panel2);border:3px solid var(--turquesa);border-radius:999px;padding:8px 16px;font-weight:800;font-size:clamp(16px,2.4vw,21px)}
+
+/* ---------- ayudas y notas ---------- */
+.ayuda{background:var(--panel2);border:3px dashed var(--gris);border-radius:20px;padding:12px 16px;
+  text-align:center;font-size:clamp(17px,2.4vw,22px);font-weight:800;margin:14px auto;max-width:700px}
+.en{color:var(--turquesa);font-size:.78em;font-weight:700;display:block;margin-top:3px}
+.centro{text-align:center}
+.profe{
+  background:#3A3116;border:3px solid var(--amarillo);border-radius:20px;padding:14px 18px;margin:16px 0;
+  font-size:clamp(15px,2.1vw,18px);font-weight:600;color:#FFE9A8;
+}
+.profe b{color:var(--amarillo)}
+.guion{background:rgba(0,0,0,.35);border-radius:12px;padding:10px 14px;margin:8px 0;font-style:italic}
+.dosbtn{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+
+/* ---------- fin de actividad ---------- */
+.fin{
+  position:fixed;inset:0;background:rgba(13,18,32,.94);display:grid;place-items:center;z-index:50;text-align:center;padding:20px;
+}
+.fin .est{font-size:clamp(80px,20vw,150px)}
+.fin h2{font-size:clamp(30px,6vw,52px);color:var(--lima)}
+
+/* ---------- certificado ---------- */
+.cert{background:#FFFDF6;color:#0D1220;border:10px double var(--magenta);border-radius:26px;padding:28px;max-width:760px;margin:0 auto;text-align:center}
+.cert h2{color:var(--magenta)}
+.cert .nom{font-size:clamp(28px,6vw,46px);font-family:var(--display);color:var(--azul);margin:10px 0}
+.palabras{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+.pal{border:3px solid;border-radius:999px;padding:8px 16px;font-weight:800;font-size:clamp(15px,2.2vw,19px)}
+.deber{background:#FFF3D6;border:3px solid var(--naranja);border-radius:18px;padding:14px;font-weight:800;margin-top:14px;text-align:left}
+
+/* ---------- fotos ---------- */
+.listafotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.ff{background:var(--panel);border:3px solid #3A4766;border-radius:18px;padding:10px;text-align:center}
+.ff .nom{font-family:var(--mono);font-size:13px;color:var(--gris);margin-top:8px;word-break:break-all}
+.ff.tiene{border-color:var(--verde)}
+.zona{border:4px dashed var(--gris);border-radius:22px;padding:24px;text-align:center;margin:16px 0;font-weight:800}
+.zona.hover{border-color:var(--lima);background:rgba(184,255,60,.08)}
+
+@media (max-width:560px){
+  .memo{grid-template-columns:repeat(3,1fr)}
+  .rodillos{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+@media print{
+  .topbar,.menu,.btn,.profe{display:none !important}
+  body{background:#fff}
+  .cert{border-color:#333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar">
+  <button class="chip" id="btnMenu" onclick="ir('menu')">⬅️ Menú</button>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="chip" id="btnEn" onclick="toggleEn()">🇬🇧 English</button>
+    <button class="chip" id="btnProfe" onclick="toggleProfe()">🧑‍🏫 Modo profe</button>
+    <span class="chip stars">⭐ <span id="estrellas">0</span> / 9</span>
+  </div>
+</div>
+
+<!-- ================= PORTADA ================= -->
+<section class="screen" id="s-portada">
+  <div class="hero">
+    <span class="bip">🤖</span>
+    <h1>La Fábrica de Monstruos</h1>
+    <div class="bocadillo">
+      ¡Bip bip! Yo soy <b>Bip</b>. Yo <b>tengo</b> una fábrica, yo <b>puedo</b> hacer monstruos y yo <b>hago</b> uno nuevo cada día. ¿Me ayudas?
+      <div class="en">Beep beep! I'm Bip. I have a factory, I can make monsters and I make a new one every day. Will you help me?</div>
+    </div>
+    <p style="font-size:clamp(19px,3vw,24px);font-weight:800">¿Cómo te llamas?</p>
+    <input class="nombre" id="inNombre" placeholder="Tu nombre" maxlength="18">
+    <div><button class="btn" onclick="empezar()">¡Entrar en la fábrica! 🏭</button></div>
+  </div>
+</section>
+
+<!-- ================= MENÚ ================= -->
+<section class="screen hidden" id="s-menu">
+  <h2 class="orden">Elige una máquina, <span id="hola">crack</span> 🏭</h2>
+  <div class="sub">Consigue las 9 estrellas y se abre tu certificado.</div>
+  <div class="menu" id="menuGrid"></div>
+  <div class="profe pf hidden">
+    <b>Antes de empezar</b>
+    <div class="guion">"Hoy trabajas en mi fábrica. Tres palabras: TENGO, PUEDO, HAGO. Y hoy también: TIENES, PUEDES, HACES."</div>
+    Escribe su nombre en la portada. Las nueve actividades son independientes y <b>se cierran solas</b>: cuando termina los ítems, da la estrella y vuelve aquí. Si una no engancha, sal al menú y salta a otra: la estrella de esa se puede recuperar al final.
+    <br><br><b>Objetivo mínimo de hoy:</b> que diga en voz alta cinco frases suyas con <b>tengo / puedo / hago</b> sin leer. Las actividades 5, 7 y 9 son las importantes. Si vas justo de tiempo, quita la 3 o la 8, nunca la 5 ni la 9.
+  </div>
+</section>
+
+<!-- ================= A1 · LOS TRES VERBOS ================= -->
+<section class="screen hidden" id="s-a1">
+  <h2 class="orden">Toca y repite 🔊</h2>
+  <div class="prog"><span class="num" id="p1">0 / 6</span><span class="barra"><i id="b1"></i></span></div>
+  <div class="grid g3" id="cajas1"></div>
+  <div class="profe pf hidden">
+    <b>1 · Los tres verbos</b>
+    <div class="guion">"Toca la frase, escucha a Bip y dila tú. Cuando la digas, se pone verde."</div>
+    Tú decides cuándo se pone verde: no lo hace el ordenador. Exige que repita <b>la frase entera</b>, no solo la última palabra. Si dice solo "bici", vuelve a tocar la frase y espera.
+  </div>
+</section>
+
+<!-- ================= A2 · VERDAD O MENTIRA ================= -->
+<section class="screen hidden" id="s-a2">
+  <h2 class="orden">¿Verdad o mentira? 🚦</h2>
+  <div class="prog"><span class="num" id="p2">0 / 8</span><span class="barra"><i id="b2"></i></span></div>
+  <div class="centro" id="zona2"></div>
+  <div class="profe pf hidden">
+    <b>2 · ¿Verdad o mentira?</b>
+    <div class="guion">"Bip dice cosas raras. ¿Verdad o mentira?"</div>
+    Después de cada acierto, pídele que <b>arregle la mentira</b>: "Un perro no puede volar… ¿qué puede hacer un perro?". Ahí es donde está el español, no en el botón. Si tarda más de cinco segundos, di tú la mitad de la frase y que la termine.
+  </div>
+</section>
+
+<!-- ================= A3 · MEMORIA ================= -->
+<section class="screen hidden" id="s-a3">
+  <h2 class="orden">Encuentra las parejas 🧠</h2>
+  <div class="prog"><span class="num" id="p3">0 / 6</span><span class="barra"><i id="b3"></i></span></div>
+  <div class="memo" id="memo"></div>
+  <div class="ayuda">Une el dibujo con su palabra.<span class="en">Match the picture with its word.</span></div>
+  <div class="profe pf hidden">
+    <b>3 · Memoria de la fábrica</b>
+    <div class="guion">"Cada dibujo tiene su palabra. Dila en voz alta antes de levantar la segunda carta."</div>
+    Cada pareja es dibujo + palabra escrita, no dos dibujos iguales: así lee mientras juega. Si va lenta, no ayudes con el dedo; di solo la palabra en voz alta y deja que busque.
+  </div>
+</section>
+
+<!-- ================= A4 · YO, TÚ, ÉL ================= -->
+<section class="screen hidden" id="s-a4">
+  <h2 class="orden">Completa el panel 🎛️</h2>
+  <div class="prog"><span class="num" id="p4">0 / 6</span><span class="barra"><i id="b4"></i></span></div>
+  <div class="centro" id="zona4"></div>
+  <div class="profe pf hidden">
+    <b>4 · Yo, tú, él</b>
+    <div class="guion">"Bip tiene el panel roto. Falta una palabra. ¿Cuál es?"</div>
+    Esta es la única actividad con gramática a la vista y por eso es corta. <b>No expliques la regla</b>: si falla, señala el sujeto (YO, TÚ, ELLA) y vuelve a preguntar. La regla se la enseña la actividad 6, después de haber hablado.
+  </div>
+</section>
+
+<!-- ================= A5 · MÁQUINA DE INVENTAR ================= -->
+<section class="screen hidden" id="s-a5">
+  <h2 class="orden">Inventa la frase 🎰</h2>
+  <div class="prog"><span class="num" id="p5">0 / 5</span><span class="barra"><i id="b5"></i></span></div>
+  <div class="rodillos">
+    <div class="rod" id="r1"><div class="et">QUIÉN</div><div class="ic">❓</div><div class="val">···</div></div>
+    <div class="rod" id="r2"><div class="et">QUÉ</div><div class="ic">❓</div><div class="val">···</div></div>
+    <div class="rod" id="r3"><div class="et">DÓNDE</div><div class="ic">❓</div><div class="val">···</div></div>
+  </div>
+  <div class="ayuda" id="ayuda5">Dale a la palanca y di la frase entera.<span class="en">Pull the lever and say the whole sentence.</span></div>
+  <div class="dosbtn">
+    <button class="btn" id="btnTirar" onclick="tirar()">🎰 ¡Tirar!</button>
+    <button class="btn rosa hidden" id="btnDicho" onclick="dicho5(true)">Lo dijo ✓</button>
+    <button class="btn gris hidden" id="btnOtra" onclick="dicho5(false)">Otra vez 🔁</button>
+  </div>
+  <div class="profe pf hidden">
+    <b>5 · La máquina de inventar</b>
+    <div class="guion">"La máquina no sabe hablar. Tú sí. Di la frase entera."</div>
+    Salen frases absurdas a propósito: "Mi abuela puede volar en la playa". <b>Eso es lo que la hace hablar.</b> Ella tiene que juntar las tres piezas y conjugar el verbo. Pulsa <b>Lo dijo ✓</b> solo si dice la frase completa; si dice "abuela volar playa", pulsa Otra vez y dale tú el principio: "Mi abuela…". Ríete de las frases: es la mitad del juego.
+  </div>
+</section>
+
+<!-- ================= A6 · ¿TE HAS DADO CUENTA? ================= -->
+<section class="screen hidden" id="s-a6">
+  <h2 class="orden">¿Te has dado cuenta? 👀</h2>
+  <div class="centro">
+    <div class="grid g3" style="max-width:900px;margin:0 auto">
+      <div class="verbobox" style="border-color:var(--lima)">
+        <h3 style="color:var(--lima)">TENER</h3>
+        <div class="frase">Yo <b style="color:var(--lima)">tengo</b></div>
+        <div class="frase">Tú <b style="color:var(--lima)">tienes</b></div>
+        <div class="frase">Ella <b style="color:var(--lima)">tiene</b></div>
+      </div>
+      <div class="verbobox" style="border-color:var(--magenta)">
+        <h3 style="color:var(--magenta)">PODER</h3>
+        <div class="frase">Yo <b style="color:var(--magenta)">puedo</b></div>
+        <div class="frase">Tú <b style="color:var(--magenta)">puedes</b></div>
+        <div class="frase">Ella <b style="color:var(--magenta)">puede</b></div>
+      </div>
+      <div class="verbobox" style="border-color:var(--azul)">
+        <h3 style="color:var(--azul)">HACER</h3>
+        <div class="frase">Yo <b style="color:var(--azul)">hago</b></div>
+        <div class="frase">Tú <b style="color:var(--azul)">haces</b></div>
+        <div class="frase">Ella <b style="color:var(--azul)">hace</b></div>
+      </div>
+    </div>
+    <div class="ayuda">Tú ya has dicho estas frases hoy. 😎<span class="en">You already said these today.</span></div>
+    <button class="btn" onclick="cerrar('a6')">Ya lo veo ⭐</button>
+  </div>
+  <div class="profe pf hidden">
+    <b>6 · ¿Te has dado cuenta?</b>
+    <div class="guion">"Mira. Esto ya lo has dicho tú antes. ¿Ves qué cambia al final?"</div>
+    <b>Veinte segundos y fuera.</b> No expliques nada más, no pongas ejercicios, no digas "presente de indicativo". Señala con el dedo la última letra de cada forma y pasa a la siguiente actividad. Llega después de hablar a propósito: verlo antes no sirve.
+  </div>
+</section>
+
+<!-- ================= A7 · DIBUJO A CIEGAS ================= -->
+<section class="screen hidden" id="s-a7">
+  <h2 class="orden">Descríbelo, yo dibujo ✏️</h2>
+  <div class="prog"><span class="num" id="p7">0 / 3</span><span class="barra"><i id="b7"></i></span></div>
+  <div class="centro">
+    <div class="monstruo" id="mons">👾</div>
+    <div class="rasgos" id="rasgos"></div>
+    <div class="ayuda">Empieza así: <b>Tiene… / Puede… / Hace…</b><span class="en">Start like this: It has… / It can… / It does…</span></div>
+    <div class="dosbtn">
+      <button class="btn rosa" onclick="dibujado()">Ya lo he dibujado 👀</button>
+    </div>
+  </div>
+  <div class="profe pf hidden">
+    <b>7 · Dibujo a ciegas</b>
+    <div class="guion">"No miro la pantalla. Tú me lo cuentas y yo lo dibujo. Si no me lo dices, no lo dibujo."</div>
+    Coge papel y boli de verdad y <b>gira la cabeza</b>. Dibuja solo lo que ella diga, literalmente: si no dice los ojos, tu monstruo no tiene ojos. Eso la obliga a seguir hablando mejor que cualquier instrucción. Al final enseña tu dibujo a la cámara y comparad. Tres monstruos, ni uno más: en el cuarto se cansa.
+  </div>
+</section>
+
+<!-- ================= A8 · EL INTRUSO ================= -->
+<section class="screen hidden" id="s-a8">
+  <h2 class="orden">Toca el intruso 🔍</h2>
+  <div class="prog"><span class="num" id="p8">0 / 6</span><span class="barra"><i id="b8"></i></span></div>
+  <div class="centro" id="zona8"></div>
+  <div class="profe pf hidden">
+    <b>8 · El intruso</b>
+    <div class="guion">"Uno no es del grupo. ¿Cuál?"</div>
+    Cuando acierte, pregúntale <b>por qué</b> y acepta una sola palabra: "no es animal". No pidas frase completa aquí; el objetivo de esta actividad es descansar la boca y repasar vocabulario antes de la 9.
+  </div>
+</section>
+
+<!-- ================= A9 · CUÉNTAME TÚ ================= -->
+<section class="screen hidden" id="s-a9">
+  <h2 class="orden">Bip te pregunta 🤖</h2>
+  <div class="prog"><span class="num" id="p9">0 / 4</span><span class="barra"><i id="b9"></i></span></div>
+  <div class="centro">
+    <span class="bip" style="font-size:clamp(60px,14vw,110px)">🤖</span>
+    <div class="bocadillo" id="preg9">···</div>
+    <div class="ayuda" id="modelo9">···</div>
+    <div class="dosbtn">
+      <button class="btn rosa" onclick="dicho9(true)">Lo dijo ✓</button>
+      <button class="btn gris" onclick="dicho9(false)">Otra vez 🔁</button>
+    </div>
+  </div>
+  <div class="profe pf hidden">
+    <b>9 · Cuéntame tú</b>
+    <div class="guion">"Ahora Bip quiere saber cosas de ti. De verdad, no de mentira."</div>
+    <b>Esta es la actividad más importante de la clase.</b> Aquí no hay respuesta correcta: hay respuesta suya. El modelo está en pantalla, así que en el peor caso lo lee y cambia una palabra; eso ya cuenta. Contesta tú también a cada pregunta, primero o después: si solo pregunta uno, es un examen, no una conversación. No corrijas la gramática aquí, apúntala y trabájala la próxima clase.
+  </div>
+</section>
+
+<!-- ================= A10 · CERTIFICADO ================= -->
+<section class="screen hidden" id="s-a10">
+  <div id="candado" class="centro">
+    <div style="font-size:clamp(70px,16vw,120px)">🔒</div>
+    <h2 class="orden">Todavía no</h2>
+    <div class="ayuda">Te faltan <b id="faltan">9</b> estrellas.</div>
+    <button class="btn azul" onclick="ir('menu')">Volver al menú</button>
+  </div>
+  <div id="certi" class="hidden">
+    <div class="cert">
+      <div style="font-size:60px">🏭🏆</div>
+      <h2 style="font-size:clamp(24px,5vw,38px)">CERTIFICADO DE LA FÁBRICA</h2>
+      <p style="font-weight:800;margin:6px 0 0">Este documento certifica que</p>
+      <div class="nom" id="certNombre">—</div>
+      <p style="font-weight:800;margin:0">ha construido monstruos hablando en español</p>
+      <p style="font-size:22px;font-weight:800;color:var(--magenta)">⭐ <span id="certEstrellas">0</span> estrellas</p>
+      <div class="palabras" id="certPalabras"></div>
+      <div class="deber">
+        <b>📌 Tu deber para la próxima clase</b><br>
+        1. Haz las páginas de la tarea en PDF.<br>
+        2. Grábate 30 segundos diciendo <b>tres cosas que tienes</b>, <b>dos cosas que puedes hacer</b> y <b>una cosa que haces los domingos</b>. Sin leer el papel.
+      </div>
+      <p style="font-family:var(--mono);font-size:13px;color:#666;margin-top:14px">Firmado: Bip 🤖 · La Fábrica de Monstruos</p>
+    </div>
+    <div class="centro" style="margin-top:18px">
+      <button class="btn" onclick="window.print()">🖨️ Imprimir</button>
+      <button class="btn azul" onclick="ir('menu')">Volver al menú</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOTOS (PROFE) ================= -->
+<section class="screen hidden" id="s-fotos">
+  <h2 class="orden">📷 Mis fotos</h2>
+  <div class="profe" style="display:block">
+    <b>Cómo poner tus propias fotos (sin tocar código)</b><br><br>
+    1. Al lado de este archivo hay una carpeta <b>fotos/la-fabrica/</b>.<br>
+    2. Mete ahí tus imágenes con <b>exactamente</b> el nombre que ves debajo de cada casilla (por ejemplo <b>bici.jpg</b>).<br>
+    3. Recarga la página. Donde había emoji, ahora hay foto.<br><br>
+    Si una foto no está, sale el emoji y no se rompe nada. Da igual el tamaño o si es vertical u horizontal: se recorta sola y centrada.<br>
+    <b>Para probar ahora mismo:</b> arrastra imágenes a la caja de abajo. Se ven al instante, pero se pierden al cerrar la página.
+  </div>
+  <div class="zona" id="zona" ondragover="event.preventDefault();this.classList.add('hover')" ondragleave="this.classList.remove('hover')" ondrop="soltar(event)">
+    📥 Arrastra aquí tus fotos<br>
+    <span style="font-weight:600;color:var(--gris);font-size:15px">o</span><br>
+    <button class="btn azul" onclick="document.getElementById('filein').click()">Elegir archivos</button>
+    <input type="file" id="filein" multiple accept="image/*" class="hidden" onchange="elegir(event)">
+    <div id="avisoFotos" style="margin-top:10px;color:var(--gris);font-weight:700"></div>
+  </div>
+  <div class="listafotos" id="listaFotos"></div>
+</section>
+
+<!-- ================= PLAN ================= -->
+<section class="screen hidden" id="s-plan">
+  <h2 class="orden">📋 Plan de clase</h2>
+  <div class="profe" style="display:block">
+    <b>Nivel A1 · 50 minutos · un solo punto de lengua</b><br>
+    <b>Objetivo:</b> tener, poder y hacer en <b>yo / tú / él-ella</b>. Todo lo demás es repaso.<br>
+    <b>Objetivo mínimo:</b> cinco frases suyas dichas en voz alta sin leer.<br><br>
+    1 · Los tres verbos — 4 min<br>
+    2 · ¿Verdad o mentira? — 4 min<br>
+    3 · Memoria de la fábrica — 5 min<br>
+    4 · Completa el panel — 5 min<br>
+    5 · La máquina de inventar — 6 min · <b>clave</b><br>
+    6 · ¿Te has dado cuenta? — 2 min<br>
+    7 · Dibujo a ciegas — 7 min · <b>clave</b><br>
+    8 · El intruso — 4 min<br>
+    9 · Bip te pregunta — 5 min · <b>clave</b><br>
+    10 · Certificado — 3 min<br><br>
+    <b>Si va sobrada:</b> en la 5, que tire dos veces y elija cuál de las dos frases es más rara, y la explique.<br>
+    <b>Si se atasca y no habla:</b> vete directo a la 7. Describir un monstruo tonto quita más vergüenza que contestar preguntas sobre uno mismo.<br>
+    <b>Gancho para la próxima clase:</b> Bip quiere que su monstruo vaya a la escuela. Toca <b>ir a / estar en</b> + los sitios.
+  </div>
+  <div class="centro"><button class="btn azul" onclick="ir('menu')">Volver al menú</button></div>
+</section>
+
+</div>
+
+<div class="fin hidden" id="finBox">
+  <div>
+    <div class="est">⭐</div>
+    <h2 id="finTit">¡Actividad completa!</h2>
+    <p style="font-size:clamp(19px,3vw,26px);font-weight:800" id="finSub">Vuelves al menú…</p>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   CAMBIA AQUÍ TUS FOTOS  ·  no hace falta tocar nada más
+   ------------------------------------------------------------
+   Mete tus imágenes en la carpeta   fotos/la-fabrica/
+   con estos nombres exactos:
+       bici.jpg  perro.jpg  gato.jpg  pizza.jpg  cocina.jpg
+       parque.jpg  libro.jpg  helado.jpg  coche.jpg  playa.jpg
+       escuela.jpg  guitarra.jpg
+   Si una no está, sale el emoji. Nada se rompe.
+   ============================================================ */
+const CARPETA = "fotos/la-fabrica/";
+const SUBIDAS = {};   // fotos arrastradas en clase (se pierden al cerrar)
+
+const VOCAB = {
+  bici:     {emo:"🚲", pal:"la bici",     col:"var(--azul)"},
+  perro:    {emo:"🐶", pal:"el perro",    col:"var(--naranja)"},
+  gato:     {emo:"🐱", pal:"el gato",     col:"var(--morado)"},
+  pizza:    {emo:"🍕", pal:"la pizza",    col:"var(--rojo)"},
+  cocina:   {emo:"🍳", pal:"la cocina",   col:"var(--amarillo)"},
+  parque:   {emo:"🌳", pal:"el parque",   col:"var(--verde)"},
+  libro:    {emo:"📚", pal:"el libro",    col:"var(--turquesa)"},
+  helado:   {emo:"🍦", pal:"el helado",   col:"var(--magenta)"},
+  coche:    {emo:"🚗", pal:"el coche",    col:"var(--rojo)"},
+  playa:    {emo:"🏖️", pal:"la playa",    col:"var(--amarillo)"},
+  escuela:  {emo:"🏫", pal:"la escuela",  col:"var(--azul)"},
+  guitarra: {emo:"🎸", pal:"la guitarra", col:"var(--morado)"}
+};
+
+function fig(clave, emoji, extra){
+  const emo = emoji || (VOCAB[clave] ? VOCAB[clave].emo : "❓");
+  if(!clave) return '<span class="fig '+(extra||'')+'"><span class="emo">'+emo+'</span></span>';
+  const src = SUBIDAS[clave] || (CARPETA + clave + ".jpg");
+  return '<span class="fig '+(extra||'')+'"><span class="emo">'+emo+'</span>'+
+         '<img src="'+src+'" alt="" onerror="this.remove()"></span>';
+}
+
+/* ---------- estado ---------- */
+let estrellas = 0, nombre = "", verEn = false, verProfe = false;
+const HECHAS = {};
+const ACTS = [
+  {id:"a1",  emo:"🔊", tit:"1. Los tres verbos", des:"Toca, escucha y repite · 4 min",  cls:"t1"},
+  {id:"a2",  emo:"🚦", tit:"2. ¿Verdad o mentira?", des:"Decide rápido · 4 min",        cls:"t2"},
+  {id:"a3",  emo:"🧠", tit:"3. Memoria",         des:"Dibujo y palabra · 5 min",        cls:"t3"},
+  {id:"a4",  emo:"🎛️", tit:"4. Completa el panel", des:"Yo, tú, ella · 5 min",         cls:"t4"},
+  {id:"a5",  emo:"🎰", tit:"5. Máquina de inventar", des:"Habla y gana · 6 min",        cls:"t5"},
+  {id:"a6",  emo:"👀", tit:"6. ¿Te has dado cuenta?", des:"20 segundos · 2 min",        cls:"t6"},
+  {id:"a7",  emo:"✏️", tit:"7. Dibujo a ciegas",  des:"Tú hablas, el profe dibuja · 7 min", cls:"t7"},
+  {id:"a8",  emo:"🔍", tit:"8. El intruso",      des:"Toca el que sobra · 4 min",       cls:"t8"},
+  {id:"a9",  emo:"🤖", tit:"9. Bip te pregunta", des:"Cuéntale tu vida · 5 min",        cls:"t9"},
+  {id:"a10", emo:"🏆", tit:"10. Certificado",    des:"Tu premio y tu deber · 3 min",    cls:"t10"}
+];
+
+function pintarMenu(){
+  const g = document.getElementById('menuGrid');
+  let h = "";
+  ACTS.forEach(a=>{
+    let extra = HECHAS[a.id] ? " hecha" : "";
+    if(a.id==="a10" && estrellas<9) extra = " bloq";
+    h += '<button class="tarjeta '+a.cls+extra+'" onclick="ir(\''+a.id+'\')">'+
+         '<span class="emo">'+a.emo+'</span><div><h3>'+a.tit+'</h3><p>'+a.des+'</p></div></button>';
+  });
+  h += '<button class="tarjeta tp pf hidden" onclick="ir(\'fotos\')"><span class="emo">📷</span><div><h3>Mis fotos</h3><p>Para el profe</p></div></button>';
+  h += '<button class="tarjeta tp pf hidden" onclick="ir(\'plan\')"><span class="emo">📋</span><div><h3>Plan de clase</h3><p>Para el profe</p></div></button>';
+  g.innerHTML = h;
+  aplicarProfe();
+}
+
+function ir(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
+  document.getElementById('s-'+id).classList.remove('hidden');
+  window.scrollTo(0,0);
+  if(id==='menu') pintarMenu();
+  if(id==='a1') init1();
+  if(id==='a2') init2();
+  if(id==='a3') init3();
+  if(id==='a4') init4();
+  if(id==='a5') init5();
+  if(id==='a7') init7();
+  if(id==='a8') init8();
+  if(id==='a9') init9();
+  if(id==='a10') init10();
+  if(id==='fotos') initFotos();
+}
+
+function empezar(){
+  nombre = document.getElementById('inNombre').value.trim() || "crack";
+  document.getElementById('hola').textContent = nombre;
+  ir('menu');
+}
+
+function suma(){ estrellas++; document.getElementById('estrellas').textContent = estrellas; }
+
+function cerrar(id, titulo){
+  if(!HECHAS[id]){ HECHAS[id]=true; suma(); }
+  const box = document.getElementById('finBox');
+  document.getElementById('finTit').textContent = titulo || "¡Actividad completa!";
+  document.getElementById('finSub').textContent = estrellas>=9 ? "¡Ya tienes las 9! Abre tu certificado 🏆" : "Te faltan "+(9-estrellas)+" estrellas";
+  box.classList.remove('hidden');
+  setTimeout(()=>{ box.classList.add('hidden'); ir('menu'); }, 1800);
+}
+
+function prog(n, hechos, total){
+  document.getElementById('p'+n).textContent = hechos+" / "+total;
+  document.getElementById('b'+n).style.width = (hechos/total*100)+"%";
+}
+
+/* ---------- voz ---------- */
+function habla(t){
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = "es-ES"; u.rate = .85;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------- idioma / profe ---------- */
+function toggleEn(){
+  verEn = !verEn;
+  document.getElementById('btnEn').classList.toggle('on', verEn);
+  document.querySelectorAll('.en').forEach(e=>e.style.display = verEn ? "block" : "none");
+}
+function toggleProfe(){
+  verProfe = !verProfe;
+  document.getElementById('btnProfe').classList.toggle('on', verProfe);
+  aplicarProfe();
+}
+function aplicarProfe(){
+  document.querySelectorAll('.pf').forEach(e=>e.classList.toggle('hidden', !verProfe));
+}
+
+/* ============ 1 · LOS TRES VERBOS ============ */
+const F1 = [
+  {v:"TENER", col:"var(--lima)",    t:"Yo tengo una bici",     k:"bici"},
+  {v:"TENER", col:"var(--lima)",    t:"Yo tengo un perro",     k:"perro"},
+  {v:"PODER", col:"var(--magenta)", t:"Yo puedo correr",       k:null, e:"🏃"},
+  {v:"PODER", col:"var(--magenta)", t:"Yo puedo nadar",        k:null, e:"🏊"},
+  {v:"HACER", col:"var(--azul)",    t:"Yo hago una pizza",     k:"pizza"},
+  {v:"HACER", col:"var(--azul)",    t:"Yo hago los deberes",   k:"libro"}
+];
+let d1 = 0;
+function init1(){
+  d1 = 0; prog(1,0,6);
+  const grupos = ["TENER","PODER","HACER"];
+  const en = {TENER:"I have", PODER:"I can", HACER:"I do / I make"};
+  let h = "";
+  grupos.forEach(g=>{
+    const items = F1.filter(f=>f.v===g);
+    h += '<div class="verbobox" style="border-color:'+items[0].col+'">'+
+         '<h3 style="color:'+items[0].col+'">YO '+(g==="TENER"?"TENGO":g==="PODER"?"PUEDO":"HAGO")+'</h3>'+
+         '<div class="en centro">'+en[g]+'</div>';
+    items.forEach(f=>{
+      const i = F1.indexOf(f);
+      h += '<button class="frase" id="f1-'+i+'" onclick="toca1('+i+')">'+
+           '<span class="em">'+(f.e || VOCAB[f.k].emo)+'</span>'+f.t+'</button>';
+    });
+    h += '</div>';
+  });
+  document.getElementById('cajas1').innerHTML = h;
+  aplicarProfe();
+  document.querySelectorAll('.en').forEach(e=>e.style.display = verEn ? "block" : "none");
+}
+function toca1(i){
+  habla(F1[i].t);
+  const b = document.getElementById('f1-'+i);
+  if(!b.classList.contains('dicha')){
+    b.classList.add('dicha');
+    d1++; prog(1,d1,6);
+    if(d1===6) setTimeout(()=>cerrar('a1'), 700);
+  }
+}
+
+/* ============ 2 · VERDAD O MENTIRA ============ */
+const F2 = [
+  {t:"Un perro puede volar.",           e:"🐶", k:"perro",  ok:false},
+  {t:"Un gato tiene cuatro patas.",     e:"🐱", k:"gato",   ok:true},
+  {t:"Yo puedo comer pizza.",           e:"🍕", k:"pizza",  ok:true},
+  {t:"Una bici tiene ocho ruedas.",     e:"🚲", k:"bici",   ok:false},
+  {t:"Tú puedes nadar en el parque.",   e:"🌳", k:"parque", ok:false},
+  {t:"Yo hago los deberes en la escuela.", e:"🏫", k:"escuela", ok:true},
+  {t:"Un helado puede correr.",         e:"🍦", k:"helado", ok:false},
+  {t:"Tú tienes dos manos.",            e:"🙌", k:null,     ok:true}
+];
+let i2 = 0;
+function init2(){ i2 = 0; prog(2,0,8); pinta2(); }
+function pinta2(){
+  const f = F2[i2];
+  document.getElementById('zona2').innerHTML =
+    '<div style="max-width:420px;margin:0 auto">'+fig(f.k, f.e)+'</div>'+
+    '<div class="ayuda" style="font-size:clamp(21px,3.4vw,30px)">'+f.t+'</div>'+
+    '<div class="dosbtn">'+
+      '<button class="btn" onclick="resp2(true)">✅ Verdad</button>'+
+      '<button class="btn rosa" onclick="resp2(false)">❌ Mentira</button>'+
+    '</div><div id="fb2" style="font-size:26px;font-weight:800;margin-top:14px;min-height:34px"></div>';
+  habla(f.t);
+}
+function resp2(r){
+  const f = F2[i2], fb = document.getElementById('fb2');
+  if(r === f.ok){
+    fb.textContent = "¡Sí! 🎉"; fb.style.color = "var(--verde)";
+    i2++; prog(2,i2,8);
+    setTimeout(()=>{ i2<8 ? pinta2() : cerrar('a2'); }, 900);
+  }else{
+    fb.textContent = "Otra vez 🔁"; fb.style.color = "var(--rojo)";
+  }
+}
+
+/* ============ 3 · MEMORIA ============ */
+const M3 = ["bici","perro","gato","pizza","parque","guitarra"];
+let cartas3 = [], abiertas = [], hechas3 = 0, bloqueo = false;
+function init3(){
+  hechas3 = 0; abiertas = []; bloqueo = false; prog(3,0,6);
+  cartas3 = [];
+  M3.forEach(k=>{ cartas3.push({k:k, tipo:"img"}); cartas3.push({k:k, tipo:"txt"}); });
+  cartas3.sort(()=>Math.random()-.5);
+  let h = "";
+  cartas3.forEach((c,i)=>{ h += '<button class="mcarta tapada" id="m-'+i+'" onclick="abre3('+i+')">🏭</button>'; });
+  document.getElementById('memo').innerHTML = h;
+}
+function abre3(i){
+  if(bloqueo) return;
+  const el = document.getElementById('m-'+i), c = cartas3[i];
+  if(!el.classList.contains('tapada')) return;
+  el.classList.remove('tapada');
+  el.innerHTML = c.tipo === "img" ? fig(c.k) : '<span class="palabra" style="color:'+VOCAB[c.k].col+'">'+VOCAB[c.k].pal+'</span>';
+  if(c.tipo === "txt") habla(VOCAB[c.k].pal);
+  abiertas.push(i);
+  if(abiertas.length === 2){
+    bloqueo = true;
+    const [a,b] = abiertas;
+    if(cartas3[a].k === cartas3[b].k && cartas3[a].tipo !== cartas3[b].tipo){
+      setTimeout(()=>{
+        document.getElementById('m-'+a).classList.add('hecha');
+        document.getElementById('m-'+b).classList.add('hecha');
+        abiertas = []; bloqueo = false; hechas3++; prog(3,hechas3,6);
+        if(hechas3===6) cerrar('a3');
+      }, 600);
+    }else{
+      setTimeout(()=>{
+        [a,b].forEach(x=>{ const e = document.getElementById('m-'+x); e.classList.add('tapada'); e.innerHTML="🏭"; });
+        abiertas = []; bloqueo = false;
+      }, 1100);
+    }
+  }
+}
+
+/* ============ 4 · YO, TÚ, ÉL ============ */
+const F4 = [
+  {a:"Yo",   b:"una bici.",     k:"bici",     op:["tengo","tienes","tiene"],    ok:0},
+  {a:"Tú",   b:"un perro.",     k:"perro",    op:["tengo","tienes","tiene"],    ok:1},
+  {a:"Ella", b:"un gato.",      k:"gato",     op:["tengo","tienes","tiene"],    ok:2},
+  {a:"Yo",   b:"nadar.",        k:null, e:"🏊", op:["puedo","puedes","puede"],  ok:0},
+  {a:"Tú",   b:"correr.",       k:null, e:"🏃", op:["puedo","puedes","puede"],  ok:1},
+  {a:"Él",   b:"una pizza.",    k:"pizza",    op:["hago","haces","hace"],       ok:2}
+];
+let i4 = 0;
+function init4(){ i4 = 0; prog(4,0,6); pinta4(); }
+function pinta4(){
+  const f = F4[i4];
+  let ops = "";
+  f.op.forEach((o,j)=>{ ops += '<button class="btn azul" onclick="resp4('+j+')">'+o+'</button>'; });
+  document.getElementById('zona4').innerHTML =
+    '<div style="max-width:300px;margin:0 auto">'+fig(f.k, f.e)+'</div>'+
+    '<div class="ayuda" style="font-size:clamp(23px,4vw,34px)"><b style="color:var(--naranja)">'+f.a+'</b> ______ '+f.b+'</div>'+
+    '<div class="dosbtn">'+ops+'</div>'+
+    '<div id="fb4" style="font-size:26px;font-weight:800;margin-top:14px;min-height:34px"></div>';
+}
+function resp4(j){
+  const f = F4[i4], fb = document.getElementById('fb4');
+  if(j === f.ok){
+    const frase = f.a+" "+f.op[f.ok]+" "+f.b;
+    fb.textContent = "✅ "+frase; fb.style.color = "var(--verde)";
+    habla(frase);
+    i4++; prog(4,i4,6);
+    setTimeout(()=>{ i4<6 ? pinta4() : cerrar('a4'); }, 1400);
+  }else{
+    fb.textContent = "Casi 🔁"; fb.style.color = "var(--rojo)";
+  }
+}
+
+/* ============ 5 · MÁQUINA DE INVENTAR ============ */
+const R1 = [
+  {t:"Yo", e:"🙋"}, {t:"Tú", e:"👉"}, {t:"Mi perro", e:"🐶"},
+  {t:"Mi abuela", e:"👵"}, {t:"Mi profe", e:"🧑‍🏫"}, {t:"El monstruo", e:"👾"}
+];
+const R2 = [
+  {t:"tener una bici", e:"🚲"}, {t:"tener un gato", e:"🐱"}, {t:"tener una guitarra", e:"🎸"},
+  {t:"poder volar", e:"🦅"}, {t:"poder nadar", e:"🏊"}, {t:"poder correr", e:"🏃"},
+  {t:"hacer una pizza", e:"🍕"}, {t:"hacer los deberes", e:"📚"}, {t:"hacer un helado", e:"🍦"}
+];
+const R3 = [
+  {t:"en la cocina", e:"🍳"}, {t:"en el parque", e:"🌳"}, {t:"en la playa", e:"🏖️"},
+  {t:"en la escuela", e:"🏫"}, {t:"en el coche", e:"🚗"}, {t:"en la fábrica", e:"🏭"}
+];
+let n5 = 0;
+function init5(){ n5 = 0; prog(5,0,5); botones5(false); }
+function botones5(tirado){
+  document.getElementById('btnTirar').classList.toggle('hidden', tirado);
+  document.getElementById('btnDicho').classList.toggle('hidden', !tirado);
+  document.getElementById('btnOtra').classList.toggle('hidden', !tirado);
+}
+function pinta5(id, item){
+  const r = document.getElementById(id);
+  r.querySelector('.ic').textContent = item.e;
+  r.querySelector('.val').textContent = item.t;
+}
+function tirar(){
+  const rods = ['r1','r2','r3'];
+  rods.forEach(id=>document.getElementById(id).classList.add('girando'));
+  let vueltas = 0;
+  const giro = setInterval(()=>{
+    pinta5('r1', R1[Math.floor(Math.random()*R1.length)]);
+    pinta5('r2', R2[Math.floor(Math.random()*R2.length)]);
+    pinta5('r3', R3[Math.floor(Math.random()*R3.length)]);
+    if(++vueltas > 11){
+      clearInterval(giro);
+      rods.forEach(id=>document.getElementById(id).classList.remove('girando'));
+      document.getElementById('ayuda5').innerHTML =
+        'Ahora dilo entero, en una frase. 🗣️<span class="en">Now say it as one whole sentence.</span>';
+      document.querySelectorAll('.en').forEach(e=>e.style.display = verEn ? "block" : "none");
+      botones5(true);
+    }
+  }, 90);
+}
+function dicho5(ok){
+  if(ok){
+    n5++; prog(5,n5,5);
+    if(n5 === 5){ cerrar('a5'); return; }
+  }
+  botones5(false);
+  document.getElementById('ayuda5').innerHTML =
+    'Dale a la palanca y di la frase entera.<span class="en">Pull the lever and say the whole sentence.</span>';
+  document.querySelectorAll('.en').forEach(e=>e.style.display = verEn ? "block" : "none");
+}
+
+/* ============ 7 · DIBUJO A CIEGAS ============ */
+const MONS = [
+  {cara:"👾", rasgos:["tiene tres ojos","tiene dos alas","puede volar","hace ruido"]},
+  {cara:"🐙", rasgos:["tiene ocho patas","tiene la boca grande","puede nadar","hace burbujas"]},
+  {cara:"🦖", rasgos:["tiene dientes grandes","tiene la cola larga","puede correr","hace un ruido feo"]}
+];
+let i7 = 0;
+function init7(){ i7 = 0; prog(7,0,3); pinta7(); }
+function pinta7(){
+  document.getElementById('mons').textContent = MONS[i7].cara;
+  document.getElementById('rasgos').innerHTML = "";
+}
+function dibujado(){
+  const r = document.getElementById('rasgos');
+  if(r.innerHTML === ""){
+    r.innerHTML = MONS[i7].rasgos.map(x=>'<span class="rasgo">'+x+'</span>').join("");
+    return;
+  }
+  i7++; prog(7,i7,3);
+  if(i7 === 3){ cerrar('a7'); return; }
+  pinta7();
+}
+
+/* ============ 8 · EL INTRUSO ============ */
+const F8 = [
+  {items:[{k:"perro"},{k:"gato"},{k:null,e:"🐦"},{k:"pizza"}], ok:3},
+  {items:[{k:"pizza"},{k:"helado"},{k:null,e:"🍎"},{k:"bici"}], ok:3},
+  {items:[{k:"playa"},{k:"escuela"},{k:"parque"},{k:"guitarra"}], ok:3},
+  {items:[{k:"coche"},{k:"bici"},{k:null,e:"✈️"},{k:"gato"}], ok:3},
+  {items:[{k:"cocina"},{k:null,e:"🏠"},{k:null,e:"🛏️"},{k:"helado"}], ok:3},
+  {items:[{k:"libro"},{k:null,e:"✏️"},{k:null,e:"🎒"},{k:"perro"}], ok:3}
+];
+let i8 = 0, orden8 = [];
+function init8(){ i8 = 0; prog(8,0,6); pinta8(); }
+function pinta8(){
+  const f = F8[i8];
+  orden8 = f.items.map((it,j)=>({it:it, esOk:j===f.ok})).sort(()=>Math.random()-.5);
+  let h = '<div class="grid g4" style="max-width:820px;margin:0 auto">';
+  orden8.forEach((o,j)=>{
+    h += '<button class="carta click" id="c8-'+j+'" onclick="resp8('+j+')">'+fig(o.it.k, o.it.e, 'mini')+'</button>';
+  });
+  h += '</div><div id="fb8" style="font-size:26px;font-weight:800;margin-top:14px;min-height:34px"></div>';
+  document.getElementById('zona8').innerHTML = h;
+}
+function resp8(j){
+  const el = document.getElementById('c8-'+j), fb = document.getElementById('fb8');
+  if(orden8[j].esOk){
+    el.classList.add('ok'); fb.textContent = "¡Ese es! 🎉"; fb.style.color = "var(--verde)";
+    i8++; prog(8,i8,6);
+    setTimeout(()=>{ i8<6 ? pinta8() : cerrar('a8'); }, 900);
+  }else{
+    el.classList.add('mal');
+    setTimeout(()=>el.classList.remove('mal'), 400);
+    fb.textContent = "Ese sí es del grupo 🔁"; fb.style.color = "var(--rojo)";
+  }
+}
+
+/* ============ 9 · BIP TE PREGUNTA ============ */
+const P9 = [
+  {p:"¿Qué tienes en tu mochila?", en:"What do you have in your bag?", m:"Yo tengo un libro y…"},
+  {p:"¿Qué puedes hacer muy bien?", en:"What can you do really well?", m:"Yo puedo…"},
+  {p:"¿Qué haces los domingos?", en:"What do you do on Sundays?", m:"Los domingos yo hago…"},
+  {p:"¿Qué tiene tu mejor amigo o amiga?", en:"What does your best friend have?", m:"Mi amiga tiene…"}
+];
+let i9 = 0;
+function init9(){ i9 = 0; prog(9,0,4); pinta9(); }
+function pinta9(){
+  const q = P9[i9];
+  document.getElementById('preg9').innerHTML = q.p + '<div class="en">'+q.en+'</div>';
+  document.getElementById('modelo9').innerHTML = 'Empieza así: <b>'+q.m+'</b>';
+  document.querySelectorAll('.en').forEach(e=>e.style.display = verEn ? "block" : "none");
+  habla(q.p);
+}
+function dicho9(ok){
+  if(!ok){ habla(P9[i9].p); return; }
+  i9++; prog(9,i9,4);
+  if(i9 === 4){ cerrar('a9'); return; }
+  pinta9();
+}
+
+/* ============ 10 · CERTIFICADO ============ */
+function init10(){
+  const listo = estrellas >= 9;
+  document.getElementById('candado').classList.toggle('hidden', listo);
+  document.getElementById('certi').classList.toggle('hidden', !listo);
+  document.getElementById('faltan').textContent = 9 - estrellas;
+  if(!listo) return;
+  document.getElementById('certNombre').textContent = nombre;
+  document.getElementById('certEstrellas').textContent = estrellas;
+  let h = "";
+  ["tengo","tienes","tiene","puedo","puedes","puede","hago","haces","hace"].forEach((v,i)=>{
+    const cols = ["var(--lima)","var(--lima)","var(--lima)","var(--magenta)","var(--magenta)","var(--magenta)","var(--azul)","var(--azul)","var(--azul)"];
+    h += '<span class="pal" style="border-color:'+cols[i]+';color:'+cols[i]+'">'+["🎒","🎒","🎒","💪","💪","💪","🛠️","🛠️","🛠️"][i]+' '+v+'</span>';
+  });
+  Object.keys(VOCAB).forEach(k=>{
+    h += '<span class="pal" style="border-color:'+VOCAB[k].col+';color:'+VOCAB[k].col+'">'+VOCAB[k].emo+' '+VOCAB[k].pal+'</span>';
+  });
+  document.getElementById('certPalabras').innerHTML = h;
+}
+
+/* ============ FOTOS ============ */
+function initFotos(){
+  let h = "";
+  Object.keys(VOCAB).forEach(k=>{
+    const tiene = !!SUBIDAS[k];
+    h += '<div class="ff'+(tiene?' tiene':'')+'">'+fig(k,null,'mini')+'<div class="nom">'+k+'.jpg</div></div>';
+  });
+  document.getElementById('listaFotos').innerHTML = h;
+}
+function meter(files){
+  const nombres = Object.keys(VOCAB);
+  let ok = [], no = [];
+  [...files].forEach(f=>{
+    const base = f.name.replace(/\.[^.]+$/,"").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    if(nombres.includes(base)){
+      const r = new FileReader();
+      r.onload = e=>{ SUBIDAS[base] = e.target.result; initFotos(); };
+      r.readAsDataURL(f);
+      ok.push(base);
+    }else{ no.push(f.name); }
+  });
+  const av = document.getElementById('avisoFotos');
+  av.innerHTML = (ok.length ? "✅ Puestas: "+ok.join(", ")+"<br>" : "") +
+                 (no.length ? "⚠️ Nombre no reconocido: "+no.join(", ") : "");
+}
+function soltar(e){
+  e.preventDefault();
+  document.getElementById('zona').classList.remove('hover');
+  meter(e.dataTransfer.files);
+}
+function elegir(e){ meter(e.target.files); }
+
+/* ---------- arranque ---------- */
+pintarMenu();
+document.querySelectorAll('.en').forEach(e=>e.style.display = "none");
+document.getElementById('inNombre').addEventListener('keydown', e=>{ if(e.key==="Enter") empezar(); });
+</script>
+</body>
+</html>

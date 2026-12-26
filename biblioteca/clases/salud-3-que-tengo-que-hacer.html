@@ -1,0 +1,78 @@
+<!--META
+titulo: ¿Qué tengo que hacer?
+tema: tengo que / tienes que / hay que + infinitivo y los remedios
+objetivo: Da consejos de salud con «tienes que» y «hay que» seguidos del verbo en infinitivo.
+nivel: A2
+edad: 6-15
+duracion: 50
+personaje: Curi
+serie: ¡Me duele! La salud
+mecanicas: cuento animado, unir columnas, fábrica, semáforo de buenas ideas, lluvia de verbos, camino, caza la trampa, ruleta de consejos
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Qué tengo que hacer?</title>
+<link rel="icon" href="../assets/img/salud.webp">
+<link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/motor.css">
+</head><body>
+<script src="../assets/puntos.js"></script><script src="../assets/motor.js"></script>
+<script>
+CLASE({
+ titulo:'¿Qué tengo que hacer?', ruta:'La salud', unidad:'salud', n:3, color:'#8FD8F7', sello:'maletin',
+ intro:{peque:'Curi necesita un ayudante. ¿Sabes dar buenos consejos?', teen:'Todo el mundo da consejos. Los tuyos, además, van a estar bien dichos.'},
+ saludo:'Hoy eres mi ayudante. ¡Danos consejos!', saludoEn:'Today you are my assistant. Give us good advice!',
+ puede:'Puede dar consejos de salud: «Tienes que descansar», «Hay que beber agua».',
+ palabras:[['tienes que descansar','cama'],['hay que beber agua','agua'],['tomar el jarabe','jarabe'],['comer fruta','comida'],['lavarse las manos','jabon'],['hacer deporte','balon'],['ir al médico','maletin'],['abrigarse','gorro']],
+ deber:{peque:'Haz un cartel para tu casa con tres normas: «Hay que…». Ponle dibujos.', teen:'Haz un vídeo o un audio de 40 segundos: «Cinco cosas que hay que hacer para estar bien». Usa «hay que» y «tienes que».'},
+ antes:'El alumno ya dice «me duele», «tengo» y «estoy». Empieza tú con teatro: «¡Tengo fiebre! ¿Qué hago?» y acepta cualquier respuesta. Hoy la mejoramos.',
+ edad:'En <b>Peque</b> se trabaja tengo / tienes que y pocas acciones. En <b>Teen</b> se añade «hay que» frente a «tienes que», más personas y consejos sobre pantallas, sueño y deporte.',
+ corto:'Haz las actividades 1, 2, 4 y 8.',
+ acts:[
+ {tipo:'cuento',ico:'maletin',t:'El puente QUE',d:'Sin puente no se pasa',min:6,orden:'Mira y escucha',pose:'hola',bo:'Entre «tengo» y el verbo hay un puente. Se llama QUE.',en:'The bridge QUE joins TENGO with the action verb: tengo QUE dormir.',
+  nota:'<b>Objetivo:</b> <i>tener + que + verbo sin cambiar</i>. Haz el puente con los brazos cada vez que digas «que». <q>Tengo… ¡puente!… dormir.</q> <b>Criterio:</b> si dice «tengo dormir», no corrijas con palabras: haz el gesto del puente y espera.',
+  peque:{fin:'¡Has cruzado el puente!',items:[
+   {img:['nico:mal','c_fiebre'],t:'Nico tiene fiebre. ¿Qué hace?',b:'¡Hay un problema! Necesitamos un consejo.'},
+   {img:['nico:mal','cama'],t:'{Tienes} [que] dormir, Nico.',b:'Mira: tienes, puente QUE, dormir.'},
+   {img:['curi-piensa','agua'],t:'{Tienes} ___ beber agua.',b:'¡El puente se ha roto! ¿Qué palabra falta?',op:['[que]','de','a'],ay:'El puente se llama QUE.',ok:'Tienes que beber agua.'},
+   {img:['leo:mal','jarabe'],t:'{Tengo} [que] ___ el jarabe.',b:'Después del puente, el verbo no cambia.',op:['tomar','tomo','toma'],ay:'Termina en -ar, -er o -ir.',ok:'Tengo que tomar el jarabe.'},
+   {img:['nico:feliz','ana:feliz'],t:'{Hay que} lavarse las manos. ¡Todos!',b:'¿Es para todo el mundo? Entonces: «Hay que».'}]},
+  teen:{fin:'Puente construido',items:[
+   {img:['sara:mal','ahora'],t:'Sara duerme cuatro horas y juega hasta las tres.',b:'Sara necesita un consejo. Con cariño.'},
+   {img:['sara:mal','cama'],t:'{Tienes} [que] dormir más.',x:'tener + que + infinitivo',b:'Un consejo directo para una persona.'},
+   {img:['curi-piensa'],t:'Mañana ___ estudiar.',b:'Yo, mañana, obligación. ¿Cuál es?',op:['{tengo} [que]','tengo','tengo de'],ay:'Falta el puente QUE.',ok:'Tengo que estudiar.'},
+   {img:['jabon','agua'],t:'{Hay que} beber agua cuando hace calor.',b:'¿Es para todo el mundo? «Hay que». No cambia nunca.'},
+   {img:['colegio'],t:'En esta clase ___ hablar español.',b:'Es una norma para todos.',op:['{hay que}','hay de','tiene'],ay:'Es para todos, no para una persona.',ok:'Hay que hablar español. ¡Y lo haces!'}]}},
+ {tipo:'une',ico:'jarabe',t:'Problema y remedio',d:'Une las dos mitades',min:6,orden:'Une problema y remedio',bo:'Cada problema tiene su remedio. Únelos.',en:'Match each problem with its remedy.',
+  nota:'<b>Objetivo:</b> vocabulario de remedios dentro de la frase. El alumno dice las dos mitades juntas: <q>Tengo sed… ¡tienes que beber agua!</q> <b>Criterio:</b> si une bien pero en silencio, no sigas hasta que lo diga.',
+  peque:{fin:'¡Todos tienen remedio!',items:[['c_sed','Tengo sed','beber agua','agua','Tienes [que] beber agua.'],['c_cansado','Estoy cansado','dormir','cama','Tienes [que] dormir.'],['c_frio','Tengo frío','ponerte un gorro','gorro','Tienes [que] ponerte un gorro.'],['c_tos','Tengo tos','tomar el jarabe','jarabe','Tienes [que] tomar el jarabe.'],['c_mocos','Tengo mocos','usar un pañuelo','panuelos','Tienes [que] usar un pañuelo.']]},
+  teen:{fin:'Diagnóstico y solución',items:[['c_fiebre','Tengo fiebre','ir al médico','maletin','Tienes [que] ir al médico.'],['c_sed','He corrido y tengo sed','beber agua','agua','Tienes [que] beber agua.'],['ahora','Me duelen los ojos','apagar la pantalla','cama','Tienes [que] apagar la pantalla y descansar.'],['c_tos','Tengo mucha tos','tomar jarabe','jarabe','Tienes [que] tomar jarabe.'],['c_hambre','No he comido nada','comer algo caliente','sopa','Tienes [que] comer algo caliente.'],['c_frio','Tengo mucho frío','abrigarte','gorro','Tienes [que] abrigarte.']]}},
+ {tipo:'fabrica',ico:'razones',t:'Monta el puente',d:'Tengo + que + verbo',min:6,orden:'Ordena el consejo',bo:'Pon las piezas en orden. ¡No olvides el puente!',en:'Build the advice. Don\'t forget the bridge QUE.',
+  nota:'<b>Objetivo:</b> el orden con «que» en su sitio. El alumno dicta, tú pulsas. <q>¿Dónde va el puente?</q> <b>Criterio:</b> al completar cada frase, que la diga con gesto: brazos en puente en el «que».',
+  peque:{fin:'¡Puentes seguros!',items:[['Tengo|[que]|dormir','cama'],['Tienes|[que]|beber|agua','agua'],['Leo|tiene|[que]|comer|fruta','comida'],['Hay|[que]|lavarse|las manos','jabon'],['¿Qué|tengo|[que]|hacer?','curi-piensa']]},
+  teen:{fin:'Consejos bien montados',items:[['Tienes|[que]|dormir|ocho horas','cama'],['Hay|[que]|beber|mucha agua','agua'],['No|tienes|[que]|jugar|toda la noche','ahora'],['Mis padres|tienen|[que]|descansar','c_cansado'],['¿Tengo|[que]|tomar|estas pastillas?','pastillas'],['Para estar bien|hay|[que]|hacer|deporte','balon']]}},
+ {tipo:'dos',ico:'nohagas',t:'¿Buena idea?',d:'Consejos muy raros',min:5,orden:'¿Es buena idea?',pose:'piensa',bo:'Algunos consejos son horribles. ¿Sí o no?',en:'Good advice or terrible advice?',
+  nota:'<b>Objetivo:</b> entender la frase completa. Lee el consejo con voz de médico muy serio, sobre todo los absurdos. <q>Tienes fiebre: tienes que comer cinco helados. ¿Buena idea?</q> <b>Criterio:</b> cuando diga «no», pregunta «¿entonces qué tiene que hacer?».',
+  datos:{bot:['¡No!','¡Sí!'],ay:'Piénsalo otra vez…',fin:'¡Criterio de médico!'},
+  peque:{seg:14,items:[['Tienes sed. Tienes que beber agua.',1,'agua'],['Tienes fiebre. Tienes que jugar al fútbol.',0,'balon'],['Estás cansado. Tienes que dormir.',1,'cama'],['Tienes frío. Tienes que comer un helado.',0,'c_frio'],['Tienes tos. Tienes que tomar el jarabe.',1,'jarabe'],['Te duele la barriga. Tienes que comer diez manzanas.',0,'comida'],['Tienes las manos sucias. Tienes que usar jabón.',1,'jabon'],['Estás mareado. Tienes que girar y girar.',0,'c_mareado']]},
+  teen:{seg:9,items:[['Te duelen los ojos: tienes que jugar tres horas más.',0,'ahora'],['Tienes gripe: tienes que quedarte en casa.',1,'casa'],['Para dormir bien hay que mirar el móvil en la cama.',0,'medijo'],['Antes de correr hay que calentar.',1,'balon'],['Tienes fiebre: tienes que ir a la piscina.',0,'termometro'],['Si comes mucho dulce, tienes que lavarte los dientes.',1,'rutina'],['Para no resfriarse hay que salir sin abrigo.',0,'gorro'],['Tienes tos: tienes que beber algo caliente.',1,'sopa'],['Para estar bien hay que tomar pastillas todos los días.',0,'pastillas'],['Te duele la espalda: tienes que llevar menos libros.',1,'colegio']]}},
+ {tipo:'atrapa',ico:'ayer',t:'Atrapa el verbo',d:'Solo -ar, -er, -ir',min:5,orden:'Atrapa los verbos buenos',bo:'Después del puente solo pasan -ar, -er, -ir.',en:'After QUE, only infinitives: -ar, -er, -ir.',
+  nota:'<b>Objetivo:</b> después de «que», infinitivo siempre. <q>¿Tengo que duermo? ¡No! Tengo que… ¡dormir!</q> <b>Criterio:</b> si toca varios malos, para y dile que solo mire el final de la palabra: -ar, -er, -ir.',
+  datos:{ay:'Ese verbo ha cambiado. Busca -ar, -er, -ir.',fin:'¡Todos han cruzado!'},
+  peque:{seg:9,cada:1300,items:[{busca:'Tengo [que]…',n:5,si:['dormir','beber','comer','descansar','tomar'],no:['duermo','bebo','como','descanso','tomo']},{busca:'Tienes [que]…',n:5,si:['correr','saltar','dormir','escribir','lavar'],no:['corres','saltas','duermes','escribes','lavas']}]},
+  teen:{seg:6,cada:900,items:[{busca:'Tienes [que]…',n:6,si:['descansar','abrigarte','ir','hacer','beber','salir','volver'],no:['descansas','vas','haces','bebes','sales','vuelves']},{busca:'Hay [que]…',n:6,si:['cuidarse','dormir','reír','moverse','comer','estirar'],no:['cuida','duerme','ríe','mueve','comen','estira']}]}},
+ {tipo:'hueco',ico:'compras',t:'La farmacia',d:'Completa y llega',min:6,orden:'¿Qué palabra falta?',bo:'Voy a la farmacia. ¿Me ayudas a llegar?',en:'Fill the gaps to reach the medicine.',
+  nota:'<b>Objetivo:</b> cambiar de persona: tengo, tienes, tiene, tenemos. <q>¿Quién? Leo. Entonces, ¿tengo o tiene?</q> <b>Criterio:</b> si duda con la persona, señala a quién nombras en la vida real.',
+  datos:{meta:'jarabe',ay:'¿Quién lo tiene que hacer?',fin:'¡Medicina conseguida!'},
+  peque:{items:[['Yo ___ que dormir.',['tengo','tienes','tiene'],'cama'],['Tú ___ que beber agua.',['tienes','tengo','tiene'],'agua'],['Ana ___ que descansar.',['tiene','tengo','tienes'],'ana:mal'],['Tengo ___ tomar el jarabe.',['que','de','a'],'jarabe','El puente se llama…'],['Todos: ___ que lavarse las manos.',['hay','tengo','es'],'jabon','Es para todos.'],['Tienes que ___ fruta.',['comer','comes','como'],'comida','El verbo no cambia: -ar, -er, -ir.']]},
+  teen:{items:[['Nosotros ___ que calentar antes del partido.',['tenemos','tienen','tengo'],'balon'],['Sara ___ que apagar el móvil.',['tiene','tienes','hay'],'sara:mal'],['Para estar sano ___ que dormir bien.',['hay','tiene','es'],'cama','Es para todo el mundo.'],['No tienes que ___ el desayuno.',['saltarte','te saltas','salta'],'comida','Después de «que», infinitivo.'],['¿Qué ___ que hacer si tengo fiebre?',['tengo','tiene','hay de'],'termometro'],['Vosotros ___ que beber más agua.',['tenéis','tenemos','tienen'],'agua','En España: vosotros. En América: ustedes tienen.'],['Tienes que ___ unos días en casa.',['quedarte','te quedas','quedas'],'casa','Infinitivo y «te» pegado.']]}},
+ {tipo:'trampa',ico:'describir',t:'El cartel roto',d:'Una palabra está mal',min:5,orden:'Busca la trampa',pose:'piensa',bo:'Este cartel del hospital tiene errores. ¿Los ves?',en:'Find the wrong word on each hospital sign.',
+  nota:'<b>Objetivo:</b> los errores que vienen del inglés: «tengo a», «tienes duermes», «hay que tú». <q>Léelo en voz alta. ¿Dónde se rompe el puente?</q> <b>Criterio:</b> que repita la frase arreglada antes de pasar.',
+  peque:{fin:'¡Carteles arreglados!',items:[['Tienes|a*|beber|agua','Tienes [que] beber agua.','El puente es «que».'],['Tengo|que|duermo*','Tengo que {dormir}.','Después de «que»: -ar, -er, -ir.'],['Ana|tengo*|que|descansar','Ana {tiene} que descansar.','Ana: tiene.'],['Hay|que|como*|fruta','Hay que {comer} fruta.','El verbo no cambia.'],['Tienes|de*|tomar|el jarabe','Tienes [que] tomar el jarabe.','El puente es «que».']]},
+  teen:{fin:'Hospital sin errores',items:[['Tengo|a*|ir|al médico','Tengo [que] ir al médico.','En español el puente es «que».'],['Hay|que|duermes*|más','Hay que {dormir} más.','Infinitivo siempre.'],['Mis amigos|tiene*|que|entrenar','Mis amigos {tienen} que entrenar.','Ellos: tienen.'],['Es*|que|beber|agua','{Hay} que beber agua.','Para todo el mundo: hay que.'],['Tienes|que|haces*|deporte','Tienes que {hacer} deporte.','Después de «que», infinitivo.'],['Nosotros|hay*|que|calentar','Nosotros {tenemos} que calentar.','Con persona: tenemos que.']]}},
+ {tipo:'ruleta',ico:'condicional',t:'Doctor Consejo',d:'Gira y aconseja',min:8,orden:'Da un consejo',pose:'feliz',bo:'Ahora el médico eres tú. ¡Danos un consejo!',en:'You\'re the doctor. Spin and give advice.',
+  nota:'<b>Objetivo:</b> dar consejos de verdad. Tú haces de paciente y te quejas mucho. <q>¡Ay, doctor, tengo un hambre…! ¿Qué tengo que hacer?</q> <b>Criterio:</b> «¡Lo dijo!» solo si aparece «tienes que» + infinitivo. Si da dos consejos, celébralo.',
+  peque:{n:6,fin:'¡Título de doctor Consejo!',items:[['c_fiebre','«Tengo fiebre.»','Tienes [que] descansar y beber agua.'],['c_frio','«Tengo mucho frío.»','Tienes [que] ponerte un gorro.'],['c_hambre','«Tengo hambre.»','Tienes [que] comer fruta.'],['c_cansado','«Estoy cansado.»','Tienes [que] dormir.'],['c_mocos','«Tengo mocos.»','Tienes [que] usar un pañuelo.'],['c_tos','«Tengo tos.»','Tienes [que] tomar el jarabe.']]},
+  teen:{n:7,fin:'Consulta llena mañana',items:[['ahora','«Juego hasta las tres y no me despierto.» Dos consejos.','Tienes [que] apagar la consola y tienes [que] dormir más.'],['colegio','«Me duele la espalda.» Un consejo.','Tienes [que] llevar menos peso.'],['c_cansado','«Mañana tengo un examen y estoy agotada.»','Tienes [que] descansar esta noche.'],['balon','«Quiero entrar en el equipo.» Dos consejos.','Tienes [que] entrenar mucho y hay [que] comer bien.'],['sopa','«Solo como patatas fritas.»','Tienes [que] comer fruta y verdura.'],['medijo','Tres normas para usar bien el móvil: «Hay que…»','Hay [que] apagarlo por la noche.'],['curi-piensa','Pide tú un consejo a tu profe.','¿Qué tengo [que] hacer para…?']]}}
+ ]});
+</script></body></html>

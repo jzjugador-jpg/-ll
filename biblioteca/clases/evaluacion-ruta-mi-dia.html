@@ -1,0 +1,858 @@
+<!--META
+titulo: Evaluación de ruta · Mi día y mis razones
+tema: presente irregular, verbos reflexivos, por y para
+objetivo: Comprobar que el alumno cuenta su rutina y explica sus razones hablando, no solo eligiendo opciones.
+nivel: A2
+edad: 11-13
+duracion: 30
+ruta: Mi día y mis razones
+ruta_objetivo: contar mi rutina y explicar mis razones
+orden: 5 de 5
+tipo: evaluacion
+requisitos: ha hecho las clases 1 a 4 de la ruta
+salida: certificado de ruta si supera el 70% y aprueba la parte hablada
+personaje: ninguno
+serie: ninguna
+mecanicas: semaforo de dos botones, escribir la forma, hablar sobre foto, diagnostico por clase
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación de ruta — Mi día y mis razones (30 min)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#0A0E20;
+  --violeta:#2B2A6E;
+  --oro:#FFC93C;
+  --oro-osc:#B8891A;
+  --cesped:#12B76A;
+  --azul:#3EA0FF;
+  --rosa:#FF5C8A;
+  --naranja:#FF7A2F;
+  --nube:#F3F5FF;
+  --tinta:#141737;
+  --gris:#7178AC;
+  --sombra:0 12px 0 rgba(0,0,0,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Nunito',system-ui,sans-serif;
+  background:
+    radial-gradient(900px 460px at 8% -8%, #3A2E10 0%, transparent 58%),
+    radial-gradient(800px 500px at 95% 0%, #1B2A6E 0%, transparent 55%),
+    var(--noche);
+  color:var(--nube);min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:'Fredoka',sans-serif;font-weight:600;letter-spacing:-.01em;margin:0}
+.mono{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.1em;font-size:.68rem}
+button{font-family:inherit;cursor:pointer;border:none}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1000px;margin:0 auto;padding:16px 16px 130px}
+
+header.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:8px;z-index:40;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:10px 14px;backdrop-filter:blur(8px)}
+.marca{display:flex;align-items:center;gap:10px;margin-right:auto}
+.marca .em{font-size:1.6rem;line-height:1}
+.marca b{font-family:'Fredoka';font-size:1.02rem;display:block;line-height:1.1}
+.marca span{font-size:.7rem;color:#E8C97A;opacity:.9}
+.chip{display:flex;align-items:center;gap:6px;background:rgba(255,201,60,.15);border:1px solid rgba(255,201,60,.5);color:var(--oro);padding:6px 12px;border-radius:99px;font-weight:900;font-family:'Space Mono';font-size:.8rem}
+.mini{background:rgba(255,255,255,.12);color:var(--nube);border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:11px;font-weight:700;font-size:.8rem}
+.mini:hover{background:rgba(255,255,255,.22)}
+.mini[aria-pressed="true"]{background:var(--oro);color:var(--tinta);border-color:var(--oro)}
+.mini.claro{background:#fff;color:var(--oro-osc);border:2px solid rgba(184,137,26,.5);font-weight:900}
+.mini.claro:hover{background:#FFF3D6}
+
+.ruta{display:flex;gap:5px;margin:14px 0 20px;flex-wrap:wrap}
+.ruta button{flex:1 1 90px;min-width:90px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  color:#C9CFF5;border-radius:12px;padding:7px 3px;text-align:center}
+.ruta button b{display:block;font-family:'Fredoka';font-size:.95rem;color:#fff}
+.ruta button small{font-size:.56rem;letter-spacing:.03em;text-transform:uppercase;opacity:.85}
+.ruta button[aria-current="true"]{background:var(--oro);border-color:var(--oro);color:var(--tinta)}
+.ruta button[aria-current="true"] b{color:var(--tinta)}
+.ruta button.opc{border-style:dashed;opacity:.75}
+.barra{position:fixed;left:0;top:0;height:4px;background:var(--oro);width:0;z-index:60;transition:width .4s}
+
+section.paso{display:none}
+section.paso.on{display:block;animation:sube .4s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes sube{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.eyebrow{display:flex;align-items:center;gap:9px;margin-bottom:6px;flex-wrap:wrap}
+.eyebrow .n{font-family:'Space Mono';font-size:.66rem;color:#E8C97A;letter-spacing:.14em}
+.eyebrow .m{background:var(--violeta);color:#fff;border-radius:99px;padding:3px 10px;font-family:'Space Mono';font-size:.64rem;font-weight:700}
+.eyebrow .peso{background:var(--oro);color:var(--tinta);border-radius:99px;padding:3px 10px;font-family:'Space Mono';font-size:.64rem;font-weight:700}
+h2{font-size:clamp(1.6rem,4.6vw,2.4rem);line-height:1.05;margin-bottom:6px}
+.orden{font-family:'Fredoka';font-size:clamp(28px,6vw,44px);line-height:1.1;margin:2px 0 12px}
+.intro{color:#C9CFF5;max-width:64ch;margin:0 0 18px;font-size:1rem}
+
+.card{background:var(--nube);color:var(--tinta);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:var(--sombra)}
+.card h3{font-size:1.1rem;color:var(--violeta);margin-bottom:8px}
+.card.dark{background:rgba(255,255,255,.07);color:var(--nube);border:1px solid rgba(255,255,255,.18);box-shadow:none}
+.card.dark h3{color:var(--oro)}
+.profe{display:none;border-left:5px solid var(--oro);background:rgba(255,201,60,.11);color:#FFD873;border-radius:0 12px 12px 0;padding:11px 13px;margin:12px 0;font-size:.9rem;line-height:1.55}
+body.profe-on .profe{display:block}
+.profe b{color:#fff}
+.profe .guion{display:block;background:rgba(0,0,0,.25);border-radius:8px;padding:7px 9px;margin-top:6px;color:#fff;font-style:italic}
+.en{display:none;color:var(--gris);font-size:.86em;font-style:italic}
+body.en-on .en{display:block}
+.card.dark .en{color:#9FA8DA}
+.solo-profe{display:none}
+body.profe-on .solo-profe{display:block}
+
+/* ── parte 1: semáforo ── */
+.item{background:var(--nube);color:var(--tinta);border-radius:18px;padding:16px;margin-bottom:10px;box-shadow:var(--sombra)}
+.item .num{font-family:'Space Mono';font-size:.66rem;color:var(--gris);letter-spacing:.12em}
+.item .fr{font-family:'Fredoka';font-size:clamp(20px,3.4vw,27px);margin:4px 0 12px;line-height:1.35}
+.ops{display:flex;gap:10px;flex-wrap:wrap}
+.ops button{background:#DDE3FF;color:var(--tinta);padding:12px 26px;border-radius:14px;font-family:'Fredoka';font-size:clamp(19px,3vw,24px)}
+.ops button.ok{background:var(--cesped);color:#fff}
+.ops button.no{background:#FFC9D6;color:#8A1E3C;text-decoration:line-through}
+.item.hecho .ops button:not(.ok){opacity:.4;pointer-events:none}
+.item.hecho .ops button.ok{pointer-events:none}
+
+/* ── parte 2: escribir ── */
+.esc{background:var(--nube);color:var(--tinta);border-radius:18px;padding:16px;margin-bottom:10px;box-shadow:var(--sombra)}
+.esc .fr{font-family:'Fredoka';font-size:clamp(19px,3.1vw,25px);line-height:1.6}
+.esc input{font-family:'Fredoka';font-size:clamp(18px,3vw,24px);padding:8px 12px;border-radius:12px;border:4px solid #DDE3FF;width:190px;max-width:100%;text-align:center}
+.esc input.ok{border-color:var(--cesped);background:#E4FBF0}
+.esc input.no{border-color:var(--rosa);background:#FFF0F4}
+.esc .pista{color:var(--gris);font-size:.95rem;margin-top:8px;display:block}
+.esc .sol{display:none;font-weight:900;color:var(--cesped)}
+.esc.revelada .sol{display:inline}
+
+/* ── parte 3: hablar ── */
+.foto{width:100%;aspect-ratio:16/9;max-height:46vh;border-radius:18px;overflow:hidden;position:relative;
+  background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.foto .emo{font-size:clamp(80px,20vw,150px)}
+/* el fondo desenfocado rellena los lados; la imagen entera se ve sin recortarse */
+.foto .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(26px) brightness(.55);transform:scale(1.15)}
+.foto img.real{position:relative;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;
+  border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.tarea{background:var(--nube);color:var(--tinta);border-radius:20px;padding:20px;box-shadow:var(--sombra)}
+.tarea .pide{font-family:'Fredoka';font-size:clamp(24px,4.8vw,38px);margin-bottom:6px;line-height:1.2}
+.tarea .sub{color:var(--gris);font-size:1.05rem}
+.pasosdetarea{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.pasosdetarea span{font-family:'Space Mono';font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
+  background:#EEF1FF;color:var(--gris);border-radius:99px;padding:7px 14px}
+.pasosdetarea span.on{background:var(--violeta);color:#fff}
+
+/* rúbrica · va DENTRO de la tarjeta blanca, así que todo en tinta oscura */
+.rubrica{background:#FFF9E8;border:2px solid rgba(184,137,26,.45);border-radius:18px;padding:16px;margin-top:16px;color:var(--tinta)}
+.rubrica > .rub-cab > b{display:block;font-family:'Space Mono';font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--oro-osc);margin:0}
+.crit{display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  background:#fff;border:2px solid #E6DCC0;border-radius:14px;padding:12px 14px;margin-bottom:8px;
+  color:var(--tinta);font-size:1.02rem;line-height:1.4}
+.crit:hover{border-color:var(--oro-osc)}
+.crit .box{flex:none;width:30px;height:30px;border-radius:9px;border:3px solid #CFC3A0;background:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.05rem;color:#fff}
+.crit[aria-pressed="true"]{border-color:#0F9E5C;background:#E9FBF2}
+.crit[aria-pressed="true"] .box{background:#0F9E5C;border-color:#0F9E5C}
+.crit .ct{display:flex;flex-direction:column;gap:3px}
+.crit .ct-t{font-weight:900;color:var(--tinta)}
+.crit .ct-e{color:#6B5A2E;font-size:.97rem;font-weight:700}
+.crit[aria-pressed="true"] .ct-t{color:#0B6B3E}
+.crit[aria-pressed="true"] .ct-e{color:#2E7D57}
+.fotoctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:8px;align-items:center}
+.lbl-foto{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  color:var(--nube);padding:9px 14px;border-radius:12px;font-weight:700;font-size:.9rem;cursor:pointer}
+.lbl-foto:hover{background:rgba(255,255,255,.22)}
+.lbl-foto input[type=file]{font-family:inherit;font-size:.8rem;color:var(--nube);max-width:190px}
+.lbl-foto input[type=file]::file-selector-button{background:var(--oro);color:var(--tinta);border:none;border-radius:8px;padding:6px 12px;font-family:inherit;font-weight:700;cursor:pointer;margin-right:8px}
+.ayuda-foto{text-align:center;color:var(--gris);font-size:.85rem;margin:0 0 14px}
+.rub-cab{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.rub-cab b{margin:0;color:var(--oro-osc)}
+.rubrica.tapada #t-crits{display:none}
+.rubrica.tapada .aviso-tapada{display:block}
+.aviso-tapada{display:none;color:#6B5A2E;font-size:.97rem;font-weight:700;text-align:center;padding:12px 0}
+.puntos{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.puntos i{width:34px;height:8px;border-radius:99px;background:#DDE3FF;display:block}
+.puntos i.hecha{background:var(--cesped)}
+.puntos i.ahora{background:var(--violeta)}
+.contador{text-align:center;font-family:'Space Mono';color:var(--oro);margin-top:10px}
+
+/* ── zona de fotos ── */
+.zona{border:4px dashed rgba(255,255,255,.35);border-radius:18px;padding:22px;text-align:center;color:#C9CFF5}
+.zona.hover{border-color:var(--oro);background:rgba(255,201,60,.1)}
+.miniaturas{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.miniaturas figure{margin:0;width:96px}
+.miniaturas img{width:96px;height:70px;object-fit:cover;border-radius:10px;display:block}
+.miniaturas figcaption{font-family:'Space Mono';font-size:.6rem;color:var(--gris);text-align:center;margin-top:3px}
+
+/* ── resultado ── */
+.nota{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.nota div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:16px;text-align:center}
+.nota b{font-family:'Fredoka';font-size:2.4rem;display:block;line-height:1}
+.nota small{font-family:'Space Mono';font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#C9CFF5}
+.nota .g b{color:var(--oro);font-size:3.2rem}
+.diag{border-radius:16px;padding:16px;margin-bottom:10px;background:rgba(255,255,255,.07);border-left:5px solid var(--oro)}
+.diag b{font-family:'Fredoka';font-size:1.1rem;display:block;margin-bottom:4px;color:var(--oro)}
+
+/* ── certificado ── */
+.cert{position:relative;background:
+   radial-gradient(520px 300px at 50% -10%, #FFF8E4 0%, transparent 70%), #fff;
+  color:var(--tinta);border-radius:24px;padding:34px 30px 26px;box-shadow:var(--sombra);
+  border:3px solid var(--oro-osc);overflow:hidden}
+.cert::before{content:"";position:absolute;inset:12px;border:1.5px solid rgba(184,137,26,.45);border-radius:16px;pointer-events:none}
+.cert::after{content:"";position:absolute;inset:17px;border:1px solid rgba(184,137,26,.22);border-radius:12px;pointer-events:none}
+.cert .cinta{position:absolute;top:-52px;right:-52px;width:150px;height:110px;background:var(--oro);opacity:.16;transform:rotate(35deg)}
+.cert .sello{text-align:center;font-size:3.4rem;line-height:1}
+.cert h3{text-align:center;font-size:.82rem;color:var(--oro-osc);letter-spacing:.32em;text-transform:uppercase;font-family:'Space Mono';margin-top:8px}
+.cert .otorga{text-align:center;color:var(--gris);font-size:.95rem;margin:14px 0 0}
+.cert .nom{text-align:center;font-family:'Fredoka';font-size:clamp(32px,7.6vw,58px);color:var(--oro-osc);margin:4px 0 6px;line-height:1.05}
+.cert .filete{width:150px;height:2px;background:linear-gradient(90deg,transparent,var(--oro-osc),transparent);margin:0 auto 12px}
+.cert .rt{text-align:center;font-family:'Fredoka';font-size:clamp(20px,4vw,29px);color:var(--violeta);margin-bottom:4px}
+.cert .meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0 18px}
+.cert .meta span{font-family:'Space Mono';font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
+  background:#FFF6DC;border:1px solid rgba(184,137,26,.4);color:var(--oro-osc);border-radius:99px;padding:7px 13px}
+.cert .puede{background:#FFFCF3;border:1px solid rgba(184,137,26,.3);border-radius:18px;padding:20px}
+.cert .puede > b{display:block;font-family:'Space Mono';font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oro-osc);margin-bottom:12px;text-align:center}
+.cert .puede ul{margin:0;padding:0;list-style:none}
+.cert .puede li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed rgba(184,137,26,.25);font-size:clamp(16px,2.5vw,18.5px);line-height:1.5}
+.cert .puede li:last-child{border-bottom:none}
+.cert .puede li .tic{flex:none;width:24px;height:24px;border-radius:50%;background:var(--cesped);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:.85rem;margin-top:1px}
+.cert .puede li i{color:var(--gris);font-size:.92em;display:block}
+.cert .temario{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0 0}
+.cert .temario span{border-radius:10px;padding:7px 13px;font-weight:900;color:#fff;font-size:.88rem}
+.cert .pie{display:flex;justify-content:space-between;gap:16px;margin-top:22px;flex-wrap:wrap;align-items:flex-end;font-size:.92rem;color:var(--gris)}
+.cert .pie input{border:none;border-bottom:1.5px solid rgba(184,137,26,.5);background:transparent;font-family:'Nunito';font-size:1rem;padding:4px 6px;min-width:160px;color:var(--tinta)}
+.cert .folio{font-family:'Space Mono';font-size:.62rem;letter-spacing:.1em;color:#B39A5E}
+.pasos-ruta{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.pasos-ruta span{font-family:'Space Mono';font-size:.68rem;padding:6px 11px;border-radius:99px;background:#F1F3FF;color:var(--gris)}
+.pasos-ruta span.hecho{background:var(--cesped);color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(10,14,32,.94);border-top:1px solid rgba(255,255,255,.14);padding:10px 16px;display:flex;gap:10px;justify-content:center;backdrop-filter:blur(8px)}
+.nav button{background:var(--oro);color:var(--tinta);padding:14px 34px;border-radius:14px;font-family:'Fredoka';font-size:clamp(19px,3vw,25px)}
+.nav button.sec{background:rgba(255,255,255,.13);color:var(--nube)}
+.tabla-min{width:100%;border-collapse:collapse;font-size:.95rem}
+.tabla-min td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.14)}
+.tabla-min td:last-child{text-align:right;font-family:'Space Mono';color:var(--oro)}
+@media print{.nav,.ruta,header.top,.barra,.profe{display:none}section.paso{display:none}section.paso.on{display:block}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="barra" id="barra"></div>
+<div class="wrap">
+
+<header class="top">
+  <div class="marca">
+    <span class="em">🏅</span>
+    <span><b>Evaluación de ruta</b><span>Mi día y mis razones · 5 de 5</span></span>
+  </div>
+  <div class="chip" id="chip-prog">0 / 24</div>
+  <button class="mini" id="btn-en" aria-pressed="false">English</button>
+  <button class="mini" id="btn-profe" aria-pressed="false">Modo profe</button>
+</header>
+
+<nav class="ruta" id="nav-ruta"></nav>
+
+<!-- 0 ─────────────────────────── -->
+<section class="paso on" data-t="Inicio" data-min="2">
+  <div class="eyebrow"><span class="n">ANTES DE EMPEZAR</span><span class="m">2 MIN</span></div>
+  <h2>La última de la ruta</h2>
+  <p class="intro">Cuatro clases atrás no sabías contar tu día. Hoy lo compruebas. No hay nota en el certificado: hay una lista de cosas que ya sabes hacer.</p>
+
+  <div class="card">
+    <h3>¿Cómo te llamas?</h3>
+    <input id="nombre" placeholder="Escribe tu nombre" style="font-family:Fredoka;font-size:clamp(20px,3.4vw,28px);padding:12px 16px;border-radius:14px;border:4px solid #DDE3FF;width:100%;max-width:420px">
+  </div>
+
+  <div class="card dark">
+    <h3>Cómo funciona</h3>
+    <p style="font-size:1.05rem;line-height:1.8;margin:0">
+      <b style="color:var(--oro)">Parte 1 · Elegir</b> — 10 frases. Vale 20.<br>
+      <b style="color:var(--oro)">Parte 2 · Escribir</b> — 8 huecos. Vale 30.<br>
+      <b style="color:var(--oro)">Parte 3 · Hablar</b> — 6 fotos. Vale 50.<br>
+      Con 70 tienes el certificado. Y hay que aprobar la parte de hablar sí o sí.
+    </p>
+    <span class="en">Half the score is speaking. You cannot pass by clicking.</span>
+  </div>
+
+  <div class="profe">
+    <b>Antes de empezar:</b> dile en voz alta que la mitad de la nota es hablar. Cambia cómo se toma las dos primeras partes.
+    <span class="guion">"Esto no se aprueba haciendo clic. La mitad es hablando conmigo."</span>
+    <b>Criterio:</b> si el alumno llega nervioso, salta directo a la parte 3 con una foto suya y vuelve luego a la 1. El orden no altera el resultado.
+  </div>
+</section>
+
+<!-- 1 ─────────────────────────── -->
+<section class="paso" data-t="Elegir" data-min="6">
+  <div class="eyebrow"><span class="n">PARTE 1</span><span class="m">6 MIN</span><span class="peso">VALE 20</span></div>
+  <h2 class="orden">Elige la forma correcta</h2>
+  <p class="intro">Una sola oportunidad por frase.</p>
+  <div id="p1"></div>
+  <p class="intro" id="msg1">&nbsp;</p>
+
+  <div class="profe">
+    <b>Objetivo:</b> reconocimiento rápido. Es la parte que menos vale y la que más rápido va.
+    <span class="guion">"No lo pienses mucho. Lo primero que te suene."</span>
+    <b>Criterio:</b> no corrijas nada aquí, aunque falle. La pantalla ya se lo dice y el diagnóstico final lo recoge. Si te paras a explicar, la evaluación se convierte en clase y deja de medir.
+  </div>
+</section>
+
+<!-- 2 ─────────────────────────── -->
+<section class="paso" data-t="Escribir" data-min="9">
+  <div class="eyebrow"><span class="n">PARTE 2</span><span class="m">9 MIN</span><span class="peso">VALE 30</span></div>
+  <h2 class="orden">Escribe la forma que falta</h2>
+  <p class="intro">Escribe y pulsa Enter. Las tildes no cuentan.</p>
+  <div id="p2"></div>
+  <div style="text-align:center;margin-top:14px">
+    <button class="mini" id="btn-sol">Ver soluciones</button>
+  </div>
+  <p class="intro" id="msg2" style="margin-top:12px">&nbsp;</p>
+
+  <div class="profe">
+    <b>Objetivo:</b> producción escrita controlada. Aquí sí se ve si el reflexivo lo coloca solo.
+    <span class="guion">"Escríbelo entero, con el pronombre si hace falta."</span>
+    <b>Criterio:</b> no le dejes ver soluciones hasta que haya intentado los ocho. El botón está para después, para repasar juntos, no durante.
+  </div>
+</section>
+
+<!-- 3 ─────────────────────────── -->
+<section class="paso" data-t="Hablar" data-min="11">
+  <div class="eyebrow"><span class="n">PARTE 3</span><span class="m">11 MIN</span><span class="peso">VALE 50</span></div>
+  <h2 class="orden">Habla sobre la foto</h2>
+  <p class="intro">Decide el profe, no la pantalla.</p>
+
+  <div class="foto" id="foto"></div>
+  <div class="fotoctl">
+    <label class="lbl-foto">📷 Elegir foto del ordenador
+      <input type="file" id="file-foto" accept="image/*">
+    </label>
+    <button class="mini" id="btn-quitar">Quitar</button>
+  </div>
+  <p class="ayuda-foto">También puedes arrastrar la imagen encima de la foto, o copiarla y pulsar Ctrl+V. La foto entra en la tarea que estés viendo y se pierde al cerrar la página.</p>
+
+  <div class="tarea">
+    <div class="pide" id="t-pide">—</div>
+    <div class="sub" id="t-sub">—</div>
+    <div class="pasosdetarea">
+      <span>1 · Piensa 20 s</span><span>2 · Habla seguido</span><span>3 · Una repregunta</span>
+    </div>
+    <div class="puntos" id="puntos"></div>
+
+    <div class="rubrica" id="rubrica">
+      <div class="rub-cab">
+        <b>Marca lo que oigas · <span id="t-cont">tarea 1 de 6</span></b>
+        <button class="mini claro" id="btn-tapar">🙈 Ocultar al alumno</button>
+      </div>
+      <div id="t-crits"></div>
+      <div class="aviso-tapada">Criterios ocultos. El alumno no los ve. Vuelve a pulsar para verlos tú.</div>
+      <div class="jueces">
+        <button class="otra" id="j-atras">◀ Anterior</button>
+        <button class="otra" id="j-otra">Repetir la pregunta</button>
+        <button class="ok" id="j-ok">Siguiente tarea ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="profe">
+    <b>Objetivo:</b> la mitad de la nota. Es lo único que ninguna aplicación puede evaluar.
+    <b>Cómo se usa, en tres pasos:</b> (1) lee la pregunta y dale <b>veinte segundos en silencio</b> para pensar, sin hablar tú; (2) él habla seguido y tú <b>no interrumpes</b>, vas tocando los criterios que oigas; (3) cuando termine, si falta uno, haz <i>una</i> repregunta corta y márcalo si lo dice.
+    <span class="guion">"Piénsalo veinte segundos. Luego cuéntamelo entero, sin parar. No te voy a interrumpir."</span>
+    <b>Cada criterio vale un punto.</b> Hay 18 y valen 50 entre todos. No es todo o nada: si dice dos de tres, se lleva dos.
+    <b>Ojo:</b> no marques un criterio "casi". O lo dijo o no. No cuentan como error un acento ni una palabra suelta en inglés. Sí cuentan: regularizar un irregular, poner el pronombre al final ("levanto me") y confundir por con para.
+    <b>Parada:</b> una sola repregunta por tarea. Si necesita dos empujones, no lo tiene.
+  </div>
+</section>
+
+<!-- 4 ─────────────────────────── -->
+<section class="paso" data-t="Resultado" data-min="2">
+  <div class="eyebrow"><span class="n">RESULTADO</span><span class="m">2 MIN</span></div>
+  <h2>Cómo ha ido</h2>
+
+  <div class="nota">
+    <div><b id="n1">0</b><small>Parte 1 · de 20</small></div>
+    <div><b id="n2">0</b><small>Parte 2 · de 30</small></div>
+    <div><b id="n3">0</b><small>Parte 3 · de 50</small></div>
+    <div class="g"><b id="nt">0</b><small>Total</small></div>
+  </div>
+
+  <div id="veredicto"></div>
+  <div id="diagnostico"></div>
+
+  <div style="text-align:center;margin-top:18px">
+    <button class="mini" id="btn-reset" style="background:var(--rosa);border-color:var(--rosa);color:#fff;padding:12px 26px;font-size:1rem">↺ Empezar la evaluación de nuevo</button>
+    <p class="intro" style="margin:10px auto 0;font-size:.92rem">Borra todas las respuestas y vuelve al inicio. Úsalo para otro alumno o para repetirla otro día.</p>
+  </div>
+
+  <div class="profe">
+    <b>Si no llega al 70 o suspende la parte hablada:</b> la pantalla no dice "suspenso", dice qué clase repetir. Reprograma esa clase y vuelve a hacer solo la parte 3 la semana siguiente, no la evaluación entera.
+    <span class="guion">"Te falta una cosa concreta, no todo. Volvemos a la clase 2 y lo cerramos."</span>
+  </div>
+</section>
+
+<!-- 5 ─────────────────────────── -->
+<section class="paso" data-t="Certificado" data-min="0">
+  <div class="eyebrow"><span class="n">CERTIFICADO DE RUTA</span></div>
+  <h2>&nbsp;</h2>
+  <div id="zona-cert"></div>
+  <div style="text-align:center;margin-top:16px">
+    <button class="mini" onclick="window.print()">🖨️ Imprimir o guardar en PDF</button>
+  </div>
+</section>
+
+<!-- 6 ─────────────────────────── -->
+<section class="paso" data-t="Plan" data-min="0" data-opc="1">
+  <div class="eyebrow"><span class="n">PARA EL PROFESOR</span><span class="m">NO COMPARTIR</span></div>
+  <h2>Plan de la evaluación</h2>
+
+  <div class="card dark">
+    <h3>Reparto</h3>
+    <table class="tabla-min">
+      <tr><td>Inicio y explicación</td><td>2</td></tr>
+      <tr><td>Parte 1 · elegir (vale 20)</td><td>6</td></tr>
+      <tr><td>Parte 2 · escribir (vale 30)</td><td>9</td></tr>
+      <tr><td>Parte 3 · hablar (vale 50)</td><td>11</td></tr>
+      <tr><td>Resultado y certificado</td><td>2</td></tr>
+      <tr><td><b>Total</b></td><td><b>30</b></td></tr>
+    </table>
+    <p style="margin-top:10px">Sobran 20 minutos de una clase normal. Úsalos <b>después</b>, repasando lo que marque el diagnóstico. Nunca antes: repasar justo antes falsea el resultado.</p>
+  </div>
+
+  <div class="card dark">
+    <h3>De dónde sale cada ítem</h3>
+    <p>Cada pregunta está etiquetada con la clase de origen. El diagnóstico final agrupa los fallos por clase y te dice cuál repetir. Si falla suelto en las tres, no es la ruta: es cansancio, y se repite otro día.</p>
+  </div>
+
+  <div class="card dark">
+    <h3>Umbral</h3>
+    <p><b>70 puntos</b> y <b>4 de 6</b> tareas habladas. Las dos condiciones, no una.</p>
+    <p>Alguien puede sacar 68 con las dos primeras partes perfectas y no merecer el certificado: la ruta prometía que iba a <i>hablar</i> de su día. Si no habla, la promesa no se cumplió.</p>
+  </div>
+
+  <div class="card dark">
+    <h3>Fotos</h3>
+    <p>La parte 3 funciona mucho mejor con fotos reales del alumno. Pídelas a la familia antes de la sesión. Si no hay, salen emojis y no se rompe nada, pero baja la producción: describir su cocina es más fácil que describir un icono.</p>
+  </div>
+</section>
+
+</div>
+
+<div class="nav">
+  <button class="sec" id="btn-atras">◀ Atrás</button>
+  <button id="btn-sig">Siguiente ▶</button>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var CARPETA = "fotos/evaluacion-mi-dia/";
+
+/* ══ ítems ══ */
+var P1 = [
+  {a:"Yo ___ a las ocho.", o:["empiezo","empezo"], ok:0, c:1},
+  {a:"Ella ___ temprano.", o:["se levanta","levanta se"], ok:0, c:2},
+  {a:"Estudio ___ aprobar.", o:["para","por"], ok:0, c:3},
+  {a:"Nosotros ___ ocho horas.", o:["dormimos","duermimos"], ok:0, c:1},
+  {a:"___ por la mañana.", o:["Me ducho","Ducho me"], ok:0, c:2},
+  {a:"Gracias ___ tu ayuda.", o:["por","para"], ok:0, c:3},
+  {a:"Ellos ___ la cuenta.", o:["piden","peden"], ok:0, c:1},
+  {a:"¿A qué hora ___?", o:["te acuestas","acuestas te"], ok:0, c:2},
+  {a:"Este regalo es ___ ti.", o:["para","por"], ok:0, c:3},
+  {a:"Yo ___ al fútbol.", o:["juego","jugo"], ok:0, c:1}
+];
+
+var P2 = [
+  {a:"Yo ___ a las siete.", pista:"despertarse", sol:["me despierto"], c:2},
+  {a:"Mi hermano ___ el fútbol.", pista:"preferir", sol:["prefiere"], c:1},
+  {a:"Salgo de casa ___ ir al colegio.", pista:"por o para", sol:["para"], c:3},
+  {a:"Nosotros ___ tarde los viernes.", pista:"acostarse", sol:["nos acostamos"], c:2},
+  {a:"Paso ___ el parque todos los días.", pista:"por o para", sol:["por"], c:3},
+  {a:"Ellos ___ muy rápido.", pista:"vestirse", sol:["se visten"], c:2},
+  {a:"Estudio español ___ tres años.", pista:"por o para", sol:["por"], c:3},
+  {a:"¿Tú ___ venir mañana?", pista:"poder", sol:["puedes"], c:1}
+];
+
+/* cada tarea: lo que ve el alumno (pide + sub) y lo que solo ve el profe (crits).
+   3 criterios por tarea = 18 en total = 50 puntos. */
+var P3 = [
+  {k:"manana", emo:"🌅", pide:"Cuenta tu mañana.", sub:"Desde que te despiertas hasta que sales de casa.",
+   crits:[
+    {t:"Tres verbos reflexivos", ej:"me despierto · me ducho · me visto", c:2},
+    {t:"En orden, uno detrás de otro", ej:"primero… después… luego…", c:2},
+    {t:"Dice una hora", ej:"a las siete y media", c:2}]},
+
+  {k:"colegio", emo:"🎒", pide:"¿Para qué vas al colegio?", sub:"Dame dos razones distintas.",
+   crits:[
+    {t:"Una razón con «para»", ej:"para aprender", c:3},
+    {t:"Otra razón distinta, también con «para»", ej:"para ver a mis amigos", c:3},
+    {t:"Un verbo irregular", ej:"quiero · prefiero · empiezo", c:1}]},
+
+  {k:"comida", emo:"🍽️", pide:"¿Qué pides cuando sales a comer?", sub:"Y por qué eso y no otra cosa.",
+   crits:[
+    {t:"Dice «pido», no «pedo»", ej:"yo pido pizza", c:1},
+    {t:"Dice «prefiero», no «prefero»", ej:"prefiero la carne", c:1},
+    {t:"Explica el motivo", ej:"porque está más rico", c:3}]},
+
+  {k:"deporte", emo:"⚽", pide:"¿Cuándo juegas y por qué?", sub:"Habla de tu deporte o de tu equipo.",
+   crits:[
+    {t:"Dice «juego», no «jugo»", ej:"juego los sábados", c:1},
+    {t:"Usa «por» bien", ej:"por la tarde · por diversión", c:3},
+    {t:"Usa «para» bien, en la misma respuesta", ej:"para estar en forma", c:3}]},
+
+  {k:"tarde", emo:"🌇", pide:"Cuenta tu tarde entera.", sub:"Sin parar. Todo seguido.",
+   crits:[
+    {t:"Cinco verbos distintos o más", ej:"vuelvo, como, juego, veo, hago", c:1},
+    {t:"Dos de ellos reflexivos", ej:"me cambio · me relajo", c:2},
+    {t:"Usa conectores", ej:"primero · después · luego · al final", c:2}]},
+
+  {k:"noche", emo:"🌙", pide:"¿A qué hora te acuestas y para qué?", sub:"La hora y la razón.",
+   crits:[
+    {t:"Dice «me acuesto», no «acuesto me»", ej:"me acuesto pronto", c:2},
+    {t:"Dice la hora", ej:"a las diez", c:2},
+    {t:"Da la razón con «para»", ej:"para dormir ocho horas", c:3}]}
+];
+var TOTAL_CRITS = 18;
+
+var NOMBRE_CLASE = {1:"Clase 1 · presente irregular (La Bota)", 2:"Clase 2 · verbos reflexivos (El Espejo Mágico)", 3:"Clase 3 · por y para (Dos Flechas)"};
+
+/* ══ estado ══ */
+var nombre = "", ac1 = 0, ac2 = 0, ac3 = 0, hechos = 0;
+var falloPorClase = {1:0, 2:0, 3:0};
+var fotosLocales = {};
+var TOTAL_ITEMS = P1.length + P2.length + P3.length;
+
+function prog(){ document.getElementById("chip-prog").textContent = hechos + " / " + TOTAL_ITEMS; }
+function norm(s){
+  return s.toLowerCase().trim().replace(/\s+/g," ")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[.,;!?¡¿]/g,"");
+}
+
+/* ══ navegación ══ */
+var secs = [].slice.call(document.querySelectorAll("section.paso"));
+var nav = document.getElementById("nav-ruta"), actual = 0;
+secs.forEach(function(s,i){
+  var b = document.createElement("button");
+  b.innerHTML = "<b>"+(i)+"</b><small>"+s.dataset.t+"</small>";
+  if(s.dataset.opc) b.className = "opc";
+  b.onclick = function(){ ir(i); };
+  nav.appendChild(b);
+});
+function ir(i){
+  actual = Math.max(0, Math.min(secs.length-1, i));
+  secs.forEach(function(s,j){ s.classList.toggle("on", j===actual); });
+  [].slice.call(nav.children).forEach(function(b,j){ b.setAttribute("aria-current", j===actual?"true":"false"); });
+  document.getElementById("barra").style.width = ((actual+1)/secs.length*100)+"%";
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(actual===4) calcula();
+  if(actual===5) pintaCert();
+}
+document.getElementById("btn-sig").onclick = function(){ ir(actual+1); };
+document.getElementById("btn-atras").onclick = function(){ ir(actual-1); };
+ir(0);
+
+document.getElementById("btn-profe").onclick = function(){
+  var on = document.body.classList.toggle("profe-on");
+  this.setAttribute("aria-pressed", on?"true":"false");
+};
+document.getElementById("btn-en").onclick = function(){
+  var on = document.body.classList.toggle("en-on");
+  this.setAttribute("aria-pressed", on?"true":"false");
+};
+document.getElementById("nombre").addEventListener("input", function(){ nombre = this.value.trim(); });
+
+/* ══ parte 1 ══ */
+var c1 = document.getElementById("p1");
+P1.forEach(function(it, idx){
+  var d = document.createElement("div"); d.className = "item";
+  var ops = it.o.map(function(x,i){ return {x:x,i:i}; }).sort(function(){ return Math.random()-.5; });
+  d.innerHTML = '<div class="num">FRASE '+(idx+1)+' / 10</div><div class="fr">'+it.a.replace("___","<b style=\"color:var(--gris)\">______</b>")+'</div>';
+  var cont = document.createElement("div"); cont.className = "ops";
+  ops.forEach(function(o){
+    var b = document.createElement("button"); b.textContent = o.x;
+    b.onclick = function(){
+      if(d.classList.contains("hecho")) return;
+      d.classList.add("hecho"); hechos++; prog();
+      var buenos = [].slice.call(cont.children).filter(function(x){ return x.textContent === it.o[it.ok]; });
+      buenos.forEach(function(x){ x.className = "ok"; });
+      if(o.i === it.ok){ ac1++; document.getElementById("msg1").textContent = "Correcto."; }
+      else { b.className = "no"; falloPorClase[it.c]++; document.getElementById("msg1").textContent = "No. Sigue, no lo comentamos ahora."; }
+    };
+    cont.appendChild(b);
+  });
+  d.appendChild(cont);
+  c1.appendChild(d);
+});
+
+/* ══ parte 2 ══ */
+var c2 = document.getElementById("p2");
+var hechoP2 = P2.map(function(){ return false; });
+function reiniciaP2(){ hechoP2 = P2.map(function(){ return false; }); }
+P2.forEach(function(it, idx){
+  var d = document.createElement("div"); d.className = "esc";
+  var partes = it.a.split("___");
+  var fr = document.createElement("div"); fr.className = "fr";
+  fr.appendChild(document.createTextNode(partes[0]));
+  var inp = document.createElement("input");
+  inp.setAttribute("aria-label","Hueco "+(idx+1));
+  fr.appendChild(inp);
+  fr.appendChild(document.createTextNode(partes[1] || ""));
+  var sol = document.createElement("span"); sol.className = "sol"; sol.textContent = "  → " + it.sol[0];
+  fr.appendChild(sol);
+  d.appendChild(fr);
+  var p = document.createElement("span"); p.className = "pista"; p.textContent = "( " + it.pista + " )";
+  d.appendChild(p);
+  function comprueba(){
+    if(hechoP2[idx] || !inp.value.trim()) return;
+    hechoP2[idx] = true; hechos++; prog();
+    var bien = it.sol.some(function(s){ return norm(s) === norm(inp.value); });
+    inp.className = bien ? "ok" : "no";
+    inp.readOnly = true;
+    if(bien){ ac2++; document.getElementById("msg2").textContent = "Correcto."; }
+    else { falloPorClase[it.c]++; document.getElementById("msg2").textContent = "No es esa. Sigue con la siguiente."; }
+  }
+  inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); comprueba(); } });
+  inp.addEventListener("blur", comprueba);
+  c2.appendChild(d);
+});
+document.getElementById("btn-sol").onclick = function(){
+  [].slice.call(c2.children).forEach(function(d){ d.classList.add("revelada"); });
+  this.textContent = "Soluciones a la vista";
+};
+
+/* ══ parte 3 · rúbrica por criterios ══ */
+var hI = 0;
+var marcados = P3.map(function(t){ return t.crits.map(function(){ return false; }); });
+
+function pintaPuntos(){
+  var pz = document.getElementById("puntos");
+  pz.innerHTML = "";
+  P3.forEach(function(t, i){
+    var e = document.createElement("i");
+    var todos = marcados[i].filter(Boolean).length;
+    if(i === hI) e.className = "ahora";
+    else if(todos > 0) e.className = "hecha";
+    pz.appendChild(e);
+  });
+}
+function pintaHabla(){
+  var f = document.getElementById("foto"), crits = document.getElementById("t-crits");
+  pintaPuntos();
+  if(hI >= P3.length){
+    f.innerHTML = '<span class="emo">🏁</span>';
+    document.getElementById("t-pide").textContent = "Parte hablada terminada";
+    document.getElementById("t-sub").textContent = "Criterios conseguidos: " + ac3 + " de " + TOTAL_CRITS;
+    crits.innerHTML = "";
+    document.getElementById("t-cont").textContent = "pasa al resultado";
+    document.getElementById("j-ok").textContent = "Terminado";
+    return;
+  }
+  var it = P3[hI];
+  var src = fotosLocales[it.k] || (CARPETA + it.k + ".jpg");
+  f.innerHTML = '<span class="emo">'+it.emo+'</span>'
+    + '<img class="fondo" src="'+src+'" alt="" aria-hidden="true" onerror="this.remove()">'
+    + '<img class="real" src="'+src+'" alt="" onerror="this.remove()">';
+  document.getElementById("t-pide").textContent = it.pide;
+  document.getElementById("t-sub").textContent = it.sub;
+  document.getElementById("t-cont").textContent = "tarea " + (hI+1) + " de " + P3.length;
+  document.getElementById("j-ok").textContent = (hI === P3.length-1) ? "Terminar ▶" : "Siguiente tarea ▶";
+  crits.innerHTML = "";
+  it.crits.forEach(function(c, i){
+    var b = document.createElement("button");
+    b.className = "crit";
+    b.setAttribute("aria-pressed", marcados[hI][i] ? "true" : "false");
+    b.innerHTML = '<span class="box">' + (marcados[hI][i] ? "✓" : "") + '</span>'
+      + '<span class="ct"><span class="ct-t">' + c.t + '</span><span class="ct-e">' + c.ej + '</span></span>';
+    b.onclick = function(){
+      marcados[hI][i] = !marcados[hI][i];
+      b.setAttribute("aria-pressed", marcados[hI][i] ? "true" : "false");
+      b.querySelector(".box").textContent = marcados[hI][i] ? "✓" : "";
+      recuentaHabla();
+      pintaPuntos();
+    };
+    crits.appendChild(b);
+  });
+}
+function recuentaHabla(){
+  ac3 = 0;
+  falloPorClase.h1 = 0; falloPorClase.h2 = 0; falloPorClase.h3 = 0;
+  P3.forEach(function(t, i){
+    t.crits.forEach(function(c, j){
+      if(marcados[i][j]) ac3++;
+      else falloPorClase[c.c]++;
+    });
+  });
+}
+document.getElementById("j-ok").onclick = function(){
+  if(hI >= P3.length) return;
+  hechos += 1; prog(); hI++; pintaHabla();
+};
+document.getElementById("j-atras").onclick = function(){
+  if(hI <= 0) return;
+  hI--; if(hechos > 0) hechos--; prog(); pintaHabla();
+};
+document.getElementById("j-otra").onclick = function(){
+  document.getElementById("t-cont").textContent = "tarea " + (hI+1) + " de " + P3.length + " · repregunta hecha";
+};
+document.getElementById("btn-tapar").onclick = function(){
+  var t = document.getElementById("rubrica").classList.toggle("tapada");
+  this.textContent = t ? "👁️ Ver criterios" : "🙈 Ocultar al alumno";
+};
+pintaHabla();
+
+/* poner foto: 4 vías, por si el navegador bloquea alguna */
+function ponFoto(url){
+  if(hI >= P3.length) return;
+  fotosLocales[P3[hI].k] = url;
+  pintaHabla();
+}
+document.getElementById("file-foto").addEventListener("change", function(){
+  var f = this.files && this.files[0];
+  if(f) ponFoto(URL.createObjectURL(f));
+});
+document.getElementById("btn-quitar").onclick = function(){
+  if(hI >= P3.length) return;
+  delete fotosLocales[P3[hI].k];
+  pintaHabla();
+};
+var zonaFoto = document.getElementById("foto");
+zonaFoto.addEventListener("dragover", function(e){ e.preventDefault(); zonaFoto.style.outline = "4px dashed var(--oro)"; });
+zonaFoto.addEventListener("dragleave", function(){ zonaFoto.style.outline = "none"; });
+zonaFoto.addEventListener("drop", function(e){
+  e.preventDefault(); zonaFoto.style.outline = "none";
+  var f = [].slice.call(e.dataTransfer.files).filter(function(x){ return /^image\//.test(x.type); })[0];
+  if(f) ponFoto(URL.createObjectURL(f));
+});
+window.addEventListener("paste", function(e){
+  if(!e.clipboardData) return;
+  var its = [].slice.call(e.clipboardData.items || []);
+  for(var i = 0; i < its.length; i++){
+    if(/^image\//.test(its[i].type)){
+      var f = its[i].getAsFile();
+      if(f){ ponFoto(URL.createObjectURL(f)); return; }
+    }
+  }
+});
+
+/* ══ resultado ══ */
+function calcula(){
+  var n1 = Math.round(ac1 / P1.length * 20);
+  var n2 = Math.round(ac2 / P2.length * 30);
+  var n3 = Math.round(ac3 / TOTAL_CRITS * 50);
+  var nt = n1 + n2 + n3;
+  document.getElementById("n1").textContent = n1;
+  document.getElementById("n2").textContent = n2;
+  document.getElementById("n3").textContent = n3;
+  document.getElementById("nt").textContent = nt;
+
+  var pasaHabla = ac3 >= 11;
+  var pasa = nt >= 70 && pasaHabla;
+  var v = document.getElementById("veredicto");
+  v.innerHTML = pasa
+    ? '<div class="diag" style="border-color:var(--cesped)"><b style="color:var(--cesped)">Ruta superada</b>El certificado está en la pestaña siguiente.</div>'
+    : '<div class="diag"><b>Todavía no</b>' + (!pasaHabla
+        ? "Faltó la parte hablada: " + ac3 + " criterios de 18, y hacen falta 11. Vale la mitad de la nota, así que no se compensa con las otras dos partes."
+        : "Faltan " + (70 - nt) + " puntos para llegar a 70.")
+      + ' No hay que repetirla entera hoy: abajo tienes qué clase volver a dar. Cuando la deis, se repite <b>solo la parte hablada</b>.</div>';
+
+  var d = document.getElementById("diagnostico");
+  d.innerHTML = "";
+  var flojas = [1,2,3].filter(function(c){ return falloPorClase[c] >= 2; });
+  if(flojas.length === 0 && pasa){
+    d.innerHTML = '<div class="diag"><b>Sin puntos flojos</b>No hay ninguna clase que repetir. Puede entrar en la ruta siguiente.</div>';
+  } else if(flojas.length === 3){
+    d.innerHTML = '<div class="diag"><b>Falla en las tres por igual</b>Eso no es la ruta, es cansancio o falta de práctica hablada. No repitas clases: repite solo la parte 3 otro día, en frío.</div>';
+  } else {
+    flojas.forEach(function(c){
+      var el = document.createElement("div"); el.className = "diag";
+      el.innerHTML = "<b>Repetir: " + NOMBRE_CLASE[c] + "</b>" + falloPorClase[c] + " fallos vienen de aquí. Vuelve a dar esa clase y repetid solo la parte hablada de esta evaluación.";
+      d.appendChild(el);
+    });
+  }
+}
+
+/* ══ certificado ══ */
+function pintaCert(){
+  var n1 = Math.round(ac1/P1.length*20), n2 = Math.round(ac2/P2.length*30), n3 = Math.round(ac3/P3.length*50);
+  var nt = n1+n2+n3, pasa = nt >= 70 && ac3 >= 4;
+  var z = document.getElementById("zona-cert");
+  if(!pasa){
+    z.innerHTML = '<div class="card dark"><h3>Certificado no emitido todavía</h3>'
+      + '<p>La ruta se puede repetir siempre y no cuesta nada. Da la clase que marca el diagnóstico y vuelve a hacer solo la parte hablada.</p>'
+      + '<p style="color:var(--oro)"><b>Un certificado que se regala no lo enseña nadie.</b> Este se enseña porque cuesta.</p>'
+      + '<div style="text-align:center;margin-top:14px"><button class="mini" id="btn-reset2" style="background:var(--rosa);border-color:var(--rosa);color:#fff;padding:12px 26px">↺ Empezar de nuevo</button></div></div>';
+    var b2 = document.getElementById("btn-reset2");
+    if(b2) b2.onclick = reinicia;
+    return;
+  }
+  var hoy = new Date().toLocaleDateString("es-ES", {day:"numeric", month:"long", year:"numeric"});
+  var base = (nombre || "alumno") + "|" + hoy;
+  var folio = 0;
+  for(var i = 0; i < base.length; i++){ folio = (folio * 31 + base.charCodeAt(i)) % 46656; }
+  folio = ("000" + folio.toString(36).toUpperCase()).slice(-3);
+  var TEMA = [
+    {t:"Presente irregular", c:"var(--naranja)"},
+    {t:"Verbos reflexivos", c:"var(--azul)"},
+    {t:"Por y para", c:"var(--rosa)"}
+  ];
+  var PUEDE = [
+    ["Cuenta su rutina diaria completa, en orden y con horas.", "me levanto a las siete, después desayuno…"],
+    ["Coloca bien el pronombre de los verbos reflexivos.", "me ducho, no «ducho me»"],
+    ["Conjuga en presente los irregulares más frecuentes.", "quiero, puedo, pido, juego, prefiero"],
+    ["Explica el motivo y la finalidad de lo que hace.", "salgo pronto para llegar a tiempo"],
+    ["Sostiene una conversación sobre su día y responde repreguntas.", "sin cambiar al inglés a mitad"]
+  ];
+  z.innerHTML =
+   '<div class="cert"><div class="cinta"></div>'
+   + '<div class="sello">🏅</div>'
+   + '<h3>Certificado de ruta</h3>'
+   + '<p class="otorga">se expide a favor de</p>'
+   + '<div class="nom">' + (nombre || "________") + '</div>'
+   + '<div class="filete"></div>'
+   + '<div class="rt">Mi día y mis razones</div>'
+   + '<div class="meta"><span>Nivel A2</span><span>5 clases · 3 h 50 min</span><span>Español · ELE</span></div>'
+   + '<div class="pasos-ruta"><span class="hecho">1 · Irregulares</span><span class="hecho">2 · Reflexivos</span><span class="hecho">3 · Por y para</span><span class="hecho">4 · Un día en mi vida</span><span class="hecho">5 · Evaluación</span></div>'
+   + '<div class="puede"><b>Al terminar esta ruta, puede</b><ul>'
+   + PUEDE.map(function(p){ return '<li><span class="tic">✓</span><span>' + p[0] + '<i>' + p[1] + '</i></span></li>'; }).join("")
+   + '</ul>'
+   + '<div class="temario">' + TEMA.map(function(t){ return '<span style="background:'+t.c+'">'+t.t+'</span>'; }).join("") + '</div>'
+   + '</div>'
+   + '<div class="pie">'
+   +   '<span>Profesor/a<br><input placeholder="firma aquí tu nombre"></span>'
+   +   '<span style="text-align:right">' + hoy + '<br><span class="folio">FOLIO ' + folio + ' · RUTA MDR-A2</span></span>'
+   + '</div>'
+   + '</div>';
+}
+/* ══ reiniciar ══ */
+function reinicia(){
+  if(!window.confirm("¿Borrar todas las respuestas y empezar la evaluación desde cero?")) return;
+  ac1 = 0; ac2 = 0; ac3 = 0; hechos = 0;
+  falloPorClase = {1:0, 2:0, 3:0};
+  marcados = P3.map(function(t){ return t.crits.map(function(){ return false; }); });
+  hI = 0;
+  /* parte 1 */
+  [].slice.call(c1.querySelectorAll(".item")).forEach(function(d){
+    d.classList.remove("hecho");
+    [].slice.call(d.querySelectorAll(".ops button")).forEach(function(b){ b.className = ""; });
+  });
+  document.getElementById("msg1").innerHTML = "&nbsp;";
+  /* parte 2 */
+  [].slice.call(c2.children).forEach(function(d){
+    d.classList.remove("revelada");
+    var i = d.querySelector("input");
+    i.value = ""; i.className = ""; i.readOnly = false;
+  });
+  document.getElementById("btn-sol").textContent = "Ver soluciones";
+  document.getElementById("msg2").innerHTML = "&nbsp;";
+  reiniciaP2();
+  /* parte 3 */
+  fotosLocales = {};
+  pintaHabla();
+  prog();
+  ir(0);
+}
+document.getElementById("btn-reset").onclick = reinicia;
+
+prog();
+})();
+</script>
+</body>
+</html>

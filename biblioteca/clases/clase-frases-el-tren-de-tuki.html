@@ -1,0 +1,1577 @@
+<!--META
+titulo: El Tren de Tuki · Mi primera frase
+tema: la frase de tres piezas: quién + qué hace + qué («El gato come una manzana»)
+objetivo: Monta y dice frases enteras de tres piezas en el orden correcto: «El gato come una manzana», «La niña bebe un zumo», y entiende la frase completa solo de oído.
+nivel: A1
+edad: 5-7
+duracion: 50
+personaje: Tuki
+serie: ninguna
+mecanicas: tres vagones de color, clasificar en vagones, montar la frase en la via, vagon que falta, dado de frases locas, tunel de escucha, el gran viaje de cinco estaciones
+tarea_pdf: si
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Tren de Tuki · Mi primera frase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --tinta:#1B2A33; --papel:#FFFDF5; --blanco:#FFFFFF;
+  --amarillo:#FFF3C4; --amarilloB:#E0A800;
+  --quien:#4C8DFF; --quienO:#1D5FD8;
+  --hace:#FF6B6B; --haceO:#D6342F;
+  --que:#3FC47C; --queO:#1E8B52;
+  --oro:#FFD43B; --ok:#3FC47C; --no:#FF7A6B;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--tinta);min-height:100vh;overflow-x:hidden;
+  background-color:#DFF3FF;
+  background-image:
+    radial-gradient(circle at 10% 8%, #FFE9A8 0%, transparent 32%),
+    radial-gradient(circle at 88% 10%, #BFE6FF 0%, transparent 34%),
+    radial-gradient(circle at 6% 88%, #C8F0D4 0%, transparent 38%),
+    radial-gradient(circle at 94% 84%, #FFD6E2 0%, transparent 34%),
+    linear-gradient(180deg,rgba(255,255,255,0) 60%, rgba(120,200,140,.35) 100%);
+  background-attachment:fixed;-webkit-font-smoothing:antialiased}
+.wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 18px 80px}
+
+/* ───────── fondo: nubes y colinas ───────── */
+.escenario{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.colina{position:absolute;left:-10%;bottom:-6vh;width:120%;height:30vh;background:#A7E2B8;border-radius:50% 50% 0 0;opacity:.55}
+.colina.b{bottom:-12vh;background:#7FD2A0;opacity:.45;left:-20%;width:140%}
+.nube{position:absolute;font-size:44px;opacity:.55;animation:pasaNube linear infinite}
+@keyframes pasaNube{from{transform:translateX(-20vw)}to{transform:translateX(115vw)}}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-11px) rotate(3deg)}}
+
+/* ───────── barra ───────── */
+.top{position:sticky;top:0;z-index:60;background:var(--tinta);color:#fff;box-shadow:0 6px 0 rgba(27,42,51,.2)}
+.top .in{max-width:1120px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top .marca{font-family:'Baloo 2';font-size:clamp(17px,2.6vw,24px);font-weight:800;margin-right:auto;display:flex;align-items:center;gap:8px}
+.top .marca .mini{display:inline-block;animation:traqueteo 1.4s ease-in-out infinite}
+@keyframes traqueteo{0%,100%{transform:translateX(-4px) rotate(-3deg)}50%{transform:translateX(4px) rotate(3deg)}}
+.estr{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 16px 4px 6px;
+  font-size:clamp(16px,2.4vw,21px);font-weight:900}
+.estr .gif{width:38px;height:38px}
+.estr.bump{animation:bump .6s cubic-bezier(.3,1.8,.5,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.45) rotate(-8deg)}100%{transform:scale(1)}}
+.top .tb{background:rgba(255,255,255,.14);border-radius:999px;padding:9px 16px;font-size:clamp(14px,2vw,17px);font-weight:800;color:#fff;
+  border:0;cursor:pointer;font-family:inherit}
+.top .tb[aria-pressed="true"]{background:var(--oro);color:#111}
+
+/* ───────── gifs ───────── */
+.gif{display:inline-grid;place-items:center;line-height:1;vertical-align:middle;container-type:size}
+.gif img{width:100%;height:100%;object-fit:contain;display:block}
+.gif .alt{font-size:78cqh;line-height:1}
+
+/* ───────── botones ───────── */
+.grande{display:inline-flex;align-items:center;gap:10px;background:var(--oro);color:#1c1530;border-radius:999px;padding:16px 40px;
+  font-family:'Baloo 2';font-size:clamp(20px,3.2vw,28px);font-weight:800;border:6px solid var(--tinta);cursor:pointer;
+  box-shadow:0 8px 0 var(--tinta);transition:transform .12s,box-shadow .12s;margin-top:12px}
+.grande:hover{transform:translateY(-3px) rotate(-1deg)}
+.grande:active{transform:translateY(5px);box-shadow:0 2px 0 var(--tinta)}
+.grande.verde{background:#3FC47C}.grande.rosa{background:#FF8FB1}.grande.azul{background:#74C0FC}.grande.blanco{background:#fff}
+.grande[disabled]{opacity:.4;pointer-events:none}
+.pulso{animation:pulso 1.3s ease-in-out infinite}
+@keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.volver{background:#fff;border:5px solid var(--tinta);border-radius:999px;padding:9px 22px;font-size:clamp(16px,2.3vw,20px);
+  font-weight:900;cursor:pointer;font-family:inherit;transition:transform .12s;margin-top:14px}
+.volver:hover{transform:translateX(-5px)}
+.oir{width:clamp(58px,9vw,76px);height:clamp(58px,9vw,76px);border-radius:50%;background:var(--oro);border:5px solid var(--tinta);
+  font-size:clamp(26px,4vw,34px);cursor:pointer;box-shadow:0 6px 0 var(--tinta);display:grid;place-items:center;flex:0 0 auto}
+.oir:active{transform:translateY(4px);box-shadow:0 1px 0 var(--tinta)}
+
+/* ───────── secciones ───────── */
+.act{display:none}
+.act.on{display:block;animation:entra .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes entra{from{opacity:0;transform:scale(.92) translateY(26px)}to{opacity:1;transform:none}}
+.orden{font-size:clamp(28px,6vw,48px);font-weight:800;text-align:center;margin:10px 0 4px;line-height:1.1;display:flex;
+  align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-family:'Baloo 2'}
+.orden .l{display:inline-block;animation:letra .6s cubic-bezier(.3,1.9,.5,1) both}
+@keyframes letra{from{opacity:0;transform:translateY(-40px) scale(.4) rotate(-20deg)}to{opacity:1;transform:none}}
+.orden .gif{width:clamp(46px,8vw,70px);height:clamp(46px,8vw,70px)}
+
+/* ───────── progreso: la vía ───────── */
+.prog{max-width:560px;margin:8px auto 18px;display:flex;align-items:center;gap:12px;font-weight:900;font-size:clamp(18px,2.6vw,24px)}
+.prog .pista{position:relative;flex:1;height:26px;background:#fff;border:5px solid var(--tinta);border-radius:999px;
+  background-image:repeating-linear-gradient(90deg,rgba(27,42,51,.22) 0 5px,transparent 5px 16px)}
+.prog .rell{position:absolute;left:0;top:0;bottom:0;border-radius:999px;width:0;transition:width .6s cubic-bezier(.3,1.5,.5,1);
+  background:linear-gradient(90deg,var(--quien),var(--hace),var(--que))}
+.prog .corre{position:absolute;top:-34px;left:0;font-size:38px;transition:left .6s cubic-bezier(.3,1.5,.5,1);transform:translateX(-50%)}
+.prog .corre.salta{animation:saltito .5s ease}
+@keyframes saltito{0%,100%{transform:translate(-50%,0)}45%{transform:translate(-50%,-20px) rotate(-8deg)}}
+.prog .num{min-width:64px;text-align:right}
+
+/* ───────── portada ───────── */
+.portada{display:grid;grid-template-columns:minmax(230px,400px) 1fr;gap:18px;align-items:center;padding:30px 0 10px}
+@media (max-width:760px){.portada{grid-template-columns:1fr;text-align:center}}
+.portada .caja-h{position:relative;justify-self:center;width:min(380px,84vw)}
+.portada h1{font-size:clamp(34px,7vw,66px);font-weight:800;line-height:1;letter-spacing:-.02em;font-family:'Baloo 2'}
+.portada h1 .l{display:inline-block;animation:letraOla 2.4s ease-in-out infinite}
+@keyframes letraOla{0%,100%{transform:translateY(0)}25%{transform:translateY(-12px)}}
+.portada label{display:block;margin-top:16px;font-size:clamp(18px,2.6vw,22px);font-weight:900}
+.portada input{font-family:inherit;font-size:clamp(20px,3vw,26px);font-weight:900;padding:12px 18px;border:6px solid var(--tinta);
+  border-radius:20px;width:min(320px,80vw);margin-top:6px;background:#fff}
+.bocadillo{background:#fff;border:6px solid var(--tinta);border-radius:26px;padding:14px 22px;font-family:'Baloo 2';font-weight:800;
+  font-size:clamp(19px,3vw,28px);display:inline-block;margin:12px 0 4px;box-shadow:0 7px 0 rgba(27,42,51,.25);min-height:1.4em}
+.humo-portada{position:absolute;right:6%;top:-6%;width:82px;height:82px;animation:flota 2.4s ease-in-out infinite}
+
+/* ───────── TUKI (locomotora SVG) ───────── */
+svg.tuki{width:100%;height:auto;display:block;overflow:visible}
+svg.tuki .todo{transform-origin:50% 90%;animation:respira 3s ease-in-out infinite}
+@keyframes respira{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+svg.tuki .rueda{transform-origin:center;transform-box:fill-box}
+svg.tuki.anda .rueda{animation:gira .55s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+svg.tuki.anda .todo{animation:traca .28s ease-in-out infinite}
+@keyframes traca{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-6px) rotate(.6deg)}}
+svg.tuki .parpado{transform-origin:center;transform-box:fill-box;animation:pesta 4.5s ease-in-out infinite}
+@keyframes pesta{0%,95%,100%{transform:scaleY(0)}97%{transform:scaleY(1)}}
+svg.tuki .boca{transform-origin:center;transform-box:fill-box}
+svg.tuki.habla .boca{animation:bocaAbre .22s ease-in-out infinite alternate}
+@keyframes bocaAbre{from{transform:scaleY(.4)}to{transform:scaleY(1.2)}}
+svg.tuki .vapor{opacity:0}
+svg.tuki.silba .vapor{animation:sube 1.2s ease-out}
+@keyframes sube{0%{opacity:0;transform:translate(0,10px) scale(.4)}30%{opacity:.95}100%{opacity:0;transform:translate(-16px,-70px) scale(1.5)}}
+svg.tuki.silba .v2{animation-delay:.15s}
+svg.tuki.silba .v3{animation-delay:.3s}
+svg.tuki.salta{animation:saltoUno .8s cubic-bezier(.3,1.6,.5,1)}
+@keyframes saltoUno{0%,100%{transform:translateY(0)}40%{transform:translateY(-52px) rotate(-4deg)}}
+svg.tuki.saluda .todo{animation:saludoTuki 1.6s ease-in-out}
+@keyframes saludoTuki{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+
+/* ───────── menú ───────── */
+.menu-cab{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px;flex-wrap:wrap}
+.menu-cab .tuki-mini{width:190px}
+.menu-cab .bocadillo{margin:0}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:26px}
+.mt{position:relative;border:7px solid var(--tinta);border-radius:28px;padding:18px 18px 16px;text-align:left;cursor:pointer;
+  font-family:inherit;color:var(--tinta);box-shadow:9px 9px 0 var(--tinta);transition:transform .14s,filter .14s;animation:tarjetaEntra .55s both}
+.mt:hover{filter:brightness(1.07);transform:translate(-3px,-3px)}
+.mt:hover .e{animation:meneo .5s ease-in-out infinite}
+@keyframes tarjetaEntra{from{opacity:0;transform:scale(.3) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes meneo{0%,100%{transform:rotate(-10deg) scale(1.1)}50%{transform:rotate(10deg) scale(1.1)}}
+.mt .e{font-size:clamp(56px,11vw,84px);line-height:1;display:inline-block}
+.mt .e .gif{width:clamp(60px,11vw,88px);height:clamp(60px,11vw,88px)}
+.mt h3{font-size:clamp(22px,3.4vw,29px);font-weight:800;margin:6px 0 2px;line-height:1.1;font-family:'Baloo 2'}
+.mt p{font-size:clamp(16px,2.2vw,19px);font-weight:800;opacity:.85}
+.mt .min{display:inline-block;margin-top:8px;background:rgba(27,42,51,.18);border-radius:999px;padding:3px 13px;font-size:15px;font-weight:900}
+.mt .num{position:absolute;left:-12px;top:-14px;width:52px;height:52px;display:grid;place-items:center;background:var(--tinta);color:#fff;
+  border-radius:50%;font-size:26px;font-weight:900;font-family:'Baloo 2'}
+.mt .sello{position:absolute;right:10px;top:10px;width:72px;height:72px;border-radius:50%;background:#3FC47C;border:5px solid var(--tinta);
+  display:none;place-items:center;font-size:40px;font-weight:900;transform:rotate(-12deg)}
+.mt.hecha{filter:saturate(.5)}
+.mt.hecha .sello{display:grid}
+.mt.sellando .sello{animation:sello .7s cubic-bezier(.3,2,.5,1)}
+@keyframes sello{0%{transform:scale(3) rotate(-40deg);opacity:0}60%{transform:scale(.9) rotate(-8deg);opacity:1}100%{transform:scale(1) rotate(-12deg)}}
+.mt.final{grid-column:1/-1;text-align:center;background:linear-gradient(90deg,#4C8DFF,#3FC47C,#FFD43B,#FF6B6B,#C084FC,#4C8DFF);
+  background-size:300% 100%;border-width:8px}
+.mt.final h3{font-size:clamp(28px,5vw,44px);color:#fff;-webkit-text-stroke:2px var(--tinta);paint-order:stroke fill}
+.mt.final p{color:#fff;opacity:1;text-shadow:0 2px 0 var(--tinta)}
+.mt.final.cerrada{filter:grayscale(.75)}
+.mt.final .candado{font-size:56px;display:inline-block;animation:meneo 1.4s ease-in-out infinite}
+.mt.final.abierta{animation:tarjetaEntra .6s both, arcoiris 2s linear infinite, pulso 1s ease-in-out infinite}
+@keyframes arcoiris{to{background-position:300% 0}}
+.mt.profe{background:var(--amarillo);border-style:dashed;display:none}
+body.profe-on .mt.profe{display:block}
+
+/* ───────── efectos globales ───────── */
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:95}
+.gifpop{position:fixed;z-index:96;pointer-events:none;width:clamp(120px,20vw,190px);height:clamp(120px,20vw,190px);
+  animation:gifpop 1.8s ease-out forwards}
+@keyframes gifpop{0%{transform:scale(0) rotate(-30deg);opacity:0}18%{transform:scale(1.25) rotate(8deg);opacity:1}
+  80%{transform:scale(1) rotate(-3deg);opacity:1}100%{transform:scale(.8) translateY(-40px);opacity:0}}
+.elogio{position:fixed;left:50%;top:36%;z-index:97;pointer-events:none;font-family:'Baloo 2';font-weight:800;
+  font-size:clamp(44px,9vw,96px);transform:translate(-50%,-50%);animation:elogioSale 1.7s ease-out forwards;white-space:nowrap}
+.elogio .l{display:inline-block;-webkit-text-stroke:5px var(--tinta);paint-order:stroke fill;animation:elogioLetra .55s cubic-bezier(.3,2,.5,1) both}
+@keyframes elogioLetra{from{transform:translateY(80px) scale(.2) rotate(30deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes elogioSale{0%,70%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%) scale(1.2)}}
+.volador{position:fixed;z-index:98;pointer-events:none;line-height:1;will-change:transform}
+.pista-luz{animation:pistaLuz 1s ease-in-out infinite !important}
+@keyframes pistaLuz{0%,100%{box-shadow:0 9px 0 var(--tinta),0 0 0 0 rgba(255,212,59,.9)}50%{box-shadow:0 9px 0 var(--tinta),0 0 0 18px rgba(255,212,59,0)}}
+
+/* ───────── overlay fin de actividad ───────── */
+.fin{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(27,42,51,.74);overflow:hidden}
+.fin.on{display:grid;animation:fundido .3s ease}
+@keyframes fundido{from{opacity:0}to{opacity:1}}
+.fin .rayos{position:absolute;left:50%;top:50%;width:190vmax;height:190vmax;transform:translate(-50%,-50%);
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.10) 0 7deg,rgba(255,255,255,0) 7deg 14deg);animation:rayosGira 22s linear infinite}
+@keyframes rayosGira{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.fin .caja{position:relative;text-align:center;color:#fff;padding:20px}
+.fin .estrella{width:clamp(180px,34vw,290px);height:clamp(180px,34vw,290px);margin:0 auto;animation:estrellaEntra 1.1s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes estrellaEntra{0%{transform:scale(0) rotate(-540deg)}70%{transform:scale(1.2) rotate(15deg)}100%{transform:scale(1) rotate(0)}}
+.fin .orbita{position:absolute;left:50%;top:clamp(90px,17vw,145px);width:0;height:0;animation:orbita 5s linear infinite}
+.fin .orbita .gif{position:absolute;width:clamp(64px,11vw,100px);height:clamp(64px,11vw,100px);margin:-50px 0 0 -50px}
+@keyframes orbita{to{transform:rotate(360deg)}}
+.fin h2{font-size:clamp(52px,10vw,110px);font-weight:800;line-height:1;margin-top:8px;font-family:'Baloo 2'}
+.fin h2 .l{display:inline-block;-webkit-text-stroke:5px var(--tinta);paint-order:stroke fill;animation:letraOla 1.2s ease-in-out infinite}
+.fin .mas{font-family:'Baloo 2';font-size:clamp(34px,6vw,60px);font-weight:800;animation:pulso 1s infinite;margin:4px 0 12px}
+.fin .grande{animation:pulso 1.1s infinite;opacity:0}
+.fin .grande.ya{opacity:1}
+
+/* ═════════ PIEZAS DE FRASE (el corazón de la clase) ═════════ */
+.pieza{position:relative;border:7px solid var(--tinta);border-radius:24px;padding:12px 10px 10px;text-align:center;cursor:pointer;
+  font-family:inherit;color:var(--tinta);box-shadow:0 9px 0 var(--tinta);transition:transform .13s,box-shadow .13s;background:#fff}
+.pieza:hover{transform:translateY(-5px) rotate(-1.5deg)}
+.pieza:active{transform:translateY(6px);box-shadow:0 2px 0 var(--tinta)}
+.pieza .e{font-size:clamp(52px,11vw,88px);line-height:1;display:block}
+.pieza .e .gif{width:clamp(56px,11vw,92px);height:clamp(56px,11vw,92px)}
+.pieza .t{display:block;font-family:'Baloo 2';font-size:clamp(19px,3vw,28px);font-weight:800;margin-top:2px;line-height:1.1}
+.pieza.q1{background:#D9E8FF}.pieza.q2{background:#FFDFDF}.pieza.q3{background:#D7F5E4}
+.pieza.usada::after{content:"✓";position:absolute;right:8px;top:2px;font-size:30px;font-weight:900;color:var(--queO);-webkit-text-stroke:2px var(--tinta)}
+.pieza.bien{animation:bienBota .6s cubic-bezier(.3,1.9,.5,1)}
+@keyframes bienBota{0%{transform:scale(1)}45%{transform:scale(1.18) rotate(5deg)}100%{transform:scale(1)}}
+.pieza.mal{animation:noNo .5s ease;opacity:.55}
+@keyframes noNo{0%,100%{transform:translateX(0)}20%{transform:translateX(-14px) rotate(-4deg)}40%{transform:translateX(14px) rotate(4deg)}60%{transform:translateX(-9px)}80%{transform:translateX(9px)}}
+
+/* la vía y los vagones */
+.via{position:relative;padding:0 0 26px;margin-top:10px}
+.via::after{content:"";position:absolute;left:-4%;right:-4%;bottom:6px;height:16px;border-radius:8px;background:var(--tinta);
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 7px,transparent 7px 22px)}
+.tren{display:flex;gap:10px;align-items:flex-end;justify-content:center;flex-wrap:wrap}
+.loco-mini{width:clamp(110px,17vw,165px);flex:0 0 auto}
+.vagon{position:relative;min-width:clamp(150px,23vw,230px);min-height:clamp(140px,22vw,190px);border:7px solid var(--tinta);border-radius:22px;
+  display:grid;place-items:center;padding:10px 8px;box-shadow:0 9px 0 var(--tinta);background:#fff}
+.vagon::after{content:"";position:absolute;left:14px;right:14px;bottom:-26px;height:0;border-bottom:0}
+.vagon .ruedas{position:absolute;left:10%;right:10%;bottom:-20px;display:flex;justify-content:space-between}
+.vagon .ruedas i{width:26px;height:26px;border-radius:50%;background:var(--tinta);border:5px solid #fff;box-shadow:0 0 0 3px var(--tinta)}
+.vagon .etiq{position:absolute;top:-20px;left:50%;transform:translateX(-50%);white-space:nowrap;border:5px solid var(--tinta);border-radius:999px;
+  padding:2px 16px;font-family:'Baloo 2';font-weight:800;font-size:clamp(15px,2.3vw,20px);background:#fff}
+.vagon.v1{background:#D9E8FF;border-color:var(--quienO)}
+.vagon.v2{background:#FFDFDF;border-color:var(--haceO)}
+.vagon.v3{background:#D7F5E4;border-color:var(--queO)}
+.vagon.v1 .etiq{color:var(--quienO)}.vagon.v2 .etiq{color:var(--haceO)}.vagon.v3 .etiq{color:var(--queO)}
+.vagon .dentro{text-align:center}
+.vagon .dentro .e{font-size:clamp(50px,10vw,80px);line-height:1;display:block}
+.vagon .dentro .e .gif{width:clamp(54px,10vw,84px);height:clamp(54px,10vw,84px)}
+.vagon .dentro .t{font-family:'Baloo 2';font-size:clamp(18px,2.8vw,26px);font-weight:800}
+.vagon .hueco{font-size:clamp(46px,9vw,72px);opacity:.35}
+.vagon.activo{animation:pistaLuz 1s ease-in-out infinite}
+.vagon.lleno{animation:bienBota .5s cubic-bezier(.3,1.9,.5,1)}
+.tren.arranca{animation:arranca 1.6s cubic-bezier(.5,0,.6,1) forwards}
+@keyframes arranca{0%{transform:translateX(0)}18%{transform:translateX(-26px)}100%{transform:translateX(120vw)}}
+.tren.tiembla{animation:traca2 .3s ease-in-out 3}
+@keyframes traca2{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+/* la frase escrita grande */
+.frase{font-family:'Baloo 2';font-size:clamp(26px,5.2vw,50px);font-weight:800;text-align:center;margin:12px 0 6px;line-height:1.2;min-height:1.3em}
+.frase .p1{color:var(--quienO)}.frase .p2{color:var(--haceO)}.frase .p3{color:var(--queO)}
+.frase .hue{display:inline-block;min-width:2.6em;border-bottom:7px dashed var(--tinta)}
+.dilo{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:10px}
+
+/* escena (tres dibujos) */
+.escena{background:#fff;border:7px solid var(--tinta);border-radius:26px;box-shadow:0 9px 0 var(--tinta);padding:14px;
+  display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px auto 4px;max-width:760px}
+.escena .ee{font-size:clamp(46px,10vw,86px);line-height:1}
+.escena .ee .gif{width:clamp(52px,10vw,92px);height:clamp(52px,10vw,92px)}
+.escena .mas{font-size:clamp(26px,5vw,44px);opacity:.5;font-weight:900}
+.escena.mini{min-height:clamp(120px,20vw,170px);cursor:pointer;transition:transform .14s}
+.escena.mini:hover{transform:translateY(-5px)}
+.escena.bien{animation:bienBota .6s}
+.escena.mal{animation:noNo .5s;opacity:.55}
+
+/* rejillas */
+.fila-piezas{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:14px}
+.grupo{background:rgba(255,255,255,.65);border:6px solid var(--tinta);border-radius:26px;padding:14px 12px 12px;margin-bottom:16px;position:relative}
+.grupo h4{font-family:'Baloo 2';font-size:clamp(20px,3.2vw,28px);font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.grupo h4 .bolita{width:26px;height:26px;border-radius:50%;border:4px solid var(--tinta);display:inline-block}
+.dos-escenas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
+@media (max-width:700px){.dos-escenas{grid-template-columns:1fr}}
+.tres-vagones{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.opcion-vagon{border:7px solid var(--tinta);border-radius:24px;padding:16px 8px;cursor:pointer;font-family:'Baloo 2';font-weight:800;
+  font-size:clamp(17px,2.8vw,26px);box-shadow:0 9px 0 var(--tinta);transition:transform .13s}
+.opcion-vagon:hover{transform:translateY(-5px)}
+.opcion-vagon .icono{font-size:clamp(34px,7vw,56px);display:block}
+.opcion-vagon.o1{background:#D9E8FF;color:var(--quienO)}
+.opcion-vagon.o2{background:#FFDFDF;color:var(--haceO)}
+.opcion-vagon.o3{background:#D7F5E4;color:var(--queO)}
+.opcion-vagon.bien{animation:bienBota .6s}
+.opcion-vagon.mal{animation:noNo .5s;opacity:.5}
+.carta-sola{background:#fff;border:8px solid var(--tinta);border-radius:30px;box-shadow:0 10px 0 var(--tinta);padding:18px;margin:0 auto;
+  max-width:340px;text-align:center}
+.carta-sola .e{font-size:clamp(80px,18vw,140px);line-height:1;display:block}
+.carta-sola .e .gif{width:clamp(90px,18vw,150px);height:clamp(90px,18vw,150px)}
+.carta-sola .t{font-family:'Baloo 2';font-size:clamp(28px,5vw,46px);font-weight:800}
+.carta-sola.gira{animation:cartaGira .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cartaGira{from{transform:rotateY(90deg) scale(.7)}to{transform:none}}
+
+/* dado */
+.zona-dado{display:grid;grid-template-columns:minmax(190px,300px) 1fr;gap:20px;align-items:center;margin-top:6px}
+@media (max-width:860px){.zona-dado{grid-template-columns:1fr}}
+.dado{width:clamp(120px,22vw,180px);height:clamp(120px,22vw,180px);margin:0 auto;background:#fff;border:8px solid var(--tinta);
+  border-radius:30px;display:grid;place-items:center;font-size:clamp(60px,12vw,96px);cursor:pointer;box-shadow:0 10px 0 var(--tinta)}
+.dado.gira{animation:giraDado .7s ease-in-out}
+@keyframes giraDado{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(1.2)}100%{transform:rotate(360deg) scale(1)}}
+.jurado{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+
+/* túnel */
+.tunel{position:relative;background:linear-gradient(180deg,#2B3E4A,#15212A);border:8px solid var(--tinta);border-radius:120px 120px 20px 20px;
+  padding:26px 18px 20px;text-align:center;max-width:560px;margin:6px auto 0;color:#fff;box-shadow:0 10px 0 var(--tinta)}
+.tunel .txt{font-family:'Baloo 2';font-size:clamp(20px,3.4vw,30px);font-weight:800;margin-top:8px}
+
+/* estaciones (viaje final) */
+.mapa{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.esta{width:clamp(42px,8vw,62px);height:clamp(42px,8vw,62px);border-radius:50%;border:6px solid var(--tinta);background:#fff;display:grid;
+  place-items:center;font-size:clamp(20px,4vw,30px);font-weight:900}
+.esta.ok{background:var(--oro)}
+.esta.aqui{animation:pulso .9s ease-in-out infinite}
+.raya{width:clamp(14px,3vw,34px);height:7px;background:var(--tinta);border-radius:6px}
+
+/* ───────── certificado ───────── */
+.cert{background:var(--papel);border:10px double var(--tinta);border-radius:26px;padding:26px 22px;text-align:center;max-width:820px;margin:12px auto 0;
+  box-shadow:10px 10px 0 rgba(27,42,51,.85);position:relative}
+.cert::before{content:"";position:absolute;inset:10px;border:4px solid var(--tinta);border-radius:16px;pointer-events:none}
+.cert h2{font-size:clamp(30px,5.4vw,46px);font-weight:800;font-family:'Baloo 2'}
+.cert .sello-cert{width:clamp(80px,16vw,120px);height:clamp(80px,16vw,120px);margin:0 auto 4px}
+.cert .nom{font-family:'Baloo 2';font-size:clamp(40px,8vw,76px);font-weight:800;color:var(--hace);-webkit-text-stroke:3px var(--tinta);
+  paint-order:stroke fill;line-height:1.1;margin:6px 0}
+.cert .ya{font-weight:900;font-size:clamp(18px,2.6vw,22px);margin-top:12px}
+.cert .frase-cert{display:inline-block;background:#fff;border:5px solid var(--tinta);border-radius:999px;padding:8px 18px;margin:6px 5px;
+  font-family:'Baloo 2';font-size:clamp(20px,3.2vw,28px);font-weight:800}
+.cert .pals{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:14px}
+.cert .pals span{border:4px solid var(--tinta);border-radius:18px;padding:6px 14px;font-size:clamp(17px,2.4vw,21px);font-weight:900}
+.cert .sub-c{font-weight:900;opacity:.7;font-size:17px;margin-top:10px}
+.cert .deber{background:var(--amarillo);border:5px solid var(--amarilloB);border-radius:20px;padding:16px 18px;font-size:clamp(18px,2.6vw,22px);
+  font-weight:900;margin-top:16px;text-align:left}
+.cert .estrellas-c{font-size:clamp(34px,6vw,50px);letter-spacing:4px;margin:6px 0}
+.cert .estrellas-c span{display:inline-block;animation:flota 2s ease-in-out infinite}
+.acciones{text-align:center;margin-top:18px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ───────── profe ───────── */
+.nota{display:none;background:var(--amarillo);border:5px dashed var(--amarilloB);border-radius:24px;padding:16px 20px;margin:26px auto 0;max-width:880px;
+  font-size:clamp(15px,2.1vw,18px);font-weight:700;line-height:1.5}
+body.profe-on .nota{display:block}
+.nota p{margin-top:7px}
+.nota input{font-family:inherit;font-size:15px;padding:6px 10px;border:3px solid var(--amarilloB);border-radius:10px;width:min(460px,100%)}
+.nota button.mini{background:#fff;border:3px solid var(--amarilloB);border-radius:999px;padding:5px 14px;font-weight:900;margin:4px 4px 0 0;cursor:pointer;font-family:inherit}
+.plan{background:var(--amarillo);border:5px dashed var(--amarilloB);border-radius:28px;padding:24px;font-size:clamp(15px,2.1vw,18px);
+  font-weight:700;line-height:1.55;margin-top:14px}
+.plan h4{font-size:22px;font-weight:800;margin:16px 0 6px;font-family:'Baloo 2'}
+.plan table{width:100%;border-collapse:collapse;margin-top:8px}
+.plan td{border-bottom:1px solid rgba(0,0,0,.14);padding:6px 4px}
+.plan td:last-child{text-align:right;font-weight:800}
+
+.en{display:none;font-size:15px;font-weight:800;opacity:.6}
+body.en-on .en{display:block}
+.solo-profe{display:none}
+body.profe-on .solo-profe{display:inline-flex}
+button{font-family:inherit;border:0;background:none}
+:focus-visible{outline:5px solid #FF8FB1;outline-offset:3px}
+
+@media print{
+  body{background:#fff}
+  .top,.volver,.acciones,.nota,.escenario,#fx,.fin,.gifpop,.elogio{display:none!important}
+  .act{display:none!important}
+  #act-cert{display:block!important;animation:none}
+  .cert{border-color:#000;box-shadow:none}
+  *{animation:none!important}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .escenario .nube{display:none}
+}
+</style>
+</head>
+<body>
+<div class="escenario" aria-hidden="true">
+  <div class="colina b"></div><div class="colina"></div>
+  <div id="nubes"></div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="top"><div class="in">
+  <span class="marca"><span class="mini">🚂</span> El Tren de Tuki</span>
+  <span class="estr" id="estr" aria-live="polite"><span data-gif="2b50" data-alt="⭐"></span><span id="estr-num">0 / 6</span></span>
+  <button class="tb" id="btn-sonido" aria-pressed="true" title="Sonido">🔊</button>
+  <button class="tb" id="btn-en" aria-pressed="false">English</button>
+  <button class="tb" id="btn-profe" aria-pressed="false">Modo profe</button>
+</div></div>
+
+<!-- overlay de fin de actividad -->
+<div class="fin" id="fin" role="dialog" aria-label="Actividad terminada">
+  <div class="rayos"></div>
+  <div class="caja">
+    <div class="orbita" id="fin-orbita"></div>
+    <div class="estrella" id="fin-estrella"></div>
+    <h2 id="fin-tit"></h2>
+    <div class="mas" id="fin-mas">⭐ +1</div>
+    <button class="grande verde" id="fin-seguir">Seguir ▶</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ═════════ PORTADA ═════════ -->
+<section class="act on" id="portada">
+  <div class="portada">
+    <div class="caja-h">
+      <button id="tuki-portada-btn" aria-label="Toca a Tuki" style="width:100%"><div id="tuki-portada"></div></button>
+      <span class="humo-portada" data-gif="1f4a8" data-alt="💨"></span>
+    </div>
+    <div>
+      <h1 id="titulo-portada">El Tren de Tuki</h1>
+      <div style="margin-top:6px"><span style="font-family:'Baloo 2';font-size:clamp(20px,3.4vw,30px);font-weight:800">Mi primera frase</span></div>
+      <div class="bocadillo" id="bocadillo-portada"></div>
+      <label for="in-nombre">¿Cómo te llamas?</label>
+      <input id="in-nombre" placeholder="Tu nombre" autocomplete="off">
+      <br><button class="grande pulso" id="btn-empezar">¡Vamos! ▶</button>
+      <button class="grande blanco" id="btn-probar" style="margin-left:10px">🔊 Probar el sonido</button>
+      <div id="voz-aviso" style="font-weight:900;margin-top:10px"></div>
+    </div>
+  </div>
+  <div class="nota"><b>Objetivo de la clase:</b> Monta y dice frases enteras de tres piezas — <b>QUIÉN + QUÉ HACE + QUÉ</b> — y entiende una frase completa solo de oído.
+    <p><b>Di esto:</b> «Este es Tuki. Tuki tiene tres vagones. En el vagón azul va <i>quién</i>, en el rojo <i>qué hace</i> y en el verde <i>qué</i>. ¡Y así se hace una frase!»</p>
+    <p><b>El truco de toda la clase:</b> los tres colores. Azul = quién · Rojo = qué hace · Verde = qué. Ese color no cambia nunca, en ninguna actividad. Señala el color con el dedo en pantalla en vez de explicar con palabras.</p>
+    <p><b>Cómo funciona:</b> seis juegos en el menú, en el orden que quieras. Cada juego terminado da una estrella ⭐ y sella la tarjeta. Con las seis se abre <b>el gran viaje</b> y, al acabarlo, el certificado. Si el tiempo no llega, abre el viaje tú desde su nota amarilla.</p>
+    <p><b>Lo que NO se explica:</b> ni sujeto, ni verbo, ni conjugación, ni por qué es «un» o «una». La palabra viaja siempre con su artículo pegado («una manzana») dentro de la misma carta. A los 6 años el bloque se copia entero.</p>
+    <p><b>Sonido:</b> comparte pantalla <b>con audio</b>. Si el audio no llega al alumno, lee tú en voz alta lo que dice Tuki.</p>
+    <p><b>GIFs:</b> los emojis animados se cargan de internet (Google Noto). Sin conexión aparece el emoji normal y no se rompe nada. Para añadir un GIF propio a las celebraciones pega aquí su dirección:<br>
+      <input id="in-gif" placeholder="https://…/mi-gif.gif"> <button class="mini" id="btn-gif">Añadir</button> <span id="gif-ok"></span></p>
+  </div>
+</section>
+
+<!-- ═════════ MENÚ ═════════ -->
+<section class="act" id="menu">
+  <div class="menu-cab">
+    <div class="tuki-mini" id="tuki-menu"></div>
+    <div class="bocadillo" id="bocadillo-menu">¡Elige un juego!</div>
+  </div>
+  <div class="menu" id="menu-tarjetas"></div>
+</section>
+
+<!-- ═════════ 1 · LOS TRES VAGONES ═════════ -->
+<section class="act" id="act-0">
+  <button class="volver" data-ir="menu">◀ Menú</button>
+  <div class="orden" data-orden="Toca y repite" data-gif="1f682"></div>
+  <div class="prog" id="prog-0"></div>
+  <div class="frase" id="frase-0">👆 ¡Toca una carta!</div>
+  <div id="grupos-0"></div>
+  <div class="nota"><b>Objetivo:</b> Oír las quince palabras y ver a qué vagón pertenece cada una. Aquí no se falla nunca: solo se toca, se oye y se repite.
+    <p><b>Di esto:</b> «Toca una carta azul… ¡el gato! Ahora tú: el gato.»</p>
+    <p><b>Criterio:</b> Empieza tú tocando una de cada color y nombrando el vagón en voz alta («azul: quién»). Después que toque él. No hace falta terminar las quince seguidas: si se cansa, vuelve al menú y sigue luego, las ✓ se guardan.</p>
+    <p><b>Si ya conoce los animales y la comida</b> (muy probable), pasa rápido: toca tú las quince en dos minutos y salta a la actividad 2. Lo nuevo hoy no son las palabras, es el orden.</p>
+  </div>
+</section>
+
+<!-- ═════════ 2 · ¿A QUÉ VAGÓN? ═════════ -->
+<section class="act" id="act-1">
+  <button class="volver" data-ir="menu">◀ Menú</button>
+  <div class="orden" data-orden="¿A qué vagón va?" data-gif="1f9f3"></div>
+  <div class="prog" id="prog-1"></div>
+  <div class="carta-sola" id="carta-1"></div>
+  <div class="dilo"><button class="oir" id="oir-1" aria-label="Escuchar otra vez">🔊</button></div>
+  <div class="tres-vagones" id="vagones-1"></div>
+  <div class="nota"><b>Objetivo:</b> Colocar cada palabra en su vagón. Es lo que después permite montar la frase sola.
+    <p><b>Di esto:</b> «¿Un gato es <i>quién</i>, <i>qué hace</i> o <i>qué</i>?… ¡Azul!»</p>
+    <p><b>Criterio:</b> Si falla, el vagón bueno se enciende solo: déjale tocarlo y sigue, sin explicar. Si falla tres veces seguidas, quédate solo con dos vagones tapando el tercero con el dedo en la pantalla.</p>
+    <p><b>Atajo útil:</b> los rojos son los únicos que se pueden <i>hacer</i>. Haz tú el gesto de comer y beber con la mano.</p>
+  </div>
+</section>
+
+<!-- ═════════ 3 · MONTA EL TREN ═════════ -->
+<section class="act" id="act-2">
+  <button class="volver" data-ir="menu">◀ Menú</button>
+  <div class="orden" data-orden="Monta la frase" data-gif="1f527"></div>
+  <div class="prog" id="prog-2"></div>
+  <div class="escena" id="escena-2"></div>
+  <div class="via"><div class="tren" id="tren-2"></div></div>
+  <div class="frase" id="frase-2"></div>
+  <div class="fila-piezas" id="opciones-2"></div>
+  <div class="dilo" id="dilo-2"></div>
+  <div class="nota"><b>Objetivo:</b> Montar la frase entera en orden: primero azul, luego rojo, luego verde. Esta es <b>la actividad central de la clase</b>. Si solo da tiempo a una, es esta.
+    <p><b>Di esto:</b> «Mira el dibujo. ¿Quién es? ¡El gato! ¿Qué hace? ¡Come! ¿Qué? ¡Una manzana! — El gato come una manzana.»</p>
+    <p><b>Criterio:</b> El vagón que toca se enciende solo y solo salen dos cartas: es imposible bloquearse. Cuando el tren se llena, <b>lee la frase entera señalando los tres vagones con el dedo</b> y pídele que la repita completa. Esa repetición es el objetivo del día, no el acierto.</p>
+    <p><b>Si dice solo una palabra</b> («gato»), señala los tres vagones uno a uno y dilos tú despacio; que lo repita una vez. Una, no tres.</p>
+  </div>
+</section>
+
+<!-- ═════════ 4 · ¿QUÉ VAGÓN FALTA? ═════════ -->
+<section class="act" id="act-3">
+  <button class="volver" data-ir="menu">◀ Menú</button>
+  <div class="orden" data-orden="¿Qué vagón falta?" data-gif="2753"></div>
+  <div class="prog" id="prog-3"></div>
+  <div class="escena" id="escena-3"></div>
+  <div class="via"><div class="tren" id="tren-3"></div></div>
+  <div class="dilo"><button class="oir" id="oir-3" aria-label="Escuchar otra vez">🔊</button></div>
+  <div class="fila-piezas" id="opciones-3" style="max-width:640px;margin:14px auto 0"></div>
+  <div class="nota"><b>Objetivo:</b> Oír la frase con un hueco y completarla. Ya no elige una palabra suelta: elige <b>la pieza que le falta a una frase</b>.
+    <p><b>Di esto:</b> «Escucha… <i>El perro bebe… ¿qué?</i> ¡Tócalo!»</p>
+    <p><b>Criterio:</b> Vuelve a pulsar 🔊 antes de cada elección, siempre. Si falla, suena otra vez la frase entera y la carta buena se enciende. Nunca digas «no»: di «escucha otra vez».</p>
+    <p><b>Después de cada acierto</b> pídele la frase completa señalando los vagones. Dos segundos, y sigues.</p>
+  </div>
+</section>
+
+<!-- ═════════ 5 · EL DADO LOCO ═════════ -->
+<section class="act" id="act-4">
+  <button class="volver" data-ir="menu">◀ Menú</button>
+  <div class="orden" data-orden="Tira y dilo" data-gif="1f3b2"></div>
+  <div class="prog" id="prog-4"></div>
+  <div class="zona-dado">
+    <div>
+      <button class="dado" id="dado-4" aria-label="Tirar el dado">🎲</button>
+      <div style="text-align:center;font-family:'Baloo 2';font-weight:800;font-size:clamp(18px,3vw,24px);margin-top:10px">¡Toca el dado!</div>
+    </div>
+    <div>
+      <div class="via"><div class="tren" id="tren-4"></div></div>
+      <div class="frase" id="frase-4"></div>
+    </div>
+  </div>
+  <div class="jurado" id="jurado-4"></div>
+  <div class="nota"><b>Objetivo:</b> <b>Decir</b> la frase en voz alta, él solo. Es la actividad donde se gana hablando: el ordenador no juzga, lo juzgas tú.
+    <p><b>Di esto:</b> «¡Tira el dado! … ¡Ja! ¿Qué dice el tren? Léelo: <i>El mono bebe un helado</i>.»</p>
+    <p><b>Criterio:</b> Pulsa «🗣️ ¡Lo dijo!» cuando diga <b>las tres piezas seguidas</b>, aunque pronuncie regular y aunque se coma el «un». Si dice solo dos, señala el vagón que se saltó y que lo repita entero una vez. Entonces sí, pulsa.</p>
+    <p><b>Las frases salen locas a propósito</b> («la niña tiene un plátano», «el gato bebe una pizza»). La risa es parte del plan: repite lo absurdo y pregúntale «¿de verdad?» — dice «¡noooo!» y lo vuelve a decir. Ahí lo está aprendiendo.</p>
+  </div>
+</section>
+
+<!-- ═════════ 6 · EL TÚNEL ═════════ -->
+<section class="act" id="act-5">
+  <button class="volver" data-ir="menu">◀ Menú</button>
+  <div class="orden" data-orden="Escucha y elige" data-gif="1f687"></div>
+  <div class="prog" id="prog-5"></div>
+  <div class="tunel">
+    <div style="font-size:clamp(46px,9vw,76px)">🚇</div>
+    <button class="oir" id="oir-5" aria-label="Escuchar la frase" style="margin-top:6px">🔊</button>
+    <div class="txt" id="txt-5">Tuki dice una frase…</div>
+  </div>
+  <div class="dos-escenas" id="escenas-5"></div>
+  <div class="nota"><b>Objetivo:</b> Entender <b>la frase entera</b> solo de oído, sin leer y sin dibujo de apoyo previo. Es lo más difícil del día y por eso va al final.
+    <p><b>Di esto:</b> «Tuki está en el túnel. No lo ves, solo lo oyes. ¿Cuál es?»</p>
+    <p><b>Criterio:</b> Las dos escenas se diferencian en <b>una sola pieza</b> (mismo quién, misma acción, comida distinta). Si falla, pulsa 🔊 y di tú la frase muy despacio marcando la pieza que cambia. No repitas más de dos veces: marca el bueno y pasa.</p>
+    <p><b>Si esta actividad se atasca</b>, sáltala y ve al gran viaje. Se ha ganado igual la clase: hablar (actividad 5) vale más que discriminar de oído.</p>
+  </div>
+</section>
+
+<!-- ═════════ EL GRAN VIAJE (final) ═════════ -->
+<section class="act" id="act-final">
+  <button class="volver" data-ir="menu">◀ Menú</button>
+  <div class="orden" data-orden="¡El gran viaje!" data-gif="1f386"></div>
+  <div id="viaje-cerrado" style="text-align:center;padding:30px 10px">
+    <div style="font-size:clamp(40px,9vw,72px);letter-spacing:6px" id="faltan-estrellas"></div>
+    <p style="font-family:'Baloo 2';font-size:clamp(22px,4vw,34px);font-weight:800;margin-top:10px">¡Consigue las 6 estrellas y Tuki arranca!</p>
+    <button class="grande blanco" id="btn-abrir-viaje" style="display:none">🔓 Abrir el viaje (profe)</button>
+  </div>
+  <div id="viaje-abierto" style="display:none">
+    <div class="mapa" id="mapa-final"></div>
+    <div class="escena" id="escena-final"></div>
+    <div class="via"><div class="tren" id="tren-final"></div></div>
+    <div class="frase" id="frase-final"></div>
+    <div class="jurado" id="jurado-final"></div>
+  </div>
+  <div class="nota"><b>Objetivo:</b> Cinco frases dichas enteras, en voz alta, sin ayuda escrita al elegir. Es la evaluación de la clase, disfrazada de viaje.
+    <p><b>Di esto:</b> «Tuki va a cinco estaciones. En cada una, tú dices la frase. Si la dices, el tren avanza.»</p>
+    <p><b>Criterio:</b> El tren solo avanza si pulsas «🗣️ ¡Lo dijo!». Cuenta si dice las tres piezas en orden. Si en tres estaciones seguidas necesita que tú la digas primero, no pasa nada: pulsa igual y anota repetir esta clase antes de pasar a «tú comes / él come».</p>
+    <p><b>Al llegar a la quinta</b>, fuegos artificiales y certificado. Que lo diga otra vez delante de la cámara para la familia: es el mejor deber que existe.</p>
+    <p><button class="mini" id="btn-abrir-viaje2">🔓 Abrir el viaje sin las 6 estrellas</button></p>
+  </div>
+</section>
+
+<!-- ═════════ CERTIFICADO ═════════ -->
+<section class="act" id="act-cert">
+  <button class="volver" data-ir="menu">◀ Menú</button>
+  <div class="cert" id="cert">
+    <div class="sello-cert"><span data-gif="1f3c6" data-alt="🏆"></span></div>
+    <h2>Certificado de español</h2>
+    <div class="nom" id="cert-nombre">________</div>
+    <div class="estrellas-c" id="cert-estrellas"></div>
+    <div class="ya">Ya sé hacer frases:</div>
+    <div><span class="frase-cert">🐱 El gato come una manzana.</span> <span class="frase-cert">👧 La niña bebe un zumo.</span></div>
+    <div class="sub-c">Mis quince palabras · azul = quién · rojo = qué hace · verde = qué</div>
+    <div class="pals" id="cert-pals"></div>
+    <div class="deber"><b>🏠 Para la próxima clase:</b><br>Busca tres cosas en tu casa y haz una frase con cada una: «El perro come una galleta», «Mamá bebe un zumo». Dilas en voz alta a alguien de tu familia. ¡Tres frases, tres vagones!</div>
+  </div>
+  <div class="acciones">
+    <button class="grande" id="btn-imprimir">🖨️ Imprimir</button>
+    <button class="grande rosa" id="btn-otra-final">🚂 Otra vez el viaje</button>
+  </div>
+</section>
+
+<!-- ═════════ PLAN ═════════ -->
+<section class="act" id="act-plan">
+  <button class="volver" data-ir="menu">◀ Menú</button>
+  <div class="orden">Plan de clase</div>
+  <div class="plan">
+    <h4>Objetivo único</h4>
+    <p>Montar y decir una frase de tres piezas: <b>quién + qué hace + qué</b>. «El gato come una manzana». Lo nuevo es <b>el orden</b>, no el vocabulario: los quince elementos (5 animales/personas, 4 verbos, 6 comidas) son deliberadamente fáciles y muy visuales, para que toda la carga esté en construir la frase.</p>
+    <p>No se explica: sujeto, verbo, objeto, conjugación, ni la diferencia un/una. El artículo viaja pegado a la palabra dentro de la misma carta.</p>
+    <h4>Reparto (50 min)</h4>
+    <table>
+      <tr><td>Saludo, nombre y los tres colores</td><td>3</td></tr>
+      <tr><td>1 · Los tres vagones (15 cartas)</td><td>7</td></tr>
+      <tr><td>2 · ¿A qué vagón va? (12 ítems)</td><td>7</td></tr>
+      <tr><td>3 · Monta el tren (6 frases)</td><td>10</td></tr>
+      <tr><td>4 · ¿Qué vagón falta? (8 ítems)</td><td>8</td></tr>
+      <tr><td>5 · El dado loco (6 tiradas, habla)</td><td>8</td></tr>
+      <tr><td>6 · El túnel (6 ítems)</td><td>7</td></tr>
+      <tr><td><b>Total</b></td><td><b>50</b></td></tr>
+    </table>
+    <p style="margin-top:8px">El gran viaje y el certificado caben en los últimos minutos: son el cierre, no tiempo aparte.</p>
+    <h4>Por qué en este orden</h4>
+    <p>Primero la palabra suelta (1), luego a qué grupo pertenece (2), luego la frase montada con apoyo total (3), luego la frase con un hueco (4), luego la frase dicha por él solo (5) y por último la frase entendida solo de oído (6). Cada paso quita un apoyo. Ninguno añade vocabulario nuevo.</p>
+    <h4>Qué hay de nuevo aquí</h4>
+    <p>Los tres colores de vagón son el único sistema de la clase y sustituyen a cualquier explicación gramatical. El niño no aprende «sujeto-verbo-objeto»: aprende que el tren se monta azul-rojo-verde. Esa imagen vale para años.</p>
+    <h4>Si va lento</h4>
+    <p>Salta la 2 y la 6. Nunca saltes la 3 ni la 5: son la única frase montada y la única frase hablada. Abre el viaje desde su nota amarilla aunque falten estrellas y haz solo tres estaciones.</p>
+    <h4>Si va rápido</h4>
+    <p>En el dado loco, cambia los papeles: tú tiras y dices la frase con un error («el gato come una gato») y él te corrige. También puedes tapar el vagón verde con la mano y que invente el final.</p>
+    <h4>Deberes</h4>
+    <p>Oral: tres frases en casa con cosas de verdad, dichas a la familia. Nada escrito.</p>
+    <h4>La clase siguiente</h4>
+    <p>El mismo tren con un cuarto vagón amarillo: <i>dónde</i> («El gato come una manzana <b>en casa</b>»). O el mismo tren cambiando el vagón azul por «yo» y «tú», que enlaza con «¡Súper Pipo!».</p>
+  </div>
+</section>
+
+</div>
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const azar = a => a[Math.floor(Math.random() * a.length)];
+const baraja = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const PAL = ['#FF6B6B', '#FFA94D', '#FFD43B', '#3FC47C', '#38D9A9', '#4C8DFF', '#C084FC', '#FF8FB1'];
+
+/* ════════ LAS QUINCE PALABRAS · tres vagones, tres colores fijos ════════ */
+const QUIEN = [
+  { k: 'gato',  t: 'el gato',  e: '🐱', gif: '1f431', en: 'the cat' },
+  { k: 'perro', t: 'el perro', e: '🐶', gif: '1f436', en: 'the dog' },
+  { k: 'mono',  t: 'el mono',  e: '🐵', gif: '1f435', en: 'the monkey' },
+  { k: 'nina',  t: 'la niña',  e: '👧', gif: '1f467', en: 'the girl' },
+  { k: 'nino',  t: 'el niño',  e: '👦', gif: '1f466', en: 'the boy' }
+];
+const HACE = [
+  { k: 'come',   t: 'come',   e: '😋', gif: '1f60b', en: 'eats' },
+  { k: 'bebe',   t: 'bebe',   e: '🥤', gif: '1f964', en: 'drinks' },
+  { k: 'tiene',  t: 'tiene',  e: '🎁', gif: '1f381', en: 'has' },
+  { k: 'quiere', t: 'quiere', e: '❤️', gif: '2764_fe0f', en: 'wants' }
+];
+const QUE = [
+  { k: 'manzana', t: 'una manzana', e: '🍎', gif: '1f34e', en: 'an apple' },
+  { k: 'platano', t: 'un plátano',  e: '🍌', gif: '1f34c', en: 'a banana' },
+  { k: 'pizza',   t: 'una pizza',   e: '🍕', gif: '1f355', en: 'a pizza' },
+  { k: 'helado',  t: 'un helado',   e: '🍦', gif: '1f366', en: 'an ice cream' },
+  { k: 'zumo',    t: 'un zumo',     e: '🧃', gif: '1f9c3', en: 'a juice' },
+  { k: 'pastel',  t: 'un pastel',   e: '🎂', gif: '1f382', en: 'a cake' }
+];
+const GRUPOS = [
+  { n: 1, lista: QUIEN, nom: 'QUIÉN', col: 'var(--quien)', colO: 'var(--quienO)', icono: '👀', en: 'who' },
+  { n: 2, lista: HACE,  nom: 'QUÉ HACE', col: 'var(--hace)', colO: 'var(--haceO)', icono: '🏃', en: 'what he does' },
+  { n: 3, lista: QUE,   nom: 'QUÉ', col: 'var(--que)', colO: 'var(--queO)', icono: '🍎', en: 'what' }
+];
+QUIEN.forEach(v => v.g = 1); HACE.forEach(v => v.g = 2); QUE.forEach(v => v.g = 3);
+const TODAS = QUIEN.concat(HACE, QUE);
+const POR_K = {}; TODAS.forEach(v => POR_K[v.k] = v);
+const frase = (a, b, c) => a.t.charAt(0).toUpperCase() + a.t.slice(1) + ' ' + b.t + ' ' + c.t + '.';
+
+/* frases con sentido, para las actividades guiadas */
+const FRASES = [
+  ['gato', 'come', 'manzana'], ['perro', 'bebe', 'zumo'], ['mono', 'come', 'platano'],
+  ['nina', 'quiere', 'helado'], ['nino', 'come', 'pizza'], ['nina', 'tiene', 'pastel'],
+  ['perro', 'quiere', 'pizza'], ['mono', 'tiene', 'zumo'], ['nino', 'bebe', 'zumo'],
+  ['gato', 'quiere', 'pastel'], ['nina', 'come', 'manzana'], ['mono', 'bebe', 'zumo']
+].map(f => f.map(k => POR_K[k]));
+
+const estado = { nombre: '', estrellas: 0, hechas: {}, finalProfe: false };
+const TOTAL_ACT = 6;
+
+/* ════════ GIFs animados (Noto Animated Emoji de Google) ════════ */
+const NOTO = 'https://fonts.gstatic.com/s/e/notoemoji/latest/';
+const MIS_GIFS = [];
+function gifHTML(code, alt, estilo) {
+  return '<span class="gif"' + (estilo ? ' style="' + estilo + '"' : '') + '><img alt="" src="' + NOTO + code + '/512.webp" data-code="' + code +
+    '" data-alt="' + (alt || '') + '" onerror="__gifFallo(this)"></span>';
+}
+window.__gifFallo = function (img) {
+  if (!img.dataset.paso) { img.dataset.paso = '1'; img.src = NOTO + img.dataset.code + '/512.gif'; return; }
+  const s = document.createElement('span'); s.className = 'alt'; s.textContent = img.dataset.alt || '';
+  const p = img.parentNode; img.remove(); if (p) p.appendChild(s);
+};
+function hidrata(raiz) {
+  (raiz || document).querySelectorAll('span[data-gif]').forEach(el => {
+    if (el.dataset.h) return; el.dataset.h = '1';
+    el.classList.add('gif');
+    el.innerHTML = '<img alt="" src="' + NOTO + el.dataset.gif + '/512.webp" data-code="' + el.dataset.gif + '" data-alt="' + (el.dataset.alt || '') + '" onerror="__gifFallo(this)">';
+  });
+}
+function precarga(lista) { lista.forEach(c => { const i = new Image(); i.src = NOTO + c + '/512.webp'; }); }
+
+/* ════════ SONIDO (sintetizado) ════════ */
+let AC = null, sonidoOn = true, bufRuido = null;
+function ac() {
+  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+  if (AC.state === 'suspended') AC.resume();
+  return AC;
+}
+const m2f = m => 440 * Math.pow(2, (m - 69) / 12);
+let desbloqueado = false;
+function desbloqueaAudio() {
+  if (desbloqueado) return; desbloqueado = true;
+  ac();
+  try { const u = new SpeechSynthesisUtterance(' '); u.lang = 'es-ES'; u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
+}
+document.addEventListener('pointerdown', desbloqueaAudio, true);
+document.addEventListener('click', desbloqueaAudio, true);
+document.addEventListener('keydown', desbloqueaAudio, true);
+function nota(f, t, d, tipo, vol) {
+  const c = ac(); if (!c || !sonidoOn || !f) return;
+  const o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + t;
+  o.type = tipo || 'sine'; o.frequency.setValueAtTime(f, t0);
+  g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol || .15, t0 + .015); g.gain.exponentialRampToValueAtTime(.0001, t0 + d);
+  o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + d + .05);
+}
+function desliza(f1, f2, t, d, tipo, vol) {
+  const c = ac(); if (!c || !sonidoOn) return;
+  const o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + t;
+  o.type = tipo || 'sine'; o.frequency.setValueAtTime(f1, t0); o.frequency.exponentialRampToValueAtTime(f2, t0 + d);
+  g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol || .2, t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + d);
+  o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + d + .05);
+}
+function ruido(t, d, vol, freq, tipoF, q) {
+  const c = ac(); if (!c || !sonidoOn) return;
+  if (!bufRuido) { bufRuido = c.createBuffer(1, c.sampleRate, c.sampleRate); const x = bufRuido.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1; }
+  const s = c.createBufferSource(); s.buffer = bufRuido; s.loop = true;
+  const f = c.createBiquadFilter(); f.type = tipoF || 'bandpass'; f.frequency.value = freq || 1500; f.Q.value = q || 1;
+  const g = c.createGain(), t0 = c.currentTime + t;
+  g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol || .2, t0 + .01); g.gain.exponentialRampToValueAtTime(.0001, t0 + d);
+  s.connect(f); f.connect(g); g.connect(c.destination); s.start(t0, Math.random() * .5); s.stop(t0 + d + .05);
+}
+const SFX = {
+  pop() { desliza(900, 180, 0, .12, 'sine', .25); ruido(0, .06, .18, 2500); },
+  ding() { [76, 80, 83, 88].forEach((m, i) => nota(m2f(m), i * .06, .32, 'triangle', .18)); },
+  boing() { desliza(320, 110, 0, .3, 'sine', .22); desliza(330, 120, .02, .28, 'triangle', .07); },
+  whoosh() { ruido(0, .28, .07, 900, 'bandpass', .8); },
+  tic() { nota(2400, 0, .025, 'square', .05); },
+  clac() { ruido(0, .05, .25, 700, 'lowpass'); nota(160, 0, .07, 'square', .12); },
+  sello() { ruido(0, .14, .35, 400, 'lowpass'); nota(110, 0, .18, 'sine', .3); },
+  petardo() { ruido(0, .3, .07, 900 + Math.random() * 1500, 'bandpass', .6); },
+  /* sonidos propios del tren */
+  silbato() { desliza(700, 900, 0, .18, 'sawtooth', .1); nota(m2f(81), 0, .55, 'triangle', .1); nota(m2f(85), .04, .5, 'sine', .08); ruido(0, .5, .05, 1400, 'bandpass', .4); },
+  chucu(n) { n = n || 6; for (let i = 0; i < n; i++) { ruido(i * .22, .1, .16, 300, 'lowpass'); ruido(i * .22 + .11, .07, .1, 520, 'lowpass'); } },
+  engancha() { ruido(0, .07, .3, 500, 'lowpass'); nota(120, 0, .1, 'square', .16); desliza(260, 180, .03, .12, 'triangle', .1); },
+  arranque() { this.silbato(); this.chucu(10); },
+  fanfarria() {
+    [[67, 0, .12], [72, .12, .12], [76, .24, .12], [79, .36, .3], [76, .7, .12], [79, .82, .7]].forEach(([m, t, d]) => {
+      nota(m2f(m), t, d + .1, 'square', .06); nota(m2f(m), t, d + .1, 'triangle', .14);
+    });
+    [48, 55, 60].forEach(m => nota(m2f(m), .82, .9, 'sine', .12));
+  },
+  tada() { [60, 64, 67, 72].forEach(m => { nota(m2f(m), 0, .12, 'triangle', .12); nota(m2f(m), .15, 1.2, 'triangle', .12); }); ruido(.15, .7, .08, 5000, 'highpass'); },
+  aplauso(dur) { const n = Math.floor(dur * 30); for (let i = 0; i < n; i++) { const t = Math.random() * dur; ruido(t, .03 + Math.random() * .05, (.06 + Math.random() * .1) * (1 - t / dur * .7), 1500 + Math.random() * 2500, 'bandpass', .9); } }
+};
+const Musica = {
+  id: null, paso: 0,
+  mel: [72, 0, 74, 76, 79, 0, 76, 0, 72, 0, 74, 76, 77, 0, 76, 0, 74, 0, 72, 74, 76, 0, 74, 0, 71, 72, 74, 72, 67, 0, 72, 0],
+  bajo: [48, 48, 50, 50, 52, 53, 55, 48],
+  start() {
+    if (this.id || REDUCE) return;
+    this.id = setInterval(() => {
+      if (!sonidoOn) return;
+      const i = this.paso++ % 32;
+      if (this.mel[i]) { nota(m2f(this.mel[i]), 0, .17, 'square', .05); nota(m2f(this.mel[i]), 0, .17, 'triangle', .06); }
+      if (i % 4 === 0) nota(m2f(this.bajo[(i / 4) % 8]), 0, .32, 'sine', .13);
+      if (i % 2 === 1) ruido(0, .03, .04, 7000, 'highpass');
+    }, 150);
+  },
+  stop() { clearInterval(this.id); this.id = null; }
+};
+
+/* ════════ VOZ DE TUKI ════════ */
+let VOZ = null, hablaTurno = 0;
+function eligeVoz() {
+  if (!window.speechSynthesis) return;
+  const vs = speechSynthesis.getVoices();
+  VOZ = vs.find(v => /^es[-_]ES/i.test(v.lang) && /google|monica|mónica|helena|laura|female|mujer/i.test(v.name)) ||
+        vs.find(v => /^es[-_]ES/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null;
+}
+if (window.speechSynthesis) { eligeVoz(); speechSynthesis.onvoiceschanged = eligeVoz; }
+function bocas(on) { document.querySelectorAll('.act.on svg.tuki').forEach(l => l.classList.toggle('habla', on)); }
+function calla() { hablaTurno++; try { speechSynthesis.cancel(); } catch (e) {} bocas(false); }
+function habla(txt, o) {
+  o = o || {};
+  return new Promise(res => {
+    const turno = ++hablaTurno;
+    const acaba = () => { if (turno === hablaTurno) bocas(false); res(); };
+    const estimado = Math.max(700, txt.length * 80 / (o.rate || .9));
+    bocas(true);
+    if (!window.speechSynthesis) { setTimeout(acaba, estimado); return; }
+    try {
+      const ss = speechSynthesis; ss.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = 'es-ES'; if (VOZ) u.voice = VOZ;
+      u.rate = o.rate || .85; u.pitch = o.pitch || 1.2;
+      let hecho = false; const f = () => { if (!hecho) { hecho = true; acaba(); } };
+      u.onend = f; u.onerror = f; setTimeout(f, estimado + 2500);
+      ss.speak(u); ss.resume();
+      setTimeout(() => { if (!hecho && turno === hablaTurno && !ss.speaking && !ss.pending) { try { ss.resume(); ss.speak(u); } catch (e) {} } }, 300);
+    } catch (e) { setTimeout(acaba, estimado); }
+  });
+}
+
+/* ════════ TUKI EN SVG · la locomotora que habla ════════ */
+function tukiSVG() {
+  const T = '#1B2A33', CUERPO = '#FF6B6B', CUERPO2 = '#D6342F', TECHO = '#4C8DFF', ORO = '#FFD43B';
+  const rueda = (cx, cy, r) => `<g class="rueda"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#2B3E4A" stroke="${T}" stroke-width="6"/>
+      <circle cx="${cx}" cy="${cy}" r="${r * .35}" fill="${ORO}" stroke="${T}" stroke-width="5"/>
+      <line x1="${cx - r * .8}" y1="${cy}" x2="${cx + r * .8}" y2="${cy}" stroke="#fff" stroke-width="5"/>
+      <line x1="${cx}" y1="${cy - r * .8}" x2="${cx}" y2="${cy + r * .8}" stroke="#fff" stroke-width="5"/></g>`;
+  const ojo = x => `<g class="ojo">
+      <circle cx="${x}" cy="120" r="21" fill="#fff" stroke="${T}" stroke-width="5"/>
+      <circle cx="${x + 2}" cy="123" r="10" fill="${T}"/>
+      <circle cx="${x + 6}" cy="118" r="4" fill="#fff"/>
+      <rect class="parpado" x="${x - 24}" y="98" width="48" height="46" rx="8" fill="${CUERPO}"/>
+    </g>`;
+  return `<svg class="tuki" viewBox="-10 -30 300 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tuki la locomotora">
+  <g class="todo">
+    <g class="vapor" opacity="0"><circle cx="58" cy="8" r="16" fill="#fff" stroke="${T}" stroke-width="4"/></g>
+    <g class="vapor v2" opacity="0"><circle cx="44" cy="-8" r="13" fill="#fff" stroke="${T}" stroke-width="4"/></g>
+    <g class="vapor v3" opacity="0"><circle cx="70" cy="-18" r="10" fill="#fff" stroke="${T}" stroke-width="4"/></g>
+    <rect x="34" y="34" width="48" height="46" rx="8" fill="${TECHO}" stroke="${T}" stroke-width="6"/>
+    <rect x="24" y="20" width="68" height="22" rx="10" fill="${TECHO}" stroke="${T}" stroke-width="6"/>
+    <rect x="120" y="18" width="120" height="74" rx="16" fill="${TECHO}" stroke="${T}" stroke-width="6"/>
+    <rect x="138" y="34" width="38" height="34" rx="7" fill="#DFF3FF" stroke="${T}" stroke-width="5"/>
+    <rect x="188" y="34" width="38" height="34" rx="7" fill="#DFF3FF" stroke="${T}" stroke-width="5"/>
+    <rect x="16" y="80" width="228" height="96" rx="30" fill="${CUERPO}" stroke="${T}" stroke-width="7"/>
+    <rect x="16" y="150" width="228" height="26" rx="12" fill="${CUERPO2}" stroke="${T}" stroke-width="6"/>
+    <circle cx="212" cy="118" r="16" fill="${ORO}" stroke="${T}" stroke-width="5"/>
+    ${ojo(66)}${ojo(132)}
+    <ellipse class="boca" cx="99" cy="158" rx="26" ry="14" fill="#7A2340" stroke="${T}" stroke-width="5"/>
+    <circle cx="38" cy="150" r="9" fill="#FF8FB1" opacity=".8"/>
+    <circle cx="162" cy="150" r="9" fill="#FF8FB1" opacity=".8"/>
+    <rect x="8" y="176" width="244" height="16" rx="8" fill="${T}"/>
+    ${rueda(56, 206, 30)}${rueda(140, 210, 26)}${rueda(208, 210, 26)}
+  </g>
+</svg>`;
+}
+const TUKI_NULO = { svg: null, anda() {}, para() {}, silba() {}, saluda() {}, salta() {} };
+function montaTuki(id) {
+  const cont = $(id); if (!cont) return TUKI_NULO;
+  cont.innerHTML = tukiSVG();
+  const svg = cont.querySelector('svg');
+  return {
+    svg,
+    anda(ms) { svg.classList.add('anda'); if (ms) setTimeout(() => svg.classList.remove('anda'), ms); },
+    para() { svg.classList.remove('anda'); },
+    silba() { svg.classList.remove('silba'); void svg.getBoundingClientRect(); svg.classList.add('silba'); SFX.silbato(); setTimeout(() => svg.classList.remove('silba'), 1400); },
+    saluda() { svg.classList.remove('saluda'); void svg.getBoundingClientRect(); svg.classList.add('saluda'); setTimeout(() => svg.classList.remove('saluda'), 1700); },
+    salta() { svg.classList.remove('salta'); void svg.getBoundingClientRect(); svg.classList.add('salta'); setTimeout(() => svg.classList.remove('salta'), 800); }
+  };
+}
+
+/* ════════ EFECTOS: confeti, cañones, lluvia y fuegos ════════ */
+const FX = (() => {
+  const cv = $('fx'), cx = cv.getContext('2d');
+  let W = 0, H = 0, parts = [], cohetes = [], corriendo = false, fuegos = false, ultimo = 0;
+  function tam() { const d = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+  tam(); addEventListener('resize', tam);
+  function p(x, y, vx, vy, o) {
+    o = o || {};
+    const vida = o.vida || 90 + Math.random() * 40;
+    parts.push({ x, y, vx, vy, g: o.g != null ? o.g : .28, vida, max: vida, t: o.tam || 7 + Math.random() * 9, col: o.col || azar(PAL),
+      f: o.forma || azar(['r', 'r', 'c', 'e']), rot: Math.random() * 6, vr: (Math.random() - .5) * .45, arr: o.arr || .985 });
+  }
+  function estrella(t) {
+    cx.beginPath();
+    for (let i = 0; i < 10; i++) { const r = i % 2 ? t * .22 : t * .55, a = i * Math.PI / 5 - Math.PI / 2; cx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+    cx.closePath(); cx.fill();
+  }
+  function paso(ts) {
+    cx.clearRect(0, 0, W, H);
+    if (fuegos && ts - ultimo > 480) { ultimo = ts; cohetes.push({ x: W * (.12 + Math.random() * .76), y: H + 10, vx: (Math.random() - .5) * 2, vy: -(12 + Math.random() * 5), col: azar(PAL), alto: H * (.12 + Math.random() * .3) }); }
+    cohetes = cohetes.filter(c => {
+      c.x += c.vx; c.y += c.vy; c.vy += .13;
+      cx.globalAlpha = 1; cx.fillStyle = '#FFF3BF'; cx.beginPath(); cx.arc(c.x, c.y, 4, 0, 7); cx.fill();
+      p(c.x, c.y, (Math.random() - .5), 1.5, { g: 0, vida: 18, tam: 4, col: '#FFD43B', forma: 'c' });
+      if (c.y <= c.alto || c.vy >= -1) {
+        const n = REDUCE ? 10 : 80;
+        for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, v = 2.5 + Math.random() * 5.5; p(c.x, c.y, Math.cos(a) * v, Math.sin(a) * v, { g: .07, vida: 60 + Math.random() * 40, col: Math.random() < .75 ? c.col : '#fff', forma: Math.random() < .3 ? 'e' : 'c', tam: 4 + Math.random() * 5, arr: .965 }); }
+        SFX.petardo(); return false;
+      }
+      return true;
+    });
+    parts = parts.filter(q => {
+      q.vx *= q.arr; q.vy = q.vy * q.arr + q.g; q.x += q.vx; q.y += q.vy; q.rot += q.vr; q.vida--;
+      cx.globalAlpha = Math.max(0, Math.min(1, q.vida / q.max * 1.8)); cx.fillStyle = q.col;
+      cx.save(); cx.translate(q.x, q.y); cx.rotate(q.rot);
+      if (q.f === 'r') cx.fillRect(-q.t / 2, -q.t / 4, q.t, q.t / 2);
+      else if (q.f === 'c') { cx.beginPath(); cx.arc(0, 0, q.t / 2, 0, 7); cx.fill(); }
+      else estrella(q.t * 1.6);
+      cx.restore();
+      return q.vida > 0 && q.y < H + 60;
+    });
+    cx.globalAlpha = 1;
+    if (parts.length || cohetes.length || fuegos) requestAnimationFrame(paso);
+    else { corriendo = false; cx.clearRect(0, 0, W, H); }
+  }
+  function arranca() { if (!corriendo) { corriendo = true; requestAnimationFrame(paso); } }
+  return {
+    estallido(x, y, n, fuerza) { n = REDUCE ? 8 : (n || 60); fuerza = fuerza || 12; for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = fuerza * (.3 + Math.random() * .8); p(x, y, Math.cos(a) * v, Math.sin(a) * v - 5); } arranca(); },
+    canones(n) { n = REDUCE ? 10 : (n || 140); for (let i = 0; i < n; i++) { const izq = i % 2 === 0; p(izq ? -10 : W + 10, H * .95, (izq ? 1 : -1) * (7 + Math.random() * 11), -(15 + Math.random() * 13)); } arranca(); },
+    lluvia(n) { n = REDUCE ? 10 : (n || 150); for (let i = 0; i < n; i++) p(Math.random() * W, -20 - Math.random() * H * .6, (Math.random() - .5) * 2, 1.5 + Math.random() * 3, { g: .04, vida: 300, arr: .995 }); arranca(); },
+    fuegosOn() { if (REDUCE) return; fuegos = true; arranca(); },
+    fuegosOff() { fuegos = false; },
+    limpia() { parts = []; cohetes = []; fuegos = false; }
+  };
+})();
+
+/* ════════ AYUDAS DE ANIMACIÓN ════════ */
+function letras(t, paso, o) {
+  o = o || {};
+  return Array.from(t).map((ch, i) => {
+    if (ch === ' ') return '<span class="l">&nbsp;</span>';
+    return `<span class="l" style="animation-delay:${i * paso}ms${o.color ? ';color:' + PAL[i % PAL.length] : ''}">${esc(ch)}</span>`;
+  }).join('');
+}
+function rectDe(x) { return x && x.getBoundingClientRect ? x.getBoundingClientRect() : x; }
+function volar(desde, hasta, html, o) {
+  o = o || {};
+  const a = rectDe(desde), b = rectDe(hasta);
+  if (REDUCE || !a || !b) return Promise.resolve();
+  const d = document.createElement('div'); d.className = 'volador'; d.innerHTML = html; d.style.fontSize = (o.tam || 80) + 'px';
+  d.style.left = '0px'; d.style.top = '0px'; document.body.appendChild(d);
+  if (!d.animate) { setTimeout(() => d.remove(), 400); return Promise.resolve(); }
+  const w = d.offsetWidth, h = d.offsetHeight;
+  const x0 = a.left + a.width / 2 - w / 2, y0 = a.top + a.height / 2 - h / 2, x1 = b.left + b.width / 2 - w / 2, y1 = b.top + b.height / 2 - h / 2;
+  const giro = o.giro != null ? o.giro : 180;
+  const an = d.animate([
+    { transform: `translate(${x0}px,${y0}px) scale(${o.ini || 1}) rotate(0deg)` },
+    { transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) + (o.arco != null ? o.arco : -140)}px) scale(${o.medio || 1.35}) rotate(${giro}deg)` },
+    { transform: `translate(${x1}px,${y1}px) scale(${o.fin || .6}) rotate(${giro * 2}deg)` }
+  ], { duration: o.dur || 850, easing: 'cubic-bezier(.45,0,.35,1)' });
+  return an.finished.then(() => d.remove(), () => d.remove());
+}
+function menea(el) { if (el && el.animate && !REDUCE) el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-16px) rotate(-5deg)' }, { transform: 'translateX(16px) rotate(5deg)' }, { transform: 'translateX(-10px)' }, { transform: 'translateX(0)' }], { duration: 480 }); }
+
+/* ════════ CELEBRACIONES ════════ */
+const GIFS_ACIERTO = [['1f973', '🥳'], ['1f929', '🤩'], ['1f44f', '👏'], ['1f389', '🎉'], ['1f64c', '🙌'], ['1f31f', '🌟'], ['1f386', '🎆'], ['1f4af', '💯'], ['2728', '✨'], ['1f44d', '👍'], ['1f38a', '🎊'], ['1f60e', '😎']];
+const ELOGIOS = ['¡Muy bien!', '¡Genial!', '¡Súper!', '¡Bravo!', '¡Olé!', '¡Guau!', '¡Toma!', '¡Chu-chú!'];
+function gifPop() {
+  const d = document.createElement('div'); d.className = 'gifpop';
+  if (MIS_GIFS.length && Math.random() < .5) d.innerHTML = '<span class="gif" style="width:100%;height:100%"><img src="' + esc(azar(MIS_GIFS)) + '" alt="" onerror="this.remove()"></span>';
+  else { const g = azar(GIFS_ACIERTO); d.innerHTML = gifHTML(g[0], g[1], 'width:100%;height:100%'); }
+  if (Math.random() < .5) d.style.left = (3 + Math.random() * 14) + 'vw'; else d.style.right = (3 + Math.random() * 14) + 'vw';
+  d.style.top = (16 + Math.random() * 34) + 'vh';
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1800);
+}
+function elogio(txt) {
+  const e = document.createElement('div'); e.className = 'elogio'; e.setAttribute('aria-hidden', 'true');
+  e.innerHTML = letras(txt, 45, { color: true });
+  document.body.appendChild(e); setTimeout(() => e.remove(), 1700);
+}
+function acierto(el, o) {
+  o = o || {};
+  const r = el ? el.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+  FX.estallido(r.left + r.width / 2, r.top + r.height / 2, o.n || 70);
+  SFX.ding(); gifPop();
+  if (o.texto !== false) elogio(o.texto || azar(ELOGIOS));
+  document.querySelectorAll('.act.on svg.tuki').forEach(l => { l.classList.remove('salta'); void l.getBoundingClientRect(); l.classList.add('salta'); setTimeout(() => l.classList.remove('salta'), 800); });
+}
+function fallo(el) { SFX.boing(); menea(el); }
+
+/* barra de progreso: la vía con el tren que avanza */
+function Prog(ai, total) {
+  const el = $('prog-' + ai);
+  el.innerHTML = '<div class="pista"><div class="rell"></div><span class="corre">🚂</span></div><div class="num">0 / ' + total + '</div>';
+  const rell = el.querySelector('.rell'), corre = el.querySelector('.corre'), num = el.querySelector('.num');
+  return { set(i) { const pc = i / total * 100; rell.style.width = pc + '%'; corre.style.left = pc + '%'; corre.classList.remove('salta'); void corre.offsetWidth; corre.classList.add('salta'); num.textContent = i + ' / ' + total; } };
+}
+
+/* ════════ PIEZAS Y VAGONES: los ladrillos de toda la clase ════════ */
+function piezaHTML(v, extra) {
+  return `<button class="pieza q${v.g} ${extra || ''}" data-k="${v.k}">
+      <span class="e">${gifHTML(v.gif, v.e)}</span>
+      <span class="t">${v.t}</span><span class="en">${v.en}</span></button>`;
+}
+function vagonHTML(g, v, extra) {
+  const dentro = v ? `<span class="dentro"><span class="e">${gifHTML(v.gif, v.e)}</span><span class="t">${v.t}</span></span>`
+                   : `<span class="hueco">❔</span>`;
+  return `<div class="vagon v${g} ${extra || ''}" data-g="${g}"><span class="etiq">${GRUPOS[g - 1].nom}</span>${dentro}<span class="ruedas"><i></i><i></i></span></div>`;
+}
+function locoHTML() { return `<div class="loco-mini" id="loco-${Math.random().toString(36).slice(2, 7)}">${tukiSVG()}</div>`; }
+function pintaTren(cont, piezas, activo) {
+  cont.innerHTML = locoHTML() + [1, 2, 3].map(g => vagonHTML(g, piezas[g - 1], activo === g ? 'activo' : '')).join('');
+  hidrata(cont);
+}
+function fraseHTML(piezas, hueco) {
+  const t = [0, 1, 2].map(i => {
+    if (hueco === i + 1 || !piezas[i]) return '<span class="hue">&nbsp;</span>';
+    const x = piezas[i].t;
+    return `<span class="p${i + 1}">${i === 0 ? x.charAt(0).toUpperCase() + x.slice(1) : x}</span>`;
+  });
+  return t.join(' ') + '.';
+}
+function dilo(piezas) { return frase(piezas[0], piezas[1], piezas[2]); }
+
+/* ════════ NAVEGACIÓN ════════ */
+const HOOKS = {};
+let actual = 'portada';
+function ir(id) {
+  if (HOOKS[actual] && HOOKS[actual].sale) HOOKS[actual].sale();
+  calla();
+  document.querySelectorAll('.act').forEach(s => s.classList.toggle('on', s.id === id));
+  actual = id;
+  window.scrollTo({ top: 0, behavior: REDUCE ? 'auto' : 'smooth' });
+  $(id).querySelectorAll('.orden[data-orden]').forEach(o => {
+    o.setAttribute('aria-label', o.dataset.orden);
+    o.innerHTML = '<span>' + letras(o.dataset.orden, 45) + '</span>' + (o.dataset.gif ? gifHTML(o.dataset.gif, '') : '');
+  });
+  SFX.whoosh();
+  if (HOOKS[id] && HOOKS[id].entra) HOOKS[id].entra();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) ir(b.dataset.ir); });
+
+function pintaEstrellas() {
+  const n = Object.keys(estado.hechas).length; estado.estrellas = n;
+  $('estr-num').textContent = n + ' / ' + TOTAL_ACT;
+  const e = $('estr'); e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump');
+  pintaTarjetaFinal();
+}
+
+/* ════════ FIN DE ACTIVIDAD ════════ */
+function terminar(ai) {
+  const nueva = !estado.hechas[ai];
+  if (nueva) { estado.hechas[ai] = true; estado.estrellas = Object.keys(estado.hechas).length; }
+  const fin = $('fin');
+  $('fin-estrella').innerHTML = gifHTML('2b50', '⭐', 'width:100%;height:100%');
+  $('fin-orbita').innerHTML = [['1f973', '🥳'], ['1f682', '🚂'], ['1f38a', '🎊']].map((g, k) =>
+    `<div style="position:absolute;transform:rotate(${k * 120}deg) translateX(clamp(140px,25vw,230px))">${gifHTML(g[0], g[1])}</div>`).join('');
+  $('fin-tit').innerHTML = letras(nueva ? '¡Lo hiciste!' : '¡Otra vez!', 70, { color: true });
+  $('fin-mas').textContent = nueva ? '⭐ +1' : '⭐ ¡Genial!';
+  const btn = $('fin-seguir'); btn.classList.remove('ya'); btn.style.pointerEvents = 'none';
+  fin.classList.add('on');
+  SFX.fanfarria(); setTimeout(() => SFX.aplauso(2), 700);
+  FX.canones(170); setTimeout(() => FX.lluvia(130), 650);
+  setTimeout(gifPop, 500); setTimeout(gifPop, 1100);
+  const n = estado.nombre ? ', ' + estado.nombre : '';
+  habla(nueva ? '¡Genial' + n + '! ¡Una estrella para ti!' : '¡Muy bien' + n + '!');
+  setTimeout(() => { btn.classList.add('ya'); btn.style.pointerEvents = ''; btn.focus({ preventScroll: true }); }, 1500);
+  btn.onclick = async () => {
+    fin.classList.remove('on'); FX.limpia();
+    ir('menu');
+    if (!nueva) return;
+    await sleep(500);
+    const tarj = $('tarj-' + ai);
+    await volar({ left: innerWidth / 2 - 50, top: innerHeight / 2 - 50, width: 100, height: 100 }, $('estr'), '⭐', { tam: 130, fin: .3, giro: 360, arco: -120, dur: 950 });
+    pintaEstrellas(); SFX.ding();
+    if (tarj) {
+      tarj.classList.add('hecha', 'sellando'); SFX.sello();
+      const r = tarj.getBoundingClientRect(); FX.estallido(r.left + r.width - 50, r.top + 50, 45);
+      setTimeout(() => tarj.classList.remove('sellando'), 800);
+    }
+    if (estado.estrellas === TOTAL_ACT) {
+      await sleep(700);
+      const f = $('tarj-final'); if (f && f.scrollIntoView) f.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'center' });
+      FX.lluvia(200); SFX.tada();
+      habla('¡Seis estrellas! ¡El gran viaje de Tuki!');
+    }
+  };
+}
+
+/* ════════ PORTADA ════════ */
+let tukiPortada;
+function escribe(el, txt, ms) {
+  el.textContent = ''; let i = 0;
+  const t = setInterval(() => { el.textContent = txt.slice(0, ++i); if (i >= txt.length) clearInterval(t); }, ms);
+}
+function montaPortada() {
+  tukiPortada = montaTuki('tuki-portada');
+  $('titulo-portada').innerHTML = Array.from('El Tren de Tuki').map((ch, i) => ch === ' ' ? ' ' :
+    `<span class="l" style="animation-delay:${i * 90}ms;color:${PAL[i % PAL.length]};-webkit-text-stroke:4px #1B2A33;paint-order:stroke fill">${ch}</span>`).join('');
+  escribe($('bocadillo-portada'), '¡Hola! Soy Tuki. ¡Tengo tres vagones! 🚂', 55);
+  setTimeout(() => { tukiPortada.saluda(); tukiPortada.silba(); }, 600);
+  $('tuki-portada-btn').onclick = () => {
+    tukiPortada.silba(); tukiPortada.anda(1800);
+    habla('¡Chu-chú! Yo soy Tuki.', { rate: .85 });
+  };
+  $('btn-probar').onclick = () => {
+    desbloqueaAudio(); SFX.ding(); tukiPortada.salta();
+    habla('¡Hola! Soy Tuki. ¿Me oyes?', { rate: .85 });
+    const av = $('voz-aviso');
+    setTimeout(() => {
+      if (!window.speechSynthesis) { av.textContent = '⚠️ Este navegador no tiene voz. Lee tú en voz alta lo que dice Tuki.'; return; }
+      if (!VOZ) eligeVoz();
+      av.textContent = VOZ ? '✓ Voz en español lista (' + VOZ.name + ')'
+        : '⚠️ No hay voz en español instalada: los sonidos suenan, pero Tuki no habla. Lee tú sus frases.';
+    }, 900);
+  };
+  const empezar = () => {
+    estado.nombre = $('in-nombre').value.trim().slice(0, 24);
+    ir('menu');
+    habla('¡Vamos' + (estado.nombre ? ', ' + estado.nombre : '') + '! ¡Elige un juego!');
+  };
+  $('btn-empezar').onclick = empezar;
+  $('in-nombre').addEventListener('keydown', e => { if (e.key === 'Enter') empezar(); });
+}
+
+/* ════════ MENÚ ════════ */
+const ACTS = [
+  { gif: ['1f682', '🚂'], t: 'Los tres vagones', p: 'Toca y repite', min: 7, col: '#FFD43B' },
+  { gif: ['1f9f3', '🧳'], t: '¿A qué vagón va?', p: 'Azul, rojo o verde', min: 7, col: '#74C0FC' },
+  { gif: ['1f527', '🔧'], t: 'Monta el tren', p: 'Haz la frase', min: 10, col: '#FF8FB1' },
+  { gif: ['2753', '❓'], t: '¿Qué vagón falta?', p: 'Escucha y elige', min: 8, col: '#C084FC' },
+  { gif: ['1f3b2', '🎲'], t: 'El dado loco', p: 'Tira y dilo', min: 8, col: '#69DB7C' },
+  { gif: ['1f687', '🚇'], t: 'El túnel', p: '¿Cuál es?', min: 7, col: '#FFA94D' }
+];
+let tukiMenu;
+function montaMenu() {
+  const m = $('menu-tarjetas');
+  m.innerHTML = ACTS.map((a, i) => `
+    <button class="mt" id="tarj-${i}" data-ir="act-${i}" style="background:${a.col};animation-delay:${i * 90}ms">
+      <span class="num">${i + 1}</span><span class="sello">✓</span>
+      <span class="e">${gifHTML(a.gif[0], a.gif[1])}</span>
+      <h3>${a.t}</h3><p>${a.p}</p><span class="min">${a.min} min</span>
+    </button>`).join('') + `
+    <button class="mt final cerrada" id="tarj-final" data-ir="act-final" style="animation-delay:600ms">
+      <span class="candado" id="candado">🔒</span>
+      <h3>¡El gran viaje de Tuki!</h3><p id="final-p">Consigue las 6 ⭐</p><span class="min">5 min</span>
+    </button>
+    <button class="mt profe" data-ir="act-plan"><span class="e">🗂️</span><h3>Plan de clase</h3><p>Solo para el profe</p><span class="min">50 min</span></button>`;
+  tukiMenu = montaTuki('tuki-menu');
+}
+function pintaTarjetaFinal() {
+  const f = $('tarj-final'); if (!f) return;
+  const abierta = estado.estrellas >= TOTAL_ACT || estado.finalProfe;
+  f.classList.toggle('cerrada', !abierta); f.classList.toggle('abierta', abierta);
+  $('candado').innerHTML = abierta ? gifHTML('1f386', '🎆', 'width:72px;height:72px') : '🔒';
+  $('final-p').textContent = abierta ? '¡Ya puedes subir!' : 'Consigue las 6 ⭐ (' + estado.estrellas + ' / ' + TOTAL_ACT + ')';
+}
+HOOKS.menu = { entra() { pintaTarjetaFinal(); setTimeout(() => { if (tukiMenu) { tukiMenu.saluda(); } }, 300); } };
+
+/* ════════ 1 · LOS TRES VAGONES ════════ */
+HOOKS['act-0'] = (() => {
+  let prog, usados, ocupado, gen = 0;
+  function pinta() {
+    $('grupos-0').innerHTML = GRUPOS.map(g => `
+      <div class="grupo" style="border-color:${g.colO}">
+        <h4 style="color:${g.colO}"><span class="bolita" style="background:${g.col}"></span>${g.icono} ${g.nom}<span class="en">(${g.en})</span></h4>
+        <div class="fila-piezas">${g.lista.map(v => piezaHTML(v)).join('')}</div>
+      </div>`).join('');
+    hidrata($('act-0'));
+    $('grupos-0').querySelectorAll('.pieza').forEach(b => b.onclick = () => toca(b));
+  }
+  async function toca(b) {
+    if (ocupado) return;
+    const g = ++gen, v = POR_K[b.dataset.k];
+    ocupado = true;
+    $('frase-0').innerHTML = `<span class="p${v.g}">${v.t}</span>`;
+    SFX.pop();
+    await habla(v.t, { rate: .8 });
+    if (g !== gen) return;
+    await sleep(120); if (g !== gen) return;
+    await habla(v.t, { rate: .7 });
+    if (!usados[v.k]) {
+      usados[v.k] = true; b.classList.add('usada');
+      prog.set(Object.keys(usados).length);
+      acierto(b, { n: 40, texto: false });
+      SFX.engancha();
+    }
+    ocupado = false;
+    if (Object.keys(usados).length === TODAS.length) setTimeout(() => terminar(0), 800);
+  }
+  return {
+    entra() {
+      gen++; usados = {}; ocupado = false;
+      pinta();
+      prog = Prog(0, TODAS.length); prog.set(0);
+      $('frase-0').innerHTML = '👆 ¡Toca una carta!';
+      setTimeout(() => { if (actual === 'act-0') habla('¡Toca una carta!'); }, 350);
+    },
+    sale() { gen++; }
+  };
+})();
+
+/* ════════ 2 · ¿A QUÉ VAGÓN VA? ════════ */
+HOOKS['act-1'] = (() => {
+  let prog, orden, i, ocupado, gen = 0;
+  const TOTAL = 12;
+  function ronda() {
+    const v = orden[i];
+    $('carta-1').classList.remove('gira'); void $('carta-1').offsetWidth; $('carta-1').classList.add('gira');
+    $('carta-1').innerHTML = `<span class="e">${gifHTML(v.gif, v.e)}</span><span class="t">${v.t}</span>`;
+    $('vagones-1').innerHTML = GRUPOS.map(g => `
+      <button class="opcion-vagon o${g.n}" data-g="${g.n}"><span class="icono">${g.icono}</span>${g.nom}</button>`).join('');
+    $('vagones-1').querySelectorAll('.opcion-vagon').forEach(b => b.onclick = () => elige(b, v));
+    hidrata($('act-1'));
+    ocupado = false;
+    setTimeout(() => { if (actual === 'act-1') habla(v.t, { rate: .8 }); }, 350);
+  }
+  async function elige(b, v) {
+    if (ocupado) return;
+    const g = gen;
+    if (Number(b.dataset.g) !== v.g) {
+      ocupado = true;
+      b.classList.add('mal'); fallo(b);
+      const bueno = $('vagones-1').querySelector(`[data-g="${v.g}"]`);
+      if (bueno) bueno.classList.add('pista-luz');
+      await habla(v.t + '… ' + GRUPOS[v.g - 1].nom, { rate: .75 });
+      ocupado = false; return;
+    }
+    ocupado = true;
+    b.classList.add('bien'); acierto(b);
+    prog.set(i + 1);
+    await sleep(900); if (g !== gen) return;
+    i++;
+    if (i >= TOTAL) { terminar(1); return; }
+    ronda();
+  }
+  $('oir-1').onclick = () => { if (orden && orden[i]) habla(orden[i].t, { rate: .75 }); };
+  return {
+    entra() {
+      gen++; orden = baraja(TODAS).concat(baraja(TODAS)).slice(0, TOTAL); i = 0;
+      prog = Prog(1, TOTAL); prog.set(0);
+      ronda();
+    },
+    sale() { gen++; }
+  };
+})();
+
+/* ════════ 3 · MONTA EL TREN ════════ */
+HOOKS['act-2'] = (() => {
+  let prog, lista, i, slot, puestas, ocupado, gen = 0;
+  const TOTAL = 6;
+  function escenaDe(p) {
+    return p.map((v, k) => `<span class="ee">${gifHTML(v.gif, v.e)}</span>` + (k < 2 ? '<span class="mas">+</span>' : '')).join('');
+  }
+  function ronda() {
+    const p = lista[i];
+    puestas = [null, null, null]; slot = 1;
+    $('escena-2').innerHTML = escenaDe(p);
+    $('dilo-2').innerHTML = '';
+    pintaTren($('tren-2'), puestas, slot);
+    $('frase-2').innerHTML = fraseHTML(puestas, 0);
+    opciones();
+    hidrata($('act-2'));
+    ocupado = false;
+  }
+  function opciones() {
+    const p = lista[i], bueno = p[slot - 1];
+    const grupo = GRUPOS[slot - 1].lista;
+    const otro = azar(grupo.filter(x => x.k !== bueno.k));
+    const par = baraja([bueno, otro]);
+    $('opciones-2').innerHTML = par.map(v => piezaHTML(v)).join('');
+    hidrata($('opciones-2'));
+    $('opciones-2').querySelectorAll('.pieza').forEach(b => b.onclick = () => elige(b, bueno));
+    setTimeout(() => { if (actual === 'act-2') habla(['¿Quién es?', '¿Qué hace?', '¿Qué?'][slot - 1]); }, 250);
+  }
+  async function elige(b, bueno) {
+    if (ocupado) return;
+    const g = gen;
+    if (b.dataset.k !== bueno.k) { b.classList.add('mal'); fallo(b); await habla(bueno.t, { rate: .72 }); b.classList.remove('mal'); return; }
+    ocupado = true;
+    b.classList.add('bien'); SFX.engancha();
+    puestas[slot - 1] = bueno;
+    const p = lista[i];
+    slot++;
+    pintaTren($('tren-2'), puestas, slot <= 3 ? slot : 0);
+    $('frase-2').innerHTML = fraseHTML(puestas, 0);
+    await habla(bueno.t, { rate: .8 });
+    if (g !== gen) return;
+    if (slot <= 3) { opciones(); ocupado = false; return; }
+    /* tren completo */
+    $('opciones-2').innerHTML = '';
+    $('tren-2').classList.add('tiembla');
+    SFX.arranque();
+    acierto(null, { n: 90 });
+    prog.set(i + 1);
+    await sleep(600); if (g !== gen) return;
+    $('tren-2').classList.remove('tiembla');
+    await habla(dilo(p), { rate: .72 });
+    if (g !== gen) return;
+    $('dilo-2').innerHTML = `<button class="oir" id="oir-2" aria-label="Escuchar otra vez">🔊</button>
+      <button class="grande verde" id="sig-2">Siguiente ▶</button>`;
+    $('oir-2').onclick = () => habla(dilo(p), { rate: .68 });
+    $('sig-2').onclick = () => {
+      i++;
+      if (i >= TOTAL) { terminar(2); return; }
+      ronda();
+    };
+    ocupado = false;
+  }
+  return {
+    entra() { gen++; lista = baraja(FRASES).slice(0, TOTAL); i = 0; prog = Prog(2, TOTAL); prog.set(0); ronda(); },
+    sale() { gen++; }
+  };
+})();
+
+/* ════════ 4 · ¿QUÉ VAGÓN FALTA? ════════ */
+HOOKS['act-3'] = (() => {
+  let prog, lista, i, hueco, ocupado, gen = 0;
+  const TOTAL = 8;
+  function dicho(p) { return dilo(p); }
+  function ronda() {
+    const p = lista[i];
+    hueco = 1 + Math.floor(Math.random() * 3);
+    const vistas = p.map((v, k) => k === hueco - 1 ? null : v);
+    $('escena-3').innerHTML = p.map((v, k) => `<span class="ee">${gifHTML(v.gif, v.e)}</span>` + (k < 2 ? '<span class="mas">+</span>' : '')).join('');
+    pintaTren($('tren-3'), vistas, hueco);
+    const bueno = p[hueco - 1];
+    const otro = azar(GRUPOS[hueco - 1].lista.filter(x => x.k !== bueno.k));
+    $('opciones-3').innerHTML = baraja([bueno, otro]).map(v => piezaHTML(v)).join('');
+    hidrata($('act-3'));
+    $('opciones-3').querySelectorAll('.pieza').forEach(b => b.onclick = () => elige(b, bueno, p));
+    ocupado = false;
+    setTimeout(() => { if (actual === 'act-3') habla(dicho(p), { rate: .72 }); }, 400);
+  }
+  async function elige(b, bueno, p) {
+    if (ocupado) return;
+    const g = gen;
+    if (b.dataset.k !== bueno.k) {
+      ocupado = true;
+      b.classList.add('mal'); fallo(b);
+      const ok = $('opciones-3').querySelector(`[data-k="${bueno.k}"]`); if (ok) ok.classList.add('pista-luz');
+      await habla(dicho(p), { rate: .65 });
+      ocupado = false; return;
+    }
+    ocupado = true;
+    b.classList.add('bien'); SFX.engancha(); acierto(b);
+    pintaTren($('tren-3'), p, 0);
+    prog.set(i + 1);
+    await sleep(500); if (g !== gen) return;
+    await habla(dicho(p), { rate: .72 });
+    if (g !== gen) return;
+    await sleep(300); if (g !== gen) return;
+    i++;
+    if (i >= TOTAL) { terminar(3); return; }
+    ronda();
+  }
+  $('oir-3').onclick = () => { if (lista && lista[i]) habla(dicho(lista[i]), { rate: .68 }); };
+  return {
+    entra() { gen++; lista = baraja(FRASES).slice(0, TOTAL); i = 0; prog = Prog(3, TOTAL); prog.set(0); ronda(); },
+    sale() { gen++; }
+  };
+})();
+
+/* ════════ 5 · EL DADO LOCO (se gana hablando) ════════ */
+HOOKS['act-4'] = (() => {
+  let prog, hechas, actualP, ocupado, gen = 0;
+  const TOTAL = 6;
+  function vacio() {
+    pintaTren($('tren-4'), [null, null, null], 0);
+    $('frase-4').innerHTML = '🎲 ¡Tira el dado!';
+    $('jurado-4').innerHTML = '';
+  }
+  async function tira() {
+    if (ocupado) return;
+    const g = ++gen;
+    ocupado = true;
+    const dado = $('dado-4');
+    dado.classList.remove('gira'); void dado.offsetWidth; dado.classList.add('gira');
+    SFX.clac();
+    const p = [azar(QUIEN), azar(HACE), azar(QUE)];
+    for (let s = 0; s < 3; s++) {
+      await sleep(320); if (g !== gen) return;
+      const vistas = p.map((v, k) => k <= s ? v : null);
+      pintaTren($('tren-4'), vistas, 0);
+      $('frase-4').innerHTML = fraseHTML(vistas, 0);
+      SFX.engancha();
+    }
+    actualP = p;
+    await sleep(250); if (g !== gen) return;
+    SFX.silbato();
+    await habla(dilo(p), { rate: .72 });
+    if (g !== gen) return;
+    $('jurado-4').innerHTML = `<button class="oir" id="oir-4" aria-label="Escuchar otra vez">🔊</button>
+      <button class="grande verde" id="dijo-4">🗣️ ¡Lo dijo!</button>
+      <button class="grande blanco solo-profe" id="otra-4">🎲 Otra</button>`;
+    $('oir-4').onclick = () => habla(dilo(p), { rate: .66 });
+    $('otra-4').onclick = () => { vacio(); ocupado = false; };
+    $('dijo-4').onclick = () => {
+      hechas++;
+      prog.set(hechas);
+      acierto($('dijo-4'), { n: 90 });
+      FX.canones(60);
+      $('tren-4').classList.add('arranca');
+      SFX.arranque();
+      setTimeout(() => {
+        $('tren-4').classList.remove('arranca');
+        if (hechas >= TOTAL) { terminar(4); return; }
+        vacio(); ocupado = false;
+      }, 1400);
+    };
+    ocupado = false;
+  }
+  $('dado-4').onclick = tira;
+  return {
+    entra() {
+      gen++; hechas = 0; ocupado = false;
+      prog = Prog(4, TOTAL); prog.set(0);
+      vacio();
+      setTimeout(() => { if (actual === 'act-4') habla('¡Toca el dado!'); }, 350);
+    },
+    sale() { gen++; }
+  };
+})();
+
+/* ════════ 6 · EL TÚNEL (escucha la frase entera) ════════ */
+HOOKS['act-5'] = (() => {
+  let prog, lista, i, buena, ocupado, gen = 0;
+  const TOTAL = 6;
+  function escenaDe(p) { return p.map((v, k) => `<span class="ee">${gifHTML(v.gif, v.e)}</span>` + (k < 2 ? '<span class="mas">+</span>' : '')).join(''); }
+  function ronda() {
+    buena = lista[i];
+    /* la falsa cambia UNA sola pieza */
+    const s = Math.floor(Math.random() * 3);
+    const falsa = buena.slice();
+    falsa[s] = azar(GRUPOS[s].lista.filter(x => x.k !== buena[s].k));
+    const par = baraja([buena, falsa]);
+    $('txt-5').textContent = 'Tuki dice una frase…';
+    $('escenas-5').innerHTML = par.map((p, n) => `<div class="escena mini" data-n="${n}">${escenaDe(p)}</div>`).join('');
+    hidrata($('act-5'));
+    $('escenas-5').querySelectorAll('.escena').forEach((d, n) => d.onclick = () => elige(d, par[n]));
+    ocupado = false;
+    setTimeout(() => { if (actual === 'act-5') habla(dilo(buena), { rate: .7 }); }, 500);
+  }
+  async function elige(d, p) {
+    if (ocupado) return;
+    const g = gen;
+    const bien = p.every((v, k) => v.k === buena[k].k);
+    if (!bien) {
+      ocupado = true;
+      d.classList.add('mal'); fallo(d);
+      await habla(dilo(buena), { rate: .62 });
+      ocupado = false; return;
+    }
+    ocupado = true;
+    d.classList.add('bien'); acierto(d);
+    $('txt-5').innerHTML = fraseHTML(buena, 0);
+    prog.set(i + 1);
+    await sleep(1100); if (g !== gen) return;
+    i++;
+    if (i >= TOTAL) { terminar(5); return; }
+    ronda();
+  }
+  $('oir-5').onclick = () => { if (buena) habla(dilo(buena), { rate: .64 }); };
+  return {
+    entra() { gen++; lista = baraja(FRASES).slice(0, TOTAL); i = 0; prog = Prog(5, TOTAL); prog.set(0); ronda(); },
+    sale() { gen++; }
+  };
+})();
+
+/* ════════ EL GRAN VIAJE (final) ════════ */
+HOOKS['act-final'] = (() => {
+  let lista, i, gen = 0;
+  const ESTACIONES = 5;
+  const NOMBRES = ['🏠', '🌳', '⛰️', '🌊', '🎪'];
+  function mapa() {
+    $('mapa-final').innerHTML = NOMBRES.map((n, k) =>
+      `<span class="esta ${k < i ? 'ok' : ''} ${k === i ? 'aqui' : ''}">${k < i ? '⭐' : n}</span>` + (k < 4 ? '<span class="raya"></span>' : '')).join('');
+  }
+  function ronda() {
+    const p = lista[i];
+    mapa();
+    $('escena-final').innerHTML = p.map((v, k) => `<span class="ee">${gifHTML(v.gif, v.e)}</span>` + (k < 2 ? '<span class="mas">+</span>' : '')).join('');
+    pintaTren($('tren-final'), p, 0);
+    $('frase-final').innerHTML = fraseHTML(p, 0);
+    $('jurado-final').innerHTML = `<button class="oir" id="oir-f" aria-label="Escuchar">🔊</button>
+      <button class="grande verde" id="dijo-f">🗣️ ¡Lo dijo!</button>`;
+    hidrata($('act-final'));
+    $('oir-f').onclick = () => habla(dilo(p), { rate: .66 });
+    $('dijo-f').onclick = () => avanza(p);
+    setTimeout(() => { if (actual === 'act-final') habla('Estación ' + (i + 1) + '. ¡Di la frase!'); }, 350);
+  }
+  async function avanza(p) {
+    const g = gen;
+    acierto($('dijo-f'), { n: 100 });
+    $('jurado-final').innerHTML = '';
+    $('tren-final').classList.add('arranca'); SFX.arranque();
+    await sleep(1500); if (g !== gen) return;
+    $('tren-final').classList.remove('arranca');
+    i++;
+    if (i >= ESTACIONES) { fiesta(); return; }
+    ronda();
+  }
+  async function fiesta() {
+    const g = gen;
+    mapa();
+    $('escena-final').innerHTML = '<span class="ee">🎪</span><span class="mas">+</span><span class="ee">🎉</span><span class="mas">+</span><span class="ee">🚂</span>';
+    $('frase-final').innerHTML = letras('¡LO CONSEGUISTE!', 60, { color: true });
+    pintaTren($('tren-final'), [azar(QUIEN), azar(HACE), azar(QUE)], 0);
+    FX.fuegosOn(); SFX.tada(); Musica.start();
+    await habla('¡Bravo' + (estado.nombre ? ', ' + estado.nombre : '') + '! ¡Cinco frases! ¡Ya sabes hacer frases en español!');
+    if (g !== gen) return;
+    $('jurado-final').innerHTML = '<button class="grande pulso" id="ir-cert">🏆 ¡Mi certificado!</button>';
+    $('ir-cert').onclick = () => { FX.fuegosOff(); Musica.stop(); ir('act-cert'); };
+  }
+  function abre() {
+    estado.finalProfe = true;
+    pintaTarjetaFinal();
+    $('viaje-cerrado').style.display = 'none';
+    $('viaje-abierto').style.display = 'block';
+    gen++; lista = baraja(FRASES).slice(0, ESTACIONES); i = 0;
+    ronda();
+  }
+  $('btn-abrir-viaje').onclick = abre;
+  $('btn-abrir-viaje2').onclick = () => { abre(); };
+  return {
+    entra() {
+      gen++;
+      const puede = estado.estrellas >= TOTAL_ACT || estado.finalProfe;
+      $('viaje-cerrado').style.display = puede ? 'none' : 'block';
+      $('viaje-abierto').style.display = puede ? 'block' : 'none';
+      $('btn-abrir-viaje').style.display = document.body.classList.contains('profe-on') ? 'inline-flex' : 'none';
+      $('faltan-estrellas').textContent = Array.from({ length: TOTAL_ACT }, (_, k) => k < estado.estrellas ? '⭐' : '☆').join('');
+      if (!puede) return;
+      lista = baraja(FRASES).slice(0, ESTACIONES); i = 0;
+      ronda();
+    },
+    sale() { gen++; FX.fuegosOff(); Musica.stop(); }
+  };
+})();
+
+/* ════════ CERTIFICADO ════════ */
+HOOKS['act-cert'] = {
+  entra() {
+    $('cert-nombre').textContent = estado.nombre || '________';
+    const n = Math.max(estado.estrellas, 0);
+    $('cert-estrellas').innerHTML = Array.from({ length: TOTAL_ACT }, (_, k) => `<span style="animation-delay:${-k * .3}s;${k < n ? '' : 'opacity:.2'}">⭐</span>`).join('');
+    $('cert-pals').innerHTML = TODAS.map(v => {
+      const col = ['#D9E8FF', '#FFDFDF', '#D7F5E4'][v.g - 1];
+      return `<span style="background:${col}">${v.e} ${v.t}</span>`;
+    }).join('');
+    hidrata($('act-cert'));
+    SFX.tada(); FX.lluvia(160); Musica.start();
+    setTimeout(() => { if (actual === 'act-cert') habla('¡Tu certificado' + (estado.nombre ? ', ' + estado.nombre : '') + '!'); }, 300);
+  },
+  sale() { Musica.stop(); }
+};
+$('btn-imprimir').onclick = () => window.print();
+$('btn-otra-final').onclick = () => ir('act-final');
+
+/* ════════ BARRA SUPERIOR ════════ */
+$('btn-profe').onclick = function () {
+  const on = document.body.classList.toggle('profe-on'); this.setAttribute('aria-pressed', on);
+  const b = $('btn-abrir-viaje'); if (b) b.style.display = on && actual === 'act-final' ? 'inline-flex' : 'none';
+};
+$('btn-en').onclick = function () { const on = document.body.classList.toggle('en-on'); this.setAttribute('aria-pressed', on); };
+$('btn-sonido').onclick = function () {
+  sonidoOn = !sonidoOn; this.setAttribute('aria-pressed', sonidoOn); this.textContent = sonidoOn ? '🔊' : '🔇';
+  if (!sonidoOn) { Musica.stop(); calla(); }
+};
+$('btn-gif').onclick = () => {
+  const u = $('in-gif').value.trim();
+  if (/^https?:\/\/\S+$/i.test(u)) { MIS_GIFS.push(u); $('in-gif').value = ''; $('gif-ok').textContent = '✓ ' + MIS_GIFS.length + ' GIF(s) en las celebraciones'; gifPop(); }
+  else $('gif-ok').textContent = 'Pega una dirección que empiece por https://';
+};
+
+/* ════════ ARRANQUE ════════ */
+(function () {
+  const nb = $('nubes');
+  if (!REDUCE) ['☁️', '☁️', '🌤️', '☁️', '🐦'].forEach((c, k) => {
+    nb.insertAdjacentHTML('beforeend', `<span class="nube" style="top:${4 + Math.random() * 46}%;animation-duration:${34 + Math.random() * 30}s;animation-delay:${-Math.random() * 30}s">${c}</span>`);
+  });
+  hidrata();
+  montaPortada();
+  montaMenu();
+  precarga(['2b50', '1f973', '1f929', '1f44f', '1f389', '1f682', '1f386', '1f3c6'].concat(TODAS.map(v => v.gif)));
+})();
+
+})();
+</script>
+</body>
+</html>

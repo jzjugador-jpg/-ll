@@ -1,0 +1,105 @@
+<div class="wrap">
+<header class="top">
+  <div class="marca">🏅 Evaluación de ruta · Cuento lo que pasó · 6 de 6</div>
+  <div class="chip-est" id="chip">Paso <span id="paso-n">1</span> / 7</div>
+  <button class="hbtn" id="b-son" aria-pressed="true" title="Sonido">🔊</button>
+  <button class="hbtn" id="b-en" aria-pressed="false">English</button>
+  <button class="hbtn" id="b-profe" aria-pressed="false">Modo profe</button>
+</header>
+<nav class="pasos noimp" id="pasos"></nav>
+
+<!-- 0 · INICIO -->
+<section class="pant paso on" data-t="Inicio">
+  <div class="inicio">
+    <div class="boli-grande" id="boli-inicio"></div>
+    <div>
+      <h1 class="titulo" id="titulo">La última de la ruta</h1>
+      <div class="subt">Cinco clases · una evaluación · un certificado</div>
+      <div class="bocadillo pop">Hace cinco clases no sabías contar nada en pasado. ¡Hoy lo compruebas! El certificado no lleva nota: dice lo que ya sabes hacer.<span class="en">Five classes ago you couldn't tell anything in the past. Today you prove it! The certificate has no mark: it says what you can do.</span></div>
+      <p style="font-family:'Fredoka';font-size:1.3rem;margin:18px 0 8px">¿Cómo te llamas?</p>
+      <input class="nombre-in" id="nombre" placeholder="Tu nombre" aria-label="Nombre del alumno">
+    </div>
+  </div>
+  <div class="tres-partes">
+    <div style="--pc:#9AD8FF"><span class="e">👆</span><b>1 · Elegir</b><span>10 frases</span><span class="vale">vale 20</span></div>
+    <div style="--pc:#FFD166"><span class="e">✍️</span><b>2 · Escribir</b><span>8 huecos</span><span class="vale">vale 30</span></div>
+    <div style="--pc:#FF9BB0"><span class="e">🗣️</span><b>3 · Hablar</b><span>6 tareas</span><span class="vale">vale 50</span></div>
+  </div>
+  <div class="panel" style="margin-top:14px;text-align:center"><div class="frase">Con <b>70</b> tienes el certificado… y hay que aprobar la parte de <b>hablar</b>.</div><span class="en">Half the score is speaking. You can't pass by clicking.</span></div>
+  <div class="profe"><b>Antes de empezar (2 min):</b> dile en voz alta que la mitad de la nota es hablar: cambia cómo se toma las dos primeras partes.<span class="guion">"Esto no se aprueba haciendo clic. La mitad es hablando conmigo, contándome historias."</span><b>Criterio:</b> si llega nervioso, empieza por la parte 3 con su mejor historia (la tarea 5), que la trae ensayada, y vuelve luego a la 1. El orden no cambia el resultado.<b>No repases antes:</b> repasar justo antes falsea el resultado. Los 25 minutos que sobran de la clase, después, con lo que marque el diagnóstico.</div>
+</section>
+
+<!-- 1 · ELEGIR -->
+<section class="pant paso" data-t="Elegir">
+  <div class="actbar"><h2>Parte 1 · Elegir <span class="vale-chip">vale 20</span></h2><div class="prog"><span class="cuenta" id="c1">0 / 10</span></div></div>
+  <div class="orden">Elige la forma buena</div>
+  <p class="msg" style="margin-top:-6px">Una sola oportunidad por frase.</p>
+  <div id="p1"></div>
+  <div class="profe"><b>Objetivo:</b> reconocimiento rápido. Es la parte que menos vale y la que más rápido va.<span class="guion">"No lo pienses mucho. Lo primero que te suene bien."</span><b>Criterio:</b> no corrijas nada aquí, aunque falle. La pantalla ya se lo dice y el diagnóstico final lo recoge. Si te paras a explicar, la evaluación se convierte en clase y deja de medir.</div>
+</section>
+
+<!-- 2 · ESCRIBIR -->
+<section class="pant paso" data-t="Escribir">
+  <div class="actbar"><h2>Parte 2 · Escribir <span class="vale-chip">vale 30</span></h2><div class="prog"><span class="cuenta" id="c2">0 / 8</span></div></div>
+  <div class="orden">Escribe el verbo</div>
+  <p class="msg" style="margin-top:-6px">Escribe y pulsa Enter. Las tildes no cuentan… <b>salvo en hablé y llegó</b>: ahí la tilde dice que es pasado.</p>
+  <div class="tildes" id="tildes"><button>á</button><button>é</button><button>í</button><button>ó</button><button>ú</button><button>ñ</button></div>
+  <div id="p2"></div>
+  <div class="ops"><button class="op" id="b-sol">👀 Ver soluciones</button></div>
+  <div class="profe"><b>Objetivo:</b> producción escrita controlada. Aquí se ve si regulariza un rebelde (<i>hació</i>) o si mete el pasado equivocado (<i>tuve cinco años</i>).<span class="guion">"Escribe solo el verbo, en pasado. Lee la frase entera antes."</span><b>Criterio:</b> no le dejes ver soluciones hasta que haya intentado los ocho. El botón está para después, para repasar juntos. Las tildes no cuentan (<i>hizo</i> y <i>hizó</i> valen igual aquí; eso se corrige en la tarea), <b>salvo en los dos regulares</b> (<i>hablé, llegó</i>): sin tilde son presente, y esa tilde era el punto de la clase 1. Hay teclas de tildes encima de los huecos.</div>
+</section>
+
+<!-- 3 · HABLAR -->
+<section class="pant paso" data-t="Hablar">
+  <div class="actbar"><h2>Parte 3 · Hablar <span class="vale-chip">vale 50</span></h2><div class="prog"><span class="cuenta" id="c3">tarea 1 de 6</span></div></div>
+  <div class="hablar">
+    <div class="tarea-al">
+      <div class="charla"><div class="cara" id="cara-h"></div><div class="bocadillo" id="h-pide"></div></div>
+      <div class="dibujo" id="h-dib"></div>
+      <div class="sub-t" id="h-sub"></div>
+      <div class="pasitos"><span>1 · Piensa 20 s</span><span>2 · Habla seguido</span><span>3 · Una repregunta</span></div>
+      <div class="reloj-mini" id="h-reloj"><button class="op" id="h-go">⏱️ 0 s</button></div>
+    </div>
+    <div class="rub" id="rub">
+      <div class="rub-cab"><b>Marca lo que oigas</b><button class="mini-btn" id="b-tapar">🙈 Ocultar al alumno</button></div>
+      <div id="h-crits"></div>
+      <div class="aviso-tapada">Criterios ocultos. Vuelve a pulsar para verlos.</div>
+      <div class="ops"><button class="op" id="h-atras">◀ Anterior</button><button class="op" id="h-sig" style="background:var(--ok);color:#fff">Siguiente tarea ▶</button></div>
+    </div>
+  </div>
+  <div class="profe"><b>Objetivo:</b> la mitad de la nota. Es lo único que ninguna aplicación puede evaluar.<b>Cómo se usa:</b> (1) lee la tarea y dale <b>veinte segundos en silencio</b> para pensar; (2) él habla seguido y tú <b>no interrumpes</b>, vas tocando los criterios que oigas; (3) si falta uno, <b>una sola repregunta</b>. Si necesita dos empujones, no lo tiene.<span class="guion">"Piénsalo veinte segundos. Luego cuéntamelo entero, sin parar. No te voy a interrumpir."</span><b>Cada criterio vale lo mismo:</b> hay 18 y valen 50 entre todos. No es todo o nada. <b>No marques un «casi»:</b> o lo dijo o no. No cuentan como error el acento ni una palabra suelta en inglés. Sí cuentan: regularizar un rebelde (<i>yo hací</i>), «de repente» con -aba / -ía, la edad con <i>tuve</i>, y volver al presente a mitad de historia.<b>Pulsa «Ocultar al alumno»</b> si mira los criterios y los va recitando.</div>
+</section>
+
+<!-- 4 · RESULTADO -->
+<section class="pant paso" data-t="Resultado">
+  <div class="orden">Cómo ha ido</div>
+  <div class="notas">
+    <div><b id="n1">0</b><small>Parte 1 · de 20</small></div>
+    <div><b id="n2">0</b><small>Parte 2 · de 30</small></div>
+    <div><b id="n3">0</b><small>Parte 3 · de 50</small></div>
+    <div class="g"><b id="nt">0</b><small>Total</small></div>
+  </div>
+  <div id="veredicto"></div>
+  <div id="diagnostico"></div>
+  <div class="ops"><button class="op" id="b-reset">↺ Empezar de nuevo (otro alumno u otro día)</button></div>
+  <div class="profe"><b>Si no llega:</b> la pantalla no dice «suspenso», dice qué clase repetir. Reprograma esa clase y la semana siguiente repite <b>solo la parte que falló</b>, no la evaluación entera.<span class="guion">"Te falta una cosa concreta, no todo. Volvemos a esa clase y lo cerramos."</span>Si falla suelto en todas las clases, no es la ruta: es cansancio o nervios. Repítela otro día.</div>
+</section>
+
+<!-- 5 · CERTIFICADO -->
+<section class="pant paso" data-t="Certificado">
+  <div id="zona-cert"></div>
+  <div class="ops noimp"><button class="big" id="b-imp" onclick="window.print()">🖨️ Imprimir o guardar en PDF</button></div>
+  <div class="profe">Este es el certificado que se reenvía a la familia. No lleva nota a propósito: dice lo que sabe hacer. Si quieres la nota para ti, está en la pantalla anterior.<div style="margin-top:8px"><button class="mini-btn" id="b-forzar">Ver cómo queda (vista previa, aunque no haya aprobado)</button></div></div>
+</section>
+
+<!-- 6 · PLAN -->
+<section class="pant paso" data-t="Plan">
+  <div class="orden">Plan de la evaluación</div>
+  <div class="plan" id="plan-caja"></div>
+</section>
+
+<div class="nav-ev noimp">
+  <button class="big" id="b-atras" style="background:#fff">◀ Atrás</button>
+  <button class="big" id="b-sig">Siguiente ▶</button>
+</div>
+</div>

@@ -1,0 +1,388 @@
+<!--META
+titulo: Preguntar sin ayudante
+tema: las palabras interrogativas y la pregunta sin auxiliar (no existe do/does)
+objetivo: Hace diez preguntas seguidas a un desconocido eligiendo bien la palabra interrogativa y sin meter un auxiliar del inglés.
+nivel: A1
+edad: adulto
+duracion: 50
+ruta: Adultos desde cero
+ruta_objetivo: apañarse solo en español los tres primeros días
+orden: 4 de 5
+tipo: clase
+requisitos: se presenta y entiende una respuesta hablada corta (sesiones 1 a 3)
+salida: hace diez preguntas seguidas sin auxiliar y sin traducir del inglés
+personaje: ninguno
+serie: Adultos desde cero (4 de 5)
+mecanicas: consola de sesion, drill, texto del alumno editable, guia del profe aparte
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preguntar sin ayudante · A1 adultos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Literata:ital,wght@0,400;0,600;1,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --paper:#FBFBF8; --ink:#16202B; --ink-soft:#5D6E7C; --rule:#DDE4EA;
+  --mark:#1B8256; --mark-soft:#E8F3ED;
+  --gain:#B5651D; --gain-soft:#FAEFE3;
+  --no:#B03A2E;   --no-soft:#FBEBE9;
+  --cool:#2C5F8A; --cool-soft:#E7EFF6;
+}
+body{background:var(--paper);color:var(--ink);font-family:'Literata',Georgia,serif;line-height:1.6}
+h1,h2,h3,.eti,.btn,.reloj{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+button{font-family:'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer;border:none;background:none;color:inherit}
+button:focus-visible,[contenteditable]:focus-visible{outline:3px solid var(--cool);outline-offset:3px}
+
+.barra{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:12px 26px;background:rgba(251,251,248,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.barra .tit{font-family:'Bricolage Grotesque';font-weight:700;font-size:17px}
+.barra .sep{flex:1}
+.reloj{font-variant-numeric:tabular-nums;font-size:19px;font-weight:700;color:var(--cool);
+  background:var(--cool-soft);padding:5px 14px;border-radius:8px}
+.mini{font-size:14px;font-weight:500;border:1px solid var(--rule);padding:7px 14px;border-radius:8px;background:#fff}
+.mini:hover{border-color:var(--ink-soft)}
+
+.escena{max-width:1000px;margin:0 auto;padding:44px 30px 120px;min-height:74vh}
+.slide{display:none}
+.slide.on{display:block;animation:e .28s ease}
+@keyframes e{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eti{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:500;margin-bottom:14px}
+h1{font-size:clamp(34px,5.4vw,60px);font-weight:700;line-height:1.08;letter-spacing:-.02em;margin-bottom:22px}
+h2{font-size:clamp(26px,4vw,40px);font-weight:700;line-height:1.14;letter-spacing:-.015em;margin-bottom:20px}
+p{font-size:clamp(17px,2.1vw,21px);max-width:64ch;margin-bottom:16px}
+p.grande{font-size:clamp(20px,2.6vw,26px)}
+.suave{color:var(--ink-soft)}
+ul{margin:0 0 18px 24px;font-size:clamp(17px,2.1vw,20px)}li{margin-bottom:9px}
+
+.caja{border:1px solid var(--rule);border-radius:14px;padding:22px 24px;margin:20px 0;background:#fff}
+.caja.bien{border-color:var(--mark);background:var(--mark-soft)}
+.caja.gana{border-color:var(--gain);background:var(--gain-soft)}
+.caja.error{border-color:var(--no);background:var(--no-soft)}
+.caja.dato{border-color:var(--cool);background:var(--cool-soft)}
+.caja h3{font-size:19px;margin-bottom:10px}
+.mano{font-family:'Caveat';font-size:26px;color:var(--no);line-height:1.25}
+.mano.ok{color:var(--mark)}
+
+.tabla{width:100%;border-collapse:collapse;margin:18px 0;font-size:clamp(16px,2vw,20px)}
+.tabla th,.tabla td{border-bottom:1px solid var(--rule);padding:11px 10px;text-align:left}
+.tabla th{font-family:'Bricolage Grotesque';font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.tabla td b{font-weight:600}
+.pal{font-family:'Bricolage Grotesque';font-weight:700;color:var(--cool)}
+
+.drill{display:grid;gap:12px;margin:22px 0}
+.fila{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;
+  border:1px solid var(--rule);border-radius:12px;padding:12px 16px;background:#fff}
+.fila .q{font-size:clamp(16px,2vw,20px)}
+.fila button{border:1px solid var(--rule);border-radius:9px;padding:9px 16px;font-size:16px;background:var(--paper)}
+.fila button:hover{border-color:var(--ink-soft)}
+.fila.res button{cursor:default}
+.fila.res .bien{background:var(--mark-soft);border-color:var(--mark);color:var(--mark);font-weight:700}
+.fila.res .mal{background:var(--no-soft);border-color:var(--no);color:var(--no);opacity:.55}
+.marcaje{font-size:15px;color:var(--ink-soft);margin-top:6px}
+
+.suyo{border:1px dashed var(--ink-soft);border-radius:12px;padding:18px 20px;background:#fff;
+  font-size:clamp(17px,2.1vw,21px);min-height:120px}
+.suyo:empty::before{content:"Escribe aquí las preguntas que dice el alumno, tal cual las dice.";color:#9AA8B4}
+
+.pie{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:16px;justify-content:center;
+  padding:14px;background:rgba(251,251,248,.96);border-top:1px solid var(--rule)}
+.btn{border:1px solid var(--ink);border-radius:10px;padding:11px 24px;font-size:16px;font-weight:500;background:#fff}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn:disabled{opacity:.3;cursor:default}
+.btn:disabled:hover{background:#fff;color:inherit}
+.cuenta{font-family:'Bricolage Grotesque';font-variant-numeric:tabular-nums;font-size:15px;color:var(--ink-soft)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:640px){.fila{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="barra">
+  <span class="tit">Preguntar sin ayudante · A1</span>
+  <span class="sep"></span>
+  <span class="reloj" id="reloj">00:00</span>
+  <button class="mini" id="bReloj" onclick="reloj()">Empezar</button>
+  <button class="mini" onclick="parar()">Pausa</button>
+</div>
+
+<div class="escena">
+
+<!-- 1 -->
+<section class="slide on">
+  <div class="eti">Sesión 4 · Adultos desde cero · 50 minutos</div>
+  <h1>Hasta hoy has contestado.<br>Hoy preguntas tú.</h1>
+  <p class="grande">Sabes decir quién eres, dónde vives y pedir un café. Pero una conversación no se sostiene contestando: se sostiene preguntando. Quien pregunta lleva la conversación, y quien la lleva no se pierde.</p>
+  <div class="caja dato">
+    <h3>Lo que sales sabiendo hacer</h3>
+    <p style="margin:0">Diez preguntas seguidas a una persona real, con la palabra correcta y sin ningún auxiliar del inglés.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="eti">0–5 · Recuperación</div>
+  <h2>Pregúntame tres cosas. Ahora.</h2>
+  <p>Sin preparar y sin escribir nada. Lo que salga.</p>
+  <div class="caja">
+    <p style="margin:0" class="suave">El profesor calla y cuenta hasta ocho. Lo que tarde en salir es el diagnóstico de la sesión.</p>
+  </div>
+  <p class="mano">…y lo que salga, se escribe en la pizarra tal cual salga. Con sus errores.</p>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="eti">Reconocimiento</div>
+  <h2>Esto ya lo haces bien.</h2>
+  <p>Sin darte cuenta ya haces el tipo de pregunta más difícil de todos: la que solo cambia con la voz.</p>
+  <div class="caja bien">
+    <p style="margin:0 0 6px">¿Hablas inglés? · ¿Tienes hermanos? · ¿Vives aquí?</p>
+    <p style="margin:0" class="suave">Sube la voz al final y ya es una pregunta. No mueves nada más. Esto en inglés obliga a <i>do you</i>. En español, no.</p>
+  </div>
+  <p>A eso se le llama <b>pregunta de sí o no</b>. Hoy aprendes la otra mitad: la pregunta que <b>no</b> se contesta con sí ni con no.</p>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="eti">5–14 · La regla de hoy</div>
+  <h2>En español no hay ayudante.</h2>
+  <p>En inglés, para preguntar, hace falta llamar a alguien que no dice nada: <i>do, does, did</i>. En español ese señor no existe. No es que se traduzca mal: es que <b>no está en el idioma</b>.</p>
+  <table class="tabla">
+    <tr><th>Inglés</th><th>Español</th></tr>
+    <tr><td>Where <b>do</b> you live?</td><td>¿Dónde vives?</td></tr>
+    <tr><td>What <b>do</b> you want?</td><td>¿Qué quieres?</td></tr>
+    <tr><td>How many brothers <b>do</b> you have?</td><td>¿Cuántos hermanos tienes?</td></tr>
+  </table>
+  <div class="caja gana">
+    <h3>La regla, en cinco palabras</h3>
+    <p style="margin:0" class="grande"><b>Palabra de pregunta + verbo. Pegados.</b></p>
+    <p style="margin:8px 0 0" class="suave">Nada entre los dos. Ni <i>do</i>, ni <i>tú</i>, ni <i>usted</i>. Si algo se cuela ahí en medio, está de más.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="eti">Las siete palabras</div>
+  <h2>Siete palabras y ya preguntas de todo.</h2>
+  <table class="tabla">
+    <tr><th>Palabra</th><th>Abre</th><th>Ejemplo</th></tr>
+    <tr><td class="pal">¿QUÉ?</td><td>una cosa</td><td>¿Qué haces?</td></tr>
+    <tr><td class="pal">¿QUIÉN?</td><td>una persona</td><td>¿Quién es?</td></tr>
+    <tr><td class="pal">¿DÓNDE?</td><td>un lugar</td><td>¿Dónde trabajas?</td></tr>
+    <tr><td class="pal">¿CUÁNDO?</td><td>un momento</td><td>¿Cuándo empiezas?</td></tr>
+    <tr><td class="pal">¿CÓMO?</td><td>de qué manera</td><td>¿Cómo vienes?</td></tr>
+    <tr><td class="pal">¿CUÁNTO/A/OS/AS?</td><td>una cantidad</td><td>¿Cuántas horas trabajas?</td></tr>
+    <tr><td class="pal">¿POR QUÉ?</td><td>una razón</td><td>¿Por qué estudias español?</td></tr>
+  </table>
+  <div class="caja dato">
+    <p style="margin:0"><b>El acento no es decoración.</b> <i>Que</i> sin acento es «que»; <i>qué</i> con acento pregunta. Se escribe siempre. En la pregunta también van dos signos: <b>¿</b> al principio y <b>?</b> al final.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="eti">Drill · elige en voz alta antes del clic</div>
+  <h2>Una de las dos está de más.</h2>
+  <p class="suave">Di tu respuesta en voz alta. Después el profesor hace clic.</p>
+  <div class="drill" id="drill1"></div>
+  <div class="marcaje" id="m1"></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="eti">El error caro</div>
+  <h2>El sujeto no va en medio.</h2>
+  <p>Este es el error que más cuesta quitar después, porque suena bien al oído inglés y nadie lo corrige a tiempo.</p>
+  <div class="caja error">
+    <p style="margin:0">¿Cómo <b>tú</b> te llamas? · ¿Dónde <b>usted</b> vive? · ¿Qué <b>tú</b> quieres?</p>
+    <p class="mano" style="margin:8px 0 0">el sujeto se cuela entre la palabra y el verbo</p>
+  </div>
+  <div class="caja bien">
+    <p style="margin:0">¿Cómo te llamas? · ¿Dónde vive usted? · ¿Qué quieres?</p>
+    <p class="mano ok" style="margin:8px 0 0">si necesitas decir «usted», va detrás del verbo</p>
+  </div>
+  <p class="suave">En la mayoría de los casos, el sujeto simplemente no se dice. El verbo ya lo lleva dentro.</p>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="eti">Su propia pregunta</div>
+  <h2>Ahora las tuyas.</h2>
+  <p>Estas son las preguntas que has dicho tú al empezar la sesión. Corrígelas tú, en voz alta, una por una.</p>
+  <div class="suyo" contenteditable="true" spellcheck="false" role="textbox" aria-label="Preguntas del alumno"></div>
+  <p class="suave" style="margin-top:14px">Tres preguntas para cada una: ¿hay ayudante de más? ¿hay algo entre la palabra y el verbo? ¿es la palabra que abre lo que quieres saber?</p>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="eti">Drill · la palabra correcta</div>
+  <h2>La respuesta ya está. Falta la pregunta.</h2>
+  <div class="drill" id="drill2"></div>
+  <div class="marcaje" id="m2"></div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="eti">15–30 · Contexto nuevo</div>
+  <h2>Diez minutos de entrevista.</h2>
+  <p>El profesor es otra persona: un vecino nuevo, alguien en una oficina, un compañero de trabajo. Tú preguntas, él contesta. Sin papel delante.</p>
+  <div class="caja">
+    <h3>Lo que tienes que averiguar</h3>
+    <ul style="margin-bottom:0">
+      <li>Cómo se llama y de dónde es</li>
+      <li>Dónde vive y desde cuándo</li>
+      <li>Cuántas personas hay en su casa</li>
+      <li>Qué hace los fines de semana</li>
+      <li>Cómo va al trabajo</li>
+      <li>Por qué vive aquí y no en otro sitio</li>
+    </ul>
+  </div>
+  <div class="caja gana">
+    <p style="margin:0"><b>Regla del juego:</b> si preguntas en inglés o pides la traducción, el vecino no entiende. No se enfada, simplemente no entiende. Busca otra forma con las palabras que ya tienes.</p>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="eti">Checklist · 90 segundos</div>
+  <h2>Cuatro cosas antes de abrir la boca.</h2>
+  <ul>
+    <li><b>¿Hay un <i>do</i> escondido?</b> Quítalo. No existe.</li>
+    <li><b>¿Hay algo entre la palabra y el verbo?</b> Quítalo o mándalo al final.</li>
+    <li><b>¿La palabra abre lo que quiero saber?</b> Cosa, persona, lugar, momento, manera, cantidad, razón.</li>
+    <li><b>¿Sube la voz al final?</b> Aunque esté todo bien, sin entonación no suena a pregunta.</li>
+  </ul>
+  <div class="caja error">
+    <p style="margin:0"><b>El fallo caro es el segundo.</b> El primero se corrige solo en dos semanas. El sujeto en medio se queda diez años si no se corta ahora.</p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="eti">30–40 · Escribes tú</div>
+  <h2>Diez preguntas. Diez minutos.</h2>
+  <p>Escribe diez preguntas para una persona que acabas de conocer. <b>Usa las siete palabras al menos una vez cada una.</b> El profesor no habla durante estos diez minutos.</p>
+  <div class="suyo" contenteditable="true" spellcheck="false" role="textbox" aria-label="Las diez preguntas del alumno"></div>
+  <p class="suave" style="margin-top:12px">Se puede escribir aquí o en papel. En papel es mejor: la mano recuerda más.</p>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <div class="eti">40–46 · Te corriges tú</div>
+  <h2>Tres pasadas, una cosa cada vez.</h2>
+  <ul>
+    <li><b>Primera:</b> subraya las siete palabras. ¿Están las siete? ¿Cuál falta?</li>
+    <li><b>Segunda:</b> tapa el verbo con el dedo. ¿Qué hay pegado a la palabra? Si no es el verbo, sobra.</li>
+    <li><b>Tercera:</b> lee las diez en voz alta seguidas. Las que te hagan dudar, márcalas con una cruz. Esas son las de la próxima sesión.</li>
+  </ul>
+  <div class="caja bien">
+    <p style="margin:0">Las que tienen cruz no están mal. Están sin automatizar, que es otra cosa y se arregla usándolas.</p>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <div class="eti">46–50 · Puente</div>
+  <h2>Te llevas tres cosas.</h2>
+  <ul>
+    <li><b>No hay ayudante.</b> El <i>do</i> inglés no se traduce: se borra.</li>
+    <li><b>Palabra y verbo, pegados.</b> Lo que se cuele en medio, sobra.</li>
+    <li><b>Siete palabras</b> te abren cualquier conversación.</li>
+  </ul>
+  <div class="caja gana">
+    <h3>Tarea</h3>
+    <p style="margin:0">Escribe <b>diez preguntas</b> para hacérselas a alguien de verdad esta semana — en una tienda, en el trabajo, a un vecino. Apunta al lado <b>qué te contestaron</b>. No importa si entendiste solo la mitad: apunta lo que pillaste.</p>
+  </div>
+  <p class="suave">La próxima sesión: comprar. Precios, cantidades y números — que es exactamente donde hacen falta <i>cuánto</i> y <i>cuántos</i>.</p>
+</section>
+
+</div>
+
+<div class="pie">
+  <button class="btn" id="bAnt" onclick="ir(-1)">← Anterior</button>
+  <span class="cuenta" id="cuenta">1 / 14</span>
+  <button class="btn" id="bSig" onclick="ir(1)">Siguiente →</button>
+</div>
+
+<script>
+/* ── navegación ── */
+const slides = document.querySelectorAll(".slide");
+let n = 0;
+function pinta(){
+  slides.forEach((s,i)=>s.classList.toggle("on", i===n));
+  document.getElementById("cuenta").textContent = (n+1)+" / "+slides.length;
+  document.getElementById("bAnt").disabled = n===0;
+  document.getElementById("bSig").disabled = n===slides.length-1;
+  window.scrollTo({top:0});
+}
+function ir(d){ n = Math.min(slides.length-1, Math.max(0, n+d)); pinta(); }
+document.addEventListener("keydown", e=>{
+  if(e.target.isContentEditable) return;
+  if(e.key==="ArrowRight") ir(1);
+  if(e.key==="ArrowLeft") ir(-1);
+});
+
+/* ── reloj ── */
+let seg=0, t=null;
+function pintaReloj(){
+  document.getElementById("reloj").textContent =
+    String((seg/60)|0).padStart(2,"0")+":"+String(seg%60).padStart(2,"0");
+}
+function reloj(){
+  if(t) return;
+  t = setInterval(()=>{ seg++; pintaReloj(); }, 1000);
+  document.getElementById("bReloj").textContent = "En marcha";
+}
+function parar(){ clearInterval(t); t=null; document.getElementById("bReloj").textContent="Seguir"; }
+
+/* ── drills ── */
+const D1 = [
+  {a:"¿Dónde vives?",            b:"¿Dónde do you vives?",    ok:"a"},
+  {a:"¿Qué tú quieres?",         b:"¿Qué quieres?",           ok:"b"},
+  {a:"¿Cuántos años tienes?",    b:"¿Cuántos años do tienes?",ok:"a"},
+  {a:"¿Cómo usted se llama?",    b:"¿Cómo se llama usted?",   ok:"b"},
+  {a:"¿Cuándo trabajas?",        b:"¿Cuándo tú trabajas?",    ok:"a"},
+  {a:"¿Por qué does estudias?",  b:"¿Por qué estudias?",      ok:"b"}
+];
+const D2 = [
+  {q:"Soy de Bogotá.",             a:"¿Dónde?",   b:"¿De dónde eres?", ok:"b"},
+  {q:"Trabajo en un hospital.",    a:"¿Dónde trabajas?", b:"¿Cómo trabajas?", ok:"a"},
+  {q:"Somos cuatro en casa.",      a:"¿Quiénes sois?",   b:"¿Cuántos sois en casa?", ok:"b"},
+  {q:"Porque mi mujer es española.",a:"¿Por qué vives aquí?", b:"¿Cuándo vives aquí?", ok:"a"},
+  {q:"En metro, cuarenta minutos.",a:"¿Cuándo vas al trabajo?", b:"¿Cómo vas al trabajo?", ok:"b"},
+  {q:"El lunes a las nueve.",      a:"¿Cuándo empiezas?", b:"¿Dónde empiezas?", ok:"a"}
+];
+function montaDrill(cont, datos, marca){
+  const z = document.getElementById(cont);
+  let hechos = 0;
+  z.innerHTML = datos.map((d,i)=>
+    `<div class="fila" data-i="${i}">
+       <div class="q">${d.q ? "💬 “"+d.q+"”" : "&nbsp;"}</div>
+       <button data-o="a">${d.a}</button>
+       <button data-o="b">${d.b}</button>
+     </div>`).join("");
+  z.querySelectorAll(".fila").forEach(f=>{
+    const d = datos[+f.dataset.i];
+    f.querySelectorAll("button").forEach(b=>{
+      b.onclick = ()=>{
+        if(f.classList.contains("res")) return;
+        f.classList.add("res");
+        f.querySelectorAll("button").forEach(x=>
+          x.classList.add(x.dataset.o===d.ok ? "bien" : "mal"));
+        hechos++;
+        document.getElementById(marca).textContent = hechos+" de "+datos.length+" resueltos";
+      };
+    });
+  });
+}
+montaDrill("drill1", D1, "m1");
+montaDrill("drill2", D2, "m2");
+pinta(); pintaReloj();
+</script>
+</body>
+</html>

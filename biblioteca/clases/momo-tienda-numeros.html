@@ -1,0 +1,1148 @@
+<!--META
+titulo: La tienda de Momo · Los números
+tema: los números del 1 al 10, hay, más (contar y sumar con frutas)
+objetivo: Cuenta del 1 al 10, dice cuántas frutas hay («hay cinco fresas») y resuelve sumas pequeñas diciendo «dos más uno, tres».
+nivel: A0
+edad: 6
+duracion: 50
+personaje: Momo
+serie: Momo (3 de 3)
+mecanicas: globos toca y escucha, contar tocando, llenar la cesta, sumas que se juntan, tren para ordenar, pesca (escucha y señala), dilo con los dedos
+repaso: frutas y «yo quiero» (Momo 1), colores
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La tienda de Momo · Los números</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --n1:#FF4757; --n2:#FF8C1A; --n3:#FFC61A; --n4:#2ED573; --n5:#1ABC9C;
+  --n6:#1E90FF; --n7:#5352ED; --n8:#A55EEA; --n9:#FF4FA3; --n10:#8D5524;
+  --ink:#3B2C4F; --madera:#C98A4B; --madera2:#A96A2E;
+  --display:'Baloo 2', system-ui, sans-serif;
+  --body:'Nunito', system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{min-height:100%;}
+body{
+  font-family:var(--body); color:var(--ink); overflow-x:hidden;
+  background:
+    radial-gradient(900px 500px at 8% 12%, #FFE3A3 0%, transparent 60%),
+    radial-gradient(800px 500px at 95% 20%, #FFC2DD 0%, transparent 55%),
+    radial-gradient(900px 600px at 20% 100%, #B9F3D0 0%, transparent 60%),
+    radial-gradient(800px 600px at 100% 100%, #C6CCFF 0%, transparent 55%),
+    #FFF6E6;
+  min-height:100dvh; padding:0 12px 30px;
+}
+button{font-family:inherit;color:inherit;}
+:focus-visible{outline:5px solid #1E90FF;outline-offset:4px;border-radius:14px;}
+
+/* ===== El toldo de la tienda (la firma visual) ===== */
+.toldo{
+  height:74px; margin:0 -12px;
+  background:repeating-linear-gradient(90deg,
+    var(--n1) 0 70px,#fff 70px 140px,var(--n6) 140px 210px,#fff 210px 280px,
+    var(--n4) 280px 350px,#fff 350px 420px,var(--n3) 420px 490px,#fff 490px 560px);
+  -webkit-mask:radial-gradient(circle 35px at 35px 39px,#000 99%,transparent) 0 0/70px 74px repeat-x, linear-gradient(#000,#000) 0 0/100% 40px no-repeat;
+          mask:radial-gradient(circle 35px at 35px 39px,#000 99%,transparent) 0 0/70px 74px repeat-x, linear-gradient(#000,#000) 0 0/100% 40px no-repeat;
+  filter:drop-shadow(0 6px 0 rgba(0,0,0,.12));
+  position:relative; z-index:2;
+}
+.letrero{
+  text-align:center; margin:-8px auto 10px; position:relative; z-index:3;
+  font-family:var(--display); font-weight:800; font-size:clamp(26px,5vw,42px); line-height:1;
+  background:var(--madera); color:#fff; padding:10px 28px 6px; border-radius:18px;
+  width:max-content; max-width:100%;
+  box-shadow:0 6px 0 var(--madera2); text-shadow:0 3px 0 rgba(0,0,0,.2);
+}
+.app{width:min(1000px,100%);margin:0 auto;}
+
+/* ===== Barra superior ===== */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+.stars{
+  font-family:var(--display);font-weight:800;font-size:clamp(22px,3.4vw,30px);
+  background:#fff;border-radius:999px;padding:6px 20px;box-shadow:0 6px 0 #FFC61A88;
+  display:flex;align-items:center;gap:8px;
+}
+.stars .num{color:var(--n2);min-width:30px;text-align:center;display:inline-block;}
+.stars.bump .num{animation:bump .5s;}
+@keyframes bump{40%{transform:scale(1.8) rotate(-10deg);}}
+.tools{display:flex;gap:8px;flex-wrap:wrap;}
+.tool{
+  border:none;cursor:pointer;background:#fff;border-radius:18px;
+  font-family:var(--display);font-weight:800;font-size:clamp(15px,2.2vw,19px);
+  padding:10px 14px;box-shadow:0 5px 0 rgba(0,0,0,.12);display:flex;align-items:center;gap:6px;
+}
+.tool:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.12);}
+.tool.on{background:#FFF3B0;box-shadow:0 5px 0 #E5B800;}
+#homeBtn{background:var(--n6);color:#fff;box-shadow:0 5px 0 #1265B8;}
+#homeBtn[hidden]{display:none;}
+
+/* ===== Momo ===== */
+.momo-wrap{display:flex;align-items:flex-end;gap:14px;margin:6px 0 16px;}
+.momo{
+  font-size:clamp(80px,14vw,130px);line-height:1;cursor:pointer;user-select:none;
+  filter:drop-shadow(0 8px 8px rgba(0,0,0,.18));
+  animation:breathe 3s ease-in-out infinite;border:none;background:none;
+}
+.momo.talk{animation:wiggle .45s ease-in-out infinite;}
+.momo.dance{animation:dance 1.4s ease-in-out;}
+@keyframes breathe{50%{transform:translateY(-6px) scale(1.03);}}
+@keyframes wiggle{25%{transform:rotate(-7deg);}75%{transform:rotate(7deg);}}
+@keyframes dance{
+  15%{transform:translateY(-40px) rotate(-15deg);}30%{transform:translateY(0) rotate(0);}
+  45%{transform:translateY(-40px) rotate(15deg);}60%{transform:translateY(0);}
+  80%{transform:scale(1.25) rotate(360deg);}
+}
+.bubble{
+  position:relative;flex:1;background:#fff;border-radius:28px;padding:16px 22px;
+  font-family:var(--display);font-weight:800;font-size:clamp(22px,3.8vw,34px);line-height:1.15;
+  box-shadow:0 8px 0 rgba(0,0,0,.08);min-height:70px;
+}
+.bubble::before{content:"";position:absolute;left:-16px;bottom:22px;border:13px solid transparent;border-right-color:#fff;}
+.bubble .l1{margin-top:4px;}
+
+/* ===== Apoyo en inglés y Modo profe ===== */
+.l1{display:none;font-family:var(--body);font-weight:800;font-size:clamp(15px,2.2vw,19px);color:#6B5A86;font-style:italic;}
+body.l1on .l1{display:block;}
+.profe{
+  display:none;background:#FFF59D;border:4px dashed #E0B800;border-radius:20px;
+  padding:14px 18px;margin:12px 0;font-size:clamp(15px,2vw,18px);line-height:1.45;font-weight:700;
+}
+.profe b{font-weight:900;}
+.profe .g{display:block;background:#fff8;border-radius:12px;padding:6px 10px;margin:6px 0;font-style:italic;}
+body.profeon .profe{display:block;}
+
+/* ===== Pantallas ===== */
+.screen{display:none;}
+.screen.active{display:block;animation:enter .4s cubic-bezier(.3,1.4,.6,1);}
+@keyframes enter{from{opacity:0;transform:translateY(20px) scale(.97);}}
+.head{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;}
+.head .he{font-size:clamp(46px,8vw,70px);line-height:1;}
+.head h2{font-family:var(--display);font-weight:800;font-size:clamp(28px,6vw,48px);line-height:1.05;}
+.screen > .l1{text-align:center;}
+.stage{margin-top:16px;}
+.panel{background:rgba(255,255,255,.7);border:5px solid #fff;border-radius:30px;padding:clamp(12px,2.5vw,24px);box-shadow:0 10px 30px rgba(80,50,120,.12);}
+
+/* Botones grandes */
+.big{
+  font-family:var(--display);font-weight:800;font-size:clamp(20px,3.2vw,28px);color:#fff;
+  border:none;border-radius:26px;cursor:pointer;padding:16px 40px;
+  background:var(--c,var(--n4));box-shadow:0 8px 0 rgba(0,0,0,.22);
+  text-shadow:0 2px 0 rgba(0,0,0,.18);transition:transform .08s,box-shadow .08s;
+}
+.big:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.22);}
+.center{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:16px;}
+.shake{animation:shake .45s;}
+@keyframes shake{20%{transform:translateX(-12px) rotate(-4deg);}40%{transform:translateX(12px) rotate(4deg);}60%{transform:translateX(-8px);}80%{transform:translateX(8px);}}
+.jump{animation:jumpy .6s;}
+@keyframes jumpy{40%{transform:translateY(-26px) scale(1.2);}}
+
+/* ===== Nombre y menú ===== */
+.gate{max-width:560px;margin:0 auto;text-align:center;}
+.gate input{
+  width:100%;margin-top:14px;font-family:var(--display);font-weight:800;font-size:clamp(24px,4vw,34px);
+  text-align:center;padding:14px;border-radius:24px;border:6px solid var(--n3);background:#fff;color:var(--ink);
+}
+.shelf{margin-top:18px;}
+.shelf-label{
+  font-family:var(--display);font-weight:800;font-size:clamp(20px,3vw,26px);
+  display:flex;align-items:center;gap:10px;margin:0 6px 8px;
+}
+.shelf-label::after{content:"";flex:1;height:10px;border-radius:6px;background:var(--madera);box-shadow:0 4px 0 var(--madera2);}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
+.card{
+  position:relative;display:flex;align-items:center;gap:14px;text-align:left;border:none;cursor:pointer;
+  background:var(--c);color:#fff;border-radius:28px;padding:14px 18px;
+  box-shadow:0 8px 0 rgba(0,0,0,.2);transition:transform .12s;
+}
+.card:hover{transform:translateY(-3px) rotate(-1deg);}
+.card:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(0,0,0,.2);}
+.card .ce{font-size:clamp(46px,8vw,62px);line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.15));background:#fff;border-radius:22px;width:clamp(70px,11vw,86px);aspect-ratio:1;display:grid;place-items:center;flex-shrink:0;}
+.card .ct{font-family:var(--display);font-weight:800;font-size:clamp(21px,3vw,26px);line-height:1.05;text-shadow:0 2px 0 rgba(0,0,0,.2);}
+.card .ct small{display:block;font-family:var(--body);font-weight:800;font-size:clamp(14px,1.8vw,16px);opacity:.95;margin-top:4px;text-shadow:none;}
+.card .ct .l1{color:#fff;opacity:.9;font-size:14px;}
+.card[data-k="certificado"]{color:var(--ink);} .card[data-k="certificado"] .ct{text-shadow:none;}
+.card{padding-bottom:30px !important;}
+.card .min{position:absolute;bottom:8px;left:auto;right:56px;font-weight:900;font-size:14px;background:rgba(255,255,255,.3);border-radius:999px;padding:2px 10px;}
+.card .done{position:absolute;right:12px;top:8px;font-size:34px;display:none;animation:bump .6s;}
+.card.hecho .done{display:block;}
+
+/* ===== 1. Globos ===== */
+.balloons{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,2vw,20px) clamp(8px,2vw,18px);padding:10px 0 50px;justify-items:center;}
+@media(max-width:560px){.balloons{grid-template-columns:repeat(4,1fr);}}
+.balloon{
+  width:clamp(68px,13vw,108px);aspect-ratio:.82;border:none;cursor:pointer;position:relative;
+  border-radius:50% 50% 47% 47%/56% 56% 44% 44%;
+  background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.75) 0 10%,transparent 11%),var(--c);
+  box-shadow:inset -10px -12px 0 rgba(0,0,0,.14);
+  animation:float 3.2s ease-in-out infinite;animation-delay:var(--d);
+  font-family:var(--display);font-weight:800;font-size:clamp(34px,6vw,54px);color:#fff;
+  text-shadow:0 3px 0 rgba(0,0,0,.28);
+}
+.balloon::before{content:"";position:absolute;left:50%;top:99%;transform:translateX(-50%);border:8px solid transparent;border-bottom-color:var(--c);border-top:0;}
+.balloon::after{content:"";position:absolute;left:50%;top:106%;width:2px;height:clamp(26px,5vw,42px);background:rgba(0,0,0,.25);}
+.balloon.seen{box-shadow:inset -10px -12px 0 rgba(0,0,0,.14),0 0 0 6px #fff,0 0 0 11px var(--c);}
+.balloon.boom{animation:boom .5s;}
+.balloon.lit{filter:brightness(1.2) drop-shadow(0 0 18px #FFE066);outline:6px solid #FFE066;outline-offset:4px;}
+@keyframes float{50%{transform:translateY(-12px) rotate(3deg);}}
+@keyframes boom{30%{transform:scale(1.45);}60%{transform:scale(.85);}}
+.show{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;min-height:160px;}
+.show .bignum{font-family:var(--display);font-weight:800;font-size:clamp(80px,20vw,150px);line-height:.9;color:var(--c);text-shadow:0 6px 0 rgba(0,0,0,.12);}
+.show .word{font-family:var(--display);font-weight:800;font-size:clamp(32px,6vw,52px);color:var(--c);}
+.show .row{display:flex;flex-wrap:wrap;gap:4px;max-width:520px;justify-content:center;}
+.show .row span{font-size:clamp(34px,6vw,52px);animation:popin .4s backwards;}
+@keyframes popin{from{transform:scale(0) rotate(-40deg);opacity:0;}}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap;}
+.dots i{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #0002;}
+.dots i.on{background:var(--c);border-color:var(--c);}
+
+/* ===== Frutas contables ===== */
+.fruits{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(6px,1.4vw,14px);min-height:130px;align-items:center;}
+.fr{
+  position:relative;border:none;background:#fff;cursor:pointer;border-radius:26px;
+  font-size:clamp(56px,10vw,92px);line-height:1;padding:10px;
+  box-shadow:0 7px 0 rgba(0,0,0,.1);animation:drop .5s cubic-bezier(.3,1.6,.5,1) backwards;
+}
+@keyframes drop{from{transform:translateY(-120px) scale(.4);opacity:0;}}
+.fr .badge{
+  position:absolute;top:-10px;right:-10px;min-width:42px;height:42px;border-radius:50%;
+  background:var(--c);color:#fff;font-family:var(--display);font-weight:800;font-size:26px;
+  display:grid;place-items:center;border:4px solid #fff;animation:bump .4s;
+}
+.fr.counted{background:#FFFBE0;}
+.fr.gone{animation:gone .45s forwards;}
+@keyframes gone{to{transform:translateY(-40px) scale(0) rotate(180deg);opacity:0;}}
+.opts{display:flex;justify-content:center;gap:clamp(14px,4vw,40px);margin-top:20px;flex-wrap:wrap;}
+.opt{
+  border:8px solid var(--c);background:#fff;border-radius:30px;cursor:pointer;
+  min-width:clamp(140px,26vw,210px);padding:10px 20px;box-shadow:0 8px 0 rgba(0,0,0,.12);
+  font-family:var(--display);font-weight:800;color:var(--c);
+}
+.opt b{display:block;font-size:clamp(64px,13vw,104px);line-height:.95;}
+.opt span{font-size:clamp(22px,3.4vw,30px);}
+.opt:active{transform:translateY(5px);}
+.opt.win{background:var(--c);color:#fff;animation:jumpy .6s;}
+
+/* ===== 3. Cesta ===== */
+.ticket{
+  display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap;
+  background:#fff;border:6px dashed var(--c);border-radius:26px;padding:10px 22px;margin:0 auto 14px;width:max-content;max-width:100%;
+  font-family:var(--display);font-weight:800;
+}
+.ticket .tn{font-size:clamp(64px,12vw,100px);color:var(--c);line-height:.9;}
+.ticket .te{font-size:clamp(56px,11vw,90px);}
+.ticket .tw{font-size:clamp(26px,4.4vw,40px);}
+.shop{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:stretch;}
+@media(max-width:640px){.shop{grid-template-columns:1fr;}}
+.crate{background:linear-gradient(var(--madera),var(--madera2));border-radius:26px;padding:14px;box-shadow:inset 0 -8px 0 rgba(0,0,0,.15);}
+.crate .fruits{min-height:220px;}
+.crate .fr{font-size:clamp(50px,8.5vw,78px);}
+.basket{
+  background:#FFF8E1;border:6px solid #E8B04A;border-radius:28px;padding:12px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:220px;
+}
+.basket .inside{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:90px;}
+.basket .inside span{font-size:clamp(40px,7vw,60px);animation:drop .45s cubic-bezier(.3,1.6,.5,1);}
+.basket .bk{font-size:clamp(80px,15vw,120px);line-height:1;}
+.basket .cnt{font-family:var(--display);font-weight:800;font-size:clamp(34px,6vw,50px);color:var(--c);}
+.basket.full{animation:jumpy .7s;}
+
+/* ===== 4. Sumas ===== */
+.sum{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.6vw,16px);flex-wrap:wrap;}
+.plate{
+  background:#fff;border-radius:50%;border:6px solid #FFD6E8;min-width:clamp(120px,22vw,190px);aspect-ratio:1;
+  display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;padding:12px;
+  box-shadow:0 8px 0 rgba(0,0,0,.08);
+}
+.plate span{font-size:clamp(38px,6.5vw,58px);line-height:1;animation:popin .4s backwards;position:relative;}
+.plate span.gone{animation:gone .45s forwards;}
+.op{font-family:var(--display);font-weight:800;text-align:center;line-height:.9;color:var(--n8);}
+.op b{display:block;font-size:clamp(60px,11vw,96px);}
+.op small{font-size:clamp(18px,2.8vw,24px);}
+.bowl{border-color:#E0CCFF;background:#FBF7FF;min-width:clamp(150px,26vw,230px);}
+.bowl .q{font-family:var(--display);font-weight:800;font-size:clamp(70px,12vw,110px);color:#C9B3F5;}
+.bowl span .badge{
+  position:absolute;top:-6px;right:-8px;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;
+  font-family:var(--display);font-size:18px;display:grid;place-items:center;border:3px solid #fff;
+}
+.sparkle{animation:sparkle 1s ease;}
+@keyframes sparkle{30%{box-shadow:0 0 0 14px #FFE066,0 0 40px 20px #FFE066;}}
+
+/* ===== 5. Tren ===== */
+.rail{position:relative;overflow:hidden;padding:18px 6px 26px;border-radius:26px;background:linear-gradient(#DFF6FF 70%,#B5E48C 70%);}
+.rail::after{content:"";position:absolute;left:0;right:0;bottom:16px;height:10px;background:repeating-linear-gradient(90deg,#7A4B25 0 14px,transparent 14px 34px),linear-gradient(#555,#555) 0 0/100% 4px no-repeat;}
+.train{display:flex;align-items:flex-end;gap:6px;min-height:clamp(110px,16vw,140px);position:relative;z-index:1;}
+.train.go{animation:drive 2.2s ease-in forwards;}
+@keyframes drive{15%{transform:translateX(24px);}100%{transform:translateX(-130vw);}}
+.engine{font-size:clamp(80px,14vw,120px);line-height:1;margin-bottom:2px;}
+.train.go::after{content:"💨💨";position:absolute;right:-70px;top:10px;font-size:44px;}
+.wagon{
+  position:relative;border:none;cursor:pointer;background:var(--c);color:#fff;border-radius:18px 18px 12px 12px;
+  min-width:clamp(68px,11vw,100px);padding:6px 8px 14px;margin-bottom:12px;text-align:center;
+  font-family:var(--display);font-weight:800;box-shadow:inset 0 -8px 0 rgba(0,0,0,.18);
+  text-shadow:0 2px 0 rgba(0,0,0,.25);
+}
+.wagon b{display:block;font-size:clamp(40px,7vw,62px);line-height:1;}
+.wagon span{font-size:clamp(16px,2.4vw,22px);}
+.wagon::after{
+  content:"";position:absolute;left:8%;right:8%;bottom:-14px;height:24px;
+  background:radial-gradient(circle at 22% 50%,#333 0 10px,#999 10px 12px,transparent 13px),radial-gradient(circle at 78% 50%,#333 0 10px,#999 10px 12px,transparent 13px);
+}
+.train .wagon{animation:attach .45s cubic-bezier(.3,1.6,.5,1);cursor:default;}
+@keyframes attach{from{transform:translateY(-80px) rotate(-12deg);opacity:.3;}}
+.yard{display:flex;flex-wrap:wrap;gap:clamp(12px,3vw,26px);justify-content:center;margin-top:24px;padding-bottom:18px;}
+.yard .wagon{animation:bob 2.4s ease-in-out infinite;animation-delay:var(--d);}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg);}}
+
+/* ===== 6. Pesca ===== */
+.pond{
+  position:relative;height:clamp(380px,58vh,470px);border-radius:34px;overflow:hidden;
+  background:
+    radial-gradient(circle at 20% 90%,#ffffff33 0 30px,transparent 31px),
+    radial-gradient(circle at 80% 70%,#ffffff22 0 20px,transparent 21px),
+    linear-gradient(#8FE3FF,#1E90FF 70%,#1565C0);
+  border:6px solid #fff;box-shadow:0 10px 30px rgba(0,60,140,.25);
+}
+.pond::before{content:"🌿";position:absolute;left:10px;bottom:-6px;font-size:70px;}
+.pond::after{content:"🪸";position:absolute;right:14px;bottom:-4px;font-size:64px;}
+.fish{
+  position:absolute;left:2%;border:none;background:none;cursor:pointer;
+  animation:swim var(--dur) ease-in-out infinite alternate;animation-delay:var(--dl);
+  display:flex;flex-direction:column;align-items:center;
+}
+@keyframes swim{from{left:2%;}to{left:calc(98% - clamp(110px,18vw,160px));}}
+.fish .fe{display:inline-block;font-size:clamp(70px,13vw,110px);line-height:1;animation:flip calc(var(--dur) * 2) step-end infinite;animation-delay:var(--dl);}
+@keyframes flip{0%{transform:scaleX(-1);}50%{transform:scaleX(1);}}
+.fish .tag{
+  font-family:var(--display);font-weight:800;font-size:clamp(34px,6vw,50px);color:#fff;background:var(--c);
+  border:5px solid #fff;border-radius:50%;width:clamp(62px,10vw,80px);aspect-ratio:1;display:grid;place-items:center;
+  margin-bottom:-14px;position:relative;z-index:1;text-shadow:0 2px 0 rgba(0,0,0,.25);
+}
+.fish.caught{animation:none !important;transition:transform .7s cubic-bezier(.3,1.5,.6,1),opacity .7s .3s;transform:translateY(-160%) rotate(-25deg) scale(1.2);opacity:0;}
+.fish.nope{opacity:.45;}
+.splash{position:absolute;font-size:70px;pointer-events:none;animation:splash .8s forwards;}
+@keyframes splash{from{transform:scale(.3);opacity:1;}to{transform:scale(1.6) translateY(-30px);opacity:0;}}
+
+/* ===== 7. Dedos ===== */
+.talk{text-align:center;}
+.talk .bignum{font-family:var(--display);font-weight:800;font-size:clamp(90px,20vw,150px);line-height:.9;color:var(--c);text-shadow:0 6px 0 rgba(0,0,0,.12);}
+.talk .hands{font-size:clamp(56px,10vw,86px);letter-spacing:-6px;margin:6px 0;}
+.talk .model{font-family:var(--display);font-weight:800;font-size:clamp(28px,5vw,44px);}
+.talk .cake{font-size:clamp(80px,20vw,150px);line-height:1;}
+.talk .candles{font-size:clamp(30px,6vw,46px);}
+.hidden-word{visibility:hidden;}
+.progress{text-align:center;font-weight:900;margin-top:10px;font-size:18px;opacity:.7;}
+
+/* ===== Ganar ===== */
+.win-bg{position:fixed;inset:0;background:rgba(59,44,79,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px;}
+.win-bg.on{display:flex;}
+.win{
+  background:#fff;border-radius:36px;padding:26px clamp(20px,5vw,50px);text-align:center;max-width:520px;width:100%;
+  border:8px solid var(--n3);animation:winpop .6s cubic-bezier(.3,1.6,.5,1);
+}
+@keyframes winpop{from{transform:scale(.3) rotate(-12deg);}}
+.win .we{font-size:clamp(80px,20vw,140px);line-height:1;animation:jumpy 1s infinite;}
+.win h3{font-family:var(--display);font-weight:800;font-size:clamp(32px,6vw,52px);line-height:1.05;}
+.win .plus{font-family:var(--display);font-weight:800;font-size:clamp(24px,4vw,34px);color:var(--n2);}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60;}
+
+/* ===== Certificado ===== */
+.cert{
+  background:#fff;border:10px double var(--n8);outline:6px solid var(--n3);outline-offset:6px;
+  border-radius:24px;padding:clamp(18px,4vw,40px);text-align:center;margin:10px;
+}
+.cert h3{font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,50px);color:var(--n8);line-height:1;}
+.cert .who{font-family:var(--display);font-weight:800;font-size:clamp(46px,10vw,86px);color:var(--n1);line-height:1;margin:10px 0;}
+.cert p{font-weight:800;font-size:clamp(17px,2.4vw,21px);}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0;}
+.chip{border:4px solid var(--c);color:var(--c);border-radius:999px;padding:4px 14px;font-family:var(--display);font-weight:800;font-size:clamp(19px,3vw,26px);background:#fff;}
+.chip.rep{border-style:dashed;}
+.deber{background:#FFF3B0;border-radius:18px;padding:12px;margin-top:14px;}
+.firma{display:flex;justify-content:space-around;margin-top:18px;font-weight:800;}
+
+/* ===== Plan ===== */
+.plan table{width:100%;border-collapse:collapse;font-size:clamp(15px,2vw,18px);background:#fff;border-radius:18px;overflow:hidden;}
+.plan th,.plan td{padding:10px 12px;border-bottom:2px solid #eee;text-align:left;vertical-align:top;}
+.plan th{background:var(--n7);color:#fff;font-family:var(--display);}
+.plan .obj{background:#FFF59D;border-radius:18px;padding:14px;margin-bottom:14px;font-weight:800;line-height:1.5;}
+
+@media print{
+  body{background:#fff;padding:0;}
+  body *{visibility:hidden;}
+  .cert,.cert *{visibility:visible;}
+  .cert{position:absolute;left:0;top:0;right:0;}
+  .noprint{display:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;}
+}
+</style>
+</head>
+<body>
+<div class="toldo" aria-hidden="true"></div>
+<div class="letrero">🐵 La tienda de Momo</div>
+
+<div class="app">
+  <div class="top">
+    <div class="stars" id="starBox" aria-label="Estrellas">⭐ <span class="num" id="starNum">0</span></div>
+    <div class="tools">
+      <button class="tool" id="homeBtn" hidden>🏠 Menú</button>
+      <button class="tool on" id="soundBtn" title="Sonido">🔊</button>
+      <button class="tool" id="l1Btn" title="Apoyo en inglés">🇬🇧 English</button>
+      <button class="tool" id="profeBtn" title="Modo profe">👩‍🏫 Profe</button>
+    </div>
+  </div>
+
+  <div class="momo-wrap">
+    <button class="momo" id="momo" aria-label="Momo, toca para escuchar otra vez">🐵</button>
+    <div class="bubble"><div id="bubble">¡Hola! Yo soy Momo.</div><div class="l1" id="bubbleEn">Hi! I'm Momo.</div></div>
+  </div>
+
+  <section class="screen active" id="s-inicio">
+    <div class="gate" id="gate">
+      <div class="head"><span class="he">🍎🔢</span><h2>¿Cómo te llamas?</h2></div>
+      <p class="l1">What's your name?</p>
+      <input id="nameInput" type="text" maxlength="16" placeholder="Me llamo…" autocomplete="off">
+      <div class="center"><button class="big" id="nameGo" style="--c:var(--n4)">¡Vamos! 🚀</button></div>
+      <div class="profe">
+        <b>Antes de empezar.</b> Escribe el nombre del niño (o déjale teclearlo). Di:
+        <span class="g">«Hola, ¿cómo te llamas? … ¡Me llamo Momo! Hoy Momo abre su tienda de frutas y vamos a contar.»</span>
+        Enciende 🇬🇧 solo si no entiende la primera orden después de señalarla dos veces. El menú se puede jugar en cualquier orden: el número de cada tarjeta es el orden sugerido.
+      </div>
+    </div>
+    <div id="menu" hidden></div>
+  </section>
+
+  <div id="screens"></div>
+</div>
+
+<div class="win-bg" id="winBg" role="dialog" aria-modal="true">
+  <div class="win">
+    <div class="we" id="winEmo">🎉</div>
+    <h3 id="winTitle">¡Muy bien!</h3>
+    <p class="l1" style="display:none" id="winEn">Great job!</p>
+    <div class="plus">+3 ⭐</div>
+    <div class="center">
+      <button class="big" id="winMenu" style="--c:var(--n6)">🏠 Menú</button>
+      <button class="big" id="winAgain" style="--c:var(--n2)">🔁 Otra vez</button>
+    </div>
+  </div>
+</div>
+<canvas id="confetti"></canvas>
+
+<script>
+/* =================================================================
+   DATOS
+   ================================================================= */
+const NUM = [
+  {n:1, w:'uno',    en:'one',   c:'var(--n1)',  k:'1️⃣'},
+  {n:2, w:'dos',    en:'two',   c:'var(--n2)',  k:'2️⃣'},
+  {n:3, w:'tres',   en:'three', c:'var(--n3)',  k:'3️⃣'},
+  {n:4, w:'cuatro', en:'four',  c:'var(--n4)',  k:'4️⃣'},
+  {n:5, w:'cinco',  en:'five',  c:'var(--n5)',  k:'5️⃣'},
+  {n:6, w:'seis',   en:'six',   c:'var(--n6)',  k:'6️⃣'},
+  {n:7, w:'siete',  en:'seven', c:'var(--n7)',  k:'7️⃣'},
+  {n:8, w:'ocho',   en:'eight', c:'var(--n8)',  k:'8️⃣'},
+  {n:9, w:'nueve',  en:'nine',  c:'var(--n9)',  k:'9️⃣'},
+  {n:10,w:'diez',   en:'ten',   c:'var(--n10)', k:'🔟'},
+];
+// Repaso de Momo 1: frutas. Mantienen su emoji real.
+const FR = {
+  manzana:{e:'🍎', s:'manzana', p:'manzanas', f:true,  en:'apples'},
+  platano:{e:'🍌', s:'plátano', p:'plátanos', f:false, en:'bananas'},
+  fresa:  {e:'🍓', s:'fresa',   p:'fresas',   f:true,  en:'strawberries'},
+  naranja:{e:'🍊', s:'naranja', p:'naranjas', f:true,  en:'oranges'},
+  limon:  {e:'🍋', s:'limón',   p:'limones',  f:false, en:'lemons'},
+  kiwi:   {e:'🥝', s:'kiwi',    p:'kiwis',    f:false, en:'kiwis'},
+};
+const FK = Object.keys(FR);
+const N = n => NUM[n-1];
+function nw(n, fk){ if(n===1 && fk) return FR[fk].f ? 'una' : 'un'; return N(n).w; }
+function cant(n, fk){ const f = FR[fk]; return nw(n,fk)+' '+(n===1 ? f.s : f.p); }
+
+const ACTS = [
+  {k:'globos', g:'aprendo', e:'🎈', t:'Globos de números', d:'Toca, escucha y repite', den:'Tap, listen, repeat', m:6, c:'var(--n1)',
+   o:'Toca y escucha', oen:'Tap and listen'},
+  {k:'cuantas', g:'juego', e:'🍓', t:'¿Cuántas hay?', d:'Cuenta las frutas', den:'Count the fruit', m:8, c:'var(--n2)',
+   o:'¿Cuántas hay?', oen:'How many are there?'},
+  {k:'cesta', g:'juego', e:'🧺', t:'Llena la cesta', d:'Dale a Momo lo que quiere', den:'Give Momo what he wants', m:8, c:'var(--n4)',
+   o:'Llena la cesta', oen:'Fill the basket'},
+  {k:'sumas', g:'juego', e:'✨', t:'Sumas mágicas', d:'Junta las frutas y cuenta', den:'Put them together and count', m:7, c:'var(--n8)',
+   o:'Junta y cuenta', oen:'Put together and count'},
+  {k:'tren', g:'juego', e:'🚂', t:'El tren de Momo', d:'Ordena los vagones', den:'Put the wagons in order', m:6, c:'var(--n6)',
+   o:'Ordena el tren', oen:'Put the train in order'},
+  {k:'pesca', g:'juego', e:'🎣', t:'¡A pescar!', d:'Escucha y pesca el número', den:'Listen and catch the number', m:6, c:'var(--n5)',
+   o:'Escucha y pesca', oen:'Listen and catch'},
+  {k:'dedos', g:'hablo', e:'🖐️', t:'Dilo con los dedos', d:'Habla con tu profe', den:'Talk with your teacher', m:6, c:'var(--n9)',
+   o:'Dilo en voz alta', oen:'Say it out loud'},
+  {k:'certificado', g:'final', e:'🏆', t:'Mi certificado', d:'Mira todo lo que sabes', den:'See everything you know', m:3, c:'var(--n3)',
+   o:'¡Mi certificado!', oen:'My certificate!'},
+  {k:'plan', g:'final', e:'📋', t:'Plan de clase', d:'Para el profe', den:'For the teacher', m:0, c:'var(--n10)',
+   o:'Plan de clase', oen:'Lesson plan'},
+];
+const SHELVES = {aprendo:'🌱 Aprendo', juego:'🎮 Juego', hablo:'🗣️ Hablo', final:'🏆 Final'};
+
+const PROFE = {
+  globos:`<b>Vocabulario nuevo (1-10).</b> Toca tú el primer globo:
+    <span class="g">«Mira: ¡uno! Repite: uno.»</span>
+    Que el niño repita en voz alta cada número <b>antes</b> de tocar el siguiente. Al final pulsa <b>🎵 Cuenta conmigo</b> y contad juntos con los dedos.
+    <b>Criterio:</b> si después de «Cuenta conmigo» no dice solo del 1 al 5, repítelo una vez más y ve a <b>6. ¡A pescar!</b> (solo escuchar). Deja «Dilo con los dedos» para el final.`,
+  cuantas:`<b>Contar tocando.</b>
+    <span class="g">«¡Vamos a contar! Toca cada fresa: uno, dos, tres… ¿Cuántas hay?»</span>
+    Cuando acierte, haz que diga la frase entera: <span class="g">«Hay cinco fresas.»</span>
+    Si se equivoca, el juego cuenta solo en voz alta; cuenta tú con él.
+    <b>Criterio:</b> si falla dos rondas seguidas, cuenta tú señalando con el cursor y salta a <b>3. Llena la cesta</b>, que trabaja números pequeños.`,
+  cesta:`<b>Repaso de Momo 1 («yo quiero» + frutas).</b>
+    <span class="g">«Momo quiere tres fresas. ¡Dame tres fresas! Uno, dos, tres.»</span>
+    Al llenar la cesta, pídele: <span class="g">«Ahora tú: yo quiero tres fresas.»</span>
+    <b>Criterio:</b> si toca la fruta equivocada dos veces en la misma ronda, para, señala y pregunta <span class="g">«¿Es fresa o limón?»</span>. Si vuelve a fallar en la ronda siguiente, repasa 2 minutos las frutas de la clase anterior.`,
+  sumas:`<b>Un poquito de mates.</b> La meta de lengua es la palabra <b>«más»</b>, no el cálculo.
+    <span class="g">«Dos fresas más una fresa… ¡Juntamos! ¿Cuántas son?»</span>
+    Usa tus dedos: dos en una mano, uno en la otra, y júntalas.
+    Al acertar, que lo diga: <span class="g">«Dos más uno, tres.»</span>
+    <b>Criterio:</b> si falla las rondas 4 y 5, termina esa ronda contando en voz alta con él y pasa a <b>5. El tren</b>. No hagas la ronda 6.`,
+  tren:`<b>Ordenar 1-5 y 6-10.</b>
+    <span class="g">«¿Dónde está el uno? … ¡Busca el dos!»</span>
+    Cuando el tren sale, decid juntos muy rápido: <span class="g">«¡Chu-chu! Uno, dos, tres, cuatro, cinco.»</span>
+    <b>Criterio:</b> si en la segunda ronda (6-10) tarda más de 20 segundos por vagón, di tú el número señalándolo y déjale solo tocar.`,
+  pesca:`<b>Escucha pura.</b> No señales el pez. Botón <b>👂</b> para repetir.
+    <span class="g">«¡Escucha! Pesca el siete.»</span>
+    Cuando pesque, que repita el número en voz alta.
+    <b>Criterio:</b> si falla el mismo número dos veces, apúntalo: abre la próxima clase con ese número.`,
+  dedos:`<b>Hablar. Tú decides si cuenta.</b> Primero la edad:
+    <span class="g">«¿Cuántos años tienes? — Tengo seis años.»</span>
+    Luego, con cada número: <span class="g">«Dilo en voz alta y enséñame los dedos.»</span>
+    Pulsa <b>✓ ¡Lo dijo!</b> solo si dice el número entero sin ayuda (el acento no importa). Si no, <b>🔁 Otra vez</b>: Momo lo dice despacio.
+    <b>Criterio:</b> si necesita «Otra vez» tres veces seguidas, dilo tú, que lo repita, y pulsa «Lo dijo».`,
+  certificado:`<b>Cierre.</b>
+    <span class="g">«¡Mira todo lo que sabes! Léeme los números.»</span>
+    Que lea en voz alta del 1 al 10 señalando cada uno. Imprime o haz captura de pantalla.
+    <b>Deber:</b> contar 10 juguetes en casa en español y decírselo a su familia.`,
+  plan:`Esta pantalla es solo para ti. El niño no necesita verla.`,
+};
+
+/* =================================================================
+   ESTADO
+   ================================================================= */
+let stars = 0, childName = '', soundOn = true, current = 'inicio', lastLine = {es:'',en:''};
+const done = new Set();
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const rand = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let token = 0; // cambia al salir de una actividad: detiene timers viejos
+const alive = t => t === token;
+
+/* =================================================================
+   VOZ
+   ================================================================= */
+let voz = null;
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  voz = vs.find(v=>/es-(ES|MX|US|419)/i.test(v.lang)) || vs.find(v=>/^es/i.test(v.lang)) || null;
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text, rate=0.9){
+  if(!soundOn || !('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/[^\p{L}\p{N}\s¡!¿?,.]/gu,''));
+  u.lang = 'es-ES'; u.rate = rate; u.pitch = 1.15;
+  if(voz) u.voice = voz;
+  talking(true); u.onend = () => talking(false); u.onerror = () => talking(false);
+  speechSynthesis.speak(u);
+}
+const momo = $('#momo');
+function talking(on){ if(!reduced) momo.classList.toggle('talk', on); }
+function line(es, en, speak=true, sayText){
+  $('#bubble').textContent = es; $('#bubbleEn').textContent = en || '';
+  lastLine = {es: sayText || es, en};
+  if(speak) say(sayText || es);
+}
+momo.addEventListener('click', () => say(lastLine.es));
+function momoDance(){ momo.classList.remove('dance','talk'); void momo.offsetWidth; momo.classList.add('dance'); setTimeout(()=>momo.classList.remove('dance'),1500); }
+
+/* =================================================================
+   SONIDOS (sintetizados, sin archivos)
+   ================================================================= */
+let AC = null, NB = null;
+function ac(){
+  if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } }
+  if(AC.state === 'suspended') AC.resume();
+  return AC;
+}
+function osc({f=440,f2=null,t=0,d=.2,type='triangle',v=.2,vib=0}){
+  const a = ac(); if(!a || !soundOn) return;
+  const t0 = a.currentTime + t;
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f,t0);
+  if(f2) o.frequency.exponentialRampToValueAtTime(f2, t0+d);
+  if(vib){ const l=a.createOscillator(), lg=a.createGain(); l.frequency.value=vib; lg.gain.value=f*.08; l.connect(lg); lg.connect(o.frequency); l.start(t0); l.stop(t0+d); }
+  g.gain.setValueAtTime(.0001,t0); g.gain.exponentialRampToValueAtTime(v,t0+.015); g.gain.exponentialRampToValueAtTime(.0001,t0+d);
+  o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0+d+.03);
+}
+function noise({t=0,d=.2,v=.3,type='bandpass',f=1000,f2=null,q=1}){
+  const a = ac(); if(!a || !soundOn) return;
+  const t0 = a.currentTime + t;
+  if(!NB){ NB = a.createBuffer(1, a.sampleRate*2, a.sampleRate); const ch = NB.getChannelData(0); for(let i=0;i<ch.length;i++) ch[i] = Math.random()*2-1; }
+  const s = a.createBufferSource(); s.buffer = NB;
+  const fl = a.createBiquadFilter(); fl.type = type; fl.frequency.setValueAtTime(f,t0); if(f2) fl.frequency.exponentialRampToValueAtTime(f2,t0+d); fl.Q.value = q;
+  const g = a.createGain(); g.gain.setValueAtTime(v,t0); g.gain.exponentialRampToValueAtTime(.0001,t0+d);
+  s.connect(fl); fl.connect(g); g.connect(a.destination); s.start(t0); s.stop(t0+d+.03);
+}
+function aplausos(t0){ for(let i=0;i<45;i++) noise({t:t0+Math.random()*1.4, d:.03, v:.28, f:1000+Math.random()*1800, q:1.5}); }
+const SFX = {
+  pop(){ osc({f:900,f2:160,d:.13,type:'sine',v:.3}); },
+  tick(n){ osc({f:392*Math.pow(1.0595,n*2),d:.14,type:'triangle',v:.22}); },   // cada número suena más agudo
+  coin(){ osc({f:988,d:.08,type:'square',v:.1}); osc({f:1319,t:.08,d:.32,type:'square',v:.1}); },
+  boing(){ osc({f:130,f2:420,d:.38,type:'sine',v:.3,vib:14}); },
+  splash(){ noise({d:.55,v:.5,type:'lowpass',f:3500,f2:250}); osc({f:500,f2:1300,d:.15,type:'sine',v:.14}); },
+  whoosh(){ noise({d:.35,v:.3,f:300,f2:3000,q:2}); },
+  chuchu(){ for(let i=0;i<5;i++) noise({t:i*.17,d:.11,v:.35,f:1400,q:.8}); osc({f:587,t:.9,d:.7,type:'sine',v:.18,vib:6}); osc({f:740,t:.9,d:.7,type:'sine',v:.13,vib:6}); },
+};
+// Celebraciones al terminar una actividad: van rotando para que siempre sorprendan
+const CELEB = [
+  {emo:'🎺', play(){ [523,659,784].forEach((f,i)=>osc({f,t:i*.13,d:.15,type:'square',v:.09})); osc({f:1047,t:.4,d:.8,type:'square',v:.1,vib:5}); osc({f:784,t:.4,d:.8,type:'triangle',v:.12}); aplausos(1.1); }},
+  {emo:'🥁', play(){ for(let i=0;i<20;i++) noise({t:i*.045,d:.05,v:.08+i*.02,f:220,q:1}); noise({t:.95,d:1.3,v:.4,type:'highpass',f:5000}); [523,659,784,1047].forEach(f=>osc({f,t:.95,d:1,type:'triangle',v:.09})); }},
+  {emo:'🥳', play(){ osc({f:400,f2:1900,d:.5,type:'sine',v:.25}); osc({f:1900,f2:600,t:.55,d:.25,type:'sine',v:.2}); osc({f:392,t:.9,d:.18,type:'sawtooth',v:.07}); osc({f:523,t:1.1,d:.55,type:'sawtooth',v:.08,vib:7}); aplausos(1.6); }},
+  {emo:'🐵', play(){ [784,988,1175,1568,1175,1568,2093].forEach((f,i)=>osc({f,t:i*.08,d:.12,type:'sine',v:.2})); osc({f:300,f2:900,t:.65,d:.3,type:'sine',v:.25,vib:18}); osc({f:900,f2:240,t:.95,d:.45,type:'sine',v:.2,vib:18}); }},
+];
+let celebIx = Math.floor(Math.random()*CELEB.length);
+
+/* =================================================================
+   CONFETI (frutas y números que llueven)
+   ================================================================= */
+const cv = $('#confetti'), cx = cv.getContext('2d');
+let parts = [], raf = null;
+function confetti(){
+  if(reduced) return;
+  cv.width = innerWidth; cv.height = innerHeight;
+  const bits = ['🍎','🍌','🍓','🍊','🍋','🥝','⭐','1','2','3','4','5','6','7','8','9','10'];
+  const cols = ['#FF4757','#FF8C1A','#FFC61A','#2ED573','#1ABC9C','#1E90FF','#5352ED','#A55EEA','#FF4FA3'];
+  for(let i=0;i<120;i++) parts.push({
+    x:Math.random()*cv.width, y:-20-Math.random()*cv.height*.5, vx:(Math.random()-.5)*4, vy:2+Math.random()*4,
+    r:Math.random()*6, vr:(Math.random()-.5)*.2, s:18+Math.random()*22,
+    b: Math.random()<.45 ? bits[Math.floor(Math.random()*bits.length)] : null, c:cols[i%cols.length], life:0
+  });
+  if(!raf) loop();
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy; p.vy+=.06; p.r+=p.vr; p.life++;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r);
+    if(p.b){ cx.font = `800 ${p.s}px "Baloo 2", sans-serif`; cx.fillStyle = p.c; cx.textAlign='center'; cx.fillText(p.b,0,0); }
+    else { cx.fillStyle = p.c; cx.fillRect(-p.s/4,-p.s/8,p.s/2,p.s/4); }
+    cx.restore();
+  });
+  parts = parts.filter(p=>p.y < cv.height+40 && p.life < 400);
+  if(parts.length){ raf = requestAnimationFrame(loop); } else { raf = null; cx.clearRect(0,0,cv.width,cv.height); }
+}
+
+/* =================================================================
+   ESTRELLAS, NAVEGACIÓN, BOTONES
+   ================================================================= */
+function addStar(n=1){
+  stars += n; $('#starNum').textContent = stars;
+  const b = $('#starBox'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+}
+function finish(k){
+  done.add(k);
+  const card = document.querySelector(`.card[data-k="${k}"]`); if(card) card.classList.add('hecho');
+  addStar(3);
+  const c = CELEB[celebIx++ % CELEB.length];
+  c.play(); confetti(); momoDance();
+  $('#winEmo').textContent = c.emo;
+  $('#winTitle').textContent = `¡Muy bien, ${childName}!`;
+  $('#winEn').style.display = document.body.classList.contains('l1on') ? 'block' : 'none';
+  $('#winBg').classList.add('on');
+  line(`¡Lo lograste, ${childName}! 🎉`, 'You did it!', false);
+  setTimeout(()=>say(`¡Muy bien, ${childName}!`), 1700);
+  setTimeout(()=>$('#winMenu').focus(), 50);
+}
+$('#winMenu').onclick = () => { $('#winBg').classList.remove('on'); go('inicio'); };
+$('#winAgain').onclick = () => { $('#winBg').classList.remove('on'); go(current); };
+
+$('#soundBtn').onclick = e => { soundOn = !soundOn; e.currentTarget.textContent = soundOn ? '🔊' : '🔇'; e.currentTarget.classList.toggle('on', soundOn); if(!soundOn) speechSynthesis.cancel(); };
+$('#l1Btn').onclick = e => { document.body.classList.toggle('l1on'); e.currentTarget.classList.toggle('on'); };
+$('#profeBtn').onclick = e => { document.body.classList.toggle('profeon'); e.currentTarget.classList.toggle('on'); };
+$('#homeBtn').onclick = () => go('inicio');
+
+// Construye las pantallas de actividad a partir de ACTS
+(function buildScreens(){
+  const box = $('#screens');
+  ACTS.forEach(a=>{
+    const s = document.createElement('section');
+    s.className = 'screen'; s.id = 's-'+a.k;
+    s.innerHTML = `<div class="head"><span class="he">${a.e}</span><h2>${a.o}</h2></div>
+      <p class="l1">${a.oen}</p><div class="profe">${PROFE[a.k]}</div><div class="stage" id="st-${a.k}"></div>`;
+    box.appendChild(s);
+  });
+  const menu = $('#menu');
+  Object.entries(SHELVES).forEach(([g,label])=>{
+    const sh = document.createElement('div'); sh.className = 'shelf';
+    sh.innerHTML = `<div class="shelf-label">${label}</div><div class="cards"></div>`;
+    ACTS.filter(a=>a.g===g).forEach(a=>{
+      const i = ACTS.indexOf(a)+1;
+      const b = document.createElement('button');
+      b.className = 'card'; b.dataset.k = a.k; b.style.setProperty('--c', a.c);
+      b.innerHTML = `<span class="ce">${a.e}</span><span class="ct">${i}. ${a.t}<small>${a.d}</small><span class="l1">${a.den}</span></span>
+        ${a.m ? `<span class="min">${a.m} min</span>` : ''}<span class="done">✅</span>`;
+      b.onclick = () => { SFX.pop(); go(a.k); };
+      sh.querySelector('.cards').appendChild(b);
+    });
+    menu.appendChild(sh);
+  });
+})();
+
+const START = {};
+function go(k){
+  token++; if(window.speechSynthesis) speechSynthesis.cancel();
+  current = k;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $('#s-'+k).classList.add('active');
+  $('#homeBtn').hidden = (k === 'inicio');
+  scrollTo({top:0, behavior: reduced ? 'auto' : 'smooth'});
+  if(k === 'inicio'){
+    if(childName) line(`¿Qué jugamos, ${childName}?`, 'What shall we play?');
+    return;
+  }
+  START[k] && START[k]();
+}
+
+// Nombre
+function enter(){
+  ac(); // desbloquea el audio con el primer toque
+  childName = $('#nameInput').value.trim() || 'Amigo';
+  $('#gate').hidden = true; $('#menu').hidden = false;
+  momoDance(); SFX.coin();
+  line(`¡Hola, ${childName}! Hoy abro mi tienda. ¡Vamos a contar frutas! 🍎`, `Hi ${childName}! Today I open my shop. Let's count fruit!`);
+}
+$('#nameGo').onclick = enter;
+$('#nameInput').addEventListener('keydown', e => { if(e.key==='Enter') enter(); });
+
+/* =================================================================
+   1. GLOBOS DE NÚMEROS
+   ================================================================= */
+START.globos = function(){
+  const st = $('#st-globos'), t = token;
+  const seen = new Set();
+  st.innerHTML = `<div class="balloons" id="gb"></div>
+    <div class="panel"><div class="show" id="gshow"><span style="font-size:clamp(60px,12vw,100px)">👆</span></div>
+    <div class="dots" id="gdots"></div></div>
+    <div class="center"><button class="big" id="gcount" style="--c:var(--n7)">🎵 Cuenta conmigo</button></div>`;
+  const gb = $('#gb'), dots = $('#gdots');
+  NUM.forEach((x,i)=>{
+    const b = document.createElement('button');
+    b.className = 'balloon'; b.style.setProperty('--c', x.c); b.style.setProperty('--d', (-i*.37)+'s');
+    b.textContent = x.n; b.setAttribute('aria-label', x.w);
+    b.onclick = () => tapBalloon(x, b);
+    gb.appendChild(b);
+    const d = document.createElement('i'); d.style.setProperty('--c', x.c); dots.appendChild(d);
+  });
+  function showNum(x){
+    const fk = FK[(x.n-1) % FK.length];
+    $('#gshow').innerHTML = `<div class="bignum" style="--c:${x.c}">${x.n}</div>
+      <div><div class="word" style="--c:${x.c}">${x.w}</div><div class="l1">${x.en}</div>
+      <div class="row">${Array.from({length:x.n},(_,i)=>`<span style="animation-delay:${i*.07}s">${FR[fk].e}</span>`).join('')}</div></div>`;
+  }
+  function tapBalloon(x, b){
+    b.classList.remove('boom'); void b.offsetWidth; b.classList.add('boom','seen');
+    SFX.tick(x.n); say(x.w); showNum(x);
+    seen.add(x.n); dots.children[x.n-1].classList.add('on');
+    if(seen.size === 10 && !st.dataset.won){
+      st.dataset.won = 1;
+      setTimeout(()=>{ if(alive(t)) finish('globos'); }, 1400);
+    }
+  }
+  $('#gcount').onclick = async () => {
+    const my = token;
+    for(const x of NUM){
+      if(!alive(my)) return;
+      const b = gb.children[x.n-1];
+      b.classList.add('lit'); SFX.tick(x.n); say(x.w, 1); showNum(x);
+      await wait(850); b.classList.remove('lit');
+    }
+    if(alive(my)){ SFX.coin(); line('¡Del uno al diez! 🎈', 'From one to ten!'); }
+  };
+  line('¡Toca un globo! 🎈', 'Tap a balloon!');
+};
+
+/* =================================================================
+   2. ¿CUÁNTAS HAY?
+   ================================================================= */
+START.cuantas = function(){
+  const st = $('#st-cuantas'), t = token;
+  const R = [3,2,5,4,6,1,8,7].map((n,i)=>({n, fk:FK[i % FK.length]}));
+  let r = 0;
+  function round(){
+    if(!alive(t)) return;
+    const {n, fk} = R[r];
+    let tapped = 0, locked = false;
+    let wrong = shuffle([1,2,3,-1,-2].map(d=>n+d).filter(v=>v>=1 && v<=10 && v!==n))[0];
+    const opts = shuffle([n, wrong]);
+    st.innerHTML = `<div class="panel"><div class="fruits" id="cf"></div></div>
+      <div class="opts" id="co"></div><div class="progress">${r+1} / ${R.length}</div>`;
+    const cf = $('#cf');
+    for(let i=0;i<n;i++){
+      const b = document.createElement('button');
+      b.className = 'fr'; b.textContent = FR[fk].e; b.style.animationDelay = (i*.12)+'s';
+      b.setAttribute('aria-label', FR[fk].s);
+      b.onclick = () => { if(b.classList.contains('counted')) { SFX.pop(); return; } countOne(b); };
+      cf.appendChild(b);
+    }
+    function countOne(b){
+      tapped++;
+      const x = N(tapped);
+      b.classList.add('counted');
+      b.insertAdjacentHTML('beforeend', `<span class="badge" style="--c:${x.c}">${tapped}</span>`);
+      SFX.tick(tapped); say(x.w, 1);
+    }
+    opts.forEach(v=>{
+      const x = N(v), o = document.createElement('button');
+      o.className = 'opt'; o.style.setProperty('--c', x.c);
+      o.innerHTML = `<b>${v}</b><span>${x.w}</span>`;
+      o.onclick = async () => {
+        if(locked) return;
+        if(v === n){
+          locked = true; o.classList.add('win'); SFX.coin(); addStar();
+          cf.querySelectorAll('.fr').forEach((f,i)=>setTimeout(()=>f.classList.add('jump'), i*60));
+          line(`¡Sí! Hay ${cant(n,fk)}. 🎉`, `Yes! There are ${n} ${FR[fk].en}.`);
+          await wait(2300); if(!alive(t)) return;
+          r++; r < R.length ? round() : finish('cuantas');
+        } else {
+          o.classList.remove('shake'); void o.offsetWidth; o.classList.add('shake'); SFX.boing();
+          locked = true;
+          line('¡Contamos juntos! 👀', "Let's count together!");
+          await wait(1400);
+          // reinicia el conteo y cuenta en voz alta, una por una
+          tapped = 0;
+          cf.querySelectorAll('.fr').forEach(f=>{ f.classList.remove('counted'); f.querySelector('.badge')?.remove(); });
+          for(const f of cf.querySelectorAll('.fr')){ if(!alive(t)) return; countOne(f); await wait(750); }
+          locked = false;
+          line('¿Cuántas hay?', 'How many are there?');
+        }
+      };
+      $('#co').appendChild(o);
+    });
+    line('¿Cuántas hay? Toca y cuenta 👆', 'How many are there? Tap and count.', true, `¿Cuántas ${FR[fk].p} hay?`);
+  }
+  round();
+};
+
+/* =================================================================
+   3. LLENA LA CESTA  (repaso: yo quiero + frutas)
+   ================================================================= */
+START.cesta = function(){
+  const st = $('#st-cesta'), t = token;
+  const R = [{n:3,fk:'fresa'},{n:2,fk:'platano'},{n:4,fk:'manzana'},{n:5,fk:'naranja'},{n:1,fk:'limon'},{n:6,fk:'kiwi'}];
+  let r = 0;
+  function round(){
+    if(!alive(t)) return;
+    const {n, fk} = R[r], x = N(n), f = FR[fk];
+    const other = shuffle(FK.filter(k=>k!==fk))[0];
+    let got = 0, locked = false;
+    st.innerHTML = `
+      <div class="ticket" style="--c:${x.c}"><span class="tn">${n}</span><span class="te">${f.e}</span><span class="tw">${cant(n,fk)}</span></div>
+      <div class="shop">
+        <div class="crate"><div class="fruits" id="pile"></div></div>
+        <div class="basket" id="bk" style="--c:${x.c}"><div class="inside" id="bin"></div><div class="bk">🧺</div><div class="cnt" id="bc">0 / ${n}</div></div>
+      </div><div class="progress">${r+1} / ${R.length}</div>`;
+    const pile = shuffle([...Array(n+2).fill(fk), ...Array(3).fill(other)]);
+    pile.forEach((k,i)=>{
+      const b = document.createElement('button');
+      b.className = 'fr'; b.textContent = FR[k].e; b.style.animationDelay = (i*.06)+'s';
+      b.setAttribute('aria-label', FR[k].s);
+      b.onclick = async () => {
+        if(locked) return;
+        if(k !== fk){
+          b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); SFX.boing();
+          line(`¡No! Yo quiero ${f.p}. ${f.e}`, `No! I want ${f.en}.`);
+          return;
+        }
+        got++;
+        b.classList.add('gone'); b.disabled = true; SFX.whoosh();
+        setTimeout(()=>b.style.visibility='hidden', 450);
+        $('#bin').insertAdjacentHTML('beforeend', `<span>${f.e}</span>`);
+        $('#bc').textContent = `${got} / ${n}`;
+        setTimeout(()=>{ SFX.tick(got); say(nw(got, fk), 1); }, 120);
+        if(got === n){
+          locked = true;
+          await wait(700); if(!alive(t)) return;
+          $('#bk').classList.add('full'); SFX.coin(); addStar();
+          line(`¡Gracias! ${cant(n,fk)}. 😋`, `Thank you! ${n} ${f.en}.`, true, `¡Gracias! ${cant(n,fk)}.`);
+          await wait(2400); if(!alive(t)) return;
+          r++; r < R.length ? round() : finish('cesta');
+        }
+      };
+      $('#pile').appendChild(b);
+    });
+    line(`Yo quiero ${cant(n,fk)}. ${f.e}`, `I want ${n} ${f.en}.`, true, `¡Hola! Yo quiero ${cant(n,fk)}.`);
+  }
+  round();
+};
+
+/* =================================================================
+   4. SUMAS MÁGICAS
+   ================================================================= */
+START.sumas = function(){
+  const st = $('#st-sumas'), t = token;
+  const R = [[1,1],[2,1],[2,2],[3,1],[3,2],[4,2]].map((p,i)=>({a:p[0], b:p[1], fk:FK[(i+2) % FK.length]}));
+  let r = 0;
+  function round(){
+    if(!alive(t)) return;
+    const {a, b, fk} = R[r], n = a+b, f = FR[fk];
+    let locked = false;
+    st.innerHTML = `<div class="panel"><div class="sum">
+        <div class="plate" id="pa">${Array.from({length:a},(_,i)=>`<span style="animation-delay:${i*.12}s">${f.e}</span>`).join('')}</div>
+        <div class="op"><b>+</b><small>más</small></div>
+        <div class="plate" id="pb">${Array.from({length:b},(_,i)=>`<span style="animation-delay:${(a+i)*.12}s">${f.e}</span>`).join('')}</div>
+        <div class="op"><b>=</b><small>son</small></div>
+        <div class="plate bowl" id="bowl"><span class="q">?</span></div>
+      </div></div>
+      <div class="center" id="jz"><button class="big" id="join" style="--c:var(--n8)">✨ ¡Juntar!</button></div>
+      <div class="opts" id="so"></div><div class="progress">${r+1} / ${R.length}</div>`;
+    line(`${nw(a,fk)} más ${nw(b,fk)} ✨`, `${N(a).en} plus ${N(b).en}`, true, `${cant(a,fk)} más ${cant(b,fk)}`);
+    $('#join').onclick = async () => {
+      $('#jz').innerHTML = ''; SFX.whoosh();
+      document.querySelectorAll('#pa span, #pb span').forEach((s,i)=>setTimeout(()=>s.classList.add('gone'), i*80));
+      await wait(600); if(!alive(t)) return;
+      const bowl = $('#bowl'); bowl.innerHTML = '';
+      for(let i=1;i<=n;i++){
+        if(!alive(t)) return;
+        const x = N(i);
+        bowl.insertAdjacentHTML('beforeend', `<span>${f.e}<i class="badge" style="--c:${x.c}">${i}</i></span>`);
+        SFX.tick(i); say(x.w, 1);
+        await wait(700);
+      }
+      bowl.classList.add('sparkle');
+      line('¿Cuántas son?', 'How many?');
+      let wrong = shuffle([n+1, n-1, n+2].filter(v=>v>=1 && v<=10 && v!==n))[0];
+      shuffle([n, wrong]).forEach(v=>{
+        const x = N(v), o = document.createElement('button');
+        o.className = 'opt'; o.style.setProperty('--c', x.c);
+        o.innerHTML = `<b>${v}</b><span>${x.w}</span>`;
+        o.onclick = async () => {
+          if(locked) return;
+          if(v === n){
+            locked = true; o.classList.add('win'); SFX.coin(); addStar();
+            line(`¡${N(a).w} más ${N(b).w}, ${N(n).w}! 🎉`, `${N(a).en} plus ${N(b).en} is ${N(n).en}!`, true, `¡${N(a).w} más ${N(b).w}, ${N(n).w}!`);
+            await wait(2500); if(!alive(t)) return;
+            r++; r < R.length ? round() : finish('sumas');
+          } else {
+            o.classList.remove('shake'); void o.offsetWidth; o.classList.add('shake'); SFX.boing();
+            line('Mira el plato. ¡Cuenta! 👀', 'Look at the bowl. Count!');
+            const spans = bowl.querySelectorAll('span');
+            spans.forEach((s,i)=>setTimeout(()=>{ if(!alive(t)) return; s.classList.remove('jump'); void s.offsetWidth; s.classList.add('jump'); SFX.tick(i+1); say(N(i+1).w,1); }, 900 + i*700));
+          }
+        };
+        $('#so').appendChild(o);
+      });
+    };
+  }
+  round();
+};
+
+/* =================================================================
+   5. EL TREN DE MOMO
+   ================================================================= */
+START.tren = function(){
+  const st = $('#st-tren'), t = token;
+  const R = [[1,2,3,4,5],[6,7,8,9,10]];
+  let r = 0;
+  function round(){
+    if(!alive(t)) return;
+    const nums = R[r]; let next = 0;
+    st.innerHTML = `<div class="rail"><div class="train" id="train"><span class="engine">🚂</span></div></div>
+      <div class="yard" id="yard"></div><div class="progress">${r+1} / ${R.length}</div>`;
+    shuffle(nums).forEach((v,i)=>{
+      const x = N(v), w = document.createElement('button');
+      w.className = 'wagon'; w.style.setProperty('--c', x.c); w.style.setProperty('--d', (-i*.4)+'s');
+      w.innerHTML = `<b>${v}</b><span>${x.w}</span>`; w.setAttribute('aria-label', x.w);
+      w.onclick = async () => {
+        if(next >= nums.length) return;
+        if(v !== nums[next]){
+          w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); SFX.boing();
+          line(`Busca el ${N(nums[next]).w}. 🔎`, `Find ${N(nums[next]).en}.`);
+          return;
+        }
+        next++;
+        $('#train').appendChild(w); w.onclick = null; w.style.animationDelay = '0s';
+        SFX.tick(v); say(x.w, 1);
+        if(next < nums.length){
+          setTimeout(()=>{ if(alive(t)) line(`Busca el ${N(nums[next]).w}. 🔎`, `Find ${N(nums[next]).en}.`); }, 700);
+        } else {
+          addStar();
+          await wait(800); if(!alive(t)) return;
+          line('¡Chu-chu! 🚂', 'Choo-choo!', false);
+          SFX.chuchu(); $('#train').classList.add('go');
+          await wait(1100); if(!alive(t)) return;
+          say(nums.map(v=>N(v).w).join(', '), 1.1);
+          await wait(2400); if(!alive(t)) return;
+          r++; r < R.length ? round() : finish('tren');
+        }
+      };
+      $('#yard').appendChild(w);
+    });
+    line(`Busca el ${N(nums[0]).w}. 🔎`, `Find ${N(nums[0]).en}.`);
+  }
+  round();
+};
+
+/* =================================================================
+   6. ¡A PESCAR!  (escucha y señala)
+   ================================================================= */
+START.pesca = function(){
+  const st = $('#st-pesca'), t = token;
+  const targets = shuffle([1,2,3,4,5,6,7,8,9,10]).slice(0,8);
+  let r = 0;
+  function round(){
+    if(!alive(t)) return;
+    const target = targets[r]; let locked = false;
+    const others = shuffle(NUM.map(x=>x.n).filter(v=>v!==target)).slice(0,2);
+    st.innerHTML = `<div class="pond" id="pond"></div>
+      <div class="center"><button class="big" id="again" style="--c:var(--n5)">👂 Otra vez</button></div>
+      <div class="progress">${r+1} / ${targets.length}</div>`;
+    const pond = $('#pond');
+    shuffle([target, ...others]).forEach((v,i)=>{
+      const x = N(v), fsh = document.createElement('button');
+      const dur = (6.5 + Math.random()*3).toFixed(1)+'s';
+      fsh.className = 'fish';
+      fsh.style.top = (2 + i*29) + '%';
+      fsh.style.setProperty('--c', x.c); fsh.style.setProperty('--dur', dur); fsh.style.setProperty('--dl', (-Math.random()*6).toFixed(1)+'s');
+      fsh.innerHTML = `<span class="tag">${v}</span><span class="fe">${['🐟','🐠','🐡'][i]}</span>`;
+      fsh.setAttribute('aria-label', x.w);
+      fsh.onclick = async () => {
+        if(locked) return;
+        if(v === target){
+          locked = true;
+          fsh.style.left = getComputedStyle(fsh).left;
+          fsh.classList.add('caught'); SFX.splash(); addStar();
+          const sp = document.createElement('span'); sp.className = 'splash'; sp.textContent = '💦';
+          sp.style.left = fsh.style.left; sp.style.top = fsh.style.top; pond.appendChild(sp);
+          line(`¡El ${x.w}! 🎣`, `${x.en}!`);
+          await wait(2000); if(!alive(t)) return;
+          r++; r < targets.length ? round() : finish('pesca');
+        } else {
+          fsh.classList.add('nope'); setTimeout(()=>fsh.classList.remove('nope'), 900);
+          SFX.boing(); say(`El ${N(target).w}`);
+        }
+      };
+      pond.appendChild(fsh);
+    });
+    $('#again').onclick = () => say(`Pesca el ${N(target).w}`, .8);
+    line('¡Escucha! 👂', 'Listen!', false);
+    setTimeout(()=>{ if(alive(t)) say(`Pesca el ${N(target).w}`); }, 400);
+  }
+  round();
+};
+
+/* =================================================================
+   7. DILO CON LOS DEDOS  (el profe decide)
+   ================================================================= */
+function hands(n){ return '🖐️'.repeat(Math.floor(n/5)) + '☝️'.repeat(n%5); }
+START.dedos = function(){
+  const st = $('#st-dedos'), t = token;
+  const steps = [{edad:true}, ...[3,5,8,2,10,7].map(n=>({n}))];
+  let i = 0, tries = 0;
+  function render(){
+    if(!alive(t)) return;
+    const s = steps[i];
+    let body;
+    if(s.edad){
+      body = `<div class="cake">🎂</div><div class="candles">${'🕯️'.repeat(6)}</div>
+        <div class="model">¿Cuántos años tienes?</div><div class="l1">How old are you?</div>
+        <div class="model" style="color:var(--n6);margin-top:8px">Tengo seis años.</div><div class="l1">I'm six years old.</div>`;
+      line('¿Cuántos años tienes? 🎂', 'How old are you?');
+    } else {
+      const x = N(s.n);
+      body = `<div class="bignum" style="--c:${x.c}">${s.n}</div><div class="hands">${hands(s.n)}</div>
+        <div class="model" id="dw" style="color:${x.c}">${x.w}</div><div class="l1">${x.en}</div>`;
+      line('¡Dilo y enséñame los dedos! ✋', 'Say it and show me your fingers!', true, 'Dilo en voz alta');
+    }
+    st.innerHTML = `<div class="panel talk">${body}</div>
+      <div class="center">
+        <button class="big" id="dy" style="--c:var(--n4)">✓ ¡Lo dijo!</button>
+        <button class="big" id="dn" style="--c:var(--n2)">🔁 Otra vez</button>
+      </div><div class="progress">${i+1} / ${steps.length}</div>`;
+    $('#dy').onclick = async () => {
+      SFX.coin(); addStar(); momoDance(); tries = 0;
+      line('¡Perfecto! 👏', 'Perfect!');
+      await wait(1500); if(!alive(t)) return;
+      i++; i < steps.length ? render() : finish('dedos');
+    };
+    $('#dn').onclick = () => {
+      tries++;
+      const txt = s.edad ? 'Tengo seis años' : N(s.n).w;
+      line(`Escucha: ${txt}. 👂`, 'Listen and repeat.', true, txt);
+      if(tries >= 3) line(`Escucha: ${txt}. Repite conmigo. 👂`, 'Repeat with me.', true, `${txt}. ${txt}.`);
+    };
+  }
+  render();
+};
+
+/* =================================================================
+   CERTIFICADO
+   ================================================================= */
+START.certificado = function(){
+  const st = $('#st-certificado');
+  const hoy = new Date().toLocaleDateString('es-ES', {day:'numeric', month:'long', year:'numeric'});
+  st.innerHTML = `<div class="cert">
+      <div style="font-size:clamp(56px,12vw,90px)">🏆</div>
+      <h3>Certificado de la tienda de Momo</h3>
+      <p>Este certificado es para</p>
+      <div class="who">${childName || 'Amigo'}</div>
+      <p>¡Ya sabe contar del 1 al 10 en español y hacer sumas con frutas! ⭐ ${stars} estrellas</p>
+      <div class="chips">${NUM.map(x=>`<span class="chip" style="--c:${x.c}">${x.k} ${x.w}</span>`).join('')}</div>
+      <div class="chips"><span class="chip" style="--c:var(--n8)">➕ más</span><span class="chip" style="--c:var(--n6)">🧺 hay</span><span class="chip" style="--c:var(--n9)">🎂 tengo seis años</span></div>
+      <p style="margin-top:6px">Y repasó:</p>
+      <div class="chips">${FK.map((k,i)=>`<span class="chip rep" style="--c:${NUM[i].c}">${FR[k].e} ${FR[k].s}</span>`).join('')}<span class="chip rep" style="--c:var(--n4)">🙋 yo quiero</span></div>
+      <div class="deber"><b>📝 Deber:</b> cuenta 10 juguetes en tu casa en español: «uno, dos, tres…» ¡y díselo a tu familia!</div>
+      <div class="firma"><span>🐵 Momo</span><span>${hoy}</span><span>👩‍🏫 Profe</span></div>
+    </div>
+    <div class="center noprint">
+      <button class="big" id="read10" style="--c:var(--n7)">🔊 Del 1 al 10</button>
+      <button class="big" id="print" style="--c:var(--n4)">🖨️ Imprimir</button>
+    </div>`;
+  $('#print').onclick = () => print();
+  $('#read10').onclick = () => say(NUM.map(x=>x.w).join(', '), .9);
+  SFX.coin(); confetti(); momoDance(); CELEB[0].play();
+  done.add('certificado'); document.querySelector('.card[data-k="certificado"]').classList.add('hecho');
+  line(`¡Felicidades, ${childName}! 🏆`, `Congratulations, ${childName}!`);
+};
+
+/* =================================================================
+   PLAN DE CLASE (profe)
+   ================================================================= */
+START.plan = function(){
+  $('#st-plan').innerHTML = `<div class="plan">
+    <div class="obj">🎯 <b>Objetivo:</b> contar del 1 al 10, decir cuántas frutas hay («Hay cinco fresas») y resolver sumas pequeñas diciendo «dos más uno, tres».<br>
+    📌 <b>Un solo punto nuevo:</b> los números 1-10. <b>Repaso:</b> las frutas y «yo quiero» (Momo 1), los colores.<br>
+    👦 <b>Alumno:</b> 6 años, A0, primaria. Cero bloqueos: los errores nunca penalizan, el juego cuenta con él.</div>
+    <table>
+      <tr><th>Min</th><th>Actividad</th><th>Qué hace el niño</th></tr>
+      <tr><td>0-2</td><td>Nombre + saludo</td><td>«Me llamo…». Momo abre su tienda.</td></tr>
+      <tr><td>2-8</td><td>1. Globos de números</td><td>Escucha y repite 1-10 (10 ítems).</td></tr>
+      <tr><td>8-16</td><td>2. ¿Cuántas hay?</td><td>Cuenta tocando y elige el número (8 rondas).</td></tr>
+      <tr><td>16-24</td><td>3. Llena la cesta</td><td>Escucha «yo quiero tres fresas» y cuenta al meterlas (6 rondas).</td></tr>
+      <tr><td>24-31</td><td>4. Sumas mágicas</td><td>Suma con «más» hasta 6 (6 rondas). Mates.</td></tr>
+      <tr><td>31-37</td><td>5. El tren de Momo</td><td>Ordena 1-5 y 6-10 (10 vagones).</td></tr>
+      <tr><td>37-43</td><td>6. ¡A pescar!</td><td>Escucha pura: pesca el número (8 rondas).</td></tr>
+      <tr><td>43-49</td><td>7. Dilo con los dedos</td><td>Habla: «Tengo seis años» + 6 números. Tú decides si cuenta.</td></tr>
+      <tr><td>49-50</td><td>Certificado</td><td>Lee del 1 al 10 y se lleva el deber.</td></tr>
+    </table>
+    <p style="margin-top:12px;font-weight:800">⏩ Si vas justo de tiempo, salta la 5 (tren). Si sobra tiempo, repite la 6 (pesca): los números salen al azar cada vez.<br>
+    🔁 La próxima clase: ábrela con los números que falló en la pesca.</p>
+  </div>`;
+  line('Plan de clase 📋', 'Lesson plan', false);
+};
+</script>
+</body>
+</html>
