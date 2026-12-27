@@ -51,7 +51,12 @@ Las notas del modo profe y el plan de clase se quedan en español.
 `python blender/iconos.py assets/img nombre` (necesita `pip install bpy` con Python 3.13).
 
 ## Publicar en Cloudflare Pages
-Workers & Pages → Create → Pages → Upload assets → arrastra la carpeta.
+**Sin descargar nada (recomendado):** Workers & Pages → Create → Pages → Connect to Git → este repositorio. Rama de producción: la que tenga la biblioteca al día. Build command: vacío. Build output directory: `biblioteca`. Desde entonces, cada cambio guardado en GitHub se publica solo.
+Un proyecto creado con «Upload assets» no se puede pasar a Git: hay que crear otro, y la dirección web cambia.
+
+**A mano:** Workers & Pages → Create → Pages → Upload assets → arrastra la carpeta.
+
+**Solo lo nuevo:** `python3 novedades.py <commit> salida.zip` hace un zip con los archivos que han cambiado desde ese commit. Se descomprime encima de la carpeta que ya tienes.
 
 ## Los Absurdones (sorpresas, caja misteriosa, jefe y laboratorio)
 

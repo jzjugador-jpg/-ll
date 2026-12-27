@@ -45,7 +45,7 @@ const FX = {
 const tono = (f, d, t) => nota(f, f * 1.04, d, t || 0, 'triangle', .08), sOk = () => { FX.ok(); gag('bien'); }, sMal = () => { FX.mal(); gag('mal'); }, sFin = () => FX.fin();
 function cargaVoz(n) { if (cargaVoz[n]) return cargaVoz[n]; return cargaVoz[n] = new Promise(r => { const e = document.createElement('script'); e.src = BASE + 'assets/voz/' + n + '.js'; e.onload = r; e.onerror = r; document.head.append(e); }); }
 const clave = (t, q) => (q === 'curi' && C && C.guia ? C.guia : q) + '|' + pl(t).trim();
-async function buf(k) { if (BUF[k]) return BUF[k]; const d = (VDATA[S.modo] || {})[k] || (VDATA.comun || {})[k]; if (!d) { (window.SINVOZ = window.SINVOZ || new Set()).add(S.modo + ' ' + k); return null; } const b = atob(d), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return BUF[S.modo + k] || (BUF[S.modo + k] = await audio().decodeAudioData(u.buffer)); }
+async function buf(k) { if (BUF[k]) return BUF[k]; const d = (VDATA[S.modo] || {})[k] || (VDATA.comun || {})[k]; if (!d) { (window.SINVOZ = window.SINVOZ || new Set()).add(S.modo + ' ' + k); return null; } const b = atob(d), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return BUF[S.modo + k] || (BUF[S.modo + k] = await audio().decodeAudioData(u.buffer).catch(() => null)); }
 function calla() { HAB = null; if (VOZ) { try { VOZ.stop(); } catch (e) { } VOZ = null; } FINV = 0; $$('.fig.b').forEach(f => f.classList.remove('b')); }
 /* habla(texto, quién, velocidad). También acepta una lista para decir trozos seguidos. */
 async function habla(t, q = 'voz', r = 1) {

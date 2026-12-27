@@ -61,10 +61,16 @@ def graba(o, mod, cache, parte):
         w.unlink(); f.with_suffix('.txt').write_text(json.dumps([round(mejor[0], 2), m, q, txt, mejor[1]], ensure_ascii=False)); f.with_suffix('.tmp.mp3').rename(f.with_suffix('.mp3'))
         if c % 25 == 0: print(c, len(L), flush=True)
     print('fin', parte)
+def ligera(f):
+    # la web lleva Opus a 24k: suena igual y pesa la mitad que el mp3 de la caché
+    g = f.with_suffix('.ogg')
+    if not g.exists():
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(f), '-c:a', 'libopus', '-b:a', '24k', '-frame_duration', '60', '-map_metadata', '-1', '-f', 'ogg', str(g) + '~'], check=True); os.replace(str(g) + '~', g)
+    return g.read_bytes()
 def empaqueta(o, cache):
     (A / 'assets/voz').mkdir(exist_ok=True); T = 0
     for k, v in o.items():
-        m = k.split('-')[-1]; d = {f'{q}|{t}': base64.b64encode((Path(cache) / (nombre(m, q, t) + '.mp3')).read_bytes()).decode() for t, q in v}
+        m = k.split('-')[-1]; d = {f'{q}|{t}': base64.b64encode(ligera(Path(cache) / (nombre(m, q, t) + '.mp3'))).decode() for t, q in v}
         s = f'(window.VDATA=window.VDATA||{{}}).{m}={json.dumps(d, ensure_ascii=False)};'; (A / f'assets/voz/{k}.js').write_text(s, 'utf-8'); T += len(s); print(k, len(d), len(s) // 1024, 'KB')
     print('total', T // 1024, 'KB')
 if __name__ == '__main__':
