@@ -13,12 +13,21 @@ A = Path(__file__).resolve().parent
 REPARTO = {'curi': (1, 1.0, 1.0), 'voz': (0, 1.03, 1.0), 'leo': (5, 1.2, 1.06), 'nico': (7, 1.34, 1.15), 'ana': (3, 1.16, 1.05), 'sara': (4, 1.12, 1.04),
   # los Absurdones: la voz no pega con el bicho a propósito
   'a_pulpo': (5, 1.12, 1.12), 'a_croqueta': (1, 1.28, 1.28), 'a_patata': (9, .84, .84), 'a_huevo': (8, 1.0, 1.0), 'a_cactus': (3, 1.45, 1.45), 'a_pollo': (5, 1.42, 1.42), 'a_vaca': (4, .88, .88), 'a_platano': (7, 1.1, 1.1), 'a_caracol': (9, .95, .95), 'a_abuela': (2, .97, .97), 'a_vater': (7, .85, .85), 'a_pepino': (6, .92, .92),
+  # protagonistas de las unidades y personajes de la historia
+  'nam': (7, 1.24, 1.12), 'h_tuki': (5, 1.16, 1.16), 'h_paco': (7, 1.0, 1.0), 'h_coco': (9, 1.08, 1.08), 'robot': (8, .9, .9), 'gato': (1, 1.3, 1.3), 'fiesta': (0, 1.03, 1.0), 'dragon': (6, 1.05, 1.05), 'vampiro': (6, .82, .82), 'eco': (0, 1.03, 1.0),
   # las visitas, la mochila y la nube
   'v_pie': (5, 1.3, 1.3), 'v_muela': (1, 1.34, 1.34), 'v_ojo': (3, 1.25, 1.25), 'v_cabeza': (7, 1.2, 1.2), 'v_barriga': (9, 1.04, 1.04), 'v_mochila': (4, .96, .96), 'v_nube': (0, 1.24, 1.24)}
 RITMO = {'peque': .86, 'teen': .97, 'comun': .94}
 ESPECIAL = {'ir': 'Tienes que ir.', 'reír': 'Hay que reír.', 'beber': 'Tienes que beber.', '___ hambre': '¿Tengo o estoy? Hambre.', 'Ana dice: «Estoy…»': 'Soy Ana. Hoy estoy...', 'A un dragón': 'Y a un dragón.', 'Una cabeza → me duele': 'Una cabeza: me duele.', 'Dos pies → me…': 'Dos pies: me...', 'la espalda → duele': 'La espalda: duele.', 'I am thirsty = ___ sed': '¿Cómo se dice? ... sed.', 'Tengo + cosa': 'Tengo... más una cosa.', 'Estoy + cómo': 'Estoy... más cómo.'}
+# los nombres de las letras: «L, E, O» se lee «ele, e, o»
+LETRA = dict(zip('ABCDEFGHIJKLMNÑOPQRSTUVWXYZ', 'a be ce de e efe ge hache i jota ca ele eme ene eñe o pe cu erre ese te u uve uve_doble equis i_griega zeta'.replace('_', '-').split())) | {'LL': 'elle'}
+def letras(t):
+    n = lambda m: LETRA[m[1]]
+    if re.fullmatch(r'([A-ZÑÍ] ?)+', t): return ', '.join(LETRA.get(x, x.lower()) for x in t.replace(' ', ''))
+    t = re.sub(r'(?<!\w)([A-ZÑ])(?= [oye] [A-ZÑ](?!\w))', n, t); t = re.sub(r'(?<!\w)([A-ZÑ])(?=[,.:;!?»…]|$)', n, t); t = re.sub(r'(?<!\w)(LL|[A-XZÑ])(?= de[ …])', n, t); t = re.sub(r'(?<!\w)([B-XZÑ])(?= con )', n, t);
+    return re.sub(r'\b(la|La|una|con|Con|las) (LL|[A-ZÑ])(?!\w)', lambda m: m[1] + ' ' + LETRA[m[2]], t)
 def limpia(t):
-    t = ESPECIAL.get(t, t); t = t.replace('___', '...').replace('…', '...').replace(' · ', ', ').replace(' / ', ', ').replace('→', ':')
+    t = letras(ESPECIAL.get(t, t)); t = t.replace('___', '...').replace('…', '...').replace(' · ', ', ').replace(' / ', ', ').replace('→', ':')
     t = re.sub(r'¡(Ay|Uf|Eh)[!…]* ', r'\1, ', t); t = re.sub(r'[«»—]', '', t).strip(); t = t[0].upper() + t[1:]
     return t if t[-1] in '.!?' else t + '.'
 def nombre(m, q, t): return hashlib.md5(f'st3|{m}|{q}|{limpia(t)}|{REPARTO[q]}|{RITMO[m]}'.encode()).hexdigest()[:16]

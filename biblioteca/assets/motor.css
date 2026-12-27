@@ -14,7 +14,8 @@ main{flex:1;width:min(1360px,100%);margin:0 auto;padding:6px 20px 30px;display:f
 
 .globo{position:relative;background:#fff;color:var(--tinta);border-radius:20px;padding:12px 20px 14px;font-weight:700;font-size:clamp(17px,1.9vw,22px);max-width:62ch;box-shadow:inset 0 -5px 0 rgba(20,30,70,.08),0 10px 18px -10px rgba(20,40,90,.4)}
 .globo:before{content:"";position:absolute;left:-9px;top:50%;width:20px;height:20px;background:#fff;transform:translateY(-50%) rotate(45deg);border-radius:4px}
-.en{display:none;font-weight:600;font-size:16px;color:var(--suave);margin-top:4px}.ver-en .en{display:block}
+/* inglés: lo escribe assets/ingles.js debajo de cada texto */
+.ver-en [data-en]:after{content:attr(data-en);display:block;flex-basis:100%;font:700 max(.62em,14px)/1.2 Nunito,sans-serif;opacity:.86;margin-top:.18em;white-space:normal;text-wrap:balance}.ver-en .barra [data-en]:after{font-size:12px;margin:0}.ver-en .une button{flex-wrap:wrap;column-gap:12px;row-gap:0}.ver-en .une button>span{flex:1 1 60%}.ver-en .une button[data-en]:after{padding-left:70px;text-align:center;margin:0}.ver-en .check button{flex-wrap:wrap;row-gap:0}.ver-en .check button[data-en]:after{padding-left:44px;margin-top:-4px}.ver-en .orden[data-en]:after,.ver-en h1[data-en]:after{font-size:.5em}
 .nota{display:none;background:#FFF1B8;color:#43350A;border-radius:16px;padding:14px 18px;margin-bottom:12px;font-size:17px;max-width:90ch}.ver-profe .nota{display:block}
 .nota q{font-weight:800}
 @keyframes respira{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.975)}}

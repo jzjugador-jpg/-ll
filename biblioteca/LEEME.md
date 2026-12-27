@@ -24,9 +24,28 @@ Están grabadas dentro de `assets/voz/`, una por frase, así que suenan igual en
 Si cambias una frase de una clase nueva, hay que volver a grabarla:
 `node voces_lineas.js lineas.json` y después `python voces.py` (las instrucciones están al principio del archivo).
 
-## Certificados
-Cada clase tiene el suyo. Al terminar la unidad se abre `certificado.html`: el alumno demuestra cuatro cosas hablando
-y tú le pones cuatro sellos. Se imprime en A4 horizontal o se guarda en PDF.
+## La gran historia y los episodios
+Está escrita entera en `assets/saga.js`: las Seis Islas, Shhh y la palabra perdida de cada nivel.
+
+- **Universo**: había una isla. Shhh se comió las palabras y la isla se rompió en seis. Cada nivel es una isla.
+- **Nivel**: seis unidades, seis protagonistas, seis piezas. En la última unidad las piezas forman una palabra y se cierra la isla.
+- **Unidad**: un personaje de la primera a la última clase, con su problema. Lo resuelve el alumno en la clase 4.
+- **Clase**: un episodio. En `CLASE({...})`: `prol` (viñetas del principio), `epil` (final) y `post` (escena secreta, solo en la clase 4).
+  Cada viñeta es `[[dibujos], texto, quién habla, botón]`. `guia` es el dibujo del protagonista.
+- **Tu ruta**: en la portada, «La historia completa» (`index.html#/h`). Tiene los finales: no la abras delante del alumno.
+
+`assets/aventura.js` pone todo esto en pantalla. Una clase sin `prol` empieza sin historia y no falla.
+
+## Certificado
+No es una página aparte. Sale al terminar la **clase 4** de cada unidad: final de la historia → pieza de la palabra → certificado
+→ escena secreta. El alumno demuestra cuatro cosas hablando y tú le pones cuatro sellos. Se imprime en A4 horizontal.
+Las clases 1 a 3 terminan con una página del diario.
+
+## Botón English
+Escribe la traducción debajo de cada texto que ve el alumno. Las traducciones están en `assets/en/`: `comun.js` para lo que se repite
+y un archivo por clase. Si cambias una frase en español, añade ahí la nueva: `"frase en español":"frase en inglés"`.
+Si falta una, no sale nada debajo. Para verlas todas, abre la consola del navegador y escribe `[...SINEN]`.
+Las notas del modo profe y el plan de clase se quedan en español.
 
 ## Dibujos nuevos
 `python blender/iconos.py assets/img nombre` (necesita `pip install bpy` con Python 3.13).
@@ -51,13 +70,16 @@ Está en `assets/historia.js` y `assets/historia.css`. Cada clase es una aventur
 
 1. **Escena** (`h`): un personaje cuenta qué pasa. `[dibujo, frase]`.
 2. **Juego**.
-3. **Charla** (`ch`): a mitad del juego un personaje se para y habla con el alumno. Tiene tres pasos: contesta sobre su vida, cuenta más y le hace la misma pregunta a su profe. `[quién, pregunta, [[dibujo, respuesta, reacción] ×3], para seguir, pregunta para el profe]`. Las respuestas son una ayuda: también se puede escribir la suya. Sale en el certificado y no se guarda.
+3. **Charla** (`ch`): a mitad del juego un personaje se para y habla con el alumno. Tiene tres pasos: contesta sobre su vida, cuenta más y le hace la misma pregunta a su profe. `[quién, pregunta, [[dibujo, respuesta, reacción] ×3], para seguir, pregunta para el profe]`. Las respuestas son una ayuda: también se puede escribir la suya. Sale en el diario o en el certificado y no se guarda.
 
-La gramática se explica con el juego `metafora`, que tiene tres escenarios:
+La gramática se explica con el juego `metafora`, que tiene seis escenarios:
 
 - `puerta`: el dolor es una visita. La puerta dice de quién es la casa (me, te, le); si llama uno, duele; si llaman muchos, duelen.
 - `mochila`: en la mochila llevas cosas (tengo); la nube es el tiempo que hace hoy en ti (estoy).
-- `puente`: entre quien cruza (tengo, tienes) y el verbo (dormir) solo hay un puente, QUE.
+- `puente`: entre quien cruza (tengo, tienes) y el verbo (dormir) solo hay un puente, QUE. También sirve para DE: soy de México.
+- `disfraz`: palabras que ya conoce, vestidas de español.
+- `etiqueta`: el nombre es una etiqueta (me llamo, te llamas, se llama).
+- `tren`: un nombre es un tren y cada letra, un vagón.
 
 Al final el alumno se lo explica al profe. Los dibujos salen de `blender/metaforas.py`.
 

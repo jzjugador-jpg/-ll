@@ -61,10 +61,12 @@ def orilla(a):
     caja(0, 0, .85, 4, 2.2, .5, G, .2); caja(0, .05, -.6, 3.7, 1.9, 2.6, M, .3); caja(-.8, -.9, -.4, .9, .3, .6, '#A5713F', .12); caja(.9, -.9, -1, .7, .3, .5, '#A5713F', .12)
     for x in (-1.5, -1.2, 1.4): tubo([(x, -.7, 1.0), (x + .08, -.75, 1.5)], .07, '#2A9A5A')
 @ab
-def tabla(a):
+def tabla(a, t='QUE'):
     for i in range(5): caja(-2 + i, 0, 0, .9, 1.7, .3, '#D9924A' if i % 2 else '#C57F3A', .08)
     for y in (-.8, .8): tubo([(-2.5, y, .25), (0, y, 1.15), (2.5, y, .25)], .09, W)
-    caja(0, -1.15, -.1, 2.3, .2, 1.1, N, .12); texto('QUE', 0, -1.3, -.08, 1.0, Y, .06)
+    caja(0, -1.15, -.1, 2.3, .2, 1.1, N, .12); texto(t, 0, -1.3, -.08, 1.0, Y, .06)
+@ab
+def tablade(a): tabla(a, 'DE')
 def isla(cols, ic):
     c1, c2 = cols; bola(0, .6, -2.6, 6.3, c1, (1, .55, .16)); cil(0, .6, -4.2, 1.2, 3.0, M, .3, r2=5.4); bola(0, .6, -2.95, 5.7, '#A5713F', (1, .55, .16)); bola(-5.1, -.9, -2.1, .5, c2); bola(5.2, -.6, -2.1, .6, c2); bola(4.5, -1.3, -2.2, .36, c2)
     for x, z, r in ((-6.2, -4.6, .7), (-5.4, -4.4, .9), (-4.6, -4.7, .6), (5.0, -5.2, .7), (5.8, -5.0, .9), (6.5, -5.3, .55)): bola(x, -1.5, z, r, W, (1, .7, .75))
@@ -75,5 +77,5 @@ if __name__ == '__main__':
     for q in sys.argv[2:] or list(L) + ['isla-' + k for k in islas]:
         if q.startswith('isla-'): limpia(); isla(C[q[5:]], islas[q[5:]]); render(f'{out}/{q}.webp', 760, 620, 11.6, (0, 0, -.5), 14, 0, 32); continue
         for a in ((False, True) if q in ('pie', 'muela', 'ojo', 'cabeza', 'barriga', 'mochila', 'nube') else (False,)):
-            limpia(); L[q](a); an = q in ('orilla', 'tabla'); render(f"{out}/v_{q}{'-b' if a else ''}.webp", 560 if an else 460, 420 if an else 460, 4.2 if q == 'orilla' else 4 if an else 5.4 if q in ('puerta', 'marco', 'mochila') else 4.4, (0, 0, -.3 if q == 'orilla' else .1), 2 if q in ('puerta', 'marco') else 10, 0, 40)
+            limpia(); L[q](a); an = q in ('orilla', 'tabla', 'tablade'); render(f"{out}/v_{q}{'-b' if a else ''}.webp", 560 if an else 460, 420 if an else 460, 4.2 if q == 'orilla' else 4 if an else 5.4 if q in ('puerta', 'marco', 'mochila') else 4.4, (0, 0, -.3 if q == 'orilla' else .1), 2 if q in ('puerta', 'marco') else 10, 0, 40)
         print('hecho', q, flush=True)

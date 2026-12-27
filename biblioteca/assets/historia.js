@@ -35,12 +35,27 @@ const limpiaChis = () => $$('.meme,.ev.libre,.asoma').forEach(x => x.remove());
 const ALFINAL = ['atrapa', 'fusion', 'maquina', 'duelo', 'habla', 'ruleta'];
 const avanza0 = avanza; avanza = n => { const a = C && C.acts[S.act]; if (a && n >= Math.ceil(TOT / 2) && n < TOT && dat(a, 'ch') && !HABLADO.has(S.act + S.modo) && !ALFINAL.includes(a.tipo)) { quitaRaros(); charla(); } else avanza0(n); };
 const cerrar0 = cerrar; cerrar = t => { const k = S.act; if (dat(C.acts[k], 'ch') && !HABLADO.has(k + S.modo)) sigue(async () => { await charla(); if (S.act === k && $('#z')) cerrar0(t); }, 700); else cerrar0(t); };
-/* lo que ha contado sale en el certificado */
-const cert0 = cert; cert = () => { cert0(); const L = Object.values(S.cuenta).filter(x => x[1]), c = $('.cert'); if (c && L.length) c.querySelector('ul').insertAdjacentHTML('afterend', `<div class="contado"><b>Lo que hemos hablado:</b> ${L.map(x => `<span>${im(x[0])}${esc(x[1])}</span>`).join('')}</div>`); };
-
 /* ─────────── METÁFORAS ─────────── */
 const TOC = n => { if (n) { for (const t of [0, .2, .4]) { nota(170, 70, .1, t, 'triangle', .5); ruido(.04, 900, 300, .3, t); } } else for (let i = 0; i < 11; i++) { const t = i * .085 + Math.random() * .05; nota(140 + Math.random() * 90, 70, .09, t, 'triangle', .45); ruido(.04, 1000, 300, .25, t); } };
 const MET = {
+  /* una palabra que ya conoce, disfrazada de español: el disfraz cambia el sonido, no la cosa. v: dibujo · e: en inglés · s: sílabas (la fuerte, en mayúsculas) */
+  disfraz: {
+    monta: i => `<div class="disf"><div class="ropa-v">${i.e}</div><div class="quien-d">${im(i.v)}</div><div class="ropa-n">?</div></div>`,
+    listo: z => mueve(z.querySelector('.quien-d'), [{ transform: 'translateY(-90vh) rotate(-60deg)' }, { transform: 'none' }], { duration: 850, easing: MUELLE }), ops: i => i.op, ay: i => i.ay || 'Es la misma cosa con otra ropa. Mira el principio de la palabra.',
+    bien: async (z, i) => { const q = z.querySelector('.quien-d'), n = z.querySelector('.ropa-n'); FX.sube(); mueve(z.querySelector('.ropa-v'), [{ transform: 'none' }, { transform: 'translate(-20vw,60vh) rotate(-200deg)', opacity: 0 }], { duration: 700, easing: 'ease-in', fill: 'forwards' }); await mueve(q, [{ transform: 'none' }, { transform: 'rotateY(1080deg) scale(.5)' }, { transform: 'rotateY(1440deg)' }], { duration: 900 }).finished; n.innerHTML = i.s.split('-').map(x => x === x.toUpperCase() ? `<b>${x}</b>` : x).join('·'); n.classList.add('ya'); FX.tachan(); chispas(n); mueve(n, [{ transform: 'scale(.2)' }, { transform: 'none' }], { duration: 600, easing: MUELLE }); }
+  },
+  /* el nombre es una etiqueta: yo me la pego (me), a ti te la pego (te), él se la pone (se). g: [dibujo, nombre, quién] */
+  etiqueta: {
+    monta: i => `<div class="etis n${i.g.length}">${i.g.map((x, k) => `<div class="et"><small>${x[2]}</small>${im(x[0])}<b class="${k === i.k ? 'falta' : ''}">${k === i.k ? '¿?' : x[1]}</b></div>`).join('')}</div>`,
+    listo: (z, i) => mueve($$('.et', z)[i.k], [0, 7, -7, 7, 0].map(g => ({ transform: `rotate(${g}deg)` })), { duration: 900, delay: 700 }), ops: i => i.op, ay: i => i.ay || 'Mira quién lleva la etiqueta vacía.',
+    bien: async (z, i) => { const b = $$('.et', z)[i.k].querySelector('b'), t = b.getBoundingClientRect(), f = $('#fr').getBoundingClientRect(); b.textContent = i.g[i.k][1]; b.classList.remove('falta'); FX.aire(); await mueve(b, [{ transform: `translate(${f.left + f.width / 2 - t.left - t.width / 2}px,${f.top - t.top}px) scale(.3) rotate(-400deg)` }, { transform: 'none' }], { duration: 700, easing: 'ease-in' }).finished; FX.plof(); FX.boing(); mueve(b.parentNode, [{ transform: 'none' }, { transform: 'scale(1.18,.8)' }, { transform: 'none' }], { duration: 600, easing: MUELLE }); }
+  },
+  /* un nombre es un tren: cada letra es un vagón */
+  tren: {
+    monta: i => `<div class="trenn"><div class="loco">${im('h_tuki')}</div>${[...i.n].map((l, k) => `<div class="vag ${k === i.k ? 'falta' : ''}" style="--c:${COL[k % 8]}">${k === i.k ? '?' : l}</div>`).join('')}<div class="pasa">${im(i.v)}</div></div>`,
+    listo: z => { FX.motor(.6); mueve(z.querySelector('.trenn'), [{ transform: 'translateX(110vw)' }, { transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.1,.8,.3,1)' }); }, ops: i => i.op, ay: i => i.ay || 'Escucha otra vez. Mira los otros vagones.',
+    bien: async (z, i) => { const v = z.querySelector('.vag.falta'); v.textContent = i.n[i.k]; v.classList.remove('falta'); await mueve(v, [{ transform: 'translateY(-60vh) rotate(-30deg)' }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.5,0,1,.7)' }).finished; FX.plof(); [0, .22].forEach(t => { nota(620, 600, .16, t, 'square', .06); nota(780, 760, .16, t, 'square', .05); }); const L = [...z.querySelectorAll('.vag')].reverse(); $$('.vag', z).forEach((e, k) => mueve(e, [{ transform: 'none' }, { transform: 'translateY(-22px)' }, { transform: 'none' }], { duration: 380, delay: k * 200 })); await espera(L.length * 200); }
+  },
   /* el dolor es una visita: la puerta dice de quién es la casa; el número de visitas decide el verbo */
   puerta: {
     monta: i => `<div class="portal"><b class="placa">${i.casa}</b><div class="hoja-p">${im('v_marco')}<div class="visitas n${i.v.length}">${i.v.map(v => im(v)).join('')}</div><button class="hoja" aria-label="Escuchar otra vez">${im('v_puerta')}<span class="pm">${i.q === 'p' ? '?' : i.p}</span></button></div></div>`,
@@ -59,7 +74,7 @@ const MET = {
   },
   /* de una orilla a la otra solo se pasa por el puente QUE */
   puente: {
-    monta: i => `<div class="rio"><div class="or iz">${im('v_orilla')}<div class="cruza">${im(i.v)}</div><b class="t">${i.h === 's' ? '?' : i.s}</b></div><div class="ag"><div class="tab ${i.h === 'q' ? 'no' : ''}">${im('v_tabla')}</div></div><div class="or de">${im('v_orilla')}<div class="me">${im(i.g)}</div><b class="v">${i.h === 'i' ? '?' : i.i}</b></div></div>`,
+    monta: i => `<div class="rio"><div class="or iz">${im('v_orilla')}<div class="cruza">${im(i.v)}</div><b class="t">${i.h === 's' ? '?' : i.s}</b></div><div class="ag"><div class="tab ${i.h === 'q' ? 'no' : ''}">${im(i.tb || 'v_tabla')}</div></div><div class="or de">${im('v_orilla')}<div class="me">${im(i.g)}</div><b class="v">${i.h === 'i' ? '?' : i.i}</b></div></div>`,
     listo: () => { }, ops: i => i.op, ay: i => i.ay || ({ q: 'El puente se llama QUE.', s: '¿Quién cruza? Mira la orilla de la izquierda.', i: 'El verbo de la otra orilla no cambia: termina en -ar, -er o -ir.' })[i.h],
     mal: z => { const v = z.querySelector('.cruza'); if (!z.querySelector('.tab.no')) return; FX.baja(); mueve(v, [{ transform: 'none' }, { transform: 'translate(60%,-40%) rotate(20deg)', offset: .3 }, { transform: 'translate(120%,120%) rotate(150deg)', offset: .6 }, { transform: 'translate(120%,120%) rotate(150deg)', opacity: 0, offset: .75 }, { transform: 'translateY(-160%)', opacity: 1, offset: .76 }, { transform: 'none' }], { duration: 1700 }); T(FX.plof, 1000); },
     bien: async (z, i) => { z.querySelector('.iz b').textContent = i.s; z.querySelector('.de b').textContent = i.i; const b = z.querySelector('.tab'), v = z.querySelector('.cruza'); if (b.classList.contains('no')) { b.classList.remove('no'); FX.baja(); await mueve(b, [{ transform: 'translateY(-90vh) rotate(-12deg)' }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.5,0,1,.7)' }).finished; FX.bum(); mueve(z.querySelector('.rio'), [0, 10, -6, 0].map(y => ({ transform: `translateY(${y}px)` })), { duration: 320 }); await espera(200); }
