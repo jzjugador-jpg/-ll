@@ -72,7 +72,7 @@ Está en `assets/historia.js` y `assets/historia.css`. Cada clase es una aventur
 2. **Juego**.
 3. **Charla** (`ch`): a mitad del juego un personaje se para y habla con el alumno. Tiene tres pasos: contesta sobre su vida, cuenta más y le hace la misma pregunta a su profe. `[quién, pregunta, [[dibujo, respuesta, reacción] ×3], para seguir, pregunta para el profe]`. Las respuestas son una ayuda: también se puede escribir la suya. Sale en el diario o en el certificado y no se guarda.
 
-La gramática se explica con el juego `metafora`, que tiene seis escenarios:
+La gramática se explica con el juego `metafora`, que tiene nueve escenarios:
 
 - `puerta`: el dolor es una visita. La puerta dice de quién es la casa (me, te, le); si llama uno, duele; si llaman muchos, duelen.
 - `mochila`: en la mochila llevas cosas (tengo); la nube es el tiempo que hace hoy en ti (estoy).
@@ -80,8 +80,22 @@ La gramática se explica con el juego `metafora`, que tiene seis escenarios:
 - `disfraz`: palabras que ya conoce, vestidas de español.
 - `etiqueta`: el nombre es una etiqueta (me llamo, te llamas, se llama).
 - `tren`: un nombre es un tren y cada letra, un vagón.
+- `caja`: la caja mágica solo sabe decir HAY, salga uno o salgan mil.
+- `pintura`: el color es un camaleón y copia el final de la palabra (pelota roja, patos amarillos). Verde y azul son vagos.
+- `tarta`: los años son velas. No eres velas: las tienes (tengo diez años). La vela grande vale diez.
 
 Al final el alumno se lo explica al profe. Los dibujos salen de `blender/metaforas.py`.
+
+## La tienda de Pulpo Tostón (Colores y números)
+
+Está en `assets/tienda.js` y `assets/tienda.css`. Solo lo cargan las clases `numeros-…`. Además de las tres metáforas de arriba tiene dos juegos:
+
+- `cuenta`: tocar y contar. Los dibujos que no son del grupo no cuentan.
+- `tienda`: un cliente pide y el alumno llena la cesta.
+
+En cualquier juego, `t_pato*3` pinta tres patos y `#15` pinta una carta con el número 15. Los dibujos salen de `blender/tienda.py`; cada juguete tiene siempre el mismo color.
+
+**El secreto (no lo cuentes antes de la clase 4):** Tostón siempre cuenta siete patas porque no cuenta la que usa para señalar. Se ve desde la primera clase.
 
 ## Voz
 

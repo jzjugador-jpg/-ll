@@ -14,7 +14,7 @@ REPARTO = {'curi': (1, 1.0, 1.0), 'voz': (0, 1.03, 1.0), 'leo': (5, 1.2, 1.06), 
   # los Absurdones: la voz no pega con el bicho a propósito
   'a_pulpo': (5, 1.12, 1.12), 'a_croqueta': (1, 1.28, 1.28), 'a_patata': (9, .84, .84), 'a_huevo': (8, 1.0, 1.0), 'a_cactus': (3, 1.45, 1.45), 'a_pollo': (5, 1.42, 1.42), 'a_vaca': (4, .88, .88), 'a_platano': (7, 1.1, 1.1), 'a_caracol': (9, .95, .95), 'a_abuela': (2, .97, .97), 'a_vater': (7, .85, .85), 'a_pepino': (6, .92, .92),
   # protagonistas de las unidades y personajes de la historia
-  'nam': (7, 1.24, 1.12), 'h_tuki': (5, 1.16, 1.16), 'h_paco': (7, 1.0, 1.0), 'h_coco': (9, 1.08, 1.08), 'robot': (8, .9, .9), 'gato': (1, 1.3, 1.3), 'fiesta': (0, 1.03, 1.0), 'dragon': (6, 1.05, 1.05), 'vampiro': (6, .82, .82), 'eco': (0, 1.03, 1.0),
+  'nam': (7, 1.24, 1.12), 'tos': (5, 1.12, 1.12), 'h_lalo': (8, 1.28, 1.2), 'h_tuki': (5, 1.16, 1.16), 'h_paco': (7, 1.0, 1.0), 'h_coco': (9, 1.08, 1.08), 'robot': (8, .9, .9), 'gato': (1, 1.3, 1.3), 'fiesta': (0, 1.03, 1.0), 'dragon': (6, 1.05, 1.05), 'vampiro': (6, .82, .82), 'eco': (0, 1.03, 1.0),
   # las visitas, la mochila y la nube
   'v_pie': (5, 1.3, 1.3), 'v_muela': (1, 1.34, 1.34), 'v_ojo': (3, 1.25, 1.25), 'v_cabeza': (7, 1.2, 1.2), 'v_barriga': (9, 1.04, 1.04), 'v_mochila': (4, .96, .96), 'v_nube': (0, 1.24, 1.24)}
 RITMO = {'peque': .86, 'teen': .97, 'comun': .94}

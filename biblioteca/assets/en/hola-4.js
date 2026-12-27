@@ -97,7 +97,6 @@ Object.assign(EN, {"¡Hoy hay una fiesta! Vienen amigos de muchos países. Y el 
 "¿Y a ti, profe? ¿Qué música te gusta?":"And you, teacher? What music do you like?",
 "¡Pío, pío! Al centro de la pista.":"Cheep, cheep! To the dance floor.",
 "¿Cómo se llama tu cantante favorito? ¿De dónde es?":"What's your favourite singer's name? Where are they from?",
-"¡Shhh ha cambiado una palabra! ¿Cuál es?":"Shhh has changed a word! Which one?",
 "El puente va delante: ¿de dónde?":"The bridge goes first: ¿de dónde?",
 "Buenos días, buenas tardes, buenas noches.":"Buenos días, buenas tardes, buenas noches.",
 "¿Cómo se escribe «huevo»? ¿Con hache?":"How do you spell “huevo” (egg)? With H?",

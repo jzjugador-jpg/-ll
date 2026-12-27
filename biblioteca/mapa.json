@@ -33,11 +33,11 @@
      "antes": "Decir su nombre.",
      "puede": "Cuenta hasta veinte, dice de qué color es algo y cuántos años tiene.",
      "clases": [
-      "momo-tienda-numeros",
-      "El arcoíris de colores",
-      "Del 11 al 20: ¿cuántos años tienes?",
-      "Misión: la tienda de juguetes"
-     ]
+      "numeros-1-cuantos-hay",
+      "numeros-2-los-colores",
+      "numeros-3-cuantos-anos-tienes",
+      "numeros-4-mision-la-tienda"
+     ], "extra": ["momo-tienda-numeros"]
     },
     {
      "id": "familia",
