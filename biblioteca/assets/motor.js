@@ -242,7 +242,7 @@ const JUEGOS = {
   /* ordenar palabras: items ['frase con | separadores', imagen] */
   fabrica(z, d) {
     let n = 0; const sig = () => { const [f, g] = d.items[n], W = f.split('|'); let puesto = [];
-      z.innerHTML = `<div class="pan">${g ? `<div class="imgs"><img src="${src(g)}" alt="" style="height:min(24vh,190px)"></div>` : ''}<div class="via" id="v"></div><div class="ops" id="o"></div><div class="msg" id="msg"></div></div>`;
+      z.innerHTML = `<div class="pan">${g ? `<div class="imgs">${/\*|^m_/.test(g) ? im(g) : `<img src="${src(g)}" alt="" style="height:min(24vh,190px)">`}</div>` : ''}<div class="via" id="v"></div><div class="ops" id="o"></div><div class="msg" id="msg"></div></div>`;
       const mez = (() => { let m; do m = baraja(W.map((w, i) => i)); while (m.every((v, i) => v === i)); return m; })();
       const pin = () => flip('#v .op,#o .op', () => { $('#v').innerHTML = puesto.map(i => btn(parejo(W)(W[i]), i)).join(''); $('#o').innerHTML = mez.filter(i => !puesto.includes(i)).map(i => btn(parejo(W)(W[i]), i)).join('');
         $$('#o .op').forEach(b => b.onclick = () => { puesto.push(+b.dataset.x); tono(380 + puesto.length * 60, .08); pin(); if (puesto.length === W.length) { const s = puesto.map(i => W[i]).join(' '); if (s === W.join(' ')) { sOk(); $$('#v .op').forEach((b, k) => { b.classList.add('si'); b.disabled = true; mueve(b, [{ transform: 'none' }, { transform: 'translateY(-24px) rotate(-5deg)' }, { transform: 'none' }], { duration: 420, delay: k * 110 }); }); chispas($('#v'), 18); habla(s); msg(bien()); prog(++n); sigue(() => n < TOT ? sig() : cerrar(d.fin), 1500); } else { sMal(); msg('Mira el orden. Toca una palabra para quitarla.'); } } });
