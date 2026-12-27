@@ -1,0 +1,16 @@
+{
+  "name": "agency-social-os",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "dev": "pnpm --parallel --filter web --filter jobs dev",
+    "build": "pnpm --filter web build",
+    "tipos": "pnpm -r tipos",
+    "pruebas": "node --test 'packages/shared/pruebas/*.test.ts'",
+    "pruebas:bd": "node --test --test-concurrency=1 'packages/db/pruebas/*.test.ts'",
+    "bd:generar": "pnpm --filter @aso/db generar",
+    "bd:migrar": "pnpm --filter @aso/db migrar"
+  }
+}

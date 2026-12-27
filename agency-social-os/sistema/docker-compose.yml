@@ -1,0 +1,64 @@
+# Todo el sistema en un servidor. Se arranca con: bash instalar.sh tu-dominio.com
+x-entorno: &entorno
+  DATABASE_URL: postgres://aso_app:${APP_DB_PASSWORD}@postgres:5432/aso
+  REDIS_URL: redis://redis:6379
+  MEDIA_URL: http://media:8000
+  SECRETO: ${SECRETO}
+  APP_URL: ${APP_URL}
+  REGISTRO: ${REGISTRO:-cerrado}
+  ALMACEN: ${ALMACEN:-disco}
+  ALMACEN_RUTA: /almacen
+  S3_ENDPOINT: ${S3_ENDPOINT:-}
+  S3_BUCKET: ${S3_BUCKET:-}
+  S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+  S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+  RESEND_API_KEY: ${RESEND_API_KEY:-}
+  CORREO_DE: ${CORREO_DE:-}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}", POSTGRES_DB: aso }
+    volumes: [datos:/var/lib/postgresql/data]
+    healthcheck: { test: [CMD-SHELL, pg_isready -U postgres -d aso], interval: 5s, retries: 20 }
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --maxmemory-policy noeviction
+  migrar:
+    build: .
+    image: aso-app
+    command: node packages/db/src/migrar.ts
+    environment:
+      DATABASE_URL_ADMIN: postgres://postgres:${POSTGRES_PASSWORD}@postgres:5432/aso
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+    depends_on: { postgres: { condition: service_healthy } }
+  web:
+    image: aso-app
+    restart: unless-stopped
+    working_dir: /app/apps/web
+    environment: *entorno
+    volumes: [archivos:/almacen]
+    depends_on: { migrar: { condition: service_completed_successfully } }
+  jobs:
+    image: aso-app
+    restart: unless-stopped
+    working_dir: /app/apps/jobs
+    command: node src/index.ts
+    environment: *entorno
+    volumes: [archivos:/almacen]
+    depends_on: { migrar: { condition: service_completed_successfully }, redis: { condition: service_started } }
+  media:
+    build: apps/media-worker
+    restart: unless-stopped
+    environment: { SECRETO: "${SECRETO}" }
+    volumes: [modelos:/home/app/.cache]
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMINIO} --to web:3000
+    ports: ["80:80", "443:443"]
+    volumes: [certificados:/data]
+    depends_on: [web]
+volumes: { datos: , archivos: , modelos: , certificados: }

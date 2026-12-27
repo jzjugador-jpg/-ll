@@ -1,0 +1,18 @@
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import type { NextConfig } from 'next';
+
+const raiz = resolve(process.cwd(), '../..'), env = resolve(raiz, '.env');
+if (existsSync(env)) process.loadEnvFile(env);
+const dev = process.env.NODE_ENV !== 'production';
+const csp = [`default-src 'self'`, `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''}`, `style-src 'self' 'unsafe-inline'`, `img-src 'self' data: blob: https:`, `media-src 'self' blob: https:`, `connect-src 'self'${dev ? ' ws:' : ''}`, `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`, `object-src 'none'`].join('; ');
+export default {
+  transpilePackages: ['@aso/shared', '@aso/db', '@aso/almacen'],
+  serverExternalPackages: ['pg'],
+  turbopack: { root: raiz },
+  poweredByHeader: false,
+  headers: async () => [
+    { source: '/:path*', headers: [{ key: 'Content-Security-Policy', value: csp }, { key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }] },
+    { source: '/:tipo(a|i|invitacion)/:token', headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }, { key: 'X-Robots-Tag', value: 'noindex' }, { key: 'Cache-Control', value: 'no-store' }] }
+  ]
+} satisfies NextConfig;

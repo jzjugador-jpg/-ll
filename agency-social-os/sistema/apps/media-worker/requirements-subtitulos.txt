@@ -1,0 +1,2 @@
+# Solo para subtítulos automáticos. Descarga el modelo la primera vez que se usa.
+faster-whisper>=1.1,<2
