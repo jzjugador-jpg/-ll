@@ -77,7 +77,7 @@ Está en `assets/historia.js` y `assets/historia.css`. Cada clase es una aventur
 2. **Juego**.
 3. **Charla** (`ch`): a mitad del juego un personaje se para y habla con el alumno. Tiene tres pasos: contesta sobre su vida, cuenta más y le hace la misma pregunta a su profe. `[quién, pregunta, [[dibujo, respuesta, reacción] ×3], para seguir, pregunta para el profe]`. Las respuestas son una ayuda: también se puede escribir la suya. Sale en el diario o en el certificado y no se guarda.
 
-La gramática se explica con el juego `metafora`, que tiene nueve escenarios:
+La gramática se explica con el juego `metafora`, que tiene nueve escenarios (y tres más en «El álbum de Chispa»):
 
 - `puerta`: el dolor es una visita. La puerta dice de quién es la casa (me, te, le); si llama uno, duele; si llaman muchos, duelen.
 - `mochila`: en la mochila llevas cosas (tengo); la nube es el tiempo que hace hoy en ti (estoy).
@@ -114,6 +114,8 @@ Está en `assets/familia.js` y `assets/familia.css`. Solo lo cargan las clases `
 - `fusion` acepta `bichos:{dibujo:[principio, final]}` para mezclar otros dibujos.
 
 Los dibujos salen de `blender/familia.py`. La familia se enseña siempre con personas; Chispa y los Absurdones solo cuentan la historia.
+
+**El secreto (no lo cuentes antes de la clase 4):** la familia de Chispa no es de dragones. Su papá es el Señor Huevo, su mamá es la vaca lavadora y su abuela es la del tanque. Cada clase deja una foto borrosa.
 
 ## Voz
 
