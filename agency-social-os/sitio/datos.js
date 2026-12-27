@@ -1,8 +1,5 @@
 // Datos inventados de la demo. Las fechas se calculan desde hoy para que siempre se vea viva.
-const MODULOS = [
-  ['estrategia', 'Estrategia', 'Planifica'], ['produccion', 'Producción', 'Edita'], ['difusion', 'Difusión', 'Publica'],
-  ['analitica', 'Analítica', 'Mide'], ['clientes', 'Clientes y facturas', 'Cobra']];
-const ESTADOS = [['borrador', 'Borrador'], ['revision', 'Revisión'], ['cliente', 'Aprobación del cliente'], ['programado', 'Programado'], ['publicado', 'Publicado']];
+const ESTADOS = [['borrador', 'Borrador'], ['revision', 'En revisión'], ['cliente', 'Espera al cliente'], ['programado', 'Programada'], ['publicado', 'Publicada']];
 const FORMATOS = ['Reel', 'Carrusel', 'Imagen', 'Historia'];
 const REDES = ['Instagram', 'Facebook', 'TikTok', 'LinkedIn', 'YouTube'];
 const DIA = 864e5;
@@ -52,11 +49,11 @@ function datosIniciales() {
     nacar: 'Un hábito pequeño evita visitas largas. Revise estos puntos con calma y escríbanos si tiene dudas. Guarde esta publicación para recordarlo.',
     cayena: 'Hecho aquí, puntada a puntada. Míralo de cerca y encuentra tu manera de llevarlo. Guárdalo para tu próximo plan.' };
   seed.forEach(([c, d, formato, pilar, titulo, estado], i) => posts.push({ id: 'p' + (i + 1), c, fecha: enDias(d), hora: ['18:00', '12:00', '20:00'][i % 3], formato, pilar, titulo, estado, copy: copys[c],
-    redes: formato === 'Reel' ? ['Instagram', 'TikTok', 'YouTube'] : c === 'nacar' ? ['Instagram', 'Facebook'] : ['Instagram', 'Facebook', 'LinkedIn'], primer: '', envios: {}, nota: '', m: estado === 'publicado' ? metricas(clientes.find(x => x.id === c), formato, i + 7) : null }));
+    redes: formato === 'Reel' ? ['Instagram', 'TikTok', 'YouTube'] : c === 'nacar' ? ['Instagram', 'Facebook'] : ['Instagram', 'Facebook', 'LinkedIn'], primer: '', envios: {}, textos: {}, notas: titulo === 'Cómo leer la etiqueta del café' ? [{ de: 'equipo', txt: 'Ya cambié la foto de la segunda lámina.' }] : [], m: estado === 'publicado' ? metricas(clientes.find(x => x.id === c), formato, i + 7) : null }));
   const semanas = {};
   clientes.forEach((c, k) => { const r = Logica.azar(k + 5), t = c.id === 'nacar' ? -.02 : .045; semanas[c.id] = Array.from({ length: 12 }, (_, i) => Math.round(c.base * 4 * (.62 + r() * .22) * (1 + t * i))); });
   return {
-    v: 1, cliente: 'guayoyo', clientes, posts, semanas, guion, copys,
+    v: 2, cliente: 'guayoyo', clientes, posts, semanas, guion, copys,
     video: Object.fromEntries(clientes.map((c, i) => [c.id, { desfase: [1840, -730, 1260][i], ruido: .25, semilla: 11 + i, sync: null, corte: false, subs: false, vertical: false, version: 1, coment: [{ t: [14, 9, 6][i], txt: ['Subir un poco el volumen aquí', 'Mostrar el cepillo más cerca', 'Este plano va más lento'][i], ok: false }] }])),
     adaptadores: { Instagram: 'agregadora', Facebook: 'agregadora', TikTok: 'nativa', LinkedIn: 'webhook', YouTube: 'agregadora' },
     correos: [], imprenta: 'digital', tasa: 400, esSPE: true,
@@ -66,9 +63,9 @@ function datosIniciales() {
     ],
     minutas: { guayoyo: [[enDias(-4), 'Quieren un taller al mes. Piden más video corto.']], nacar: [[enDias(-26), 'La administración cambió de correo. Falta confirmar el nuevo.']], cayena: [[enDias(-9), 'Aprobada la sesión de fotos de la cápsula.']] },
     eventos: [
-      { h: Date.now() - 36e5, de: 'difusion', a: 'analitica', txt: 'Guía rápida de proporciones ya tiene métricas', c: 'guayoyo' },
-      { h: Date.now() - 2 * 36e5, de: 'estrategia', a: 'clientes', txt: 'Correo a Nácar Dental: dos piezas esperan su aprobación', c: 'nacar' },
-      { h: Date.now() - 26 * 36e5, de: 'clientes', a: 'estrategia', txt: 'Factura F-0002 vencida; baja la salud de Nácar Dental', c: 'nacar' }],
+      { h: Date.now() - 36e5, txt: 'Llegaron las métricas de «Guía rápida de proporciones»', c: 'guayoyo' },
+      { h: Date.now() - 2 * 36e5, txt: 'Se avisó al cliente: dos publicaciones esperan su respuesta', c: 'nacar' },
+      { h: Date.now() - 26 * 36e5, txt: 'La factura F-0002 está vencida', c: 'nacar' }],
     hechos: {}
   };
 }

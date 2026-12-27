@@ -1,8 +1,11 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agency Social OS</title><meta name="description" content="Demo de una plataforma para agencias: estrategia, producción, difusión, analítica, clientes y facturación venezolana."><meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300a862'/%3E%3Cpath d='M8 21l5-9 5 6 6-9' fill='none' stroke='%230b0b10' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agency Social OS</title><meta name="description" content="Demo para agencias: planifica, aprueba, publica, mide y cobra desde un solo lugar."><meta name="robots" content="noindex"><meta name="theme-color" content="#00463c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300463c'/%3E%3Cpath d='M8 21l5-9 5 6 6-9' fill='none' stroke='%23ff7a63' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="estilo.css"></head><body>
-<header id="lado"><div class="arr"><a class="m" href="#inicio">Agency Social OS</a><select id="cliente" aria-label="Cliente"></select></div><nav aria-label="Módulos"></nav><div class="pie">Demo con datos inventados. Nada se publica, se envía ni se factura de verdad.<button data-a="reiniciar">Reiniciar demo</button></div></header>
-<main id="app"></main><dialog id="dlg"></dialog><div id="aviso" role="status" hidden></div>
-<script src="logica.js"></script><script src="datos.js"></script><script src="app.js"></script></body></html>
+<aside id="lado"><a class="logo" href="#hoy">Agency Social OS</a><button class="p" data-a="nueva" id="b-nueva"></button><nav id="menu" aria-label="Secciones"></nav><div id="marcas" role="group" aria-label="Clientes"></div><div class="pie">Demo con datos inventados. Nada se publica ni se factura de verdad. <button class="t" data-a="reiniciar">Reiniciar</button></div></aside>
+<header id="movil"></header>
+<main id="app"></main>
+<nav id="abajo" aria-label="Secciones"></nav>
+<dialog id="dlg"></dialog><div id="aviso" role="status" hidden></div>
+<script src="logica.js"></script><script src="datos.js"></script><script src="arte.js"></script><script src="app.js"></script></body></html>

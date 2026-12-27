@@ -1,0 +1,43 @@
+// Ilustraciones: miniaturas SVG de cada publicación, iconos, y el dibujo en canvas para video y láminas.
+const Arte = (() => {
+  const SIM = {
+    taza: '<path d="M38-14c26-4 26 34-4 32" fill="none" stroke="var(--c)" stroke-width="9"/><path d="M-42-26h84c-2 66-28 68-30 68h-24c-2 0-28-2-30-68z" fill="var(--c)"/><path d="M20-20c2 48-14 60-18 62h10c4 0 28-4 30-62z" fill="#0003"/><ellipse cy="-26" rx="42" ry="9" fill="#2b1208"/><path d="M-14-44c-12-12 12-20 0-34M12-44c-12-12 12-20 0-34" fill="none" stroke="var(--h)" stroke-width="5" stroke-linecap="round"/>',
+    bolsa: '<path d="M-38-48h76l6 110h-88z" fill="var(--c)"/><path d="M16-48h22l6 110H20z" fill="#0003"/><path d="M-40-62h80v18h-80z" fill="#2b1208"/><circle cy="10" r="24" fill="var(--h)"/><g transform="rotate(28 0 10)"><ellipse cy="10" rx="10" ry="15" fill="var(--c)"/><path d="M0-4c-7 9 7 18 0 28" fill="none" stroke="var(--h)" stroke-width="3"/></g>',
+    grano: '<g transform="rotate(24)"><ellipse rx="38" ry="56" fill="var(--c)"/><path d="M12-52c42 20 42 86 0 104 16-34 16-70 0-104z" fill="#0003"/><path d="M0-56c-24 38 24 72 0 112" fill="none" stroke="var(--h)" stroke-width="7"/></g>',
+    diente: '<path d="M-40-30c4-28 30-18 40-12 10-6 36-16 40 12 6 34-10 44-14 76-4 20-16 12-18-16-2-16-14-16-16 0-2 28-14 36-18 16-4-32-20-42-14-76z" fill="#fff"/><path d="M22-49c12-2 17 7 18 19 6 34-10 44-14 76-1 6-3 10-6 11 0-38 16-60 2-106z" fill="var(--c)" opacity=".18"/><path d="M-14-6c8 12 20 12 28 0" fill="none" stroke="var(--c)" stroke-width="6" stroke-linecap="round"/>',
+    cepillo: '<g transform="rotate(32)"><rect x="-9" y="-72" width="18" height="146" rx="9" fill="var(--c)"/><path d="M3-72c4 0 6 4 6 9V65c0 5-2 9-6 9z" fill="#0003"/><path d="M-29-68h20v44h-20z" fill="#fff"/><path d="M-29-57h20M-29-46h20M-29-35h20" stroke="var(--h)" stroke-width="3"/></g>',
+    sonrisa: '<path d="M-60-20c30 18 90 18 120 0-6 46-34 62-60 62s-54-16-60-62z" fill="var(--c)"/><path d="M-50-14c30 14 70 14 100 0-2 12-6 20-10 26-26 10-54 10-80 0-4-6-8-14-10-26z" fill="#fff"/><path d="M-25-7v24M0-4v24M25-7v24" stroke="var(--h)" stroke-width="2.5"/>',
+    vestido: '<path d="M-18-56q18 20 36 0l9 6q-9 28-12 40 19 36 33 68-48 16-96 0 14-32 33-68-3-12-12-40z" fill="var(--c)"/><path d="M6-10q8 40 6 76 22-2 36-8-14-32-33-68z" fill="#0003"/><path d="M-16-13h32v7h-32z" fill="var(--h)"/>',
+    percha: '<path d="M0-34c0-10 14-8 14-20 0-16-26-16-26-1" fill="none" stroke="var(--c)" stroke-width="6" stroke-linecap="round"/><path d="M0-34L56 6c6 5 2 12-5 12H-51c-7 0-11-7-5-12z" fill="none" stroke="var(--c)" stroke-width="8" stroke-linejoin="round"/><path d="M-36 18h72l-6 50h-60z" fill="var(--c)"/><path d="M14 18h22l-6 50H14z" fill="#0003"/>',
+    tijera: '<g fill="none" stroke="var(--c)" stroke-width="9"><circle cx="-22" cy="46" r="16"/><circle cx="22" cy="46" r="16"/></g><path d="M-14 33L22-70c10 14 6 30 0 44L-2 38z" fill="var(--c)"/><path d="M14 33L-22-70c-10 14-6 30 0 44L2 38z" fill="var(--c)"/><path d="M14 33L-22-70 6 14z" fill="#0003"/><circle cy="8" r="4" fill="var(--h)"/>'
+  };
+  const MARCA = {
+    guayoyo: { obj: ['grano', 'taza', 'bolsa'], pal: [['#7a3b1d', '#f6dcb8', '#fff3df'], ['#7a3b1d', '#e9a23b', '#ffe6b5'], ['#f6dcb8', '#7a3b1d', '#c9793f'], ['#5b2a14', '#cfe0c3', '#f4f8ec']] },
+    nacar: { obj: ['cepillo', 'diente', 'sonrisa'], pal: [['#0b5c74', '#c9ecf2', '#f0fbfd'], ['#0b5c74', '#ffd9c7', '#fff0e8'], ['#c9ecf2', '#0b5c74', '#3f93aa'], ['#0b5c74', '#8fd3de', '#dff5f8']] },
+    cayena: { obj: ['tijera', 'vestido', 'percha'], pal: [['#b3123f', '#ffd3cf', '#fff0ee'], ['#ffd3cf', '#b3123f', '#e2516f'], ['#b3123f', '#f3c86a', '#ffe9b8'], ['#8c0d31', '#e8dccb', '#f8f2ea']] }
+  };
+  const num = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function lineas(t, n) { const out = ['']; t.split(' ').forEach(w => { if ((out.at(-1) + ' ' + w).trim().length > n && out.at(-1)) out.push(w); else out[out.length - 1] = (out.at(-1) + ' ' + w).trim(); }); if (out.length > 4) { out.length = 4; out[3] += '…'; } return out; }
+  // c: cliente, p: pieza. Devuelve un póster 4:5 distinto y estable por pieza.
+  function poster(c, p) {
+    const m = MARCA[c.id], n = num(p.id || 'nueva'), [col, fondo, h] = m.pal[n % 4], i = Math.max(0, c.pilares.indexOf(p.pilar)), o = SIM[m.obj[i % 3]], k = (n >> 3) % 3, L = lineas(p.titulo || 'Tu título aquí', 15);
+    const abajo = k === 1, y = abajo ? 462 - (L.length - 1) * 44 : 74;
+    const forma = [`<circle cx="230" cy="345" r="180" fill="${h}"/>`, `<path d="M0 0h400v235q-200 90-400 0z" fill="${h}"/>`, `<path d="M60 500V330a140 140 0 0 1 280 0v170z" fill="${h}"/>`][k];
+    const pos = ['235 350', '200 150', '200 350'][k];
+    return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--c:${col};--h:${fondo}"><path d="M0 0h400v500H0z" fill="${fondo}"/>${forma}<ellipse cx="${pos.split(' ')[0]}" cy="${+pos.split(' ')[1] + 124}" rx="${k === 1 ? 0 : 92}" ry="10" fill="#0002"/><g transform="translate(${pos}) scale(${k === 1 ? 1.5 : 1.75})">${o}</g><text font-family="'Inter Tight',Inter,sans-serif" font-weight="800" font-size="42" letter-spacing="-.8" fill="${col}">${L.map((l, j) => `<tspan x="28" y="${y + j * 44}">${esc(l)}</tspan>`).join('')}</text></svg>`;
+  }
+  const avatar = (c, t = 36) => `<svg class="av" width="${t}" height="${t}" viewBox="-80 -80 160 160" aria-hidden="true" style="--c:${c.claro};--h:${c.color}"><circle r="80" fill="${c.color}"/><g transform="scale(.82)">${SIM[c.dibujo]}</g></svg>`;
+  const IC = {
+    hoy: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', calendario: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', videos: 'M4 5h16v14H4zM10 9l5 3-5 3z', correos: 'M3 6h18v12H3zM3 7l9 7 9-7', resultados: 'M5 20v-8M12 20V4M19 20v-5', cobros: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6', cliente: 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c0-9 16-9 16 0', mas: 'M5 12h.01M12 12h.01M19 12h.01', suma: 'M12 5v14M5 12h14', x: 'M6 6l12 12M18 6L6 18', izq: 'M15 5l-7 7 7 7', der: 'M9 5l7 7-7 7', ok: 'M5 13l4 4L19 7', reloj: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2', play: 'M8 5l11 7-11 7z', corazon: 'M12 20C-2 11 7 1 12 8c5-7 14 3 0 12', globo: 'M4 5h16v11H11l-5 4v-4H4z', enviar: 'M3 11l18-8-7 18-3-7z', guardar: 'M6 3h12v18l-6-5-6 5z', carrusel: 'M8 4h12v12H8zM4 8v12h12', alerta: 'M12 3l10 18H2zM12 10v5M12 18h.01', enlace: 'M10 14l4-4M9 8l3-3a4 4 0 0 1 6 6l-3 3M15 16l-3 3a4 4 0 0 1-6-6l3-3'
+  };
+  const ic = (n, t = 22) => `<svg class="ic" width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+  function dibujo(x, tipo, cx, cy, s, col, claro) {
+    x.save(); x.translate(cx, cy); x.scale(s, s); x.lineCap = x.lineJoin = 'round';
+    if (tipo === 'taza') { x.strokeStyle = col; x.lineWidth = 9; x.beginPath(); x.arc(44, 6, 17, -1.4, 1.4); x.stroke(); x.fillStyle = col; x.beginPath(); x.moveTo(-42, -26); x.lineTo(42, -26); x.quadraticCurveTo(40, 40, 12, 42); x.lineTo(-12, 42); x.quadraticCurveTo(-40, 40, -42, -26); x.fill(); x.fillStyle = '#2b1208'; x.beginPath(); x.ellipse(0, -26, 42, 9, 0, 0, 7); x.fill(); x.fillStyle = '#0002'; x.beginPath(); x.moveTo(20, -18); x.quadraticCurveTo(22, 30, 2, 42); x.lineTo(12, 42); x.quadraticCurveTo(38, 36, 41, -20); x.fill(); x.strokeStyle = '#fffb'; x.lineWidth = 5; [-14, 12].forEach(a => { x.beginPath(); x.moveTo(a, -44); x.bezierCurveTo(a - 12, -56, a + 12, -64, a, -78); x.stroke(); }); }
+    if (tipo === 'diente') { x.fillStyle = '#fff'; x.beginPath(); x.moveTo(-40, -30); x.bezierCurveTo(-36, -58, -10, -48, 0, -42); x.bezierCurveTo(10, -48, 36, -58, 40, -30); x.bezierCurveTo(46, 4, 30, 14, 26, 46); x.bezierCurveTo(22, 66, 10, 58, 8, 30); x.bezierCurveTo(6, 14, -6, 14, -8, 30); x.bezierCurveTo(-10, 58, -22, 66, -26, 46); x.bezierCurveTo(-30, 14, -46, 4, -40, -30); x.fill(); x.strokeStyle = col; x.lineWidth = 4; x.stroke(); x.lineWidth = 6; x.beginPath(); x.arc(0, -16, 16, .3, 2.8); x.stroke(); }
+    if (tipo === 'vestido') { x.fillStyle = col; x.beginPath(); x.moveTo(-18, -56); x.quadraticCurveTo(0, -36, 18, -56); x.lineTo(27, -50); x.quadraticCurveTo(18, -22, 15, -10); x.quadraticCurveTo(34, 26, 48, 58); x.quadraticCurveTo(0, 74, -48, 58); x.quadraticCurveTo(-34, 26, -15, -10); x.quadraticCurveTo(-18, -22, -27, -50); x.fill(); x.fillStyle = '#0002'; x.beginPath(); x.moveTo(6, -10); x.quadraticCurveTo(14, 30, 12, 66); x.quadraticCurveTo(34, 64, 48, 58); x.quadraticCurveTo(34, 26, 15, -10); x.fill(); x.fillStyle = claro; x.fillRect(-16, -13, 32, 6); }
+    x.restore();
+  }
+  return { poster, avatar, ic, dibujo };
+})();
