@@ -90,7 +90,6 @@ Object.assign(EN, {"Una dragona, un álbum de fotos… ¡y todas las fotos está
 "¿En qué os parecéis? Dime una cosa.":"What do you have in common? Tell me one thing.",
 "¿Y tú, profe? ¿A quién te pareces?":"And you, teacher? Who do you look like?",
 "¡Las fotos han perdido los nombres! Busca las parejas.":"The photos have lost their names! Find the pairs.",
-"¡Muuu! He lavado las fotos. ¡Se han caído los nombres!":"Moo! I've washed the photos. The names have fallen off!",
 "He lavado un álbum. Había una niña verde. Me sonaba de algo. ¡Muuu!":"I washed an album. There was a green girl. She looked familiar. Moo!",
 "¿Quién lava la ropa en tu casa?":"Who does the laundry in your home?",
 "¡La magia! ¡La magia de la lavadora!":"Magic! The magic of the washing machine!",
@@ -171,4 +170,5 @@ Object.assign(EN, {"Una dragona, un álbum de fotos… ¡y todas las fotos está
 "¿Y tú, profe? ¿Con quién juegas?":"And you, teacher? Who do you play with?",
 "En mi bote vivo solo. ¿Tú discutes con tu familia?":"I live alone in my jar. Do you argue with your family?",
 "¿Por qué discutís? ¿La tele, la comida, el baño?":"What do you argue about? The TV, the food, the bathroom?",
-"¿Y tú, profe? ¿Con quién discutías de pequeño?":"And you, teacher? Who did you argue with as a child?"});
+"¿Y tú, profe? ¿Con quién discutías de pequeño?":"And you, teacher? Who did you argue with as a child?",
+"He lavado las fotos. ¡Se han caído los nombres! ¡Muuu!":"I've washed the photos. The names have fallen off! Moo!"});

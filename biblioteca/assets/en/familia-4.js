@@ -131,7 +131,6 @@ Object.assign(EN, {"¡Hoy llenamos el álbum! ¿Quién es la familia de Chispa?"
 "Hay alguien muy pequeño en la puerta. No habla. ¿Qué haces?":"There's someone very small at the door. They don't speak. What do you do?",
 "Le digo: «Hola. Hay sitio aquí».":"I say: \"Hello. There's room here.\"",
 "Le pregunto cuántas patas tiene.":"I ask how many legs they have.",
-"¡Muuu! ¡He lavado la tarta! ¡Está muy limpia! ¿Ayudo más?":"Moo! I've washed the cake! It's very clean! Shall I help some more?",
 "Tranquilos. Solo hay tres incendios y ninguno es de la dragona.":"Stay calm. There are only three fires and none of them is the dragon's.",
 "¡A veces es bastante! ¡Hoy, sí!":"Sometimes is a lot! Today, yes!",
 "¡Duerme encima de mí! ¡Estoy calentita!":"Sleep on top of me! I'm nice and warm!",
@@ -182,4 +181,5 @@ Object.assign(EN, {"¡Hoy llenamos el álbum! ¿Quién es la familia de Chispa?"
 "Pregunta seria. ¿Tú me pondrías en tu álbum?":"Serious question. Would you put me in your album?",
 "¿Al final? Al final también es dentro.":"At the end? The end still counts as in.",
 "Lo entiendo. Es el olor a vinagre.":"I understand. It's the vinegar smell.",
-"¿Qué tiene que hacer alguien para entrar?":"What does someone have to do to get in?"});
+"¿Qué tiene que hacer alguien para entrar?":"What does someone have to do to get in?",
+"¡He lavado la tarta! ¡Está muy limpia! ¿Ayudo más? ¡Muuu!":"I've washed the cake! It's very clean! Shall I help some more? Moo!"});
