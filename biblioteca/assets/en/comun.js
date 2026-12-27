@@ -2319,4 +2319,5 @@ Object.assign(EN, {"¡Ya sabes español!":"You already know Spanish!",
 "rapeando":"rapping",
 "La salud":"Health",
 "¡Me duele! La salud":"It hurts! Health",
-"pulpo":"octopus"});
+"pulpo":"octopus",
+"★★★★★ «No lo compré y soy feliz»":"★★★★★ “I didn’t buy it and I’m happy”"});

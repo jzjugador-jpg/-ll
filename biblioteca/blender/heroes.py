@@ -119,7 +119,7 @@ def todos():
     for g in GUIAS:
         for p in POSES: yield f'{g}-{p}'
         for p in ('hola', 'feliz', 'piensa', 'senala', 'gafas'): yield f'{g}-{p}-b'
-    yield from ('nam-nombre', 'nam-nombre-b', 'eco-dedo', 'eco-triste', 'eco-voz', 'eco-voz-b', 'l_n', 'l_nn', 'l_a', 'l_m', 'mundo', 'mundo-roto', 'pieza', 'fondo-plaza-peque', 'fondo-plaza-teen')
+    yield from ('nam-nombre', 'nam-nombre-b', 'eco-dedo', 'eco-triste', 'eco-voz', 'eco-voz-b', 'l_n', 'l_nn', 'l_a', 'l_m', 'l_h', 'mundo', 'mundo-roto', 'pieza', 'fondo-plaza-peque', 'fondo-plaza-teen')
     for h in H: yield 'h_' + h; yield 'h_' + h + '-b'
 if __name__ == '__main__':
     out = os.path.abspath(sys.argv[1]); L = list(todos()); q = sys.argv[2:]
@@ -130,7 +130,7 @@ if __name__ == '__main__':
         if m == 'nam-nombre': nam('feliz', ab, 'ÑAM'); render(f, 460, 520, 5.6, (0, 0, .1), 6, -8, 40)
         elif m.startswith('nam-'): p = m[4:]; nam(p, ab); render(f, 460, 520, 5.6, (.1, 0, .1), 6, -10 if p not in ('mal', 'duerme') else 8, 40)
         elif m.startswith('eco-'): eco(m[4:], ab); render(f, 460, 520, 5.4, (0, 0, .2), 6, -8, 40)
-        elif m.startswith('l_'): letra({'n': 'Ñ', 'nn': 'N', 'a': 'A', 'm': 'M'}[m[2:]], {'n': O, 'nn': O, 'a': K, 'm': B}[m[2:]]); render(f, 360, 360, 4.2, (0, 0, .2), 8, -14, 40)
+        elif m.startswith('l_'): letra({'n': 'Ñ', 'nn': 'N', 'a': 'A', 'm': 'M', 'h': 'H'}[m[2:]], {'n': O, 'nn': O, 'a': K, 'm': B, 'h': B}[m[2:]]); render(f, 360, 360, 4.2, (0, 0, .2), 8, -14, 40)
         elif m == 'mundo': mundo(); render(f, 900, 620, 7.6, (0, 0, -.7), 14, 0, 40)
         elif m == 'mundo-roto': roto(); render(f, 900, 620, 8, (0, 0, -.1), 8, 0, 40)
         elif m == 'pieza': pieza(); render(f, 360, 360, 4, (0, 0, 0), 8, -14, 40)

@@ -22,3 +22,4 @@
 .foto{position:fixed;left:50%;bottom:0;width:min(1050px,96vw);z-index:5;translate:-50% 0;pointer-events:none}
 @media(max-width:1000px){.sala{grid-template-columns:1fr}.pres{flex-direction:row-reverse}.pres #act{height:120px}.pres .globo:before{left:-9px;bottom:45%}}
 @media print{body:has(.dip){background:#fff!important;padding:0;margin:0}.dip{width:297mm!important;height:209.5mm;aspect-ratio:auto;box-shadow:none;border-radius:0;transform:none!important}.dip *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.dip input::placeholder{color:transparent}}
+.ver-en .dip .in{zoom:.9}.ver-en .hue [data-en]:after{font-size:.86em;margin:0;line-height:1.1}.ver-en .dip .por{margin:0}.ver-en .pie [data-en]:after{margin:0;display:inline;margin-left:.6em}
