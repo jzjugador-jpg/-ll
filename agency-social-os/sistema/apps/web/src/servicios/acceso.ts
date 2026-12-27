@@ -9,7 +9,7 @@ const COSTO: ScryptOptions = { N: 2 ** 16, r: 8, p: 1, maxmem: 128 * 1024 * 1024
 const scrypt = (clave: string, sal: Buffer) => new Promise<Buffer>((ok, mal) => scryptCb(clave.normalize('NFKC'), sal, 32, COSTO, (e, k) => (e ? mal(e) : ok(k))));
 export const resumen = (token: string) => createHash('sha256').update(token).digest('hex');
 export const nuevoToken = () => randomBytes(32).toString('base64url');
-async function cifrar(clave: string) { const sal = randomBytes(16); return `${sal.toString('hex')}:${(await scrypt(clave, sal)).toString('hex')}`; }
+export async function cifrar(clave: string) { const sal = randomBytes(16); return `${sal.toString('hex')}:${(await scrypt(clave, sal)).toString('hex')}`; }
 async function coincide(clave: string, guardada: string) { const [s = '', h = ''] = guardada.split(':'), k = await scrypt(clave, Buffer.from(s, 'hex')), b = Buffer.from(h, 'hex'); return b.length === k.length && timingSafeEqual(k, b); }
 const FALSA = `${'00'.repeat(16)}:${'00'.repeat(32)}`;
 const DIAS = 30;
@@ -19,7 +19,7 @@ export async function limitar(clave: string, max: number) {
   const [r] = await enSistema(tx => tx.insert(t.intentos).values({ clave, cuenta: 1 }).onConflictDoUpdate({ target: t.intentos.clave, set: { cuenta: sql`case when ${t.intentos.desde} < now() - interval '15 minutes' then 1 else ${t.intentos.cuenta} + 1 end`, desde: sql`case when ${t.intentos.desde} < now() - interval '15 minutes' then now() else ${t.intentos.desde} end` } }).returning());
   if (r!.cuenta > max) throw new ErrorApp('SIN_PERMISO', 'Demasiados intentos. Espera 15 minutos y prueba otra vez.');
 }
-async function abrirSesion(tx: Tx, usuarioId: string, workspaceId: string) {
+export async function abrirSesion(tx: Tx, usuarioId: string, workspaceId: string) {
   const token = nuevoToken(), expira = new Date(Date.now() + DIAS * 864e5);
   await tx.insert(t.sesiones).values({ id: resumen(token), usuarioId, workspaceId, expira });
   return { token, expira };
@@ -44,9 +44,11 @@ export async function entrar(email: string, clave: string, ip: string) {
   await limitar(`entrar:ip:${ip}`, 60); await limitar(`entrar:${resumen(e)}`, 10);
   const [x] = await enSistema(tx => tx.select({ u: t.usuarios, m: t.miembros }).from(t.usuarios).innerJoin(t.miembros, eq(t.miembros.usuarioId, t.usuarios.id)).where(eq(t.usuarios.email, e)).limit(1));
   const bien = await coincide(clave, x?.u.clave ?? FALSA);
-  if (!x || !bien) throw new ErrorApp('SIN_PERMISO', 'El correo o la clave no coinciden.');
+  if (!x || !bien) throw new ErrorApp('SIN_PERMISO', 'El correo o la clave no coinciden. Toca «Ver» para revisar lo que escribiste.');
   return enSistema(async tx => { await tx.delete(t.intentos).where(eq(t.intentos.clave, `entrar:${resumen(e)}`)); return abrirSesion(tx, x.u.id, x.m.workspaceId); });
 }
+/** Para quien administra el servidor. */
+export const correosRegistrados = async () => (await enSistema(tx => tx.select({ e: t.usuarios.email }).from(t.usuarios).orderBy(t.usuarios.creado))).map(x => x.e);
 export const salir = (token: string) => enSistema(tx => tx.delete(t.sesiones).where(eq(t.sesiones.id, resumen(token))));
 export async function leerSesion(token: string) {
   const [x] = await enSistema(tx => tx.select({ u: t.usuarios, m: t.miembros, a: t.agencias }).from(t.sesiones).innerJoin(t.usuarios, eq(t.usuarios.id, t.sesiones.usuarioId)).innerJoin(t.miembros, and(eq(t.miembros.usuarioId, t.sesiones.usuarioId), eq(t.miembros.workspaceId, t.sesiones.workspaceId))).innerJoin(t.agencias, eq(t.agencias.id, t.sesiones.workspaceId)).where(and(eq(t.sesiones.id, resumen(token)), gt(t.sesiones.expira, sql`now()`))));

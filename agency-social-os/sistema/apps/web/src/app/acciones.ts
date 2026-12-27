@@ -8,6 +8,7 @@ import * as contenido from '@/servicios/contenido';
 import * as cobros from '@/servicios/cobros';
 import * as res from '@/servicios/resultados';
 import * as videos from '@/servicios/videos';
+import { abrirEjemplo } from '@/servicios/ejemplo';
 import { crearPlan } from '@/servicios/plan';
 import type { Contexto } from '@/servicios/contexto';
 import { aEntero, deCaracas } from '@/lib/formato';
@@ -34,6 +35,7 @@ const conSesion = (fn: (c: Contexto) => Promise<Fin | void>) => correr(async () 
 // ---------- Acceso ----------
 export const registrarse = async (f: FormData) => correr(async () => { await acceso.limitar(`registro:${await ip()}`, 10); await ponerSesion(await acceso.registrar(Object.fromEntries(['agencia', 'nombre', 'email', 'clave'].map(k => [k, s(f, k)])))); return { ir: '/clientes/nuevo' }; });
 export const entrar = async (f: FormData) => correr(async () => { await ponerSesion(await acceso.entrar(s(f, 'email'), s(f, 'clave'), await ip())); return { ir: '/hoy' }; });
+export const verEjemplo = async () => correr(async () => { await acceso.limitar(`ejemplo:${await ip()}`, 60); await ponerSesion(await abrirEjemplo()); return { ir: '/hoy' }; });
 export async function salir() { const k = await tokenSesion(); if (k) await acceso.salir(k); await quitarSesion(); redirect('/entrar'); }
 export const aceptarInvitacion = async (token: string, f: FormData) => correr(async () => { await ponerSesion(await acceso.aceptarInvitacion(token, { nombre: s(f, 'nombre'), clave: s(f, 'clave') })); return { ir: '/hoy' }; });
 export const invitar = async (f: FormData) => conSesion(async c => ({ enlace: await acceso.invitar(c, { email: s(f, 'email'), rol: s(f, 'rol') }, base()), aviso: 'Invitación lista' }));
