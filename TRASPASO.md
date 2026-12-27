@@ -16,7 +16,7 @@ Estrategia: el material base siempre gratis. Lo monetizable más adelante es for
 
 - **30 clases** publicadas e indexadas, 16 de ellas con tarea en PDF.
 - **Skill `clase-web-infantil`** terminada y validada (3-13 años). Probada con éxito con un alumno de 7 y una alumna de 10.
-- **Skill `sesion-web-examen`** ya en uso: con ella se han hecho las sesiones 2 y 3 de la ruta Adultos desde cero (`clase-A0-me-presento`, `clase-A0-donde-esta`), cada una con su guía del profe en `.md` y su tarea en PDF. Nota pendiente original: para adolescentes/adultos con IB, AP o DELE. Referencia: las 3 sesiones de Akshat y el archivo `guia-sesion3.md`. Formato distinto: consola de sesión + guía del profesor en archivo aparte, con bifurcaciones. Sin estrellas ni certificado.
+- **Skill `sesion-web-examen`** ya en uso: con ella se han hecho las sesiones 2 y 3 de la ruta Adultos desde cero (`clase-A0-me-presento`, `clase-A0-donde-esta`), cada una con su guía del profe en `.md` y su tarea en PDF. Nota pendiente original: para adolescentes/adultos con IB, AP o DELE. Referencia: las sesiones de IB B y el archivo `guia-sesion3.md`. Formato distinto: consola de sesión + guía del profesor en archivo aparte, con bifurcaciones. Sin estrellas ni certificado.
 - **Pendiente:** formulario de contribuciones (Netlify Forms). Decidido posponerlo: no hay todavía comunidad que lo justifique.
 - **Pendiente:** rescatar de chats antiguos unas 35 clases más (verduras, ropa y animales ya están hechas; falta tener/querer).
 - **A1 reforzado:** se han añadido cuatro clases nuevas de A1 — la ropa (*El Armario de Lola*), los animales (*La Selva de Nilo*), el verbo gustar (*El Marcador*) y la hora (*El Reloj de la Semana*). Las cuatro ya están encajadas en rutas y cerraron tres huecos.

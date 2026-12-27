@@ -1,4 +1,4 @@
-# Sesión 4 — Akshat · Guía
+# Sesión 4 · Guía
 
 **Objetivo:** que descubra que el oral no es una destreza nueva. Es su párrafo escrito, dicho en voz alta y con un reloj corriendo.
 
