@@ -159,7 +159,5 @@ Object.assign(EN, {"¡Gran día! El hospital abre sus puertas y hoy mandas tú."
 "Última puerta. El director del hospital quiere conocerte. No sé qué es.":"Last door. The hospital director wants to meet you. I don't know what it is.",
 "¡Fin de la aventura! ¿Qué te ha gustado más?":"End of the adventure! What did you like most?",
 "Y ahora de verdad: ¿cómo estás hoy y por qué?":"And now for real: how are you today and why?",
-"¿Y a ti qué te ha gustado, profe?":"And what did you like, teacher?",
 "Ya puedes ir al médico en español. ¿Qué te llevas?":"Now you can go to the doctor in Spanish. What are you taking with you?",
-"La visita que duele. Ya es tuya.":"The visitor that hurts. It's yours now.",
-"¿Y qué te ha sorprendido a ti, profe?":"And what surprised you, teacher?"});
+"La visita que duele. Ya es tuya.":"The visitor that hurts. It's yours now."});

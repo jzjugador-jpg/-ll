@@ -132,6 +132,21 @@ Los monstruos con nombre (`m_pego`, `m_uno`…) se montan con piezas pequeñas d
 
 **El secreto (no lo cuentes antes de la clase 4):** Lalo cree que ya no tiene color propio, pero su nariz cambia con lo que siente desde la primera clase.
 
+## El plató de Clic (miniserie de B1.1)
+
+Sustituye a las cuatro clases antiguas de contar historias. Está en `assets/cine.js` y `assets/cine.css`; solo lo cargan las clases `clic-…`.
+
+- Una **miniserie** son cuatro clases con historia y certificado propios dentro de una unidad. En `mapa.json` va en la unidad, en `serie`; en la clase, `casa` dice a qué unidad pertenece. No usa ninguna de las cuatro clases de la unidad ni da pieza del mapa.
+- Metáfora `fantasma`: una idea sola no se ve; el recuerdo es la sábana y el porqué es el «¡buu!». `{id: idea, v: dibujo, p:'m' recuerdo o 'e' porqué, me: recuerdo, op, pr, t, d, b}`.
+- Metáfora `visor`: una opinión no sale en la pantalla de la cámara; una acción, sí. `{f: frase, v: dibujos, si: 1 si se ve, op}`.
+- Metáfora `plato`: el imperfecto es el decorado (`h:'d'`) y el indefinido es la acción que entra de golpe (`h:'a'`). `{h, f, v, d1: decorado, a1: acción}`.
+- Juego `rodaje`: hablar por tomas con cronómetro. `items:[{f: foto, pasos:[[título, segundos, 'principio…', dibujo]]}]`.
+- Juego `carta`: escribir una carta formal frase a frase. `items:[[[buena, malas…], ayuda, título]]`.
+
+Los dibujos salen de `blender/cine.py`.
+
+**El secreto (no lo cuentes antes de la clase 4):** la película de Clic no está rota. Clic cerró el ojo por miedo cuando Shhh le pidió ayuda.
+
 ## Voz
 
 Las voces de las clases con motor están hechas por ordenador con **Supertonic 3** (Supertone Inc., licencia OpenRAIL-M). Se puede usar en proyectos comerciales, pero hay que decir que la voz es generada: no quites la línea del pie de `index.html`.

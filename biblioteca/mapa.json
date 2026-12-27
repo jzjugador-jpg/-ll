@@ -37,7 +37,10 @@
       "numeros-2-los-colores",
       "numeros-3-cuantos-anos-tienes",
       "numeros-4-mision-la-tienda"
-     ], "extra": ["momo-tienda-numeros"]
+     ],
+     "extra": [
+      "momo-tienda-numeros"
+     ]
     },
     {
      "id": "familia",
@@ -477,7 +480,22 @@
       "La máquina de los tres pasados",
       "Ya había salido",
       "Misión: el caso sin resolver"
-     ]
+     ],
+     "serie": {
+      "id": "clic",
+      "titulo": "Clic, la cámara testigo",
+      "icono": "claqueta",
+      "q": "cli-hola",
+      "nom": "Clic",
+      "es": "Una cámara de cine que lo graba todo y no entiende nada. Grabó el día en que se rompió la isla, y la jueza la llama como testigo. Pero en su película faltan tres minutos.",
+      "puede": "Cuenta algo que le pasó para que los demás lo vean, y explica por qué es importante.",
+      "clases": [
+       "clic-1-una-idea-es-un-fantasma",
+       "clic-2-solo-lo-que-se-ve",
+       "clic-3-el-decorado-y-la-accion",
+       "clic-4-mision-la-ultima-toma"
+      ]
+     }
     },
     {
      "id": "selodoy",
@@ -684,11 +702,7 @@
    "texto": "Preparación del nivel medio.",
    "clases": [
     "diagnostico-ib-informe",
-    "mock-ib-p1-01-la-semana-sin-movil",
-    "ib-b-1-donde-estan-tus-puntos",
-    "ib-b-2-la-camara-y-el-cambio",
-    "ib-b-3-el-correo-formal",
-    "ib-b-4-la-foto-y-el-cronometro"
+    "mock-ib-p1-01-la-semana-sin-movil"
    ]
   }
  ]

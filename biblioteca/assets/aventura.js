@@ -19,7 +19,7 @@ function vinetas(L, fin, tag = '', prim = !S.fin) {
 const prologo = ir => { const P = (C.prol || {})[S.modo] || []; if (!P.length || S.contado) return ir(); S.contado = true; vinetas(C.n === 1 ? [...SAGA.mundo, ...P] : P, ir, C.n === 1 ? 'Las Seis Islas' : 'En el episodio anterior…'); };
 const arranque1 = arranque; arranque = ir => S.contado ? ir() : S.sorpresas ? arranque1(() => prologo(ir)) : prologo(ir);
 /* al acabar los ocho capítulos */
-function final() { calla(); limpiaT(); S.fin = true; const E = (C.epil || {})[S.modo] || [], luego = C.n === 4 ? () => premio(gala) : resumen; S.act = -1; E.length ? vinetas(E, luego, C.n === 4 ? 'El final' : `Final del episodio ${C.n}`) : luego(); }
+function final() { calla(); limpiaT(); S.fin = true; const E = (C.epil || {})[S.modo] || [], luego = C.n === 4 ? () => C.casa ? gala() : premio(gala) : resumen; S.act = -1; E.length ? vinetas(E, luego, C.n === 4 ? 'El final' : `Final del episodio ${C.n}`) : luego(); }
 const hablado = () => { const L = Object.values(S.cuenta).filter(x => x[1]); return L.length ? `<div class="contado"><b>Lo que hemos hablado</b> ${L.map(x => `<span>${im(x[0])}<em>${esc(x[1])}</em></span>`).join('')}</div>` : ''; };
 /* clases 1 a 3: página del diario, no un certificado */
 function resumen() {

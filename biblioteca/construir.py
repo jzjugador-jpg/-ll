@@ -23,6 +23,7 @@ m = json.loads((A / 'mapa.json').read_text('utf-8')); usadas = []
 for g in [u for n in m['niveles'] for u in n['unidades']] + m['aparte']:
     for k in ('clases', 'extra'):
         if k in g: usadas += g[k]; g[k] = [clase(x) for x in g[k]]
+    if (s := g.get('serie')): usadas += s['clases']; s['clases'] = [clase(x) for x in s['clases']]
 for f in sorted((A / 'clases').glob('*.html')):
     if f.stem not in usadas: print('Sin sitio en mapa.json:', f.stem)
 t = (A / 'plantilla.html').read_text('utf-8').replace('/*DATOS*/', json.dumps(m, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
@@ -30,6 +31,8 @@ t = (A / 'plantilla.html').read_text('utf-8').replace('/*DATOS*/', json.dumps(m,
 # datos para el certificado de cada unidad
 us = [(n, u) for n in m['niveles'] for u in n['unidades']]
 d = {u['id']: {'t': u['titulo'], 'n': n['id'], 'c': n['color'], 'i': u['icono'], 'p': u['puede'], 'l': [x['titulo'] for x in u['clases']], 's': us[k + 1][1]['titulo'] if k + 1 < len(us) else ''} for k, (n, u) in enumerate(us)}
+for n, u in us:  # las miniseries llevan su propio certificado
+    if (s := u.get('serie')): d[s['id']] = {'t': s['titulo'], 'n': n['id'], 'c': n['color'], 'i': s['icono'], 'p': s['puede'], 'l': [x['titulo'] for x in s['clases']], 's': ''}
 r = {}
 for f in (A / 'clases').glob('*.html'):
     h = f.read_text('utf-8')

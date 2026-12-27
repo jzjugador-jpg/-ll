@@ -102,7 +102,6 @@ Object.assign(EN, {"¡Una cabeza verde vuela por la isla! ¿Dónde está su cuer
 "Miau. ¿A qué juegas con las manos?":"Miaow. What do you play with your hands?",
 "Miau. Dibújame con mucho pan.":"Miaow. Draw me with lots of bread.",
 "¡Piedra, papel o tijera! ¡Juega con tu profe!":"Rock, paper, scissors! Play with your teacher!",
-"¿Y tú, profe? ¿A qué jugabas?":"And you, teacher? What did you use to play?",
 "Miau. ¿Qué haces sin mirar, solo con las manos?":"Miaow. What can you do without looking, just with your hands?",
 "Miau. Hazlo. Tengo palomitas.":"Miaow. Do it. I have popcorn.",
 "¿Y qué no sabes hacer con las manos?":"And what can't you do with your hands?",

@@ -176,7 +176,6 @@ Object.assign(EN, {"Hoy dormimos en el hospital. Es de noche, no hay luz… y pa
 "Esto no sale de aquí. Duermo con la luz encendida. ¿Te parece ridículo?":"This stays here. I sleep with the light on. Do you think it's ridiculous?",
 "Gracias. Nadie me lo había dicho.":"Thank you. Nobody had ever told me that.",
 "¿Qué te da miedo a ti, de verdad o de broma?":"What are you afraid of, really or as a joke?",
-"¿Y a ti, profe? ¿Qué te da miedo?":"And you, teacher? What are you afraid of?",
 "¿Tiene hambre? ¿Qué quiere comer?":"Is it hungry? What does it want to eat?",
 "Tiene mala cara. Pregúntale: ¿qué…?":"It doesn't look well. Ask it: what…?",
 "Llega a urgencias. ¿Qué tiene y cómo está?":"It arrives at A&E. What does it have and how is it?",
