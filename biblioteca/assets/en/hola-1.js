@@ -73,7 +73,6 @@ Object.assign(EN, {"Un monstruo ha perdido su nombre. Tú sabes muchas palabras.
 "¿Cómo habla tu animal? ¡Hazlo!":"How does your animal talk? Do it!",
 "Soy una vaca y una lavadora. ¿Tú qué animal eres?":"I'm a cow and a washing machine. What animal are you?",
 "Haz el sonido. Sin vergüenza. ¡Ahora!":"Make the sound. Don't be shy. Now!",
-"¿Y tú, profe? ¿Qué animal eres?":"And you, teacher? What animal are you?",
 "Ahora hablas tú. ¿Qué es? ¡Dilo!":"Now you talk. What is it? Say it!",
 "¿Es un gato o es una croqueta?":"Is it a cat or is it a croquette?",
 "Es un gato y es una croqueta.":"It's a cat and it's a croquette.",

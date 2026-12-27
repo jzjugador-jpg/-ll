@@ -77,7 +77,6 @@ Object.assign(EN, {"¡Oh, no! ¡Los juguetes están grises! Hoy pintamos todo.":
 "¡Mi casa también! Y la llevo encima.":"My house is messy too! And I carry it on my back.",
 "¿De qué color es tu cama? ¿Y tu puerta?":"What colour is your bed? And your door?",
 "¿Y tu cuarto, profe? ¿Está ordenado?":"And your room, teacher? Is it tidy?",
-"Describe tu cuarto en tres palabras.":"Describe your room in three words.",
 "Como mi casa. La llevo puesta.":"Like my house. I'm wearing it.",
 "No te creo. Enséñame una foto.":"I don't believe you. Show me a photo.",
 "¿De qué color son las paredes? ¿Te gusta?":"What colour are the walls? Do you like it?",

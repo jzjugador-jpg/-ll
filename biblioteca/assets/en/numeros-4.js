@@ -107,7 +107,6 @@ Object.assign(EN, {"¡Hoy abre la tienda! Tú eres el jefe. ¡Vienen los cliente
 "¡Jugamos! Pienso una cosa de tu cuarto. Es azul. ¿Qué es?":"Let's play! I'm thinking of something in your room. It's blue. What is it?",
 "Ahora tú. Piensa una cosa y di su color.":"Your turn. Think of something and say its colour.",
 "¡Te toca, profe! Es una cosa verde…":"Your turn, teacher! It's something green…",
-"Describe un objeto de tu cuarto sin decir qué es.":"Describe an object in your room without saying what it is.",
 "Color, tamaño, número. Yo espero.":"Colour, size, number. I'll wait.",
 "Es pequeño, tengo uno y vivo dentro.":"It's small, I have one and I live inside it.",
 "Eso dijeron de mi viaje al baño.":"That's what they said about my trip to the bathroom.",

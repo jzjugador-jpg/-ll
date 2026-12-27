@@ -122,8 +122,6 @@ Object.assign(EN, {"¡Hoy hay una fiesta! ¡Es el cumpleaños de Tostón! ¿Cuá
 "Miau. ¿Tienes un animal en casa?":"Meow. Do you have an animal at home?",
 "¡Miau! ¿Cómo se llama? ¿Cuántos años tiene?":"Meow! What's its name? How old is it?",
 "¿Cuál? ¿Un gato? ¡Di un gato!":"Which one? A cat? Say a cat!",
-"¿De qué color es? ¿Es grande o pequeño?":"What colour is it? Is it big or small?",
-"¿Y tú, profe? ¿Tienes un animal?":"And you, teacher? Do you have an animal?",
 "¿Qué tienes que nadie más tiene?":"What do you have that nobody else has?",
 "Me gusta lo raro. Soy una croqueta.":"I like strange things. I'm a croquette.",
 "Enséñalo o descríbelo: «Tengo un…».":"Show it or describe it: “I have a…”.",

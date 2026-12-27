@@ -14,7 +14,6 @@ Object.assign(EN, {"Hoy vas a conocer a mucha gente. ¡Y todos tienen nombre! Bu
 "Y entonces cae del cielo una letra. Es una A.":"And then a letter falls from the sky. It's an A.",
 "M, A. ¿«Ma»? ¿«Am»? Suena a hambre. Sigo buscando.":"M, A. “Ma”? “Am”? Sounds like hunger. I'll keep looking.",
 "Shhh lo ha oído todo. Cien nombres. Y nadie le pregunta el suyo.":"Shhh has heard everything. A hundred names. And nobody asks him his.",
-"Presenta a tres personas o muñecos de tu casa: «Se llama…». Dibújalos con su etiqueta.":"Introduce three people or toys from your home: “Se llama…”. Draw them with their name tag.",
 "Graba un audio de 20 segundos: saluda, di cómo te llamas, cómo estás y presenta a un amigo o a tu mascota: «Se llama…».":"Record a 20-second audio: say hello, say your name, how you are, and introduce a friend or your pet: “Se llama…”.",
 "Me llamo Croqueta. No es un consejo.":"My name is Croquette. That's not advice.",
 "Me llamo Señor Huevo. Encantado.":"My name is Mr Egg. Pleased to meet you.",

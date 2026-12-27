@@ -4,7 +4,7 @@ import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 from personajes import ojos, boca
-from heroes import cara, miembros, POSES, R, G, B, Y, O, K, V, T, N, W, M
+from heroes import letra, cara, miembros, POSES, R, G, B, Y, O, K, V, T, N, W, M
 C1, C2 = '#34B36B', '#8BE3AC'
 def chi(p, ab=False, nombre=False):
     bola(0, 0, -.75, 1.15, C1, (1, .92, 1)); bola(0, -.45, -.8, .85, Y, (1, .85, 1.02))
@@ -62,10 +62,14 @@ def patas(c, xs=(-.75, .75), z=-1.35, h=.8, r=.27, y=.35, pie=None):
         for q in (-y, y): cil(x, q, z, r, h, c, .1); pie and bola(x, q - .06, z - h / 2, r * 1.12, pie, (1, 1.15, .6))
 def cola(pts, r, c): tubo(pts, r, c)
 @d
-def an_perro():
+def an_perro(collar=True):
     c = '#C98B4E'; bola(-.2, 0, -.55, 1.0, c, (1.3, .9, .85)); patas(c, (-.95, .5), pie=W); cola([(-1.3, 0, -.3), (-1.9, 0, .2), (-1.7, 0, .8)], .17, c); bola(.7, -.2, .75, .9, c); bola(.85, -.95, .5, .48, W, (1.05, .9, .8)); bola(.88, -1.38, .68, .17, N); ojos(.8, -1.02, 1.0, .36, .16, 'ok'); tubo([(.88, -1.3, .38), (.9, -1.38, .05)], .13, K)
     for s in (-1, 1): bola(.7 + s * .85, -.15, .65, .36, '#7A4C26', (.6, .8, 1.6), (0, s * -14, 0))
-    aro(.55, -.1, .02, .62, .12, R, (15, 10, 0)); bola(.68, -.78, -.12, .17, Y)
+    if collar: aro(.55, -.1, .02, .62, .12, R, (15, 10, 0)); bola(.68, -.78, -.12, .17, Y)
+@d
+def an_perrito(): an_perro(False)   # sin collar: todavía no lo conocemos
+@d
+def l_l(): letra('L', G)
 @d
 def an_gato():
     bola(-.2, 0, -.6, .92, O, (1.25, .85, .85)); patas(O, (-.9, .45), h=.75, r=.22, pie=W); cola([(-1.2, 0, -.4), (-2.0, 0, 0), (-1.75, 0, .9), (-1.95, 0, 1.5)], .17, O); bola(.65, -.2, .6, .9, O, (1.08, .95, .95)); ojos(.75, -1.02, .75, .38, .18, 'ok'); bola(.78, -1.12, .45, .1, K); boca(.78, -1.1, .22, .15, 'ok')
@@ -164,6 +168,7 @@ if __name__ == '__main__':
         elif m.startswith('fondo'): sala(m.endswith('teen')); render(f, 1600, 900, 13.6, (0, 0, 0), 4, 0, 40)
         elif m == 'album0': D[m](); render(f, 760, 500, 5.2, (0, 0, 0), 0, 0, 40)
         elif m == 'foto0': D[m](); render(f, 380, 420, 4.0, (0, 0, 0), 0, 0, 40)
+        elif m == 'l_l': D[m](); render(f, 360, 360, 4.2, (0, 0, .2), 8, -14, 40)
         elif m.startswith('f_'): D[m](); render(f, 420, 420, 4.7, (0, 0, -.1), 6, -6, 40)
         else: D[m](); render(f, 420, 420, 5.7 if m in ('an_jirafa', 'an_conejo') else 5.0, (.05, 0, .1), 9, -12, 40)
         print('hecho', n, flush=True)

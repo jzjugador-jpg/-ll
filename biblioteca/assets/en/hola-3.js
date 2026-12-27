@@ -129,7 +129,6 @@ Object.assign(EN, {"Falta una letra. ¡Hoy buscamos en todo el abecedario!":"One
 "¡Tenemos la letra! Pero mira… ¡Hay un bicho sin nombre!":"We have the letter! But look… There's a creature with no name!",
 "Tenemos la letra. Y otro bicho sin nombre. Sé cómo se siente.":"We have the letter. And another creature with no name. I know how it feels.",
 "¡Casi tengo mi nombre! ¿Cómo celebras tú?":"I almost have my name! How do you celebrate?",
-"¿A quién invitas a tu fiesta?":"Who do you invite to your party?",
 "Voy a hacer una fiesta de nombres. ¿Vienes?":"I'm going to have a name party. Are you coming?",
 "¡Perfecto! Trae música. Y letras.":"Perfect! Bring music. And letters.",
 "Hay croquetas. Y un gato nervioso.":"There are croquettes. And a nervous cat.",

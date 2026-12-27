@@ -102,6 +102,19 @@ En cualquier juego, `t_pato*3` pinta tres patos y `#15` pinta una carta con el n
 
 **El secreto (no lo cuentes antes de la clase 4):** Tostón siempre cuenta siete patas porque no cuenta la que usa para señalar. Se ve desde la primera clase.
 
+## El álbum de Chispa (Mi familia y los animales)
+
+Está en `assets/familia.js` y `assets/familia.css`. Solo lo cargan las clases `familia-…`, siempre **después** de `tienda.js`, porque usa sus ayudas.
+
+- Metáfora `marco`: lo que está dentro del marco es mío (mi, mis, tu, su). `{g:[quién sale], due: de quién es la foto, w: palabra del marco}`.
+- Metáfora `collar`: sin collar, no lo conozco (un perro); con collar, ya sé cuál es (el perro). `{v: animal, nom: nombre de la chapa}`; sin `nom`, es nuevo.
+- Metáfora `iman`: ES cambia al animal entero; TIENE le pega una parte. `{v, s:'es' o 'tiene', w: palabra que vuela, k: cuánto crece}`.
+- Juego `adivina`: pistas y caras. `caras:[[dibujo, nombre]]`, `items:[{r: dibujo, p:[pistas], t: frase final}]`.
+- Juego `sombra`: un animal en negro que se va alejando. `items:[{v, o: punto del zoom, op, t}]`.
+- `fusion` acepta `bichos:{dibujo:[principio, final]}` para mezclar otros dibujos.
+
+Los dibujos salen de `blender/familia.py`. La familia se enseña siempre con personas; Chispa y los Absurdones solo cuentan la historia.
+
 ## Voz
 
 Las voces de las clases con motor están hechas por ordenador con **Supertonic 3** (Supertone Inc., licencia OpenRAIL-M). Se puede usar en proyectos comerciales, pero hay que decir que la voz es generada: no quites la línea del pie de `index.html`.

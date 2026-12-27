@@ -43,17 +43,20 @@
      "id": "familia",
      "icono": "familia",
      "titulo": "Mi familia y los animales",
-     "gramatica": "tengo, tiene · un / una · el / la",
+     "gramatica": "mi, mis · un / una · el / la · es, tiene",
      "vocabulario": "familia, mascotas, animales salvajes, grande / pequeño",
      "antes": "Colores y números hasta diez.",
      "puede": "Presenta a su familia y describe un animal con «tiene».",
      "clases": [
+      "familia-1-mi-familia",
+      "familia-2-animales-de-casa",
+      "familia-3-animales-salvajes",
+      "familia-4-mision-el-album"
+     ],
+     "extra": [
       "mision2-volcan-v4",
       "mision3-fabrica-de-frases",
       "clase-animales-la-selva-de-nilo",
-      "Misión: mi álbum de familia"
-     ],
-     "extra": [
       "mision2-volcan"
      ]
     },
