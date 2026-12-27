@@ -1,0 +1,8 @@
+_fuente
+blender
+__pycache__
+*.py
+voces_lineas.js
+plantilla.html
+LEEME.md
+.assetsignore

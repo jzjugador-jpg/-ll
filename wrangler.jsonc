@@ -1,0 +1,6 @@
+// Publicación en Cloudflare: sirve la carpeta «biblioteca» tal cual, sin compilar nada.
+{
+  "name": "biblioteca-ele",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./biblioteca" }
+}
