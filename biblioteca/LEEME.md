@@ -117,6 +117,21 @@ Los dibujos salen de `blender/familia.py`. La familia se enseña siempre con per
 
 **El secreto (no lo cuentes antes de la clase 4):** la familia de Chispa no es de dragones. Su papá es el Señor Huevo, su mamá es la vaca lavadora y su abuela es la del tanque. Cada clase deja una foto borrosa.
 
+## El espejo de Lalo (El cuerpo y la cara)
+
+Está en `assets/cuerpo.js` y `assets/cuerpo.css`. Solo lo cargan las clases `cuerpo-…`, siempre **después** de `tienda.js` y `familia.js`.
+
+- Metáfora `espejo`: lo que está a los dos lados de la cara lleva S (los ojos); lo que está en el centro, no (la nariz). `{v: dibujo, par: 1 si hay dos, w:[una, dos]}`.
+- Metáfora `hilos`: el cuerpo es una marioneta y cada parte cuelga de un hilo. `{v, n: palabra, w:'EL', 'LA', 'LOS' o 'LAS'}`.
+- Metáfora `contagio`: la S está resfriada; con dos o más, estornuda el nombre y se contagia el color. `{n: cuántos, v, a:[sano, contagiado], c:[color sano, color contagiado]}`.
+- Juego `pinta`: escuchar y pintar la cara. `items:[{o: orden, l:[[parte, color]], t: frase final}]`.
+- Juego `monstruo`: poner y quitar partes. `con:[partes]`, `items:[{pide, s:{c: color, ojo:[2,'rojo']…}, t}]`. Sin `s`, el alumno inventa el suyo y lo describe.
+- Juego `dice` («Lalo dice»): `items:[[orden, 1 si se hace o 0 si es trampa, dibujo]]`.
+
+Los monstruos con nombre (`m_pego`, `m_uno`…) se montan con piezas pequeñas de colores y se escriben como un dibujo más. `tono` (2, 3, 4) en la clase dice cuánto color ha recuperado Lalo. Los dibujos salen de `blender/cuerpo.py`; al final hay que lanzar `cuerpo.py carpeta junta`. Si un fondo nuevo tiene una franja negra abajo, usa `blender/recorta_fondos.py`.
+
+**El secreto (no lo cuentes antes de la clase 4):** Lalo cree que ya no tiene color propio, pero su nariz cambia con lo que siente desde la primera clase.
+
 ## Voz
 
 Las voces de las clases con motor están hechas por ordenador con **Supertonic 3** (Supertone Inc., licencia OpenRAIL-M). Se puede usar en proyectos comerciales, pero hay que decir que la voz es generada: no quites la línea del pie de `index.html`.

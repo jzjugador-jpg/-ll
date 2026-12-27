@@ -65,16 +65,19 @@
      "icono": "cuerpo",
      "titulo": "El cuerpo y la cara",
      "gramatica": "singular y plural (-s) · tiene + número",
-     "vocabulario": "cara, cuerpo, números del 1 al 6",
+     "vocabulario": "la cara, el cuerpo, colores en plural, órdenes con el cuerpo",
      "antes": "Colores y «tiene».",
-     "puede": "Nombra las partes del cuerpo y describe un monstruo.",
+     "puede": "Nombra el cuerpo y la cara, y describe a alguien con «tiene», números y colores.",
      "clases": [
+      "cuerpo-1-donde-esta-mi-cara",
+      "cuerpo-2-la-cabeza-que-vuela",
+      "cuerpo-3-la-fila-de-los-monstruos",
+      "cuerpo-4-mision-el-monstruo-de-colores"
+     ],
+     "extra": [
       "clase-cara-lalo-pinta-la-nariz",
       "clase-cuerpo-lalo-mueve-los-brazos",
       "clase-numeros-lalo-cuantos-ojos-tiene",
-      "Misión: el monstruo de colores"
-     ],
-     "extra": [
       "clase-cuerpo-plim-cambia-de-forma"
      ]
     },
