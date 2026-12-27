@@ -120,3 +120,7 @@ Los dibujos salen de `blender/familia.py`. La familia se enseña siempre con per
 ## Voz
 
 Las voces de las clases con motor están hechas por ordenador con **Supertonic 3** (Supertone Inc., licencia OpenRAIL-M). Se puede usar en proyectos comerciales, pero hay que decir que la voz es generada: no quites la línea del pie de `index.html`.
+
+## Publicación en Cloudflare
+
+El proyecto `biblioteca-ele` (Workers) publica solo la carpeta `biblioteca` cada vez que se guarda algo en la rama `claude/spanish-tutoring-platform-5w2e32`. La configuración está en `wrangler.jsonc`, en la raíz; `.assetsignore` dice qué no se publica. Orden de publicación: `npx wrangler deploy --config wrangler.jsonc`.
