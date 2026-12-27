@@ -1,0 +1,4 @@
+# Se suma a docker-compose.yml en probar.sh: abre la web sin dominio ni Caddy.
+services:
+  web:
+    ports: ["127.0.0.1:3000:3000"]

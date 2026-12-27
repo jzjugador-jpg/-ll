@@ -6,6 +6,7 @@ x-entorno: &entorno
   SECRETO: ${SECRETO}
   APP_URL: ${APP_URL}
   REGISTRO: ${REGISTRO:-cerrado}
+  ORIGENES_EXTRA: ${ORIGENES_EXTRA:-}
   ALMACEN: ${ALMACEN:-disco}
   ALMACEN_RUTA: /almacen
   S3_ENDPOINT: ${S3_ENDPOINT:-}

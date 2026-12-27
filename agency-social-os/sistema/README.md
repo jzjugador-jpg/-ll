@@ -1,5 +1,8 @@
 # Agency Social OS
 
+## Probarlo gratis, sin dominio
+En GitHub Codespaces, abre la terminal y corre `bash agency-social-os/sistema/probar.sh`. También sirve en cualquier computadora con Docker. Es solo para probar: se apaga cuando no lo usas y GitHub lo borra tras 30 días sin abrirlo.
+
 ## Instalarlo en un servidor
 Necesitas un servidor Linux con Docker (4 GB de memoria como punto de partida; más si editas videos largos) y un dominio que apunte a él. Cloudflare Pages no sirve para esto: ahí solo caben páginas estáticas.
 
