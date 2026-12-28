@@ -211,6 +211,21 @@ Los dibujos salen de `blender/describir.py`.
 
 **El secreto (no lo cuentes antes de la clase 4):** el desconocido azul del dibujo es Plim, y lo dibujó Shhh. Detrás del dibujo está el tercer trozo del mapa. Plim le devuelve el regalo: hace el primer retrato de Shhh.
 
+## El tiovivo de la Abuela Tanque (Antes y ahora)
+
+Está en `assets/antes.js` y `assets/antes.css`. Aquí `{llaves}` es el imperfecto y `[corchetes]`, el indefinido.
+
+- Metáfora `tiovivo`: JUGABA da vueltas y vueltas. `{v: quién monta, r: 'JUG', e: 'ABA', g: con qué}`.
+- Metáfora `tormenta`: la lluvia dura (llovía) y el rayo cae una vez (cayó). `{v, g: lo que trae el rayo, f: la lluvia, a: el rayo, h: 'lluvia' o 'rayo', lo que falta}`.
+- Metáfora `camara`: ERA es un vídeo y FUE es una foto. `{v, w: 'video' o 'foto'}`.
+- Juego `cortina`: se mueve la barra entre antes y ahora y se toca lo que ha cambiado. `items:[{a: [dibujos de antes], h: [dibujos de ahora], k: cuál cambia, t, d}]`.
+- Juego `pum`: algo estaba pasando y se elige lo que lo interrumpe. `items:[{v, f: lo que pasaba, e: [[dibujo, lo que pasó] ×3, el bueno primero], d, q}]`.
+- Juego `cinta`: ordenar cuatro escenas y contar la historia. `items:[{l: [[dibujo, frase] ×4], q, d}]`.
+
+Los dibujos salen de `blender/antes.py`.
+
+**El secreto (no lo cuentes antes de la clase 4):** la Abuela lo ha olvidado casi todo, pero recuerda un banco vacío. En ese banco se sentaba Shhh, y nadie le preguntó nunca su nombre.
+
 ## El plató de Clic (miniserie de B1.1)
 
 Sustituye a las cuatro clases antiguas de contar historias. Está en `assets/cine.js` y `assets/cine.css`; solo lo cargan las clases `clic-…`.

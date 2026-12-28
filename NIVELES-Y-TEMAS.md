@@ -4,8 +4,8 @@ La ruta va de cero a B1: 6 niveles, 36 unidades y 144 clases. Cada unidad tiene 
 
 ## Cómo va cada clase
 
-- **Nueva** (40): ya está hecha, con modo Peque y Teen.
-- **Por hacer** (104): tiene sitio y tema, pero todavía no existe.
+- **Nueva** (44): ya está hecha, con modo Peque y Teen.
+- **Por hacer** (100): tiene sitio y tema, pero todavía no existe.
 
 Estas cuentas son de las clases principales. La miniserie de B1.1 va aparte.
 
@@ -297,10 +297,10 @@ Cuenta historias, compra, pide, da instrucciones y hace planes.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | Cuando era pequeño | — | Por hacer |
-| 2 | Era de noche y… ¡pum! | — | Por hacer |
-| 3 | ¿Era o fue? El duelo | — | Por hacer |
-| 4 | Misión: mi mejor historia | — | Por hacer |
+| 1 | Cuando era pequeño | jugaba, comía, era = un tiovivo | Nueva |
+| 2 | Era de noche y… ¡pum! | Imperfecto + indefinido = la tormenta y el rayo | Nueva |
+| 3 | ¿Era o fue? El duelo | ¿Era o fue? = el vídeo y la foto | Nueva |
+| 4 | Misión: mi mejor historia | Repaso y certificado | Nueva |
 
 ### Unidad 20. Órdenes y recetas
 
