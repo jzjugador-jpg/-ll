@@ -44,3 +44,11 @@ Domingo 3 de enero, 10 a. m. (imagen 1) · miércoles 6, 8 a. m. (imagen 2) · d
 - Texto sobre la imagen: Farace y otros, Journal of Marketing 90(1). En imágenes con movimiento, tamaño medio y fuera del centro. Las nuestras ocupan del 14 al 20 %.
 - Enlace en la publicación, no en el comentario: 1,94 % de clics contra 1,11 % (una sola prueba, Lilach Bullock).
 - Orden dentro del grupo: Meta sube lo nuevo y lo que tiene comentarios recientes. Contestar todo.
+
+## Segunda tanda (v2/): la que se usa
+
+Video `v2/vendulanguages.mp4` primero; unos días después, las tres imágenes juntas. Fuentes en `v2/fuente/` (graba.mjs juega y graba, musica.mjs graba la música, monta.mjs arma el video, imgs.mjs las imágenes).
+
+Video: ¿Quieres hablar inglés y no sabes por dónde empezar? · Hice este juego: armas una frase con cartas, la dices y se cumple. Así aprendes a presentarte, a preguntar y a pedir un café. · Empiezas desde cero, es gratis y no instalas nada: (enlace) · ¿Me cuentas qué tal te fue con la primera clase?
+
+Imágenes: Se va la luz. Dices «I'm the sun» y vuelve. Así se aprende inglés en este juego. 😄 · Son cuatro clases cortas para empezar desde cero. Puedes equivocarte sin pena, porque nadie te califica. · Gratis y sin instalar nada: (enlace) · ¿Qué es lo primero que te gustaría saber decir en inglés?
