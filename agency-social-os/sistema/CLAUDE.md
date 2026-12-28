@@ -7,6 +7,13 @@ Plataforma para agencias de redes sociales en Venezuela. Todo el texto de la int
 - `packages/db`: esquema Drizzle, migraciones y acceso. `packages/almacen`: archivos en disco o S3/R2.
 - `apps/web`: Next.js. Las páginas llaman a `src/servicios`; `src/app/acciones.ts` solo traduce formularios.
 - `apps/jobs`: BullMQ. Correos, publicación y video. `apps/media-worker`: FastAPI + FFmpeg, sin base de datos.
+- `apps/escritorio`: el programa instalable (Electron). La misma web, con PGlite en vez de PostgreSQL, las tareas de `apps/jobs/src/local.ts` en vez de BullMQ y el video en `src/edicion.ts` en vez de Python. `enEscritorio()` dice dónde está corriendo.
+
+## Programa de escritorio
+- PGlite tiene una sola conexión: dentro de una transacción usa siempre su `tx`. Otra transacción adentro falla a propósito.
+- La web solo escucha en `127.0.0.1` y exige la llave `x-aso-llave`, que cambia en cada arranque. Las páginas piden cosas al sistema por `window.aso` (`src/puente.ts`); lo que se agregue pasa por `pedidos` en `principal.ts`.
+- Nada de lo que ve la persona puede mostrar un enlace a `127.0.0.1`: el cliente no lo puede abrir.
+- Un cambio en la edición de video se hace en `edicion.py` y en `edicion.ts`.
 
 ## Interfaz
 - Todo lo de un cliente vive en `/clientes/[id]` y sus pestañas; Inicio y Calendario juntan a todos. Una acción principal por pantalla.
@@ -25,7 +32,7 @@ Plataforma para agencias de redes sociales en Venezuela. Todo el texto de la int
 9. Lo que no se pudo confirmar no se muestra como publicado.
 
 ## Comprobar
-`pnpm tipos && pnpm pruebas`; `pnpm pruebas:bd` con `DATABASE_URL` apuntando a una base de pruebas; `python apps/media-worker/pruebas/test_edicion.py`.
+`pnpm tipos && pnpm pruebas`; `pnpm pruebas:bd` con `DATABASE_URL` apuntando a una base de pruebas; `python apps/media-worker/pruebas/test_edicion.py`; `pnpm --filter escritorio pruebas` repite las garantías de la base de datos sobre PGlite.
 
 ## Pendiente
 Módulos 2 a 5 del Prompt Maestro completo no llegaron en el PDF. Lo construido sale de su tabla funcional.

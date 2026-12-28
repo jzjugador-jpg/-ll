@@ -9,12 +9,14 @@ export type { OpcionesVideo, ResultadoVideo } from './esquema.ts';
 export type Bd = NodePgDatabase<typeof t>;
 export type Tx = Parameters<Parameters<Bd['transaction']>[0]>[0];
 
-const g = globalThis as unknown as { asoPool?: pg.Pool };
+const g = globalThis as unknown as { asoPool?: pg.Pool; asoBd?: Bd };
 function pool(): pg.Pool {
   if (!process.env.DATABASE_URL) throw new Error('Falta DATABASE_URL. Copia .env.example a .env.');
   return (g.asoPool ??= new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 10 }));
 }
-const bd = () => drizzle(pool(), { schema: t });
+const bd = () => g.asoBd ?? drizzle(pool(), { schema: t });
+/** El programa de escritorio trae su propia base de datos y la pone aquí antes de arrancar. */
+export const usarBd = (b: Bd | undefined) => { g.asoBd = b; };
 export const cerrarBd = async () => { await g.asoPool?.end(); g.asoPool = undefined; };
 
 /** Todo acceso a datos de una agencia pasa por aquí. RLS impide ver filas de otra aunque la consulta lo olvide. */

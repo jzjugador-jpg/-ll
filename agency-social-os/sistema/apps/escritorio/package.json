@@ -1,0 +1,31 @@
+{
+  "name": "escritorio",
+  "productName": "Agency Social OS",
+  "version": "1.0.0",
+  "description": "Agency Social OS para tu computadora",
+  "author": "Agency Social OS",
+  "private": true,
+  "type": "module",
+  "main": "dist/principal.cjs",
+  "scripts": {
+    "tipos": "tsc -p .",
+    "pruebas": "node --import ./pruebas/bd.ts --test --test-concurrency=1 '../../packages/db/pruebas/*.test.ts' 'pruebas/*.test.ts'",
+    "armar": "node armar.ts",
+    "windows": "node armar.ts win",
+    "mac": "node armar.ts mac"
+  },
+  "devDependencies": {
+    "@aso/almacen": "workspace:*",
+    "@aso/db": "workspace:*",
+    "@aso/shared": "workspace:*",
+    "@electric-sql/pglite": "^0.6.4",
+    "@types/node": "^24.0.0",
+    "drizzle-orm": "^0.45.4",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "sherpa-onnx-node": "^2.0.4",
+    "tar": "^8.2.3",
+    "typescript": "^5.9.0"
+  }
+}

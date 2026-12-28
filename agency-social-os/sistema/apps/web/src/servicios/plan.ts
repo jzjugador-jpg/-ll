@@ -2,7 +2,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import { z } from 'zod';
 import { tablas as t } from '@aso/db';
-import { ErrorApp, FORMATOS, prohibidasEn } from '@aso/shared';
+import { enEscritorio, ErrorApp, FORMATOS, prohibidasEn } from '@aso/shared';
 import { deCaracas, esMes, hoy, sumarMes } from '../lib/formato.ts';
 import { anotar, con, exigir, type Contexto } from './contexto.ts';
 import { clienteActivo, type Cliente } from './clientes.ts';
@@ -33,7 +33,8 @@ export class PlanClaude implements GeneradorPlan {
       return r.parsed_output.ideas.slice(0, n);
     } catch (e) {
       console.error('Plan con IA:', e instanceof Error ? e.message : e);
-      if (e instanceof Anthropic.AuthenticationError) throw new ErrorApp('NO_CONFIGURADO', 'La llave de Claude no es válida. Revísala en la configuración del servidor.');
+      if (e instanceof Anthropic.AuthenticationError) throw new ErrorApp('NO_CONFIGURADO', `La llave de Claude no es válida. Revísala en ${enEscritorio() ? 'Ajustes' : 'la configuración del servidor'}.`);
+      if (e instanceof Anthropic.APIConnectionError) throw new ErrorApp('PROVEEDOR', 'No hay internet para escribir las ideas. Conéctate y prueba otra vez.');
       if (e instanceof Anthropic.RateLimitError) throw new ErrorApp('PROVEEDOR', 'La IA está recibiendo demasiados pedidos. Prueba en un minuto.');
       throw new ErrorApp('PROVEEDOR', 'La IA no pudo escribir el plan. Prueba otra vez.');
     }

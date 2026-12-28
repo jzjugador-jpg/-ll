@@ -1,6 +1,6 @@
 import { and, eq, inArray } from 'drizzle-orm';
 import { tablas as t, type Tx } from '@aso/db';
-import type { Eventos, TipoEvento } from '@aso/shared';
+import { enEscritorio, type Eventos, type TipoEvento } from '@aso/shared';
 import { enviarCorreo } from './correo.ts';
 
 const APP = () => process.env.APP_URL ?? 'http://localhost:3000';
@@ -8,6 +8,7 @@ interface Evento { id: string; workspaceId: string; tipo: string; datos: unknown
 
 /** Traduce cada evento de negocio a correos. Los módulos no saben que esto existe. */
 export async function avisar(tx: Tx, e: Evento) {
+  if (enEscritorio()) return; // sin servidor no hay a quién escribirle: todo pasa en esta misma computadora
   const mandar = (para: string[], asunto: string, cuerpo: string) => Promise.all([...new Set(para.filter(Boolean))].map((p, i) => enviarCorreo(tx, e.workspaceId, { para: p, asunto, cuerpo, clave: `${e.id}-${i}` })));
   const equipo = async (roles: ('dueno' | 'gestor' | 'creador')[]) => (await tx.select({ email: t.usuarios.email }).from(t.miembros).innerJoin(t.usuarios, eq(t.usuarios.id, t.miembros.usuarioId)).where(and(eq(t.miembros.workspaceId, e.workspaceId), inArray(t.miembros.rol, roles)))).map(x => x.email);
   const pub = async (id: string) => (await tx.select({ p: t.publicaciones, c: t.clientes }).from(t.publicaciones).innerJoin(t.clientes, eq(t.clientes.id, t.publicaciones.clienteId)).where(eq(t.publicaciones.id, id)))[0];

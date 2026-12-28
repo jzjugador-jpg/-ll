@@ -8,3 +8,5 @@ __pycache__/
 next-env.d.ts
 .venv/
 .env.prueba
+
+.next-escritorio/

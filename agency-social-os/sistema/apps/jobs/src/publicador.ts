@@ -5,7 +5,7 @@ import { request as http } from 'node:http';
 import { BlockList, isIP, type LookupFunction } from 'node:net';
 import type { Red } from '@aso/shared';
 
-export interface Envio { id: string; red: Red; texto: string; primerComentario: string; medio: { url: string; tipo: string } | null; cliente: string }
+export interface Envio { id: string; red: Red; texto: string; primerComentario: string; medio: { url: string; tipo: string } | { nombre: string; tipo: string; base64: string } | null; cliente: string }
 export type Resultado = { estado: 'enviado'; url: string } | { estado: 'por_confirmar' };
 /** Un fallo que no se arregla repitiendo: datos rechazados o conexión mal configurada. */
 export class ErrorDefinitivo extends Error {}

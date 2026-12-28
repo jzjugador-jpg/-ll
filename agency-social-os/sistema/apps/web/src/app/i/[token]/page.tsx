@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { rutaFirmada } from '@aso/almacen';
 import { Informe } from '@/componentes/informe';
-import { Imprimir } from '@/componentes/refrescar';
+import { Imprimir } from '@/componentes/escritorio';
 import { Avatar, tonos } from '@/componentes/piezas';
 import { esMes, mes as nombre, mesActual, sumarMes } from '@/lib/formato';
 import { abrirEnlace } from '@/servicios/contenido';

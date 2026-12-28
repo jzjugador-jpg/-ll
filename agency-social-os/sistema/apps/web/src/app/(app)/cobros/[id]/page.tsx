@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { ErrorApp } from '@aso/shared';
 import { Recibo } from '@/componentes/cobro';
 import { Boton, Formulario } from '@/componentes/formulario';
-import { Imprimir } from '@/componentes/refrescar';
+import { Imprimir } from '@/componentes/escritorio';
 import { bs, dia, hoy, tasaTxt, usd } from '@/lib/formato';
 import { requerir } from '@/lib/sesion';
 import { verDocumento } from '@/servicios/cobros';

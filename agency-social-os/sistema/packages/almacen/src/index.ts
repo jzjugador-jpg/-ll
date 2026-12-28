@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { createReadStream, createWriteStream, existsSync } from 'node:fs';
 import { mkdir, rm, stat } from 'node:fs/promises';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { Readable, Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { DeleteObjectCommand, GetObjectCommand, S3Client } from '@aws-sdk/client-s3';
@@ -35,7 +35,7 @@ class Disco implements Almacen {
   private base = resolve(/* turbopackIgnore: true */ raiz(), process.env.ALMACEN_RUTA || './almacen');
   private ruta(clave: string) {
     const r = resolve(this.base, clave);
-    if (!r.startsWith(this.base + '/')) throw new Error('Clave de archivo no válida.');
+    if (!r.startsWith(this.base + sep)) throw new Error('Clave de archivo no válida.');
     return r;
   }
   async guardar(clave: string, _tipo: string, datos: Readable) {

@@ -1,6 +1,6 @@
 import { and, asc, desc, eq, gte, inArray, isNull, lt, sql, type SQL } from 'drizzle-orm';
 import { emitir, enAgencia, enSistema, tablas as t, type Tx } from '@aso/db';
-import { ErrorApp, esquemaPublicacion, pasar, prohibidasEn, REDES, validar, type Estado, type Red, FORMATOS } from '@aso/shared';
+import { enEscritorio, ErrorApp, esquemaPublicacion, pasar, prohibidasEn, REDES, validar, type Estado, type Red, FORMATOS } from '@aso/shared';
 import { z } from 'zod';
 import { nuevoToken, resumen } from './acceso.ts';
 import { anotar, con, exigir, noEsta, type Contexto } from './contexto.ts';
@@ -72,10 +72,20 @@ export async function cambiarEstado(c: Contexto, id: string, a: Estado, base: st
     let enlace: string | undefined;
     await tx.update(t.publicaciones).set({ estado: a, ...(a === 'cliente' && { enviadaCliente: sql`now()`, aprobada: null }), ...(a === 'programada' && { aprobada: sql`now()` }) }).where(eq(t.publicaciones.id, id));
     if (a === 'revision') await emitir(tx, c.workspaceId, 'publicacion.revision', { publicacionId: id });
-    if (a === 'cliente') { enlace = await crearEnlace(tx, c.workspaceId, cl.id, 'aprobacion', base, 14); await emitir(tx, c.workspaceId, 'publicacion.enviada_cliente', { publicacionId: id, enlace }); }
+    if (a === 'cliente') { if (!enEscritorio()) enlace = await crearEnlace(tx, c.workspaceId, cl.id, 'aprobacion', base, 14); await emitir(tx, c.workspaceId, 'publicacion.enviada_cliente', { publicacionId: id, enlace: enlace ?? '' }); }
     if (a === 'programada') await emitir(tx, c.workspaceId, 'publicacion.programada', { publicacionId: id, cuando: p.programadaPara.toISOString() });
     await anotar(tx, c, a === 'programada' ? `Aprobó en nombre del cliente «${p.titulo}»` : `Pasó «${p.titulo}» a ${a}`, 'publicacion', id);
     return enlace ? { enlace } : {};
+  });
+}
+/** El cliente respondió por teléfono o por mensaje: su pedido queda como comentario suyo y la publicación vuelve a borrador. */
+export async function anotarCambio(c: Contexto, id: string, nota: string) {
+  exigir(c, 'clientes'); uuidOk(id, 'esa publicación'); const texto = validar(z.string().trim().min(3, 'Escribe qué pidió cambiar.').max(2000), nota);
+  await con(c, async tx => {
+    const [p] = await tx.update(t.publicaciones).set({ estado: 'borrador' }).where(and(eq(t.publicaciones.id, id), eq(t.publicaciones.estado, 'cliente'))).returning(); if (!p) throw new ErrorApp('CONFLICTO', 'Esta publicación ya no espera respuesta.');
+    const [cl] = await tx.select().from(t.clientes).where(eq(t.clientes.id, p.clienteId));
+    await tx.insert(t.comentarios).values({ workspaceId: c.workspaceId, publicacionId: id, de: 'cliente', autor: cl!.contactoNombre || cl!.nombre, texto });
+    await emitir(tx, c.workspaceId, 'publicacion.cambios_pedidos', { publicacionId: id, nota: texto }); await anotar(tx, c, `Anotó los cambios que pidió el cliente en «${p.titulo}»`, 'publicacion', id);
   });
 }
 export const enlaceParaCliente = (c: Contexto, clienteId: string, tipo: 'aprobacion' | 'informe', base: string) => { exigir(c, 'clientes'); return con(c, async tx => { await clienteActivo(tx, clienteId); await anotar(tx, c, `Creó un enlace de ${tipo}`, 'cliente', clienteId); return crearEnlace(tx, c.workspaceId, clienteId, tipo, base, tipo === 'informe' ? 60 : 14); }); };

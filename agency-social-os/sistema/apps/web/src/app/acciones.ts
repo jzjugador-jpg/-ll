@@ -35,6 +35,9 @@ const conSesion = (fn: (c: Contexto) => Promise<Fin | void>) => correr(async () 
 // ---------- Acceso ----------
 export const registrarse = async (f: FormData) => correr(async () => { await acceso.limitar(`registro:${await ip()}`, 10); await ponerSesion(await acceso.registrar(Object.fromEntries(['agencia', 'nombre', 'email', 'clave'].map(k => [k, s(f, k)])))); return { ir: '/clientes/nuevo' }; });
 export const entrar = async (f: FormData) => correr(async () => { await ponerSesion(await acceso.entrar(s(f, 'email'), s(f, 'clave'), await ip())); return { ir: '/hoy' }; });
+export const crearLocal = async (f: FormData) => correr(async () => { await ponerSesion(await acceso.crearLocal({ agencia: s(f, 'agencia'), nombre: s(f, 'nombre') })); return { ir: '/clientes/nuevo' }; });
+export async function entrarComo(usuarioId: string, workspaceId: string) { const r = await correr(async () => { await ponerSesion(await acceso.entrarComo(usuarioId, workspaceId)); return { ir: '/hoy' }; }); if (r.error) redirect('/entrar'); }
+export const agregarPersona = async (f: FormData) => conSesion(async c => { await acceso.agregarPersona(c, { nombre: s(f, 'nombre'), rol: s(f, 'rol') }); return { aviso: 'Listo. Al abrir el programa verá su nombre.' }; });
 export const verEjemplo = async () => correr(async () => { await acceso.limitar(`ejemplo:${await ip()}`, 60); await ponerSesion(await abrirEjemplo()); return { ir: '/hoy?guia=1' }; });
 export async function salir() { const k = await tokenSesion(); if (k) await acceso.salir(k); await quitarSesion(); redirect('/entrar'); }
 export const aceptarInvitacion = async (token: string, f: FormData) => correr(async () => { await ponerSesion(await acceso.aceptarInvitacion(token, { nombre: s(f, 'nombre'), clave: s(f, 'clave') })); return { ir: '/hoy' }; });
@@ -63,6 +66,7 @@ export const guardarPublicacion = async (id: string | null, f: FormData) => conS
   return { ir: `/publicacion/${nuevo}` };
 });
 export const cambiarEstado = async (id: string, a: Estado) => conSesion(async c => contenido.cambiarEstado(c, id, a, base()));
+export const anotarCambio = async (id: string, f: FormData) => conSesion(async c => { await contenido.anotarCambio(c, id, s(f, 'nota')); });
 export const mover = async (id: string, cuando: string) => conSesion(c => contenido.mover(c, id, new Date(cuando)));
 export const reprogramar = async (id: string, f: FormData) => conSesion(async c => { await contenido.mover(c, id, deCaracas(s(f, 'fecha'), s(f, 'hora'))); return { aviso: 'Fecha cambiada' }; });
 export const eliminarPublicacion = async (id: string) => conSesion(async c => { const { c: cl } = await contenido.obtener(c, id); await contenido.eliminarPublicacion(c, id); return { ir: `/clientes/${cl.id}` }; });

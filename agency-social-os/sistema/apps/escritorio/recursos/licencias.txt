@@ -1,0 +1,15 @@
+AGENCY SOCIAL OS: programas de otros que van incluidos
+
+FFmpeg 6.1.1
+  Edita los videos. Es un programa aparte, bajo la licencia GPL versión 3 (texto en medios/LICENCIA-FFMPEG.txt).
+  Compilado por https://github.com/eugeneware/ffmpeg-static. Código fuente: https://ffmpeg.org/releases/ffmpeg-6.1.1.tar.xz
+
+Modelo de voz en español "stt_es_fastconformer_hybrid_large_pc", de NVIDIA NeMo
+  Escribe los subtítulos. Licencia Creative Commons Atribución 4.0 (https://creativecommons.org/licenses/by/4.0/).
+  Convertido al formato ONNX de 8 bits por el proyecto sherpa-onnx (https://github.com/k2-fsa/sherpa-onnx, licencia Apache 2.0).
+
+ONNX Runtime: licencia MIT, Microsoft Corporation.
+PGlite (PostgreSQL dentro del programa), de ElectricSQL: licencia Apache 2.0 y licencia PostgreSQL.
+Electron y Chromium: sus licencias están en LICENSE.electron.txt y LICENSES.chromium.html, junto al programa.
+Next.js y React: licencia MIT.
+Tipografías Inter e Inter Tight: licencia SIL Open Font 1.1. DejaVu Sans Bold: licencia Bitstream Vera.

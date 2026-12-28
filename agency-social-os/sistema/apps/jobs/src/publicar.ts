@@ -1,9 +1,9 @@
 import { randomBytes } from 'node:crypto';
 import { and, eq, lte, notExists, sql } from 'drizzle-orm';
-import { rutaFirmada } from '@aso/almacen';
+import { almacen, rutaFirmada } from '@aso/almacen';
 import { enAgencia, enSistema, tablas as t } from '@aso/db';
-import { adaptar, conUtm } from '@aso/shared';
-import { ErrorDefinitivo, PublicadorManual, PublicadorWebhook, type SocialPublisherAdapter } from './publicador.ts';
+import { adaptar, conUtm, enEscritorio, enlaceCorto } from '@aso/shared';
+import { ErrorDefinitivo, PublicadorManual, PublicadorWebhook, type Envio, type SocialPublisherAdapter } from './publicador.ts';
 
 /** Crea un envío por red para cada publicación aprobada cuya hora llegó. Repetirlo no duplica nada. */
 export const prepararEnvios = () => enSistema(async tx => {
@@ -11,6 +11,14 @@ export const prepararEnvios = () => enSistema(async tx => {
   for (const p of listas) await tx.insert(t.envios).values(p.redes.map(red => ({ workspaceId: p.workspaceId, publicacionId: p.id, red }))).onConflictDoNothing();
   return tx.select({ id: t.envios.id, workspaceId: t.envios.workspaceId }).from(t.envios).where(eq(t.envios.estado, 'pendiente')).limit(500);
 });
+
+const LIMITE_DENTRO = 4 * 1024 ** 2;
+/** Desde un servidor va un enlace temporal. Desde una computadora no hay enlace que otro pueda abrir: va el archivo dentro del aviso. */
+async function medio(app: string, a: typeof t.archivos.$inferSelect): Promise<Envio['medio']> {
+  if (!enEscritorio()) return { url: app + rutaFirmada(a.id, 2), tipo: a.tipo };
+  if (a.bytes > LIMITE_DENTRO) throw new ErrorDefinitivo('El archivo pesa más de 4 MB y no puede salir solo desde esta computadora. Publícala a mano.');
+  return { nombre: a.nombre, tipo: a.tipo, base64: Buffer.concat(await (await almacen().leer(a.clave)).toArray() as Buffer[]).toString('base64') };
+}
 
 export async function publicarEnvio(workspaceId: string, envioId: string, elegir?: (red: string) => SocialPublisherAdapter) {
   const APP = process.env.APP_URL ?? 'http://localhost:3000';
@@ -23,7 +31,7 @@ export async function publicarEnvio(workspaceId: string, envioId: string, elegir
     if (x.c.web) {
       await tx.insert(t.enlacesCortos).values({ codigo: randomBytes(5).toString('base64url'), workspaceId, publicacionId: x.p.id, red: x.e.red, destino: conUtm(x.c.web, x.e.red, x.p.pilar, x.p.titulo) }).onConflictDoNothing();
       const [l] = await tx.select().from(t.enlacesCortos).where(and(eq(t.enlacesCortos.publicacionId, x.p.id), eq(t.enlacesCortos.red, x.e.red)));
-      enlace = `${APP}/r/${l!.codigo}`;
+      enlace = enlaceCorto(APP, l!);
     }
     return { ...x, enlace };
   });
@@ -31,7 +39,7 @@ export async function publicarEnvio(workspaceId: string, envioId: string, elegir
   const { e, p, c, k, a, enlace } = datos;
   const propio = p.textos[e.red]?.replaceAll('{enlace}', enlace);
   const adaptador = elegir?.(e.red) ?? (k?.modo === 'webhook' ? new PublicadorWebhook(k.url, k.secreto) : new PublicadorManual());
-  const r = await adaptador.publicar({ id: e.id, red: e.red, cliente: c.nombre, texto: propio || adaptar(e.red, { titulo: p.titulo, copy: p.copy, etiquetas: c.etiquetas, enlace }), primerComentario: p.primerComentario.replaceAll('{enlace}', enlace), medio: a ? { url: APP + rutaFirmada(a.id, 2), tipo: a.tipo } : null });
+  const r = await adaptador.publicar({ id: e.id, red: e.red, cliente: c.nombre, texto: propio || adaptar(e.red, { titulo: p.titulo, copy: p.copy, etiquetas: c.etiquetas, enlace }), primerComentario: p.primerComentario.replaceAll('{enlace}', enlace), medio: a && !(adaptador instanceof PublicadorManual) ? await medio(APP, a) : null });
   await enAgencia(workspaceId, async tx => {
     await tx.update(t.envios).set({ estado: r.estado, url: r.estado === 'enviado' ? r.url : '', error: '', actualizado: sql`now()` }).where(eq(t.envios.id, envioId));
     // Bloquea la publicación para que dos redes que terminan a la vez no dejen el estado a medias.

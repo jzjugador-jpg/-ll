@@ -20,7 +20,7 @@ export function Formulario({ accion, children, className = 'v', limpiar, whatsap
 }
 export function Boton({ accion, children, className, confirmar, whatsapp }: { accion: () => Promise<Respuesta>; children: React.ReactNode; className?: string; confirmar?: string; whatsapp?: string }) {
   const [r, setR] = useState<Respuesta>({}), [ocupado, ir] = useTransition();
-  return <><button type="button" className={className} disabled={ocupado} onClick={() => { if (confirmar && !window.confirm(confirmar)) return; setR({}); ir(async () => { try { setR((await accion()) ?? {}); } catch { setR({ error: 'No hay conexión. Inténtalo otra vez.' }); } }); }}>{ocupado ? 'Un momento…' : children}</button>{(r.error || r.aviso || r.enlace) && <Respuestas r={r} whatsapp={whatsapp} />}</>;
+  return <><button type="button" className={className} disabled={ocupado} onClick={() => { setR({}); ir(async () => { if (confirmar && !(await (window.aso?.confirmar(confirmar) ?? window.confirm(confirmar)))) return; try { setR((await accion()) ?? {}); } catch { setR({ error: 'No hay conexión. Inténtalo otra vez.' }); } }); }}>{ocupado ? 'Un momento…' : children}</button>{(r.error || r.aviso || r.enlace) && <Respuestas r={r} whatsapp={whatsapp} />}</>;
 }
 export function Etiquetas({ nombre, titulo, pista, inicial = [], ejemplo, max, sugerencias = [] }: { nombre: string; titulo: string; pista?: string; inicial?: string[]; ejemplo?: string; max: number; sugerencias?: string[] }) {
   const [xs, setXs] = useState(inicial), [v, setV] = useState(''), id = `e-${nombre}`;

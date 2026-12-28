@@ -5,3 +5,5 @@
 .env
 almacen
 .env.prueba
+**/.next-escritorio
+apps/escritorio
