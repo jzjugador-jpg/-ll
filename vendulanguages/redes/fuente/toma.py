@@ -10,6 +10,8 @@ x=0
 if 'walt' in sys.argv: s.w.pose(k='-w',al=70,ar=70,ab=30,gorro=.12,ry=-4)
 if 'pollo' in sys.argv: s.g.pose(k='-b',ry=5,hz=-10,sz=1.03)
 if 'mira' in sys.argv: s.o.pose(k='',ry=0,al=0,ar=0,ab=10)
+if 'limpio' in sys.argv:
+    for o,r in s.pt: o.hide_render=o.hide_render or abs(o.location.x)<1.0
 if 'noche' in sys.argv:
     for m in bpy.data.materials:
         n=m.use_nodes and m.node_tree.nodes.get('Principled BSDF')

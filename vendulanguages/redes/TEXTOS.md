@@ -35,3 +35,12 @@ Son cuatro clases cortas, gratis y desde cero:
 https://jzjugador-jpg.github.io/-ll/vendulanguages/
 
 Lo estoy probando y me ayudaría mucho tu opinión sincera: ¿en qué parte te reíste y en cuál te perdiste?
+
+## Calendario y por qué
+
+Domingo 3 de enero, 10 a. m. (imagen 1) · miércoles 6, 8 a. m. (imagen 2) · domingo 10, 10 a. m. (imagen 3).
+
+- Horas: Buffer, 14 millones de publicaciones. Jueves 9 a. m., miércoles 8 a. m. y domingo 10 a. m. son las tres mejores; de 12 a 5 p. m., las peores.
+- Texto sobre la imagen: Farace y otros, Journal of Marketing 90(1). En imágenes con movimiento, tamaño medio y fuera del centro. Las nuestras ocupan del 14 al 20 %.
+- Enlace en la publicación, no en el comentario: 1,94 % de clics contra 1,11 % (una sola prueba, Lilach Bullock).
+- Orden dentro del grupo: Meta sube lo nuevo y lo que tiene comentarios recientes. Contestar todo.
