@@ -4,8 +4,8 @@ La ruta va de cero a B1: 6 niveles, 36 unidades y 144 clases. Cada unidad tiene 
 
 ## Cómo va cada clase
 
-- **Nueva** (56): ya está hecha, con modo Peque y Teen.
-- **Por hacer** (88): tiene sitio y tema, pero todavía no existe.
+- **Nueva** (60): ya está hecha, con modo Peque y Teen.
+- **Por hacer** (84): tiene sitio y tema, pero todavía no existe.
 
 Estas cuentas son de las clases principales. La miniserie de B1.1 va aparte.
 
@@ -325,10 +325,10 @@ Cuenta historias, compra, pide, da instrucciones y hace planes.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | Este, ese y aquel | — | Por hacer |
-| 2 | ¿Muy o mucho? | — | Por hacer |
-| 3 | ¿Cuánto cuesta? La paga | — | Por hacer |
-| 4 | Misión: el mercadillo | — | Por hacer |
+| 1 | Este, ese y aquel | este = la mano · ese = el dedo · aquel = los prismáticos | Nueva |
+| 2 | ¿Muy o mucho? | muy = la bomba de aire · mucho = el carrito | Nueva |
+| 3 | ¿Cuánto cuesta? La paga | cuesta, cuestan = la balanza · números hasta mil | Nueva |
+| 4 | Misión: el mercadillo | Repaso, puesto de venta y certificado | Nueva |
 
 ### Unidad 22. Lo, la, los, las
 

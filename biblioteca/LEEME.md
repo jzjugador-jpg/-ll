@@ -269,6 +269,17 @@ Está en `assets/ordenes.js` y `assets/ordenes.css`. Aquí `{llaves}` es la orde
 - Juego `robot`: se le escribe la lista de órdenes y él la cumple al pie de la letra. Los charcos solo se saltan si ya venía en esa dirección.
 - Juego `olla`: primero la acción y después el ingrediente, siguiendo la receta.
 
+## El Señor Huevo (De compras)
+
+Está en `assets/compras.js` y `assets/compras.css`. Aquí `{llaves}` es la palabra que se aprende y `[corchetes]`, la cosa o el precio.
+
+- Metáfora `lejos`: ESTE lo toco con la mano, ESE lo señalo con el dedo y AQUEL necesita prismáticos. `{v: quién mira, g: la cosa, p: 0 cerca, 1 en medio, 2 lejos, w}`.
+- Metáfora `hincha`: MUY es una bomba que hincha una cualidad y MUCHO es un carrito que acumula cosas o veces. `{w, g, c: lo que pone la etiqueta}`.
+- Metáfora `balanza`: varias cosas pesan más y al verbo se le pone una pesa, la N. `{g, k: cuántas, w, e: el precio}`.
+- Juego `mercado`: las mismas cosas a tres distancias; solo el demostrativo dice cuál es. `{cosas ×4, items:[{t, r: [fila, cosa], q, d}]}`.
+- Juego `paga`: se oye un precio y se paga exacto con billetes y monedas.
+- Juego `regateo`: con cada frase amable y bien dicha, el precio baja.
+
 ## El plató de Clic (miniserie de B1.1)
 
 Sustituye a las cuatro clases antiguas de contar historias. Está en `assets/cine.js` y `assets/cine.css`; solo lo cargan las clases `clic-…`.

@@ -339,10 +339,10 @@
      "antes": "Números hasta cien y ropa.",
      "puede": "Compra algo, pregunta el precio y elige.",
      "clases": [
-      "Este, ese y aquel",
-      "¿Muy o mucho?",
-      "¿Cuánto cuesta? La paga",
-      "Misión: el mercadillo"
+      "compras-1-este-ese-y-aquel",
+      "compras-2-muy-o-mucho",
+      "compras-3-cuanto-cuesta-la-paga",
+      "compras-4-mision-el-mercadillo"
      ]
     },
     {
