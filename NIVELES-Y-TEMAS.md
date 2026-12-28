@@ -4,8 +4,8 @@ La ruta va de cero a B1: 6 niveles, 36 unidades y 144 clases. Cada unidad tiene 
 
 ## Cómo va cada clase
 
-- **Nueva** (28): ya está hecha, con modo Peque y Teen.
-- **Por hacer** (116): tiene sitio y tema, pero todavía no existe.
+- **Nueva** (32): ya está hecha, con modo Peque y Teen.
+- **Por hacer** (112): tiene sitio y tema, pero todavía no existe.
 
 Estas cuentas son de las clases principales. La miniserie de B1.1 va aparte.
 
@@ -121,10 +121,10 @@ Describe su casa, su gente y su día con frases enteras.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | La casa de Tomate | — | Por hacer |
-| 2 | Debajo, encima, dentro | — | Por hacer |
-| 3 | ¿Hay o está? | — | Por hacer |
-| 4 | Misión: el cuarto del desastre | — | Por hacer |
+| 1 | La casa de Tomate | Las partes de la casa · estoy, estás, está, están | Nueva |
+| 2 | Debajo, encima, dentro | Encima, debajo, dentro, detrás · del | Nueva |
+| 3 | ¿Hay o está? | Hay un… / el… está | Nueva |
+| 4 | Misión: el cuarto del desastre | Repaso, tareas de casa y certificado | Nueva |
 
 ### Unidad 8. Ropa, tiempo y estaciones
 
@@ -135,10 +135,10 @@ Describe su casa, su gente y su día con frases enteras.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | El armario de Lola | — | Por hacer |
-| 2 | ¿Qué tiempo hace? | — | Por hacer |
-| 3 | Meses, estaciones y cumpleaños | — | Por hacer |
-| 4 | Misión: la maleta de las cuatro estaciones | — | Por hacer |
+| 1 | El armario de Lola | La ropa y los colores · llevo, llevas, lleva | Por hacer |
+| 2 | ¿Qué tiempo hace? | Hace, está, llueve, nieva | Por hacer |
+| 3 | Meses, estaciones y cumpleaños | En + mes · el + día | Por hacer |
+| 4 | Misión: la maleta de las cuatro estaciones | Repaso y certificado | Por hacer |
 
 ### Unidad 9. ¿Cómo es? Describo a mi gente
 
@@ -149,10 +149,10 @@ Describe su casa, su gente y su día con frases enteras.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | Ojos azules, pelo verde | — | Por hacer |
-| 2 | Alto, bajo y rizado | — | Por hacer |
-| 3 | Mi, tu, su: ¿de quién es? | — | Por hacer |
-| 4 | Misión: ¿quién es Plim? | — | Por hacer |
+| 1 | Ojos azules, pelo verde | La cara · es / tiene | Por hacer |
+| 2 | Alto, bajo y rizado | -o, -a, -os, -as | Por hacer |
+| 3 | Mi, tu, su: ¿de quién es? | Mi, tu, su · mis, tus, sus · es de | Por hacer |
+| 4 | Misión: ¿quién es Plim? | Repaso y certificado | Por hacer |
 
 ### Unidad 10. Mi día y la hora
 

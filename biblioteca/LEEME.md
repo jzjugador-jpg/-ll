@@ -164,6 +164,53 @@ Los dibujos salen de `blender/colegio.py`.
 
 **El secreto (no lo cuentes antes de la clase 4):** la última línea de la lista de Mochi dice «jugar». Aquí se cierra la isla A1.1: las seis piezas forman la palabra HOLA (`palabra()` en `assets/aventura.js`).
 
+## La casa de Tomate (Mi casa y dónde está todo)
+
+Está en `assets/casa.js` y `assets/casa.css`. Aquí empieza la isla A1.2: cada unidad da un trozo del mapa del tesoro.
+
+- Metáfora `chincheta`: las cosas flotan hasta que ESTÁ las clava en un sitio. `{v: la cosa, g: el sitio, w: la palabra de la chincheta}`.
+- Metáfora `planeta`: encima, debajo, dentro… son órbitas. La caja es el planeta y el gato, la luna. `{v: la luna, g: el planeta, s: sitio}`.
+- Metáfora `telon`: HAY abre el telón y presenta algo nuevo; ESTÁ clava lo que ya conocemos. `{w: 'hay' o 'esta', v: la cosa, g: dónde, n: su nombre}`.
+- Juego `escondite`: escuchar la pista y tocar el sitio exacto. `muebles:[[mueble, [sitios]]]`, `items:[pista, mueble, sitio, lo que dice al salir, quién]`.
+- Juego `recoge`: elegir la cosa y ponerla en su sitio. `items:[orden, cosa, mueble, sitio]`, `lee`: la pregunta final.
+- Juego `apagon`: se va la luz y falta algo. `items:[{l: [dibujos], f: el que falta, op, t, q, d}]`.
+- Un mueble con algo puesto se dibuja con `trasto(mueble, sitio, cosa)`. Si un dibujo nuevo queda mal colocado, se corrige en `AJUSTE`.
+
+Los dibujos salen de `blender/casa.py`.
+
+**El secreto (no lo cuentes antes de la clase 4):** el mapa está encima de la cabeza de Tomate desde el primer minuto. Se esconde mal a propósito: lo mejor es que alguien te encuentre. Shhh lo oye desde el armario.
+
+## El armario de Lola (Ropa, tiempo y estaciones)
+
+Está en `assets/ropa.js` y `assets/ropa.css`.
+
+- Metáfora `percha`: LLEV es la percha y no cambia; la etiqueta del final dice de quién es la ropa. `{v: quién, s: 'yo', 'tú'…, e: la etiqueta, g: la prenda}`.
+- Metáfora `cielo`: el cielo es una cocina. HACE sale de la olla, llueve y nieva caen solos, ESTÁ nublado solo cambia el color. `{w: 'hace', 'cae' o 'esta', v: el tiempo, g: el lugar}`.
+- Metáfora `noria`: el año es una noria de doce cabinas. EN es el billete del mes; EL, el número de asiento de un día. `{v: quién sube, mes: de 0 a 11, num: el día}`.
+- Juego `viste`: vestir a Lola con lo que se oye. `percha:[prendas]`, `items:[{t, l: [prendas exactas], d}]`. Al final se viste libremente.
+- Juego `parte`: el hombre o la mujer del tiempo. `zonas:[[dibujo, nombre]]`, `tiempos:[dibujos]`, `items:[orden, tiempo, zona]`, `lee`.
+- Juego `maleta`: solo entra lo que sirve para ese viaje. `items:[{g, t, si: [dibujos], no: [dibujos], q, d}]`.
+- Cada prenda es un dibujo `ve_PRENDA_COLOR` del mismo tamaño que la muñeca (`ve_base`). Una prenda nueva necesita su recuadro en `PRENDA` y su sitio en `CAPA`.
+
+Los dibujos salen de `blender/ropa.py`.
+
+**El secreto (no lo cuentes antes de la clase 4):** el «cri, cri» del abrigo no es un grillo, es el segundo trozo del mapa. Lola siempre tiene frío porque el abrigo es lo más parecido a un abrazo. Le deja su bufanda a Shhh.
+
+## Las caras de Plim (¿Cómo es? Describo a mi gente)
+
+Está en `assets/describir.js` y `assets/describir.css`.
+
+- Metáfora `pegatina`: ES es un rodillo que pinta a la persona entera; TIENE pega una cosa encima. `{v: quién, w: 'es' o 'tiene', g: la pegatina, k: 'alto' o 'bajo'}`.
+- Metáfora `copia`: el adjetivo es Plim y copia el final de la palabra. `{v, n: 'LOS OJOS', r: 'NEGR', e: 'OS'}`. Con `e:'·'` no copia nada.
+- Metáfora `hilo`: de cada cosa sale un hilo hasta su dueño; si hay varias, lleva un nudo: la S. `{v: el dueño, s: 'yo', 'tú'…, g: la cosa, n: cuántas}`.
+- Juego `quien`: el tablero de doce caras. Con cada pista se bajan las que no son. `items:[{r: el vecino, p: [[pista, 'pelo=largo']]}]`. También valen `'gafas=0'` y `'color!=rubio'`. Los datos de cada vecino están en `GENTE`; la última pista tiene que dejar solo a uno.
+- Juego `impostor`: todos son iguales menos uno, que es Plim. `items:[{g: el vecino, t: cómo es, n: cuántos, d}]`. `ge_…` es el bueno y `gx_…`, el del detalle cambiado.
+- Juego `retrato`: montar una cara por piezas. `k:'re'` una cara cualquiera, `k:'rs'` Shhh; `items:[{t, l: [piezas], d}]`. `'corto_*'` vale de cualquier color.
+
+Los dibujos salen de `blender/describir.py`.
+
+**El secreto (no lo cuentes antes de la clase 4):** el desconocido azul del dibujo es Plim, y lo dibujó Shhh. Detrás del dibujo está el tercer trozo del mapa. Plim le devuelve el regalo: hace el primer retrato de Shhh.
+
 ## El plató de Clic (miniserie de B1.1)
 
 Sustituye a las cuatro clases antiguas de contar historias. Está en `assets/cine.js` y `assets/cine.css`; solo lo cargan las clases `clic-…`.
