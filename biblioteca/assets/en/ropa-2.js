@@ -87,7 +87,6 @@ Object.assign(EN, {"¡Uy, uy, uy! ¡Se ha escapado una tormenta de mi armario! �
 "¡Qué energía! ¡Me canso solo de verte!":"So much energy! I get tired just looking at you!",
 "¡Trae pan! ¡Yo te espero aquí!":"Bring some bread! I'll wait for you here!",
 "¿Qué juegos hay para un día de lluvia?":"What games are there for a rainy day?",
-"¿Y tú, profe? ¿Qué haces cuando llueve?":"And you, teacher? What do you do when it rains?",
 "Puedes elegir el tiempo de este fin de semana. ¿Cuál?":"You can choose the weather for this weekend. Which one?",
 "¿Quieres casarte con mi sofá?":"Will you marry my sofa?",
 "Respeto a los deportistas. Desde lejos.":"I respect athletes. From a distance.",

@@ -16,7 +16,6 @@ Object.assign(EN, {"¡Hay alguien en mi casa! ¿Quién es? ¿Dónde está?":"The
 "No es un ladrón. Es un inquilino. Un inquilino muy educado.":"It's not a thief. It's a lodger. A very polite lodger.",
 "Shhh tiene casa. Está lejos, es grande y no hay nadie dentro. En el armario se oye respirar a un gato. Es otra cosa.":"Shhh has a home. It's far away, it's big and there's nobody inside. In the wardrobe you can hear a cat breathing. That's something else.",
 "Esta noche dejo otra galleta. Que conste que no me estoy ablandando. Es una galleta. Punto.":"Tonight I'm leaving another biscuit. For the record, I'm not going soft. It's a biscuit. Full stop.",
-"Pregunta qué hay y dónde está cada cosa.":"Can ask what there is and where each thing is.",
 "Dibuja tu cuarto. Escribe debajo: «En mi cuarto hay…» (tres cosas) y «Mi… está…» (dos cosas). ¡Dibuja también un gato escondido!":"Draw your room. Write underneath: “En mi cuarto hay…” (three things) and “Mi… está…” (two things). Draw a hidden cat too!",
 "Escribe un anuncio para alquilar tu cuarto. «Hay una cama. La cama está al lado de…». Cinco frases. Tiene que sonar mucho mejor de lo que es.":"Write an advert to rent out your room. “There's a bed. The bed is next to…”. Five sentences. It has to sound much better than it is.",
 "¡Hay ocho mandos y ninguno funciona!":"There are eight remotes and none of them work!",

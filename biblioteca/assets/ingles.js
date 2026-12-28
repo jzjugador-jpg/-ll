@@ -32,7 +32,7 @@ function traduce(e) {
   [...e.children].forEach(c => { if (!s.includes(c)) traduce(c); });
 }
 let PEND = 0; const VE = () => document.body.classList.contains('ver-en');
-function repasa() { PEND = 0; if (!VE()) return; $$('[data-en]').forEach(e => delete e.dataset.en); [...document.body.children].forEach(e => { if (!e.matches('script,.fondo')) traduce(e); }); ajusta(); }
+let LISTO = 0; function repasa() { PEND = 0; if (!VE() || LISTO < 2) return; $$('[data-en]').forEach(e => delete e.dataset.en); [...document.body.children].forEach(e => { if (!e.matches('script,.fondo')) traduce(e); }); ajusta(); }
 /* con dos idiomas hay más texto: si el juego no cabe en la pantalla, se encoge un poco */
 function ajusta() { const m = $('#m'); if (!m) return; m.style.zoom = ''; if (!VE() || innerWidth < 900 || $('.cert,.sala')) return; const s = document.documentElement.scrollHeight - innerHeight; if (s > 4) m.style.zoom = Math.max(.74, (m.offsetHeight - s) / m.offsetHeight - .01); }
 addEventListener('resize', ajusta);
@@ -42,4 +42,5 @@ document.body.addEventListener('click', e => { if (e.target.closest('#be') && !V
 function prepara() { for (const a of C.acts) for (const m of ['peque', 'teen']) for (const i of ((a[m] || {}).items || [])) if (a.datos && a.datos.m === 'disfraz') EN[i.e] = ''; else if (i.pr && i.t) { const x = eng(i.t); if (x) EN[nk(i.pr)] = x; } else if (Array.isArray(i) && typeof i[0] === 'string' && i[0].includes('___') && Array.isArray(i[1])) { const x = eng(i[0].replace('___', i[1][0])); if (x) EN[nk(i[0])] = x; } }
 /* las palabras partidas en sílabas y las que ya están en inglés no llevan traducción */
 REGLAS.push([/^[^\s·]+(·[^\s·]+)+$/, () => '']);
-(function carga() { if (!C) return void setTimeout(carga, 40); let n = 0; for (const f of ['comun', C.voz]) { const s = document.createElement('script'); s.src = BASE + 'assets/en/' + f + '.js'; s.onload = s.onerror = () => { if (++n === 2) { prepara(); repasa(); } }; document.head.append(s); } })();
+/* las traducciones pesan: solo se descargan la primera vez que alguien pulsa «English» */
+(function carga() { if (!C) return void setTimeout(carga, 40); if (!VE()) return void document.body.addEventListener('click', e => { setTimeout(carga, 0); }, { once: true }); for (const f of ['comun', C.voz]) { const s = document.createElement('script'); s.src = BASE + 'assets/en/' + f + '.js'; s.onload = s.onerror = () => { if (++LISTO === 2) { prepara(); repasa(); } }; document.head.append(s); } })();

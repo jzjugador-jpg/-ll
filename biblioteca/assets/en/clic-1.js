@@ -57,7 +57,6 @@ Object.assign(EN, {"¡Hoy contamos una historia que se ve!":"Today we tell a sto
 "¡Hola! Soy testigo profesional. No vi nada, pero hablo muy bien.":"Hello! I'm a professional witness. I saw nothing, but I speak very well.",
 "Soy testigo profesional. Cobro por horas. No recuerdo nada interesante.":"I'm a professional witness. I charge by the hour. I remember nothing interesting.",
 "¿Quién cuenta las mejores historias en tu casa?":"Who tells the best stories in your house?",
-"¿Qué historia cuenta siempre?":"What story do they always tell?",
 "¿Y tú, profe? ¿Quién las cuenta en tu casa?":"And you, teacher? Who tells them in your house?",
 "¿Conoces a alguien que cuenta la misma historia mil veces?":"Do you know someone who tells the same story a thousand times?",
 "Es tradición. Hay que respetarla. O correr.":"It's tradition. You have to respect it. Or run.",

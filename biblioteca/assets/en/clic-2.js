@@ -235,5 +235,4 @@ Object.assign(EN, {"¿Se puede grabar un «muy bonito»? ¡Vamos a probar!":"Can
 "El primer día todos somos malos jueces.":"On the first day we're all bad judges.",
 "Eso vale más que ganar un juicio.":"That's worth more than winning a trial.",
 "Una respuesta honesta. Que conste en acta.":"An honest answer. Let the record show it.",
-"¿Qué hizo esa persona para que cambiaras de idea?":"What did that person do to change your mind?",
-"¿Y tú, profe? ¿Te equivocaste con alguien?":"And you, teacher? Were you wrong about someone?"});
+"¿Qué hizo esa persona para que cambiaras de idea?":"What did that person do to change your mind?"});

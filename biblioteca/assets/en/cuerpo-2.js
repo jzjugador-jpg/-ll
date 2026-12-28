@@ -167,7 +167,6 @@ Object.assign(EN, {"¡Una cabeza verde vuela por la isla! ¿Dónde está su cuer
 "No tengo piernas. ¿Cómo voy al colegio?":"I don't have legs. How do I get to school?",
 "¡Yo conduzco! ¡No llego al volante!":"I'll drive! I can't reach the wheel!",
 "¡Adiós! ¡Adiós, mundo pequeño!":"Goodbye! Goodbye, little world!",
-"¿Y tú, profe? ¿Cómo vas al trabajo?":"And you, teacher? How do you get to work?",
 "Cambio de cuerpo contigo un día. ¿Qué haces tú en mi bote?":"I'll swap bodies with you for a day. What do you do in my jar?",
 "Correcto. Es justo lo que hago yo.":"Correct. That's exactly what I do.",
 "Lo he intentado. La tapa gira al revés.":"I've tried. The lid turns the other way.",

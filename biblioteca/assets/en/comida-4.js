@@ -36,7 +36,6 @@ Object.assign(EN, {"¡Hoy es la gran cena! ¡Vienen TODOS!":"Today is the big di
 "Momo podría gritar. No lo hace. Coge una silla y se sienta enfrente. Se quedan así un rato.":"Momo could shout. He doesn't. He takes a chair and sits opposite. They stay like that for a while.",
 "Por la mañana no hay nadie. En la silla, una piedra: la L. Y la mesa, reservada otra vez. Para dos.":"In the morning there's nobody. On the chair, a stone: L. And the table, reserved again. For two.",
 "Atención. Mañana empieza el colegio. Revisión de material: cero lápices, cero libros. Estoy vacía. Esto es una emergencia.":"Attention. School starts tomorrow. Equipment check: zero pencils, zero books. I'm empty. This is an emergency.",
-"Pide lo que quiere y dice qué le gusta y qué no.":"Asks for what they want and says what they like and don't like.",
 "¡Abre tu restaurante en casa! Haz una carta con dibujos, sirve la mesa y pregunta en español: «¿Qué quieres?». Y no olvides preguntar: «¿Y a ti, qué te gusta?».":"Open your restaurant at home! Make a menu with drawings, serve the table and ask in Spanish: \"What do you want?\" And don't forget to ask: \"And you, what do you like?\"",
 "Esta semana, haz de camarero en una comida de tu casa, en español, durante cinco minutos. Y pregúntale a quien cocina qué le gusta. Cuéntalo en la próxima clase.":"This week, be the waiter at a meal at home, in Spanish, for five minutes. And ask the person who cooks what they like. Tell us about it next class.",
 "¡Quiero ocho cucharas! ¡Hoy hay sopa!":"I want eight spoons! There's soup today!",

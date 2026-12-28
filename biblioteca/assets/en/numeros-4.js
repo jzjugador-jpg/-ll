@@ -165,7 +165,6 @@ Object.assign(EN, {"¡Hoy abre la tienda! Tú eres el jefe. ¡Vienen los cliente
 "Tiene quince años. Es muy tranquilo.":"It's fifteen years old. It's very calm.",
 "¡Kiai! ¡Yo compro! ¡Pero tienes que hablar muy bien!":"Kiai! I'm buying! But you have to speak really well!",
 "No necesito nada. Convénceme. Tienes treinta segundos de fruta.":"I don't need anything. Convince me. You have thirty fruit seconds.",
-"¿Qué le regalas a tu mejor amigo?":"What do you give your best friend as a present?",
 "¿Cuántos años tiene tu amigo? ¿Cómo se llama?":"How old is your friend? What's their name?",
 "¿Todavía la tienes? ¿De qué color es?":"Do you still have it? What colour is it?",
 "¿Cuántos años tienes en ese recuerdo?":"How old are you in that memory?",
