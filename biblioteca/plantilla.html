@@ -64,7 +64,7 @@ function fila(c,k,col){
 function inicio(){
  return `<h1>¿Qué nivel tiene tu alumno?</h1><p class="ent">Elige una isla. Dentro está el viaje entero, unidad por unidad.</p>
  <div class="islas"><svg viewBox="0 0 1200 760" preserveAspectRatio="none" aria-hidden="true"><path d="M200 190 C400 120 420 300 600 250 S820 130 1000 190 C1200 270 1120 400 760 440 S150 440 200 560 C380 500 420 660 600 620 S820 500 1000 560"/></svg>${D.niveles.map(n=>{const c=n.unidades.flatMap(u=>u.clases);return `<a class="isla" style="--c:${n.color}" href="#/n/${n.id}"><img src="${isl(n.id)}" alt=""><b>${n.id}</b><h2>${n.nombre}</h2><p>${n.puede}</p><small>${cta(c)} de ${c.length} clases listas</small></a>`}).join('')}</div>
- <div class="otros"><a href="#/h">La historia de las Seis Islas</a><span>¿Das clase a otros alumnos?</span>${D.aparte.map((a,i)=>`<a href="#/a/${i}">${a.titulo}</a>`).join('')}</div>`}
+ <div class="otros"><a href="#/h">La historia de las Seis Islas</a></div>`}
 /* la unidad que se abre sola: la primera con más clases listas */
 const mejor=n=>n.unidades.reduce((a,u)=>cta(u.clases.concat(u.serie?u.serie.clases:[]))>cta(a.clases.concat(a.serie?a.serie.clases:[]))?u:a);
 function ficha(u){const ser=u.serie?`<h2 class="sec">Miniserie: ${u.serie.titulo}</h2><p class="meta">Cuatro episodios y un certificado propio. ${u.serie.puede}</p><div class="heroe">${I(u.serie.q)}<div><h3>${u.serie.nom}</h3><p>${u.serie.es}</p></div></div><ol class="pasos">${u.serie.clases.map((c,i)=>fila(c,i+1,u.n.color)).join('')}</ol>`:'',k=U.indexOf(u),a=U[k-1],s=U[k+1];

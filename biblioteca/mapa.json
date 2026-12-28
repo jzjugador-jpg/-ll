@@ -19,9 +19,6 @@
       "hola-2-que-tal",
       "hola-3-letra-a-letra",
       "hola-4-mision-la-fiesta"
-     ],
-     "extra": [
-      "clase-cognados-7-anos"
      ]
     },
     {
@@ -37,9 +34,6 @@
       "numeros-2-los-colores",
       "numeros-3-cuantos-anos-tienes",
       "numeros-4-mision-la-tienda"
-     ],
-     "extra": [
-      "momo-tienda-numeros"
      ]
     },
     {
@@ -55,12 +49,6 @@
       "familia-2-animales-de-casa",
       "familia-3-animales-salvajes",
       "familia-4-mision-el-album"
-     ],
-     "extra": [
-      "mision2-volcan-v4",
-      "mision3-fabrica-de-frases",
-      "clase-animales-la-selva-de-nilo",
-      "mision2-volcan"
      ]
     },
     {
@@ -76,12 +64,6 @@
       "cuerpo-2-la-cabeza-que-vuela",
       "cuerpo-3-la-fila-de-los-monstruos",
       "cuerpo-4-mision-el-monstruo-de-colores"
-     ],
-     "extra": [
-      "clase-cara-lalo-pinta-la-nariz",
-      "clase-cuerpo-lalo-mueve-los-brazos",
-      "clase-numeros-lalo-cuantos-ojos-tiene",
-      "clase-cuerpo-plim-cambia-de-forma"
      ]
     },
     {
@@ -97,11 +79,6 @@
       "comida-2-comes-o-bebes",
       "comida-3-corazones-en-el-plato",
       "comida-4-mision-el-restaurante"
-     ],
-     "extra": [
-      "momo-frutas-colores",
-      "momo-verduras-parte2",
-      "clase-me-gusta-el-marcador"
      ]
     },
     {
@@ -136,8 +113,8 @@
      "antes": "Un / una, el / la.",
      "puede": "Dice dónde está una cosa y qué hay en su cuarto.",
      "clases": [
-      "tomate-se-esconde-1-casa",
-      "tomate-se-esconde-2-debajo-encima-dentro",
+      "La casa de Tomate",
+      "Debajo, encima, dentro",
       "¿Hay o está?",
       "Misión: el cuarto del desastre"
      ]
@@ -151,13 +128,10 @@
      "antes": "Colores y concordancia.",
      "puede": "Dice qué lleva puesto según el tiempo que hace.",
      "clases": [
-      "clase-ropa-el-armario-de-lola",
-      "clase-clima-plim-que-tiempo-hace",
+      "El armario de Lola",
+      "¿Qué tiempo hace?",
       "Meses, estaciones y cumpleaños",
       "Misión: la maleta de las cuatro estaciones"
-     ],
-     "extra": [
-      "clase-ropa-2-la-fiesta-de-lola"
      ]
     },
     {
@@ -169,10 +143,10 @@
      "antes": "Cuerpo, colores y «tiene».",
      "puede": "Describe a una persona para que otro adivine quién es.",
      "clases": [
-      "clase-colores-plim-ojos-azules-pelo-verde",
-      "clase-describir-plim-es-alto-tiene-el-pelo-rizado",
+      "Ojos azules, pelo verde",
+      "Alto, bajo y rizado",
       "Mi, tu, su: ¿de quién es?",
-      "clase-describir-plim-quien-es"
+      "Misión: ¿quién es Plim?"
      ]
     },
     {
@@ -185,13 +159,9 @@
      "puede": "Cuenta qué hace cada día y a qué hora.",
      "clases": [
       "Hablo, como, vivo",
-      "clase-yo-tu-el-misterio-del-pastel",
-      "clase-la-hora-el-reloj-de-la-semana",
+      "Yo, tú y el cartero",
+      "El reloj de la semana",
       "Misión: un día en mi piel"
-     ],
-     "extra": [
-      "la-fabrica-de-monstruos",
-      "clase-futbol-tener-poder-hacer"
      ]
     },
     {
@@ -203,13 +173,10 @@
      "antes": "Vocabulario básico. Sirve para pasar de palabras a frases.",
      "puede": "Dice frases completas y hace preguntas.",
      "clases": [
-      "clase-verbos-el-comic-de-pipo",
-      "clase-frases-el-tren-de-tuki",
-      "clase-frases-la-torre-de-tico",
-      "clase-preguntas-la-agencia"
-     ],
-     "extra": [
-      "clase-frases-el-tren-de-chuchu"
+      "¿Quién y qué hace?",
+      "El tren de las frases",
+      "¿Qué, dónde y cuándo?",
+      "Misión: la agencia de preguntas"
      ]
     },
     {
@@ -223,7 +190,7 @@
      "clases": [
       "¿Adónde vas?",
       "En bus, en metro, a pie",
-      "clase-planes-la-isla-de-bloki",
+      "¿Qué vas a hacer?",
       "Misión: el mapa del tesoro"
      ]
     }
@@ -244,13 +211,10 @@
      "antes": "Presente regular y la hora.",
      "puede": "Cuenta su día entero seguido, con detalles.",
      "clases": [
-      "clase-reflexivos-espejo-magico",
-      "clase-presente-irregular-la-bota",
+      "Me levanto, te levantas",
+      "El presente rebelde",
       "¿Siempre, a veces o nunca?",
-      "clase-un-dia-en-mi-vida"
-     ],
-     "extra": [
-      "evaluacion-ruta-mi-dia"
+      "Misión: un día en mi vida"
      ]
     },
     {
@@ -277,9 +241,9 @@
      "antes": "Adjetivos y concordancia.",
      "puede": "Compara dos cosas y defiende cuál es mejor.",
      "clases": [
-      "clase-comparar-la-expedicion-de-coco",
-      "clase-comparar-2-los-premios-de-la-selva",
-      "clase-comparar-3-empate-en-la-selva",
+      "Más, menos y mejor",
+      "El más grande de todos",
+      "Empate: tan y tanto",
       "Misión: el libro de los récords"
      ]
     },
@@ -322,15 +286,10 @@
      "antes": "Presente con soltura.",
      "puede": "Cuenta lo que hizo ayer, en orden y en pasado.",
      "clases": [
-      "clase-pasado-la-capsula-del-sabado",
-      "clase-pasado-irregular-un-dia-me-paso-algo",
-      "clase-conectores-primero-luego-al-final",
+      "Ayer jugué",
+      "Fui, hice, tuve",
+      "Primero, luego, al final",
       "Misión: el telediario del finde"
-     ],
-     "extra": [
-      "clase-preterito-el-reportero-de-ayer",
-      "clase-preterito-irregular-lo-que-de-verdad-paso",
-      "evaluacion-ruta-contando-mi-semana"
      ]
     }
    ]
@@ -350,13 +309,10 @@
      "antes": "El pasado de «Ayer: lo que pasó».",
      "puede": "Cuenta una historia con su decorado y su sorpresa.",
      "clases": [
-      "clase-imperfecto-el-album-de-ulo",
-      "clase-fondo-y-accion-era-de-noche",
+      "Cuando era pequeño",
+      "Era de noche y… ¡pum!",
       "¿Era o fue? El duelo",
-      "clase-mi-mejor-historia"
-     ],
-     "extra": [
-      "evaluacion-ruta-cuento-lo-que-paso"
+      "Misión: mi mejor historia"
      ]
     },
     {
@@ -413,9 +369,9 @@
      "antes": "Me gusta y presente.",
      "puede": "Explica por qué y para qué hace las cosas.",
      "clases": [
-      "clase-porque-el-refugio-de-kiro",
-      "clase-pero-kiro-y-nube",
-      "clase-por-y-para-dos-flechas",
+      "Porque",
+      "Pero y aunque",
+      "Por y para",
       "Misión: el gran debate"
      ]
     },
@@ -428,8 +384,8 @@
      "antes": "Ir a + verbo.",
      "puede": "Propone un plan, lo acepta o pone una excusa.",
      "clases": [
-      "clase-me-gustaria-el-vuelo-de-pita",
-      "quedamos-a-jugar-1-a-que-juegas",
+      "Me gustaría",
+      "¿Quieres venir?",
       "¿Quedamos o paso?",
       "Misión: el viaje perfecto"
      ]
@@ -639,7 +595,7 @@
      "antes": "Condicional. Es la puerta al B2.",
      "puede": "Imagina un mundo distinto y cuenta qué haría.",
      "clases": [
-      "clase-si-tuviera-la-nave-de-bip",
+      "Si tuviera",
       "Si fuera invisible",
       "Si pudiera cambiar el mundo",
       "Misión: el planeta inventado"
@@ -648,67 +604,5 @@
    ]
   }
  ],
- "aparte": [
-  {
-   "titulo": "Adultos",
-   "texto": "Clases para mayores de 17 años.",
-   "clases": [
-    "clase-A0-en-la-cafeteria",
-    "clase-A0-me-presento",
-    "clase-A0-donde-esta",
-    "clase-A1-preguntar-sin-ayudante",
-    "clase-A1-adultos-pasaporte",
-    "clase-cosas-dificiles-A2",
-    "clase-od-oi-1-el-paquete-y-el-destinatario",
-    "clase-od-oi-2-se-lo-doy",
-    "bar-de-los-arrepentidos"
-   ]
-  },
-  {
-   "titulo": "IB Spanish ab initio",
-   "texto": "Del diagnóstico a los papers.",
-   "material": [
-    [
-     "Cinco pasos",
-     "material/ib-abinitio-cinco-pasos.pdf"
-    ],
-    [
-     "Cinco temas",
-     "material/ib-abinitio-cinco-temas.pdf"
-    ],
-    [
-     "Verbos en presente",
-     "material/ib-abinitio-verbos-presente.pdf"
-    ],
-    [
-     "Registro de progreso",
-     "material/ib-abinitio-registro.pdf"
-    ],
-    [
-     "Hoja de ruta",
-     "material/ib-abinitio-hoja-de-ruta.pdf"
-    ],
-    [
-     "Hoja del alumno DP2",
-     "alumno-ib-ab-initio-dp2.html"
-    ]
-   ],
-   "clases": [
-    "ib-abinitio-0-diagnostico",
-    "ib-abinitio-1-imagen-presente",
-    "ib-abinitio-2-hay-esta",
-    "ib-abinitio-papers-0-clase-de-prueba",
-    "ib-abinitio-papers-1-una-palabra-decide",
-    "ib-abinitio-papers-2-tres-puntos-tres-parrafos"
-   ]
-  },
-  {
-   "titulo": "IB Spanish B",
-   "texto": "Preparación del nivel medio.",
-   "clases": [
-    "diagnostico-ib-informe",
-    "mock-ib-p1-01-la-semana-sin-movil"
-   ]
-  }
- ]
+ "aparte": []
 }
