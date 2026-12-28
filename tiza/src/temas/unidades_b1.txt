@@ -1,0 +1,283 @@
+@futuro future
++ En 2050 *viviremos* en la Luna. ~ In 2050 we *will* live on the Moon.
++ Mañana *haré* mi tarea. ~ I *will* do my homework tomorrow.
++ Si estudio, *aprobaré* el examen. ~ If I study, I *will* pass the exam.
++ De mayor *tendré* tres perros. ~ When I'm older, I'll *have* three dogs.
++ No *olvidaré* tu cumpleaños. ~ I *won't* forget your birthday.
++ Los robots *harán* la comida. ~ Robots *will* make the food.
++ Si *llueve*, veremos una película. ~ If it *rains*, we will watch a movie.
++ ¿*Vendrás* a mi casa mañana? ~ *Will* you come to my house tomorrow?
+? ¿Cómo será el mundo en 2050? ~ What will the world be like in 2050? ~ En 2050 habrá… robots en las casas. ~ In 2050 there will be… robots in every home.
+? ¿Qué harás el próximo verano? ~ What will you do next summer? ~ El próximo verano… viajaré. ~ Next summer… I will travel.
+? Si llueve mañana, ¿qué harás? ~ If it rains tomorrow, what will you do? ~ Si llueve,… veré una película. ~ If it rains,… I will watch a movie.
+? ¿Qué promesa haces hoy? ~ What promise do you make today? ~ Prometo que… ordenaré mi cuarto. ~ I promise that… I will tidy up my room.
+H plaza | ab pa al 🔮 | salta | ¡UUUH!/WOOO! | En este pueblo, todos adivinan el futuro… y siempre se equivocan. | In this town, everyone predicts the future… and they are always wrong.
+H plaza | ab ☔ | llueve | ¡CHOF!/SPLOSH! | —Mañana *hará* sol —dice la abuela. Llueven peces todo el día. | "Tomorrow it *will* be sunny," says Grandma. It rains fish all day.
+H espacio | al+ 🚀 | tiembla | | —En 2050 *viviremos* en la Luna. El cohete llega… al supermercado. | "In 2050 we *will* live on the Moon." The rocket lands… at the supermarket.
+H plaza | he | entra | | Llega {N}. —Si *miran* el cielo, *sabrán* si va a llover. | {N} arrives. "If you *look* at the sky, you *will* know if it's going to rain."
+H plaza | ab+ pa+ al+ | tiembla | ¡OOOH!/OOOH! | —¿Mirar? ¡Nadie *miró* nunca! *Seremos* genios. | "Look? Nobody ever looked! We *will* be geniuses."
+H noche | he ab pe ⭐ | quieto | | Hoy todos miran las estrellas. ¿Y tú, qué *harás* en 2050? | Tonight everyone looks at the stars. And you, what *will* you do in 2050?
+V Las predicciones del pueblo casi siempre fallan. ~ The town's predictions are almost always wrong. = v
+V El cohete llegó a la Luna. ~ The rocket landed on the Moon. = f
+M plaza ab | Eres adivino por un día. Una abuela quiere saber su futuro. ~ You are a fortune teller for a day. A grandma wants to know her future. | Haz dos predicciones divertidas sobre ella. ~ Make two funny predictions about her. | Dale una condición: «Si…, …». ~ Give her a condition: "If…, …". | Pregúntale qué hará mañana. ~ Ask her what she will do tomorrow.
+
+@condicional advice
+W consejo=advice; deberías=you should; yo que tú=if I were you | if I were you=yo que tú; should=deberías
++ *Deberías* hablar con tu amigo. ~ You *should* talk to your friend.
++ Yo que tú, *estudiaría* más. ~ If I *were* you, I would study more.
++ ¿*Podrías* ayudarme, por favor? ~ *Could* you help me, please?
++ Con un millón, *compraría* una casa. ~ With a million dollars, I *would* buy a house.
++ No *deberías* comer tanto azúcar. ~ You *shouldn't* eat so much sugar.
++ Me *gustaría* aprender a cocinar. ~ I *would* like to learn to cook.
++ ¿Qué *harías* en mi lugar? ~ What *would* you do in my place?
++ ¿Me *prestarías* tu bici? ~ *Would* you lend me your bike?
+? ¿Qué harías con un millón? ~ What would you do with a million dollars? ~ Con un millón… compraría una isla. ~ With a million… I would buy an island.
+? Tu amigo está triste: ¿qué consejo le das? ~ Your friend is sad: what advice do you give? ~ Deberías… hablar con alguien. ~ You should… talk to someone.
+? ¿Cómo pides un favor con educación? ~ How do you ask for a favor politely? ~ ¿Podrías… ayudarme, por favor? ~ Could you… help me, please?
+? ¿Qué consejo te dan siempre? ~ What advice do people always give you? ~ Siempre me dicen que debería… dormir más. ~ They always tell me I should… sleep more.
+H plaza | ab al pa 💬 | salta | ¡CONSEJO!/ADVICE! | En este pueblo, todos dan consejos… ¡malísimos! | In this town, everyone gives advice… terrible advice!
+H casa | ab 🔥 | tiembla | ¡TSSS!/SIZZLE! | —¿Tienes frío? *Deberías* abrazar un cactus —dice la abuela. | "Are you cold? You *should* hug a cactus," says Grandma.
+H plaza | pa+ 🌵 | corre | ¡AAAY!/OWWW! | —Yo que tú, me *lavaría* con salsa picante —dice el panadero. | "If I were you, I *would* wash with hot sauce," says the baker.
+H plaza | he | entra | | Llega {N}. —*Deberían* ponerse un abrigo. | {N} arrives. "You *should* put on a coat."
+H plaza | ab+ al+ pa+ 🧥 | tiembla | ¡OOOH!/OOOH! | —¡Funciona! ¿*Podrías* darnos más consejos, por favor? | "It works! *Could* you give us more advice, please?"
+H noche | he ab pa pe | baila | | {N} abre una oficina de consejos buenos. ¿Y tú, qué consejo me *darías*? | {N} opens an office of good advice. And you, what advice *would* you give me?
+V La abuela recomienda abrazar un cactus. ~ Grandma recommends hugging a cactus. = v
+V {N} da muy malos consejos. ~ {N} gives very bad advice. = f
+M plaza ca | El cartero tiene un problema: su perro come cartas. ~ The mail carrier has a problem: his dog eats letters. | Dale dos consejos. ~ Give him two pieces of advice. | Dile qué harías tú en su lugar. ~ Tell him what you would do in his place. | Pídele un favor con mucha educación. ~ Ask him for a favor very politely.
+
+@pasados pasts
++ Esta semana *he* visto dos películas. ~ This week I *have* seen two movies.
++ Ayer *fui* al cine. ~ Yesterday I *went* to the movies.
++ Cuando llegué, la película ya *había* empezado. ~ When I arrived, the movie *had* already started.
++ *Hacía* frío y no había nadie. ~ It *was* cold and nobody was there.
++ De repente, *oí* un ruido. ~ Suddenly, I *heard* a noise.
++ El ladrón ya se *había* ido. ~ The thief *had* already left.
++ Mientras yo *dormía*, sonó la puerta. ~ While I was *sleeping*, there was a knock at the door.
++ Nunca *he* visto un fantasma. ~ I *have* never seen a ghost.
+? Cuéntame la última película que has visto. ~ Tell me about the last movie you have seen. ~ La última película que he visto es… muy divertida. ~ The last movie I have seen is… very funny.
+? ¿Qué hiciste el verano pasado? ~ What did you do last summer? ~ El verano pasado… fui a la playa. ~ Last summer… I went to the beach.
+? ¿Qué había pasado antes de esta clase? ~ What had happened before this class? ~ Antes de la clase, ya había… comido. ~ Before class, I had already… eaten.
+? ¿Qué tiempo hacía ayer? ~ What was the weather like yesterday? ~ Ayer hacía… calor. ~ Yesterday it was… hot.
+H noche | pa ab al 🕵️ | quieto | ¡CHAN!/DUN DUN! | En este pueblo, todos son detectives. Hasta el perro. | In this town, everyone is a detective. Even the dog.
+H noche | pa+ 🍞 | tiembla | ¡AAAH!/AAAH! | Anoche *desapareció* un pan. *Llovía* y no *había* nadie en la calle. | Last night a loaf of bread *disappeared*. It was *raining* and *there* was nobody in the street.
+H casa | ab ca pe 🔍 | tiembla | | Cuando *llegaron*, alguien ya *había* dejado una pista: ¡migas! | When they *arrived*, someone *had* already left a clue: crumbs!
+H plaza | he | entra | | Llega {N}. —¿*Han* mirado debajo del perro? | {N} arrives. "*Have* you looked under the dog?"
+H plaza | pe+ 🍞 | crece | ¡GUAU!/WOOF! | ¡El perro *estaba* durmiendo sobre el pan! | The dog *was* sleeping on the bread!
+H noche | he pa ab pe | baila | | Caso cerrado. ¿Y tú, qué *hiciste* anoche a las nueve? | Case closed. And you, what *did* you do last night at nine?
+V El pan estaba debajo del perro. ~ The bread was under the dog. = v
+V Esa noche hacía sol. ~ It was sunny that night. = f
+M noche al | La alcaldesa investiga un ruido raro de anoche. Tú lo viste todo. ~ The mayor is investigating a strange noise from last night. You saw it all. | Describe la noche: qué tiempo hacía, quién estaba. ~ Describe the night: the weather, who was there. | Cuenta qué pasó de repente. ~ Say what happened suddenly. | Di qué había pasado antes. ~ Say what had happened before.
+
+@selodoy giveit
+W prestar=lend; devolver=give back; mando=controller | lend=prestar; give back=devolver; controller=control
++ ¿El libro? *Te* lo presto mañana. ~ The book? I'll lend it *to* you tomorrow.
++ ¿Las llaves? *Se* las di a Marta. ~ The keys? I gave *them* to Marta.
++ ¡*Dámelo*, por favor! ~ Give it to *me*, please!
++ Voy a *dárselo* esta tarde. ~ I'm going to give it *to* him this afternoon.
++ Mi tío *me* lo regaló. ~ My uncle gave it *to* me.
++ ¿Me *prestas* tu bolígrafo? ~ Can you *lend* me your pen?
++ La carta se *la* envié ayer. ~ I sent *it* to her yesterday.
++ No *se* lo digas a nadie. ~ Don't tell it *to* anyone.
+? ¿Me prestas tu teléfono? ¿Por qué no? ~ Will you lend me your phone? Why not? ~ No te lo presto porque… lo necesito. ~ I won't lend it to you because… I need it.
+? ¿A quién le diste tu último regalo? ~ Who did you give your last present to? ~ Se lo di… a mi mamá. ~ I gave it… to my mom.
+? ¿Qué cosas no le prestas a nadie? ~ What things do you never lend? ~ No le presto a nadie… mi teléfono. ~ I never lend… my phone.
+? ¿Quién te regaló algo especial? ~ Who gave you something special? ~ Me lo regaló… mi abuela. ~ The person who gave it to me was… my grandma.
+H plaza | pa ab ca 🎁 | corre | ¡TOMA!/HERE! | En este pueblo, hay un solo regalo… y todos *se* lo dan a otro. | In this town, there is only one present… and everyone gives *it* to someone else.
+H casa | ab pa 🎁 | gira | | La abuela *se* lo da al panadero. El panadero *se* lo da al cartero. | Grandma gives it *to* the baker. The baker gives it *to* the mail carrier.
+H plaza | ca+ na+ 🎁 | corre | ¡OTRA VEZ!/AGAIN! | El cartero *se* lo da a la niña. ¡Llevan cuarenta años así! | The mail carrier gives it *to* the girl. They have been doing this for forty years!
+H plaza | he 🎁 | entra | | Llega {N}. —¿*Me* lo dan? Gracias. ¡Voy a abrirlo! | {N} arrives. "Will you give it *to* me? Thanks. I'm going to open it!"
+H plaza | al+ ab+ pa+ | tiembla | ¡¿ABRIRLO?!/OPEN IT?! | Dentro hay una nota: «*Dáselo* a otra persona». | Inside there is a note: "Give it *to* someone else".
+H noche | he ab pe 🎁 | baila | ¡JA, JA!/HA HA! | {N} mete chocolate y *lo* comparte. ¿Y tú, qué *me* prestas? ¿*Me* lo prestas? | {N} puts chocolate inside and shares *it*. And you, what can you lend *me*? Will you lend it *to* me?
+V En el pueblo hay un solo regalo. ~ There is only one present in the town. = v
+V Dentro del regalo había dinero. ~ There was money inside the present. = f
+M plaza ca | El cartero mezcló todos los paquetes. Ayúdalo a entregarlos. ~ The mail carrier mixed up all the packages. Help him deliver them. | Di para quién es un paquete. ~ Say who a package is for. | Dile que se lo dé a esa persona. ~ Tell him to give it to that person. | Pídele algo prestado y promete devolvérselo. ~ Borrow something from him and promise to give it back.
+
+@relativos relatives
++ Es una cosa *que* sirve para cortar. ~ It's a thing *that* you use to cut.
++ Es el lugar *donde* duermes. ~ It's the place *where* you sleep.
++ Es la persona con *quien* estudio. ~ She's the person *who* studies with me.
++ *Lo que* más me gusta es dibujar. ~ *What* I like most is drawing.
++ Tengo un amigo *que* vive en Perú. ~ I have a friend *who* lives in Peru.
++ La ciudad *donde* nací es pequeña. ~ The town *where* I was born is small.
++ Es un aparato *que* hace café. ~ It's a device *that* makes coffee.
++ No entiendo *lo que* dices. ~ I don't understand *what* you're saying.
+? Describe un objeto sin decir su nombre. ~ Describe an object without saying its name. ~ Es una cosa que… sirve para escribir. ~ It's a thing that… you use to write.
+? ¿Qué es lo que más te gusta de tu ciudad? ~ What do you like most about your town? ~ Lo que más me gusta es… la comida. ~ What I like most is… the food.
+? Describe el lugar donde vives. ~ Describe the place where you live. ~ El lugar donde vivo es… tranquilo. ~ The place where I live is… quiet.
+? ¿Quién es la persona que más te ayuda? ~ Who is the person who helps you most? ~ La persona que más me ayuda es… mi hermano. ~ The person who helps me most is… my brother.
+H plaza | pa ab al ❓ | salta | ¿MMM?/HMM? | En este pueblo, todos olvidaron los nombres de las cosas. | In this town, everyone forgot the names of things.
+H mercado | ab pa | quieto | | —Quiero la cosa *que* se come con queso, del lugar *donde* hace calor. | "I want the thing *that* you eat with cheese, from the place *where* it's hot."
+H mercado | pa+ 👞 | tiembla | ¡PUAJ!/YUCK! | El panadero le da… un zapato. ¡Eso no es *lo que* quería! | The baker gives her… a shoe. That is not *what* she wanted!
+H plaza | he 🍞 | entra | | Llega {N}. —¡Ah! La cosa *que* sale del horno: ¡pan! | {N} arrives. "Ah! The thing *that* comes out of the oven: bread!"
+H plaza | al+ ab+ pa+ | crece | ¡PAAAN!/BREEEAD! | Todos lloran. Es la persona *que* recuerda los nombres. | Everyone cries. This is the person *who* remembers names.
+H noche | he ab pe | baila | | Juegan a las adivinanzas. ¿Y tú? Piensa en una cosa *que* tienes cerca… | They play a guessing game. And you? Think of a thing *that* is near you…
+V El panadero le dio un zapato a la abuela. ~ The baker gave Grandma a shoe. = v
+V La abuela quería leche. ~ Grandma wanted milk. = f
+M mercado pa | Olvidaste cómo se llaman las cosas y estás en una tienda. ~ You forgot what things are called and you are in a shop. | Describe un objeto: «Es una cosa que…». ~ Describe an object: "It's a thing that…". | Describe el lugar donde se usa. ~ Describe the place where people use it. | Adivina la adivinanza del panadero. ~ Guess the baker's riddle.
+
+@llevo since
+W volver=do again; desde hace=for; dejar=stop | keep=seguir; for=durante; stop=dejar de
++ *Llevo* dos años tocando la guitarra. ~ I have *been* playing the guitar for two years.
++ *Sigo* jugando al ajedrez. ~ I still *play* chess.
++ Empecé *a* nadar a los seis años. ~ I started *swimming* when I was six.
++ Dejé *de* comer carne. ~ I *stopped* eating meat.
++ Vivo aquí *desde* 2020. ~ I have lived here *since* 2020.
++ Ella lleva una hora *esperando*. ~ She has been *waiting* for an hour.
++ Volví *a* ver esa película. ~ I watched that movie *again*.
++ ¿Cuánto tiempo *llevas* estudiando? ~ How long have you *been* studying?
+? ¿Cuánto tiempo llevas estudiando este idioma? ~ How long have you been studying this language? ~ Llevo… un año estudiando. ~ I have been studying for… a year.
+? ¿Qué has dejado de hacer? ~ What have you stopped doing? ~ He dejado de… comer carne. ~ I have stopped… eating meat.
+? ¿Qué sigues haciendo desde pequeño? ~ What have you been doing since you were little? ~ Desde pequeño sigo… dibujando. ~ Since I was little I have been… drawing.
+? ¿Qué quieres empezar a hacer? ~ What do you want to start doing? ~ Quiero empezar a… tocar el piano. ~ I want to start… playing the piano.
+H plaza | ab pa ca ⏳ | quieto | ZZZ/ZZZ | En este pueblo, todos *llevan* cien años haciendo la misma cosa. | In this town, everyone has *been* doing the same thing for a hundred years.
+H casa | ab 🧶 | crece | | La abuela *lleva* cien años tejiendo una bufanda. ¡Ya da la vuelta al mundo! | Grandma has *been* knitting a scarf for a hundred years. It goes around the world!
+H plaza | ca+ 📞 | tiembla | ¡RIIIN!/RIIING! | El cartero *sigue* esperando en la puerta. *Desde* 1926. | The mail carrier is still *waiting* at the door. *Since* 1926.
+H plaza | he 🎸 | entra | ¡TILÍN!/STRUM! | Llega {N}. —Dejé *de* jugar al ajedrez y empecé *a* tocar la guitarra. | {N} arrives. "I *stopped* playing chess and *started* playing the guitar."
+H plaza | al+ ab+ pa+ 🎸 | tiembla | ¡¿QUÉ?!/WHAT?! | —¿Se puede *dejar* de hacer algo? | "Can you *stop* doing something?"
+H noche | he ab pa pe 💃 | baila | | La abuela deja *de* tejer y empieza *a* bailar. ¿Y tú, cuánto tiempo *llevas* estudiando? | Grandma *stops* knitting and *starts* dancing. And you, how long have you *been* studying?
+V La bufanda da la vuelta al mundo. ~ The scarf goes around the world. = v
+V {N} lleva cien años tocando la guitarra. ~ {N} has been playing the guitar for a hundred years. = f
+M casa na | Te entrevistan para un programa: «La persona con más pasatiempos». ~ You are interviewed for a show: "The person with the most hobbies". | Di cuánto tiempo llevas haciendo algo. ~ Say how long you have been doing something. | Di qué dejaste de hacer y por qué. ~ Say what you stopped doing and why. | Pregúntale qué quiere empezar a hacer ella. ~ Ask what she wants to start doing.
+
+@deseos wishes
+W ojalá=I hope / I wish; esperar=hope | hope=esperar; fingers crossed=dedos cruzados
++ Quiero que *vengas* a mi fiesta. ~ I want you *to* come to my party.
++ Espero que *tengas* suerte. ~ I *hope* you have good luck.
++ ¡Ojalá *haga* sol mañana! ~ I *hope* it's sunny tomorrow!
++ Mis padres quieren que *estudie* más. ~ My parents want me *to* study more.
++ Espero que te *guste* el regalo. ~ I *hope* you like the present.
++ ¡Ojalá *tuviera* un perro! ~ I wish I *had* a dog!
++ Ella quiere que yo *cante*. ~ She wants me *to* sing.
++ ¡Ojalá *ganemos* el partido! ~ I *hope* we win the game!
+? ¿Qué quieres que pase este año? ~ What do you want to happen this year? ~ Quiero que… haya más vacaciones. ~ I want… to have more vacations.
+? ¿Qué esperas de tus amigos? ~ What do you hope for your friends? ~ Espero que mis amigos… sean felices. ~ I hope my friends… are happy.
+? Pide tres deseos. ~ Make three wishes. ~ ¡Ojalá… tuviera un perro! ~ I wish… I had a dog!
+? ¿Qué quieren tus padres que hagas? ~ What do your parents want you to do? ~ Mis padres quieren que… estudie más. ~ My parents want me… to study more.
+H noche | ab pa na 🌠 | salta | ¡FIUUU!/WHOOSH! | En este pueblo, todos piden un deseo cada minuto. ¡Y se cumplen! | In this town, everyone makes a wish every minute. And they come true!
+H plaza | na+ 🍦 | llueve | ¡PLOF!/PLOP! | —¡Ojalá *llueva* helado! Y llueve helado tres semanas. | "I *hope* it rains ice cream!" And it rains ice cream for three weeks.
+H plaza | pa+ ab+ | tiembla | ¡AAAH!/AAAH! | —Quiero que mi perro *hable*. ¡Ahora no se calla! | "I want my dog *to* talk." Now it won't be quiet!
+H plaza | he | entra | | Llega {N}. —Yo solo espero que *estén* bien. | {N} arrives. "I just *hope* you are all well."
+H plaza | al+ ab+ pa+ | tiembla | ¡OOOH!/AWWW! | Y el helado para. El perro calla. ¡Es el mejor *deseo* del año! | And the ice cream stops. The dog is quiet. It's the best *wish* of the year!
+H noche | he ab na pe 🌠 | baila | | Pasa una estrella. ¿Y tú, qué quieres que *pase*? | A shooting star goes by. And you, what do you want *to* happen?
+V Llueve helado durante tres semanas. ~ It rains ice cream for three weeks. = v
+V {N} pide un perro que habla. ~ {N} wishes for a talking dog. = f
+M noche na | Encuentras una lámpara. Sale un genio y te da tres deseos. ~ You find a lamp. A genie comes out and gives you three wishes. | Pide un deseo para ti. ~ Make a wish for yourself. | Pide algo para otra persona: «Quiero que…». ~ Wish something for another person: "I want him/her to…". | Dile al genio qué esperas para él. ~ Tell the genie what you hope for him.
+
+@opinar opinions
+W creo que=I think; en contra=against; de acuerdo=in agreement | I think=creo que; disagree=no estar de acuerdo; agree=estar de acuerdo
++ Creo que las redes *son* útiles. ~ I *think* social media is useful.
++ No creo que *sea* verdad. ~ I *don't* think it's true.
++ Es importante que *reciclemos*. ~ It's important *to* recycle.
++ No estoy de *acuerdo* contigo. ~ I don't *agree* with you.
++ No creo que *llueva* hoy. ~ I don't *think* it will rain today.
++ *Estoy* de acuerdo con Ana. ~ I *agree* with Ana.
++ Creo que la tarea *es* necesaria. ~ I think homework *is* necessary.
++ Es *importante* escuchar a todos. ~ It's *important* to listen to everyone.
+? ¿Crees que hay demasiada tarea? ~ Do you think there is too much homework? ~ Creo que… sí, hay demasiada. ~ I think… yes, there is too much.
+? ¿Es importante que los niños tengan teléfono? ~ Is it important for children to have a phone? ~ No creo que… sea necesario. ~ I don't think… it's necessary.
+? ¿Qué opinas de las redes sociales? ~ What do you think about social media? ~ Creo que las redes… son útiles. ~ I think social media… is useful.
+? ¿En qué no estás de acuerdo con tus padres? ~ What do you disagree with your parents about? ~ No estoy de acuerdo con… la hora de dormir. ~ I disagree about… bedtime.
+H plaza | pa ab al 👍 | salta | ¡SÍ, SÍ!/YES, YES! | En este pueblo, todos están de *acuerdo* en todo. | In this town, everyone *agrees* about everything.
+H plaza | al ca pa | quieto | | —*Creo* que el cielo es verde. —Estoy de *acuerdo*. —¡Yo también! | "I *think* the sky is green." "I *agree*." "Me too!"
+H plaza | al+ pa+ 🎨 | llueve | ¡PLAF!/SPLAT! | Así que pintan el cielo de verde. Se les cae la pintura encima. | So they paint the sky green. The paint falls on them.
+H plaza | he | entra | | Llega {N}. —No *creo* que *sea* verde. *Creo* que es azul. | {N} arrives. "I *don't* think it's green. I *think* it's blue."
+H plaza | al+ ab+ pa+ ca+ | tiembla | ¡¿NO?!/NO?! | —¿Se puede decir que *no*? ¡Es *importante* saberlo! | "Can you *disagree*? That's *important* to know!"
+H noche | he al ab pe 🗣️ | baila | | Ahora hablan, escuchan y ríen. ¿Y tú, *crees* que hay demasiada tarea? | Now they talk, listen and laugh. And you, do you *think* there is too much homework?
+V Pintan el cielo de verde. ~ They paint the sky green. = v
+V {N} cree que el cielo es verde. ~ {N} thinks the sky is green. = f
+M plaza al | La alcaldesa quiere prohibir los teléfonos en el pueblo. ~ The mayor wants to ban phones in the town. | Di qué opinas y una razón. ~ Say what you think and give a reason. | Responde a su idea: de acuerdo o no. ~ Answer her idea: agree or disagree. | Propón una solución justa. ~ Suggest a fair solution.
+
+@cuando when
+W cuando=when; para que=so that | when=cuando; so that=para que
++ Cuando *sea* mayor, viajaré mucho. ~ When I *grow* up, I will travel a lot.
++ Te llamo cuando *llegue* a casa. ~ I'll call you when I *get* home.
++ Te lo explico para que lo *entiendas*. ~ I'll explain it *so* that you understand.
++ Cuando *termine* el colegio, estudiaré arte. ~ When I *finish* school, I will study art.
++ Cierra la puerta para que no *entre* el perro. ~ Close the door *so* that the dog doesn't come in.
++ Cuando *tenga* dinero, compraré una bici. ~ When I *have* money, I will buy a bike.
++ Estudio *para* ser médico. ~ I study *to* become a doctor.
++ En cuanto *acabe*, te escribo. ~ As *soon* as I finish, I'll text you.
+? ¿Qué harás cuando seas mayor? ~ What will you do when you grow up? ~ Cuando sea mayor… viajaré mucho. ~ When I grow up… I will travel a lot.
+? ¿Para qué quieres aprender este idioma? ~ Why do you want to learn this language? ~ Quiero aprenderlo para… viajar. ~ I want to learn it to… travel.
+? ¿Qué harás cuando termine esta clase? ~ What will you do when this class ends? ~ Cuando termine la clase… comeré algo. ~ When the class ends… I will eat something.
+? ¿Qué harás cuando tengas dinero? ~ What will you do when you have money? ~ Cuando tenga dinero… compraré una bici. ~ When I have money… I will buy a bike.
+H plaza | ab pa ca ⏰ | quieto | LUEGO/LATER | En este pueblo, todos dicen: «Lo haré *cuando* sea mayor». | In this town, everyone says, "I'll do it *when* I grow up".
+H casa | ab 🎸 | crece | | La abuela tiene cien años. —Cuando *sea* mayor, tocaré rock. | Grandma is a hundred. "When I *grow* up, I will play rock."
+H plaza | pa+ 🌿 | tiembla | ¡CROAC!/RIBBIT! | —Cuando *tenga* tiempo, limpiaré. ¡Ya viven ranas en la panadería! | "When I *have* time, I will clean." Frogs now live in the bakery!
+H plaza | he 🧹 | entra | | Llega {N}. —Los ayudo *para* que lo *hagan* hoy. | {N} arrives. "I'll help you *so* that you can do it today."
+H plaza | ab+ pa+ al+ 🎸 | salta | ¡ROCK!/ROCK! | La abuela toca. ¡Es buenísima! ¿Por qué esperó tanto? | Grandma plays. She's amazing! Why did she wait so long?
+H noche | he ab pe 🎸 | baila | | Hoy es un buen día. ¿Y tú, qué harás cuando *seas* mayor? | Today is a good day. And you, what will you do when you *grow* up?
+V En la panadería viven ranas. ~ Frogs live in the bakery. = v
+V La abuela toca muy mal. ~ Grandma plays very badly. = f
+M casa ab | Una abuela te cuenta sus planes y quiere saber los tuyos. ~ A grandma tells you her plans and wants to know yours. | Di qué harás cuando termines tus estudios. ~ Say what you will do when you finish your studies. | Di para qué quieres hacerlo. ~ Say what you want to do it for. | Pregúntale qué hará cuando tenga tiempo. ~ Ask her what she will do when she has time.
+
+@nohagas rules
+W ley=law | no phones=sin teléfono; law=ley
++ ¡No *toques* eso! ~ *Don't* touch that!
++ No *compartas* tu contraseña. ~ You *mustn't* share your password.
++ Hazlo ahora, no lo *hagas* mañana. ~ Do it now, *don't* do it tomorrow.
++ No *vayas* solo de noche. ~ *Don't* go alone at night.
++ No *corras* en el pasillo. ~ *Don't* run in the hallway.
++ No *hables* con la boca llena. ~ *Don't* talk with your mouth full.
++ *Dilo* otra vez, por favor. ~ *Say* it again, please.
++ No *abras* mensajes raros. ~ *Don't* open strange messages.
+? ¿Qué normas hay en tu casa? ~ What rules are there in your house? ~ En mi casa: no… comas en la cama. ~ In my house: don't… eat in bed.
+? Dame tres consejos de seguridad en internet. ~ Give me three tips for online safety. ~ No… compartas tu contraseña. ~ Don't… share your password.
+? ¿Qué está prohibido en tu colegio o trabajo? ~ What is forbidden at your school or job? ~ Está prohibido… correr. ~ You mustn't… run.
+? ¿Qué norma nueva inventarías? ~ What new rule would you invent? ~ Mi norma: no… trabajes los lunes. ~ My rule: don't… work on Mondays.
+H plaza | al ca pa 🚫 | salta | ¡PROHIBIDO!/FORBIDDEN! | En este pueblo, todo está prohibido. ¡No *rías*! ¡No *saltes*! | In this town, everything is forbidden. *Don't* laugh! *Don't* jump!
+H plaza | al+ na+ 🚫 | tiembla | | —¡No *pises* el suelo! —dice un cartel. Todos caminan con las manos. | "*Don't* step on the ground!" says a sign. Everyone walks on their hands.
+H casa | ab+ 🤧 | tiembla | ¡ACHÍS!/ACHOO! | —¡No *estornudes*! Demasiado tarde: multa de mil galletas. | "*Don't* sneeze!" Too late: a fine of a thousand cookies.
+H plaza | he | entra | ¡JA, JA!/HA HA! | Llega {N} y ríe. Todos se tapan los ojos. | {N} arrives and laughs. Everyone covers their eyes.
+H plaza | al+ he | quieto | | —¡No lo *hagas*! —¿Por qué no? —pregunta {N}. La alcaldesa… no lo sabe. | "*Don't* do it!" "Why not?" asks {N}. The mayor… doesn't know.
+H noche | he al ab pe | baila | | Queda una sola norma: «No *seas* malo». ¿Y en tu casa, qué normas hay? | Only one rule is left: "*Don't* be mean". And in your house, what rules are there?
+V La multa es de mil galletas. ~ The fine is a thousand cookies. = v
+V La alcaldesa sabe por qué está prohibido reír. ~ The mayor knows why laughing is forbidden. = f
+M colegio no | Eres el nuevo director del colegio por un día. ~ You are the new head of the school for a day. | Di tres cosas que no se pueden hacer. ~ Say three things people can't do. | Explica por qué. ~ Explain why. | Da una orden divertida que sí se puede hacer. ~ Give one fun order that people can follow.
+
+@medijo reported
+W secreto=secret; periodista=reporter | reporter=periodista; law=ley
++ Ana dice que *viene* mañana. ~ Ana says she *is* coming tomorrow.
++ Me dijo que *estaba* cansado. ~ He told me he *was* tired.
++ Dijeron que *había* un problema. ~ They said there *was* a problem.
++ Me preguntó *si* quería ir. ~ She asked me *if* I wanted to go.
++ Leo dijo que *vendría* a la fiesta. ~ Leo said he *would* come to the party.
++ La profe *dijo* que no había tarea. ~ The teacher *said* there was no homework.
++ Me preguntó dónde *vivía*. ~ He asked me where I *lived*.
++ Ella dijo que *había* visto un oso. ~ She said she *had* seen a bear.
+? ¿Qué te dijo tu profe ayer? ~ What did your teacher tell you yesterday? ~ Mi profe me dijo que… estudiaba bien. ~ My teacher told me that… I was studying well.
+? Cuéntame una noticia que has oído. ~ Tell me some news you have heard. ~ Dicen que… va a llover. ~ They say that… it's going to rain.
+? ¿Qué te dijeron tus padres esta mañana? ~ What did your parents say this morning? ~ Me dijeron que… era tarde. ~ They told me that… it was late.
+? ¿Qué te preguntó alguien hoy? ~ What did someone ask you today? ~ Me preguntó si… quería café. ~ They asked me if… I wanted coffee.
+H plaza | pa ab ca 🤫 | corre | ¡PSST!/PSST! | En este pueblo, nadie sabe guardar un secreto. | In this town, nobody can keep a secret.
+H mercado | pa ab 🐔 | quieto | | —Tengo un gallo —dice el panadero. La abuela cuenta que él *tenía* un caballo. | "I have a hen," says the baker. Grandma says that he *had* ten hens.
+H plaza | ca+ na+ 🐉 | crece | ¡GRRR!/ROAR! | El cartero dice que *era* un dragón. ¡Que *había* comido tres casas! | The mail carrier says it *was* a dragon. That it *had* eaten three houses!
+H plaza | he | entra | | Llega {N}. Le pregunta al panadero *si* *era* verdad. | {N} arrives and asks the baker *if* it *was* true.
+H mercado | pa he 🐔 | tiembla | ¡KIKIRIKÍ!/CLUCK! | Él dijo que solo *tenía* un gallo. ¡Y que *era* muy tímido! | He said he only *had* a hen. And that it *was* very shy!
+H noche | he ab ca pe 🐔 | baila | | Ahora el pueblo pregunta antes de contar. ¿Y a ti, qué te *dijeron* hoy? | Now the town asks before telling. And you, what *did* people tell you today?
+V El cartero dice que era un dragón. ~ The mail carrier says it was a dragon. = v
+V El panadero tenía un dragón. ~ The baker had a dragon. = f
+M plaza ca | Eres periodista. El cartero vio algo increíble. ~ You are a reporter. The mail carrier saw something incredible. | Hazle dos preguntas. ~ Ask him two questions. | Cuenta a tu público lo que él dijo: «Dijo que…». ~ Tell your audience what he said: "He said that…". | Di si crees que es verdad. ~ Say if you believe it is true.
+
+@situviera ifihad
++ Si *tuviera* una nave, iría a Marte. ~ If I *had* a spaceship, I would go to Mars.
++ Si fuera invisible, *entraría* gratis al cine. ~ If I were invisible, I *would* go to the movies for free.
++ Si *pudiera* volar, no usaría el bus. ~ If I *could* fly, I wouldn't take the bus.
++ Habla como si *fuera* un robot. ~ He talks as if he *were* a robot.
++ Si *fuera* un animal, sería un gato. ~ If I *were* an animal, I would be a cat.
++ ¿Qué *harías* si vieras un extraterrestre? ~ What *would* you do if you saw an alien?
++ Si no *hubiera* tarea, jugaría todo el día. ~ If there *were* no homework, I would play all day.
++ Si ganara la lotería, *compraría* una isla. ~ If I won the lottery, I *would* buy an island.
+? Si tuvieras un superpoder, ¿cuál sería? ~ If you had a superpower, what would it be? ~ Si tuviera un superpoder, sería… volar. ~ If I had a superpower, it would be… flying.
+? ¿Qué harías si fueras invisible un día? ~ What would you do if you were invisible for a day? ~ Si fuera invisible,… entraría gratis al cine. ~ If I were invisible,… I would go to the movies for free.
+? Si pudieras cambiar algo del mundo, ¿qué cambiarías? ~ If you could change one thing in the world, what would you change? ~ Si pudiera, cambiaría… los lunes. ~ If I could, I would change… Mondays.
+? Si fueras un animal, ¿cuál serías? ~ If you were an animal, what would you be? ~ Si fuera un animal, sería… un gato. ~ If I were an animal, I would be… a cat.
+H espacio | ab pa na 🦸 | salta | ¡ZAS!/ZAP! | En este pueblo, todos tienen un superpoder… inútil. | In this town, everyone has a superpower… a useless one.
+H plaza | pa+ 🫥 | tiembla | ¡PLIN!/PING! | El panadero es invisible… ¡solo cuando nadie lo mira! | The baker is invisible… only when nobody is looking!
+H espacio | ab+ 🚀 | crece | ¡FIUUU!/WHOOSH! | La abuela vuela… a dos centímetros del suelo. —¡Si *volara* más alto, *iría* a Marte! | Grandma flies… one inch off the ground. "If I *flew* higher, I *would* go to Mars!"
+H plaza | he | entra | | Llega {N}. —Si *tuviera* un poder, *sería* escuchar. | {N} arrives. "If I *had* a power, it *would* be listening."
+H plaza | al+ ab+ pa+ | tiembla | ¡OOOH!/OOOH! | —¡Pero tú ya escuchas como si *fuera* magia! | "But you already listen as if it *were* magic!"
+H espacio | he ab pa pe 🪐 | baila | | {N} tiene el mejor poder del pueblo. ¿Y tú, qué *harías* si *pudieras* volar? | {N} has the best power in town. And you, what *would* you do if you *could* fly?
+V La abuela vuela muy bajo. ~ Grandma flies very low. = v
+V El panadero siempre es invisible. ~ The baker is always invisible. = f
+M espacio na | Vas a vivir en otro planeta y puedes llevar tres cosas. ~ You are going to live on another planet and you can take three things. | Di qué llevarías y por qué. ~ Say what you would take and why. | Di qué harías si vieras un extraterrestre. ~ Say what you would do if you saw an alien. | Pregúntale qué haría ella. ~ Ask what she would do.

@@ -1,0 +1,283 @@
+@rutina routine
+W ducharse=take a shower; lavarse los dientes=brush your teeth | brush my teeth=lavarme los dientes; take a shower=ducharse
++ *Me* despierto a las siete. ~ I *wake* up at seven.
++ Mi hermano *se* ducha por la noche. ~ My brother *takes* a shower at night.
++ *Siempre* desayuno con mi familia. ~ I *always* have breakfast with my family.
++ Yo *quiero* dormir más. ~ I *want* to sleep more.
++ *Nunca* ordeno mi cuarto. ~ I *never* tidy up my room.
++ ¿A qué hora *te* acuestas? ~ What time *do* you go to bed?
++ Ella *duerme* ocho horas. ~ She *sleeps* eight hours.
++ A veces *me* visto muy rápido. ~ *Sometimes* I get dressed very fast.
+? ¿A qué hora te despiertas? ~ What time do you wake up? ~ Me despierto a las… siete. ~ I wake up at… seven.
+? ¿Qué haces siempre antes de dormir? ~ What do you always do before bed? ~ Antes de dormir siempre… me lavo los dientes. ~ Before bed I always… brush my teeth.
+? ¿Qué no haces nunca? ~ What do you never do? ~ Yo nunca… ordeno mi cuarto. ~ I never… tidy up my room.
+? ¿Quién se despierta primero en tu casa? ~ Who wakes up first in your home? ~ Primero se despierta… mi papá. ~ The first to wake up is… my dad.
+H casa | pa ab na 🚿 | salta | ¡SPLASH!/SPLASH! | En este pueblo, todos *se* duchan con chocolate. | In this town, everyone *takes* a shower in chocolate.
+H casa | ab 🍫 | crece | | La abuela *siempre* se ducha a las seis. Después huele a pastel. | Grandma *always* takes a shower at six. Then she smells like cake.
+H casa | pe+ 🍫 | corre | ¡SLURP!/SLURP! | El perro *nunca* se ducha… ¡pero limpia a toda la familia! | The dog *never* takes a shower… but it cleans the whole family!
+H casa | he 🚿 | entra | | Llega {N} y *se* ducha con agua. | {N} arrives and *takes* a shower with water.
+H plaza | al+ no+ ca+ | tiembla | ¡PUAJ!/EWW! | —¿Con agua? ¡Los peces *se* duchan con agua! | "With water? Fish *take* showers with water!"
+H noche | he ab pe | baila | MMM/MMM | Al final, la abuela prueba el agua. *A veces*. ¿Y tú, a qué hora *te* duchas? | In the end, Grandma tries water. *Sometimes*. And you, what time do you *take* a shower?
+V La abuela se ducha a las seis. ~ Grandma takes a shower at six. = v
+V El perro se ducha todos los días. ~ The dog takes a shower every day. = f
+M casa na | Una niña nueva vive en tu casa una semana. Explícale la rutina. ~ A new girl is staying at your home for a week. Explain the routine to her. | Di a qué hora te despiertas y desayunas. ~ Say what time you wake up and have breakfast. | Di algo que haces siempre y algo que no haces nunca. ~ Say something you always do and something you never do. | Pregúntale a qué hora se acuesta ella. ~ Ask what time she goes to bed.
+
+@ahora now
++ Ahora *estoy* jugando. ~ I *am* playing now.
++ Mi mamá está *cocinando*. ~ My mom is *cooking*.
++ Hoy *estoy* cansado. ~ I *am* tired today.
++ ¿Qué estás *haciendo*? ~ What are you *doing*?
++ Los niños están *comiendo*. ~ The children are *eating*.
++ Mi perro *es* tranquilo, pero hoy está nervioso. ~ My dog *is* calm, but today he is nervous.
++ Él está *leyendo* un cuento. ~ He is *reading* a story.
++ No estoy *durmiendo*. ~ I'm not *sleeping*.
+? ¿Qué estás haciendo ahora? ~ What are you doing now? ~ Ahora estoy… hablando contigo. ~ Now I'm… talking to you.
+? ¿Cómo estás hoy? ~ How are you today? ~ Hoy estoy… contento. ~ Today I'm… happy.
+? ¿Qué está haciendo tu familia ahora? ~ What is your family doing right now? ~ Mi mamá está… trabajando. ~ My mom is… working.
+? ¿Cuándo estás aburrido? ~ When are you bored? ~ Estoy aburrido cuando… llueve. ~ I'm bored when… it rains.
+H plaza | pa ab na ca 📣 | salta | ¡BLA, BLA!/BLAH BLAH! | En este pueblo, todos dicen lo que están *haciendo*. ¡Siempre! | In this town, everyone says what they are *doing*. Always!
+H mercado | pa 🍞 | quieto | | —*Estoy* haciendo pan. *Estoy* mirando el pan. *Estoy* oliendo el pan. | "I *am* making bread. I *am* looking at the bread. I *am* smelling the bread."
+H noche | ab+ na+ | tiembla | ZZZ/ZZZ | De noche nadie duerme: —¡*Estoy* durmiendo! ¡*Estoy* durmiendo! | At night nobody sleeps: "I *am* sleeping! I *am* sleeping!"
+H plaza | he | entra | …/… | Llega {N}. No dice nada. *Está* pensando. | {N} arrives and says nothing. {N} *is* thinking.
+H plaza | al+ ca+ pa+ | tiembla | ¡AYUDA!/HELP! | —¿Qué está *haciendo*? ¡No lo dice! ¡Qué misterio! | "What is {N} *doing*? {N} isn't saying! What a mystery!"
+H noche | he ab pe | quieto | CHSSS/SHHH | El pueblo descubre el silencio. ¿Y tú, qué estás *haciendo* ahora? | The town discovers silence. And you, what are you *doing* now?
+V El panadero está haciendo pan. ~ The baker is making bread. = v
+V {N} habla todo el día. ~ {N} talks all day. = f
+M plaza no | Llamas por teléfono a un amigo. Los dos quieren saber todo. ~ You call a friend on the phone. You both want to know everything. | Di dónde estás y qué estás haciendo. ~ Say where you are and what you are doing. | Di cómo estás hoy y por qué. ~ Say how you are today and why. | Pregúntale qué está haciendo él. ~ Ask what he is doing.
+
+@comparar compare
++ El guepardo es *más* rápido que la tortuga. ~ The cheetah is *faster* than the turtle.
++ El fútbol es *tan* divertido como el tenis. ~ Soccer is *as* fun as tennis.
++ La jirafa es el animal *más* alto. ~ The giraffe is the *tallest* animal.
++ Para mí, el verano es *mejor* que el invierno. ~ For me, summer is *better* than winter.
++ El ratón es *menos* pesado que el elefante. ~ The mouse is *less* heavy than the elephant.
++ Mi hermana es *más* alta que yo. ~ My sister is *taller* than me.
++ Hoy el tiempo es *peor* que ayer. ~ Today the weather is *worse* than yesterday.
++ Este libro es *más* interesante que la película. ~ This book is *more* interesting than the movie.
+? ¿Qué es mejor, la playa o la montaña? ~ Which is better, the beach or the mountains? ~ Para mí es mejor… la playa. ~ For me the better one is… the beach.
+? ¿Quién es más alto en tu familia? ~ Who is taller in your family? ~ El más alto es… mi papá. ~ The tallest is… my dad.
+? ¿Cuál es el animal más peligroso? ~ What is the most dangerous animal? ~ El más peligroso es… el tiburón. ~ The most dangerous is… the shark.
+? ¿Qué es más divertido, leer o jugar? ~ What is more fun, reading or playing? ~ Es más divertido… jugar. ~ The more fun one is… playing.
+H plaza | pa ab na 🏆 | crece | ¡YO MÁS!/ME MORE! | En este pueblo, todos son «*más*». | In this town, everyone is "*more*".
+H mercado | pa 🍞 | crece | | —Mi pan es *más* grande que tu casa —dice el panadero. | "My bread is *bigger* than your house," says the baker.
+H plaza | ab+ 👃 | crece | | —Mi nariz es *más* larga que tu pan —dice la abuela. | "My nose is *longer* than your bread," says Grandma.
+H plaza | he | entra | | Llega {N}. —Mi casa es *tan* grande como tu casa. | {N} arrives. "My house is *as* big as your house."
+H plaza | al+ pa+ ab+ | tiembla | ¿EH?/HUH? | —¿Igual? ¿Ni *más* ni *menos*? ¡Eso es nuevo! | "The same? Not *more*, not *less*? That's new!"
+H noche | he ab pa pe | baila | | Ese día hay un empate y es el *mejor* día del pueblo. ¿Quién es *más* alto en tu casa? | That day it's a tie, and it's the *best* day in town. Who is *taller* in your home?
+V El panadero dice que su pan es más grande que una casa. ~ The baker says his bread is bigger than a house. = v
+V La casa de {N} es la más grande del pueblo. ~ {N}'s house is the biggest in town. = f
+M mercado pa | Quieres comprar una mascota: ¿perro o gato? El panadero opina. ~ You want to get a pet: a dog or a cat? The baker has an opinion. | Compara los dos con «más… que». ~ Compare them with "more… than" or "-er than". | Di cuál es mejor para ti y por qué. ~ Say which is better for you and why. | Pregúntale cuál le gusta más a él. ~ Ask him which one he likes more.
+
+@salud health
+W cabeza=head; muela=tooth; resfriado=cold; barriga=tummy; beber agua=drink water | headache=dolor de cabeza; toothache=dolor de muela; stomachache=dolor de barriga; doctor=médico
++ Me *duele* la cabeza. ~ My head *hurts*.
++ Me *duelen* los pies. ~ My feet *hurt*.
++ *Tengo* fiebre. ~ I *have* a fever.
++ Tienes *que* descansar. ~ You *have* to rest.
++ ¿Qué te *duele*? ~ What *hurts*?
++ *Estoy* enfermo hoy. ~ I *am* sick today.
++ Hay *que* beber agua. ~ You *should* drink water.
++ A mi hermana le *duele* la barriga. ~ My sister's tummy *hurts*.
+? ¿Qué te duele cuando estás enfermo? ~ What hurts when you are sick? ~ Me duele… la cabeza. ~ What hurts is… my head.
+? ¿Qué tienes que hacer si tienes fiebre? ~ What should you do if you have a fever? ~ Tengo que… descansar. ~ I should… rest.
+? ¿Qué haces para estar sano? ~ What do you do to stay healthy? ~ Para estar sano… como frutas. ~ To stay healthy… I eat fruit.
+? ¿Cuándo fuiste al médico? ~ When did you go to the doctor? ~ Fui al médico… en marzo. ~ I went to the doctor… in March.
+H plaza | pa ab na 🤕 | tiembla | ¡AY!/OUCH! | En este pueblo, a todos les *duele* el pelo. | In this town, everyone's hair *hurts*.
+H casa | ab 💇 | crece | ¡AY, AY!/OUCH! | —Me *duelen* las trenzas —dice la abuela—. ¡Y las cejas! | "My braids *hurt*," says Grandma. "And my eyebrows!"
+H plaza | na+ no+ 💨 | corre | ¡FIUUU!/WHOOSH! | Hay viento. *Tienen* que caminar con una olla en la cabeza. | It's windy. They *have* to walk with a pot on their heads.
+H plaza | he | entra | | Llega {N}. —¿Bebieron agua hoy? | {N} arrives. "Did you *drink* water today?"
+H plaza | al+ pa+ 💧 | tiembla | GLU, GLU/GLUG GLUG | —¿Agua? ¿Eso *hay* que beber? ¡Aquí se usa para las flores! | "Water? You *should* drink that? Here we use it for flowers!"
+H noche | he ab pe 💧 | baila | | El pueblo bebe agua y ya no *duele* nada. ¿Y a ti, qué te *duele* a veces? | The town drinks water and nothing *hurts* anymore. And you, what *hurts* sometimes?
+V A la abuela le duelen las cejas. ~ Grandma's eyebrows hurt. = v
+V {N} usa el agua para las flores. ~ {N} uses water for the flowers. = f
+M casa ab | Hoy eres médico. Una abuela se siente mal. ~ Today you are a doctor. A grandma feels sick. | Pregúntale qué le duele. ~ Ask what hurts. | Dile dos cosas que tiene que hacer. ~ Tell her two things she has to do. | Dile una cosa que no debe comer. ~ Tell her one thing she should not eat.
+
+@hoy today
++ Hoy *he* comido pasta. ~ Today I *have* eaten pasta.
++ ¿Alguna vez *has* montado a caballo? ~ *Have* you ever ridden a horse?
++ Todavía no he *hecho* la tarea. ~ I haven't *done* my homework yet.
++ Mi hermana ya ha *visto* esa película. ~ My sister has already *seen* that movie.
++ Nunca he *viajado* en avión. ~ I have never *traveled* by plane.
++ *Hemos* perdido el bus. ~ We *have* missed the bus.
++ ¿Qué has *hecho* hoy? ~ What have you *done* today?
++ Él *ha* escrito una carta. ~ He *has* written a letter.
+? ¿Qué has hecho hoy? ~ What have you done today? ~ Hoy he… estudiado. ~ Today I have… studied.
+? ¿Alguna vez has viajado en avión? ~ Have you ever traveled by plane? ~ Sí, he viajado… a España. ~ Yes, I have traveled… to Spain.
+? ¿Qué no has probado nunca? ~ What have you never tried? ~ Nunca he probado… el sushi. ~ I have never tried… sushi.
+? ¿Qué no has hecho todavía hoy? ~ What haven't you done yet today? ~ Todavía no he… comido. ~ I haven't… eaten yet.
+H plaza | ca ab na 🌍 | salta | ¡YA!/ALREADY! | En este pueblo, todos ya lo *han* hecho todo. | In this town, everyone *has* already done everything.
+H casa | ab 🚀 | crece | | La abuela *ha* viajado a la Luna. Dos veces. En pijama. | Grandma *has* traveled to the Moon. Twice. In her pajamas.
+H plaza | no+ ca+ | tiembla | ¡BOSTEZO!/YAWN! | Nadie juega: —Ya *he* jugado. Ya *he* reído. ¡Qué aburrido! | Nobody plays: "I *have* already played. I *have* already laughed. So boring!"
+H plaza | he 🍦 | entra | | Llega {N}. —Todavía no he *probado* este helado. | {N} arrives. "I haven't *tried* this ice cream yet."
+H plaza | al+ ab+ na+ 🍦 | tiembla | ¡OOOH!/OOOH! | —¿Todavía no? ¡Nosotros tampoco lo hemos *probado*! | "Not yet? We haven't *tried* it either!"
+H noche | he ab na pe 🍦 | baila | ¡ÑAM!/YUM! | El pueblo tiene una primera vez. ¿Y tú, qué no has *hecho* nunca? | The town has a first time. And you, what have you never *done*?
+V La abuela ha viajado a la Luna. ~ Grandma has traveled to the Moon. = v
+V {N} ya ha probado el helado. ~ {N} has already tried the ice cream. = f
+M plaza no | Juegas a «Yo nunca» con un amigo nuevo. ~ You play "Never have I ever" with a new friend. | Di dos cosas que has hecho esta semana. ~ Say two things you have done this week. | Di algo que no has hecho nunca. ~ Say something you have never done. | Pregúntale si alguna vez ha hecho algo raro. ~ Ask if he has ever done something strange.
+
+@ayer yesterday
+W hice=made; tuve=had | made=hice; had=tuve; went out=salí
++ Ayer *jugué* con mis amigos. ~ Yesterday I *played* with my friends.
++ El sábado *fui* a la playa. ~ On Saturday I *went* to the beach.
++ Primero *comí* y luego salí. ~ First I *ate* and then I went out.
++ Mi mamá *hizo* una torta. ~ My mom *made* a cake.
++ No *vi* la tele ayer. ~ I *didn't* watch TV yesterday.
++ ¿Qué *hiciste* el domingo? ~ What *did* you do on Sunday?
++ Ellos *compraron* un regalo. ~ They *bought* a present.
++ Anoche *dormí* muy bien. ~ Last night I *slept* very well.
+? ¿Qué hiciste ayer? ~ What did you do yesterday? ~ Ayer… jugué con mis amigos. ~ Yesterday… I played with my friends.
+? ¿Adónde fuiste el fin de semana? ~ Where did you go at the weekend? ~ El fin de semana fui… al parque. ~ At the weekend I went… to the park.
+? ¿Qué comiste anoche? ~ What did you eat last night? ~ Anoche comí… pollo. ~ Last night I ate… chicken.
+? ¿Quién te llamó ayer? ~ Who called you yesterday? ~ Ayer me llamó… mi abuela. ~ Yesterday the person who called me was… my grandma.
+H plaza | pa ab ca 📅 | gira | ¡OTRA VEZ!/AGAIN! | En este pueblo, todos *hicieron* lo mismo ayer: *comieron* una sandía cada uno. | In this town, everyone *did* the same thing yesterday: they each *ate* a watermelon.
+H mercado | pa+ 🍉 | crece | ¡CRAC!/CRACK! | El panadero *comió* la suya entera. Con cáscara. | The baker *ate* his whole. With the skin.
+H plaza | ab+ na+ 🍉 | corre | ¡PLOF!/PLOP! | Luego todos *fueron* al baño… ¡al mismo tiempo! | Then everyone *went* to the bathroom… at the same time!
+H plaza | he 🎈 | entra | | Llega {N}. —Ayer yo *hice* una fiesta. | {N} arrives. "Yesterday I *had* a party."
+H plaza | al+ ca+ | tiembla | ¡¿UNA FIESTA?!/A PARTY?! | —¿Y no *comiste* sandía? ¿Qué *pasó*? | "And you *didn't* eat watermelon? What *happened*?"
+H noche | he ab pa pe 🎈 | baila | | {N} *contó* todo y nadie *durmió*. ¿Y tú, qué *hiciste* ayer? | {N} *told* them everything and nobody *slept*. And you, what *did* you do yesterday?
+V El panadero comió una sandía con cáscara. ~ The baker ate a watermelon with the skin. = v
+V Ayer {N} comió sandía. ~ Yesterday {N} ate watermelon. = f
+M plaza al | Desapareció la torta de la fiesta. La alcaldesa pregunta. ~ The party cake disappeared. The mayor asks questions. | Di dónde estuviste ayer. ~ Say where you were yesterday. | Cuenta tres cosas que hiciste, en orden. ~ Say three things you did, in order. | Pregúntale qué hizo ella. ~ Ask her what she did.
+
+@antes before
+W de pequeño=as a child; jugaba=used to play; vivía=used to live; iba=used to go; era de noche=it was night; llovía=it was raining; tenía miedo=was scared; de repente=suddenly; fantasma=ghost; recuerdo=memory | as a child=de pequeño; used to play=jugaba; used to live=vivía; it was night=era de noche; it was raining=llovía; scared=con miedo; suddenly=de repente; ghost=fantasma; memory=recuerdo; school=colegio
++ De pequeño *jugaba* con bloques. ~ As a child I *used* to play with blocks.
++ Antes *vivía* en otra ciudad. ~ I *used* to live in another city.
++ *Era* de noche y llovía. ~ It *was* night and it was raining.
++ Estaba durmiendo cuando *sonó* el teléfono. ~ I was sleeping when the phone *rang*.
++ Mi abuela *tenía* un caballo. ~ My grandma *used* to have a horse.
++ Antes no *había* internet. ~ There *didn't* use to be internet.
++ De repente, *vi* un fantasma. ~ Suddenly, I *saw* a ghost.
++ Los domingos *íbamos* a la playa. ~ On Sundays we *used* to go to the beach.
+? ¿Cómo eras de pequeño? ~ What were you like as a child? ~ De pequeño era… tímido. ~ As a child I was… shy.
+? ¿A qué jugabas antes? ~ What did you use to play? ~ Antes jugaba… con carritos. ~ I used to play… with toy cars.
+? ¿Dónde vivías antes? ~ Where did you use to live? ~ Antes vivía… en un pueblo. ~ I used to live… in a small town.
+? ¿Qué te daba miedo? ~ What were you afraid of? ~ Me daba miedo… la oscuridad. ~ I was afraid of… the dark.
+H noche | pa ab no 📸 | salta | | En este pueblo, todos *eran* gigantes antes. | In this town, everyone *used* to be a giant.
+H campo | ab 🏔️ | crece | ¡BUM!/BOOM! | La abuela *usaba* una montaña como silla. | Grandma *used* to sit on a mountain like a chair.
+H campo | pa+ 🌧️ | cae | ¡ACHÍS!/ACHOO! | Un día *llovía* mucho. De repente, el panadero *estornudó*. | One day it was *raining* a lot. Suddenly, the baker *sneezed*.
+H plaza | pa+ ab+ na+ | tiembla | ¡PLOP!/POP! | Y, ¡plop!, todos *quedaron* pequeños. | And, pop! Everyone *became* small.
+H plaza | he | entra | | Llega {N}. —Antes, yo también *era* un bebé. | {N} arrives. "I *used* to be a baby too."
+H noche | he al ab pe | baila | ¡JA, JA!/HA HA! | Todos ríen: ¡qué normal! ¿Y tú, cómo *eras* antes? | Everyone laughs: how normal! And you, what *were* you like before?
+V Antes la abuela se sentaba en una montaña. ~ Grandma used to sit on a mountain. = v
+V Antes {N} usaba una montaña como cama. ~ {N} used to sleep on a mountain. = f
+M campo ab | Una abuela te enseña una foto vieja. Hablan de antes. ~ A grandma shows you an old photo. You talk about the past. | Di cómo eras de pequeño. ~ Say what you were like as a child. | Cuenta algo que hacías siempre. ~ Say something you always used to do. | Pregúntale cómo era su pueblo antes. ~ Ask her what her town used to be like.
+
+@ordenes orders
+W pon=put; mezcla=mix; calienta=heat | add=agrega
++ ¡*Salta* tres veces! ~ *Jump* three times!
++ *Pon* la sal en la sopa. ~ *Put* salt in the soup.
++ Primero *corta* el pan. ~ First *cut* the bread.
++ *Haz* la cama, por favor. ~ *Make* the bed, please.
++ *Escucha* y repite. ~ *Listen* and repeat.
++ Después *mezcla* los huevos. ~ Next, *mix* the eggs.
++ *Ven* aquí, por favor. ~ *Come* here, please.
++ *Abre* la ventana. ~ *Open* the window.
+? ¿Cómo se hace tu sándwich favorito? ~ How do you make your favorite sandwich? ~ Primero… corta el pan. ~ First… cut the bread.
+? ¿Qué te dicen siempre en casa? ~ What do people always tell you at home? ~ Siempre me dicen: … ¡haz la cama! ~ They always tell me: … make your bed!
+? ¿Qué orden le das a un robot? ~ What order do you give a robot? ~ Robot, … limpia mi cuarto. ~ Robot, … clean my room.
+? ¿Qué orden te gusta? ~ What order do you like? ~ Me gusta oír: … ¡come helado! ~ I like to hear: … eat ice cream!
+H plaza | pa ab na 🤖 | salta | ¡BIP!/BEEP! | En este pueblo, todos hacen lo que dicen: *¡salta!* y saltan. | In this town, everyone does what they hear: *Jump!* and they jump.
+H plaza | al ca+ 🤖 | crece | ¡BOING!/BOING! | —*¡Corre!* —dice la alcaldesa. El cartero corre… ¡hasta otro país! | "*Run!*" says the mayor. The mail carrier runs… to another country!
+H casa | na+ 🧂 | llueve | ¡ACHÍS!/ACHOO! | —*Pon* sal en la sopa. Nadie dice cuánta. ¡Diez kilos! | "*Put* salt in the soup." Nobody says how much. Ten kilos!
+H casa | he 🥄 | entra | | Llega {N}: —*Pon* una cucharada. Después, *prueba*. | {N} arrives: "*Add* one spoonful. Then *taste* it."
+H casa | ab+ pa+ | tiembla | ¡MMM!/MMM! | —¡Está rica! ¿Y ahora? —*Ven* y come —dice {N}. | "It's good! And now?" "*Come* and eat," says {N}.
+H noche | he na pe | baila | | El pueblo aprende a dar buenas órdenes. ¿Y tú, qué le dices a un robot? *¡Baila!* | The town learns to give good orders. And you, what do you tell a robot? *Dance!*
+V Ponen diez kilos de sal en la sopa. ~ They put ten kilos of salt in the soup. = v
+V {N} pone tres kilos de sal. ~ {N} adds three kilos of salt. = f
+M casa pa | El panadero es tu robot hoy. ¡Haz un sándwich con él! ~ The baker is your robot today. Make a sandwich with him! | Dale tres órdenes en orden: primero, después, al final. ~ Give him three orders in sequence: first, next, last. | Dile que haga algo divertido. ~ Tell him to do something funny. | Haz lo que él te pida. ~ Do what he tells you.
+
+@compras shopping
++ ¿Cuánto *cuesta* esta camiseta? ~ How *much* is this T-shirt?
++ *Este* juego es muy caro. ~ *This* game is very expensive.
++ Tengo *mucho* dinero ahorrado. ~ I have *a lot of* money saved.
++ Quiero *aquel* balón de allí. ~ I want *that* ball over there.
++ *Estas* zapatillas son baratas. ~ *These* sneakers are cheap.
++ La bolsa es *muy* pequeña. ~ The bag is *very* small.
++ ¿*Cuántos* regalos compras? ~ How *many* presents do you buy?
++ *Esos* zapatos no me gustan. ~ I don't like *those* shoes.
+? ¿Qué compras con tu dinero? ~ What do you buy with your money? ~ Con mi dinero compro… juegos. ~ With my money I buy… games.
+? ¿Qué es muy caro para ti? ~ What is very expensive for you? ~ Para mí es muy caro… un teléfono nuevo. ~ For me the very expensive thing is… a new phone.
+? ¿Cuál es tu tienda favorita? ~ What's your favorite shop? ~ Mi tienda favorita es… una librería. ~ My favorite shop is… a bookstore.
+? ¿Cuánto cuesta un helado en tu ciudad? ~ How much is an ice cream in your city? ~ Un helado cuesta… dos dólares. ~ An ice cream costs… two dollars.
+H mercado | pa ab na 🧦 | salta | ¡CLIN!/KA-CHING! | En este pueblo, todos pagan con calcetines. | In this town, everyone pays with socks.
+H mercado | pa 🧦 | crece | | —¿Cuánto *cuesta* este pan? —*Este* pan cuesta *muchos* calcetines: ¡cuarenta! | "How *much* is this bread?" "*This* bread costs *many* socks: forty!"
+H mercado | ab+ no+ 🦶 | tiembla | ¡BRRR!/BRRR! | Es *muy* caro. Ahora todos tienen los pies *muy* fríos. | It's *very* expensive. Now everyone's feet are *very* cold.
+H mercado | he 💶 | entra | | Llega {N} con dinero. —¿*Aquel* queso cuesta un dólar? | {N} arrives with money. "Is *that* cheese one dollar?"
+H mercado | pa+ al+ 💶 | tiembla | ¿EH?/HUH? | —¿Qué es *esto*? ¿Un papel verde? ¡No calienta los pies! | "What is *this*? A green piece of paper? It doesn't keep your feet warm!"
+H noche | he pa ab pe 🧦 | baila | | {N} cambia un dólar por *cien* calcetines. ¿Y tú, qué quieres comprar? ¿*Cuánto* cuesta? | {N} trades a dollar for *a hundred* socks. And you, what do you want to buy? How *much* is it?
+V El pan cuesta cuarenta calcetines. ~ The bread costs forty socks. = v
+V {N} paga con zapatos. ~ {N} pays with shoes. = f
+M mercado pa | Buscas un regalo en el mercado y tienes poco dinero. ~ You are looking for a present at the market and you have little money. | Pregunta el precio de algo. ~ Ask the price of something. | Di que es caro y pide algo más barato. ~ Say it's expensive and ask for something cheaper. | Decide y despídete con educación. ~ Decide and say goodbye politely.
+
+@pronombres pronouns
+W móvil=phone; boli=pen; zumo=juice | phone=teléfono; pen=bolígrafo; juice=jugo
++ ¿El libro? *Lo* tengo en la mochila. ~ The book? I have *it* in my backpack.
++ ¿Las llaves? No *las* veo. ~ The keys? I can't see *them*.
++ Mi abuela *me* cuenta historias. ~ My grandma tells *me* stories.
++ *Le* doy un regalo a mi amigo. ~ I give *him* a present.
++ ¿La pizza? *La* como con queso. ~ The pizza? I eat *it* with cheese.
++ ¿Los zapatos? *Los* compro hoy. ~ The shoes? I'm buying *them* today.
++ ¿*Me* ayudas, por favor? ~ Can you help *me*, please?
++ Mi mamá *te* llama por teléfono. ~ My mom is calling *you*.
+? ¿Dónde tienes tu teléfono? ~ Where do you have your phone? ~ Lo tengo… en la mesa. ~ I have it… on the table.
+? ¿A quién le cuentas tus secretos? ~ Who do you tell your secrets to? ~ Le cuento mis secretos… a mi hermana. ~ I tell my secrets… to my sister.
+? ¿Quién te ayuda con la tarea? ~ Who helps you with your homework? ~ Me ayuda… mi papá. ~ The person who helps me is… my dad.
+? ¿Dónde compras tus zapatos? ~ Where do you buy your shoes? ~ Los compro… en una tienda. ~ I buy them… at a shop.
+H plaza | pa ab ca 🔑 | gira | | En este pueblo, todos repiten las palabras: «Tengo el pan, como el pan, amo el pan». | In this town, everyone repeats words: "I have the bread, I eat the bread, I love the bread".
+H mercado | pa 🍞 | tiembla | ¡UF!/PHEW! | Comprar pan dura tres días. ¡El pan ya es piedra cuando *lo* comen! | Buying bread takes three days. The bread is a rock when they eat *it*!
+H mercado | he 🍞 | entra | | Llega {N}. —¿El pan? *Lo* quiero. | {N} arrives. "The bread? I want *it*."
+H mercado | pa+ ab+ al+ | tiembla | ¡CLIC!/CLICK! | —¡Dijo «*lo*»! ¡Solo dos letras! | "{N} said '*it*'! Only two letters!"
+H plaza | ca 🔑 | salta | | —¿Las llaves? *Las* tengo. ¿El perro? *Lo* veo. ¡Qué rápido! | "The keys? I have *them*. The dog? I see *him*. So fast!"
+H noche | he ab pe 📱 | baila | | Ahora tienen tiempo para bailar. ¿Y tu teléfono, dónde *lo* tienes? | Now they have time to dance. And your phone, where do you keep *it*?
+V Antes, comprar pan duraba tres días. ~ Before, buying bread took three days. = v
+V {N} no quiere el pan. ~ {N} doesn't want the bread. = f
+M plaza ca | El cartero perdió su bolsa. Ayúdalo a buscar sus cosas. ~ The mail carrier lost his bag. Help him find his things. | Di dónde está algo, sin repetir la palabra. ~ Say where something is, without repeating the word. | Di qué haces tú con las llaves y el teléfono. ~ Say what you do with your keys and phone. | Pregúntale quién lo ayuda siempre. ~ Ask who always helps him.
+
+@razones reasons
+W leer=read; porque=because; pero=but; para=in order to; motivo=reason | reading=lectura; so=así que; reason=motivo
++ Me gustan los perros *porque* son divertidos. ~ I like dogs *because* they are fun.
++ Quiero salir, *pero* llueve. ~ I want to go out, *but* it's raining.
++ Estudio *para* viajar. ~ I study *to* travel.
++ Gracias *por* tu ayuda. ~ Thank you *for* your help.
++ Tengo hambre, *así que* voy a comer. ~ I'm hungry, *so* I'm going to eat.
++ ¿*Por qué* estás triste? ~ *Why* are you sad?
++ Este regalo es *para* ti. ~ This present is *for* you.
++ No juego *porque* estoy cansado. ~ I'm not playing *because* I'm tired.
+? ¿Por qué estudias este idioma? ~ Why are you studying this language? ~ Lo estudio porque… me gusta viajar. ~ I study it because… I like to travel.
+? ¿Prefieres perros o gatos? ¿Por qué? ~ Do you prefer dogs or cats? Why? ~ Prefiero los perros porque… son divertidos. ~ I prefer dogs because… they are fun.
+? ¿Para qué usas el teléfono? ~ What do you use your phone for? ~ Lo uso para… hablar con mis amigos. ~ I use it to… talk to my friends.
+? ¿Qué quieres hacer, pero no puedes? ~ What do you want to do, but can't? ~ Quiero ir a la playa, pero… está lejos. ~ I want to go to the beach, but… it's far.
+H plaza | na no ab ❓ | salta | ¿POR QUÉ?/WHY? | En este pueblo, todos preguntan «¿*por qué*?» cien veces al día. | In this town, everyone asks "*why?*" a hundred times a day.
+H mercado | pa na | quieto | | —Hay pan. —¿*Por qué*? —*Porque* soy panadero. —¿*Por qué*? | "There is bread." "*Why?*" "*Because* I'm a baker." "*Why?*"
+H plaza | pa+ al+ | tiembla | ¡AAAH!/AAAH! | Nadie duerme, *porque* el perro también pregunta. | Nobody sleeps, *because* the dog asks too.
+H plaza | he | entra | | Llega {N}. —Me gusta el helado. | {N} arrives. "I like ice cream."
+H plaza | na+ no+ ab+ | tiembla | ¿POR QUÉ?/WHY? | —*Porque* está rico. *Pero* hoy hace frío, *así que* tomo chocolate *para* calentarme. | "*Because* it's good. *But* it's cold today, *so* I'm drinking hot chocolate *to* warm up."
+H noche | he al na pe | baila | ZZZ/ZZZ | ¡Qué buena respuesta! Todos duermen. ¿Y tú, *por qué* estudias este idioma? | What a good answer! Everyone sleeps. And you, *why* are you studying this language?
+V El perro del pueblo también pregunta «¿por qué?». ~ The town's dog asks "why?" too. = v
+V A {N} no le gusta el helado. ~ {N} doesn't like ice cream. = f
+M plaza al | Quieres una mascota y tienes que convencer a la alcaldesa. ~ You want a pet and you have to convince the mayor. | Di qué quieres y dos razones. ~ Say what you want and give two reasons. | Ella dice un problema: responde con «pero» o «así que». ~ She mentions a problem: answer with "but" or "so". | Pregúntale por qué sí o por qué no. ~ Ask her why or why not.
+
+@viajes trips
+W Perú=Peru; quedar=meet up; entrada=ticket; partido=match | Australia=Australia; meet=quedar
++ Me *gustaría* viajar a Perú. ~ I *would* like to travel to Peru.
++ ¿*Quedamos* el sábado a las cinco? ~ *Shall* we meet on Saturday at five?
++ No *puedo*, tengo que estudiar. ~ I *can't*, I have to study.
++ *Quiero* visitar las montañas. ~ I *want* to visit the mountains.
++ ¿*Puedes* venir a mi casa? ~ *Can* you come to my house?
++ ¿Te *gustaría* ir al cine? ~ *Would* you like to go to the movies?
++ *Vamos* a la playa. ~ *Let's* go to the beach.
++ Lo siento, hoy no *puedo* salir. ~ I'm sorry, I *can't* go out today.
+? ¿Adónde te gustaría viajar? ~ Where would you like to travel? ~ Me gustaría viajar… a Perú. ~ I would like to travel… to Peru.
+? ¿Quedamos este fin de semana? ¿Qué hacemos? ~ Shall we meet this weekend? What shall we do? ~ Sí, … vamos al parque. ~ Yes, … let's go to the park.
+? ¿Cuál es tu mejor excusa? ~ What's your best excuse? ~ No puedo porque… tengo que dormir. ~ I can't because… I have to sleep.
+? ¿Qué llevas en tu maleta? ~ What do you pack in your suitcase? ~ En mi maleta llevo… un mapa. ~ In my suitcase I pack… a map.
+H plaza | pa ab ca 🙅 | tiembla | ¡NO PUEDO!/I CAN'T! | En este pueblo, todos dicen «no *puedo*» y dan una excusa rara. | In this town, everyone says "I *can't*" and gives a strange excuse.
+H plaza | ab | quieto | | —¿*Quedamos* hoy? —No *puedo*, tengo que peinar a mi planta. | "*Shall* we meet today?" "I *can't*, I have to comb my plant."
+H plaza | pa+ 🎂 | tiembla | ¡CRI, CRI!/CHIRP CHIRP! | El panadero hace una fiesta. ¡No va nadie! Ni él *puede* ir. | The baker has a party. Nobody goes! Not even he *can* go.
+H playa | he 🧳 | entra | | Llega {N}. —Me *gustaría* ir a la playa. ¿Quién viene? | {N} arrives. "I *would* like to go to the beach. Who's coming?"
+H playa | ab+ al+ na+ | tiembla | ¡SÍ!/YES! | La abuela piensa… —¡*Puedo*! ¡Mi planta viene también! | Grandma thinks… "I *can*! My plant is coming too!"
+H playa | he ab pa pe 🌴 | baila | ¡SPLASH!/SPLASH! | Todo el pueblo está en la playa. ¿Y a ti, adónde te *gustaría* ir? | The whole town is at the beach. And you, where *would* you like to go?
+V La abuela peina a su planta. ~ Grandma combs her plant. = v
+V Mucha gente va a la fiesta del panadero. ~ Many people go to the baker's party. = f
+M playa na | Organizas un viaje con una amiga. No están de acuerdo. ~ You are planning a trip with a friend. You don't agree. | Di adónde te gustaría ir y por qué. ~ Say where you would like to go and why. | Propón un día y una hora. ~ Suggest a day and a time. | Pregúntale si puede. Si no, propón otra cosa. ~ Ask if she can. If not, suggest something else.
