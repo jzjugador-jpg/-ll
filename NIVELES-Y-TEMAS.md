@@ -4,8 +4,8 @@ La ruta va de cero a B1: 6 niveles, 36 unidades y 144 clases. Cada unidad tiene 
 
 ## Cómo va cada clase
 
-- **Nueva** (36): ya está hecha, con modo Peque y Teen.
-- **Por hacer** (108): tiene sitio y tema, pero todavía no existe.
+- **Nueva** (40): ya está hecha, con modo Peque y Teen.
+- **Por hacer** (104): tiene sitio y tema, pero todavía no existe.
 
 Estas cuentas son de las clases principales. La miniserie de B1.1 va aparte.
 
@@ -149,10 +149,10 @@ Describe su casa, su gente y su día con frases enteras.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | Ojos azules, pelo verde | La cara · es / tiene | Por hacer |
-| 2 | Alto, bajo y rizado | -o, -a, -os, -as | Por hacer |
-| 3 | Mi, tu, su: ¿de quién es? | Mi, tu, su · mis, tus, sus · es de | Por hacer |
-| 4 | Misión: ¿quién es Plim? | Repaso y certificado | Por hacer |
+| 1 | Ojos azules, pelo verde | La cara · es / tiene | Nueva |
+| 2 | Alto, bajo y rizado | -o, -a, -os, -as | Nueva |
+| 3 | Mi, tu, su: ¿de quién es? | Mi, tu, su · mis, tus, sus · es de | Nueva |
+| 4 | Misión: ¿quién es Plim? | Repaso y certificado | Nueva |
 
 ### Unidad 10. Mi día y la hora
 
