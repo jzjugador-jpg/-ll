@@ -33,8 +33,10 @@ for t in temas:
 crudo = {l: programa(l, temas) for l in LENGUAS}
 js_de = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 arte = {p.stem: 'data:image/webp;base64,' + base64.b64encode(p.read_bytes()).decode() for p in sorted((SRC / 'arte').glob('*.webp'))}
+# La interfaz en inglés: una línea por texto, «español => inglés».
+ui_en = dict(x.split(' => ', 1) for x in lee('interfaz_en.txt').splitlines() if x.strip())
 # GOOGLE_ID: solo si quieres que el botón «Conectar con Google» salga listo para todos (ver README).
-datos = f"const CRUDO={js_de(crudo)};\nconst TEMAS={js_de(temas)};\nconst GRAM={js_de(gram)};\nconst ARTE={js_de(arte)};\nconst GOOGLE_ID={js_de(os.environ.get('GOOGLE_ID', ''))};"
+datos = f"const CRUDO={js_de(crudo)};\nconst TEMAS={js_de(temas)};\nconst GRAM={js_de(gram)};\nconst ARTE={js_de(arte)};\nconst UI_EN={js_de(ui_en)};\nconst GOOGLE_ID={js_de(os.environ.get('GOOGLE_ID', ''))};"
 js = '\n'.join(lee(p.relative_to(SRC)) for p in sorted((SRC / 'js').glob('*.js')))
 assert '</script>' not in js and '</script>' not in datos
 html = lee('base.html').replace('/*CSS*/\n', lee('estilo.css')).replace('/*DATOS*/', datos).replace('/*JS*/\n', js)

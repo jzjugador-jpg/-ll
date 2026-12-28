@@ -5,6 +5,7 @@ Es **un solo archivo** (`index.html`): sin servidor, sin cuentas y sin costo.
 
 ## Qué hace
 
+- **Toda la aplicación está en español y en inglés**: menús, avisos, tutorial y notas para el profesor. Se cambia en la bienvenida, en el menú (ES / EN) o en Ajustes, sin tocar los datos. No depende de lo que se enseña ni de la lengua del estudiante. Quien entra por primera vez la ve en el idioma de su navegador.
 - **Al entrar pregunta qué enseñas**: español, inglés o los dos. Se cambia en Ajustes.
 - El tutor agrega a sus estudiantes y crea las clases dentro de cada uno.
 - Elige un tema (6 niveles, de A1.1 a B1.2, con 6 temas de 4 clases cada uno, en los dos idiomas) y la clase sale armada. Cada tarjeta dice qué **gramática** y qué **vocabulario** trae.
@@ -76,6 +77,7 @@ python3 armar.py
 ```
 
 - `src/base.html`, `src/estilo.css`, `src/js/*.js`: la página. Los archivos de `js` se unen en orden alfabético; `6-acciones.js` va al final.
+- `src/interfaz_en.txt`: el inglés de los menús, una línea por texto (`español => inglés`). En el código, los textos van en español dentro de `ui('…')`; si falta la traducción, sale en español.
 - `src/es.txt`, `src/en.txt`: los temas (título, gramática, vocabulario, palabras, frases, preguntas).
 - `src/es_exp.txt`, `src/en_exp.txt`: ejemplos, errores típicos y comparación.
 - `src/temas/*.txt`: explicaciones, historias, misiones y ayudas para hablar. `python3 src/temas.py` revisa que no falte nada.

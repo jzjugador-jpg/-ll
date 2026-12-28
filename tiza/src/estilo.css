@@ -193,3 +193,6 @@ div.ex-o .ex-n:before{content:none}div.ex-o .ex-n{color:inherit}div.ex-c{display
 .tg small{margin-left:8px}.bplan>span{min-width:62px}
 @media(max-width:560px){.cab .f{gap:8px}.cab .f>button,.cab .f>.btn{padding-inline:14px}}
 .ex.ex-c{display:grid!important}
+/* botón de idioma de la interfaz */
+.lui i{font-style:normal;font-size:11px;font-weight:800;width:22px;height:22px;border-radius:6px;background:var(--sur);color:var(--ink);display:grid;place-items:center;flex:none}#movil .lui{padding:8px 10px;margin-left:auto;flex:none;width:auto;min-height:44px;background:none}#movil .lui span{display:none}#movil .lui i{width:30px;height:30px;font-size:13px}#movil .lui~*{margin-left:0}.lui1{justify-self:end;width:100%;display:flex;justify-content:flex-end}
+@media(max-width:560px){.cab .f .btn{padding-inline:12px}}

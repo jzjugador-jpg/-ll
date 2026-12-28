@@ -1,3 +1,10 @@
+/* ---------- idioma de la interfaz ----------
+   Los textos se escriben en español dentro de ui('…'); su inglés está en src/interfaz_en.txt. Al cambiarlo, la página se abre de nuevo.
+   Quien ya tenía datos sigue en español; quien entra por primera vez, en el idioma de su navegador. */
+const LUI=(()=>{try{const x=JSON.parse(localStorage.getItem('tiza_v1'));if(x&&x.cfg&&['es','en'].includes(x.cfg.ui))return x.cfg.ui;if(x&&x.alumnos&&x.alumnos.length)return'es'}catch(e){}return/^(es|ca|gl|eu)\b/i.test(navigator.language||'es')?'es':'en'})();
+/* ui(texto, …huecos): {0}, {1}… */
+const ui=(k,...a)=>(LUI==='en'&&tieneUi(k)?UI_EN[k]:k).replace(/\{(\d)\}/g,(m,i)=>a[i]??m), tieneUi=k=>Object.prototype.hasOwnProperty.call(UI_EN,k);
+document.documentElement.lang=LUI;
 /* ---------- utilidades ---------- */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -5,9 +12,11 @@ const id8=()=>Math.random().toString(36).slice(2,10), pad=n=>String(n).padStart(
 const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, hoy=()=>iso(new Date());
 const masDias=(f,n)=>{const d=new Date(f+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
 const lunesDe=f=>masDias(f,-((new Date(f+'T12:00').getDay()+6)%7));
-const fechaTxt=(f,l='es',largo)=>new Date(f+'T12:00').toLocaleDateString(l==='en'?'en-US':'es',largo?{weekday:'long',day:'numeric',month:'long'}:{weekday:'short',day:'numeric',month:'short'});
-const diaCorto=f=>{const d=new Date(f+'T12:00');return may(d.toLocaleDateString('es',{weekday:'short'}).replace('.',''))+' '+d.getDate()};
-const cuando=f=>f===hoy()?'Hoy':f===masDias(hoy(),1)?'Mañana':f===masDias(hoy(),-1)?'Ayer':fechaTxt(f);
+const fechaTxt=(f,l=LUI,largo)=>new Date(f+'T12:00').toLocaleDateString(l==='en'?'en-US':'es',largo?{weekday:'long',day:'numeric',month:'long'}:{weekday:'short',day:'numeric',month:'short'});
+const diaCorto=f=>{const d=new Date(f+'T12:00');return may(d.toLocaleDateString(LUI==='en'?'en-US':'es',{weekday:'short'}).replace('.',''))+' '+d.getDate()};
+const cuando=f=>f===hoy()?ui('Hoy'):f===masDias(hoy(),1)?ui('Mañana'):f===masDias(hoy(),-1)?ui('Ayer'):fechaTxt(f);
+/* La misma fecha en medio de una frase: «para mañana», «due Tue, Dec 30». */
+const cuandoM=f=>LUI==='es'||Math.abs(new Date(f+'T12:00')-new Date(hoy()+'T12:00'))<1.5*864e5?cuando(f).toLowerCase():cuando(f);
 const baraja=(a,r=Math.random)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const semilla=s=>{let h=1779033703;for(const c of s)h=Math.imul(h^c.charCodeAt(0),3432918353);return()=>{h=Math.imul(h^(h>>>16),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296}};
 const norm=s=>s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,'').trim();
@@ -15,15 +24,15 @@ const may=s=>s.charAt(0).toUpperCase()+s.slice(1), plural=(n,u,v)=>n===1?u:v;
 const lineas=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
 const porFecha=(a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora);
 function aviso(t){const e=$('#aviso');e.textContent=t;e.hidden=false;clearTimeout(aviso.t);aviso.t=setTimeout(()=>e.hidden=true,3200)}
-function copiar(t){const ok=()=>aviso('Copiado. Pégalo donde quieras.');if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,()=>copiaVieja(t,ok));else copiaVieja(t,ok)}
-function copiaVieja(t,ok){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity=0;document.body.append(a);a.select();try{document.execCommand('copy');ok()}catch(e){aviso('No se pudo copiar.')}a.remove()}
+function copiar(t){const ok=()=>aviso(ui('Copiado. Pégalo donde quieras.'));if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,()=>copiaVieja(t,ok));else copiaVieja(t,ok)}
+function copiaVieja(t,ok){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity=0;document.body.append(a);a.select();try{document.execCommand('copy');ok()}catch(e){aviso(ui('No se pudo copiar.'))}a.remove()}
 const ICO={inicio:'M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z',agenda:'M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 11h16M8 3v5M16 3v5',gente:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 4.500a3.500 3.500 0 0 1 0 6.200M18 14.500c1.900.9 3 2.900 3 5.500',ayuda:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.3-1 .8-1 1.700M12 16.800v.1',mas:'M12 5v14M5 12h14',atras:'M15 5l-7 7 7 7',ajustes:'M4 7h9M17 7h3M4 17h3M11 17h9M15 9.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM9 19.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',lapiz:'M5 19l1-4L16 5l3 3L9 18z',listo:'M5 12.500l4.500 4.500L19 7.500',dar:'M8 5l11 7-11 7z',copia:'M12 4v11M7.500 10.500L12 15l4.500-4.500M5 19h14'};
 const ico=(n,t=22)=>`<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[n]}"/></svg>`;
 
 /* ---------- programa: niveles y unidades, con el orden de Biblioteca ELE ---------- */
 const NIV=['A1.1','A1.2','A2.1','A2.2','B1.1','B1.2'], NIVC=['#FFC933','#FF9A4D','#FF7FA8','#A98BFF','#63B3FF','#3FCBB4'];
-const NIVN=['Empieza de cero','Habla de su mundo','Cuenta su vida','Se defiende solo','Se explica bien','Dice lo que piensa'];
-const LENG=['es','en'], IDIOMA={es:'español',en:'inglés'}, SIGLA={es:'ES',en:'EN'}, otra=l=>l==='es'?'en':'es';
+const NIVN=[ui('Empieza de cero'),ui('Habla de su mundo'),ui('Cuenta su vida'),ui('Se defiende solo'),ui('Se explica bien'),ui('Dice lo que piensa')];
+const LENG=['es','en'], IDIOMA_ES={es:'español',en:'inglés'}, IDIOMA={es:ui('español'),en:ui('inglés')}, SIGLA={es:'ES',en:'EN'}, otra=l=>l==='es'?'en':'es';
 /* El curso de español y el de inglés tienen los mismos 36 temas en el mismo orden: cada texto es la traducción del otro. */
 const EMO={}, PROG={}, TRAD={es:new Map(),en:new Map()}, AYUDA={es:new Map(),en:new Map()};
 {const filas={},pals={};for(const l of LENG){filas[l]=CRUDO[l].split('\n').map(x=>x.split('|'));pals[l]=filas[l].map(f=>f[5].split(',').map(w=>{const k=w.indexOf(' ');return[w.slice(0,k),w.slice(k+1)]}))}
@@ -35,7 +44,7 @@ const EMO={}, PROG={}, TRAD={es:new Map(),en:new Map()}, AYUDA={es:new Map(),en:
 /* Si cambian el idioma de un estudiante, sus clases viejas conservan su tema. */
 const uni=(l,id)=>PROG[l].find(u=>u.id===id)||PROG[otra(l)].find(u=>u.id===id), gemela=(l,u)=>PROG[otra(l)][u.i];
 /* La clase tiene cuatro paradas, siempre en este orden. Cada una tiene su color en toda la aplicación. */
-const PARADAS=[{k:'calienta',n:'Calienta',c:'#e8710a',d:'Rompe el hielo y repasa.'},{k:'aprende',n:'Aprende',c:'#257de0',d:'Palabras, historia y explicación.'},{k:'juega',n:'Practica',c:'#e0457f',d:'Juegos para usarlo.'},{k:'habla',n:'Habla',c:'#008a17',d:'Lo usa de verdad.'}];
+const PARADAS=[{k:'calienta',n:ui('Calienta'),c:'#e8710a',d:ui('Rompe el hielo y repasa.')},{k:'aprende',n:ui('Aprende'),c:'#257de0',d:ui('Palabras, historia y explicación.')},{k:'juega',n:ui('Practica'),c:'#e0457f',d:ui('Juegos para usarlo.')},{k:'habla',n:ui('Habla'),c:'#008a17',d:ui('Lo usa de verdad.')}];
 /* Actividades: parada, minutos y dibujo. El tutor apaga o enciende las que quiera. */
 const ACT={rueda:{p:0,m:4,i:'i_rueda'},repaso:{p:0,m:4,i:'i_repaso'},palabras:{p:1,m:6,i:'i_palabras'},historia:{p:1,m:6,i:'i_historia'},regla:{p:1,m:7,i:'i_regla'},
   memoria:{p:2,m:4,i:'i_memoria'},cual:{p:2,m:4,i:'i_cual'},escucha:{p:2,m:4,i:'i_escucha'},falta:{p:2,m:5,i:'i_falta'},ordena:{p:2,m:5,i:'i_ordena'},caza:{p:2,m:4,i:'i_caza'},traduce:{p:2,m:5,i:'i_traduce'},
@@ -46,9 +55,9 @@ function apagadas(formato,n,dur){const peq=formato==='peque',v=(peq?RUEDA_J:RUED
   if(dur<=30)on=['repaso','palabras','regla',v[0],'mision','charla'];else if(dur<45)on=on.filter(k=>k!==v[2]&&k!=='rueda');return ACTS.filter(k=>!on.includes(k))}
 
 /* Las piezas de «En este pueblo…»: lugares, vecinos y lo que pasa en cada escena. */
-const LUG={plaza:'Plaza',noche:'De noche',casa:'Casa',colegio:'Colegio',mercado:'Mercado',campo:'Campo',playa:'Playa',espacio:'Espacio'};
-const VEC={pa:['panadero','Panadero'],ab:['abuela','Abuela'],na:['nina','Niña'],no:['nino','Niño'],al:['alcaldesa','Alcaldesa'],ca:['cartero','Cartero'],he:['heroe','Estudiante'],pe:['perro','Perro']};
-const ACCI={quieto:['💬','Hablan'],salta:['⬆️','Saltan'],corre:['🏃','Corren'],entra:['🚪','Llegan'],baila:['🕺','Bailan'],tiembla:['😱','Tiemblan'],crece:['🎈','Crecen'],gira:['🌀','Giran'],cae:['🪂','Caen'],llueve:['🌧️','Llueven cosas']};
+const LUG={plaza:ui('Plaza'),noche:ui('De noche'),casa:ui('Casa'),colegio:ui('Colegio'),mercado:ui('Mercado'),campo:ui('Campo'),playa:ui('Playa'),espacio:ui('Espacio')};
+const VEC={pa:['panadero',ui('Panadero')],ab:['abuela',ui('Abuela')],na:['nina',ui('Niña')],no:['nino',ui('Niño')],al:['alcaldesa',ui('Alcaldesa')],ca:['cartero',ui('Cartero')],he:['heroe',ui('Estudiante')],pe:['perro',ui('Perro')]};
+const ACCI={quieto:['💬',ui('Hablan')],salta:['⬆️',ui('Saltan')],corre:['🏃',ui('Corren')],entra:['🚪',ui('Llegan')],baila:['🕺',ui('Bailan')],tiembla:['😱',ui('Tiemblan')],crece:['🎈',ui('Crecen')],gira:['🌀',ui('Giran')],cae:['🪂',ui('Caen')],llueve:['🌧️',ui('Llueven cosas')]};
 function limpiaHist(v){const tx=(x,n)=>typeof x==='string'?x.slice(0,n):'',tiene=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   return(Array.isArray(v)?v:[]).filter(e=>e&&typeof e==='object').slice(0,8).map(e=>({l:tiene(LUG,e.l)?e.l:'plaza',q:(Array.isArray(e.q)?e.q:[]).filter(k=>typeof k==='string'&&tiene(VEC,k.replace('+',''))).slice(0,5),c:tx(e.c,24),a:tiene(ACCI,e.a)?e.a:'quieto',s:tx(e.s,24),t:tx(e.t,240),u:tx(e.u,240)}))}
 
@@ -71,11 +80,12 @@ function sanear(x){if(!x||x.v!==1||!Array.isArray(x.alumnos)||!Array.isArray(x.c
     o.sin=typeof c.ex==='string'&&Array.isArray(c.sin)?ACTS.filter(k=>c.sin.includes(k)):apagadas(o.formato,0,o.dur); // las clases de versiones anteriores reciben las actividades nuevas
     if(q)o.res={logro:['si','casi','no'].includes(q.logro)?q.logro:'si',estrellas:num(q.estrellas),dijo:num(q.dijo),otra:num(q.otra),min:num(q.min),texto:txt(q.texto,4000),nota:txt(q.nota),palOk:cortas(q.palOk),palMal:cortas(q.palMal),fr:par(q.fr),hab:hab(q.hab)};return o});
   const cids=new Set(clases.map(c=>c.id));
-  const g=x.cfg&&typeof x.cfg==='object'?x.cfg:{},cfg={...(['es','en','ambos'].includes(g.idi)?{idi:g.idi}:{}),...(num(g.dur)?{dur:num(g.dur)}:{}),...(txt(g.gid)?{gid:txt(g.gid,200).trim()}:{}),cal:{}};
+  const g=x.cfg&&typeof x.cfg==='object'?x.cfg:{},cfg={...(['es','en','ambos'].includes(g.idi)?{idi:g.idi}:{}),...(['es','en'].includes(g.ui)?{ui:g.ui}:{}),...(num(g.dur)?{dur:num(g.dur)}:{}),...(txt(g.gid)?{gid:txt(g.gid,200).trim()}:{}),cal:{}};
   if(g.cal&&typeof g.cal==='object')for(const k of Object.keys(g.cal).slice(0,200))if(g.cal[k]==='no'||ids.has(idOk(g.cal[k])))cfg.cal[k.slice(0,120)]=idOk(g.cal[k]);
   return{v:1,profe:txt(x.profe,60),cfg,alumnos,clases,copia:num(x.copia),tareas:x.tareas.filter(t=>t&&idOk(t.id)&&ids.has(idOk(t.alumnoId))).map(t=>({id:idOk(t.id),alumnoId:idOk(t.alumnoId),claseId:cids.has(idOk(t.claseId))?idOk(t.claseId):'',titulo:txt(t.titulo,120),para:fecha(t.para),hecha:!!t.hecha,...(t.res&&typeof t.res==='object'?{res:{f:fecha(t.res.f),ok:cortas(t.res.ok),mal:cortas(t.res.mal),fr:par(t.res.fr),textos:lst(t.res.textos),sem:[0,1,2].includes(t.res.sem)?t.res.sem:-1,nota:['bien','regular','mal'].includes(t.res.nota)?t.res.nota:'',modo:t.res.modo==='manual'?'manual':'enlace',arch:txt(t.res.arch,120),hab:hab(t.res.hab),dias:Math.min(3,num(t.res.dias))}}:{})}))}}
 let S=(()=>{try{const x=sanear(JSON.parse(localStorage.getItem(CLAVE)));if(x)return x}catch(e){}return NUEVO()})();
-function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify(S))}catch(e){aviso('Este navegador no deja guardar. Descarga una copia antes de salir.')}}
+S.cfg.ui=LUI; // queda guardado con el primer cambio, así no salta de idioma en la próxima visita
+function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify(S))}catch(e){aviso(ui('Este navegador no deja guardar. Descarga una copia antes de salir.'))}}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 const A=id=>S.alumnos.find(a=>a.id===id), C0=id=>S.clases.find(c=>c.id===id);
 let BORR=null; // clase recién creada: vive en memoria hasta que el profe toca «Guardar»
@@ -164,29 +174,31 @@ function pintar(){const r=ruta(),k=Object.prototype.hasOwnProperty.call(V,r[0])?
   const kk=rutaTxt()+(M?`|${M.act}|${M.d?M.d.i+'|'+M.d.habla:''}`:'')+(T?`|${T.dia}|${T.paso}|${T.d?T.d.i:''}`:'');
   app.className=(sinMarco?'':'marco')+(kk===clave?' quieto':'');clave=kk;app.innerHTML=sinMarco?html:marco(html);previaInforme();PUEBLO.monta();if(foco){const n=$(foco);n&&n.focus({preventScroll:true})}
   if(antes!==rutaTxt()){scrollTo(0,0);antes=rutaTxt();$$('.confeti').forEach(e=>e.remove())}
-  document.title=(($('h1')&&$('h1').textContent)||'Inicio')+' · Tiza'}
+  document.title=(($('h1')&&$('h1').textContent)||ui('Inicio'))+' · Tiza'}
 addEventListener('hashchange',pintar);
+/* Botón para ver Tiza en el otro idioma. Se nombra en ese idioma, para que lo encuentre quien no entiende este. */
+const botUi=`<button class="op lui" data-a="idiUi" data-v="${otra(LUI)}" lang="${otra(LUI)}"><i>${SIGLA[otra(LUI)]}</i><span>${LUI==='es'?'English':'Español'}</span></button>`;
 function marco(html){const r=ruta(),al=alumnoActual(),k=r[0]||'inicio',cur=(...xs)=>xs.includes(k)?' aria-current="page"':'',gente=al||['alumnos','nuevo-alumno','para-quien'].includes(k);
-  return`<header id="movil"><a class="logo" href="#inicio"><i>T</i>Tiza</a><button class="t" data-a="guia">${ico('ayuda',20)}Cómo se usa</button></header>
+  return`<header id="movil"><a class="logo" href="#inicio"><i>T</i>Tiza</a><button class="t" data-a="guia">${ico('ayuda',20)}${ui('Cómo se usa')}</button>${botUi}</header>
 <aside id="lado"><a class="logo" href="#inicio"><i>T</i>Tiza</a>
-<nav aria-label="Principal"><a class="op" href="#inicio"${cur('inicio')}>${ico('inicio')}<span>Inicio</span></a><a class="op" href="#agenda"${cur('agenda','calendario')}>${ico('agenda')}<span>Agenda</span></a></nav>
-<nav aria-label="Estudiantes"><div class="tit"><a href="#alumnos" style="width:auto;padding:0 6px;margin-left:-6px;border-radius:8px">Estudiantes</a><a href="#nuevo-alumno" aria-label="Nuevo estudiante" title="Nuevo estudiante">${ico('mas',20)}</a></div>${S.alumnos.map(a=>`<a class="op" href="#alumno/${a.id}"${al===a.id?' aria-current="page"':''}>${ava(a,26)}<span>${esc(a.nombre)}</span></a>`).join('')}</nav>
-<div class="fin"><button class="op" data-a="guia">${ico('ayuda')}<span>Cómo se usa</span></button><a class="op" href="#ajustes" data-g="ajustes"${cur('ajustes','copia')}>${ico('ajustes')}<span>Ajustes</span></a></div></aside>
+<nav aria-label="${ui('Principal')}"><a class="op" href="#inicio"${cur('inicio')}>${ico('inicio')}<span>${ui('Inicio')}</span></a><a class="op" href="#agenda"${cur('agenda','calendario')}>${ico('agenda')}<span>${ui('Agenda')}</span></a></nav>
+<nav aria-label="${ui('Estudiantes')}"><div class="tit"><a href="#alumnos" style="width:auto;padding:0 6px;margin-left:-6px;border-radius:8px">${ui('Estudiantes')}</a><a href="#nuevo-alumno" aria-label="${ui('Nuevo estudiante')}" title="${ui('Nuevo estudiante')}">${ico('mas',20)}</a></div>${S.alumnos.map(a=>`<a class="op" href="#alumno/${a.id}"${al===a.id?' aria-current="page"':''}>${ava(a,26)}<span>${esc(a.nombre)}</span></a>`).join('')}</nav>
+<div class="fin"><button class="op" data-a="guia">${ico('ayuda')}<span>${ui('Cómo se usa')}</span></button><a class="op" href="#ajustes" data-g="ajustes"${cur('ajustes','copia')}>${ico('ajustes')}<span>${ui('Ajustes')}</span></a>${botUi}</div></aside>
 <main>${html}</main>
-<nav id="abajo" aria-label="Principal"><a href="#inicio"${cur('inicio')}>${ico('inicio',24)}Inicio</a><a href="#alumnos"${gente?' aria-current="page"':''}>${ico('gente',24)}Estudiantes</a><a href="#agenda"${cur('agenda','calendario')}>${ico('agenda',24)}Agenda</a><a href="#ajustes" data-g="ajustes"${cur('ajustes','copia')}>${ico('ajustes',24)}Ajustes</a></nav>`}
+<nav id="abajo" aria-label="${ui('Principal')}"><a href="#inicio"${cur('inicio')}>${ico('inicio',24)}${ui('Inicio')}</a><a href="#alumnos"${gente?' aria-current="page"':''}>${ico('gente',24)}${ui('Estudiantes')}</a><a href="#agenda"${cur('agenda','calendario')}>${ico('agenda',24)}${ui('Agenda')}</a><a href="#ajustes" data-g="ajustes"${cur('ajustes','copia')}>${ico('ajustes',24)}${ui('Ajustes')}</a></nav>`}
 
 /* ---------- piezas ---------- */
 /* Tres estados, cada uno con su color, su ícono y su nombre: se ven iguales en toda la aplicación. */
-const ESTADO={vacia:['Sin preparar','lapiz'],plan:['Lista para dar','dar'],dada:['Ya dada','listo']};
+const ESTADO={vacia:[ui('Sin preparar'),'lapiz'],plan:[ui('Lista para dar'),'dar'],dada:[ui('Ya dada'),'listo']};
 const etEstado=e=>`<span class="est est-${e}">${ico(ESTADO[e][1],15)}${ESTADO[e][0]}</span>`;
-const leyenda=`<div class="leyenda" data-g="leyenda" aria-label="Qué significa cada color">${Object.keys(ESTADO).map(etEstado).join('')}</div>`;
-const LOGRO={si:'Lo logró',casi:'Casi',no:'Todavía no'};
+const leyenda=`<div class="leyenda" data-g="leyenda" aria-label="${ui('Qué significa cada color')}">${Object.keys(ESTADO).map(etEstado).join('')}</div>`;
+const LOGRO={si:ui('Lo logró'),casi:ui('Casi'),no:ui('Todavía no')};
 function filaClase(c){const a=A(c.alumnoId);if(!a)return'';const vac=c.estado==='vacia',h=c.fecha<=hoy(),dada=c.estado==='dada',g=!vac&&gramDe(c,a.idioma);
-  return`<div class="fila fc fe-${c.estado}"><a class="cu" href="${vac?`#nueva/${a.id}/${c.id}`:`#clase/${c.id}`}"><span class="hora">${c.hora}</span>${ava(a,44)}<span class="v" style="gap:2px"><b>${esc(vac?'Elige qué van a ver':c.titulo)}</b><small>${esc(a.nombre)} · ${cuando(c.fecha)} · ${c.dur} min</small>${g?`<small class="lin-g">Gramática: ${esc(g)}</small>`:''}${etEstado(c.estado)}</span></a>${vac?`<a class="btn am" href="#nueva/${a.id}/${c.id}">Preparar</a>`:dada?`<span class="et ${c.res&&c.res.logro==='si'?'bien':''}">${LOGRO[(c.res&&c.res.logro)||'si']}</span>`:h?`<a class="btn p" href="#dar/${c.id}">Dar clase</a>`:''}</div>`}
+  return`<div class="fila fc fe-${c.estado}"><a class="cu" href="${vac?`#nueva/${a.id}/${c.id}`:`#clase/${c.id}`}"><span class="hora">${c.hora}</span>${ava(a,44)}<span class="v" style="gap:2px"><b>${esc(vac?ui('Elige qué van a ver'):c.titulo)}</b><small>${esc(a.nombre)} · ${cuando(c.fecha)} · ${c.dur} min</small>${g?`<small class="lin-g">${ui('Gramática:')} ${esc(g)}</small>`:''}${etEstado(c.estado)}</span></a>${vac?`<a class="btn am" href="#nueva/${a.id}/${c.id}">${ui('Preparar')}</a>`:dada?`<span class="et ${c.res&&c.res.logro==='si'?'bien':''}">${LOGRO[(c.res&&c.res.logro)||'si']}</span>`:h?`<a class="btn p" href="#dar/${c.id}">${ui('Dar clase')}</a>`:''}</div>`}
 function filaTarea(t,conNombre){const a=A(t.alumnoId),tarde=!t.hecha&&t.para<hoy(),pt=puntos(t);
-  return`<div class="fila ft${t.hecha?' ya':tarde?' tarde':''}"><a class="cu" href="#tarea/${t.id}">${conNombre?ava(a,44):dib('i_tarea')}<span class="v" style="gap:1px"><b>${esc(t.titulo)}</b><small>${conNombre?esc(a.nombre)+' · ':''}${t.hecha?'Entregada':`Para ${cuando(t.para).toLowerCase()}`}${tarde?' · <span style="color:var(--bad);font-weight:600">Atrasada</span>':''}</small></span></a>${t.hecha?`<span class="et bien">${pt||'Entregada'}</span>`:`<a class="btn" href="#tarea/${t.id}">Enviar</a>`}</div>`}
+  return`<div class="fila ft${t.hecha?' ya':tarde?' tarde':''}"><a class="cu" href="#tarea/${t.id}">${conNombre?ava(a,44):dib('i_tarea')}<span class="v" style="gap:1px"><b>${esc(t.titulo)}</b><small>${conNombre?esc(a.nombre)+' · ':''}${t.hecha?ui('Entregada'):`${ui('Para')} ${cuandoM(t.para)}`}${tarde?` · <span style="color:var(--bad);font-weight:600">${ui('Atrasada')}</span>`:''}</small></span></a>${t.hecha?`<span class="et bien">${pt||ui('Entregada')}</span>`:`<a class="btn" href="#tarea/${t.id}">${ui('Enviar')}</a>`}</div>`}
 function avisoCopia(){const dias=S.copia?Math.floor((Date.now()-S.copia)/864e5):-1;if(!S.clases.some(c=>{const a=A(c.alumnoId);return a&&!a.ej})||(dias>=0&&dias<7))return'';
-  return`<div class="caja f sep" style="margin-bottom:22px;background:var(--am);color:var(--amt)"><span style="flex:1 1 220px"><b>${dias<0?'Todavía no tienes una copia.':`Tu última copia es de hace ${dias} días.`}</b> Tus datos viven solo en este dispositivo.</span><button data-a="bajar">Descargar copia</button></div>`}
+  return`<div class="caja f sep" style="margin-bottom:22px;background:var(--am);color:var(--amt)"><span style="flex:1 1 220px"><b>${dias<0?ui('Todavía no tienes una copia.'):`${ui('Tu última copia es de hace {0} días.',dias)}`}</b> ${ui('Tus datos viven solo en este dispositivo.')}</span><button data-a="bajar">${ui('Descargar copia')}</button></div>`}
 const idiTxt=a=>may(IDIOMA[a.idioma]);
 const tarjetaAl=(a,g)=>`<a class="tarjeta" href="#alumno/${a.id}"${g?' data-g="alumno"':''}>${ava(a,46)}<span class="v" style="gap:3px"><b>${esc(a.nombre)}</b><span class="f" style="gap:6px"><span class="et idi-${a.idioma}">${idiTxt(a)}</span><span class="et nv" style="--nv:${NIVC[Math.max(0,NIV.indexOf(a.nivel))]}">${a.nivel}</span></span></span></a>`;
-const tarjetaMas=`<a class="tarjeta mas" href="#nuevo-alumno" data-g="nuevo"><i>+</i>Nuevo estudiante</a>`;
+const tarjetaMas=`<a class="tarjeta mas" href="#nuevo-alumno" data-g="nuevo"><i>+</i>${ui('Nuevo estudiante')}</a>`;
