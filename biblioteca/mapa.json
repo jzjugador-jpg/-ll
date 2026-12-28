@@ -113,10 +113,10 @@
      "antes": "Un / una, el / la.",
      "puede": "Dice dónde está una cosa y qué hay en su cuarto.",
      "clases": [
-      "La casa de Tomate",
-      "Debajo, encima, dentro",
-      "¿Hay o está?",
-      "Misión: el cuarto del desastre"
+      "casa-1-la-casa-de-tomate",
+      "casa-2-debajo-encima-dentro",
+      "casa-3-hay-o-esta",
+      "casa-4-mision-el-cuarto-del-desastre"
      ]
     },
     {

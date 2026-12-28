@@ -142,7 +142,6 @@ Object.assign(EN, {"¡El restaurante está abierto y nadie habla! ¡Qué raro!":
 "¿Qué fruta hay hoy en tu casa?":"What fruit is there in your house today?",
 "¿Quién compra la fruta en tu casa?":"Who buys the fruit in your house?",
 "¿Y tú, profe? ¿Qué fruta hay en tu casa?":"And you, teacher? What fruit is there in your house?",
-"¿Qué cosa pierdes siempre en casa?":"What do you always lose at home?",
 "Se van. Buscan una vida mejor.":"They leave. They're looking for a better life.",
 "Las tengo yo. Te las llevo el martes.":"I've got them. I'll bring them to you on Tuesday.",
 "¿Dónde lo encuentras al final?":"Where do you find it in the end?",

@@ -104,7 +104,6 @@ Object.assign(EN, {"¡Una tienda de juguetes! Pero el pulpo no sabe contar. ¿T�
 "¡Riiing, riiing! ¡Hay una llamada! ¡Hay dos!":"Riiing, riiing! There is a call! There are two!",
 "Hay seis llamadas perdidas. Cinco son de la abuela.":"There are six missed calls. Five are from Grandma.",
 "Haz como si llamas: «¿Hola? ¿Qué tal?».":"Pretend to call: “Hello? How are you?”.",
-"¿Y tú, profe? ¿A quién llamas?":"And you, teacher? Who do you call?",
 "¿Tú llamas o mandas mensajes?":"Do you call or send messages?",
 "¿Cuántos mensajes hay en tu móvil sin leer?":"How many unread messages are there on your phone?",
 "¡Llueven números! ¡Abre las patas!":"It's raining numbers! Open your legs wide!",

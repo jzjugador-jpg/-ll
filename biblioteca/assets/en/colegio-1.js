@@ -96,7 +96,6 @@ Object.assign(EN, {"¡Estoy vacía! ¡Ni un lápiz! ¡Alerta, alerta!":"I'm empt
 "¡Yo tengo ocho estuches! ¡Los he perdido todos!":"I have eight pencil cases! I've lost them all!",
 "Memoria de pulpo: excelente. Recuerdo que he olvidado algo.":"Octopus memory: excellent. I remember that I've forgotten something.",
 "¿Cuál es tu color favorito para pintar?":"What's your favourite colour to draw with?",
-"¿Y tú, profe? ¿Qué hay en tu mesa?":"And you, teacher? What's on your desk?",
 "Hay un planeta lleno de bolis. Un día iremos.":"There's a planet full of pens. One day we'll go.",
 "Te odio con cariño. Con ocho cariños.":"I hate you with love. With eight loves.",
 "Inventa: ¿adónde van las cosas perdidas?":"Make it up: where do lost things go?",

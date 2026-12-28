@@ -95,7 +95,6 @@ Object.assign(EN, {"Una dragona, un álbum de fotos… ¡y todas las fotos está
 "¡La magia! ¡La magia de la lavadora!":"Magic! The magic of the washing machine!",
 "¿Y tú? ¿Qué haces en casa para ayudar?":"And you? What do you do to help at home?",
 "¿Y en tu casa, profe? ¿Quién lava?":"And in your home, teacher? Who does the washing?",
-"¿Qué tarea de casa odias más?":"Which chore do you hate the most?",
 "Si total, vuelves a dormir. Lógico.":"You're just going to sleep in it again. Makes sense.",
 "Los platos vuelven. Siempre vuelven.":"The dishes come back. They always come back.",
 "Yo la lavo; tú la tiras al suelo. Equipo.":"I wash them; you throw them on the floor. Teamwork.",

@@ -114,7 +114,6 @@ Object.assign(EN, {"¡Hoy se abre el colegio! ¡Vienen todos! ¡Y el timbre no s
 "¡Como «almohada»! ¡Mi palabra favorita!":"Like “almohada” (pillow)! My favourite word!",
 "Di tres palabras con tu letra.":"Say three words with your letter.",
 "¿Y tú, profe? ¿Con qué letra empieza tu nombre?":"And you, teacher? What letter does your name start with?",
-"¿Tienes miedo a la oscuridad?":"Are you afraid of the dark?",
 "Yo vivo en un saco. Es oscuridad con cuerda.":"I live in a sack. It's darkness with a string.",
 "Normal. La silla con ropa siempre parece alguien.":"Normal. The chair with clothes on always looks like somebody.",
 "Y de paso miras el móvil. Una hora.":"And while you're there, you look at the phone. For an hour.",

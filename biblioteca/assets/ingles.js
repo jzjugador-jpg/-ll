@@ -21,14 +21,14 @@ function eng(t) {
   const P = t.match(/[^.!?…]+(?:[.!?…]+[»”]?|$)/g); if (P && P.length > 1) for (let i = P.length - 1; i > 0; i--) { const x = P.slice(0, i).join('').trim(), y = P.slice(i).join('').trim(), A = x in EN ? EN[x] : null; if (A !== null) { const B = eng(y); if (B !== null) return A + ' ' + B; } }
   return null;
 }
-const FUERA = '.nota,.plan,.modos,.nom,svg,script,style,.dano,#be', CAJAS = 'button,input,p,h1,h2,h3,li,div,label,small,section,ul,form,aside,em';
+const FUERA = '.nota,.plan,.modos,.nom,svg,script,style,.dano,#be,.co-n,.co-a', CAJAS = 'button,input,p,h1,h2,h3,li,div,label,small,section,ul,form,aside,em';
 const lee = e => [...e.childNodes].map(n => n.nodeType === 3 ? n.data : n.nodeType !== 1 || n.matches('i,svg') ? '' : n.classList.contains('hueco') && n.textContent === '?' ? '___' : lee(n)).join('');
 function traduce(e) {
   if (e.matches(FUERA)) return; const pon = t => { if (t) e.dataset.en = t; }; if (e.tagName === 'INPUT') { if (e.placeholder && !e.dataset.es) { const x = eng(e.placeholder); if (x) { e.dataset.es = e.placeholder; e.placeholder += ' · ' + x; } } return; }
   if (!e.textContent.trim()) { [...e.children].forEach(traduce); return; }
   if (e.matches('.hue,.fichas')) { e.querySelectorAll('b,span:not(.aro)').forEach(traduce); return; }
   if (!e.querySelector(CAJAS)) { const t = nk(lee(e)); if (!t) return; const r = eng(t); if (r !== null) return pon(r); const H = [...e.childNodes].filter(n => n.textContent.trim() && n.nodeType !== 8), L = H.length > 1 ? H.map(n => eng(n.textContent)) : [null]; if (!L.includes(null)) return pon(L.join(' ')); SINEN.add(t); return; }
-  const s = [...e.childNodes].filter(n => n.nodeType === 3 || (n.nodeType === 1 && n.matches('.va,.vb,.hueco') )), t = nk(s.map(n => n.nodeType === 1 && n.matches('.hueco') ? '___' : n.textContent).join('')); if (t) { const r = eng(t); r === null ? SINEN.add(t) : pon(r); }
+  const s = [...e.childNodes].filter(n => n.nodeType === 3 || (n.nodeType === 1 && n.matches('.va,.vb,.jt,.hueco') )), t = nk(s.map(n => n.nodeType === 1 && n.matches('.hueco') ? '___' : n.textContent).join('')); if (t) { const r = eng(t); r === null ? SINEN.add(t) : pon(r); }
   [...e.children].forEach(c => { if (!s.includes(c)) traduce(c); });
 }
 let PEND = 0; const VE = () => document.body.classList.contains('ver-en');
