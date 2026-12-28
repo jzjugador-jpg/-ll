@@ -131,7 +131,6 @@ Object.assign(EN, {"¿Se puede grabar un «muy bonito»? ¡Vamos a probar!":"Can
 "¿Cuál? Apuesto a que la dices tú también.":"Which one? I bet you say it too.",
 "Perfecto. Las manías se graban muy bien.":"Perfect. Quirks are great on film.",
 "Descríbelo solo con acciones. Yo digo cómo es.":"Describe them only with actions. I'll say what they're like.",
-"¿Y tú, profe? ¿Qué manía tienes?":"And you, teacher? What quirk do you have?",
 "Llegas a una isla nueva. Todo es rarísimo. ¿Cómo lo cuentas?":"You arrive on a new island. Everything is really strange. How do you tell it?",
 "Bajas del tren. Un señor te da dos besos. ¿Cómo lo cuentas?":"You get off the train. A man gives you two kisses. How do you tell it?",
 "Un señor me dio dos besos y yo me quedé como una estatua.":"A man gave me two kisses and I stood there like a statue.",

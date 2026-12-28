@@ -132,7 +132,6 @@ Object.assign(EN, {"Alguien ha robado todas las tiritas del hospital. ¿Quién h
 "porque ha ganado un concurso de queso.":"because they won a cheese contest.",
 "El ladrón escribe notas muy raras. ¿Las leemos en voz alta?":"The thief writes very strange notes. Shall we read them aloud?",
 "El ladrón deja mensajes en clave. O no sabe escribir. Léelos tú.":"The thief leaves coded messages. Or he can't write. You read them.",
-"¿Qué es lo más raro que has comido?":"What's the strangest thing you've eaten?",
 "¿Limpio o sucio? Es importante.":"Clean or dirty? It's important.",
 "¿Y qué cara has puesto? ¡Quiero verla!":"And what face did you make? I want to see it!",
 "¿Qué es lo más absurdo que has hecho esta semana?":"What's the most absurd thing you've done this week?",

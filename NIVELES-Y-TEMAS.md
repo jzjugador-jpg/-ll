@@ -4,9 +4,9 @@ La ruta va de cero a B1: 6 niveles, 36 unidades y 144 clases. Cada unidad tiene 
 
 ## Cómo va cada clase
 
-- **Nueva** (20): ya tiene el diseño nuevo, con modo Peque y Teen.
-- **Diseño antiguo** (35): se puede usar, pero falta adaptarla.
-- **Por hacer** (89): tiene sitio y tema, pero todavía no existe.
+- **Nueva** (24): ya tiene el diseño nuevo, con modo Peque y Teen.
+- **Diseño antiguo** (32): se puede usar, pero falta adaptarla.
+- **Por hacer** (88): tiene sitio y tema, pero todavía no existe.
 
 Estas cuentas son de las clases principales. La miniserie de B1.1 y el material extra van aparte.
 
@@ -113,17 +113,25 @@ Se presenta, nombra lo que tiene cerca y dice lo que le gusta.
 
 ### Unidad 5. La comida que me gusta
 
-- **Gramática:** quiero · como · me gusta / me gustan
-- **Vocabulario:** frutas, verduras, comidas y bebidas
+- **Gramática:** quiero · como · bebo · me gusta / me gustan
+- **Vocabulario:** frutas, verduras, comidas, bebidas y restaurante
 - **Antes debe saber:** Colores y plural.
 - **Al terminar:** Pide lo que quiere y dice qué le gusta y qué no.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | Momo y las frutas | Nombra diez frutas con su color y pide una diciendo «yo quiero la manzana roja». | Diseño antiguo |
-| 2 | Momo y la huerta · Parte 2 | Nombra diez verduras con su color y dice lo que come, distinguiendo comer de querer. | Diseño antiguo |
-| 3 | El Marcador · me gusta y me gustan | Dice lo que le gusta y lo que no, eligiendo bien entre «me gusta» y «me gustan». | Diseño antiguo |
-| 4 | Misión: el restaurante | — | Por hacer |
+| 1 | El restaurante en silencio | Nombra diez frutas y pide lo que quiere: «Quiero una pera, por favor». | Nueva |
+| 2 | ¿Comes o bebes? | Nombra verduras, comidas y bebidas y dice qué come y qué bebe. | Nueva |
+| 3 | Corazones en el plato | Dice qué le gusta y qué no: «Me gusta el helado», «No me gustan las cebollas». | Nueva |
+| 4 | Misión: el restaurante | Pide lo que quiere y dice qué le gusta y qué no. | Nueva |
+
+**Más material de este tema**
+
+| Clase | Qué se trabaja | Estado |
+|---|---|---|
+| Momo y las frutas | Nombra diez frutas con su color y pide una diciendo «yo quiero la manzana roja». | Diseño antiguo |
+| Momo y la huerta · Parte 2 | Nombra diez verduras con su color y dice lo que come, distinguiendo comer de querer. | Diseño antiguo |
+| El Marcador · me gusta y me gustan | Dice lo que le gusta y lo que no, eligiendo bien entre «me gusta» y «me gustan». | Diseño antiguo |
 
 ### Unidad 6. Mi colegio
 

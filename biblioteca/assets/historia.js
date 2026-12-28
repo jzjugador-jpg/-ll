@@ -3,7 +3,7 @@
    y la gramática se cuenta con una metáfora que se puede tocar (juego «metafora»).
    Nada se guarda: lo que cuenta el alumno vive en S.cuenta mientras la clase está abierta. */
 S.cuenta = {}; const VISTO = new Set(), HABLADO = new Set();
-const qv = n => n.split(/[-:]/)[0], dat = (a, k) => a && a[k] && (a[k][S.modo] || null);
+const qv = n => n.split(/[-:]/)[0].replace(/^lal\d/, 'lal'), dat = (a, k) => a && a[k] && (a[k][S.modo] || null);
 /* las palabras van saliendo una a una, como si las dijera */
 const palabras = t => pl(t).split(' ').map((w, i) => `<span style="animation-delay:${i * 75}ms">${esc(w)}</span>`).join(' ');
 

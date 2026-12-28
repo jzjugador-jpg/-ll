@@ -132,6 +132,22 @@ Los monstruos con nombre (`m_pego`, `m_uno`…) se montan con piezas pequeñas d
 
 **El secreto (no lo cuentes antes de la clase 4):** Lalo cree que ya no tiene color propio, pero su nariz cambia con lo que siente desde la primera clase.
 
+## El restaurante de Momo (La comida que me gusta)
+
+Está en `assets/comida.js` y `assets/comida.css`. Solo lo cargan las clases `comida-…`, siempre **después** de `tienda.js`, `familia.js` y `cuerpo.js`.
+
+- Metáfora `iman`: QUIERO es un imán y la comida viene volando. `{v: quién, y: 'yo', 'tú'…, c: comida, f: forma del verbo, no: 1 si no la quiere}`. En esta unidad sustituye al `iman` de `familia.js`, que es otra cosa.
+- Metáfora `dentro`: la boca tiene dos puertas, dientes (COMO) y pajita (BEBO). `{v: lo que entra, s:'c' o 'b', f:[palabra de los dientes, palabra de la pajita]}`.
+- Metáfora `flechazo`: la comida lanza corazones; una lanza uno (gusta) y muchas lanzan muchos (gustan). `{v: comida, n: cuántas, w: palabra, a: quién los recibe, x: 1 si el corazón se cae}`.
+- Juego `cae`: llueve comida y Momo se mueve con el ratón, el dedo o las flechas. `seg`: lo que tarda en caer; `cada`: milisegundos entre una y otra; `items:[{busca, n, si:[[dibujo, palabra]], no:[…]}]`.
+- Juego `torre`: escuchar y apilar en orden. `estante:[dibujos]`, `items:[{q: quién pide, pide, l:[dibujos de abajo arriba], da: respuesta}]`.
+- Juego `gustos`: no hay respuestas malas; al final sale la carta del alumno. `items:[[dibujo, frase con «me gusta», frase con «no me gusta»]]`.
+- `tienda` acepta `cosa:'algo'` para no decir siempre «un juguete».
+
+Los dibujos salen de `blender/comida.py`.
+
+**El secreto (no lo cuentes antes de la clase 4):** el GRRRR es la barriga de Momo. Suena cada vez que alguien dice «sopa»: cocina para todos y nadie le ha preguntado qué le gusta a él.
+
 ## El plató de Clic (miniserie de B1.1)
 
 Sustituye a las cuatro clases antiguas de contar historias. Está en `assets/cine.js` y `assets/cine.css`; solo lo cargan las clases `clic-…`.

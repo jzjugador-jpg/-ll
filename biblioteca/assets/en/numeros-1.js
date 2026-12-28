@@ -96,7 +96,6 @@ Object.assign(EN, {"¡Una tienda de juguetes! Pero el pulpo no sabe contar. ¿T�
 "Eso dicen todos. ¿Hay croquetas?":"That's what they all say. Are there croquettes?",
 "¿Nada? Voy para allá. Con el tanque.":"Nothing? I'm on my way. With the tank.",
 "Dime tres cosas con número: «Hay dos…».":"Tell me three things with a number: “There are two…”.",
-"¿Y en tu nevera, profe? ¿Qué hay?":"And in your fridge, teacher? What is there?",
 "¡Riiing! ¡Un pedido por teléfono! Escucha.":"Riiing! A phone order! Listen.",
 "Buenas tardes. Seis osos, por favor.":"Good afternoon. Six bears, please.",
 "Siete osos. No, no es para mí.":"Seven bears. No, no, they're not for me.",

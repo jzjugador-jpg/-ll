@@ -88,15 +88,20 @@
      "id": "comida",
      "icono": "comida",
      "titulo": "La comida que me gusta",
-     "gramatica": "quiero · como · me gusta / me gustan",
-     "vocabulario": "frutas, verduras, comidas y bebidas",
+     "gramatica": "quiero · como · bebo · me gusta / me gustan",
+     "vocabulario": "frutas, verduras, comidas, bebidas y restaurante",
      "antes": "Colores y plural.",
      "puede": "Pide lo que quiere y dice qué le gusta y qué no.",
      "clases": [
+      "comida-1-el-restaurante-en-silencio",
+      "comida-2-comes-o-bebes",
+      "comida-3-corazones-en-el-plato",
+      "comida-4-mision-el-restaurante"
+     ],
+     "extra": [
       "momo-frutas-colores",
       "momo-verduras-parte2",
-      "clase-me-gusta-el-marcador",
-      "Misión: el restaurante"
+      "clase-me-gusta-el-marcador"
      ]
     },
     {
