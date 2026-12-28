@@ -4,8 +4,8 @@ La ruta va de cero a B1: 6 niveles, 36 unidades y 144 clases. Cada unidad tiene 
 
 ## Cómo va cada clase
 
-- **Nueva** (48): ya está hecha, con modo Peque y Teen.
-- **Por hacer** (96): tiene sitio y tema, pero todavía no existe.
+- **Nueva** (52): ya está hecha, con modo Peque y Teen.
+- **Por hacer** (92): tiene sitio y tema, pero todavía no existe.
 
 Estas cuentas son de las clases principales. La miniserie de B1.1 va aparte.
 
@@ -353,10 +353,10 @@ Cuenta historias, compra, pide, da instrucciones y hace planes.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | Porque | — | Por hacer |
-| 2 | Pero y aunque | — | Por hacer |
-| 3 | Por y para | — | Por hacer |
-| 4 | Misión: el gran debate | — | Por hacer |
+| 1 | Porque | ¿por qué?, porque = la raíz de la planta · como, por eso, es que | Nueva |
+| 2 | Pero y aunque | pero = el volante · aunque = el paraguas | Nueva |
+| 3 | Por y para | por = el motor · para = la meta | Nueva |
+| 4 | Misión: el gran debate | Repaso, debate y certificado | Nueva |
 
 ### Unidad 24. Viajes y planes con amigos
 

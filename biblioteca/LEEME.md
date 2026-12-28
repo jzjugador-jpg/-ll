@@ -243,6 +243,21 @@ En las metáforas, `tras: 1` hace que el guía explique la respuesta después de
 
 **El secreto (no lo cuentes antes de la clase 4):** no hay ladrón. Shhh recoge, arregla y cuida lo que otros pierden, y las zapatillas rosas son de Tino: por eso tiene los pies fríos.
 
+## La nube que llora (Doy mis razones)
+
+Está en `assets/razones.js` y `assets/razones.css`. Aquí `{llaves}` es la palabra que une y `[corchetes]`, la razón.
+
+- Metáfora `raiz`: arriba, la flor (lo que pasa); abajo, la raíz (porque…). `{f: la flor, r: la razón, w: 'porque', g: dibujo}`. Con `h:'flor'` falta lo de arriba (por eso…).
+- Metáfora `volante`: PERO gira la frase y AUNQUE abre el paraguas y sigue recto. `{w: 'pero' o 'aunque', a: el principio, z: el final, g: lo que hay al final}`.
+- Metáfora `empuje`: POR es un motor que empuja desde atrás y PARA es una meta que espera delante. `{w: 'por' o 'para', v: quién se mueve, g: dibujo}`.
+- Juego `excava`: se pregunta «¿por qué?» y se cava una capa; al final se cuenta toda la cadena. `items:[{v, t: lo que pasa, c: [[dibujo, razón, dibujo falso, razón falsa] ×3], q, d}]`.
+- Juego `carretera`: tres señales con un final cada una. `items:[{a: el principio, e: [[dibujo, final] ×3, el bueno primero], q, d}]`.
+- Juego `debate`: se elige bando, sale una carta con una palabra y se defiende la idea; el profe sube el aplausómetro. `items:[{t, a: [dibujo, a favor], b: [dibujo, en contra], r: [respuesta del rival a cada bando], w: [dos cartas], q: el rival}]`.
+
+Los dibujos salen de `blender/razones.py`.
+
+**El secreto (no lo cuentes antes de la clase 3):** Nube llora por Shhh, que está solo. En la clase 4 se sabe por qué come palabras: nadie le había regalado ninguna. Le dan «amigo».
+
 ## El plató de Clic (miniserie de B1.1)
 
 Sustituye a las cuatro clases antiguas de contar historias. Está en `assets/cine.js` y `assets/cine.css`; solo lo cargan las clases `clic-…`.
