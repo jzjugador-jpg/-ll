@@ -6,7 +6,7 @@
    EL CASO: alguien pidió algo rarísimo a las 3:06. El pedido se lee; el NOMBRE está tapado con kétchup.
    EL SECRETO: fue el alumno. La pantalla de registro ERA el pedido. No lo cuentes antes de la clase 4.
    Una viñeta: [fondo, personaje, cara, inglés, español, extra].  Cara: '' normal, 'w' sorpresa.
-   extra: {nar: narrador en español, fig: figura que se señala, fx: sonido, y: [dibujos al lado], c: efecto, voz: quién habla, ticket, reloj, m: música} */
+   extra: {nar: narrador en español, fig: figura que se señala, fx: sonido, peli: la escena que se cumple (cine.js), y: [dibujos al lado], c: efecto, voz: quién habla, ticket, reloj, m: música} */
 const FIG = {
   metafora: ['Metáfora', 'Dice que una cosa ES otra.', "I'm a chicken."], simil: ['Símil', 'Dice que se PARECE. En inglés lleva LIKE.', "It's like an oven!"],
   onomatopeya: ['Onomatopeya', 'La palabra suena como lo que pasa.', 'Brrr!'], personificacion: ['Personificación', 'Trata a una cosa como si fuera gente.', 'The clock is asleep.'], hiperbole: ['Hipérbole', 'Exagera a propósito para que no se olvide.', 'I want a million pancakes!']
@@ -27,7 +27,7 @@ const CLASES = (x, s = {}) => {
       ['barra', 'dot', '', "Hello. I'm Dot.", 'Hola. Soy Dot.', { fx: 'ding' }],
       ['regla', null, '', 'You say it. You get it.', 'Lo dices, lo tienes.', { voz: 'dot', nar: 'El letrero de la pared. Parece publicidad.' }],
       ['mesa', 'walt', 'w', "I'm a chicken!", '¡Soy una gallina!', { nar: 'Walt oye un ruido y se llama a sí mismo cobarde. En inglés, el cobarde es «a chicken».', fig: 'metafora', fx: 'golpes' }],
-      ['mesa', 'gallina', '', "I'm a chicken?!", '¡¿Soy una gallina?!', { voz: 'walt', nar: 'No era publicidad. Aquí lo que dices en inglés se cumple. Al pie de la letra.', fx: 'magia', c: 'tiembla' }],
+      ['mesa', 'gallina', '', "I'm a chicken?!", '¡¿Soy una gallina?!', { voz: 'walt', nar: 'No era publicidad. Aquí lo que dices en inglés se cumple. Al pie de la letra.', peli: 'gallina' }],
       ['mesa', 'gallina', '', "No, no, no! I'm Walt!", '¡No, no, no! ¡Soy Walt!', { voz: 'walt' }],
       ['mesa', 'walt', '', "I'm Walt.", 'Soy Walt.', { nar: 'Decir tu nombre te devuelve a ser tú. Recuérdalo.', fx: 'magia' }] ] },
     { k: 'meta', m: 'prensa', fig: 'onomatopeya', items: [{ a: 'I', b: 'am', r: "I'm", miga: 'a', t: "I'm Dot.", q: 'dot', tx: '«I am» dicho con prisa suena aplastado. Aplástalo y oye qué queda.', fin: 'TSSS: se quemó la «a». El apóstrofo es la miga que quedó en su lugar.' }] },
@@ -35,10 +35,10 @@ const CLASES = (x, s = {}) => {
     { k: 'cartas', f: 'barra', q: 'dot', di: ['Who are you?', '¿Quién eres?'], meta: 'Contéstale: dile tu nombre.', mano: ['hello', 'im', 'name'], ok: ['soy:name'], pista: 'Primero la etiqueta (I’m) y detrás tu nombre.',
       bien: [['barra', 'dot', '', "You're table nine. Hello, Nine!", 'Eres la mesa nueve. ¡Hola, Nueve!', { nar: 'Dot llama a la gente por su mesa. No te lo tomes como algo personal.', fx: 'sello' }]] },
     { k: 'cartas', f: 'puerta', q: 'walt', cara: 'w', di: ['The door! No key!', '¡La puerta! ¡No hay llave!'], meta: 'No hay llave. Aquí te conviertes en lo que dices: di que eres lo que hace falta.', mano: ['im', 'coffee', 'key', 'hat'], ok: ['soy:key'], pista: 'Si no hay llave, sé la llave.',
-      bien: [['puerta', 'yo_key', '', 'Click.', 'Clic.', { voz: 'yo', nar: 'Entras en la cerradura. Es una sensación íntima y rara.', fx: 'cerradura' }], ['puerta', 'dot', '', 'No exit. Not at 3:07.', 'No hay salida. No a las 3:07.', { nar: 'La llave gira, pero la puerta no. Hasta que den las 3:08, nadie sale. Y el reloj no se mueve.' }]] },
+      bien: [['puerta', 'yo_key', '', 'Click.', 'Clic.', { voz: 'yo', nar: 'Entras en la cerradura. Es una sensación íntima y rara.', peli: 'llave' }], ['puerta', 'dot', '', 'No exit. Not at 3:07.', 'No hay salida. No a las 3:07.', { nar: 'La llave gira, pero la puerta no. Hasta que den las 3:08, nadie sale. Y el reloj no se mueve.' }]] },
     { k: 'random', de: 1 },
     { k: 'cartas', f: 'mesa', q: 'dot', cara: 'w', di: ['No light! Hello? Hello?', '¡No hay luz! ¿Hola? ¿Hola?'], oscuro: 1, meta: 'Se fue la luz. Di que eres algo que alumbre.', mano: ['im', 'key', 'sun', 'coffee', 'hello'], ok: ['soy:sun'], pista: '¿Qué cosa de tu mano da luz?',
-      bien: [['mesa', 'yo_sun', '', "I'm the sun.", 'Soy el sol.', { voz: 'yo', fx: 'magia', c: 'brillo', nar: 'Alumbras todo el local. Hasta la mesa del fondo, que estaba vacía.' }], ['mesa', X, '', 'Hello.', 'Hola.', { nar: 'Estaba.', fx: 'uh' }], ['mesa', 'walt', 'w', x === 'sandwich' ? "It's a sandwich!" : `It's ${N}!`, `¡Es ${v.es}!`, { fx: 'grito' }]] },
+      bien: [['mesa', 'yo_sun', '', "I'm the sun.", 'Soy el sol.', { voz: 'yo', peli: 'sol', nar: 'Alumbras todo el local. Hasta la mesa del fondo, que estaba vacía.' }], ['mesa', X, '', 'Hello.', 'Hola.', { nar: 'Estaba.', peli: 'cae_' + X }], ['mesa', 'walt', 'w', x === 'sandwich' ? "It's a sandwich!" : `It's ${N}!`, `¡Es ${v.es}!`, { fx: 'grito' }]] },
     { k: 'meta', m: 'vacio', fig: 'metafora', items: [['who', 'walt', 'pancakes', "I'm Walt."], ['what', 'pancakes', 'dot', 'Pancakes!']], tx: 'Una pregunta es un hueco. WHO es un asiento vacío: falta una persona. WHAT es un plato vacío: falta una cosa.' },
     { k: 'cartas', f: 'mesa', q: X, di: ['Hello.', 'Hola.'], meta: `En la mesa 9 hay ${v.es}. Pregúntale quién es.`, mano: ['who', 'whats', 'areyou', 'yname', 'im', 'coffee'], ok: ['quien', 'nombre'], pista: 'Hay dos caminos: el asiento vacío (Who…) o el plato vacío (What’s…).',
       bien: [['mesa', X, '', `I'm ${v.nom}.`, `Soy ${v.nom}.`]] },
@@ -63,7 +63,7 @@ const CLASES = (x, s = {}) => {
       ['p_texas', 'walt', 'w', 'Texas?!', '¡¿Texas?!', { nar: 'La puerta estaba escuchando. Se abre al lugar de donde dices que eres.', fx: 'puerta', c: 'calor' }] ] },
     { k: 'meta', m: 'hilo', fig: 'metafora', items: [['walt', 'Texas', "I'm from Texas.", 'p_texas'], [X, v.de, `I'm from ${v.de}.`], ['yo', '{C}', "I'm from {C}.", 'p_casa']], tx: 'FROM es una liga. Una punta está en ti y la otra, en el lugar de donde saliste. Por lejos que vayas, tira.' },
     { k: 'cartas', f: 'puerta', q: 'walt', cara: 'w', calor: 1, di: ['Hot! Hot! Hot!', '¡Calor! ¡Calor! ¡Calor!'], meta: 'La puerta se abre al lugar que digas. Di uno donde haga mucho frío.', mano: ['im', 'youre', 'from', 'texas', 'alaska', 'florida'], ok: ['soyde:alaska', 'eresde:alaska'], pista: 'Persona, liga y un lugar donde haga mucho frío.',
-      bien: [['p_alaska', 'walt', 'w', 'Brrr!', '¡Brrr!', { nar: 'BRRR no se traduce: suena a lo que pasa. El sol estornuda y se apaga.', fig: 'onomatopeya', c: 'nieve', fx: 'viento' }], ['p_alaska', 'walt', '', 'Goodbye!', '¡Adiós!', { nar: 'Walt ve su oportunidad y sale corriendo por Alaska.', c: 'nieve', fx: 'pasos' }], ['mesa', 'walt', 'w', 'Hello?', '¿Hola?', { nar: 'Y entra por la cocina. La puerta te deja mirar, pero no te deja salir.', fx: 'puerta' }]] },
+      bien: [['p_alaska', 'walt', 'w', 'Brrr!', '¡Brrr!', { nar: 'BRRR no se traduce: suena a lo que pasa. El sol estornuda y se apaga.', fig: 'onomatopeya', peli: 'alaska' }], ['p_alaska', 'walt', '', 'Goodbye!', '¡Adiós!', { nar: 'Walt ve su oportunidad y sale corriendo por Alaska.', c: 'nieve', fx: 'pasos' }], ['mesa', 'walt', 'w', 'Hello?', '¿Hola?', { nar: 'Y entra por la cocina. La puerta te deja mirar, pero no te deja salir.', fx: 'puerta' }]] },
     { k: 'random', de: 1 },
     { k: 'meta', m: 'sillas', fig: 'personificacion', items: [['You', 'are', 'from Texas', 'walt']], tx: 'ARE es un entrometido. Cuando hay algo que averiguar, no aguanta y se sienta de primero.' },
     { k: 'maletas', tx: 'Se colaron tres por la puerta. Cada uno vive en un lugar distinto: pregúntales de dónde son y mándalos a su casa.' },
@@ -87,7 +87,7 @@ const CLASES = (x, s = {}) => {
     { k: 'escena', b: [
       ['barra', 'earl', '', 'What do you want?!', '¡¿Qué quieres?!', { nar: 'Earl. Cocinero. Se sabe de memoria todos los pedidos de la noche.', fx: 'ding' }],
       ['barra', 'walt', '', 'I want a million pancakes!', '¡Quiero un millón de panquecas!', { nar: 'Walt tiene hambre y exagera.', fig: 'hiperbole' }],
-      ['mesa', 'walt', 'w', 'No! No! No!', '¡No! ¡No! ¡No!', { nar: 'Lo que dices, se cumple. Exagerar aquí sale caro.', c: 'panquecas', fx: 'retumba' }],
+      ['mesa', 'walt', 'w', 'No! No! No!', '¡No! ¡No! ¡No!', { nar: 'Lo que dices, se cumple. Exagerar aquí sale caro.', peli: 'panquecas' }],
       ['barra', 'earl', '', 'No please? No pancakes!', '¿Sin «por favor»? ¡Sin panquecas!', { nar: 'Earl perdona el desastre. Lo que no perdona es que no dijo «please».', fx: 'grito' }] ] },
     { k: 'meta', m: 'garra', fig: 'hiperbole', cosas: ['coffee', 'pancakes', 'hat'], tx: '«I want» es la garra: agarra lo que quieres. Pero sin moneda no baja ni en mil años. La moneda es PLEASE.' },
     { k: 'cartas', f: 'barra', q: 'earl', di: ['What do you want?!', '¡¿Qué quieres?!'], meta: 'Pídele algo de comer o de beber. Con buenos modales, que es Earl.', mano: ['iwant', 'im', 'please', 'coffee', 'pancakes'], ok: ['quieroP:*'], pista: 'La garra, la cosa y, al final, la moneda.',
@@ -140,9 +140,9 @@ const CLASES = (x, s = {}) => {
     { k: 'charla', f: 'mesa', q: 'june', tx: 'Ayúdala tú. Con la pregunta que abrió todo esto.', turnos: [
       { t: 'Help me, Nine.', es: 'Ayúdame, Nueve.', tuyo: 'Pregúntale a June.', r: [['What do you want?'], ['Where are you from?']], luego: ["I'm June. I want my home, please.", 'Soy June. Quiero mi casa, por favor.'] } ] },
     { k: 'escena', final: 1, b: [
-      ['p_ohio', 'june', '', 'Goodbye. Thank you.', 'Adiós. Gracias.', { fx: 'puerta', nar: 'Esta vez se levanta. Y la puerta la deja pasar.', m: 'dia' }],
+      ['p_ohio', 'june', '', 'Goodbye. Thank you.', 'Adiós. Gracias.', { peli: 'ohio', nar: 'Esta vez se levanta. Y la puerta la deja pasar.', m: 'dia' }],
       ['reloj', null, '', 'Tick.', 'Tic.', { voz: 'dot', reloj: '3:07', fx: 'tictac', nar: 'TICK, TOCK. Suena como lo que es.', fig: 'onomatopeya' }],
-      ['reloj', null, '', 'Tock!', '¡Tac!', { voz: 'walt', reloj: '3:08', fx: 'bien', nar: 'Las 3:08. El reloj se despereza, como si nada.', fig: 'personificacion' }],
+      ['reloj', null, '', 'Tock!', '¡Tac!', { voz: 'walt', reloj: '3:08', peli: 'despierta', nar: 'Las 3:08. El reloj se despereza, como si nada.', fig: 'personificacion' }],
       ['dia', null, '', '', '', { nar: 'Amanece por primera vez en mucho tiempo.', m: 'dia' }],
       ['p_casa', 'dot', '', 'Goodbye, my friend.', 'Hasta la vista.', { fx: 'puerta', nar: 'Dices de dónde eres y la puerta hace el resto.' }] ] }
   ], gancho: '' }
