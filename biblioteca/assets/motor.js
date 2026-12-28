@@ -143,10 +143,11 @@ function menu() {
   vivo(); entra($$('.menu>button'), 35); $$('.menu button[data-k]').forEach(b => b.onclick = () => { FX.pop(); juega(+b.dataset.k); }); $('#ce').onclick = final; $('#pl').onclick = plan;
 }
 function juega(k) {
-  limpiaT(); S.act = k; RACHA = 0; const a = C.acts[k], d = Object.assign({}, a.datos || {}, a[S.modo] || {}); TOT = d.n || (d.items || []).length;
+  limpiaT(); CERR = false; S.act = k; RACHA = 0; const a = C.acts[k], d = Object.assign({}, a.datos || {}, a[S.modo] || {}); TOT = d.n || (d.items || []).length;
   $('#m').innerHTML = `<div class="cab"><button class="bt barro" id="vm">← Menú</button><h2>${k + 1}. ${a.t}</h2><span class="p" id="pn"></span><div class="pb"><div id="pb"></div></div></div><div class="esc">${curi(d.bo || a.bo, a.pose || 'senala')}<section><div class="nota">${a.nota}</div><div class="orden">${a.orden}</div><div class="z" id="z"></div></section></div>`;
   $('#vm').onclick = menu; prog(0); vivo(); JUEGOS[a.tipo]($('#z'), d); if (a.tipo !== 'cuento') entra($('#z').children, 70); if (!HAB) habla(d.bo || a.bo, 'curi'); scrollTo(0, 0);
 }
+let CERR = false; /* ya se está cerrando: un doble clic no abre dos charlas ni dos premios (lo mira historia.js) */
 function cerrar(t) {
   sigue(() => {
     limpiaT(); S.hechas.add(S.act); pinta(); sFin(); const v = document.createElement('div'); v.className = 'velo'; const u = S.hechas.size >= C.acts.length;

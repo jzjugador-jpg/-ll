@@ -1,5 +1,4 @@
-Object.assign(EN, {"Meses, estaciones y cumpleaños":"Months, seasons and birthdays",
-"¡Es mi cumpleaños! ¡Otra vez! ¿Me ayudas con el calendario?":"It's my birthday! Again! Will you help me with the calendar?",
+Object.assign(EN, {"¡Es mi cumpleaños! ¡Otra vez! ¿Me ayudas con el calendario?":"It's my birthday! Again! Will you help me with the calendar?",
 "Según mi calendario, hoy cumplo años. Ayer también. Llevo doce tartas. Algo falla.":"According to my calendar, it's my birthday today. Yesterday too. I've had twelve cakes. Something's wrong.",
 "¡Beee! ¡Feliz cumpleaños a mí! ¡Otra vez!":"Baaa! Happy birthday to me! Again!",
 "¡Fiuuu! El viento de la tormenta ha roto el calendario. ¡Los meses vuelan!":"Whoosh! The wind from the storm has broken the calendar. The months are flying away!",

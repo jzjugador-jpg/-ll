@@ -4,8 +4,8 @@ La ruta va de cero a B1: 6 niveles, 36 unidades y 144 clases. Cada unidad tiene 
 
 ## Cómo va cada clase
 
-- **Nueva** (32): ya está hecha, con modo Peque y Teen.
-- **Por hacer** (112): tiene sitio y tema, pero todavía no existe.
+- **Nueva** (36): ya está hecha, con modo Peque y Teen.
+- **Por hacer** (108): tiene sitio y tema, pero todavía no existe.
 
 Estas cuentas son de las clases principales. La miniserie de B1.1 va aparte.
 
@@ -135,10 +135,10 @@ Describe su casa, su gente y su día con frases enteras.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | El armario de Lola | La ropa y los colores · llevo, llevas, lleva | Por hacer |
-| 2 | ¿Qué tiempo hace? | Hace, está, llueve, nieva | Por hacer |
-| 3 | Meses, estaciones y cumpleaños | En + mes · el + día | Por hacer |
-| 4 | Misión: la maleta de las cuatro estaciones | Repaso y certificado | Por hacer |
+| 1 | El armario de Lola | La ropa y los colores · llevo, llevas, lleva | Nueva |
+| 2 | ¿Qué tiempo hace? | Hace, está, llueve, nieva | Nueva |
+| 3 | Meses, estaciones y cumpleaños | En + mes · el + día | Nueva |
+| 4 | Misión: la maleta de las cuatro estaciones | Repaso y certificado | Nueva |
 
 ### Unidad 9. ¿Cómo es? Describo a mi gente
 

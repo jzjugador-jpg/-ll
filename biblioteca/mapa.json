@@ -128,10 +128,10 @@
      "antes": "Colores y concordancia.",
      "puede": "Dice qué lleva puesto según el tiempo que hace.",
      "clases": [
-      "El armario de Lola",
-      "¿Qué tiempo hace?",
-      "Meses, estaciones y cumpleaños",
-      "Misión: la maleta de las cuatro estaciones"
+      "ropa-1-el-armario-de-lola",
+      "ropa-2-que-tiempo-hace",
+      "ropa-3-meses-estaciones-y-cumpleanos",
+      "ropa-4-mision-la-maleta"
      ]
     },
     {

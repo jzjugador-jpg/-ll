@@ -34,7 +34,7 @@ const limpiaChis = () => $$('.meme,.ev.libre,.asoma').forEach(x => x.remove());
 /* a mitad del juego; en los juegos con reloj, al acabar */
 const ALFINAL = ['atrapa', 'fusion', 'maquina', 'duelo', 'habla', 'ruleta'];
 const avanza0 = avanza; avanza = n => { const a = C && C.acts[S.act]; if (a && n >= Math.ceil(TOT / 2) && n < TOT && dat(a, 'ch') && !HABLADO.has(S.act + S.modo) && !ALFINAL.includes(a.tipo)) { quitaRaros(); charla(); } else avanza0(n); };
-const cerrar0 = cerrar; cerrar = t => { const k = S.act; if (dat(C.acts[k], 'ch') && !HABLADO.has(k + S.modo)) sigue(async () => { await charla(); if (S.act === k && $('#z')) cerrar0(t); }, 700); else cerrar0(t); };
+const cerrar0 = cerrar; cerrar = t => { if (CERR) return; CERR = true; const k = S.act; if (dat(C.acts[k], 'ch') && !HABLADO.has(k + S.modo)) sigue(async () => { await charla(); if (S.act === k && $('#z')) cerrar0(t); }, 700); else cerrar0(t); };
 /* ─────────── METÁFORAS ─────────── */
 const TOC = n => { if (n) { for (const t of [0, .2, .4]) { nota(170, 70, .1, t, 'triangle', .5); ruido(.04, 900, 300, .3, t); } } else for (let i = 0; i < 11; i++) { const t = i * .085 + Math.random() * .05; nota(140 + Math.random() * 90, 70, .09, t, 'triangle', .45); ruido(.04, 1000, 300, .25, t); } };
 const MET = {
