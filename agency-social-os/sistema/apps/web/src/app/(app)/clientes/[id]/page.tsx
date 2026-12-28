@@ -1,30 +1,17 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { ErrorApp, METRICAS, NOMBRE_METRICA, puede } from '@aso/shared';
-import { Boton, Formulario } from '@/componentes/formulario';
-import { Avatar, Barra, Etapa, SaludTxt, tonos } from '@/componentes/piezas';
-import { cuando, hace, hoy, mes, mesActual, num, sumarMes, usd } from '@/lib/formato';
-import { requerir } from '@/lib/sesion';
-import { minutasDe, obtenerCliente, saludDe } from '@/servicios/clientes';
+import { puede } from '@aso/shared';
+import { Boton } from '@/componentes/formulario';
+import { Crear, Post } from '@/componentes/post';
+import { clienteRuta } from '@/lib/cliente';
 import { porEstado } from '@/servicios/contenido';
-import { hayIA } from '@/servicios/plan';
-import { resultados } from '@/servicios/resultados';
-import { agregarMinuta, archivarCliente, crearEnlace, guardarMetas, planificar } from '../../../acciones';
+import { crearEnlace } from '../../../acciones';
 export default async function Pagina({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ nuevo?: string }> }) {
-  const { ctx } = await requerir(), { id } = await params, c = await obtenerCliente(ctx, id).catch(e => { if (e instanceof ErrorApp) notFound(); throw e; }), g = puede(ctx.rol, 'clientes'), m = mesActual();
-  const [r, notas, vivas, salud] = await Promise.all([resultados(ctx, id, m), minutasDe(ctx, id), porEstado(ctx, ['borrador', 'revision', 'cliente', 'programada'], id), g ? saludDe(ctx, [id]) : null]), s = salud?.get(id), wa = c.contactoTel.replace(/\D/g, ''), nuevo = !!(await searchParams).nuevo, siguiente = Number(hoy().slice(8)) > 24 ? sumarMes(m, 1) : m;
-  const dato = (n: string, v: string) => v ? <><dt>{n}</dt><dd>{v}</dd></> : null;
-  return <><div className="marca" style={{ ...tonos(c.color), background: 'var(--c)', color: 'var(--t)', borderRadius: 18, marginBottom: 24, flexWrap: 'wrap' }}><Avatar c={c} t={64} /><div className="crece"><h1>{c.nombre}</h1><p>{c.rubro}</p></div>{g && !c.archivado && <Link className="btn" href={`/clientes/${id}/editar`} style={{ color: 'var(--ink)' }}>Editar ficha</Link>}</div>
-    {c.archivado && <div className="aviso f sep" style={{ marginBottom: 24 }}><span>Este cliente está archivado. Su historial sigue aquí.</span>{g && <Boton accion={archivarCliente.bind(null, id, false)}>Reactivar</Boton>}</div>}
-    <div className="dos"><div className="v" style={{ gap: 28 }}>
-      {!c.archivado && <div className="guia"><h2>{nuevo ? `${c.nombre} está listo. Planea su primer mes` : 'Planear un mes'}</h2><Formulario accion={planificar.bind(null, id)}><div className="g2"><label>Mes<select name="mes" defaultValue={siguiente}>{[0, 1, 2].map(i => sumarMes(m, i)).map(x => <option key={x} value={x}>{mes(x)}</option>)}</select></label><label>¿Cuántas publicaciones?<input type="number" name="cantidad" min={1} max={30} defaultValue={12} /></label></div><div className="f"><button className="p">Proponer ideas</button><Link href={`/nueva?cliente=${id}`}>o crear una a mano</Link></div><p className="pista">{hayIA() ? 'Claude escribe los borradores con la ficha de la marca. Tarda hasta un par de minutos.' : 'Te damos títulos por tema y formato, en borrador. Con una llave de Claude también se escriben los textos.'}</p></Formulario></div>}
-      <section style={{ margin: 0 }}><div className="f sep"><h2>En marcha</h2><Link href={`/calendario?cliente=${id}`}>Ver calendario</Link></div>{vivas.length ? <ul className="lista">{vivas.slice(0, 8).map(({ p }) => <li key={p.id} className="f sep"><span><Link href={`/publicacion/${p.id}`}>{p.titulo}</Link><br /><small>{cuando(p.programadaPara)}</small></span><Etapa e={p.estado} /></li>)}</ul> : <p className="sub">Nada por ahora.</p>}</section>
-      <section style={{ margin: 0 }} className="v"><h2>Metas de {mes(m).toLowerCase()}</h2>{r.avance.some(a => a.meta) && r.avance.filter(a => a.meta).map(a => <Barra key={a.clave} nombre={a.nombre} valor={a.valor} meta={a.meta} txt={`${num(a.valor)} de ${num(a.meta)}`} />)}{g && !c.archivado && <details open={!r.avance.some(a => a.meta)}><summary>{r.avance.some(a => a.meta) ? 'Cambiar metas' : 'Poner metas'}</summary><Formulario accion={guardarMetas.bind(null, id, m)}><div className="g3">{METRICAS.map(k => <label key={k}>{NOMBRE_METRICA[k]}<input name={k} inputMode="numeric" defaultValue={r.avance.find(a => a.clave === k)?.meta || ''} /></label>)}</div><div className="f"><button>Guardar metas</button></div></Formulario></details>}</section>
-      <section style={{ margin: 0 }} className="v"><h2>Notas y reuniones</h2><Formulario accion={agregarMinuta.bind(null, id)} limpiar><textarea name="texto" rows={2} style={{ minHeight: 76 }} aria-label="Nota" placeholder="¿Qué hablaron? ¿Qué quedó pendiente?" required /><div className="f"><button>Guardar nota</button></div></Formulario>{notas.map(n => <div className="nota" key={n.id}><small>{n.autor}, {hace(n.creado)}</small><p className="texto">{n.texto}</p></div>)}</section>
-    </div><aside className="v" style={{ gap: 20 }}>
-      {s && <div className="caja salud"><div className="f sep"><h2>Salud</h2><SaludTxt s={s} /></div>{s.nivel === 'Sin datos' ? <p className="sub">Pon metas y guarda una nota de tu última conversación para empezar a medirla.</p> : s.factores.map(f => <Barra key={f.nombre} nombre={f.nombre} valor={f.puntos} meta={f.peso} txt={`${f.puntos} de ${f.peso}`} />)}</div>}
-      {g && !c.archivado && <div className="caja v"><h2>Compartir con el cliente</h2><p className="sub">Sin cuenta ni clave.</p><Boton whatsapp={wa} accion={crearEnlace.bind(null, id, 'aprobacion')}>Enlace para aprobar</Boton><Boton whatsapp={wa} accion={crearEnlace.bind(null, id, 'informe')}>Enlace a sus resultados</Boton></div>}
-      <div className="caja"><h2>Ficha</h2><dl className="datos">{dato('Redes', c.redes.join(', '))}{dato('Temas', c.pilares.join(', '))}{dato('Web', c.web)}{dato('Tono', c.tono)}{dato('Le habla a', c.persona)}{dato('Vende', c.oferta)}{dato('Competencia', c.competidores)}{dato('Nunca decir', c.prohibidas.join(', '))}{dato('Etiquetas', c.etiquetas.map(x => `#${x}`).join(' '))}{g && <>{dato('Contacto', [c.contactoNombre, c.contactoEmail, c.contactoTel].filter(Boolean).join('\n'))}{dato('Plan', `${c.plan}${c.mensualCent ? `, ${usd(c.mensualCent)} el día ${c.diaCobro}` : ''}`)}{dato('Fiscal', [c.razonSocial, c.rif, c.direccionFiscal].filter(Boolean).join('\n'))}</>}</dl></div>
-      {g && !c.archivado && <div className="v"><Link href={`/cobros?cliente=${id}`}>Ver sus cobros</Link><Boton className="t peligro" confirmar={`¿Archivar a ${c.nombre}? Lo programado vuelve a borrador y sus enlaces dejan de funcionar. No se borra nada.`} accion={archivarCliente.bind(null, id, true)}>Archivar cliente</Boton></div>}
-    </aside></div></>;
+  const { id } = await params, { ctx, c } = await clienteRuta(id), xs = c.archivado ? [] : await porEstado(ctx, ['borrador', 'revision', 'cliente', 'programada', 'publicada'], id), de = (...e: string[]) => xs.filter(f => e.includes(f.p.estado)), nuevo = !!(await searchParams).nuevo, hechas = de('publicada').reverse();
+  const Grupo = ({ t, d, e }: { t: string; d: string; e: typeof xs }) => e.length ? <section><h2>{t}</h2><p className="sub" style={{ margin: '-10px 0 14px' }}>{d}</p><div className="posts">{e.slice(0, 12).map(f => <Post key={f.p.id} f={f} />)}</div>{e.length > 12 && <p style={{ marginTop: 14 }}><Link href={`/clientes/${id}/calendario`}>Ver las {e.length} en el calendario</Link></p>}</section> : null;
+  return <>{!c.archivado && <section style={{ margin: 0 }}><h2>{nuevo ? `${c.nombre} está listo. ¿Qué hacemos primero?` : '¿Qué quieres crear?'}</h2><Crear id={id} /></section>}
+    <Grupo t="Por terminar" d="Complétalas y envíalas." e={de('borrador', 'revision')} />
+    {de('cliente').length > 0 && <Grupo t={`Esperan a ${c.contactoNombre || c.nombre}`} d="Se programan solas cuando las apruebe." e={de('cliente')} />}
+    {de('cliente').length > 0 && puede(ctx.rol, 'clientes') && <div className="v papel" style={{ marginTop: 18, justifyItems: 'start' }}><Boton whatsapp={c.contactoTel.replace(/\D/g, '')} accion={crearEnlace.bind(null, id, 'aprobacion')}>Crear enlace para que apruebe</Boton></div>}
+    <Grupo t="Programadas" d="Aprobadas y con fecha." e={de('programada')} /><Grupo t="Publicadas" d="Duplícalas o conviértelas a otro formato para reutilizarlas." e={hechas} />
+    {!xs.length && !c.archivado && <p className="sub" style={{ marginTop: 28 }}>Lo que crees para {c.nombre} aparecerá aquí.</p>}</>;
 }

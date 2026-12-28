@@ -2,8 +2,9 @@
 import { useEffect, useRef, useState, useTransition } from 'react';
 import type { Accion, Respuesta } from '@/lib/tipos';
 
-export function Copiar({ texto, whatsapp }: { texto: string; whatsapp?: string | undefined }) {
+export function Copiar({ texto, whatsapp, etiqueta }: { texto: string; whatsapp?: string | undefined; etiqueta?: string }) {
   const [ya, setYa] = useState(false), campo = useRef<HTMLInputElement>(null);
+  if (etiqueta) return <div><button type="button" onClick={() => void navigator.clipboard.writeText(texto).then(() => setYa(true), () => setYa(false))}>{ya ? 'Copiado' : etiqueta}</button></div>;
   return <div className="copiar"><input readOnly ref={campo} value={texto} aria-label="Enlace" onFocus={e => e.target.select()} />
     <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(texto); setYa(true); } catch { campo.current?.select(); } }}>{ya ? 'Copiado' : 'Copiar'}</button>
     {whatsapp !== undefined && <a className="btn" target="_blank" rel="noreferrer" href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`Hola, aquí puedes ver tu contenido: ${texto}`)}`}>Enviar por WhatsApp</a>}</div>;
@@ -21,15 +22,16 @@ export function Boton({ accion, children, className, confirmar, whatsapp }: { ac
   const [r, setR] = useState<Respuesta>({}), [ocupado, ir] = useTransition();
   return <><button type="button" className={className} disabled={ocupado} onClick={() => { if (confirmar && !window.confirm(confirmar)) return; setR({}); ir(async () => { try { setR((await accion()) ?? {}); } catch { setR({ error: 'No hay conexión. Inténtalo otra vez.' }); } }); }}>{ocupado ? 'Un momento…' : children}</button>{(r.error || r.aviso || r.enlace) && <Respuestas r={r} whatsapp={whatsapp} />}</>;
 }
-export function Etiquetas({ nombre, titulo, pista, inicial = [], ejemplo, max }: { nombre: string; titulo: string; pista?: string; inicial?: string[]; ejemplo?: string; max: number }) {
+export function Etiquetas({ nombre, titulo, pista, inicial = [], ejemplo, max, sugerencias = [] }: { nombre: string; titulo: string; pista?: string; inicial?: string[]; ejemplo?: string; max: number; sugerencias?: string[] }) {
   const [xs, setXs] = useState(inicial), [v, setV] = useState(''), id = `e-${nombre}`;
   const sumar = (s: string) => { const n = s.split(',').map(x => x.trim().slice(0, 60)).filter(Boolean); if (n.length) setXs(a => [...new Set([...a, ...n])].slice(0, max)); setV(''); };
   return <div className="v" style={{ gap: 6 }}><label htmlFor={id}>{titulo}</label>
     <div className="etq">{xs.map(x => <span key={x}>{x}<button type="button" aria-label={`Quitar ${x}`} onClick={() => setXs(a => a.filter(y => y !== x))}>×</button><input type="hidden" name={nombre} value={x} /></span>)}
       <input id={id} type="text" value={v} placeholder={xs.length ? 'Agregar otro' : ejemplo} onChange={e => (e.target.value.includes(',') ? sumar(e.target.value) : setV(e.target.value))} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); sumar(v); } if (e.key === 'Backspace' && !v) setXs(a => a.slice(0, -1)); }} onBlur={() => sumar(v)} /></div>
+    {sugerencias.some(x => !xs.includes(x)) && <div className="chips">{sugerencias.filter(x => !xs.includes(x)).map(x => <button type="button" key={x} onClick={() => sumar(x)}>+ {x}</button>)}</div>}
     {pista && <span className="pista">{pista}</span>}</div>;
 }
-export function Subir({ nombre, titulo, acepta, inicial, alCambiar, alOcupar }: { nombre: string; titulo: string; acepta: string; inicial?: { id: string; nombre: string } | null; alCambiar?: (a: { id: string; tipo: string } | null) => void; alOcupar?: (b: boolean) => void }) {
+export function Subir({ nombre, titulo, acepta, inicial, alCambiar, alOcupar }: { nombre: string; titulo: string; acepta: string; inicial?: { id: string; nombre: string } | null; alCambiar?: (a: { id: string; tipo: string; nombre: string } | null) => void; alOcupar?: (b: boolean) => void }) {
   const [a, setA] = useState(inicial ?? null), [pct, setPct] = useState<number | null>(null), [error, setError] = useState(''), x = useRef<XMLHttpRequest>(null);
   useEffect(() => () => x.current?.abort(), []);
   const subir = (f: File | undefined) => {
@@ -37,7 +39,7 @@ export function Subir({ nombre, titulo, acepta, inicial, alCambiar, alOcupar }: 
     const r = (x.current = new XMLHttpRequest()), fin = (m?: string) => { setPct(null); alOcupar?.(false); if (m) setError(m); };
     r.open('POST', `/api/archivos?nombre=${encodeURIComponent(f.name)}`); r.setRequestHeader('content-type', f.type || 'application/octet-stream');
     r.upload.onprogress = e => setPct(Math.round(e.loaded / e.total * 100)); r.onerror = () => fin('Se cortó la subida. Inténtalo otra vez.');
-    r.onload = () => { let j: { id?: string; tipo?: string; nombre?: string; error?: string } = {}; try { j = JSON.parse(r.responseText); } catch { /* respuesta de un proxy */ } if (r.status === 200 && j.id) { setA({ id: j.id, nombre: j.nombre! }); alCambiar?.({ id: j.id, tipo: j.tipo! }); fin(); } else fin(j.error ?? 'No se pudo subir el archivo.'); };
+    r.onload = () => { let j: { id?: string; tipo?: string; nombre?: string; error?: string } = {}; try { j = JSON.parse(r.responseText); } catch { /* respuesta de un proxy */ } if (r.status === 200 && j.id) { setA({ id: j.id, nombre: j.nombre! }); alCambiar?.({ id: j.id, tipo: j.tipo!, nombre: j.nombre! }); fin(); } else fin(j.error ?? 'No se pudo subir el archivo.'); };
     r.send(f);
   };
   return <div className="v" style={{ gap: 6 }}><b style={{ fontSize: 15, fontWeight: 600 }}>{titulo}</b><div className="sube"><input type="hidden" name={nombre} value={a?.id ?? ''} />

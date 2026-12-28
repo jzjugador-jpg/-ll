@@ -35,7 +35,7 @@ const conSesion = (fn: (c: Contexto) => Promise<Fin | void>) => correr(async () 
 // ---------- Acceso ----------
 export const registrarse = async (f: FormData) => correr(async () => { await acceso.limitar(`registro:${await ip()}`, 10); await ponerSesion(await acceso.registrar(Object.fromEntries(['agencia', 'nombre', 'email', 'clave'].map(k => [k, s(f, k)])))); return { ir: '/clientes/nuevo' }; });
 export const entrar = async (f: FormData) => correr(async () => { await ponerSesion(await acceso.entrar(s(f, 'email'), s(f, 'clave'), await ip())); return { ir: '/hoy' }; });
-export const verEjemplo = async () => correr(async () => { await acceso.limitar(`ejemplo:${await ip()}`, 60); await ponerSesion(await abrirEjemplo()); return { ir: '/hoy' }; });
+export const verEjemplo = async () => correr(async () => { await acceso.limitar(`ejemplo:${await ip()}`, 60); await ponerSesion(await abrirEjemplo()); return { ir: '/hoy?guia=1' }; });
 export async function salir() { const k = await tokenSesion(); if (k) await acceso.salir(k); await quitarSesion(); redirect('/entrar'); }
 export const aceptarInvitacion = async (token: string, f: FormData) => correr(async () => { await ponerSesion(await acceso.aceptarInvitacion(token, { nombre: s(f, 'nombre'), clave: s(f, 'clave') })); return { ir: '/hoy' }; });
 export const invitar = async (f: FormData) => conSesion(async c => ({ enlace: await acceso.invitar(c, { email: s(f, 'email'), rol: s(f, 'rol') }, base()), aviso: 'Invitación lista' }));
@@ -52,19 +52,21 @@ export const archivarCliente = async (id: string, si: boolean) => conSesion(asyn
 export const guardarMetas = async (clienteId: string, periodo: string, f: FormData) => conSesion(async c => { await clientes.guardarMetas(c, { clienteId, periodo, alcance: n(f, 'alcance', 'Personas alcanzadas'), guardados: n(f, 'guardados', 'Veces guardado'), clics: n(f, 'clics', 'Clics') }); return { aviso: 'Metas guardadas' }; });
 export const agregarMinuta = async (clienteId: string, f: FormData) => conSesion(async c => { await clientes.agregarMinuta(c, clienteId, s(f, 'texto')); return { aviso: 'Nota guardada' }; });
 export const crearEnlace = async (clienteId: string, tipo: 'aprobacion' | 'informe') => conSesion(async c => ({ enlace: await contenido.enlaceParaCliente(c, clienteId, tipo, base()) }));
-export const planificar = async (clienteId: string, f: FormData) => conSesion(async c => { const mes = s(f, 'mes'), k = await crearPlan(c, clienteId, mes, Number(s(f, 'cantidad'))); return k ? { ir: `/calendario?mes=${mes}&cliente=${clienteId}` } : { aviso: 'Ninguna idea pasó el filtro de palabras prohibidas. Prueba otra vez.' }; });
+export const planificar = async (clienteId: string, f: FormData) => conSesion(async c => { const mes = s(f, 'mes'), k = await crearPlan(c, clienteId, mes, Number(s(f, 'cantidad'))); return k ? { ir: `/clientes/${clienteId}/calendario?mes=${mes}` } : { aviso: 'Ninguna idea pasó el filtro de palabras prohibidas. Prueba otra vez.' }; });
 
 // ---------- Contenido ----------
 export const guardarPublicacion = async (id: string | null, f: FormData) => conSesion(async c => {
   const redes = l(f, 'redes'), textos = Object.fromEntries(REDES.filter(r => redes.includes(r) && s(f, `texto_${r}`).trim()).map(r => [r, s(f, `texto_${r}`)])), d = deCaracas(s(f, 'fecha'), s(f, 'hora')); if (Number.isNaN(d.getTime())) throw new ErrorApp('VALIDACION', 'Falta el día o la hora.');
   const nuevo = await contenido.guardarPublicacion(c, id, { clienteId: s(f, 'clienteId'), titulo: s(f, 'titulo'), copy: s(f, 'copy'), formato: s(f, 'formato'), pilar: s(f, 'pilar'), redes, textos, primerComentario: s(f, 'primerComentario'), programadaPara: d.toISOString(), archivoId: s(f, 'archivoId') || null });
-  if (s(f, 'luego') === 'revision') { const x = await contenido.obtener(c, nuevo); if (x.p.estado === 'borrador') await contenido.cambiarEstado(c, nuevo, 'revision', base()).catch(e => { if (!id && e instanceof ErrorApp) throw new ErrorApp(e.codigo, `La guardamos como borrador, pero no pasó a revisión. ${e.message}`); throw e; }); }
+  const luego = s(f, 'luego');
+  if (luego === 'revision' || luego === 'cliente') { const x = await contenido.obtener(c, nuevo); if (x.p.estado === 'borrador') { try { await contenido.cambiarEstado(c, nuevo, luego, base()); } catch (e) { if (!id && e instanceof ErrorApp) { await contenido.eliminarPublicacion(c, nuevo); } throw e; } } }
   return { ir: `/publicacion/${nuevo}` };
 });
 export const cambiarEstado = async (id: string, a: Estado) => conSesion(async c => contenido.cambiarEstado(c, id, a, base()));
 export const mover = async (id: string, cuando: string) => conSesion(c => contenido.mover(c, id, new Date(cuando)));
 export const reprogramar = async (id: string, f: FormData) => conSesion(async c => { await contenido.mover(c, id, deCaracas(s(f, 'fecha'), s(f, 'hora'))); return { aviso: 'Fecha cambiada' }; });
-export const eliminarPublicacion = async (id: string) => conSesion(async c => { await contenido.eliminarPublicacion(c, id); return { ir: '/calendario' }; });
+export const eliminarPublicacion = async (id: string) => conSesion(async c => { const { c: cl } = await contenido.obtener(c, id); await contenido.eliminarPublicacion(c, id); return { ir: `/clientes/${cl.id}` }; });
+export const duplicar = async (id: string, o: { formato?: string; veces?: number }) => conSesion(async c => { const xs = await contenido.duplicarPublicacion(c, id, o); if (xs.length === 1) return { ir: `/publicacion/${xs[0]}` }; const { c: cl } = await contenido.obtener(c, id); return { ir: `/clientes/${cl.id}` }; });
 export const comentar = async (en: { publicacionId?: string; videoId?: string }, f: FormData) => conSesion(c => contenido.comentar(c, en, s(f, 'texto'), s(f, 'segundo') ? Math.max(0, Math.floor(Number(s(f, 'segundo')))) : null));
 export const resolver = async (id: string, si: boolean) => conSesion(async c => { await contenido.resolver(c, id, si); });
 export const confirmarEnvio = async (id: string, f: FormData) => conSesion(async c => { await contenido.confirmarEnvio(c, id, s(f, 'url')); return { aviso: 'Confirmada' }; });

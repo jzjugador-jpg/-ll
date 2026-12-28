@@ -8,7 +8,7 @@ export type Estado = (typeof ESTADOS)[number];
 export const NOMBRE_ESTADO: Record<Estado, string> = { borrador: 'Borrador', revision: 'En revisión', cliente: 'Espera al cliente', programada: 'Programada', publicada: 'Publicada' };
 
 const SIGUIENTES: Record<Estado, readonly Estado[]> = {
-  borrador: ['revision'], revision: ['cliente', 'borrador'], cliente: ['programada', 'borrador'], programada: ['publicada', 'borrador'], publicada: []
+  borrador: ['revision', 'cliente'], revision: ['cliente', 'borrador'], cliente: ['programada', 'borrador'], programada: ['publicada', 'borrador'], publicada: []
 };
 export function pasar(de: Estado, a: Estado): Estado {
   if (!SIGUIENTES[de].includes(a)) throw new ErrorApp('CONFLICTO', `Una pieza en «${NOMBRE_ESTADO[de]}» no puede pasar a «${NOMBRE_ESTADO[a]}».`);

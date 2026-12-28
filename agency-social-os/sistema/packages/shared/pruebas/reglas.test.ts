@@ -27,7 +27,7 @@ test('ficha de cliente: valida y completa lo que falta', () => {
   assert.throws(() => validar(esquemaCliente, { nombre: 'x', pilares: ['a'], rif: 'J-1' }), /RIF/);
   assert.throws(() => validar(esquemaCliente, { nombre: 'x', pilares: ['a'], web: 'javascript:alert(1)' }));
 });
-test('el flujo no permite saltarse la aprobación', () => { assert.equal(pasar('cliente', 'programada'), 'programada'); assert.throws(() => pasar('borrador', 'programada')); assert.throws(() => pasar('publicada', 'borrador')); });
+test('el flujo no permite saltarse la aprobación', () => { assert.equal(pasar('cliente', 'programada'), 'programada'); assert.throws(() => pasar('borrador', 'programada')); assert.throws(() => pasar('revision', 'programada')); assert.throws(() => pasar('publicada', 'borrador')); });
 test('palabras prohibidas, enlaces y límites por red', () => {
   assert.deepEqual(prohibidasEn('El café MÁS Barato', ['barato', 'cafe', 'bar']), ['barato', 'cafe']);
   const u = new URL(conUtm('ejemplo.com/x?a=1', 'Instagram', 'Café Enero', 'Mi título')); assert.equal(u.searchParams.get('a'), '1'); assert.equal(u.searchParams.get('utm_campaign'), 'cafe-enero');

@@ -8,6 +8,11 @@ Plataforma para agencias de redes sociales en Venezuela. Todo el texto de la int
 - `apps/web`: Next.js. Las páginas llaman a `src/servicios`; `src/app/acciones.ts` solo traduce formularios.
 - `apps/jobs`: BullMQ. Correos, publicación y video. `apps/media-worker`: FastAPI + FFmpeg, sin base de datos.
 
+## Interfaz
+- Todo lo de un cliente vive en `/clientes/[id]` y sus pestañas; Inicio y Calendario juntan a todos. Una acción principal por pantalla.
+- Un solo CSS, `app/estilo.css`. Azul solo para lo que se puede tocar; el color del cliente solo lo identifica.
+- El tutorial (`componentes/guia.tsx`) señala elementos con `data-guia`. Si mueves o renombras uno, ajusta sus pasos. Fuera del ejemplo nunca le envía nada a un cliente.
+
 ## Reglas que no se rompen
 1. Todo dato de una agencia se lee con `enAgencia`. `enSistema` es solo para lo que ocurre antes de conocer la agencia. Cada tabla nueva lleva `workspace_id`, RLS y llaves foráneas compuestas (ver `0001_reglas.sql`).
 2. Cada servicio empieza con `exigir(ctx, permiso)` si escribe o muestra dinero, y deja rastro con `anotar`.

@@ -9,6 +9,7 @@ import { anotar } from './contexto.ts';
 /** Agencia inventada para conocer el sistema. Solo existe si EJEMPLO=si, que activa probar.sh; no debe encenderse con clientes reales. */
 export const hayEjemplo = () => process.env.EJEMPLO === 'si';
 const CORREO = 'ejemplo@agencia.example';
+export const esEjemplo = (email: string) => email === CORREO;
 const rif = (n: string) => `J-${n}-${digitoRif('J', n)}`;
 
 type Pieza = [dia: number, hora: string, estado: Estado, formato: string, pilar: number, titulo: string, copy: string, medidas?: [alcance: number, guardados: number, compartidos: number, clics: number]];

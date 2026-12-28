@@ -1,6 +1,6 @@
 import { and, asc, desc, eq, gte, inArray, isNull, lt, sql, type SQL } from 'drizzle-orm';
 import { emitir, enAgencia, enSistema, tablas as t, type Tx } from '@aso/db';
-import { ErrorApp, esquemaPublicacion, pasar, prohibidasEn, REDES, validar, type Estado, type Red } from '@aso/shared';
+import { ErrorApp, esquemaPublicacion, pasar, prohibidasEn, REDES, validar, type Estado, type Red, FORMATOS } from '@aso/shared';
 import { z } from 'zod';
 import { nuevoToken, resumen } from './acceso.ts';
 import { anotar, con, exigir, noEsta, type Contexto } from './contexto.ts';
@@ -43,6 +43,16 @@ export async function mover(c: Contexto, id: string, cuando: Date) {
     await tx.update(t.publicaciones).set({ programadaPara: cuando }).where(eq(t.publicaciones.id, id)); await anotar(tx, c, `Movió «${a.titulo}»`, 'publicacion', id, cuando.toISOString());
   });
 }
+/** Copia una publicación como borrador: igual, en otro formato o repetida cada semana. Nunca copia aprobaciones ni resultados. */
+export async function duplicarPublicacion(c: Contexto, id: string, o: { formato?: string; veces?: number }): Promise<string[]> {
+  exigir(c, 'contenido'); uuidOk(id, 'esa publicación'); const d = validar(z.object({ formato: z.enum(FORMATOS).optional(), veces: z.int().min(1).max(8).default(1) }), o);
+  return con(c, async tx => {
+    const [p] = await tx.select().from(t.publicaciones).where(eq(t.publicaciones.id, id)); if (!p) throw noEsta('esa publicación'); await clienteActivo(tx, p.clienteId);
+    let base = p.programadaPara.getTime(); while (base + 7 * 864e5 < Date.now()) base += 7 * 864e5; // mismo día y hora, en semanas que aún no pasan
+    const xs = await tx.insert(t.publicaciones).values(Array.from({ length: d.veces }, (_, i) => ({ workspaceId: c.workspaceId, clienteId: p.clienteId, titulo: p.titulo, copy: p.copy, formato: d.formato ?? p.formato, pilar: p.pilar, redes: p.redes, textos: p.textos, primerComentario: p.primerComentario, archivoId: p.archivoId, programadaPara: new Date(base + (i + 1) * 7 * 864e5) }))).returning({ id: t.publicaciones.id });
+    await anotar(tx, c, d.formato ? `Convirtió «${p.titulo}» en ${d.formato.toLowerCase()}` : `Duplicó «${p.titulo}»`, 'publicacion', id, String(d.veces)); return xs.map(x => x.id);
+  });
+}
 export async function eliminarPublicacion(c: Contexto, id: string) {
   exigir(c, 'contenido'); uuidOk(id, 'esa publicación');
   await con(c, async tx => { const [x] = await tx.delete(t.publicaciones).where(and(eq(t.publicaciones.id, id), eq(t.publicaciones.estado, 'borrador'))).returning(); if (!x) throw new ErrorApp('CONFLICTO', 'Solo se eliminan borradores.'); await anotar(tx, c, `Eliminó «${x.titulo}»`, 'publicacion', id); });
@@ -58,7 +68,7 @@ export async function cambiarEstado(c: Contexto, id: string, a: Estado, base: st
     const cl = await clienteActivo(tx, p.clienteId); pasar(p.estado, a);
     if (a === 'publicada') throw new ErrorApp('CONFLICTO', 'Se marca como publicada cuando todas las redes confirman.');
     if (a === 'borrador' && (await tx.select().from(t.envios).where(eq(t.envios.publicacionId, id))).length) throw new ErrorApp('CONFLICTO', 'Ya salió a publicarse: no puede volver a borrador.');
-    if (a !== 'borrador') { const m = problemas(p, cl); if (m.length) throw new ErrorApp('VALIDACION', `${cl.nombre} no quiere que digas: ${m.join(', ')}. Cámbialo antes de seguir.`); if (!p.copy.trim()) throw new ErrorApp('VALIDACION', 'Falta el texto de la publicación.'); }
+    if (a !== 'borrador') { const m = problemas(p, cl); if (m.length) throw new ErrorApp('VALIDACION', `${cl.nombre} no quiere que digas: ${m.join(', ')}. Cámbialo antes de seguir.`); if (!p.copy.trim()) throw new ErrorApp('VALIDACION', 'Falta el texto de la publicación.'); const hueco = /\[[^\]]+\]/.exec([p.titulo, p.copy, p.primerComentario, ...Object.values(p.textos)].join('\n')); if (hueco) throw new ErrorApp('VALIDACION', `Completa lo que quedó entre corchetes: ${hueco[0]}`); }
     let enlace: string | undefined;
     await tx.update(t.publicaciones).set({ estado: a, ...(a === 'cliente' && { enviadaCliente: sql`now()`, aprobada: null }), ...(a === 'programada' && { aprobada: sql`now()` }) }).where(eq(t.publicaciones.id, id));
     if (a === 'revision') await emitir(tx, c.workspaceId, 'publicacion.revision', { publicacionId: id });
