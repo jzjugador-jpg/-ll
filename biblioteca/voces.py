@@ -27,7 +27,7 @@ def letras(t):
     t = re.sub(r'(?<!\w)([A-ZÑ])(?= [oye] [A-ZÑ](?!\w))', n, t); t = re.sub(r'(?<!\w)([A-ZÑ])(?=[,.:;!?»…]|$)', n, t); t = re.sub(r'(?<!\w)(LL|[A-XZÑ])(?= de[ …])', n, t); t = re.sub(r'(?<!\w)([B-XZÑ])(?= con )', n, t);
     return re.sub(r'\b(la|La|una|con|Con|las) (LL|[A-ZÑ])(?!\w)', lambda m: m[1] + ' ' + LETRA[m[2]], t)
 def limpia(t):
-    t = letras(ESPECIAL.get(t, t)); t = t.replace('___', '...').replace('…', '...').replace(' · ', ', ').replace(' / ', ', ').replace('→', ':')
+    t = letras(ESPECIAL.get(t, t)); t = t.replace('___', '...').replace('…', '...').replace(' · ', ', ').replace(' / ', ', ').replace('→', ':').replace(' + ', ' más ')
     t = re.sub(r'¡(Ay|Uf|Eh)[!…]* ', r'\1, ', t); t = re.sub(r'[«»—]', '', t).strip(); t = t[0].upper() + t[1:]
     return t if t[-1] in '.!?' else t + '.'
 def nombre(m, q, t): return hashlib.md5(f'st3|{m}|{q}|{limpia(t)}|{REPARTO[q]}|{RITMO[m]}'.encode()).hexdigest()[:16]

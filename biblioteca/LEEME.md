@@ -280,6 +280,17 @@ Está en `assets/compras.js` y `assets/compras.css`. Aquí `{llaves}` es la pala
 - Juego `paga`: se oye un precio y se paga exacto con billetes y monedas.
 - Juego `regateo`: con cada frase amable y bien dicha, el precio baja.
 
+## La Hipopatata (Viajes y planes con amigos)
+
+Está en `assets/viajes.js` y `assets/viajes.css`. Aquí `{llaves}` es la palabra que se aprende y `[corchetes]`, el plan.
+
+- Metáfora `cristal`: ME GUSTA está en la mano y ME GUSTARÍA, detrás del cristal del escaparate.
+- Metáfora `enchufe`: solo se enchufa a la persona el primer verbo. Si se enchufan los dos, hay un chispazo.
+- Metáfora `chincheta`: quedar CON alguien, EN un sitio, A LAS cinco.
+- Juego `pong`: una conversación como un partido: cada respuesta amable mantiene la pelota en el aire.
+- Juego `agenda`: se escuchan las excusas y se busca el día en que pueden todos.
+- Juego `vuelo`: con pistas, se vuela por el mapa de Latinoamérica.
+
 ## El plató de Clic (miniserie de B1.1)
 
 Sustituye a las cuatro clases antiguas de contar historias. Está en `assets/cine.js` y `assets/cine.css`; solo lo cargan las clases `clic-…`.

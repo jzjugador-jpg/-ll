@@ -384,10 +384,10 @@
      "antes": "Ir a + verbo.",
      "puede": "Propone un plan, lo acepta o pone una excusa.",
      "clases": [
-      "Me gustaría",
-      "¿Quieres venir?",
-      "¿Quedamos o paso?",
-      "Misión: el viaje perfecto"
+      "viajes-1-me-gustaria",
+      "viajes-2-quieres-venir",
+      "viajes-3-quedamos-o-paso",
+      "viajes-4-mision-el-viaje-perfecto"
      ]
     }
    ]
