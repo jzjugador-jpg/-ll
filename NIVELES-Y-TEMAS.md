@@ -4,8 +4,8 @@ La ruta va de cero a B1: 6 niveles, 36 unidades y 144 clases. Cada unidad tiene 
 
 ## Cómo va cada clase
 
-- **Nueva** (44): ya está hecha, con modo Peque y Teen.
-- **Por hacer** (100): tiene sitio y tema, pero todavía no existe.
+- **Nueva** (48): ya está hecha, con modo Peque y Teen.
+- **Por hacer** (96): tiene sitio y tema, pero todavía no existe.
 
 Estas cuentas son de las clases principales. La miniserie de B1.1 va aparte.
 
@@ -339,10 +339,10 @@ Cuenta historias, compra, pide, da instrucciones y hace planes.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | ¿Lo tienes o no lo tienes? | — | Por hacer |
-| 2 | ¿A quién se lo cuento? Me, te, le | — | Por hacer |
-| 3 | El detective de objetos | — | Por hacer |
-| 4 | Misión: el amigo invisible | — | Por hacer |
+| 1 | ¿Lo tienes o no lo tienes? | lo, la, los, las = los dobles de las películas | Nueva |
+| 2 | ¿A quién se lo cuento? Me, te, le | me, te, le, nos, les = la dirección del paquete | Nueva |
+| 3 | El detective de objetos | lo tengo, quiero verlo = el patinete y el remolque | Nueva |
+| 4 | Misión: el amigo invisible | Repaso y certificado | Nueva |
 
 ### Unidad 23. Doy mis razones
 

@@ -226,6 +226,23 @@ Los dibujos salen de `blender/antes.py`.
 
 **El secreto (no lo cuentes antes de la clase 4):** la Abuela lo ha olvidado casi todo, pero recuerda un banco vacío. En ese banco se sentaba Shhh, y nadie le preguntó nunca su nombre.
 
+## Los objetos perdidos de Tino (Lo, la, los, las)
+
+Está en `assets/pronombres.js` y `assets/pronombres.css`.
+
+- Metáfora `doble`: la cosa ya ha salido una vez, así que entra su doble, vestido igual. `{v: dibujo, a: 'la pelota', e: 'la'}`.
+- Metáfora `direccion`: ME, TE, LE son lo que pone en la etiqueta del paquete. `{v: quién lo manda, g: el paquete, r: quién lo recibe, n: su nombre, e: 'LE'}`.
+- Metáfora `enganche`: la palabra pequeña va en patinete delante (lo tengo) o en el remolque detrás (verlo). `{k: el verbo, p: 'lo', w: 'patinete' o 'remolque'}`.
+- Juego `pistas`: se oye una pista que no nombra la cosa y se busca en la estantería. `estante:[[dibujo, 'lo', nombre]]`, `items:[{t, r: el número, f, q, d}]`.
+- Juego `correo`: cada paquete, a su buzón. `buzones:[[dibujo, nombre]]`, `items:[{t, g, r: el buzón, q, d}]`.
+- Juego `garaje`: aparcar la palabra pequeña en su sitio de la frase. `items:[{w: [palabras], p: 'lo', s: {hueco: frase final}, i: dibujo}]`. Puede haber dos sitios buenos.
+
+Los dibujos salen de `blender/pronombres.py`.
+
+En las metáforas, `tras: 1` hace que el guía explique la respuesta después de acertar y no antes.
+
+**El secreto (no lo cuentes antes de la clase 4):** no hay ladrón. Shhh recoge, arregla y cuida lo que otros pierden, y las zapatillas rosas son de Tino: por eso tiene los pies fríos.
+
 ## El plató de Clic (miniserie de B1.1)
 
 Sustituye a las cuatro clases antiguas de contar historias. Está en `assets/cine.js` y `assets/cine.css`; solo lo cargan las clases `clic-…`.
