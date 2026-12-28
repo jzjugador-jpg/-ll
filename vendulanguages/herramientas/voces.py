@@ -9,10 +9,8 @@ TEL = 'highpass=f=380,lowpass=f=3300,acompressor=threshold=-18dB:ratio=6,volume=
 REPARTO = {'yo': ('af_heart', .84, 1, ''), 'dot': ('af_bella', .86, 1, ''), 'walt': ('am_fenrir', .84, 1, ''), 'june': ('af_nicole', .92, 1, ''), 'earl': ('am_onyx', .86, 1, ''),
   'horse': ('am_michael', .8, .96, ''), 'moon': ('bm_george', .82, .97, ''), 'sandwich': ('am_puck', .86, 1.04, ''), 'cactus': ('am_echo', .84, 1, ''), 'pigeon': ('am_liam', .9, 1.14, ''), 'breakfast': ('bm_fable', .86, 1.06, ''),
   'phone': ('am_eric', .86, 1, TEL), 'fish': ('bm_lewis', .84, 1.05, ''), 'mug': ('am_adam', .84, .92, ''), 'egg': ('af_sky', .86, 1.08, ''), 'hat': ('am_santa', .86, 1, ''), 'banana': ('af_jessica', .86, 1.08, TEL), 'lamp': ('bf_emma', .84, 1, '')}
-# lo que la voz no sabe leer escrito, se le da en fonemas
-FONEMAS = {'Brrr!': 'bɹˈɜːːːɹ, bɹˈɜːːːɹ!', 'do': 'dˈuː.', 'Who': 'hˈuː?', 'Tick.': 'tˈɪk.', 'Tock!': 'tˈɑːk!', 'Please. Good.': 'plˈiːz. ɡˈʊd.'}
 def limpia(t):
-    t = t.replace('…', '...').replace('?!', '?').replace('June, 1987', 'June, nineteen eighty-seven').replace('3:07', 'three oh seven').replace('3:06', 'three oh six').replace('2:15', 'two fifteen').replace('Mr.', 'Mister')
+    t = t.replace('…', '...').replace('?!', '?').replace('June, 1987', 'June, nineteen eighty-seven').replace('3:07', 'three oh seven').replace('Mr.', 'Mister')
     return t if t[-1] in '.!?' else t + '.'
 if __name__ == '__main__':
     L = json.load(open(sys.argv[1])); i, n = map(int, (sys.argv[3] if len(sys.argv) > 3 else '0/1').split('/'))
@@ -22,7 +20,7 @@ if __name__ == '__main__':
     import onnxruntime as rt, soundfile as sf; from kokoro_onnx import Kokoro
     so = rt.SessionOptions(); so.intra_op_num_threads = 1; m = Path(sys.argv[2]); K = Kokoro.from_session(rt.InferenceSession(str(m / 'kokoro-v1.0.onnx'), so, providers=['CPUExecutionProvider']), str(m / 'voices-v1.0.bin'))
     for l in todo:
-        v, vel, tono, fil = REPARTO[l['q']]; fo = FONEMAS.get(l['t']); s, sr = K.create(fo or limpia(l['t']), voice=v, speed=vel / tono * (.85 if fo else 1), lang='en-gb' if v[0] == 'b' else 'en-us', is_phonemes=bool(fo)); f = OUT / (l['k'] + '.mp3'); w = f.with_suffix(f'.{i}.wav'); sf.write(w, s, sr)
+        v, vel, tono, fil = REPARTO[l['q']]; s, sr = K.create(limpia(l['t']), voice=v, speed=vel / tono, lang='en-gb' if v[0] == 'b' else 'en-us'); f = OUT / (l['k'] + '.mp3'); w = f.with_suffix(f'.{i}.wav'); sf.write(w, s, sr)
         af = ','.join(x for x in [f'asetrate={int(sr * tono)},aresample=24000' if tono != 1 else '', 'silenceremove=start_periods=1:start_threshold=-46dB:start_silence=0.04,areverse,silenceremove=start_periods=1:start_threshold=-46dB:start_silence=0.12,areverse', fil, 'loudnorm=I=-17:TP=-1.5:LRA=9,aresample=24000'] if x)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(w), '-af', af, '-ac', '1', '-b:a', '48k', str(f.with_suffix('.tmp.mp3'))], check=True); w.unlink(); f.with_suffix('.tmp.mp3').rename(f)
     print('fin', i, len(todo))

@@ -1,150 +1,118 @@
 /* ── TABLE 9: la historia entera, como datos ──
-   LA REGLA (se enseña en la primera escena y no se rompe nunca):
-     1. Lo que dices en inglés se cumple, al pie de la letra. Una metáfora se vuelve real; con LIKE (símil) no, porque solo «se parece».
-     2. Decir tu nombre te devuelve a ser tú.
-     3. Mientras haya una cuenta abierta, el reloj no pasa de las 3:07 y nadie sale.
-   EL CASO: alguien pidió algo rarísimo a las 3:06. El pedido se lee; el NOMBRE está tapado con kétchup.
-   EL SECRETO: fue el alumno. La pantalla de registro ERA el pedido. No lo cuentes antes de la clase 4.
-   Una viñeta: [fondo, personaje, cara, inglés, español, extra].  Cara: '' normal, 'w' sorpresa.
-   extra: {nar: narrador en español, fig: figura que se señala, fx: sonido, y: [dibujos al lado], c: efecto, voz: quién habla, ticket, reloj, m: música} */
-const FIG = {
-  metafora: ['Metáfora', 'Dice que una cosa ES otra.', "I'm a chicken."], simil: ['Símil', 'Dice que se PARECE. En inglés lleva LIKE.', "It's like an oven!"],
-  onomatopeya: ['Onomatopeya', 'La palabra suena como lo que pasa.', 'Brrr!'], personificacion: ['Personificación', 'Trata a una cosa como si fuera gente.', 'The clock is asleep.'], hiperbole: ['Hipérbole', 'Exagera a propósito para que no se olvide.', 'I want a million pancakes!']
-};
-const PROLOGO = [
-  ['camino', null, '', '', '', { nar: 'Una carretera de Estados Unidos. Tu carro acaba de morir.', fx: 'grillos' }],
-  ['noche', null, '', '', '', { nar: 'Son las 3:05 de la madrugada, tienes hambre y solo hay una luz encendida.' }],
-  ['barra', 'dot', '', 'Hello!', '¡Hola!', { nar: 'No sabes inglés. Ella no sabe otra cosa.', fx: 'puerta' }]
-];
+   Una viñeta: [fondo, personaje, cara, inglés, español, extra].   Cara: '' normal, 'b' habla sola, 'w' sorpresa.
+   extra: {fx: sonido, y: [dibujos al lado], c: efecto en pantalla}.  «X» es lo que pidió el alumno sin saberlo.
+   EL SECRETO: la pantalla de registro ERA el pedido. No lo cuentes antes de la clase 4. */
 const CLASES = (x, s = {}) => {
-  const v = VAR[x], X = x, N = v.t, meQ = v.come, May = t => t[0].toUpperCase() + t.slice(1);
+  const v = VAR[x], X = x, N = v.t, meQ = v.come;
   return [
   /* ───────────── CLASE 1 ───────────── */
-  { id: 1, tit: 'Who are you?', sub: 'Decir quién eres y preguntar un nombre', puede: 'Dices quién eres y preguntas un nombre', figs: ['onomatopeya', 'simil', 'metafora'],
-    pista: ['La cuenta', `Mesa 9: «${v.pide}» El nombre está tapado con kétchup.`], fuera: [], pasos: [
+  { id: 1, tit: 'Who are you?', sub: 'Decir quién eres y preguntar un nombre', puede: 'Dices quién eres y preguntas un nombre', pasos: [
     { k: 'escena', b: [
-      ['reloj', null, '', '', '', { reloj: '3:07', nar: 'Las 3:07. El reloj se paró justo cuando ella anotó tu pedido.', fx: 'tic' }],
-      ['barra', 'dot', '', "Hello. I'm Dot.", 'Hola. Soy Dot.', { fx: 'ding' }],
-      ['regla', null, '', 'You say it. You get it.', 'Lo dices, lo tienes.', { voz: 'dot', nar: 'El letrero de la pared. Parece publicidad.' }],
-      ['mesa', 'walt', 'w', "I'm a chicken!", '¡Soy una gallina!', { nar: 'Walt oye un ruido y se llama a sí mismo cobarde. En inglés, el cobarde es «a chicken».', fig: 'metafora', fx: 'golpes' }],
-      ['mesa', 'gallina', '', "I'm a chicken?!", '¡¿Soy una gallina?!', { voz: 'walt', nar: 'No era publicidad. Aquí lo que dices en inglés se cumple. Al pie de la letra.', fx: 'magia', c: 'tiembla' }],
-      ['mesa', 'gallina', '', "No, no, no! I'm Walt!", '¡No, no, no! ¡Soy Walt!', { voz: 'walt' }],
-      ['mesa', 'walt', '', "I'm Walt.", 'Soy Walt.', { nar: 'Decir tu nombre te devuelve a ser tú. Recuérdalo.', fx: 'magia' }] ] },
-    { k: 'meta', m: 'prensa', fig: 'onomatopeya', items: [{ a: 'I', b: 'am', r: "I'm", miga: 'a', t: "I'm Dot.", q: 'dot', tx: '«I am» dicho con prisa suena aplastado. Aplástalo y oye qué queda.', fin: 'TSSS: se quemó la «a». El apóstrofo es la miga que quedó en su lugar.' }] },
-    { k: 'meta', m: 'etiqueta', fig: 'simil', cosas: ['coffee', 'key', 'hat'], tx: '«I’m» es como la etiqueta que te pegas en el pecho: lo que escribas detrás, eso eres. Pruébate tres.' },
+      ['noche', null, '', '3:07 a.m.', 'Tres y siete de la madrugada', { fx: 'grillos' }],
+      ['barra', 'dot', '', 'Hello.', 'Hola.', { fx: 'ding' }],
+      ['barra', 'dot', '', "I'm Dot.", 'Soy Dot.'],
+      ['barra', 'dot', 'w', 'Who are you?', '¿Quién eres tú?', { fx: 'uh' }] ] },
+    { k: 'meta', m: 'prensa', items: [{ a: 'I', b: 'am', r: "I'm", miga: 'a', t: "I'm Dot.", q: 'dot', tx: 'La sandwichera junta dos palabras y las aplasta en una.', fin: 'Se cayó la «a». El apóstrofo es la miga que quedó en su lugar.' }] },
+    { k: 'meta', m: 'etiqueta', cosas: ['coffee', 'key', 'hat'], tx: "«I'm» es una etiqueta en el pecho. Lo que escribes detrás, eso eres. Aquí, de verdad." },
     { k: 'cartas', f: 'barra', q: 'dot', di: ['Who are you?', '¿Quién eres?'], meta: 'Dile quién eres.', mano: ['hello', 'im', 'name'], ok: ['soy:name'], pista: 'Primero la etiqueta (I’m) y detrás tu nombre.',
-      bien: [['barra', 'dot', '', "You're table nine. Hello, Nine!", 'Eres la mesa nueve. ¡Hola, Nueve!', { nar: 'Dot llama a la gente por su mesa. No te lo tomes como algo personal.', fx: 'sello' }]] },
-    { k: 'cartas', f: 'puerta', q: 'walt', cara: 'w', di: ['The door! No key!', '¡La puerta! ¡No hay llave!'], meta: 'Walt quiere irse y no hay llave. ¿Qué te conviene ser?', mano: ['im', 'coffee', 'key', 'hat'], ok: ['soy:key'], pista: 'Si no hay llave, sé la llave.',
-      bien: [['puerta', 'yo_key', '', 'Click.', 'Clic.', { voz: 'yo', nar: 'Entras en la cerradura. Es una sensación íntima y rara.', fx: 'cerradura' }], ['puerta', 'dot', '', 'No exit. Not at 3:07.', 'No hay salida. No a las 3:07.', { nar: 'La llave gira, pero la puerta no. Hasta que den las 3:08, nadie sale. Y el reloj no se mueve.' }]] },
+      bien: [['barra', 'dot', '', 'Table nine… Hello, Nine!', 'Mesa nueve… ¡Hola, Nueve!'], ['barra', 'dot', '', "You're Nine.", 'Eres Nueve.', { fx: 'sello' }]] },
+    { k: 'cartas', f: 'mesa', q: 'walt', di: ['No coffee! No coffee!', '¡No hay café! ¡No hay café!'], cara: 'w', meta: 'Walt quiere café y no hay. En este sitio lo que dices se vuelve real… Arréglalo.', mano: ['im', 'coffee', 'key', 'hat'], ok: ['soy:coffee'], pista: 'Si no hay café, sé tú el café.',
+      bien: [['mesa', 'walt', 'w', 'Hello, coffee!', '¡Hola, café!', { y: ['yo_coffee'], fx: 'magia' }], ['mesa', 'walt', '', "I'm Walt.", 'Soy Walt.', { y: ['yo_coffee'] }]] },
     { k: 'random', de: 1 },
-    { k: 'cartas', f: 'mesa', q: 'dot', cara: 'w', di: ['No light! Hello? Hello?', '¡No hay luz! ¿Hola? ¿Hola?'], oscuro: 1, meta: 'Se fue la luz. ¿Qué te conviene ser?', mano: ['im', 'key', 'sun', 'coffee', 'hello'], ok: ['soy:sun'], pista: '¿Qué cosa de tu mano da luz?',
-      bien: [['mesa', 'yo_sun', '', "I'm the sun.", 'Soy el sol.', { voz: 'yo', fx: 'magia', c: 'brillo', nar: 'Alumbras todo el local. Hasta la mesa del fondo, que estaba vacía.' }], ['mesa', X, '', 'Hello.', 'Hola.', { nar: 'Estaba.', fx: 'uh' }], ['mesa', 'walt', 'w', x === 'sandwich' ? "It's a sandwich!" : `It's ${N}!`, `¡Es ${v.es}!`, { fx: 'grito' }]] },
-    { k: 'meta', m: 'vacio', fig: 'metafora', items: [['who', 'walt', 'pancakes', "I'm Walt."], ['what', 'pancakes', 'dot', 'Pancakes!']], tx: 'Una pregunta es un hueco. WHO es un asiento vacío: falta una persona. WHAT es un plato vacío: falta una cosa.' },
-    { k: 'cartas', f: 'mesa', q: X, di: ['Hello.', 'Hola.'], meta: `En la mesa 9 hay ${v.es}. Averigua quién es.`, mano: ['who', 'whats', 'areyou', 'yname', 'im', 'coffee'], ok: ['quien', 'nombre'], pista: 'Hay dos caminos: el asiento vacío (Who…) o el plato vacío (What’s…).',
-      bien: [['mesa', X, '', `I'm ${v.nom}.`, `Soy ${v.nom}.`]] },
-    { k: 'charla', f: 'mesa', q: 'walt', tx: 'Ahora sin cartas. Te hablan y tú contestas.', turnos: [
-      { t: "I'm Walt. What's your name?", es: 'Soy Walt. ¿Cómo te llamas?', r: [["I'm {N}.", '', "I'm"]], luego: ['Hello, Nine!', '¡Hola, Nueve!'] },
-      { q: X, t: 'Hello, Nine.', es: 'Hola, Nueve.', tuyo: `Pregúntale su nombre a ${v.nom}.`, r: [["What's your name?"], ['Who are you?']], luego: [`I'm ${v.nom}. I'm your order.`, `Soy ${v.nom}. Soy tu pedido.`] },
-      { t: 'Your order?!', es: '¡¿Tu pedido?!', r: [['No! Not me.'], ["I'm coffee."]], luego: ['Hmm.', 'Mmm.'] } ] },
+    { k: 'meta', m: 'vacio', items: [['who', 'walt', 'pancakes', "I'm Walt."], ['what', 'pancakes', 'dot', 'Pancakes!'], ['who', 'dot', 'coffee', "I'm Dot."]], tx: 'Una pregunta es algo vacío que espera su respuesta. WHO es una silla vacía: falta una persona. WHAT es un plato vacío: falta una cosa.' },
+    { k: 'cartas', f: 'puerta', q: 'dot', cara: 'w', di: ['No light! Hello? Hello?', '¡No hay luz! ¿Hola?'], oscuro: 1, meta: 'Se fue la luz. ¿En qué te conviertes?', mano: ['im', 'key', 'sun', 'coffee', 'hello'], ok: ['soy:sun'], pista: '¿Qué cosa de tu mano da luz?',
+      bien: [['puerta', 'dot', '', 'Hello, sun.', 'Hola, sol.', { y: ['yo_sun'], fx: 'magia' }], ['mesa', X, '', '…', '…', { fx: 'uh' }], ['mesa', 'walt', 'w', x === 'sandwich' ? 'Who is this?!' : `It's ${N}!`, x === 'sandwich' ? '¡¿Quién es este?!' : `¡Es ${v.es}!`, { fx: 'grito' }]] },
+    { k: 'cartas', f: 'mesa', q: X, di: ['Hello.', 'Hola.'], meta: 'Alguien nuevo está sentado en tu mesa. Averigua quién es.', mano: ['who', 'whats', 'areyou', 'yname', 'im', 'coffee'], ok: ['quien', 'nombre'], pista: 'Hay dos caminos: la silla vacía (Who…) o el plato vacío (What’s…).',
+      bien: [['mesa', X, '', `I'm ${v.nom}.`, `Soy ${v.nom}.`], ['mesa', 'dot', 'w', `Hello, ${v.nom}…`, `Hola, ${v.nom}…`]] },
+    { k: 'charla', f: 'mesa', q: 'walt', tx: 'Ahora sin cartas. Walt te habla y tú le contestas.', turnos: [
+      { t: 'Hello!', es: '¡Hola!', r: [['Hello.', 'hello|hi|hey']] },
+      { t: "I'm Walt. What's your name?", es: 'Soy Walt. ¿Cómo te llamas?', r: [["I'm {N}.", "^(hello |hi )?(i am|my name)", "I'm"]], luego: ['Hello, Nine!', '¡Hola, Nueve!'] },
+      { q: X, t: 'Hello, Nine.', es: 'Hola, Nueve.', tuyo: 'Te toca a ti. Pregúntale su nombre.', r: [["What's your name?", 'what.*name'], ['Who are you?', 'who.*you']], luego: [`I'm ${v.nom}.`, `Soy ${v.nom}.`] } ] },
     { k: 'escena', b: [
-      ['cuentas', null, '', 'Table nine is open.', 'La mesa nueve está abierta.', { voz: 'dot', nar: 'Todas las cuentas están pagadas menos una. Mientras siga abierta, el reloj no avanza.', fx: 'uh' }],
-      ['mesa', 'dot', '', v.pide, `${v.pideEs}`, { ticket: 'sinnombre', nar: v.lio }],
-      ['mesa', 'walt', 'w', 'Not me!', '¡Yo no fui!'], ['mesa', 'june', '', 'Not me.', 'Yo no fui.', { nar: 'Y esa mujer, ¿desde cuándo está ahí?', fx: 'uh' }] ] }
-  ], gancho: `Alguien pidió ${v.es} y no pagó. Si no aparece, serán las 3:07 para siempre.` },
+      ['mesa', 'dot', '', 'Table nine.', 'Mesa nueve.', { fx: 'ding' }],
+      ['mesa', 'dot', 'w', 'Who is this?', '¿Quién es este?', { ticket: 'nombre', fx: 'uh' }],
+      ['mesa', 'walt', 'w', 'Not me.', 'Yo no.'], ['mesa', X, '', 'Not me.', 'Yo no.'] ] }
+  ], gancho: 'Hay una cuenta en la mesa 9 con tu nombre. Aquí todos te llaman Nine. ¿Quién lo escribió?' },
 
   /* ───────────── CLASE 2 ───────────── */
-  { id: 2, tit: 'Where are you from?', sub: 'Decir de dónde eres y preguntar', puede: 'Dices de dónde eres y lo preguntas', figs: ['simil', 'metafora', 'onomatopeya', 'personificacion'],
-    pista: ['La puerta', 'A las 3:06 entró una sola persona. Walt ya estaba aquí. June, también.'], fuera: ['walt'], pasos: [
-    { k: 'antes', b: [['f_noche', 'Tu carro murió. Entraste a comer algo.'], ['s_regla', 'Aquí lo que dices en inglés se cumple.'], ['s_cuentas', `Alguien pidió ${v.es}, no firmó y el reloj se paró en las 3:07.`]] },
+  { id: 2, tit: 'Where are you from?', sub: 'Decir de dónde eres y preguntar', puede: 'Dices de dónde eres y lo preguntas', pasos: [
     { k: 'escena', b: [
-      ['sol', null, '', 'Hot! Hot! Hot!', '¡Calor! ¡Calor! ¡Calor!', { voz: 'walt', nar: 'Volviste a ser tú, pero el sol se quedó. Nadie sabe dónde se apaga.', c: 'calor' }],
-      ['barra', 'dot', 'w', "It's like an oven!", '¡Es como un horno!', { nar: 'Con LIKE solo se parece. Por eso el local no se convirtió en un horno. De nada.', fig: 'simil', c: 'calor' }],
-      ['puerta', 'walt', '', "I'm from Texas.", 'Soy de Texas.', { nar: 'Walt intenta conversar para distraerse.', c: 'calor' }],
-      ['p_texas', 'walt', 'w', 'Texas?!', '¡¿Texas?!', { nar: 'La puerta estaba escuchando. Se abre al lugar de donde dices que eres.', fx: 'puerta', c: 'calor' }] ] },
-    { k: 'meta', m: 'hilo', fig: 'metafora', items: [['walt', 'Texas', "I'm from Texas.", 'p_texas'], [X, v.de, `I'm from ${v.de}.`], ['yo', '{C}', "I'm from {C}.", 'p_casa']], tx: 'FROM es una liga. Una punta está en ti y la otra, en el lugar de donde saliste. Por lejos que vayas, tira.' },
-    { k: 'cartas', f: 'puerta', q: 'walt', cara: 'w', calor: 1, di: ['Hot! Hot! Hot!', '¡Calor! ¡Calor! ¡Calor!'], meta: 'La puerta se abre al lugar que digas. Enfría esto.', mano: ['im', 'youre', 'from', 'texas', 'alaska', 'florida'], ok: ['soyde:alaska', 'eresde:alaska'], pista: 'Persona, liga y un lugar donde haga mucho frío.',
-      bien: [['p_alaska', 'walt', 'w', 'Brrr!', '¡Brrr!', { nar: 'BRRR no se traduce: suena a lo que pasa. El sol estornuda y se apaga.', fig: 'onomatopeya', c: 'nieve', fx: 'viento' }], ['p_alaska', 'walt', '', 'Goodbye!', '¡Adiós!', { nar: 'Walt ve su oportunidad y sale corriendo por Alaska.', c: 'nieve', fx: 'pasos' }], ['mesa', 'walt', 'w', 'Hello?', '¿Hola?', { nar: 'Y entra por la cocina. La puerta te deja mirar, pero no te deja salir.', fx: 'puerta' }]] },
+      ['puerta', 'walt', '', 'Goodbye!', '¡Adiós!', { fx: 'puerta' }],
+      ['puerta', null, '', '…', '…', { fx: 'pasos' }],
+      ['mesa', 'walt', 'w', 'Hello?', '¿Hola?', { fx: 'puerta' }],
+      ['mesa', 'dot', '', 'No exit. Not at 3:07.', 'No hay salida. No a las 3:07.'],
+      ['mesa', 'dot', '', 'Walt, where are you from?', 'Walt, ¿de dónde eres?'],
+      ['mesa', 'walt', '', "I'm from Texas.", 'Soy de Texas.'] ] },
     { k: 'random', de: 1 },
-    { k: 'meta', m: 'sillas', fig: 'personificacion', items: [['You', 'are', 'from Texas', 'walt']], tx: 'ARE es un entrometido. Cuando hay algo que averiguar, no aguanta y se sienta de primero.' },
-    { k: 'maletas', tx: 'Se colaron tres por la puerta. Averigua de dónde son y mándalos a su casa.' },
-    { k: 'escena', b: [['mesa4', null, '', 'Table four.', 'Mesa cuatro.', { voz: 'dot', nar: 'Queda una mesa por revisar. El café tiene telarañas. El periódico es de 1987.', fx: 'uh' }]] },
-    { k: 'meta', m: 'vacio', fig: 'metafora', items: [['where', 'p_texas', 'walt', 'Texas!']], tx: 'Otro hueco: WHERE es una chincheta sin mapa. Falta un lugar.' },
-    { k: 'cartas', f: 'mesa', q: 'june', di: ['Hello, Nine.', 'Hola, Nueve.'], meta: 'Gafas de sol, de noche, desde 1987. Averigua de dónde es.', mano: ['where', 'who', 'areyou', 'from', 'im', 'texas'], ok: ['donde'], pista: 'Falta un lugar: empieza con WHERE. Y la liga (from) va al final.',
-      bien: [['mesa', 'june', '', "I'm June. I'm from Ohio.", 'Soy June. Soy de Ohio.'], ['p_ohio', 'june', '', 'Home.', 'Casa.', { nar: 'La puerta se abre. June la mira mucho rato y no se levanta.', fx: 'puerta' }]] },
-    { k: 'charla', f: 'mesa', q: 'june', tx: 'June baja la taza. Quiere hablar contigo.', turnos: [
-      { t: 'Where are you from?', es: '¿De dónde eres?', r: [["I'm from {C}.", '', "I'm from {C}."]], ve: 'p_casa', luego: ['Hello, home.', 'Hola, casa.'], nar: 'Ahí está, a tres pasos. Huele a tu cocina. Y no puedes pasar: hay una cuenta abierta.' },
-      { t: 'Are you from Texas?', es: '¿Eres de Texas?', r: [["No, I'm not."], ['Yes, I am.']], luego: ['Hmm.', 'Mmm.'] },
-      { t: 'I know who.', es: 'Yo sé quién fue.', tuyo: 'Pregúntale.', r: [['Who?'], ['Who is it?']], luego: ['3:06. Ding! The door. One person.', 'Las 3:06. ¡Ding! La puerta. Una persona.'] } ] },
+    { k: 'meta', m: 'hilo', items: [['walt', 'Texas', "I'm from Texas."], [X, v.de, `I'm from ${v.de}.`], ['yo', '{C}', "I'm from {C}."]], tx: 'FROM es una liga. Un extremo está en ti y el otro, en el lugar de donde saliste. Aunque te alejes, te devuelve.' },
+    { k: 'meta', m: 'sillas', items: [['You', 'are', 'a cowboy', 'walt'], ['You', 'are', 'from Texas', 'walt']], tx: 'Para afirmar: YOU se sienta primero. Para preguntar, cambian de silla. Las palabras son las mismas.' },
+    { k: 'cartas', f: 'puerta', q: 'walt', cartel: 'TEXAS ONLY', di: ["I'm from Texas. Are you?", 'Soy de Texas. ¿Y tú?'], meta: 'La puerta solo se abre para gente de Texas. Lo que dices se vuelve real…', mano: ['im', 'youre', 'from', 'texas', 'alaska', 'coffee'], ok: ['soyde:texas'], pista: 'La etiqueta (I’m), la liga (from) y el lugar.',
+      bien: [['puerta', 'yo', '', 'Howdy.', 'Qué tal (a lo vaquero).', { y: ['hat'], fx: 'puerta' }], ['barra', 'dot', '', 'Hello, Nine.', 'Hola, Nueve.', { fx: 'ding' }], ['barra', 'yo', 'w', 'What?!', '¡¿Qué?!']] },
+    { k: 'cartas', f: 'mesa', q: 'walt', cara: 'w', calor: 1, di: ['Hot! Hot! Hot!', '¡Calor! ¡Calor! ¡Calor!'], meta: 'Walt se está derritiendo. Cámbialo a él, no a ti. Hay dos soluciones.', mano: ['im', 'youre', 'from', 'alaska', 'florida', 'icecream', 'sun'], ok: ['eresde:alaska', 'eres:icecream'], pista: 'Habla de él: You’re… ¿Qué lugar o qué cosa es fría?',
+      bien: r => r.o === 'alaska' ? [['mesa', 'walt', '', "Brrr! I'm from Alaska.", '¡Brrr! Soy de Alaska.', { c: 'nieve', fx: 'magia' }]] : [['mesa', 'icecream', '', "I'm ice cream. Thank you.", 'Soy helado. Gracias.', { fx: 'magia', voz: 'walt', y: ['hat'] }]] },
+    { k: 'maletas', tx: 'Se mezclaron las maletas de tres clientes. Pregunta de dónde son y devuélvelas.' },
+    { k: 'random', de: 2 },
+    { k: 'cartas', f: 'mesa', q: 'june', di: ['Hello, Nine.', 'Hola, Nueve.'], meta: 'Una mujer con gafas de sol. De noche. Averigua de dónde es sin decir ningún lugar.', mano: ['where', 'who', 'areyou', 'from', 'im', 'texas'], ok: ['donde'], pista: 'El lugar está vacío: empieza con WHERE. Y la liga va al final.',
+      bien: [['mesa', 'june', '', "I'm from here.", 'Soy de aquí.', { fx: 'uh' }]] },
+    { k: 'charla', f: 'mesa', q: 'june', tx: 'June se quita un guante. Quiere hablar contigo.', turnos: [
+      { t: "I'm June. Where are you from?", es: 'Soy June. ¿De dónde eres?', r: [["I'm from {C}.", 'from', "I'm from {C}."]], luego: ['I know.', 'Lo sé.'] },
+      { t: 'Are you from Texas?', es: '¿Eres de Texas?', r: [["No, I'm not.", '^no'], ['Yes, I am.', '^yes']], luego: ['Hmm.', 'Mmm.'] },
+      { t: 'Good.', es: 'Bien.', tuyo: 'Pregúntale tú de dónde es.', r: [['Where are you from?', 'where.*(you|from)']], luego: ["I'm from here. From table four.", 'Soy de aquí. De la mesa cuatro.'] } ] },
     { k: 'escena', b: [
-      ['mesa', 'dot', 'w', 'Walt?', '¿Walt?'], ['mesa', 'walt', '', "No! I'm from 2:15!", '¡No! ¡Yo soy de las 2:15!', { ticket: 'walt', nar: 'Tiene la cuenta para probarlo. Walt queda fuera de sospecha.' }],
-      ['mesa', 'june', '', 'One new person, Nine.', 'Una persona nueva, Nueve.', { nar: 'Y te mira a ti. Será por educación.', fx: 'uh' }] ] }
-  ], gancho: 'Alguien entró a las 3:06. Una sola persona. June la vio y no quiere decir su nombre.' },
+      ['mesa', 'june', '', "You're not Nine.", 'Tú no eres Nueve.', { fx: 'uh' }],
+      ['mesa', 'june', '', 'I know you.', 'Yo te conozco.', { ticket: 'foto' }] ] }
+  ], gancho: 'June tiene una foto tuya en la mesa 9. A las 3:07. Tú no recuerdas esa foto.' },
 
   /* ───────────── CLASE 3 ───────────── */
-  { id: 3, tit: 'What do you want?', sub: 'Pedir y ofrecer', puede: 'Pides algo con educación y ofreces algo', figs: ['hiperbole', 'personificacion'],
-    pista: ['El please', 'El pedido no lleva «please». Walt y June lo dicen siempre. Quien pidió no sabía inglés.'], fuera: ['walt', 'june', 'earl', 'dot'], pasos: [
-    { k: 'antes', b: [['p_casa', 'La puerta se abre a tu casa, pero no te deja pasar.'], ['s_mesa4', 'June lleva en la mesa 4 desde 1987.'], ['s_cuentas', 'Quien pidió entró a las 3:06. Falta un testigo: el cocinero.']] },
+  { id: 3, tit: 'What do you want?', sub: 'Pedir y ofrecer', puede: 'Pides algo con educación y ofreces algo', pasos: [
     { k: 'escena', b: [
-      ['barra', 'earl', '', 'What do you want?!', '¡¿Qué quieres?!', { nar: 'Earl. Cocinero. Se sabe de memoria todos los pedidos de la noche.', fx: 'ding' }],
-      ['barra', 'walt', '', 'I want a million pancakes!', '¡Quiero un millón de panquecas!', { nar: 'Walt tiene hambre y exagera.', fig: 'hiperbole' }],
-      ['mesa', 'walt', 'w', 'No! No! No!', '¡No! ¡No! ¡No!', { nar: 'Lo que dices, se cumple. Exagerar aquí sale caro.', c: 'panquecas', fx: 'retumba' }],
-      ['barra', 'earl', '', 'No please? No pancakes!', '¿Sin «por favor»? ¡Sin panquecas!', { nar: 'Earl perdona el desastre. Lo que no perdona es que no dijo «please».', fx: 'grito' }] ] },
-    { k: 'meta', m: 'garra', fig: 'hiperbole', cosas: ['coffee', 'pancakes', 'hat'], tx: '«I want» es la garra: agarra lo que quieres. Pero sin moneda no baja ni en mil años. La moneda es PLEASE.' },
-    { k: 'cartas', f: 'barra', q: 'earl', di: ['What do you want?!', '¡¿Qué quieres?!'], meta: 'Earl solo habla con quien pide bien. Pídele algo.', mano: ['iwant', 'im', 'please', 'coffee', 'pancakes'], ok: ['quieroP:*'], pista: 'La garra, la cosa y, al final, la moneda.',
-      bien: r => [['barra', 'earl', '', 'Good. Please is good.', 'Bien. «Please» está bien.', { fx: 'ding', y: [r.o], nar: 'Casi sonríe. Se le pasa enseguida.' }]] },
+      ['barra', 'earl', '', 'What do you want?!', '¡¿Qué quieres?!', { fx: 'ding' }],
+      ['barra', 'walt', '', 'I want pancakes.', 'Quiero panquecas.'],
+      ['barra', 'earl', '', 'No please, no pancakes!', '¡Sin «por favor» no hay panquecas!', { fx: 'grito' }],
+      ['barra', 'walt', '', 'I want pancakes, please.', 'Quiero panquecas, por favor.', { fx: 'ding', y: ['pancakes'] }] ] },
     { k: 'random', de: 2 },
-    { k: 'meta', m: 'portero', fig: 'personificacion', items: [['coffee', 'june'], ['a hat', 'walt']], tx: 'Este es DO. No significa nada: es el portero de las preguntas. Se para delante y abre.' },
-    { k: 'cartas', f: 'mesa', q: X, di: ['…', '…'], meta: `${v.nom} no ha comido nada desde que llegó. Pregúntale qué quiere.`, mano: ['what', 'where', 'do', 'youwant', 'areyou', 'from', 'yname'], ok: ['quequieres'], pista: 'Plato vacío, portero y garra: tres cartas.',
-      bien: [['mesa', X, '', `I want ${CARTA[meQ].t}, please.`, `Quiero ${CARTA[meQ].es}, por favor.`, { y: [meQ], fx: 'magia', nar: `${v.nom} dice «please». ${May(v.es)} tiene mejores modales que quien lo pidió.` }]] },
-    { k: 'reparto', tx: 'Nadie declara con hambre. Escucha qué quiere cada uno: solo hay una forma de que coman los tres.' },
+    { k: 'meta', m: 'garra', cosas: ['coffee', 'pancakes', 'hat'], tx: '«I want» es la garra de la máquina: agarra lo que quieres. Pero sin moneda no baja. La moneda es PLEASE.' },
+    { k: 'meta', m: 'timbre', items: [['you want', 'coffee', 'june'], ['you want', 'a hat', 'walt']], tx: 'DO no se traduce. Es el timbre del mostrador: suena delante y avisa de que viene una pregunta.' },
+    { k: 'cartas', f: 'barra', q: 'earl', di: ['What do you want?!', '¡¿Qué quieres?!'], meta: 'Pide algo. Earl no perdona los malos modales.', mano: ['iwant', 'im', 'please', 'coffee', 'pancakes'], ok: ['quieroP:*'], pista: 'La garra, la cosa y, al final, la moneda.',
+      bien: r => [['barra', 'earl', '', 'Good.', 'Bien.', { fx: 'ding', y: [r.o] }]] },
+    { k: 'cartas', f: 'mesa', q: X, di: ['…', '…'], meta: `${v.nom} no ha pedido nada en toda la noche. Pregúntale qué quiere.`, mano: ['what', 'where', 'do', 'youwant', 'areyou', 'from', 'yname'], ok: ['quequieres'], pista: 'Plato vacío, timbre y garra: tres cartas.',
+      bien: [['mesa', X, '', `I want ${CARTA[meQ].t}, please.`, `Quiero ${CARTA[meQ].es}, por favor.`, { y: [meQ], fx: 'magia' }]] },
+    { k: 'reparto', tx: 'Tres clientes y una sola bandeja. Escucha qué quiere cada uno: solo hay una forma de que coman los tres.' },
     { k: 'random', de: 3 },
-    { k: 'charla', f: 'mesa', q: 'dot', tx: `Dot junta a los sospechosos. ¿Quién pidió ${v.es}?`, turnos: [
-      { q: 'dot', t: `Walt! Do you want ${N}?`, es: `¡Walt! ¿Tú quieres ${v.es}?`, oye: ['walt', 'No, thank you!', '¡No, gracias!'] },
+    { k: 'charla', f: 'mesa', q: 'dot', tx: `Dot busca al culpable. ¿Quién pidió ${v.es}?`, turnos: [
+      { q: 'dot', t: `Walt! Do you want ${N}?`, es: `¡Walt! ¿Tú quieres ${v.es}?`, oye: ['walt', 'No! No, no, no!', '¡No! ¡No, no, no!'] },
       { q: 'dot', t: `June. Do you want ${N}?`, es: `June. ¿Tú quieres ${v.es}?`, oye: ['june', 'No, thank you.', 'No, gracias.'] },
-      { q: 'dot', t: `Nine… do you want ${N}?`, es: `Nueve… ¿tú quieres ${v.es}?`, r: [['No, thank you.'], ['Yes, please.']], luego: ['Hmm.', 'Mmm.'] },
-      { q: 'earl', t: 'And you, Nine? What do you want?', es: '¿Y tú, Nueve? ¿Qué quieres?', r: [['I want water, please.'], ['I want coffee, please.']], luego: ['Please. Good.', '«Please». Bien.'] } ] },
+      { q: 'dot', t: `Nine… do you want ${N}?`, es: `Nueve… ¿tú quieres ${v.es}?`, r: [['No, thank you.', '^no'], ['Yes, please.', '^yes']], luego: ['Hmm.', 'Mmm.'] },
+      { q: 'earl', t: 'What do you want, Nine?!', es: '¡¿Qué quieres, Nueve?!', r: [['I want water, please.', 'i want .*please'], ['I want coffee, please.', 'i want .*please']], luego: ['Good. And this is for you.', 'Bien. Y esto es para ti.'] } ] },
     { k: 'escena', b: [
-      ['barra', 'earl', '', v.pide + ' No please!', `«${v.pideEs}» ¡Sin «por favor»!`, { ticket: 'sinnombre', nar: 'Earl vuelve a leer la cuenta y encuentra lo que nadie había visto.', fx: 'ding' }],
-      ['barra', 'earl', '', 'Not Walt. Not June.', 'Ni Walt ni June.', { nar: 'Los dos dicen «please» hasta dormidos. Esto lo pidió alguien que no sabía inglés.' }],
-      ['mesa', X, '', 'Hello, Nine.', 'Hola, Nueve.', { nar: '¿Por qué te mira tanto?', fx: 'uh' }] ] }
-  ], gancho: 'Entró a las 3:06. No sabía inglés. No dijo «please». Solo falta leer el nombre bajo el kétchup.' },
+      ['barra', 'dot', 'w', 'The order!', '¡El pedido!', { ticket: 'tapado', fx: 'uh' }],
+      ['barra', 'walt', '', 'Ketchup.', 'Kétchup.', { ticket: 'tapado' }],
+      ['mesa', 'june', '', "Nine. It's your order.", 'Nueve. Es tu pedido.', { fx: 'uh' }] ] }
+  ], gancho: 'El pedido original existe y June dice que es tuyo. Una mancha de kétchup tapa lo más importante.' },
 
   /* ───────────── CLASE 4 ───────────── */
-  { id: 4, tit: 'The last order', sub: 'Nada nuevo: usarlo todo', puede: 'Mantienes una conversación básica: te presentas, preguntas y pides', figs: ['onomatopeya', 'personificacion'],
-    pista: ['El nombre', '{N}.'], fuera: ['walt', 'june', 'earl', 'dot'], pasos: [
-    { k: 'antes', b: [['s_cuentas', `Alguien pidió ${v.es} a las 3:06.`], ['f_puerta', 'Era una persona nueva. No sabía inglés.'], ['s_reloj', 'Si aparece y paga, serán las 3:08.']] },
+  { id: 4, tit: 'The last order', sub: 'Nada nuevo: usarlo todo', puede: 'Mantienes una conversación básica: te presentas, preguntas y pides', pasos: [
     { k: 'escena', b: [
-      ['mesa', 'walt', '', `${v.nom}! You're big!`, `¡${v.nom}! ¡Qué grande eres!`, { nar: 'Walt quiso ser amable. A estas alturas ya debería saber cómo funciona esto.' }],
-      ['mesa', X, '', "I'm big.", 'Soy grande.', { c: 'grande', fx: 'retumba', nar: `${v.nom} crece hasta el techo.` }],
-      ['mesa', 'dot', 'w', 'Nine! Help!', '¡Nueve! ¡Ayuda!', { c: 'tiembla', nar: 'Tapa las lámparas, no cabe y sigue con hambre.' }] ] },
+      ['mesa', X, '', "I'm big.", 'Soy grande.', { c: 'grande', fx: 'retumba' }],
+      ['mesa', 'walt', 'w', 'Too big!', '¡Demasiado grande!', { fx: 'grito' }],
+      ['mesa', 'dot', 'w', 'Nine! Help!', '¡Nueve! ¡Ayuda!', { c: 'tiembla' }] ] },
     { k: 'mano', tx: 'Tres problemas y una sola mano. Cada carta que usas, se gasta. Piensa qué guardar.', mano: ['im', 'im', 'from', 'iwant', 'please', 'sun', 'texas', meQ], retos: [
-      { f: 'mesa', q: 'dot', cara: 'w', oscuro: 1, di: ['No light! Again!', '¡No hay luz! ¡Otra vez!'], meta: `${v.nom} tapa las lámparas. Haz que haya luz.`, ok: ['soy:sun', 'quieroP:sun'], pista: 'Hay dos formas de tener sol. Una gasta más cartas que la otra.' },
-      { f: 'puerta', q: 'walt', cara: 'w', di: ['The door! Open the door!', '¡La puerta! ¡Abre la puerta!'], meta: `${v.nom} no cabe. Abre la puerta a un sitio enorme.`, ok: ['soyde:texas'], pista: 'La puerta se abre al lugar de donde dices que eres: etiqueta, liga y lugar.' },
-      { f: 'barra', q: 'earl', di: ['What do you want?!', '¡¿Qué quieres?!'], meta: `Con hambre, ${v.nom} no puede ni decir su nombre. Pide lo que quería.`, ok: ['quieroP:' + meQ], pista: 'Garra, cosa y moneda.' } ] },
-    { k: 'escena', b: [['mesa', X, '', `Thank you. I'm ${v.nom}.`, `Gracias. Soy ${v.nom}.`, { y: [meQ], fx: 'magia', nar: 'Come, dice su nombre y vuelve a su tamaño. La regla de siempre.' }]] },
+      { f: 'puerta', q: 'dot', cara: 'w', oscuro: 1, di: ['No light! Again!', '¡No hay luz! ¡Otra vez!'], meta: 'Haz que vuelva la luz.', ok: ['soy:sun', 'quieroP:sun'], pista: 'Hay dos formas de tener sol. Una gasta más cartas que la otra.' },
+      { f: 'puerta', q: 'walt', cartel: 'TEXAS ONLY', di: ["The door! I'm not from Texas now!", '¡La puerta! ¡Ahora no soy de Texas!'], meta: 'Abre la puerta para que salga el aire caliente.', ok: ['soyde:texas'], pista: 'Etiqueta, liga y lugar.' },
+      { f: 'barra', q: 'earl', di: ['What do you want?!', '¡¿Qué quieres?!'], meta: `Pide lo único que calma a ${v.nom}. ¿Recuerdas qué quería?`, ok: ['quieroP:' + meQ], pista: 'Garra, cosa y moneda.' } ] },
     { k: 'random', de: 3 },
-    { k: 'escena', b: [['mesa', 'june', '', 'The name, Nine. Clean it.', 'El nombre, Nueve. Límpialo.', { ticket: 'sinnombre', nar: 'June te pasa una servilleta de 1987.' }]] },
-    { k: 'rasca', tx: 'Limpia el kétchup con el dedo.' },
+    { k: 'escena', b: [['mesa', X, '', `Mmm. ${CARTA[meQ].t[0].toUpperCase() + CARTA[meQ].t.slice(1)}. Thank you.`, `Mmm. ${CARTA[meQ].es[0].toUpperCase() + CARTA[meQ].es.slice(1)}. Gracias.`, { y: [meQ] }], ['mesa', 'june', '', 'Now. The ketchup.', 'Ahora. El kétchup.', { y: ['ketchup'] }]] },
+    { k: 'rasca', tx: 'Limpia la mancha con el dedo.' },
     { k: 'revela' },
     { k: 'charla', f: 'mesa', q: 'dot', final: 1, tx: 'Dot saca la libreta. Es la misma pregunta del principio, pero ahora la entiendes.', turnos: [
-      { t: "You're not Nine. Who are you?", es: 'No eres Nueve. ¿Quién eres?', r: [["I'm {N}.", '', "I'm"]], luego: ['Hello! Nice to meet you.', '¡Hola! Mucho gusto.'] },
-      { t: 'Where are you from?', es: '¿De dónde eres?', r: [["I'm from {C}.", '', "I'm from {C}."]], luego: ["I'm from New Jersey.", 'Yo soy de Nueva Jersey.'] },
-      { t: `Do you want ${N}?`, es: `¿Quieres ${v.es}?`, guarda: 'fin', r: [['No, thank you.', '', 0, 'no'], ['Yes, please.', '', 0, 'si']], luego: ['Okay.', 'Está bien.'] },
-      { t: 'What do you want?', es: '¿Qué quieres?', r: [['I want coffee, please.'], ['I want pancakes, please.'], ['I want ice cream, please.']], luego: ['Good order.', 'Buen pedido.'] },
-      { t: 'Anything else?', es: '¿Algo más?', tuyo: 'Nadie le pregunta nunca a Dot. Pregúntale qué quiere ella.', r: [['What do you want?'], ['Do you want coffee?']], luego: ['Me? Coffee. Thank you.', '¿Yo? Café. Gracias.'] } ] },
-    { k: 'escena', b: [
-      ...(s.fin === 'si' ? [['mesa', X, '', "I'm happy here.", 'Soy feliz aquí.', { fx: 'magia', nar: `${v.nom} se queda. Dot ya le está buscando un delantal.` }]] : [['mesa', X, '', 'Goodbye, Nine.', 'Adiós, Nueve.', { fx: 'magia', nar: `${v.nom} se va sin rencor. No todos los pedidos salen tan educados.` }]]),
-      ['mesa', 'dot', '', 'Table nine. Paid.', 'Mesa nueve. Pagada.', { ticket: 'pagado', fx: 'sello' }],
-      ['reloj', null, '', '…', '', { reloj: '3:07', nar: 'Y el reloj, nada. Falta una cuenta: la que nunca estuvo en el riel. La mesa 4.', fx: 'uh' }],
-      ['mesa', 'june', '', 'I want more time. June, 1987.', 'Quiero más tiempo. June, 1987.', { ticket: 'june', nar: 'Pidió más tiempo. Y aquí lo que dices, se cumple: lleva 3:07 desde entonces.' }] ] },
-    { k: 'charla', f: 'mesa', q: 'june', tx: 'Ayúdala tú. Con la pregunta que abrió todo esto.', turnos: [
-      { t: 'Help me, Nine.', es: 'Ayúdame, Nueve.', tuyo: 'Pregúntale a June.', r: [['What do you want?'], ['Where are you from?']], luego: ["I'm June. I want my home, please.", 'Soy June. Quiero mi casa, por favor.'] } ] },
-    { k: 'escena', final: 1, b: [
-      ['p_ohio', 'june', '', 'Goodbye. Thank you.', 'Adiós. Gracias.', { fx: 'puerta', nar: 'Esta vez se levanta. Y la puerta la deja pasar.', m: 'dia' }],
-      ['reloj', null, '', 'Tick.', 'Tic.', { voz: 'dot', reloj: '3:07', fx: 'tictac', nar: 'TICK, TOCK. Suena como lo que es.', fig: 'onomatopeya' }],
-      ['reloj', null, '', 'Tock!', '¡Tac!', { voz: 'walt', reloj: '3:08', fx: 'bien', nar: 'Las 3:08. El reloj se despereza, como si nada.', fig: 'personificacion' }],
-      ['dia', null, '', '', '', { nar: 'Amanece por primera vez en mucho tiempo.', m: 'dia' }],
-      ['p_casa', 'dot', '', 'Goodbye, my friend.', 'Hasta la vista.', { fx: 'puerta', nar: 'Dices de dónde eres y la puerta hace el resto.' }] ] }
+      { t: "You're not Nine. Who are you?", es: 'No eres Nueve. ¿Quién eres?', r: [["I'm {N}.", '(i am|my name)', "I'm"]], luego: ['Hello! Nice to meet you.', '¡Hola! Mucho gusto.'] },
+      { t: 'Where are you from?', es: '¿De dónde eres?', r: [["I'm from {C}.", 'from', "I'm from {C}."]], luego: ["I'm from New Jersey.", 'Yo soy de Nueva Jersey.'] },
+      { t: `Do you want ${N}?`, es: `¿Quieres ${v.es}?`, guarda: 'fin', r: [['No, thank you.', '^no', 0, 'no'], ['Yes, please.', '^yes', 0, 'si']], luego: ['Okay.', 'Está bien.'] },
+      { t: 'So. What do you want?', es: 'Entonces. ¿Qué quieres?', r: [['I want coffee, please.', 'i want'], ['I want pancakes, please.', 'i want'], ['I want ice cream, please.', 'i want']], luego: ['Good order.', 'Buen pedido.'] },
+      { t: 'Anything else?', es: '¿Algo más?', tuyo: 'Nadie le pregunta nunca a Dot. Pregúntale qué quiere ella.', r: [['What do you want?', 'what.*you want'], ['Do you want coffee?', 'do you want.*']], luego: ['Me? … Coffee. Thank you.', '¿Yo? … Café. Gracias.'] } ] },
+    { k: 'escena', final: 1, b: s.fin === 'si'
+      ? [['mesa', X, '', "I'm happy here.", 'Soy feliz aquí.', { fx: 'magia' }], ['mesa', 'walt', '', `Okay. Hello, ${v.nom}.`, `Está bien. Hola, ${v.nom}.`], ['dia', null, '', '3:08 a.m.', 'Las tres y ocho', { reloj: 1, fx: 'tic' }], ['puerta', 'dot', '', 'Goodbye, my friend.', 'Adiós, mi amigo.', { fx: 'puerta', ticket: 'pagado' }]]
+      : [['mesa', X, '', 'Goodbye, Nine.', 'Adiós, Nueve.', { fx: 'magia' }], ['mesa', 'walt', '', `Goodbye, ${v.nom}…`, `Adiós, ${v.nom}…`], ['dia', null, '', '3:08 a.m.', 'Las tres y ocho', { reloj: 1, fx: 'tic' }], ['puerta', 'dot', '', 'Goodbye, my friend.', 'Adiós, mi amigo.', { fx: 'puerta', ticket: 'pagado' }]] }
   ], gancho: '' }
   ];
 };
@@ -159,23 +127,12 @@ const RAROS = {
   3: [['pigeon', 'I want pancakes. I want a key. I want pancakes!', 'Quiero panquecas. Quiero una llave. ¡Quiero panquecas!', [['pigeon', 'pancakes', 'mano'], ['pigeon', 'coffee', 'mano'], ['cactus', 'pancakes', 'mano']]], ['hat', 'I want a hat, please.', 'Quiero un sombrero, por favor.', [['hat', 'hat', 'cabeza'], ['hat', 'apple', 'cabeza'], ['coffee', 'hat', 'cabeza']]],
       ['egg', 'Do you want ice cream, cactus?', '¿Quieres helado, cactus?', [['cactus', 'icecream', 'mano'], ['cactus', 'water', 'mano'], ['egg', 'coffee', 'mano']]], ['fish', "I don't want water. I want coffee.", 'No quiero agua. Quiero café.', [['fish', 'coffee', 'mano'], ['fish', 'water', 'mano'], ['banana', 'coffee', 'mano']]]]
 };
-/* ── OBJETOS PERDIDOS: sale uno al azar al terminar cada clase ── */
+/* ── OBJETOS PERDIDOS: sale uno al azar al terminar cada clase; se queda contigo si dices su frase ── */
 const PERDIDOS = {
   breakfast: ["I'm breakfast.", 'Soy el desayuno.'], banana: ["Hello? I'm not a phone.", '¿Hola? No soy un teléfono.'], pigeon: ["I'm from New York.", 'Soy de Nueva York.'], mug: ["I'm coffee and I want coffee.", 'Soy café y quiero café.'],
   fish: ["What's your name? I'm Mr. Fish.", '¿Cómo te llamas? Soy el señor Pez.'], egg: ["I'm an egg from Florida.", 'Soy un huevo de Florida.'], lamp: ['Who are you? No light for you.', '¿Quién eres? No hay luz para ti.'], cactus: ['Do you want a hug?', '¿Quieres un abrazo?']
 };
-/* después del final: la puerta a la unidad 2 */
-const SECRETO = [['motel', null, '', 'Room twelve? You’re late.'.replace('’', "'"), '¿Habitación doce? Llegas tarde.', { voz: 'phone', fx: 'timbre', nar: 'Tu carro sigue muerto. Pero en el motel de al lado te están esperando. Y tú no reservaste nada.' }]];
-/* ── LA RUTA: la unidad 1 está hecha; las demás tienen su sitio y se abrirán después ── */
-const RUTA = [
-  { id: 1, img: 'u1', n: 'Table 9', lugar: 'Un diner de carretera', d: 'Presentarte, decir de dónde eres y pedir', clases: null },
-  { id: 2, img: 'u2', n: 'Room 12', lugar: 'Un motel de carretera', d: 'Los números, la hora y lo que hay en un cuarto', caso: 'Alguien se registró con tu nombre. Ayer.', clases: ['What time is it?', 'There is a…', "Whose is this?", 'Check out'] },
-  { id: 3, img: 'u3', n: 'Gate 3', lugar: 'Un aeropuerto sin aviones', d: 'Direcciones, transporte y lo que puedes hacer', caso: 'El vuelo está retrasado desde hace once años.', clases: ['Where is it?', 'Can you…?', 'Left or right?', 'Now boarding'] },
-  { id: 4, img: 'u4', n: 'Aisle 5', lugar: 'Un supermercado de 24 horas', d: 'Comprar, cantidades y precios', caso: 'El pasillo 5 no sale en el plano.', clases: ['How much?', 'Some, any, none', 'I need…', 'Cash or card?'] },
-  { id: 5, img: 'u5', n: 'Screen 2', lugar: 'Un autocine', d: 'Gustos, rutinas y describir lo que ves', caso: 'La película de esta noche eres tú.', clases: ['Do you like it?', 'Every day', 'What is happening?', 'The end'] }
-];
-/* las palabras de cada clase, para repasarlas */
-const VOCAB = { 1: ['im', 'who', 'whats', 'coffee', 'key', 'sun', 'hat', 'pancakes'], 2: ['youre', 'areyou', 'from', 'where', 'texas', 'alaska', 'florida', 'newyork'], 3: ['iwant', 'please', 'do', 'what', 'water', 'icecream', 'apple'], 4: [] };
+const SECRETO = [['mesa', null, '', 'Table four.', 'Mesa cuatro.', { fx: 'uh' }], ['mesa', null, '', 'I want more time. June, 1987.', 'Quiero más tiempo. June, 1987.', { ticket: 'june', voz: 'june' }]];
 /* palabra → español, al tocarla en un globo */
-const DIC = { hello: 'hola', goodbye: 'adiós', "i'm": 'soy / estoy', i: 'yo', am: 'soy / estoy', "you're": 'eres / estás', you: 'tú', are: 'eres / estás', who: 'quién', what: 'qué', "what's": 'cuál es', where: 'dónde', from: 'de (origen)', your: 'tu', name: 'nombre', is: 'es / está', this: 'este / esto', "it's": 'es', it: 'lo / eso', not: 'no', me: 'yo / a mí', no: 'no', yes: 'sí', please: 'por favor', thank: 'gracias (thank you)', want: 'querer', do: 'abre la pregunta', "don't": 'no', table: 'mesa', nine: 'nueve', four: 'cuatro', twelve: 'doce', room: 'habitación', late: 'tarde', coffee: 'café', light: 'luz', pancakes: 'panquecas', water: 'agua', hat: 'sombrero', key: 'llave', sun: 'sol', the: 'el / la', a: 'un / una', an: 'un / una', apple: 'manzana', ice: 'hielo (ice cream: helado)', cream: 'crema (ice cream: helado)', horse: 'caballo', moon: 'luna', sandwich: 'sándwich', chicken: 'gallina / cobarde', like: 'como (se parece)', oven: 'horno', say: 'decir', get: 'conseguir', million: 'millón', open: 'abierta / abre', paid: 'pagada', home: 'casa', one: 'una', new: 'nueva', person: 'persona', clean: 'limpiar', exit: 'salida', at: 'a / en', hot: 'caliente / calor', here: 'aquí', know: 'saber / conocer', good: 'bueno / bien', and: 'y', or: 'o', for: 'para', order: 'pedido', big: 'grande', help: 'ayuda', again: 'otra vez', door: 'puerta', okay: 'está bien', nice: 'agradable', meet: 'conocer', to: 'a', anything: 'algo', else: 'más', happy: 'feliz', my: 'mi', friend: 'amigo / amiga', more: 'más', time: 'tiempo', cowboy: 'vaquero', fish: 'pez', egg: 'huevo', breakfast: 'desayuno', phone: 'teléfono', hug: 'abrazo', kitchen: 'cocina', sky: 'cielo', quiet: 'silencio', huh: '¿eh?', tick: 'tic', tock: 'tac', click: 'clic', brrr: '(suena a frío)' };
-if (typeof module !== 'undefined') module.exports = { CLASES, RAROS, PERDIDOS, SECRETO, PROLOGO, VOCAB, DIC, FIG, RUTA };
+const DIC = { hello: 'hola', goodbye: 'adiós', howdy: 'qué tal (vaquero)', "i'm": 'soy / estoy', i: 'yo', am: 'soy / estoy', "you're": 'eres / estás', you: 'tú', are: 'eres / estás', who: 'quién', what: 'qué', "what's": 'cuál es', where: 'dónde', from: 'de (origen)', your: 'tu', name: 'nombre', is: 'es', this: 'este / esto', "it's": 'es', not: 'no', me: 'yo / a mí', no: 'no', yes: 'sí', please: 'por favor', thank: 'gracias (thank you)', want: 'querer', do: 'avisa: viene una pregunta', "don't": 'no', table: 'mesa', nine: 'nueve', four: 'cuatro', coffee: 'café', light: 'luz', pancakes: 'panquecas', water: 'agua', hat: 'sombrero', key: 'llave', sun: 'sol', the: 'el / la', a: 'un / una', an: 'un / una', apple: 'manzana', ice: 'hielo (ice cream: helado)', cream: 'crema (ice cream: helado)', horse: 'caballo', moon: 'luna', sandwich: 'sándwich', exit: 'salida', at: 'a / en', hot: 'caliente / calor', here: 'aquí', know: 'saber / conocer', good: 'bueno / bien', and: 'y', or: 'o', for: 'para', order: 'pedido', big: 'grande', too: 'demasiado', help: 'ayuda', again: 'otra vez', door: 'puerta', now: 'ahora', okay: 'está bien', nice: 'agradable', meet: 'conocer', to: 'a', so: 'entonces', anything: 'algo', else: 'más', happy: 'feliz', my: 'mi', friend: 'amigo', more: 'más', time: 'tiempo', cowboy: 'vaquero', fish: 'pez', egg: 'huevo', breakfast: 'desayuno', phone: 'teléfono', hug: 'abrazo', kitchen: 'cocina', sky: 'cielo', quiet: 'silencio', ketchup: 'kétchup', huh: '¿eh?' };
+if (typeof module !== 'undefined') module.exports = { CLASES, RAROS, PERDIDOS, SECRETO, DIC };

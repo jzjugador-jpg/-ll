@@ -15,32 +15,21 @@ def limpia():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     MATS.clear()
 
-# de qué está hecho cada color: tela (fieltro), pelo, piel, metal, madera. Lo que no esté aquí es barro pintado
-TX = {}
-def mat(color, brillo=.45, luz=0, vidrio=False, tx=None):
-    """Muñeco de stop-motion: cada material tiene su grano, no es plástico liso."""
-    tx = tx or TX.get(color, 'barro'); k = (color, brillo, luz, vidrio, tx)
+def mat(color, brillo=.45, luz=0, vidrio=False):
+    k = (color, brillo, luz, vidrio)
     if k in MATS: return MATS[k]
-    m = bpy.data.materials.new(color); m.use_nodes = True; T = m.node_tree; L = T.links.new
-    b = T.nodes['Principled BSDF']; I = b.inputs
-    I['Base Color'].default_value = hexa(color); I['Roughness'].default_value = brillo
-    if luz: I['Emission Color'].default_value = hexa(color); I['Emission Strength'].default_value = luz
-    if vidrio: I['Alpha'].default_value = .35; I['Roughness'].default_value = .08; MATS[k] = m; return m
-    esc, fz, var = {'tela': (38, .5, .22), 'pelo': (9, .75, .3), 'piel': (22, .1, .1), 'metal': (60, .03, .08), 'madera': (7, .3, .4), 'barro': (16, .12, .1)}[tx]
-    co = T.nodes.new('ShaderNodeTexCoord'); n = T.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = esc; n.inputs['Detail'].default_value = 5; sal = n.outputs[0]
-    if tx in ('pelo', 'madera'):
-        mp = T.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, 1, .16) if tx == 'pelo' else (.15, 1, 1); L(co.outputs['Object'], mp.inputs[0]); L(mp.outputs[0], n.inputs['Vector'])
-    else: L(co.outputs['Object'], n.inputs['Vector'])
-    bu = T.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value = fz; bu.inputs['Distance'].default_value = .06; L(sal, bu.inputs['Height']); L(bu.outputs[0], I['Normal'])
-    # el color tampoco es plano: sube y baja un poco con el mismo grano
-    if not luz:
-        r = T.nodes.new('ShaderNodeValToRGB'); c = hexa(color); r.color_ramp.elements[0].position = .3; r.color_ramp.elements[1].position = .7
-        r.color_ramp.elements[0].color = tuple(x * (1 - var * 1.5) for x in c[:3]) + (1,); r.color_ramp.elements[1].color = tuple(min(1, x * (1 + var)) for x in c[:3]) + (1,); L(sal, r.inputs[0]); L(r.outputs[0], I['Base Color'])
-    if tx == 'tela': I['Roughness'].default_value = .95; I['Sheen Weight'].default_value = .55; I['Sheen Roughness'].default_value = .4
-    elif tx == 'pelo': I['Roughness'].default_value = .5; I['Sheen Weight'].default_value = .25
-    elif tx == 'piel': I['Subsurface Weight'].default_value = .3; I['Subsurface Radius'].default_value = (.18, .07, .04); I['Subsurface Scale'].default_value = .4; I['Roughness'].default_value = .52
-    elif tx == 'metal': I['Metallic'].default_value = .9; I['Roughness'].default_value = max(.18, brillo)
-    else: I['Coat Weight'].default_value = .2; I['Coat Roughness'].default_value = .3
+    m = bpy.data.materials.new(color); m.use_nodes = True
+    b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = hexa(color)
+    b.inputs['Roughness'].default_value = brillo
+    b.inputs['Subsurface Weight'].default_value = .12
+    b.inputs['Subsurface Radius'].default_value = (.12, .06, .04)
+    b.inputs['Coat Weight'].default_value = .25
+    b.inputs['Coat Roughness'].default_value = .3
+    if luz:
+        b.inputs['Emission Color'].default_value = hexa(color); b.inputs['Emission Strength'].default_value = luz
+    if vidrio:
+        b.inputs['Alpha'].default_value = .35; b.inputs['Roughness'].default_value = .08
     MATS[k] = m
     return m
 
@@ -84,7 +73,7 @@ def tubo(pts, r, c, **kw):
     return o
 
 def texto(t, x, y, z, tam, c, grosor=.08, rot=(90, 0, 0), **kw):
-    cu = bpy.data.curves.new('x', 'FONT'); cu.body = t; cu.size = tam; cu.extrude = grosor; cu.bevel_depth = min(.025, tam * .028); cu.bevel_resolution = 3
+    cu = bpy.data.curves.new('x', 'FONT'); cu.body = t; cu.size = tam; cu.extrude = grosor; cu.bevel_depth = .025; cu.bevel_resolution = 4
     cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
     f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'Fredoka.ttf')
     if os.path.exists(f): cu.font = bpy.data.fonts.load(f, check_existing=True)
@@ -107,9 +96,9 @@ def render(salida, w=512, h=512, alto=4, centro=(0, 0, 0), incl=12, giro=0, mues
     c.rotation_euler = (t - loc).to_track_quat('-Z', 'Y').to_euler(); sc.camera = c
     _luz((-5, -6, 8), 900, 4, (1, .95, .88), centro); _luz((7, -5, 3), 300, 6, (.8, .88, 1), centro); _luz((2, 7, 7), 700, 3, (1, .85, .95), centro)
     wd = bpy.data.worlds.new('w'); sc.world = wd; wd.use_nodes = True
-    wd.node_tree.nodes['Background'].inputs[0].default_value = (.85, .9, 1, 1); wd.node_tree.nodes['Background'].inputs[1].default_value = .4
-    sc.render.engine = 'CYCLES'; sc.render.threads_mode = 'FIXED' if os.environ.get('HILOS') else 'AUTO'; sc.render.threads = int(os.environ.get('HILOS', 4)); sc.cycles.samples = muestras; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 5
-    sc.render.film_transparent = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.view_settings.exposure = .35
+    wd.node_tree.nodes['Background'].inputs[0].default_value = (.85, .9, 1, 1); wd.node_tree.nodes['Background'].inputs[1].default_value = .55
+    sc.render.engine = 'CYCLES'; sc.cycles.samples = muestras; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 5
+    sc.render.film_transparent = True; sc.view_settings.view_transform = 'Standard'
     sc.render.resolution_x, sc.render.resolution_y = w, h
     sc.render.image_settings.file_format = 'WEBP'; sc.render.image_settings.color_mode = 'RGBA'; sc.render.image_settings.quality = 86
     sc.render.filepath = salida; bpy.context.view_layer.update()

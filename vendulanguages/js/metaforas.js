@@ -1,8 +1,7 @@
-/* ── LAS CINCO FIGURAS: cada pieza de gramática es un objeto del diner que se toca, y dice con qué figura se explica ── */
+/* ── METÁFORAS: la gramática como un objeto real del diner que se toca ── */
 const META = {};
-let FIGA = '';
-JUEGO.meta = async p => { verTicket(); narra(''); $('#globo').hidden = true; FIGA = p.fig; escenario({ f: 'barra', q: 'dot' }); $('#app').classList.add('enmeta'); try { await META[p.m](p); } finally { $('#app').classList.remove('enmeta'); } };
-const taller = (tx, h, cl) => panel(`${FIGA ? `<p class="fig"><b>${FIG[FIGA][0]}</b> ${FIG[FIGA][1]}</p>` : ''}<p class="orden met">${tx}</p><div class="taller ${cl}">${h}</div><p class="pista v" aria-live="polite">&nbsp;</p><div class="pie"></div>`, 'meta');
+JUEGO.meta = async p => { verTicket(); $('#globo').hidden = true; escenario({ f: 'barra', q: 'dot' }); $('#app').classList.add('enmeta'); try { await META[p.m](p); } finally { $('#app').classList.remove('enmeta'); } };
+const taller = (tx, h, cl) => panel(`<p class="orden met">${tx}</p><div class="taller ${cl}">${h}</div><p class="pista v" aria-live="polite">&nbsp;</p><div class="pie"></div>`, 'meta');
 const pie = async (t = 'Entendido') => { $('.pie').innerHTML = `<button class="gr" id="sg">${t}</button>`; await clic('#sg'); };
 const di = t => { $('.pista').textContent = t; };
 
@@ -10,7 +9,7 @@ const di = t => { $('.pista').textContent = t; };
 META.prensa = async p => {
   for (const it of p.items) {
     taller(it.tx, `<div class="prensa">${im('press', 'ab')}${im('press-c', 'ce')}<div class="pan"><b>${it.a}</b><b>${it.b[0] === it.miga ? `<i>${it.miga}</i>` : it.b[0]}${it.b.slice(1)}</b></div><div class="salep"><b>${it.r.replace("'", '<u>’</u>')}</b></div></div><button class="gr" id="ap">Aplastar</button>`, 'tpre');
-    await clic('#ap'); const T = $('.prensa'); T.classList.add('cerrada'); fx('prensa'); T.insertAdjacentHTML('beforeend', '<em class="pum">TSSS</em>'); $('#ap').remove(); await espera(1300); $('.pum', T)?.remove(); T.classList.remove('cerrada'); T.classList.add('lista'); fx('bien'); di(it.fin); escenario({ f: 'barra', q: it.q }); await habla('yo', it.r); await habla(it.q, it.t); await pie();
+    await clic('#ap'); const T = $('.prensa'); T.classList.add('cerrada'); fx('prensa'); $('#ap').remove(); await espera(1300); T.classList.remove('cerrada'); T.classList.add('lista'); fx('bien'); di(it.fin); escenario({ f: 'barra', q: it.q }); await habla('yo', it.r); await habla(it.q, it.t); await pie();
   }
 };
 /* ETIQUETA: lo que va detrás de I'm, eso eres */
@@ -23,14 +22,14 @@ const VAC = { who: ['stool', 'Who?', 'falta una persona'], what: ['plate', 'What
 META.vacio = async p => {
   let n = 0; for (const [w, ok, no, resp] of p.items) {
     const [ob, t, f] = VAC[w]; taller(n ? `«${t}» ¿Qué va aquí?` : p.tx, `<div class="vac v-${w}">${im(ob)}<div class="cae"></div><b>${t}</b></div><div class="elige">${mezcla([ok, no]).map(c => `<button data-c="${c}">${im(c)}</button>`).join('')}</div>`, 'tvac'); await habla('yo', t);
-    await new Promise(r => { $('.elige').onclick = async v => { const b = v.target.closest('[data-c]'); if (!b) return; if (b.dataset.c !== ok) { fx('mal'); b.classList.add('no'); di(`${t} No encaja: ${f}.`); return; } $('.elige').onclick = null; $('.cae').innerHTML = im(ok); fx('sello'); di(`${t} → ${f}.`); await espera(300); const q = GENTE[ok] ? ok : 'dot'; await habla(q, resp); r(); }; }); n++; await pie(n < p.items.length ? 'Otra' : 'Entendido');
+    await new Promise(r => { $('.elige').onclick = async v => { const b = v.target.closest('[data-c]'); if (!b) return; if (b.dataset.c !== ok) { fx('mal'); b.classList.add('no'); di(`${t} No encaja: ${f}.`); return; } $('.elige').onclick = null; $('.cae').innerHTML = im(ok); fx('sello'); di(`${t} → ${f}.`); await espera(300); const q = CON_B.includes(ok) ? ok : 'dot'; await habla(q, resp); r(); }; }); n++; await pie(n < p.items.length ? 'Otra' : 'Entendido');
   }
 };
 /* LIGA: FROM te une al lugar de donde saliste */
 META.hilo = async p => {
-  for (const [q, lug, t, puerta] of p.items) {
+  for (const [q, lug, t] of p.items) {
     if (q === 'yo') { taller('Ahora tú. ¿De dónde eres?', `<div class="paises">${PAISES.map(([e, s]) => `<button data-p="${e}">${s}</button>`).join('')}</div>`, 'tpai'); await new Promise(r => { $('.paises').onclick = v => { const b = v.target.closest('[data-p]'); if (b) { S.c = b.dataset.p; guarda(); fx('sello'); r(); } }; }); }
-    const L = llena(lug); taller(p.tx, `<div class="hilo"><svg aria-hidden="true"><path/></svg><div class="lugar">${im(puerta || 'pin', puerta ? 'pta' : '')}<b>${esc(L[0].toUpperCase() + L.slice(1))}</b></div><b class="fr0">from</b><button class="tira" aria-label="Estirar y soltar">${im(q)}</button></div>`, 'thil'); di(q === 'yo' ? 'Ahora estira tu liga y suéltala.' : 'Arrastra al personaje lejos y suéltalo.');
+    const L = llena(lug); taller(p.tx, `<div class="hilo"><svg aria-hidden="true"><path/></svg><div class="lugar">${im('pin')}<b>${esc(L[0].toUpperCase() + L.slice(1))}</b></div><b class="fr0">from</b><button class="tira" aria-label="Estirar y soltar">${im(q)}</button></div>`, 'thil'); di('Arrastra al personaje lejos y suéltalo.');
     const H = $('.hilo'), P = $('.tira'), path = $('path', H), F = $('.fr0'); let x = 0, y = 0, d = null, hecho; const pon = () => { P.style.transform = `translate(${x}px,${y}px)`; const h = H.getBoundingClientRect(), a = $('.lugar img').getBoundingClientRect(), b = P.getBoundingClientRect(), x1 = a.left + a.width / 2 - h.left, y1 = a.top + a.height * .3 - h.top, x2 = b.left + b.width / 2 - h.left, y2 = b.top + b.height * .72 - h.top, ds = Math.hypot(x2 - x1, y2 - y1), cy = Math.max(0, 60 - ds * .15); path.setAttribute('d', `M${x1} ${y1} Q${(x1 + x2) / 2} ${(y1 + y2) / 2 + cy} ${x2} ${y2}`); path.style.strokeWidth = Math.max(3, 11 - ds / 45); F.style.left = (x1 + x2) / 2 + 'px'; F.style.top = (y1 + y2) / 2 + cy / 2 + 'px'; }; requestAnimationFrame(pon); $('.lugar img').onload = pon; $('img', P).onload = pon;
     await new Promise(r => { hecho = r; const vuelve = async () => { if (hecho === null) return; const x0 = x, y0 = y, t0 = performance.now(); fx('liga'); hecho = null; await new Promise(z => { const f = n => { const k = Math.min(1, (n - t0) / 700), e = Math.exp(-5 * k) * Math.cos(k * 18) * (1 - k); x = x0 * e; y = y0 * e; pon(); k < 1 ? requestAnimationFrame(f) : z(); }; requestAnimationFrame(f); }); r(); };
       P.onpointerdown = v => { d = [v.clientX - x, v.clientY - y]; P.setPointerCapture(v.pointerId); }; P.onpointermove = v => { if (!d || hecho === null) return; const m = H.getBoundingClientRect(); x = Math.max(-m.width * .15, Math.min(m.width * .16, v.clientX - d[0])); y = Math.max(-60, Math.min(40, v.clientY - d[1])); pon(); }; P.onpointerup = P.onpointercancel = () => { if (!d) return; d = null; if (Math.hypot(x, y) < 14) { x = H.clientWidth * .14; y = -34; pon(); setTimeout(vuelve, 260); } else vuelve(); }; P.onkeydown = v => { if (v.key === 'Enter' || v.key === ' ') { x = 60; pon(); vuelve(); } }; });
@@ -53,9 +52,9 @@ META.garra = async p => {
     $('.premios').onclick = v => { const b = v.target.closest('[data-c]'); if (!b || oc || b.disabled) return; sel = b.dataset.c; F.textContent = CARTA[sel].t; fx('toque'); baja(); }; $('#mon').onclick = () => { if (oc) return; if (!sel) { di('Primero elige un premio.'); return; } $('#mon').classList.remove('late'); fx('moneda'); moneda = true; U.textContent = ', please'; baja(); };
   }); await pie();
 };
-/* PORTERO: DO no significa nada, solo abre la pregunta */
-META.portero = async p => {
-  for (const [id, q] of p.items) {
-    const c = CARTA[id] ? CARTA[id].t : id; taller(p.tx, `<div class="tim"><button id="tb" aria-label="Llamar al portero">${im('portero')}</button><p class="ft"><span></span><b>You want ${c}</b><i>.</i></p></div>`, 'ttim'); di('Es una afirmación. Toca al portero.'); await habla('yo', `You want ${c}.`); await clic('#tb'); fx('ding'); $('.tim').classList.add('on'); $('.ft span').textContent = 'Do '; $('.ft b').textContent = `you want ${c}`; $('.ft i').textContent = '?'; di('Se paró delante: ya es una pregunta.'); await espera(400); await habla('yo', `Do you want ${c}?`); escenario({ f: 'mesa', q }); await habla(q, 'Yes, please.'); await pie(); escenario({ f: 'barra', q: 'dot' });
+/* TIMBRE: DO suena delante y avisa */
+META.timbre = async p => {
+  for (const [w, c, q] of p.items) {
+    taller(p.tx, `<div class="tim"><button id="tb" aria-label="Tocar el timbre">${im('bell')}</button><p class="ft"><span></span><b>You want ${c}</b><i>.</i></p></div>`, 'ttim'); di('Es una afirmación. Toca el timbre.'); await habla('yo', `You want ${c}.`); await clic('#tb'); fx('ding'); $('.tim').classList.add('on'); $('.ft span').textContent = 'Do '; $('.ft b').textContent = `you want ${c}`; $('.ft i').textContent = '?'; di('¡Ding! Con DO delante ya es una pregunta.'); await espera(400); await habla('yo', `Do you want ${c}?`); escenario({ f: 'barra', q }); await habla(q, 'Yes, please.'); await pie(); escenario({ f: 'barra', q: 'dot' });
   }
 };
