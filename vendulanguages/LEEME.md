@@ -1,0 +1,66 @@
+# VenduLanguages · unidad 1, «Table 9»
+
+Inglés desde cero (A1) para hispanohablantes de 16 años en adelante. Se usa solo, sobre todo en el teléfono.
+Abre `index.html`. No hay que instalar nada, no hay servidor y no hay cuentas.
+
+## La historia (tiene el final)
+
+Tu carro muere de madrugada y entras en un diner. Dot te pregunta algo que no entiendes, tocas una respuesta cualquiera y el reloj se para en las 3:07.
+
+**Las tres reglas del sitio.** Todo lo raro sale de aquí; si escribes una escena nueva, no las rompas:
+
+1. Lo que dices en inglés se cumple, al pie de la letra. Una metáfora se vuelve real; con *like* no, porque solo se parece.
+2. Decir tu nombre te devuelve a ser tú.
+3. Con una cuenta abierta, el reloj no avanza y nadie sale.
+
+**El caso:** alguien pidió un caballo (o la luna, o un sándwich) y el nombre está tapado con kétchup. Cada clase da una pista: la cuenta,
+alguien que entró a las 3:06, alguien que no dijo «please». **El secreto:** fue el alumno; la pantalla de registro *era* el pedido.
+
+## Las 4 clases
+
+| Clase | Sale pudiendo | Cómo se explica |
+|---|---|---|
+| 1 · Who are you? | Decir quién es y preguntar un nombre | Onomatopeya: I am → I’m, aplastado (TSSS) · Símil: «I’m» es como una etiqueta en el pecho · Metáfora: WHO es un asiento vacío y WHAT, un plato vacío |
+| 2 · Where are you from? | Decir de dónde es y preguntarlo | Metáfora: FROM es una liga; WHERE, una chincheta sin mapa · Personificación: ARE es un entrometido que se sienta de primero |
+| 3 · What do you want? | Pedir con educación y ofrecer | Hipérbole: sin PLEASE la garra no baja ni en mil años · Personificación: DO es el portero que abre las preguntas |
+| 4 · The last order | Mantener una conversación básica | Nada nuevo: usa todo |
+
+Las mismas cinco figuras pasan también en la historia (Walt dice «I’m a chicken» y se vuelve gallina) y se coleccionan en «Repaso».
+
+## Cómo funciona
+
+- **Menú** (`js/app.js`): Ruta, El caso, Repaso y Mi avance. Las unidades 2 a 5 (`RUTA` en `js/historia.js`) están puestas como «Próximamente».
+- **Cartas** (`js/lengua.js`): cualquier frase bien formada se cumple en la historia, aunque no sea la que hacía falta.
+- **Lo random** (`RAROS` en `js/historia.js`): interrupciones que no se pueden adivinar. También cambian el orden de las cartas, los clientes colados, los pedidos y el objeto perdido.
+- **Hablar** (`decir` en `js/juegos.js`): se escucha, se repite y se sigue. **No se califica la pronunciación.** El micrófono es opcional y solo da ánimo.
+- **Música** (`js/musica.js`): se inventa con código mientras se juega, baja cuando alguien habla y se quita con la nota de arriba. Hay cinco ambientes (`AMB`).
+- **Avance**: se guarda en el teléfono. «Guardar mi avance» da un enlace (o un código) que lo lleva todo dentro.
+- **Modo prueba**: abajo en «Mi avance». Abre las cuatro clases.
+
+## Cambiar algo
+
+1. La historia está entera en `js/historia.js`, como datos.
+2. Si cambias una frase en inglés: `cd herramientas && node lineas.js > lineas.json && python3 voces.py lineas.json CARPETA_KOKORO`.
+3. Dibujos (`pip install bpy`, Python 3.13), siempre desde `herramientas/`: `dibujos.py ../img nombre` (personajes y cosas), `fondos.py ../img nombre` (decorados y puertas), `escenas.py ../img nombre` (viñetas de cine y maquetas del menú).
+4. Animaciones: `python3 escenas.py /tmp/cine v_camino 0/1` y luego
+   `ffmpeg -framerate 15 -i /tmp/cine/v_camino/%03d.png -vf "minterpolate=fps=30" -c:v libx264 -crf 25 -pix_fmt yuv420p -movflags +faststart -an ../img/v_camino.mp4`.
+5. Al final, siempre: `python3 empaqueta.py`. Sin este paso, quien ya la abrió seguiría viendo la versión anterior.
+6. Pruebas: `node prueba.mjs CARPETA horse telefono 1,2,3,4 no` juega sola; `node prueba_micro.mjs` prueba micrófono, música, guardado y uso sin internet.
+
+## Publicarla
+
+Es una carpeta de archivos estáticos: sirve Cloudflare Pages, Netlify o GitHub Pages. El micrófono solo funciona con dirección `https`.
+
+## Licencias
+
+Voces hechas con Kokoro (Apache-2.0); no quites la línea que dice que son generadas. Letras Shrikhand, Atkinson Hyperlegible Next y Courier Prime (OFL).
+
+## Regla para cualquier actividad nueva: que se sepa qué tocar
+
+El reto puede ser difícil; la instrucción, nunca. Cada pantalla donde haya que elegir lleva:
+
+- `haz('…')`: la línea con la mano. Dice el siguiente paso en una frase («Toca un lugar para preguntárselo»). Se cambia con `pideHaz('…')` cuando cambia el paso o cuando la persona falla, y entonces explica por qué.
+- `guia('id', nueva => elemento)`: el dedo que señala. La primera vez que alguien ve una mecánica la enseña paso a paso; después solo aparece tras 9 segundos sin tocar nada.
+- Una sola pregunta por pantalla. Si hay que decidir tres cosas, son tres pantallas.
+
+`prueba.mjs` avisa con «SIN DECIR QUÉ HACER» si una pantalla con opciones no lleva instrucción.
