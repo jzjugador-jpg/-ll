@@ -183,7 +183,6 @@ Object.assign(EN, {"¡Hoy hacemos el monstruo más grande de la isla!":"Today we
 "Tiene cuatro brazos y cinturón blanco. Es mi peor alumno. Y el mejor. ¡Kiai!":"He has four arms and a white belt. He's my worst student. And my best. Kiai!",
 "¿Me enseñas una cosa? ¿Qué sabes hacer?":"Will you teach me something? What can you do?",
 "¡Así! ¡Y así! ¡Y con cuatro brazos!":"Like this! And this! And with four arms!",
-"¿Y tú, profe? ¿Qué me enseñas?":"And you, teacher? What will you teach me?",
 "¿Qué se te da bien? Quiero aprender algo hoy.":"What are you good at? I want to learn something today.",
 "Tengo cuatro manos. Vas a perder.":"I have four hands. You're going to lose.",
 "Yo pelo patatas. Todas a la vez.":"I peel potatoes. All at once.",

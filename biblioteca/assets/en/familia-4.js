@@ -134,7 +134,6 @@ Object.assign(EN, {"¡Hoy llenamos el álbum! ¿Quién es la familia de Chispa?"
 "Tranquilos. Solo hay tres incendios y ninguno es de la dragona.":"Stay calm. There are only three fires and none of them is the dragon's.",
 "¡A veces es bastante! ¡Hoy, sí!":"Sometimes is a lot! Today, yes!",
 "¡Duerme encima de mí! ¡Estoy calentita!":"Sleep on top of me! I'm nice and warm!",
-"¿Y tú, profe? ¿Quién te ayuda a ti?":"And you, teacher? Who helps you?",
 "¿Qué es lo mejor de tu familia o de tus amigos?":"What's the best thing about your family or your friends?",
 "Eso vale más que una secadora.":"That's worth more than a tumble dryer.",
 "¡Shhh ha tocado el álbum! ¡Arréglalo!":"Shhh has touched the album! Fix it!",

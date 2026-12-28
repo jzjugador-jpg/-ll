@@ -87,7 +87,6 @@ Object.assign(EN, {"¡Sonríe, cariño! ¡Voy a hacer una foto! ¡Tres, dos, uno
 "Yo guardo los recuerdos por sabores. Hay uno que sabe a lentejas.":"I keep memories by flavour. There's one that tastes of lentils.",
 "¡Yo guardo cucharas! ¡Son juguetes!":"I keep spoons! They're toys!",
 "¿Hay algo muy viejo en tu caja?":"Is there anything very old in your box?",
-"¿Y tú, profe? ¿Qué guardas tú?":"And you, teacher? What do you keep?",
 "¿Qué olor te lleva a cuando eras pequeño?":"What smell takes you back to when you were little?",
 "Eso no es un olor. Es un abrazo con cuchara.":"That's not a smell. It's a hug with a spoon.",
 "¿La mordías? Todos la mordíamos.":"Did you bite it? We all did.",

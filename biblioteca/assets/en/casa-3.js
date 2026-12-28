@@ -124,7 +124,6 @@ Object.assign(EN, {"¡Hay alguien en mi casa! ¿Quién es? ¿Dónde está?":"The
 "¡Yo cierro la ventana! ¡Kiai! ¡Uy, ya no hay ventana!":"I'll close the window! Hiya! Oops, there's no window any more!",
 "Entré por la ventana. Estaba abierta. Fue decepcionante.":"I came in through the window. It was open. It was disappointing.",
 "¡Buenos rivales! ¡No se mueven!":"Good rivals! They don't move!",
-"¿Y tú, profe? ¿Qué ves por tu ventana?":"And you, teacher? What can you see through your window?",
 "Los mejores. O los más peligrosos.":"The best ones. Or the most dangerous.",
 "Cuenta algo raro que ha pasado en tu edificio o en tu calle.":"Tell us something strange that's happened in your building or your street.",
 "¿Y tú, profe? ¿Tienes un vecino legendario?":"And you, teacher? Have you got a legendary neighbour?",

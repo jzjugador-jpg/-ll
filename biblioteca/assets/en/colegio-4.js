@@ -208,7 +208,6 @@ Object.assign(EN, {"¡Hoy se abre el colegio! ¡Vienen todos! ¡Y el timbre no s
 "Correr con la barriga llena, no. Con la barriga vacía, tampoco.":"Running on a full stomach, no. On an empty stomach, no either.",
 "¡Cuidado con las ventanas, cariño!":"Careful with the windows, dear!",
 "¡Qué bonito! ¡Toma, para todos!":"How lovely! Here, for everybody!",
-"¿Y tú, profe? ¿A qué jugabas en el recreo?":"And you, teacher? What did you play at break time?",
 "¿A qué edad se deja de jugar?":"At what age do people stop playing?",
 "¡Eso! ¡Yo tengo ochenta y hago trampas a las cartas!":"That's it! I'm eighty and I cheat at cards!",
 "¿A qué jugabas de pequeño y lo echas de menos?":"What did you play when you were little that you miss?",

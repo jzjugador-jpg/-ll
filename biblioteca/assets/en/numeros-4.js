@@ -186,7 +186,6 @@ Object.assign(EN, {"¡Hoy abre la tienda! Tú eres el jefe. ¡Vienen los cliente
 "¡Una estrella! ¡Un autógrafo!":"A star! An autograph!",
 "Dime adiós como una estrella.":"Say goodbye to me like a star.",
 "¿Y tú, profe? ¡Haz tu anuncio!":"And you, teacher? Do your advert!",
-"¿Qué anuncio te sabes de memoria?":"Which advert do you know by heart?",
 "Los malos son los mejores. Cántalo.":"The bad ones are the best. Sing it.",
 "Cinco segundos de tu vida. Lo entiendo.":"Five seconds of your life. I understand.",
 "Me ha entrado hambre. Y soy un móvil.":"Now I'm hungry. And I'm a phone.",

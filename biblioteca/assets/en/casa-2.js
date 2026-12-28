@@ -214,7 +214,6 @@ Object.assign(EN, {"¡Hoy buscamos el mapa por todas partes! ¡Debajo, encima y 
 "¡Muy bien! ¿Los vasos también? ¡Muuu!":"Very good! The glasses too? Moo!",
 "¡Muuu! ¡Yo te enseño a girar!":"Moo! I'll teach you to spin!",
 "¿Qué trabajo de casa no te gusta nada?":"Which household job do you really not like?",
-"¿Y tú, profe? ¿Qué no te gusta limpiar?":"And you, teacher? What don't you like cleaning?",
 "Siempre llueve ese día. Siempre. ¡Muuu!":"It always rains that day. Always. Moo!",
 "Total, la vas a deshacer. Tienes un punto.":"You're only going to unmake it anyway. You've got a point.",
 "Convence a tu familia de que hoy no te toca a ti.":"Convince your family it's not your turn today.",

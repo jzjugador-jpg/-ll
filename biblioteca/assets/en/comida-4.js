@@ -83,7 +83,6 @@ Object.assign(EN, {"¡Hoy es la gran cena! ¡Vienen TODOS!":"Today is the big di
 "¡Muuu! Me has emocionado. Voy a centrifugar.":"Moo! You've moved me. I'm going to spin dry.",
 "Sin música solo se oye masticar. Tienes razón.":"Without music you only hear chewing. You're right.",
 "¿A qué tres personas invitas? ¿Por qué?":"Which three people do you invite? Why?",
-"¿Y tú, profe? ¿A quién invitas a cenar?":"And you, teacher? Who do you invite to dinner?",
 "¡Se abre la puerta! ¡Escucha bien y llena la bandeja!":"The door is opening! Listen carefully and fill the tray!",
 "¡Buenas noches! Quiero pan y agua, por favor.":"Good evening! I want bread and water, please.",
 "¡Hola! Quiero una pizza y una leche.":"Hello! I want a pizza and a milk.",

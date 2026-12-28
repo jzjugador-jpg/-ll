@@ -137,7 +137,6 @@ Object.assign(EN, {"¡La nevera está llena de cosas verdes! ¡Socorro!":"The fr
 "Experimentar es de valientes. ¡Kiai!":"Experimenting is for the brave. Hiya!",
 "El cobarde come bien. El valiente cuenta historias.":"The coward eats well. The brave one has stories to tell.",
 "Cuéntalo: dónde, con quién y qué cara pusiste.":"Tell the story: where, who with and what face you made.",
-"¿Y tú, profe? ¿Qué es lo más raro que has comido?":"And you, teacher? What's the strangest thing you've ever eaten?",
 "¡He cortado la carta con la cebolla! ¿Me ayudas?":"I cut the menu up along with the onion! Will you help me?",
 "Mi hermana come pasta con queso":"My sister eats pasta with cheese",
 "¿Tú bebes zumo por la mañana?":"Do you drink juice in the morning?",

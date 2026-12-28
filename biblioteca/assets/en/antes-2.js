@@ -237,7 +237,6 @@ Object.assign(EN, {"¡Shhh! Era de noche… No había luz… Y de repente… ¡P
 "Le he enseñado a poner emojis. Ha sido un error. Pío.":"I taught her to use emojis. It was a mistake. Cheep.",
 "¿Quién te llama más por teléfono?":"Who calls you the most?",
 "¿Qué le dices? ¿De qué habláis?":"What do you tell them? What do you talk about?",
-"¿Y tú, profe? ¿A quién llamas tú?":"And you, teacher? Who do you call?",
 "¿Tu mejor excusa para no contestar?":"Your best excuse for not answering?",
 "Usada nueve mil veces hoy. Pío.":"Used nine thousand times today. Cheep.",
 "A las cuatro de la tarde. Claro.":"At four in the afternoon. Sure.",
