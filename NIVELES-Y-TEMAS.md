@@ -4,8 +4,8 @@ La ruta va de cero a B1: 6 niveles, 36 unidades y 144 clases. Cada unidad tiene 
 
 ## Cómo va cada clase
 
-- **Nueva** (52): ya está hecha, con modo Peque y Teen.
-- **Por hacer** (92): tiene sitio y tema, pero todavía no existe.
+- **Nueva** (56): ya está hecha, con modo Peque y Teen.
+- **Por hacer** (88): tiene sitio y tema, pero todavía no existe.
 
 Estas cuentas son de las clases principales. La miniserie de B1.1 va aparte.
 
@@ -311,10 +311,10 @@ Cuenta historias, compra, pide, da instrucciones y hace planes.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | Simón dice: ¡salta! | — | Por hacer |
-| 2 | Pon, haz, ven, di | — | Por hacer |
-| 3 | La receta loca | — | Por hacer |
-| 4 | Misión: el robot obediente | — | Por hacer |
+| 1 | Simón dice: ¡salta! | Órdenes a un amigo: salta, corre, abre = la botella con tapón | Nueva |
+| 2 | Pon, haz, ven, di | pon, haz, ven, di, sal, ten = los verbos de un bocado | Nueva |
+| 3 | La receta loca | primero, después, al final = las fichas de dominó | Nueva |
+| 4 | Misión: el robot obediente | Repaso, misión y certificado | Nueva |
 
 ### Unidad 21. De compras
 

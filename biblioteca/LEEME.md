@@ -258,6 +258,17 @@ Los dibujos salen de `blender/razones.py`.
 
 **El secreto (no lo cuentes antes de la clase 3):** Nube llora por Shhh, que está solo. En la clase 4 se sabe por qué come palabras: nadie le había regalado ninguna. Le dan «amigo».
 
+## El Gato Croqueta (Órdenes y recetas)
+
+Está en `assets/ordenes.js` y `assets/ordenes.css`. Aquí `{llaves}` es la orden (o la palabra de orden) y `[corchetes]`, la cosa.
+
+- Metáfora `botella`: a «saltas» se le quita el tapón (la S) y la orden sale disparada: «¡salta!».
+- Metáfora `bocado`: los verbos con prisa se quedan en un bocado. `{l: 'PONER', c: 'pon', y: 'ER' (lo que se come), g: dibujo}`.
+- Metáfora `domino`: primero, después y al final son fichas que se empujan hasta la campana.
+- Juego `mando`: se oye una orden y se pulsa el botón; el personaje obedece.
+- Juego `robot`: se le escribe la lista de órdenes y él la cumple al pie de la letra. Los charcos solo se saltan si ya venía en esa dirección.
+- Juego `olla`: primero la acción y después el ingrediente, siguiendo la receta.
+
 ## El plató de Clic (miniserie de B1.1)
 
 Sustituye a las cuatro clases antiguas de contar historias. Está en `assets/cine.js` y `assets/cine.css`; solo lo cargan las clases `clic-…`.

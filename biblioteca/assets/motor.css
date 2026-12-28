@@ -7,7 +7,7 @@ body{--sobre:#46527F}
 .bt{--c:#fff;padding:8px 14px 11px;border-radius:15px;font-size:16px;color:var(--tinta);white-space:nowrap;text-decoration:none;font-family:Fredoka;font-weight:600}
 .bt[aria-pressed=true]{--c:#FFC933}
 .estr{--c:#FFC933;padding:8px 14px 11px;border-radius:15px;font:600 17px Fredoka;font-variant-numeric:tabular-nums}
-.teen .modos{background:rgba(255,255,255,.16)}.teen .modos button{color:#fff}.teen .modos button[aria-pressed=true]{background:#fff;color:#1B2547}
+.teen .modos{background:rgba(27,37,71,.78)}.teen .modos button{color:#fff}.teen .modos button[aria-pressed=true]{background:#fff;color:#1B2547}
 main{flex:1;width:min(1360px,100%);margin:0 auto;padding:6px 20px 30px;display:flex;flex-direction:column}
 /* Curi */
 .curi{display:flex;align-items:center;gap:14px;margin-bottom:12px}

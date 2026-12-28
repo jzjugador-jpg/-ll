@@ -324,10 +324,10 @@
      "antes": "Presente en tú y él / ella.",
      "puede": "Da y sigue instrucciones paso a paso.",
      "clases": [
-      "Simón dice: ¡salta!",
-      "Pon, haz, ven, di",
-      "La receta loca",
-      "Misión: el robot obediente"
+      "ordenes-1-simon-dice-salta",
+      "ordenes-2-pon-haz-ven-di",
+      "ordenes-3-la-receta-loca",
+      "ordenes-4-mision-el-robot-obediente"
      ]
     },
     {
