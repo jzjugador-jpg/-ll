@@ -357,6 +357,91 @@ def i_tarea():
     grupo((0, 0, 1.4), p, rot=(0, -8, 24))
 
 
+@dibujo
+def i_rueda():
+    escena(mira=(0, 0, 1.6), dist=8.4, alto=2.4)
+    p, col = [], (ROJO, AMAR, AZUL, VERDE, '#ff9f43', '#a55eea')
+    for i, c in enumerate(col):
+        a, b = R(i * 60 + 1), R(i * 60 + 59)
+        n = 8
+        vs = [(0, y, 0) for y in (-.12, .12)] + [(1.25 * math.cos(a + (b - a) * j / n), y, 1.25 * math.sin(a + (b - a) * j / n)) for j in range(n + 1) for y in (-.12, .12)]
+        fs = [(0, *[2 + 2 * j for j in range(n + 1)]), (1, *[3 + 2 * j for j in range(n, -1, -1)]), (0, 1, 3, 2), (1, 0, 2 + 2 * n, 3 + 2 * n)] + [(2 + 2 * j, 3 + 2 * j, 5 + 2 * j, 4 + 2 * j) for j in range(n)]
+        me = bpy.data.meshes.new('gajo')
+        me.from_pydata(vs, [], fs)
+        o = bpy.data.objects.new('gajo', me)
+        bpy.context.collection.objects.link(o)
+        me.materials.append(mat(c))
+        p.append(o)
+    p += [toro((0, 0, 0), 1.27, .09, BLANCO, rot=(90, 0, 0)), esfera((0, -.16, 0), (.24, .16, .24), BLANCO)]
+    grupo((0, 0, 0), p, rot=(0, 14, 16)).location = (0, 0, 1.5)
+    cilindro((0, -.3, 2.86), .24, .5, NEGRO, rot=(180, 0, 16), bisel=0, r2=.02)
+
+
+@dibujo
+def i_historia():
+    escena(mira=(0, 0, 1.5), dist=8.4, alto=2.5)
+    p = [caja((0, 0, 1.5), (1.65, .22, 2.75), NEGRO, bisel=.1), caja((0, -.12, 1.5), (1.42, .06, 2.42), '#8fd3f4', bisel=.03), caja((0, -.15, .62), (1.42, .05, .66), '#7ac74f', bisel=.02),
+         caja((-.32, -.2, 1.12), (.5, .1, .55), AMAR, bisel=.03), cilindro((-.32, -.2, 1.55), .42, .36, ROJO, rot=(0, 0, 45), bisel=0, r2=.02),
+         esfera((.36, -.2, 1.02), (.17, .08, .17), '#f2c79b'), caja((.36, -.2, .74), (.26, .1, .36), '#a55eea', bisel=.06), esfera((.3, -.18, 2.35), (.17, .05, .17), '#ffe066')]
+    grupo((0, 0, 1.5), p, rot=(0, -6, 18))
+
+
+@dibujo
+def i_escucha():
+    escena(mira=(0, 0, 1.6), dist=8.4, alto=2.4)
+    p = []
+    for i in range(25):
+        a = R(i * 7.5)
+        p.append(esfera((1.02 * math.cos(a), 0, 1.6 + 1.02 * math.sin(a)), .13, NEGRO))
+    for s in (-1, 1):
+        p += [cilindro((s * 1.02, 0, 1.35), .52, .34, AZUL, rot=(0, 90, 0), bisel=.12), cilindro((s * .8, 0, 1.35), .42, .3, '#dfe6ff', rot=(0, 90, 0), bisel=.12), esfera((s * 1.22, 0, 1.35), (.05, .22, .22), AMAR)]
+    grupo((0, 0, 1.5), p, rot=(0, 8, 26))
+
+
+@dibujo
+def i_caza():
+    escena(mira=(0, 0, 1.5), dist=8.4, alto=2.4)
+    p = [toro((0, 0, 0), .86, .15, ROJO, rot=(90, 0, 0)), cilindro((0, 0, 0), .8, .06, '#d9f1ff', rot=(90, 0, 0), bisel=0, rug=.1), letra('X', (0, -.12, 0), 1.0, '#ee3f4d', fondo=.06),
+         cilindro((0, 0, -1.5), .17, 1.15, '#8a5a34', bisel=.06), cilindro((0, 0, -.98), .12, .22, GRIS, metal=.6, rug=.3)]
+    grupo((0, 0, 0), p, rot=(0, -38, 12)).location = (-.32, 0, 1.95)
+
+
+@dibujo
+def i_traduce():
+    escena(mira=(0, 0, 1.5), dist=8.4, alto=2.5)
+    for x, z, c, t, g in ((-.62, 2.05, AZUL, 'ES', -6), (.62, 1.0, '#ff9f43', 'EN', 6)):
+        grupo((x, 0, z), [caja((x, 0, z), (1.35, .3, .98), c, bisel=.14), letra(t, (x, -.2, z), .72, BLANCO, fondo=.05)], rot=(0, g, 0))
+    for x, z, s in ((.72, 2.15, 1), (-.72, .9, -1)):
+        toro_ = cilindro((x, 0, z), .09, .5, NEGRO, rot=(0, 90, 0))
+        cilindro((x + s * .36, 0, z), .22, .34, NEGRO, rot=(0, 90 * s, 0), bisel=0, r2=.01)
+
+
+@dibujo
+def i_mision():
+    escena(mira=(0, 0, 1.5), dist=8.4, alto=2.6)
+    esfera((0, .1, .2), (1.35, 1.1, .6), '#7ac74f', rug=.8)
+    cilindro((-.25, 0, 1.75), .07, 2.5, '#8a5a34')
+    caja((.38, 0, 2.5), (1.2, .1, .8), ROJO, bisel=.05)
+    estrella((.38, -.1, 2.5), .27, AMAR, fondo=.06)
+    esfera((-.25, 0, 3.04), .13, ORO, metal=.5, rug=.3)
+    for i, (x, y) in enumerate(((.95, -.85), (.72, -.72), (.35, -.62))):
+        esfera((x, y, .42 + i * .13), (.12, .07, .04), BLANCO)
+
+
+@dibujo
+def i_pueblo():
+    escena(mira=(0, 0, 1.4), dist=8.4, alto=2.7)
+    for x, y, c, t, h in ((-.55, .3, AMAR, ROJO, 1.7), (.62, -.05, '#8ecae6', AZUL, 1.15)):
+        caja((x, y, h / 2), (1.05, .95, h), c, bisel=.06)
+        bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=.92, radius2=0, depth=.75, location=(x, y, h + .36), rotation=(0, 0, R(45)))
+        t_ = bpy.context.object
+        t_.data.materials.append(mat(t))
+        duro(t_, .05, 4)
+        caja((x, y - .5, .32), (.3, .06, .62), '#8a5a34', bisel=.03)
+        caja((x - .26, y - .5, h - .38), (.26, .06, .28), BLANCO, bisel=.02)
+        caja((x + .26, y - .5, h - .38), (.26, .06, .28), BLANCO, bisel=.02)
+
+
 if __name__ == '__main__':
     os.makedirs(SALIDA, exist_ok=True)
     for nombre, f in DIBUJOS.items():

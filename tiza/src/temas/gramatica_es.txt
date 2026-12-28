@@ -23,11 +23,11 @@ B q=Mi mamá | v=es | c=alta
 B q=Mis abuelos | v=tienen | c=un perro
 O Mi abuelos>Mis abuelos | Two people, so the magnet needs an *-s* too.
 O El mi perro>Mi perro | *Mi* works alone. No *el* before it.
-K hiperbole 🐘 | *Un* elefante: uno. *Unos* elefantes: ¡ya no cabes en casa! ~ *Un* elephant is one. *Unos* elephants: there's no room left in the house!
+K hiperbole 🐘 | *Mi* elefante: uno. *Mis* elefantes: ¡ya no cabes en casa! ~ *Mi elefante* is one elephant. *Mis elefantes* is two or more: there's no room left in the house!
 
 @cuerpo
 F simil 👯 | El color es como un gemelo: copia la ropa de la palabra. Ojos negros, boca roja. ~ The color is like a twin: it copies the noun's outfit. *Ojos negros* (both *-os*), *boca roja* (both *-a*).
-R Primero la parte del cuerpo, después el color. Los dos terminan parecido. ~ First the body part, then the color. Both endings match.
+R Primero la parte del cuerpo, después el color. Si hay dos o más, los dos llevan -s. ~ First the body part, then the color. One: *boca roja*. Two or more: both words end in *-s*: *ojos negros, ojos azules*.
 B v=Tengo | c=los ojos | n=negros
 B v=Tiene | c=la boca | n=roja
 O Tengo los azules ojos>Tengo los ojos azules | In Spanish the color walks BEHIND the noun.
@@ -55,11 +55,11 @@ K personificacion 🎒 | *De* es una etiqueta educada: «Soy el lápiz *de* Ana�
 
 @casa
 F personificacion 📍 | *Está* es un GPS: dice dónde. *Hay* es un inspector: dice qué existe. ~ *Está* is a GPS: it says WHERE something is. *Hay* is an inspector: it says WHAT exists.
-R El gato está en la mesa. Hay un gato en la mesa. ~ You know the thing? Use *el / la … está*. It's new information? Use *hay un / una*.
+R El gato está en la mesa. Hay un gato en la mesa. ~ THE cat is on the table: *el gato está*. There is A cat on the table: *hay un gato*. So "the" goes with *está* and "there is a" goes with *hay*.
 B q=El gato | v=está | d=en la cama
 B v=Hay | c=una mesa | d=en mi cuarto
-O El gato es en la cama>El gato está en la cama | Places need *está*, never *es*.
-O Hay el gato>Hay un gato | *Hay* goes with *un, una* or a number.
+O El gato es en la cama>El gato está en la cama | To say WHERE something is, use *está*, not *es*.
+O Hay el gato>Hay un gato | Never put *el* or *la* after *hay*. Say *hay un gato, hay dos gatos, hay gatos*.
 K simil 🧭 | *Está* es como el botón «ver ubicación» del teléfono. ~ *Está* is like the "see location" button on your phone.
 
 @ropa
@@ -82,7 +82,7 @@ K hiperbole 🧔 | Una barba no se *es*: se *tiene*. ¡Aunque llegue al suelo! ~
 
 @dia
 F simil 👗 | El verbo es como un actor: cambia de disfraz según quién habla. Yo com*o*, tú com*es*, ella com*e*. ~ The verb is like an actor: it changes costume depending on who is on stage. *Yo como, tú comes, ella come.*
-R Quita -ar, -er, -ir y pon el final de cada persona. ~ Take off *-ar, -er, -ir* and add the costume: *-o* for me, *-as / -es* for you, *-a / -e* for he or she.
+R Quita -ar, -er, -ir y pon el final de cada persona. ~ Take off *-ar, -er* or *-ir* and add the costume. Me: *-o*. You: *-as* or *-es*. He or she: *-a* or *-e*. They: *-an* or *-en*. Verbs in *-ar* pick the ones with *a*. The others pick the ones with *e*.
 B q=Yo | v=como | d=a las dos
 B q=Mi hermana | v=estudia | d=por la tarde
 O Yo comer a las dos>Yo como a las dos | *Comer* is the actor without a costume. Dress it!
@@ -119,35 +119,35 @@ K hiperbole 🪞 | Sin *me*, ¡duchas a todo el barrio! ~ Without *me*, you are 
 
 @ahora
 F metafora 🎥 | *Estoy + -ando* es una cámara en directo: muestra lo que pasa ahora mismo. ~ *Estoy + -ando* is a live camera: it shows what is happening right now.
-R Estoy + verbo en -ando o -iendo. Es = siempre. Está = hoy. ~ *Estoy* + verb with *-ando* or *-iendo* = I'm doing it now. *Es* = always like that. *Está* = like that today.
+R Estoy + verbo en -ando o -iendo. Es = siempre. Está = hoy. ~ *Estoy* + verb = I'm doing it now. Verbs in *-ar* take *-ando* (*jugar → jugando*). Verbs in *-er / -ir* take *-iendo* (*comer → comiendo*). *Es* = always like that. *Está* = like that today.
 B q=Yo | v=estoy jugando | d=ahora
 B q=Mi perro | v=está | c=nervioso | d=hoy
-O Yo soy jugando>Yo estoy jugando | The live camera only works with *estoy*.
-O Hoy soy cansado>Hoy estoy cansado | Tired passes. Things that pass use *estar*.
-K simil 📷 | *Ser* es como una foto de tu pasaporte. *Estar* es como un selfi de hoy. ~ *Ser* is like your passport photo. *Estar* is like today's selfie.
+O Yo soy jugando>Yo estoy jugando | The live camera works with *estoy, estás, está*. It never works with *soy* or *es*.
+O Hoy soy cansado>Hoy estoy cansado | You won't be tired forever. For things that change, use *estoy*.
+K simil 📷 | *Soy* es como la foto de tu pasaporte. *Estoy* es como un selfi de hoy. ~ *Soy* is like your passport photo: always you. *Estoy* is like today's selfie: how you are right now.
 
 @comparar
 F metafora ⚖️ | *Más… que* es una balanza: un lado baja y el otro sube. *Tan… como* la deja quieta. ~ *Más… que* is a scale: one side goes down. *Tan… como* keeps it perfectly level.
 R Más o menos + cómo + que. Tan + cómo + como. ~ *Más / menos* + word + *que* = more / less than. *Tan* + word + *como* = as … as.
 B q=El león | v=es | c=más rápido | u=que | q=el gato
 B q=El fútbol | v=es | c=tan divertido | u=como | q=el tenis
-O Es más bueno que tú>Es mejor que tú | *Mejor* (better) and *peor* (worse) already have *más* inside.
-O Es más alto de mí>Es más alto que yo | The scale always uses *que*.
+O Es más mejor que tú>Es mejor que tú | *Mejor* (better) and *peor* (worse) already have *más* inside.
+O Es más alto que mí>Es más alto que yo | English says "than me". Spanish says "than I": *que yo, que tú*.
 K hiperbole 🏆 | *El más alto del mundo*: ya no hay balanza, ¡hay corona! ~ *El más alto del mundo*: no more scale, now there's a crown!
 
 @salud
-F personificacion 🤕 | El dolor es un bicho: la cabeza *me duele*. El bicho hace la acción, no tú. ~ Pain is a little monster. *Me duele la cabeza* = "the head hurts me". The body part does the action, not you.
-R Me duele + una parte. Me duelen + dos o más. Tienes que + acción = consejo. ~ *Me duele* + one part. *Me duelen* + two or more. *Tienes que* + action = you have to.
+F personificacion 🤕 | Tu cabeza está de mal humor y te molesta: *me duele la cabeza*. Ella hace la acción, no tú. ~ Your head is in a bad mood and it is bothering you. *Me duele la cabeza* = "my head is hurting me". The head does the action, not you.
+R Me duele + una parte. Me duelen + dos o más. Tienes que + acción = consejo. Hay que + acción = para todos. ~ *Me duele* + one part. *Me duelen* + two or more. *Tienes que* + action = YOU have to. *Hay que* + action = EVERYBODY has to.
 B q=Me | v=duele | c=la cabeza
 B q=Me | v=duelen | c=los pies
 B v=Tienes que | c=descansar
 O Duelo mi cabeza>Me duele la cabeza | Same trick as *me gusta*: the body part is the boss.
-O Soy enfermo>Estoy enfermo | Being sick passes, so use *estoy*.
+O Soy enfermo>Estoy enfermo | You will get better soon! For things that change, use *estoy*.
 K onomatopeya 😖 | ¡Ay! Un ay: *duele*. ¡Ay, ay! Dos ayes: *duelen*. ~ Ouch! One ouch: *duele*. Ouch, ouch! Two ouches: *duelen*.
 
 @hoy
 F metafora 🌉 | *He comido* es un puente: empieza antes y llega hasta hoy. ~ *He comido* is a bridge: it starts before and reaches today.
-R He, has, ha, hemos, han + verbo en -ado o -ido. ~ *He, has, ha, hemos, han* + verb with *-ado* or *-ido*. Good friends: *hoy, ya, todavía no, alguna vez, nunca*.
+R He, has, ha, hemos, han + verbo en -ado o -ido. ~ *He, has, ha, hemos, han* + verb. Verbs in *-ar* take *-ado* (*jugar → jugado*). Verbs in *-er / -ir* take *-ido* (*comer → comido*). Good friends: *hoy, ya, todavía no, alguna vez, nunca*.
 B q=Yo | v=he comido | c=pasta | d=hoy
 B n=Nunca | v=he visto | c=un tiburón
 O Hoy he comer pasta>Hoy he comido pasta | *Comer* puts on its *-ido* coat: *comido*.
@@ -174,15 +174,15 @@ K onomatopeya 💥 | Llov*ía*, llov*ía*, llov*ía*… y de repente, ¡pum!, so
 
 @ordenes
 F metafora 🎮 | Las órdenes son los botones de un control: *¡salta!, ¡corre!, ¡para!* Cortas y directas. ~ Orders are buttons on a game controller: *¡salta!, ¡corre!, ¡para!* Short and direct.
-R Con tú: habla, come, abre. Rebeldes: pon, haz, ven, di, ve, sal. ~ To order a friend, take *tú hablas* and drop the *-s*: *¡habla!* Six short rebels: *pon, haz, ven, di, ve, sal*.
+R Con tú: habla, come, abre. Rebeldes: pon, haz, ven, di, ve, sal, ten, sé. ~ To tell a friend what to do, take *tú hablas* and drop the *-s*: *¡habla!* A few short rebels: *pon, haz, ven, di, ve, sal, ten, sé*.
 B d=Primero | v=corta | c=el pan
 B d=Después | v=pon | c=el queso
 O ¡Saltar!>¡Salta! | *Saltar* is the name of the action. *¡Salta!* presses the button.
-O Pone la mesa>Pon la mesa | *Pon* lost its tail. Rebels are short.
+O ¡Pone la mesa!>¡Pon la mesa! | *Pone la mesa* means "he sets the table". To give an order, use the short rebel: *¡pon!*
 K onomatopeya 🤖 | ¡Bip! *Pon*. ¡Bip! *Haz*. ¡Bip! *Ven*. Cortos como un robot. ~ Beep! *Pon*. Beep! *Haz*. Beep! *Ven*. As short as a robot's beep.
 
 @compras
-F simil 👉 | *Este, ese, aquel* son como tu brazo: lo toco, está cerca, está lejos. ~ *Este, ese, aquel* are like your arm: I can touch it, it's near you, it's far away.
+F simil 👉 | *Este, ese, aquel* son como brazos: *este* lo toca mi brazo, *ese* lo toca el tuyo, *aquel* no lo toca nadie. ~ Think of two arms, like yours and your friend's. *Este*: your arm can touch it. *Ese*: your friend's arm can touch it. *Aquel*: it's so far that nobody can touch it.
 R Este = aquí. Ese = ahí. Aquel = allí. Muy + cómo. Mucho + cosa. ~ *Este* = here. *Ese* = there. *Aquel* = way over there. *Muy* + a quality (*muy caro*). *Mucho* + a thing (*mucho dinero*).
 B c=Este juego | v=es | n=muy caro
 B n=¿Cuánto | v=cuesta | c=esta camiseta?
@@ -193,7 +193,7 @@ K hiperbole 🔭 | *Aquel* está tan lejos que necesitas un telescopio. ~ *Aquel
 
 @pronombres
 F metafora 🦸 | *Lo* y *la* son dobles de cine: salen en lugar de la palabra larga. ~ *Lo* and *la* are stunt doubles: they step in for the long word so you don't repeat it.
-R El libro = lo. La pizza = la. A mi amigo = le. Van antes del verbo. ~ *El libro* = *lo*. *La pizza* = *la*. Many: *los, las*. To a person: *le*. They go BEFORE the verb.
+R El libro = lo. La pizza = la. A mi amigo = le. Van antes del verbo. ~ *El libro* = *lo*. *La pizza* = *la*. Many: *los, las*. To him or to her: *le*. They go BEFORE the verb. Keep *le* even when you say the name: *Le doy un regalo a Leo*.
 B c=¿El libro? | n=Lo | v=tengo
 B n=Le | v=doy | c=un regalo | q=a Leo
 O Tengo lo>Lo tengo | English puts it after. Spanish puts it BEFORE.
@@ -202,7 +202,7 @@ K hiperbole 😴 | Sin *lo*: «Compro el pan, corto el pan, como el pan…» ¡Y
 
 @razones
 F metafora 🧩 | *Porque, pero, así que* son pegamento: unen dos ideas. ~ *Porque, pero, así que* are glue: they stick two ideas together.
-R Porque = la razón. Pero = un problema. Así que = el resultado. Para = el objetivo. ~ *Porque* = because. *Pero* = but. *Así que* = so. *Para* = the goal, looking forward. *Por* = the cause, looking back.
+R Porque = la razón. Pero = un problema. Así que = el resultado. Para = el objetivo. Por = la causa. ~ *Porque* = because. *Pero* = but. *Así que* = so. *Para* = what you want to do, or who gets it (*para viajar, para ti*). *Por* = what caused it (*gracias por tu ayuda*).
 B v=Estudio | u=para | c=viajar
 B v=Tengo hambre | u=así que | v=como
 B q=Gracias | u=por | c=tu ayuda
@@ -211,7 +211,7 @@ O Estudio por viajar>Estudio para viajar | A goal ahead of you takes *para*.
 K metafora 🏹 | *Para* mira adelante, como una flecha. *Por* mira atrás, como un retrovisor. ~ *Para* looks ahead, like an arrow. *Por* looks back, like a rear-view mirror.
 
 @viajes
-F metafora 🛋️ | *Me gustaría* es un cojín: hace que la frase sea suave. *Quiero* es una silla de madera. ~ *Me gustaría* is a cushion: it makes your sentence soft. *Quiero* is a wooden chair: correct, but harder.
+F metafora 🛋️ | *Me gustaría* es un cojín: hace que la frase sea suave. *Quiero* es una silla de madera. ~ *Me gustaría* is a cushion: it makes your sentence soft and polite. *Quiero* is a wooden chair: you can use it, but it isn't as soft.
 R Me gustaría + acción. ¿Quedamos…? = ¿Nos vemos? No puedo, tengo que + acción. ~ *Me gustaría* + action = I'd like to. *¿Quedamos…?* = shall we meet? To say no: *no puedo, tengo que* + action.
 B v=Me gustaría | c=viajar | d=a Perú
 B v=¿Quedamos | d=el sábado?
@@ -226,7 +226,7 @@ R Verbo entero + -é, -ás, -á, -emos, -án. Con si: si + presente, futuro. ~ W
 B d=En 2050 | v=viviremos | d=en la Luna
 B u=Si | v=estudio, | v=aprobaré | c=el examen
 O Si estudiaré, aprobaré>Si estudio, aprobaré | *Si* is allergic to the future. Use the present after it.
-O Yo teneré tiempo>Yo tendré tiempo | Some verbs lose a letter on the trip: *tendré, haré, podré, saldré*.
+O Yo teneré tiempo>Yo tendré tiempo | A few verbs change shape before the backpack goes on: *tener → tendré, salir → saldré, poder → podré, hacer → haré*.
 K personificacion 🤧 | *Si* es alérgico al futuro: si lo toca, ¡achís! ~ *Si* is allergic to the future: if it touches one, achoo!
 
 @condicional
@@ -235,7 +235,7 @@ R Deberías + acción = consejo. Yo que tú, + -ría. ¿Podrías…? = pedir bie
 B v=Deberías | c=hablar | u=con | q=tu amigo
 B u=Yo que tú, | v=estudiaría | n=más
 O Deberías descansas>Deberías descansar | After *deberías* the action stays whole.
-O ¿Puedes me ayudar?>¿Podrías ayudarme? | *Me* rides on the back of the verb: *ayudarme*.
+O ¿Podrías me ayudar?>¿Podrías ayudarme? | *Me* rides on the back of the verb: *ayudarme*.
 K onomatopeya 🔨 | *¡Haz esto!* ¡Pum! *¿Podrías…?* Fiu, una pluma. ~ *¡Haz esto!* Bang! *¿Podrías…?* Swish, a feather.
 
 @pasados
@@ -249,10 +249,10 @@ K simil ⏪ | *Había* + *-ado* es como el botón de retroceder: ⏪. ~ *Había*
 
 @selodoy
 F personificacion 🧑‍🤝‍🧑 | Los pronombres son educados: primero pasa la persona (*me, te, se*) y después la cosa (*lo, la*). ~ Pronouns have good manners: the person goes first (*me, te, se*), the thing goes second (*lo, la*).
-R Persona + cosa + verbo: te lo doy. Le + lo = se lo. ~ Person + thing + verb: *te lo doy*. *Le lo* sounds ugly, so *le* turns into *se*: *se lo doy*.
+R Persona + cosa + verbo: te lo doy. Le + lo = se lo. Con una orden, detrás y pegados: ¡dámelo! ~ Person + thing + verb: *te lo doy*. *Le lo* sounds ugly, so *le* turns into *se*: *se lo doy*. With an order, both stick to the end of the verb, all in one word: *¡dámelo!*
 B q=Te | c=lo | v=presto | d=mañana
 B q=Se | c=las | v=di | q=a Marta
-B v=Da | q=me | c=lo
+B v=¡Dá- | q=-me- | c=-lo!
 O Le lo doy>Se lo doy | *Le lo* trips over its own tongue. Say *se lo*.
 O Lo me da>Me lo da | People first, things second.
 K onomatopeya 👅 | *Le lo, le la*… ¡bla, bla! La lengua se cansa y dice *se lo*. ~ *Le lo, le la*… blah blah! Your tongue gets tired and says *se lo*.
@@ -264,7 +264,7 @@ B v=Es | c=una cosa | u=que | v=corta
 B v=Es | c=el lugar | u=donde | v=duermes
 B u=Lo que | q=más me | v=gusta | c=es dibujar
 O La casa que vivo>La casa donde vivo | A place needs the bridge *donde*.
-O La chica quien canta>La chica que canta | English says *who*; Spanish almost always says *que*.
+O La chica quien canta>La chica que canta | English says *who*. Spanish says *que*. Only after a little word like *con* do you say *quien*: *la chica con quien juego*.
 K hiperbole 🌉 | *Que* trabaja veinticuatro horas: une personas, cosas, ideas… ¡todo! ~ *Que* works twenty-four hours a day: it joins people, things, ideas… everything!
 
 @llevo
@@ -279,7 +279,7 @@ K onomatopeya ⏱️ | Tic, tac: *llevo*. ¡Stop!: *dejé de*. ¡Ring, otra vez!
 
 @deseos
 F metafora 🌠 | El deseo es una estrella: todavía no es real. El verbo se pone un traje especial: *vengas, tengas, haga*. ~ A wish is a shooting star: it isn't real yet. So the verb puts on a special suit: *vengas, tengas, haga* (the subjunctive).
-R Quiero que, espero que, ojalá + traje especial. Hablar: hable. Comer: coma. ~ After *quiero que, espero que, ojalá*, swap the vowel: *-ar* verbs take *e* (*hable*), *-er / -ir* verbs take *a* (*coma, viva*).
+R Quiero que, espero que, ojalá + traje especial. Hablo: hable. Como: coma. Tengo: tenga. ~ After *quiero que, espero que, ojalá*: take the *yo* form, drop the *-o* and swap the vowel. *-ar* verbs take *e* (*hablo → hable*). *-er / -ir* verbs take *a* (*como → coma, tengo → tenga, vengo → venga*).
 B v=Quiero | u=que | q=tú | v=vengas
 B u=¡Ojalá | v=haga | c=sol!
 O Quiero que vienes>Quiero que vengas | It's a wish about someone else: special suit.
@@ -306,10 +306,10 @@ K hiperbole 🧓 | La abuela dice «cuando *sea* mayor»… ¡y tiene cien años
 
 @nohagas
 F personificacion 🛑 | *No* es un policía: cuando llega, el verbo cambia de ropa. Habla → no hab*les*. ~ *No* is a police officer: when it arrives, the verb changes clothes. *Habla* → *no hables*.
-R No + hables, comas, vayas, hagas. Con no, el pronombre va antes: no lo hagas. ~ Swap the vowel and add *-s*: *hablar → no hables, comer → no comas*. *Lo* goes behind a yes (*hazlo*) and in front of the verb after a no (*no lo hagas*).
+R No + hables, comas, vayas, hagas. Con no, el pronombre va antes: no lo hagas. ~ Swap the vowel and add *-s*: *habla → no hables, come → no comas*. Rebels: *no vayas, no hagas, no seas*. Do it! = *hazlo* (*lo* at the end). Don't do it! = *no lo hagas* (*lo* before the verb).
 B n=No | v=toques | c=eso
 B n=No | c=lo | v=hagas
-O No habla en clase>No hables en clase | After *no*, the verb changes clothes: *hables*.
+O ¡No habla en clase!>¡No hables en clase! | *No habla* means "he doesn't talk". To tell a friend not to do it, say *no hables*.
 O No hazlo>No lo hagas | With *no*, the little word jumps to the front.
 K onomatopeya 🚨 | ¡Piii! *¡No corras!* ¡Piii! *¡No comas!* ~ Tweet! *¡No corras!* Tweet! *¡No comas!* The whistle blows and the vowel changes.
 
@@ -324,7 +324,7 @@ K simil 🦜 | Eres como un loro que habla desde ayer: todo suena un paso atrás
 
 @situviera
 F metafora 🫧 | *Si tuviera* es una burbuja: dentro vive un mundo que no es real. *Iría* es lo que pasa en ese mundo. ~ *Si tuviera* is a bubble: an unreal world lives inside. *Iría* is what happens in that world.
-R Si + tuviera, fuera, pudiera + -ría. ~ *Si* + *tuviera, fuera, pudiera* (the unreal part), then *-ría* (the result). *Como si* + *fuera* = as if.
+R Si + tuviera, fuera, pudiera + -ría. ~ *Si* + the bubble verb, then *-ría* (the result). To make the bubble verb, take *ellos* in the past and change *-ron* to *-ra*: *tuvieron → tuviera, fueron → fuera, volaron → volara*. *Como si* + *fuera* = as if.
 B u=Si | v=tuviera | c=una nave, | v=iría | d=a Marte
 B v=Habla | u=como si | v=fuera | c=un robot
 O Si tendría dinero, viajaría>Si tuviera dinero, viajaría | *-ría* never goes next to *si*.

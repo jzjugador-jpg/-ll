@@ -27,7 +27,7 @@ K personificacion 🐕 | The dog doesn't matter: *his* looks at the owner. ~ *Hi
 
 @body
 F simil 🎁 | The color is like wrapping paper: it goes on first. Blue eyes, long hair. ~ El color es como el papel de regalo: se pone antes. *Blue eyes*, *long hair*.
-R Color + part of the body. The color never takes -s. ~ Al revés que en español: primero el color y después la cosa. El color nunca lleva *-s*.
+R One hand, two hands. Color + part of the body. The color never takes -s. ~ Dos o más llevan *-s*: *one hand, two hands*. El color va antes, al revés que en español: *blue eyes*. El color nunca lleva *-s*.
 B q=It | v=has | n=three blue | c=eyes
 B q=I | v=have | n=long | c=hair
 O It has eyes blue>It has blue eyes | Papel primero, regalo después.
@@ -35,12 +35,12 @@ O blues eyes>blue eyes | La *-s* es solo para *eyes*.
 K onomatopeya 👣 | Stomp! One *foot*. Stomp, stomp! Two *feet*. ~ ¡Pum! Un pie: *foot*. ¡Pum, pum! Dos pies: *feet*. No existe «foots».
 
 @food
-F personificacion 🔑 | *Do* is a doorman: he opens every question and every "no". ~ *Do* es un portero: abre todas las preguntas y todos los «no».
+F personificacion 🔑 | *Do* is a door guard: with *like, want, eat*, no question and no "no" gets in without him. ~ *Do* es el guardia de la puerta. Con verbos como *like, want, eat*, ninguna pregunta y ningún «no» entra sin él.
 R I like + thing. Do you like…? I don't like… ~ Para decir que sí: *I like*. Para preguntar, *Do* va primero. Para decir que no, *don't* va en medio.
 B q=I | v=like | c=pizza
 B n=Do | q=you | v=like | c=milk?
 B q=I | n=don't | v=like | c=cheese
-O You like milk?>Do you like milk? | Sin el portero *Do*, la puerta de la pregunta no se abre.
+O You like milk?>Do you like milk? | Sin el guardia *Do*, la pregunta no entra.
 O I no like cheese>I don't like cheese | El «no» delante de un verbo es *don't*.
 K hiperbole 🚪 | *Do* works a million hours a day. Give him a vacation! ~ *Do* trabaja un millón de horas al día. ¡Denle vacaciones!
 
@@ -64,8 +64,8 @@ O Is a table in my room>There is a table in my room | «Hay» necesita dos palab
 K onomatopeya 🛬 | Plop! It lands *on* the table. Splash! It falls *in* the water. ~ ¡Plop! Cae *on* the table. ¡Splash! Cae *in* the water.
 
 @clothes
-F personificacion ☁️ | *It* is a ghost with a weather job: *it's* cold, *it's* sunny. ~ *It* es un fantasma que trabaja en el tiempo. En español no se ve: «hace frío». En inglés hay que nombrarlo: *it's cold*.
-R It's + weather. I'm wearing + clothes. In + month. ~ El tiempo empieza con *it's*. La ropa de hoy va con *I'm wearing*. Los meses van con *in*: *in May*.
+F personificacion ☁️ | *It* is a ghost: Spanish hides it, but English always says its name. *It's* cold, *it's* sunny. ~ *It* es un fantasma. En español no se ve: «hace frío». En inglés siempre lo nombras para hablar del clima: *it's cold*, *it's sunny*.
+R It's + weather. I'm wearing + clothes. In + month. ~ Para hablar del clima, empieza con *it's*. La ropa de hoy va con *I'm wearing*. Los meses van con *in*: *in May*.
 B q=It | v='s | c=cold
 B q=I | v='m wearing | n=a red | c=T-shirt
 O Is cold today>It's cold today | ¡Falta el fantasma! Siempre *it's*.
@@ -91,13 +91,13 @@ O Does she eats?>Does she eat? | Solo hay una serpiente: si la tiene *does*, el 
 K onomatopeya 🐍 | Ssss! He run*s*, she run*s*, it run*s*. ~ ¡Ssss! *He runs, she runs, it runs*.
 
 @questions
-F metafora 🚂 | A question is a train: question word, *do*, person, action. ~ La pregunta es un tren con cuatro vagones: palabra, *do / does*, persona, acción. ¡Siempre en ese orden!
+F metafora 🚂 | A question is a train: question word, *do / does*, person, action. ~ La pregunta es un tren con cuatro vagones: la palabra de pregunta (*where, what, when*), *do / does*, la persona y la acción. ¡Siempre en ese orden!
 R Where do you live? Where does she live? Who sings? ~ *What, where, when* + *do / does* + persona + acción. Con *who* (quién hace algo) no hay *do*: *Who sings?*
 B n=Where | u=does | q=your grandma | v=live?
 B q=My dog | v=eats | c=pizza | d=in the park
 O Where you live?>Where do you live? | Al tren le falta un vagón: *do*.
 O Where does she lives?>Where does she live? | La *-s* ya está en *does*.
-K simil 🥪 | *Do* is like the ham in the sandwich: always in the middle. ~ *Do* es como el jamón del sándwich: siempre en medio.
+K simil 🥪 | *Do* is like the ham in the sandwich: it goes between *where* and *you*. ~ *Do* es como el jamón del sándwich: va entre *where* y *you*. *Where do you live?*
 
 @town
 F metafora 🏹 | *I'm going to* is an arrow: it points to your plan. ~ *I'm going to* es una flecha: apunta a tu plan. Es el «voy a» del español.
@@ -111,7 +111,7 @@ K onomatopeya 🏹 | Whoosh! *I'm going to* fly like an arrow. ~ ¡Fiuuu! *I'm g
 
 @routine
 F simil 🌡️ | *Always, sometimes, never* are like a thermometer: 100, 50, 0. ~ *Always, sometimes, never* son como un termómetro: 100 grados, 50 grados, 0 grados.
-R I always brush. I am always happy. ~ Van ANTES del verbo: *I always eat*. Con *am, is, are* van DESPUÉS: *I am always happy*.
+R I always brush. I am always happy. ~ Van ANTES del verbo: *I always eat*. Con *am, is, are* van DESPUÉS: *I am always happy*. *Sometimes* también puede ir al principio: *Sometimes I eat*.
 B q=I | n=always | v=have | c=breakfast | d=at eight
 B q=I | v=am | n=never | c=late
 O I have always breakfast>I always have breakfast | El termómetro va pegado delante del verbo.
@@ -124,12 +124,12 @@ R I am playing. She is cooking. Are you listening? ~ Dos piezas, siempre juntas:
 B q=I | v=am playing | d=now
 B q=My mom | v=is cooking | c=dinner
 O I playing now>I'm playing now | La cámara necesita sus dos piezas: *'m* + *-ing*.
-O I'm play now>I'm playing now | Falta la campana: *-ing*.
+O I'm play now>I'm playing now | Falta la segunda pieza: *-ing*.
 K onomatopeya 🔔 | Ding, ding! Play*ing*, eat*ing*, read*ing*. The *-ing* bell means NOW. ~ ¡Ding, ding! La campana *-ing* avisa: está pasando AHORA.
 
 @compare
-F metafora ⚖️ | *-er* and *more* are the same scale: small for short words, big for long words. ~ *-er* y *more* son la misma balanza («más»). Palabras cortas: *-er*. Palabras largas: *more*.
-R Faster than. More interesting than. As fun as. The tallest. ~ Corta: *tall → taller than*. Larga: *more interesting than*. Igual: *as … as*. El número uno: *the tallest*, *the most interesting*.
+F metafora 🧥 | *-er* and *more* are two coats for the same idea: the small one is for short words, the big one is for long words. ~ *-er* y *more* son dos abrigos, y los dos significan «más». El pequeño es para palabras cortas: *tall → taller*. El grande es para palabras largas: *more interesting*.
+R Faster than. More interesting than. As fun as. The tallest. ~ Corta: *tall → taller than*. Larga: *more interesting than*. Igual: *as … as*. El número uno: *the tallest*, *the most interesting*. Ojo: *fun* es corta, pero se dice *more fun*.
 B q=The cheetah | v=is | c=faster | u=than | q=the turtle
 B q=Soccer | v=is | c=as fun | u=as | q=tennis
 O It is more fast>It is faster | *Fast* es corta: le basta con *-er*.
@@ -137,7 +137,7 @@ O She is taller that me>She is taller than me | *Than*, con *a* y *n*, para comp
 K personificacion 🏆 | *Good* is a rebel: good, *better*, *the best*. *Bad* too: *worse*, *the worst*. ~ *Good* es rebelde: *better* (mejor), *the best*. *Bad* también: *worse* (peor), *the worst*.
 
 @health
-F personificacion 🤕 | My head *hurts*: the head is the actor. It does the hurting! ~ *My head hurts*: la cabeza es la actriz. En español «me duele»; en inglés la cabeza hace todo sola.
+F personificacion 🤕 | My head *hurts*: the head complains all by itself! ~ En inglés la cabeza se queja ella sola. Primero dices la parte del cuerpo y después *hurts*: *My head hurts* = me duele la cabeza.
 R My head hurts. My feet hurt. I have a fever. You should rest. ~ Una parte: *hurts*. Dos o más: *hurt*. *I have a* + enfermedad. *You should* + acción = un consejo.
 B q=My head | v=hurts
 B q=I | v=have | c=a fever
@@ -147,11 +147,11 @@ O You should to rest>You should rest | Después de *should*, la acción va sola,
 K onomatopeya 😖 | Ouch! One tooth *hurts*. Ouch, ouch! My feet *hurt*. ~ ¡Ay! Una muela: *hurts*. ¡Ay, ay! Dos pies: *hurt*.
 
 @today
-F metafora 🌉 | *I have eaten* is a bridge from the past to now. No date on the bridge! ~ *I have eaten* es un puente del pasado hasta ahora. En el puente no caben fechas: nada de *yesterday*.
-R I have + eaten. She has + gone. Ever, never, already, yet. ~ *Have / has* + tercera forma del verbo (*eaten, seen, done*). *Ever* = alguna vez. *Already* = ya. *Yet* = todavía, al final.
+F metafora 🌉 | *I have eaten* is a bridge from the past to now. No date on the bridge! ~ *I have eaten* es «he comido»: un puente entre el pasado y ahora. Por el puente no pasan las palabras que dicen cuándo, como *yesterday*.
+R I have + eaten. She has + gone. Ever, never, already, yet. ~ *Have / has* + una forma especial del verbo: *eat → eaten, see → seen, do → done*. *Ever* = alguna vez. *Already* = ya. *Yet* = todavía, y va al final.
 B q=I | v=have eaten | c=pasta | d=today
 B n=Have | q=you | u=ever | v=ridden | c=a horse?
-O I have ate pasta>I have eaten pasta | En el puente va la tercera forma: *eat, ate, eaten*.
+O I have ate pasta>I have eaten pasta | Después de *have* no va *ate*. Va la forma especial: *eaten*.
 O I have seen him yesterday>I saw him yesterday | Con *yesterday* no hay puente: *I saw*.
 K personificacion 🛂 | The bridge has a guard. "Yesterday? You can't come in!" ~ El puente tiene un guardia: «¿*Yesterday*? ¡No puede pasar!».
 
@@ -171,7 +171,7 @@ R I used to + action. It was raining when… + photo. ~ *I used to play* = antes
 B q=I | v=used to | c=play | d=as a child
 B q=I | v=was sleeping | u=when | c=the phone | v=rang
 O I used to played>I used to play | Después de *used to*, el verbo va normal.
-O I was sleep>I was sleeping | El fondo necesita su campana: *-ing*.
+O I was sleep>I was sleeping | Después de *was* falta *-ing*: *was sleeping* = estaba durmiendo.
 K onomatopeya 💥 | It was rain*ing*, rain*ing*, rain*ing*… and suddenly, bang! ~ Llovía, llovía, llovía (*-ing*)… y de repente, ¡pum! (*rang*).
 
 @orders
@@ -188,16 +188,16 @@ F simil 💧 | *Much* is like water: you can't count it. *Many* is like marbles:
 R This / these = here. That / those = there. How much + money. How many + things. ~ Cerca: *this* (uno), *these* (muchos). Lejos: *that* (uno), *those* (muchos). *How much is it?* = ¿cuánto cuesta?
 B c=This game | v=is | n=very expensive
 B n=How many | c=presents | v=do you buy?
-O How many money?>How much money? | El dinero es como el agua: *much*. ¡Se cuentan las monedas!
+O How many money?>How much money? | No dices «un dinero, dos dineros». No se cuenta, como el agua: *much*.
 O This shoes are nice>These shoes are nice | Dos zapatos: *these*.
 K onomatopeya 💦 | Splash! *Much* water. Click, clack! *Many* marbles. ~ ¡Splash! *Much water*. ¡Clic, clac! *Many marbles*.
 
 @pronouns
-F metafora 🦸 | *It* and *them* are stunt doubles: they jump in for the long word. ~ *It* y *them* son dobles de cine: salen en lugar de la palabra larga, para no repetirla.
+F metafora ⚽ | *It* and *them* are substitutes: they come in for the long word. ~ *It* y *them* son suplentes: entran al partido en lugar de la palabra larga. ¿El libro? *It*. ¿Las llaves? *Them*.
 R Me, you, him, her, it, us, them. After the verb. ~ Al revés que en español: van DESPUÉS del verbo. «Lo veo» = *I see it*. «La llamo» = *I call her*.
 B q=I | v=have | c=it | d=in my backpack
 B q=My grandma | v=tells | q=me | c=stories
-O I it see>I see it | En inglés el doble va detrás del verbo.
+O I it see>I see it | En inglés el suplente va detrás del verbo.
 O I like>I like it | *Like* no puede quedarse solo: ¿qué te gusta? *It*.
 K personificacion 🐶 | Shy *it* hides behind the verb. ~ *It* es tímido: siempre se esconde detrás del verbo.
 
@@ -206,7 +206,7 @@ F metafora 🧩 | *Because, but, so* are glue: they stick two ideas together. ~ 
 R Because = why. But = a problem. So = the result. To + action = the goal. ~ *Because* = porque. *But* = pero. *So* = así que. Para una meta, *to* + acción: *I study to travel*.
 B q=I | v=study | u=to | c=travel
 B q=I | v='m hungry, | u=so | v=I'm going to eat
-O I study for travel>I study to travel | Meta con acción: *to*. *For* va con cosas: *for you*.
+O I study for travel>I study to travel | Meta con acción: *to*. *For* va con personas y cosas: *for you*.
 O Why you are sad?>Why are you sad? | En la pregunta, *are* se adelanta.
 K metafora 🏹 | *Because* looks back at the reason. *So* jumps ahead to the result. ~ *Because* mira atrás, a la razón. *So* salta adelante, al resultado.
 
@@ -215,7 +215,7 @@ F metafora 🛋️ | *I'd like* is a cushion. *I want* is a wooden chair. ~ *I'd
 R I'd like to + action. Shall we…? Let's + action. I can't, I have to… ~ *I'd like to* = me gustaría. *Shall we…?* = ¿qué tal si…? *Let's* = vamos a. Para decir que no: *I can't, I have to* + acción.
 B q=I | v='d like to | c=travel | d=to Peru
 B u=Let's | v=go | d=to the beach
-O I would like travel>I would like to travel | El cojín lleva *to* detrás.
+O I would like travel>I would like to travel | Después de *would like*, la acción lleva *to* delante.
 O I can't to go>I can't go | *Can* y *can't* van sin *to*.
 K personificacion 🙇 | *Would* always says "please" and "thank you". ~ *Would* tiene muy buenos modales: siempre dice «por favor».
 
@@ -229,7 +229,7 @@ O I will to go>I will go | Después de *will*, sin *to*.
 K onomatopeya 🤧 | If + will = achoo! *If* is allergic. ~ If + will = ¡achís! *If* es alérgico al futuro, igual que en español.
 
 @advice
-F metafora 🪶 | *Should* and *could* are a feather. *Must* is a hammer. ~ *Should* y *could* son una pluma: tocan suave. *Must* es un martillo.
+F metafora 🪶 | *Should* and *could* are a feather. *Must* is a hammer. ~ *Should* (deberías) y *could* (podrías) son una pluma: aconsejan y piden con suavidad. *Must* (tienes que) es un martillo: manda.
 R You should + action. If I were you, I would… Could you…? ~ *You should* = deberías. *If I were you, I would* = yo que tú, haría. *Could you…?* = ¿podrías…?
 B q=You | v=should | c=talk | u=to | q=your friend
 B u=If I were you, | v=I would study | n=more
@@ -238,16 +238,16 @@ O If I was you, I will go>If I were you, I would go | Es una fórmula fija: *If 
 K onomatopeya 🔨 | *Do it!* Bang! *Could you…?* Swish, a feather. ~ *Do it!* ¡Pum! *Could you…?* Fiu, una pluma.
 
 @pasts
-F metafora 🎞️ | A story is a movie: *was raining* is the background, *arrived* is the action, *had left* is the flashback. ~ Contar una historia es hacer una película: *was raining* pinta el fondo, *arrived* es la acción, *had left* es el flashback.
+F metafora 🎞️ | A story is a movie: *was raining* is the background, *arrived* is the action, *had left* goes back in time. ~ Contar una historia es hacer una película. *Was raining* es el fondo: llovía. *Arrived* es la acción: llegó. *Had left* vuelve atrás, a lo que pasó antes: ya se había ido.
 R Background: was -ing. Action: went, saw. Flashback: had gone. Up to now: have seen. ~ Fondo: *was / were + -ing*. Acción: *went, saw*. Antes de eso: *had gone*. Hasta hoy: *have seen*.
 B q=It | v=was raining | u=and | q=nobody | v=was there
 B u=When | v=I arrived, | q=the movie | v=had started
-O Yesterday I have gone to the movies>Yesterday I went to the movies | *Yesterday* no pasa por el puente *have*.
-O When I arrived, he left already>When I arrived, he had already left | Se fue ANTES de que llegaras: flashback, *had left*.
+O Yesterday I have gone to the movies>Yesterday I went to the movies | *Yesterday* ya terminó: usa *went*, sin *have*.
+O When I arrived, he left already>When I arrived, he had already left | Se fue ANTES de que llegaras: *had left* = se había ido.
 K simil ⏪ | *Had* is like the rewind button: ⏪. ~ *Had* es como el botón de retroceder: ⏪.
 
 @giveit
-F metafora 🤲 | *Lend* goes out of your hand. *Borrow* comes into your hand. ~ «Prestar» son dos palabras: *lend* sale de tu mano y *borrow* llega a tu mano.
+F metafora 🤲 | *Lend* goes out of your hand. *Borrow* comes into your hand. ~ *Lend* es prestar: la cosa sale de tu mano. *Borrow* es pedir prestado: la cosa llega a tu mano.
 R Give me the book. Give it to me. ~ Dos caminos: persona + cosa (*give me the book*) o cosa + *to* + persona (*give it to me*). Con *it* o *them*, usa siempre el segundo.
 B v=Give | c=it | u=to | q=me
 B q=I | v='ll lend | q=you | c=the book
@@ -270,17 +270,17 @@ F metafora ⏱️ | *I've been playing* is a running stopwatch: it started befor
 R For + how long. Since + starting point. Stop + -ing. Start + -ing. ~ *For* + cuánto tiempo (*for two years*). *Since* + el punto de inicio (*since 2020*). *I stopped / started* + *-ing*.
 B q=I | v='ve been playing | c=guitar | d=for two years
 B q=I | v='ve lived | d=here since 2020
-O I play since two years>I've been playing for two years | El cronómetro es *have been + -ing*.
+O I play since two years>I've been playing for two years | El cronómetro es *have been + -ing*. Y «dos años» es cuánto tiempo: *for*.
 O I stopped to eat meat>I stopped eating meat | *Stop to eat* = parar PARA comer. ¡Es lo contrario!
 K simil 📏 | *For* is like a ruler. *Since* is like a pin on a map. ~ *For* es como una regla: mide. *Since* es como una chincheta: marca dónde empezó.
 
 @wishes
-F metafora 🌠 | *I wish* is a shooting star: it asks for something that isn't real now. ~ *I wish* es una estrella fugaz: pide algo que ahora no es real. Por eso el verbo da un paso atrás: *I had*.
+F metafora 🌠 | *I wish* is a shooting star: it asks for something that isn't real now. ~ *I wish* es una estrella fugaz: pide algo que ahora no es real. Por eso el verbo va en pasado: *I wish I had a dog* = ojalá tuviera un perro.
 R I want you to + action. I hope + present. I wish + past. ~ «Quiero que vengas» = *I want you to come*. «Espero que…» = *I hope* + presente. «Ojalá tuviera…» = *I wish I had*.
 B q=I | v=want | q=you | c=to come
 B q=I | v=wish | v=I had | c=a dog
 O I want that you come>I want you to come | *Want* no quiere *that*: persona + *to* + acción.
-O I wish I have a dog>I wish I had a dog | La estrella pide un paso atrás: *had*.
+O I wish I have a dog>I wish I had a dog | No tienes perro: es un deseo. Después de *I wish*, el verbo va en pasado: *had*.
 K hiperbole 🚫 | *Want* and *that* haven't spoken for a thousand years. ~ *Want* y *that* no se hablan desde hace mil años. ¡Nunca los juntes!
 
 @opinions
@@ -289,7 +289,7 @@ R I think… I don't think… I agree. I disagree. It's important to… ~ *I thi
 B q=I | v=think | q=it | v=is | c=useful
 B q=I | n=don't | v=think | q=it | v=is | c=true
 O I am agree>I agree | *Agree* ya es un verbo: no necesita *am*.
-O I think it isn't true>I don't think it's true | Pon el «no» con *think*: suena natural.
+O I think is useful>I think it's useful | En español dices «creo que es útil». En inglés falta la persona o la cosa: *it*.
 K onomatopeya 👍 | Thumbs up, click! *I agree*. No *am*, no problem. ~ Pulgar arriba, ¡clic! *I agree*. Sin *am*, sin problema.
 
 @when
@@ -298,11 +298,11 @@ R When + present, will… As soon as + present. So that + person + can. ~ *When 
 B u=When | v=I grow up, | v=I will travel | n=a lot
 B u=so that | q=you | v=understand
 O When I will be older>When I'm older | ¡Achís! *When* no aguanta a *will*.
-O I explain it for that you understand>I'll explain it so that you understand | «Para que» es *so that*.
+O I'll explain it for that you understand>I'll explain it so that you understand | «Para que» es *so that*.
 K onomatopeya 🤧 | When + will = achoo! ~ When + will = ¡achís! Igual que *if*.
 
 @rules
-F metafora 🚦 | *Must* is a green arrow: do it. *Mustn't* is a red light: stop! ~ *Must* es una flecha obligatoria: hazlo. *Mustn't* es un semáforo en rojo: ¡prohibido!
+F metafora 🚦 | *Must* is an arrow on the road: you have to go that way. *Mustn't* is a red light: stop! ~ *Must* es una flecha pintada en la calle: tienes que ir por ahí. *Mustn't* es un semáforo en rojo: ¡prohibido!
 R Must + action. Mustn't + action. Don't + action. Allowed to… ~ *Must* = tienes que. *Mustn't* = está prohibido. *Don't* + verbo = no hagas. *You're allowed to* = se puede.
 B q=You | v=must wear | c=a helmet
 B n=Don't | v=touch | c=that
@@ -318,7 +318,7 @@ B q=He | v=told | q=me | v=he was | c=tired
 B q=She | v=asked | q=me | u=if | v=I wanted | c=to go
 O He said me>He told me | Con una persona detrás, *tell*: *told me*.
 O She asked me did I want to go>She asked me if I wanted to go | Dentro de otra frase ya no hay *did*: *if I wanted*.
-K simil 🦜 | You are like a parrot from yesterday: everything sounds one step back. ~ Eres como un loro que habla desde ayer: todo suena un paso atrás.
+K simil 🦜 | You are like a parrot that changes the verb: "I am tired" → *he said he was tired*. ~ Eres como un loro, pero cambias el verbo. Él dijo: «*I am tired*». Tú repites: *He said he was tired*.
 
 @ifihad
 F metafora 🫧 | *If I had* is a bubble: an unreal world lives inside. *I would* is what happens there. ~ *If I had* es una burbuja: dentro vive un mundo que no es real. *I would* es lo que pasa en ese mundo.

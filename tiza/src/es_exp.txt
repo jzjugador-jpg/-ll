@@ -7,7 +7,7 @@ colegio|existe=hay un libro;me falta=necesito un lápiz;permiso=¿puedo ir al ba
 casa|qué existe=hay una cama;dónde=la cama está en el cuarto;arriba=encima de la mesa;abajo=debajo de la mesa;interior=dentro de la caja|The cat is under the table=El gato está debajo de la mesa
 ropa|yo=llevo un abrigo;tú=llevas una gorra;él / ella=lleva botas;tiempo=hace frío, llueve;mes=en enero|It is cold today=Hace frío hoy
 describir|él=es alto;ella=es alta;ellos=son altos;ellas=son altas;tener=tiene el pelo largo|My sister is tall=Mi hermana es alta
-dia|yo=hablo, como, vivo;tú=hablas, comes, vives;él / ella=habla, come, vive;hora=a las ocho;día=los lunes|She eats at two=Ella come a las dos
+dia|yo=hablo, como, vivo;tú=hablas, comes, vives;él / ella=habla, come, vive;ellos / ellas=hablan, comen, viven;especiales=juego, juega, duermo, duerme;cuándo=a las ocho, los lunes|She eats at two=Ella come a las dos
 frases|quién=Ana;qué hace=come;qué=una manzana;dónde=en el parque;pregunta=¿Dónde come Ana?|Where does Ana eat?=¿Dónde come Ana?
 ciudad|lugar=voy a la playa;a + el=voy al parque;transporte=voy en bus;caminando=voy a pie;plan=voy a nadar|I am going to swim=Voy a nadar
 rutina|yo=me levanto;tú=te levantas;él / ella=se levanta;e > ie=quiero, empiezo;o > ue=duermo, puedo|I get up at seven=Me levanto a las siete
@@ -28,7 +28,7 @@ pasados|hoy, mi vida=he comido;ayer=comí;antes, siempre=comía;antes de eso=hab
 selodoy|a mí=me lo da;a ti=te la doy;a él / ella=se lo doy;orden=dámelo;con dos verbos=voy a dárselo|I give it to him=Se lo doy
 relativos|cosa=una máquina que vuela;persona=la chica que canta;lugar=la casa donde vivo;idea=lo que quiero;con preposición=el amigo con quien hablo|the house where I live=la casa donde vivo
 llevo|desde cuándo=llevo dos años jugando;continúa=sigo jugando;inicio=empecé a jugar;final=dejé de jugar;otra vez=volví a jugar|I have been playing for two years=Llevo dos años jugando
-deseos|-ar=hable, hables, hable;-er, -ir=coma, viva;especiales=sea, vaya, tenga;deseo=¡ojalá llueva!;otra persona=quiero que vengas|I want you to come=Quiero que vengas
+deseos|-ar=hable, hables, hable;-er, -ir=coma, viva;especiales=sea, vaya, tenga;puede pasar=¡ojalá llueva!;solo un sueño=¡ojalá tuviera un perro!;otra persona=quiero que vengas|I want you to come=Quiero que vengas
 opinar|sí=creo que es útil;no=no creo que sea útil;acuerdo=estoy de acuerdo;desacuerdo=no estoy de acuerdo, porque…;matiz=depende|I don't think it is true=No creo que sea verdad
 cuando|futuro=cuando sea mayor;costumbre=cuando llego a casa, como;objetivo=para que aprendas;misma persona=para aprender;enseguida=en cuanto llegue|When I grow up, I will travel=Cuando sea mayor, viajaré
 nohagas|hablar=no hables;comer=no comas;ir=no vayas;sí=hazlo;no=no lo hagas|Don't do it=No lo hagas

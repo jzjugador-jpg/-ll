@@ -23,14 +23,14 @@ V Nadie corre cuando gritan «¡Pepe!». ~ Nobody runs when someone shouts "Pepe
 M plaza al | Llegas a un pueblo nuevo. La alcaldesa quiere conocerte. ~ You arrive in a new town. The mayor wants to meet you. | Saluda. ~ Say hello. | Di tu nombre y de dónde eres. ~ Say your name and where you are from. | Pregúntale su nombre. ~ Ask for her name.
 
 @numeros numbers
-+ *Hay* tres globos. ~ There *are* three balloons.
-+ *Hay* un globo rojo. ~ There *is* one red balloon.
-+ *Tengo* ocho años. ~ I *am* eight years old.
++ ¿Cuántos hay? *Hay* tres globos. ~ How many are there? There *are* three balloons.
++ ¿Qué hay en la caja? *Hay* un globo rojo. ~ What is in the box? There *is* one red balloon.
++ Yo *tengo* ocho años. ~ I *am* eight years old.
 + ¿*Cuántos* juguetes hay? ~ How *many* toys are there?
 + Mi globo *es* azul. ~ My balloon *is* blue.
 + Mi hermana *tiene* diez años. ~ My sister *is* ten years old.
 + ¿Cuántos años *tienes*? ~ How old *are* you?
-+ No *hay* globos verdes. ~ There *are* no green balloons.
++ ¿Hay globos verdes? No, no *hay*. ~ Are there any green balloons? No, there *are* none.
 ? ¿Cuántos años tienes? ~ How old are you? ~ Tengo… ocho años. ~ I'm… eight years old.
 ? ¿Cuál es tu color favorito? ~ What's your favorite color? ~ Mi color favorito es… el azul. ~ My favorite color is… blue.
 ? ¿Cuántas personas hay en tu casa? ~ How many people are there in your home? ~ En mi casa hay… cuatro personas. ~ In my home there are… four people.
@@ -70,13 +70,13 @@ M casa ab | Estás en casa de una abuela. Quiere saber de tu familia. ~ You are 
 
 @cuerpo body
 + El monstruo *tiene* tres ojos. ~ The monster *has* three eyes.
-+ Tengo dos *manos*. ~ I have two *hands*.
-+ Toca tu *nariz*. ~ Touch your *nose*.
-+ Tiene los ojos *azules*. ~ It has *blue* eyes.
-+ Tengo diez *dedos*. ~ I have ten *fingers*.
-+ El gato tiene *dos* orejas. ~ The cat has *two* ears.
-+ Mi boca es *pequeña*. ~ My mouth is *small*.
-+ Tiene los pies *grandes*. ~ It has *big* feet.
++ Tengo dos *manos* con diez dedos. ~ I *have* two hands with ten fingers.
++ *Toca* tu nariz. ~ Touch *your* nose.
++ Tiene los ojos *azules* como el mar. ~ It *has* blue eyes, like the sea.
++ Tengo diez *dedos* en las manos. ~ I *have* ten fingers on my hands.
++ El gato tiene *dos* orejas. ~ The cat *has* two ears.
++ Mi boca es *pequeña*. ~ My mouth *is* small.
++ Tiene los pies *grandes* como un elefante. ~ It *has* big feet, like an elephant.
 ? ¿De qué color son tus ojos? ~ What color are your eyes? ~ Mis ojos son… negros. ~ My eyes are… black.
 ? ¿Cómo es tu pelo? ~ What is your hair like? ~ Tengo el pelo… largo. ~ I have… long hair.
 ? ¿Cuántos ojos tiene tu monstruo? ~ How many eyes does your monster have? ~ Mi monstruo tiene… cinco ojos. ~ My monster has… five eyes.
@@ -95,11 +95,11 @@ M casa no | Un niño dibuja un monstruo, pero no ve tu dibujo. Descríbelo. ~ A 
 + Me *gusta* la pizza. ~ I *like* pizza.
 + Me *gustan* las fresas. ~ I *like* strawberries.
 + No me *gusta* el queso. ~ I don't *like* cheese.
-+ *Quiero* agua, por favor. ~ I *want* water, please.
++ *Quiero* agua, por favor. ~ I want water, *please*.
 + ¿Te *gusta* la leche? ~ *Do* you like milk?
-+ Como *pan* con queso. ~ I eat *bread* with cheese.
++ Yo *como* pan y bebo leche. ~ I eat bread *and* drink milk.
 + A mi papá le *gusta* el pollo. ~ My dad *likes* chicken.
-+ No *quiero* zanahorias. ~ I don't *want* carrots.
++ ¡Puaj! No *quiero* zanahorias. ~ Yuck! I *don't* want carrots.
 ? ¿Qué te gusta comer? ~ What do you like to eat? ~ Me gusta… la pizza. ~ I like… pizza.
 ? ¿Qué comida no te gusta? ~ What food don't you like? ~ No me gusta… el queso. ~ I don't like… cheese.
 ? ¿Qué quieres beber? ~ What do you want to drink? ~ Quiero… agua, por favor. ~ I want… water, please.
@@ -132,7 +132,7 @@ H colegio | na no 🎒 | crece | ¡UF!/OOF! | En este colegio, en cada mochila *
 H colegio | na 🦖 | tiembla | ¡GRRR!/ROAR! | —Profe, ¿*puedo* ir al baño? El dinosaurio también quiere ir. | "Teacher, *can* I go to the bathroom? The dinosaur wants to go too."
 H colegio | no+ na+ 🦖 | corre | ¡CRAC!/CRUNCH! | El dinosaurio come lápices. ¡Ahora todos *necesitan* un lápiz! | The dinosaur eats pencils. Now everyone *needs* a pencil!
 H colegio | he 🎒 | entra | | Llega {N}. En su mochila solo *hay* un libro. | {N} arrives. In {N}'s backpack *there* is only a book.
-H colegio | he 🦖 📕 | quieto | | El dinosaurio mira el libro. *Es de* dinosaurios. ¡Lo lee entero! | The dinosaur looks at the book. *It's* about dinosaurs. It reads it all!
+H colegio | he 🦖 📕 | quieto | | El dinosaurio mira el libro. —¿*Es de* {N}? ¿*Puedo* leerlo? ¡Lo lee entero! | The dinosaur looks at the book. "Is it *{N}'s*? *Can* I read it?" It reads it all!
 H plaza | he na no 🦖 | baila | | Ahora el dinosaurio estudia mucho. ¿Y qué *hay* en tu mochila? | Now the dinosaur studies hard. And what *is* in your backpack?
 V El dinosaurio come lápices. ~ The dinosaur eats pencils. = v
 V En la mochila de {N} hay un dinosaurio. ~ There is a dinosaur in {N}'s backpack. = f
@@ -141,12 +141,12 @@ M colegio na | Es tu primer día de clase y olvidaste tu mochila. ~ It's your fi
 @casa house
 + El gato *está* debajo de la cama. ~ The cat *is* under the bed.
 + En mi cuarto *hay* una mesa. ~ *There* is a table in my room.
-+ El libro está *en* la mesa. ~ The book is *on* the table.
-+ La pelota está *dentro* de la caja. ~ The ball is *in* the box.
++ El libro está *en* la mesa, al lado de mi pizza. ~ The book is *on* the table, next to my pizza.
++ La leche está *dentro* de la botella. ~ The milk is *in* the bottle.
 + La tele *está* en la sala. ~ The TV *is* in the living room.
 + ¿*Dónde* está el baño? ~ *Where* is the bathroom?
 + *Hay* dos ventanas en la cocina. ~ *There* are two windows in the kitchen.
-+ Los zapatos están *debajo* del sofá. ~ The shoes are *under* the sofa.
++ Los zapatos están *debajo* del sofá, en el suelo. ~ The shoes are *under* the sofa, on the floor.
 ? ¿Qué hay en tu cuarto? ~ What is in your bedroom? ~ En mi cuarto hay… una cama. ~ In my bedroom there is… a bed.
 ? ¿Dónde está tu cama? ~ Where is your bed? ~ Mi cama está… al lado de la ventana. ~ My bed is… next to the window.
 ? ¿Cuál es tu lugar favorito de la casa? ~ What's your favorite place at home? ~ Mi lugar favorito es… la cocina. ~ My favorite place is… the kitchen.
@@ -162,7 +162,7 @@ V {N} pone la cama en la cocina. ~ {N} puts the bed in the kitchen. = f
 M casa ca | Un cartero trae un sofá nuevo, pero no conoce tu casa. ~ A delivery man brings a new sofa, but he doesn't know your house. | Dile qué hay en tu sala. ~ Tell him what there is in your living room. | Dile dónde va el sofá. ~ Tell him where the sofa goes. | Pregúntale dónde está tu paquete. ~ Ask him where your package is.
 
 @ropa clothes
-W sol=sun; lluvia=rain; frío=cold; calor=heat | sunny=soleado; rainy=lluvioso; cold=frío; hot=caliente
+W sol=sun; lluvia=rain; frío=cold; calor=heat | sunny=soleado; rainy=lluvioso; cold=frío; hot=calor
 + Hoy *llevo* una camiseta roja. ~ Today I'm *wearing* a red T-shirt.
 + *Hace* frío en invierno. ~ It'*s* cold in winter.
 + Hoy *llueve* mucho. ~ It's *raining* a lot today.
@@ -178,7 +178,7 @@ W sol=sun; lluvia=rain; frío=cold; calor=heat | sunny=soleado; rainy=lluvioso; 
 H plaza | pa ab na 🧥 | tiembla | ¡BRRR!/BRRR! | En este pueblo, *hace* frío solo en la nariz. | In this town, it'*s* cold only on your nose.
 H plaza | ab 🧦 | crece | | Todos *llevan* un calcetín en la nariz. Uno muy grande. | Everyone is *wearing* a sock on their nose. A very big one.
 H plaza | pa+ no+ ☀️ | llueve | ¡UF!/PHEW! | En verano *hace* calor… ¡y *llevan* tres calcetines! | In summer it'*s* hot… and they *wear* three socks!
-H plaza | he 🧢 | entra | | Llega {N}. *Lleva* una gorra. En la cabeza. | {N} arrives, *wearing* a cap. On the head.
+H plaza | he 🧢 | entra | | Llega {N}. *Lleva* una gorra. En la cabeza. | {N} arrives, *wearing* a cap… on {N}'s head!
 H plaza | al+ ab+ ca+ 🧢 | tiembla | ¡JA, JA!/HA HA! | —¡Una gorra en la cabeza! ¿Por qué *llevas* eso ahí? | "A cap on your head! Why are you *wearing* that there?"
 H noche | he na pe 🧢 | baila | | Mañana todos *llevan* gorra… en la nariz. ¿Y tú, qué *llevas* hoy? | Tomorrow everyone is *wearing* a cap… on their nose. And you, what are you *wearing* today?
 V La gente lleva calcetines en la nariz. ~ People wear socks on their noses. = v
@@ -188,36 +188,36 @@ M plaza no | Vas de viaje y un amigo te ayuda con la maleta. ~ You are going on 
 @describir describe
 + Mi papá *es* alto. ~ My dad *is* tall.
 + Ella *tiene* el pelo rizado. ~ She *has* curly hair.
-+ Mis amigas son *simpáticas*. ~ My friends are *friendly*.
-+ *Su* hermano lleva gafas. ~ *Her* brother wears glasses.
++ Mis amigas son *simpáticas*. ~ My friends *are* friendly.
++ Su hermano *es* alto. ~ *Her* brother is tall.
 + Mi abuelo *tiene* barba. ~ My grandpa *has* a beard.
 + Mi hermana *es* baja y rubia. ~ My sister *is* short and blond.
-+ Mis tíos son muy *serios*. ~ My uncles are very *serious*.
-+ *Tu* profe es joven. ~ *Your* teacher is young.
++ Mis tíos son muy *serios*. ~ My uncles *are* very serious.
++ Tu profe *es* joven. ~ Your teacher *is* young.
 ? ¿Cómo es tu mejor amigo? ~ What is your best friend like? ~ Mi mejor amigo es… alto y simpático. ~ My best friend is… tall and friendly.
 ? ¿Cómo eres tú? ~ What are you like? ~ Yo soy… simpático. ~ I am… friendly.
 ? ¿Quién tiene el pelo largo en tu familia? ~ Who has long hair in your family? ~ Tiene el pelo largo… mi hermana. ~ The person with long hair is… my sister.
 ? ¿Cómo es tu mamá o tu papá? ~ What is your mom or dad like? ~ Mi mamá es… alta y tiene el pelo negro. ~ My mom is… tall and has black hair.
 H plaza | pa ab na no 🧔 | salta | ¡BARBA!/BEARD! | En este pueblo, todos *tienen* barba. ¡La abuela también! | In this town, everyone *has* a beard. Grandma too!
 H casa | ab 🧔 | crece | | La barba de la abuela *es* larga. Muy *larga*. ¡Llega a la playa! | Grandma's beard *is* long. Very *long*. It reaches the beach!
-H plaza | ca+ pe+ | corre | ¡ZAS!/WHOOPS! | El cartero *es* bajo. Se cae con la barba todos los días. | The mail carrier *is* short. He trips over the beard every day.
+H plaza | ca+ pe+ | corre | ¡ZAS!/WHOOPS! | El cartero *es* bajo. Tropieza con la barba todos los días. | The mail carrier *is* short. He trips over the beard every day.
 H plaza | he | entra | | Llega {N}. No *tiene* barba. | {N} arrives. {N} doesn't *have* a beard.
 H plaza | al+ na+ no+ | tiembla | ¡OH!/OH! | —¿Tu cara *es* así? ¡Qué *suave*! | "*Is* that your face? It's so *smooth*!"
 H noche | he ab pe ✂️ | baila | ¡CHAS!/SNIP! | La abuela corta su barba y *es* feliz. ¿Y tú, cómo *eres*? | Grandma cuts her beard and *is* happy. And you, what *are* you like?
 V La barba de la abuela es muy larga. ~ Grandma's beard is very long. = v
 V El cartero es muy alto. ~ The mail carrier is very tall. = f
-M plaza al | Tu mejor amigo está perdido en el pueblo. La alcaldesa quiere ayudarte. ~ Your best friend is lost in the town. The mayor wants to help you. | Di cómo es. ~ Say what he or she is like. | Di qué ropa lleva. ~ Say what he or she is wearing. | Pregúntale si tiene gafas la persona que ella ve. ~ Ask her if the person she can see has glasses.
+M plaza al | Tu mejor amigo está perdido en el pueblo. La alcaldesa quiere ayudarte. ~ Your best friend is lost in the town. The mayor wants to help you. | Di cómo es. ~ Say what he or she is like. | Di qué ropa lleva. ~ Say what he or she is wearing. | Ella ve a una persona. Pregúntale si lleva gafas. ~ She can see someone. Ask her if that person is wearing glasses.
 
 @dia day
 W la hora=the time | o'clock=en punto
-+ Yo *como* a las dos. ~ I *eat* lunch at two.
-+ Mi hermana *estudia* por la tarde. ~ My sister *studies* in the afternoon.
++ Yo *como* pizza a las dos. ~ I *eat* pizza at two.
++ Mi hermana *estudia* matemáticas por la tarde. ~ My sister *studies* math in the afternoon.
 + ¿A qué hora *cenas*? ~ What time *do* you have dinner?
 + Los sábados *juego* al fútbol. ~ On Saturdays I *play* soccer.
-+ Mi papá *lee* por la noche. ~ My dad *reads* at night.
++ Mi papá *lee* un libro por la noche. ~ My dad *reads* a book at night.
 + Mi perro *duerme* en el sofá. ~ My dog *sleeps* on the sofa.
-+ Nosotros *vivimos* en una casa. ~ We *live* in a house.
-+ Ella *desayuna* a las ocho. ~ She *has* breakfast at eight.
++ Mis primos *viven* en una casa. ~ My cousins *live* in a house.
++ Ella *desayuna* pan con leche a las ocho. ~ She *has* bread and milk for breakfast at eight.
 ? ¿A qué hora comes? ~ What time do you have lunch? ~ Como a las… dos. ~ I have lunch at… two.
 ? ¿Qué haces los sábados? ~ What do you do on Saturdays? ~ Los sábados… juego con mis amigos. ~ On Saturdays… I play with my friends.
 ? ¿Qué hace tu familia el domingo? ~ What does your family do on Sundays? ~ Los domingos mi familia… come en casa. ~ On Sundays my family… eats at home.
@@ -227,7 +227,7 @@ H noche | na no 📖 | quieto | | Los niños *estudian* a las tres de la mañana
 H plaza | pa+ ☀️ | tiembla | ZZZ/ZZZ | A las doce del día, todos *duermen*. ¡Silencio! | At twelve noon, everyone *sleeps*. Quiet!
 H plaza | he ⚽ | entra | ¡GOL!/GOAL! | Llega {N}. A las doce *juega* al fútbol en la plaza. | {N} arrives. At twelve {N} *plays* soccer in the square.
 H plaza | al+ ab+ ca+ | tiembla | ¡CHSSS!/SHHH! | —¿Qué *haces*? ¡Es de día! ¡La gente *duerme*! | "What are you *doing*? It's daytime! People *sleep* now!"
-H noche | he na pe ⚽ | baila | | Desde hoy, todos *juegan* de noche. ¿Y tú, a qué hora *duermes*? | From today, everyone *plays* at night. And you, what time *do* you go to sleep?
+H noche | he na pe ⚽ | baila | | Desde hoy, todos *juegan* de noche. ¿Y tú, a qué hora *duermes*? | From now on, everyone *plays* at night. And you, what time *do* you go to sleep?
 V La gente del pueblo desayuna de noche. ~ The people in the town have breakfast at night. = v
 V {N} duerme a las doce del día. ~ {N} sleeps at noon. = f
 M plaza ca | Eres famoso. El cartero te hace una entrevista sobre tu día. ~ You are famous. The mail carrier interviews you about your day. | Di qué haces por la mañana. ~ Say what you do in the morning. | Di a qué hora comes y duermes. ~ Say what time you eat and sleep. | Pregúntale qué hace él los domingos. ~ Ask him what he does on Sundays.
@@ -235,19 +235,19 @@ M plaza ca | Eres famoso. El cartero te hace una entrevista sobre tu día. ~ You
 @frases questions
 + Mi perro *come* pizza en el parque. ~ My dog *eats* pizza in the park.
 + ¿*Dónde* vive tu abuela? ~ *Where* does your grandma live?
-+ ¿*Quién* canta en la ducha? ~ *Who* sings in the shower?
++ ¿*Quién* canta en la ducha? ¡Mi papá! ~ *Who* sings in the shower? My dad!
 + Ana *dibuja* un gato en la playa. ~ Ana *draws* a cat at the beach.
-+ ¿*Qué* compra tu mamá? ~ *What* does your mom buy?
++ ¿*Qué* compra tu mamá? Pan. ~ *What* does your mom buy? Bread.
 + Leo *nada* en la piscina. ~ Leo *swims* in the pool.
-+ ¿*Cuándo* corres? ~ *When* do you run?
-+ Mi papá *cocina* pasta en casa. ~ My dad *cooks* pasta at home.
++ ¿*Cuándo* corres? Los lunes. ~ *When* do you run? On Mondays.
++ Mi papá *cocina* pasta para la familia. ~ My dad *cooks* pasta for the family.
 ? ¿Qué haces en el parque? ~ What do you do in the park? ~ En el parque… corro con mi perro. ~ In the park… I run with my dog.
 ? ¿Quién cocina en tu casa? ~ Who cooks at home? ~ En mi casa cocina… mi papá. ~ The person who cooks at home is… my dad.
 ? ¿Dónde vives? ~ Where do you live? ~ Vivo en… una ciudad grande. ~ I live in… a big city.
 ? ¿Cuándo nadas? ~ When do you swim? ~ Nado… en verano. ~ I swim… in summer.
 H plaza | pa ab ca ❓ | salta | ¿¿¿???/??? | En este pueblo, todos hablan solo con *preguntas*. | In this town, everyone only speaks in *questions*.
 H mercado | pa ab | quieto | | —¿*Qué* quieres? —¿*Quién*, yo? —¿*Quién* más? | "*What* do you want?" "*Who*, me?" "*Who* else?"
-H mercado | ab+ pa+ | tiembla | ¡GRRR!/GRRR! | La abuela quiere pan. Pregunta tres horas. ¡Nadie *responde*! | Grandma wants bread. She asks for three hours. Nobody *answers*!
+H mercado | ab+ pa+ | tiembla | ¡GRRR!/GRRR! | La abuela quiere pan. Pregunta durante tres horas. ¡Nadie *responde*! | Grandma wants bread. She asks for three hours. Nobody *answers*!
 H plaza | he | entra | | Llega {N}. —¿*Dónde* está el pan? —pregunta la abuela. | {N} arrives. "*Where* is the bread?" asks Grandma.
 H mercado | he 🍞 | crece | ¡TACHÁN!/TA-DA! | {N} *responde*: —El pan *está* en la mesa. ¡Una respuesta! | {N} *answers*, "The bread *is* on the table." An answer!
 H noche | he ab pa pe | baila | | Ahora el pueblo pregunta y *responde*. ¿Y tú, *dónde* vives? | Now the town asks and *answers*. And you, *where* do you live?
@@ -259,7 +259,7 @@ M plaza ca | Eres detective. Alguien se comió una pizza en el parque. ~ You are
 + *Voy* al cine con mi prima. ~ I *go* to the movies with my cousin.
 + Voy al colegio *en* bus. ~ I go to school *by* bus.
 + Mañana *voy* a nadar. ~ Tomorrow I'm *going* to swim.
-+ La tienda está a la *derecha*. ~ The shop is on the *right*.
++ La tienda no está a la izquierda: está a la *derecha*. ~ The shop isn't on the left: it's *on* the right.
 + ¿*Adónde* vas? ~ *Where* are you going?
 + Mi mamá *va* al hospital en metro. ~ My mom *goes* to the hospital by subway.
 + *Vamos* al parque a pie. ~ We *go* to the park on foot.
