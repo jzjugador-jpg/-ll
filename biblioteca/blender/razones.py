@@ -60,6 +60,10 @@ def eco_nube():
     """nadie lo ve desde abajo; ella, desde arriba, sí"""
     pon(lambda: nub('mal'), dx=.9, dz=1.6, k=.66); pon(lambda: eco('triste'), dx=-.75, dz=-1.05, k=.62); bola(0, .2, -2.3, 2.6, '#8FD06A', (1, .7, .1))
 @d
+def letrero():
+    """el cartel en blanco: falta la palabra de regalo"""
+    caja(0, .1, -.5, .3, .2, 3.2, M, .08); caja(0, 0, .7, 3.5, .2, 1.8, Y, .14); caja(0, -.08, .7, 3.2, .2, 1.5, W, .1); texto('?', 0, -.24, .7, 1.15, R, .03); caja(1.35, -.3, -.1, .22, .22, 1.0, B, .08, (0, -35, 0))
+@d
 def eco_sol():
     """Shhh con su primera palabra regalada"""
     pon(lambda: eco('alegre'), dy=.4, dz=.2, k=.85); caja(0, -1.6, -1.25, 2.7, .2, 1.15, W, .1, (0, 4, 0)); caja(0, -1.56, -1.25, 2.95, .16, 1.4, Y, .12, (0, 4, 0)); texto('AMIGO', 0, -1.75, -1.27, .56, N, .02); [bola(x, -1.2, z, .12, c) for x, z, c in ((-1.8, 1.4, Y), (1.8, 1.6, K), (-2.0, .2, G), (2.1, .2, O))]
