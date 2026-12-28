@@ -36,7 +36,7 @@ const claveEv=t=>llano(t).replace(/\s+/g,' ').slice(0,120)||'sin titulo', esPrep
 function adivina(t,d){const q=' '+llano(t+' '+d)+' ';return S.alumnos.find(a=>!a.ej&&q.includes(` ${llano(primer(a))} `))}
 const nombreDe=t=>{const m=t.match(/(?:\bwith|\bcon|\bde|\bfor|\bpara)\s+(\p{Lu}[\p{L}'’-]+(?:\s\p{Lu}\p{L}*\.?)?)/u);return m?m[1]:''};
 /* Junta los eventos con el mismo nombre: así se decide una vez por estudiante y no clase por clase. */
-function agrupa(evs){const m=new Map();for(const e of evs){const k=claveEv(e.t);if(!m.has(k)){const mem=(S.cfg.cal||{})[k],a=mem&&mem!=='no'?A(mem):adivina(e.t,e.d);m.set(k,{k,t:e.t,ev:[],al:mem==='no'?'no':a?a.id:'',pr:esPreply(e),n:nombreDe(e.t)})}m.get(k).ev.push(e)}
+function agrupa(evs){const m=new Map();for(const e of evs){const k=claveEv(e.t);if(!m.has(k)){const mem=(S.cfg.cal||{})[k],a=mem&&mem!=='no'?A(mem):adivina(e.t,e.d);m.set(k,{k,t:e.t,ev:[],al:mem==='no'?'no':a?a.id:esPreply(e)&&nombreDe(e.t)?'+':'',pr:esPreply(e),n:nombreDe(e.t)})}m.get(k).ev.push(e)}
   CAL={gr:[...m.values()].sort((a,b)=>((b.al&&b.al!=='no')+b.pr*2)-((a.al&&a.al!=='no')+a.pr*2)||a.ev[0].ms-b.ev[0].ms)}}
 const rango=()=>[Date.now()-36e5,Date.now()+HASTA_D*864e5];
 const horaLoc=ms=>{const d=new Date(ms);return{f:iso(d),h:`${pad(d.getHours())}:${pad(d.getMinutes())}`}};
