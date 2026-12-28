@@ -6,7 +6,7 @@ nivel: A1
 edad: 7-9
 duracion: 50
 personaje: Chispa
-serie: Misiones de Ryan (2 de 4)
+serie: Misiones de Chispa (2 de 4)
 mecanicas: quiz con vidas
 tarea_pdf: no
 -->
@@ -441,7 +441,7 @@ body.mostrar-en .pista-en{display:block}
     <h3 class="fredoka" style="font-size:1.4rem">⚙️ Configuración de la clase</h3>
     <p class="nota">Edita estos datos para reutilizar el juego con cualquier alumno.</p>
     <label>Nombre del estudiante</label>
-    <input id="cfg-nombre" type="text" placeholder="Ryan">
+    <input id="cfg-nombre" type="text" placeholder="Tu nombre">
     <label>Nombre del profesor / capitán</label>
     <input id="cfg-profe" type="text" placeholder="José">
     <label>Avatar del héroe (el de la Misión 1)</label>
@@ -480,10 +480,10 @@ body.mostrar-en .pista-en{display:block}
 <script>
 /* ================== ESTADO ================== */
 const estado = {
-  nombre: localStorage.getItem('misla_nombre') || 'Ryan',
-  profe: localStorage.getItem('misla_profe') || 'José',
-  avatar: localStorage.getItem('misla_avatar') || '🦸',
-  dificultad: localStorage.getItem('misla_dif') || 'normal',
+  nombre: 'Campeón',
+  profe: 'José',
+  avatar: '🦸',
+  dificultad: 'normal',
   xp: 0, vidas: 3, racha: 0, mejorRacha: 0
 };
 const DIF = {
@@ -1076,12 +1076,12 @@ document.getElementById('btn-config').onclick=()=>{
 function guardarConfig(){
   const n=document.getElementById('cfg-nombre').value.trim();
   const p=document.getElementById('cfg-profe').value.trim();
-  if(n){estado.nombre=n;localStorage.setItem('misla_nombre',n);}
-  if(p){estado.profe=p;localStorage.setItem('misla_profe',p);}
+  if(n){estado.nombre=n;}
+  if(p){estado.profe=p;}
   estado.avatar=document.getElementById('cfg-avatar').value;
-  localStorage.setItem('misla_avatar',estado.avatar);
+
   estado.dificultad=document.getElementById('cfg-dificultad').value;
-  localStorage.setItem('misla_dif',estado.dificultad);
+
   const apoyo=document.getElementById('cfg-apoyo').value;
   document.getElementById('btn-en').style.display = apoyo==='en' ? '' : 'none';
   if(apoyo!=='en') document.body.classList.remove('mostrar-en');

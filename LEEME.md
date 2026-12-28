@@ -131,5 +131,5 @@ Si prefieres GitHub Pages: sube la carpeta a un repo público y activa Pages en 
 - Formulario de contribuciones (Netlify Forms, gratis hasta 100 al mes).
 - Rescatar de los chats las clases que faltan: tener/querer, la casa por dentro, el cuerpo.
 - Hacer fotos reales para `clases/fotos/la-fabrica/` (12 palabras).
-- Página de cada serie (Momo, Misiones de Ryan, Tomate, IB B).
+- Página de cada serie (Momo, Misiones de Chispa, Tomate, IB B).
 - Quedan 8 huecos en las rutas, sobre todo en la ruta de IB. En «Adultos desde cero» solo falta «De compras» (sesión 4).

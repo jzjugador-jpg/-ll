@@ -6,7 +6,7 @@ nivel: A1
 edad: 6-8
 duracion: 50
 personaje: Chispa
-serie: Misiones de Ryan (2 de 4)
+serie: Misiones de Chispa (2 de 4)
 mecanicas: toca y escucha, grande o pequeño, dos casas, memoria, carrera contra el reloj, hablar con el jefe
 tarea_pdf: no
 -->
@@ -169,7 +169,7 @@ input[type=text]{font-family:'Baloo 2';font-size:clamp(22px,4vw,32px);padding:14
   <div class="globo"><div class="chispa">🐣</div>
     <div class="dice">¡El huevo se abrió! Soy Chispa. ¿Cómo te llamas?</div></div>
   <div class="caja">
-    <input type="text" id="in-nombre" placeholder="Tu nombre" value="Ryan">
+    <input type="text" id="in-nombre" placeholder="Tu nombre">
     <div class="fila"><button class="b" id="b-nombre">¡Vamos! ➜</button></div>
   </div>
 </section>
@@ -339,7 +339,7 @@ input[type=text]{font-family:'Baloo 2';font-size:clamp(22px,4vw,32px);padding:14
 </main>
 
 <script>
-const S={nombre:'Ryan',estrellas:0,hechas:new Set(),audio:true};
+const S={nombre:"Campeón",estrellas:0,hechas:new Set(),audio:true};
 /* ============================================================
    TUS FOTOS  ·  no hace falta tocar nada mas
    Mete imagenes en   fotos/mision2-volcan-v4/   con estos nombres:
@@ -433,7 +433,7 @@ document.getElementById('b-en').onclick=function(){
 document.getElementById('b-audio').onclick=function(){
   S.audio=!S.audio;this.textContent=S.audio?'🔊':'🔇';};
 document.getElementById('b-nombre').onclick=()=>{
-  S.nombre=document.getElementById('in-nombre').value.trim()||'Ryan';
+  S.nombre=document.getElementById('in-nombre').value.trim()||"Campeón";
   document.getElementById('quien').textContent='🐣 '+S.nombre;
   pintarMenu();ver('p-menu');decir('¡Hola '+S.nombre+'! Yo soy Chispa.');
 };
