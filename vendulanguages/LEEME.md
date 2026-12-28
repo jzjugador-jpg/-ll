@@ -30,6 +30,9 @@ Las mismas cinco figuras pasan también en la historia (Walt dice «I’m a chic
 ## Cómo funciona
 
 - **Menú** (`js/app.js`): Ruta, El caso, Repaso y Mi avance. Las unidades 2 a 5 (`RUTA` en `js/historia.js`) están puestas como «Próximamente».
+- **La historia corre sola** (`vineta` en `js/juegos.js`): a pantalla completa, dura lo que la voz más lo que se tarda en leer al narrador. Tocar adelanta; mantener el dedo, o el botón, la detiene.
+- **Película** (`js/cine.js`): los personajes actúan al hablar, alegrarse o asustarse (`anima`); la frase que sirve explota en grande (`golpe`) y provoca una escena animada (`peli`, y en la historia `peli: 'nombre'`). Una frase correcta que no sirve es una **toma falsa**: también se cumple y también se cuenta.
+- **El estreno**: al terminar cada clase se proyecta la película hecha con las frases que dijo el alumno, y puede compartir un cartel con ellas (`cartel`). Las escenas provocadas se guardan en «Mi avance».
 - **Cartas** (`js/lengua.js`): cualquier frase bien formada se cumple en la historia, aunque no sea la que hacía falta.
 - **Lo random** (`RAROS` en `js/historia.js`): interrupciones que no se pueden adivinar. También cambian el orden de las cartas, los clientes colados, los pedidos y el objeto perdido.
 - **Hablar** (`decir` en `js/juegos.js`): se escucha, se repite y se sigue. **No se califica la pronunciación.** El micrófono es opcional y solo da ánimo.
@@ -44,8 +47,10 @@ Las mismas cinco figuras pasan también en la historia (Walt dice «I’m a chic
 3. Dibujos (`pip install bpy`, Python 3.13), siempre desde `herramientas/`: `dibujos.py ../img nombre` (personajes y cosas), `fondos.py ../img nombre` (decorados y puertas), `escenas.py ../img nombre` (viñetas de cine y maquetas del menú).
 4. Animaciones: `python3 escenas.py /tmp/cine v_camino 0/1` y luego
    `ffmpeg -framerate 15 -i /tmp/cine/v_camino/%03d.png -vf "minterpolate=fps=30" -c:v libx264 -crf 25 -pix_fmt yuv420p -movflags +faststart -an ../img/v_camino.mp4`.
-5. Al final, siempre: `python3 empaqueta.py`. Sin este paso, quien ya la abrió seguiría viendo la versión anterior.
-6. Pruebas: `node prueba.mjs CARPETA horse telefono 1,2,3,4 no` juega sola; `node prueba_micro.mjs` prueba micrófono, música, guardado y uso sin internet.
+5. Gestos de los personajes: `python3 anima.py ../img 0/1` hace `a_personaje_gesto.webp` (hojas de 5 columnas, 12 poses por segundo; `h` hablar, `j` alegría, `s` susto, `n` decir que no).
+6. Escenas que se cumplen: `python3 cine.py /tmp/cine nombre 0/1` y luego `bash monta.sh /tmp/cine nombre`. Con `--rapido --solo 3,10` sale una prueba en segundos. El cartel de la portada: `python3 cartel.py SALIDA.webp`.
+7. Al final, siempre: `python3 empaqueta.py`. Sin este paso, quien ya la abrió seguiría viendo la versión anterior.
+8. Pruebas: `node prueba.mjs CARPETA horse telefono 1,2,3,4 no` juega sola; `node prueba_micro.mjs` prueba micrófono, música, guardado y uso sin internet.
 
 ## Publicarla
 
