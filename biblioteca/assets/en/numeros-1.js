@@ -92,7 +92,6 @@ Object.assign(EN, {"¡Una tienda de juguetes! Pero el pulpo no sabe contar. ¿T�
 "Inventario. Yo cuento croquetas; tú, juguetes. Y come algo.":"Inventory. I count croquettes; you count toys. And eat something.",
 "¿Qué comida te gusta mucho, mucho?":"What food do you really, really like?",
 "¿Y tú, profe? ¿Cuántas quieres?":"And you, teacher? How many do you want?",
-"¿Qué hay en tu nevera ahora mismo?":"What is in your fridge right now?",
 "Eso dicen todos. ¿Hay croquetas?":"That's what they all say. Are there croquettes?",
 "¿Nada? Voy para allá. Con el tanque.":"Nothing? I'm on my way. With the tank.",
 "Dime tres cosas con número: «Hay dos…».":"Tell me three things with a number: “There are two…”.",

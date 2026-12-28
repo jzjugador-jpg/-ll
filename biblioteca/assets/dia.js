@@ -41,7 +41,7 @@ Object.assign(JUEGOS, {
       const F = $('#ci'), pinta = () => { F.dataset.e = E[k % E.length]; F.innerHTML = [-2, -1, 0, 1, 2].map(x => `<b class="${x ? '' : 'es'}">${E[((k + x) % E.length + E.length) % E.length]}</b>`).join(''); }; pinta();
       const anda = () => { if (ya || !F.isConnected) return; if (!BLOQ) { k++; pinta(); nota(700, 640, .03, 0, 'square', .03); mueve(F, [{ transform: 'translateX(20%)' }, { transform: 'none' }], { duration: Math.min(300, V * .35), easing: 'ease-out' }); } T(anda, V); }; T(anda, V + 500);
       const b = $('#pu'); b.focus({ preventScroll: true }); b.onclick = async () => { if (ya || BLOQ) return; const e = E[k % E.length]; ya = true; const p = z.querySelector('.k-pr'); await mueve(p, [{ transform: 'none' }, { transform: 'translateY(9vh)' }, { transform: 'none' }], { duration: 330 }).finished; FX.bum(); if (!F.isConnected) return; if (e !== i.e[0]) { sMal(); msg(i.ay || 'Ese final es de otra persona. ¡Otra vez!'); ya = false; T(anda, V); return; }
-        const o = z.querySelector('.k-o'); o.textContent = e; o.classList.add('ya'); sOk(); chispas(o, 20); msg(md(i.t)); habla(i.t); T(function f() { if (HAB) return T(f, 200); if (i.d) habla(i.d, qv(i.q)); }, 500); dicha(() => { prog(++n); sigue(() => n < TOT ? sig() : cerrar(d.fin), 150); }); }; };
+        const o = z.querySelector('.k-o'); o.textContent = e; o.classList.add('ya'); sOk(); chispas(o, 20); msg(i.t); habla(i.t); T(function f() { if (HAB) return T(f, 200); if (i.d) habla(i.d, qv(i.q)); }, 500); dicha(() => { prog(++n); sigue(() => n < TOT ? sig() : cerrar(d.fin), 150); }); }; };
     sig();
   },
   /* se oye una hora y se pone en la pizza con los botones. paso: minutos de cada toque (15 o 5). items {t: la frase con la hora, h, m, q, d} */

@@ -171,7 +171,6 @@ Object.assign(EN, {"¡Hoy es sábado! ¡Son casi las diez! ¡Hoy viajo! ¡Pa… 
 "¡Día de pizza! ¡Noticia feliz!":"Pizza day! Happy news!",
 "¿EL LUNES? ¡Última hora! ¡Récord mundial!":"MONDAY? Breaking news! World record!",
 "¿Qué haces ese día? ¿Con quién quedas?":"What do you do that day? Who do you meet up with?",
-"¿Y tú, profe? ¿Qué día te gusta más?":"What about you, teacher? Which day do you like best?",
 "¿Quién organiza los planes en tu grupo de amigos?":"Who makes the plans in your group of friends?",
 "Un héroe sin capa y con calendario. Pío.":"A hero with no cape and a calendar. Cheep.",
 "Nadie: ochenta mensajes y ningún plan":"Nobody: eighty messages and no plan",

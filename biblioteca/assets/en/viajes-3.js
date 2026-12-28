@@ -155,7 +155,6 @@ Object.assign(EN, {"¡Hola! ¡Hoy invito de verdad! ¡A personas! ¡Ayer invité
 "¡Dile que un pulpo la saluda!":"Tell her an octopus says hello!",
 "¡Contesto ocho veces! ¡Cuidado con tu móvil!":"I answer eight times! Watch out for your phone!",
 "¿Qué escribes? ¡Dímelo en voz alta!":"What do you write? Tell me out loud!",
-"¿Y tú, profe? ¿A quién escribes?":"And you, teacher? Who do you write to?",
 "Eso no es un audio. Es un pódcast.":"That's not a voice note. That's a podcast.",
 "Qué elegancia. Yo escribo con tinta propia.":"How elegant. I write with my own ink.",
 "Tienes ocho mensajes míos. Lo sé todo.":"You've got eight messages from me. I know everything.",

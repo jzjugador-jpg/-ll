@@ -197,7 +197,6 @@ Object.assign(EN, {"¡Hola! ¡Hoy no lloro! ¡Bueno, sí, pero poquito!":"Hello!
 "Lista, plan, cubo. Me entiendes.":"List, plan, bucket. You get me.",
 "Cierro la puerta. Por fuera. Con cariño.":"I'll close the door. From the outside. With love.",
 "¿Lo dices cuando estás mal o esperas que lo adivinen?":"Do you say so when you feel bad, or do you wait for people to guess?",
-"¿Y tú, profe? ¿Qué prefieres?":"And you, teacher? Which do you prefer?",
 "La máquina de piropos torcidos":"The wonky compliment machine",
 "¡Esta máquina dice cosas bonitas! ¡Y luego gira!":"This machine says nice things! And then it turns!",
 "Puedes ofenderte. Con motivo.":"You may be offended. With good reason.",

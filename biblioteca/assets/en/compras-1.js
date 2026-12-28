@@ -293,7 +293,6 @@ Object.assign(EN, {"¡Buenos días, joven! ¡Soy un huevo! ¡Un huevo muy elegan
 "¿Qué dice tu habitación de ti?":"What does your room say about you?",
 "Un desastre con estilo. Yo también lo digo.":"A mess with style. That's what I say too.",
 "Qué cansado suena. Y qué bonito.":"How tiring that sounds. And how lovely.",
-"Por fin alguien con ambición.":"Finally, someone with ambition.",
 "Si cambiaras una sola cosa de tu cuarto, ¿cuál sería?":"If you changed just one thing in your room, what would it be?",
 "¿Y tú, profe? ¿Qué dice tu casa de ti?":"And you, teacher? What does your home say about you?",
 "¡Don Pepinillo quiere comprar el mercadillo entero! ¡Y nuestra campana!":"Mr Pickle wants to buy the whole flea market! And our bell!",

@@ -39,7 +39,7 @@ addEventListener('resize', ajusta);
 new MutationObserver(M => { if (VE() && !PEND && M.some(m => m.type !== 'attributes' || m.target === document.body)) PEND = requestAnimationFrame(repasa); }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class'] });
 document.body.addEventListener('click', e => { if (e.target.closest('#be') && !VE()) ajusta(), $$('[data-es]').forEach(i => { i.placeholder = i.dataset.es; delete i.dataset.es; }); });
 /* frases con hueco: se enseña qué significa la frase entera */
-function prepara() { for (const a of C.acts) for (const m of ['peque', 'teen']) for (const i of ((a[m] || {}).items || [])) if (a.datos && a.datos.m === 'disfraz') EN[i.e] = ''; else if (i.pr && i.t) { const x = eng(i.t); if (x) EN[nk(i.pr)] = x; } else if (Array.isArray(i) && typeof i[0] === 'string' && i[0].includes('___') && Array.isArray(i[1])) { const x = eng(i[0].replace('___', i[1][0])); if (x) EN[nk(i[0])] = x; } }
+function prepara() { for (const a of C.acts) for (const m of ['peque', 'teen']) for (const i of ((a[m] || {}).items || [])) if (a.datos && a.datos.m === 'disfraz') EN[i.e] = ''; else if (i.pr && i.t) { const x = eng(i.t); if (x) EN[nk(i.pr)] = x; } else if (typeof i.a === 'string' && i.a.includes('___') && i.t) { const x = eng(i.t); if (x) EN[nk(i.a)] = x; } else if (Array.isArray(i) && typeof i[0] === 'string' && i[0].includes('___') && Array.isArray(i[1])) { const x = eng(i[0].replace('___', i[1][0])); if (x) EN[nk(i[0])] = x; } }
 /* las palabras partidas en sílabas y las que ya están en inglés no llevan traducción */
 REGLAS.push([/^[^\s·]+(·[^\s·]+)+$/, () => '']);
 /* las traducciones pesan: solo se descargan la primera vez que alguien pulsa «English» */

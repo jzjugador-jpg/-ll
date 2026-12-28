@@ -139,7 +139,6 @@ Object.assign(EN, {"¡La nevera está llena de cosas verdes! ¡Socorro!":"The fr
 "Cuéntalo: dónde, con quién y qué cara pusiste.":"Tell the story: where, who with and what face you made.",
 "¡He cortado la carta con la cebolla! ¿Me ayudas?":"I cut the menu up along with the onion! Will you help me?",
 "Mi hermana come pasta con queso":"My sister eats pasta with cheese",
-"¿Tú bebes zumo por la mañana?":"Do you drink juice in the morning?",
 "Quiero arroz con pollo, por favor":"I want rice with chicken, please",
 "¡La cebolla me hace llorar! ¡Y yo soy una patata!":"Onion makes me cry! And I'm a potato!",
 "He llorado con la cebolla. Luego hemos hablado. Somos compañeras de piso.":"I cried with the onion. Then we talked. We're flatmates.",

@@ -196,7 +196,6 @@ Object.assign(EN, {"¡Hoy me voy de viaje! ¡Pero la maleta no se cierra! ¡Ayud
 "¡Yo soy tu amigo! ¡Llevo agua!":"I'm your friend! I've got water!",
 "¡AAAH! ¡Abrazo! ¡Abrazo! ¡Perdón!":"AAAH! Hug! Hug! Sorry!",
 "¿Qué hacéis juntos en el viaje?":"What do you do together on the trip?",
-"¿Y tú, profe? ¿Con quién viajas?":"And you, teacher? Who do you travel with?",
 "Compañero de viaje ideal: ¿qué tiene que tener?":"Ideal travel companion: what must they have?",
 "Yo cuento chistes. Son secos.":"I tell jokes. They're dry.",
 "Soy una planta. Soy el candidato perfecto.":"I'm a plant. I'm the perfect candidate.",

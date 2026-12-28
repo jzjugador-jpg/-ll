@@ -214,7 +214,6 @@ Object.assign(EN, {"¡Hola! ¡Hoy voy a invitar a alguien! ¿Quieres… quieres�
 "¡Pssshhh! ¡Allí no hay papel! ¡Lleva uno!":"Pssshhh! There's no paper there! Take some with you!",
 "¡Aterrizo en el agua! ¡Me gusta el agua!":"I land on the water! I like water!",
 "¡Un viaje muy bonito! ¡Tira de la cadena!":"A lovely trip! Pull the chain!",
-"¿Y tú, profe? ¿Adónde quieres volar?":"What about you, teacher? Where do you want to fly?",
 "¿Cuál es el plan más raro que te han propuesto?":"What's the weirdest plan anyone has suggested to you?",
 "Eso no es un plan. Es una denuncia.":"That's not a plan. That's a police matter.",
 "Conozco a la culpable. Hace muuu.":"I know the culprit. She goes moo.",
