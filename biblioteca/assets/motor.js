@@ -14,7 +14,7 @@ const limpiaT = () => { TIM.forEach(clearTimeout); TIM = []; cancelAnimationFram
 /* cada unidad tiene su guía: donde pone curi-… sale el protagonista de la unidad (C.guia). C.tono es su versión en esa clase: Lalo recupera el color poco a poco */
 const src = n => { if (n.includes(':')) n = n.replace(':', '-' + S.modo + '-'); else if (C && C.guia) { if (n.startsWith('curi-')) n = C.guia + (S.fin && C.n === 4 && ['nam', 'tos', 'chi', 'lal'].includes(C.guia) ? '-nombre' + (n.endsWith('-b') ? '-b' : '') : (C.tono || '') + n.slice(4)); else if (C.tono && n.startsWith(C.guia + '-') && !n.includes('-nombre')) n = C.guia + C.tono + n.slice(C.guia.length); } return IMG + n + '.webp'; };
 const GUIA = () => (C && C.guiaNom) || 'Curi';
-const BOCA = /^((curi|nam|tos|chi|cli|mom|moc|tom|lol|pli|abu|tin|nub|lal\d?)-(hola|feliz|piensa|senala|gafas|nombre)|eco-voz|h_[a-z]+|[a-z]+:(mal|feliz)|a_[a-z]+|v_(pie|muela|ojo|cabeza|barriga|mochila|nube))$/;
+const BOCA = /^((curi|nam|tos|chi|cli|mom|moc|tom|lol|pli|abu|tin|nub|cro|huv|pat|car|tuk|vat|lal\d?)-(hola|feliz|piensa|senala|gafas|nombre)|eco-voz|h_[a-z]+|[a-z]+:(mal|feliz)|a_[a-z]+|v_(pie|muela|ojo|cabeza|barriga|mochila|nube))$/;
 const im = (n, c) => n.startsWith('m_') ? monstruo(n, c) : n[0] === '#' ? `<b class="carta-n" style="--c:${COL[+n.slice(1) % 8]}">${n.slice(1)}</b>` : n.includes('*') ? `<span class="mont n${n.split('*')[1]}">${im(n.split('*')[0]).repeat(+n.split('*')[1])}</span>` : BOCA.test(n) ? `<span class="fig ${c || ''}" data-q="${n.split(/[-:]/)[0].replace(/^lal\d/, 'lal')}"><img src="${src(n)}" alt=""><img src="${n.includes(':') ? src(n).replace('.webp', '-b.webp') : src(n + '-b')}" alt=""></span>` : `<img src="${src(n)}" alt="" class="${c || ''}">`;
 const quien = () => S.nombre || (S.modo === 'teen' ? 'alumno' : 'campeón');
 /* ─────────── SONIDO ───────────
@@ -65,6 +65,8 @@ const BIEN = ['¡Muy bien!', '¡Genial!', '¡Eso es!', '¡Perfecto!'], bien = ()
 
 /* ─────────── CURI, LA ACTRIZ ─────────── */
 const LENTO = matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* botón para seguir cuando el alumno ya ha dicho la frase */
+const dicha = f => { const o = $('#o'); if (!o) return; o.innerHTML = '<button class="gr barro" id="sg">¡Lo he dicho! Siguiente</button>'; let y = 0; $('#sg').onclick = () => { if (y++) return; calla(); f(); }; };
 const MUELLE = 'linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1)';
 const mueve = (e, k, o) => { if (!e || LENTO) return { finished: Promise.resolve() }; const a = e.animate(k, Object.assign({ duration: 600, easing: 'ease-in-out' }, o)); a.finished.catch(() => { }); return a; };
 const FR = {
