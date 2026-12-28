@@ -4,9 +4,9 @@ La ruta va de cero a B1: 6 niveles, 36 unidades y 144 clases. Cada unidad tiene 
 
 ## Cómo va cada clase
 
-- **Nueva** (24): ya tiene el diseño nuevo, con modo Peque y Teen.
+- **Nueva** (28): ya tiene el diseño nuevo, con modo Peque y Teen.
 - **Diseño antiguo** (32): se puede usar, pero falta adaptarla.
-- **Por hacer** (88): tiene sitio y tema, pero todavía no existe.
+- **Por hacer** (84): tiene sitio y tema, pero todavía no existe.
 
 Estas cuentas son de las clases principales. La miniserie de B1.1 y el material extra van aparte.
 
@@ -142,10 +142,10 @@ Se presenta, nombra lo que tiene cerca y dice lo que le gusta.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | La mochila perdida | — | Por hacer |
-| 2 | ¿Puedo ir al baño? | — | Por hacer |
-| 3 | Mis asignaturas | — | Por hacer |
-| 4 | Misión: un colegio de locos | — | Por hacer |
+| 1 | La mochila perdida | Nombra el material de clase y dice qué hay y qué necesita: «Hay un lápiz», «Necesito una goma». | Nueva |
+| 2 | ¿Puedo ir al baño? | Pide permiso y entiende las órdenes de clase: «¿Puedo ir al baño?». | Nueva |
+| 3 | Mis asignaturas | Dice de quién es cada cosa, qué asignaturas tiene y cuál es su favorita. | Nueva |
+| 4 | Misión: un colegio de locos | Nombra lo que hay en su clase, dice qué necesita y pide permiso. | Nueva |
 
 ## A1.2 · Hablo de mi mundo
 

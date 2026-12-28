@@ -23,3 +23,7 @@ body:not(.peque) .vi.n3 img,.vi.n3 img,.vi.n3 .fig{height:min(34vh,26vw,330px)}
 
 @page dipl{size:A4 landscape;margin:0}
 .dip{page:dipl}
+/* la palabra completa del nivel */
+.losa .quien{position:absolute;bottom:100%;left:0;right:0;display:grid;justify-items:center;font-style:normal}.losa>div{position:relative}.losa .quien img,.losa .quien .fig{height:min(24vh,13vw);width:auto}.losa.letras>div{background:#FFE8A3;width:15vw;max-width:230px}.losa.letras b{color:#1B2547;font-size:min(11vw,170px)}
+.vi.n4 img,.vi.n4 .fig{height:min(34vh,17vw)}.vi.n4 .fig img{height:100%}.losa:has(.quien){top:14vh}.losa:has(.quien)~.abajo{bottom:12vh}.losa.letras{top:0}
+@media(max-width:900px){.vi.n4{gap:8px}}

@@ -148,6 +148,22 @@ Los dibujos salen de `blender/comida.py`.
 
 **El secreto (no lo cuentes antes de la clase 4):** el GRRRR es la barriga de Momo. Suena cada vez que alguien dice «sopa»: cocina para todos y nadie le ha preguntado qué le gusta a él.
 
+## El colegio de Mochi (Mi colegio)
+
+Está en `assets/colegio.js` y `assets/colegio.css`. Solo lo cargan las clases `colegio-…`.
+
+- Metáfora `agujero`: NECESITO es un agujero con la forma de lo que falta. `{v: quién, y: 'yo', 'tú'…, f: forma del verbo, c: la cosa que falta, no: 1 si no la necesita}`.
+- Metáfora `barrera`: ¿PUEDO…? es la llave, y el segundo verbo lleva su billete con R. `{v: quién pide, w: verbo, g: a dónde va, no: 1 si no puede}`.
+- Metáfora `elastico`: ES DE es una goma elástica que devuelve la cosa a su dueño. `{c: cosa, a: dueño (sale en sombra hasta acertar), n: nombre}`.
+- Juego `linterna`: todo está oscuro. `cosas:[dibujos]`, `items:[{busca, r: dibujo, t: frase final}]`. Sin `r`, la respuesta es «¡No hay!».
+- Juego `quieto`: se corre manteniendo pulsado el botón o la barra espaciadora, solo cuando dejan. `q`: quién manda, `seg`: lo que dura cada orden, `items:[[frase, 1 o 0]]`.
+- Juego `horario`: escuchar la pista y poner la asignatura en su día. `items:[[pista, día de 0 a 4, dibujo]]`, `nom`: nombre de cada dibujo, `lee`: lo que se lee al final.
+- En la clase 4, cada pregunta de la metáfora puede llevar su propia `m`, para mezclar las tres.
+
+Los dibujos salen de `blender/colegio.py`.
+
+**El secreto (no lo cuentes antes de la clase 4):** la última línea de la lista de Mochi dice «jugar». Aquí se cierra la isla A1.1: las seis piezas forman la palabra HOLA (`palabra()` en `assets/aventura.js`).
+
 ## El plató de Clic (miniserie de B1.1)
 
 Sustituye a las cuatro clases antiguas de contar historias. Está en `assets/cine.js` y `assets/cine.css`; solo lo cargan las clases `clic-…`.

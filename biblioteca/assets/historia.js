@@ -82,9 +82,9 @@ const MET = {
   }
 };
 JUEGOS.metafora = (z, d) => {
-  let n = 0; const M = MET[d.m];
+  let n = 0;
   const sig = () => {
-    const i = d.items[n]; z.innerHTML = `<div class="met ${d.m === 'puerta' ? '' : 'ancha'}">${M.monta(i)}<div class="pan pmet"><div class="fr" id="fr">${md(i.pr || d.pr)}</div><div class="ops" id="o"></div><div class="msg" id="msg"></div></div></div>`; M.listo(z, i); di(i.b); if (n) habla(i.b, 'curi'); const O = M.ops(i);
+    const i = d.items[n], M = MET[i.m || d.m]; z.innerHTML = `<div class="met ${d.m === 'puerta' ? '' : 'ancha'}">${M.monta(i)}<div class="pan pmet"><div class="fr" id="fr">${md(i.pr || d.pr)}</div><div class="ops" id="o"></div><div class="msg" id="msg"></div></div></div>`; M.listo(z, i); di(i.b); if (n) habla(i.b, 'curi'); const O = M.ops(i);
     elige($('#o'), O, 0, j => { if (M.mal) M.mal(z); return M.ay(i); }, async () => { $('#fr').innerHTML = md(i.t); msg(''); await M.bien(z, i); if (!z.isConnected || !$('#o')) return; const q = i.dq || i.v; habla(i.d, qv(Array.isArray(q) ? q[0] : q)); $('#o').innerHTML = `<button class="gr barro" id="sg">¡Lo he dicho! Siguiente</button>`; let y = 0; $('#sg').onclick = () => { if (y++) return; prog(++n); sigue(n < TOT ? sig : cierre, 150); }; T(function f() { if (HAB) return T(f, 200); if ($('#sg')) habla(i.t); }, 700); });
   };
   /* se da la vuelta: el alumno se lo explica al profe */

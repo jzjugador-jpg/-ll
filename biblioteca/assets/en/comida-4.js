@@ -184,7 +184,6 @@ Object.assign(EN, {"¡Hoy es la gran cena! ¡Vienen TODOS!":"Today is the big di
 "¿Qué comida merece comerse muy despacio?":"Which food deserves to be eaten very slowly?",
 "¿Y tú, profe? ¿Cuánto tardas en comer?":"And you, teacher? How long do you take to eat?",
 "¡La olla está viva! ¡Mira qué sale!":"The pot is alive! Look what's coming out!",
-"¿Qué le gusta? ¿Qué no le gusta?":"What does it like? What doesn't it like?",
 "¡Tiene hambre! Habla por él: «Quiero…»":"It's hungry! Speak for it: \"I want…\"",
 "¿Qué bebe? ¿Y qué ruido hace?":"What does it drink? And what noise does it make?",
 "Es el nuevo camarero. Nombre, talento y defecto.":"It's the new waiter. Name, talent and flaw.",

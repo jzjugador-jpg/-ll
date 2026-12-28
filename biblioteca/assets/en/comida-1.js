@@ -146,7 +146,6 @@ Object.assign(EN, {"¡El restaurante está abierto y nadie habla! ¡Qué raro!":
 "Se van. Buscan una vida mejor.":"They leave. They're looking for a better life.",
 "Las tengo yo. Te las llevo el martes.":"I've got them. I'll bring them to you on Tuesday.",
 "¿Dónde lo encuentras al final?":"Where do you find it in the end?",
-"¿Y tú, profe? ¿Qué pierdes siempre?":"And you, teacher? What do you always lose?",
 "¡Corre, corre! ¡La mesa cinco tiene hambre!":"Run, run! Table five is hungry!",
 "¿Quién tiene el imán? ¿Yo, tú o ella?":"Who has the magnet? Me, you or her?",
 "Mi hermano quiere media sandía. Media.":"My brother wants half a watermelon. Half.",

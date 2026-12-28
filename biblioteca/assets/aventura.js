@@ -29,8 +29,17 @@ function resumen() {
 }
 /* clase 4: una de las seis piezas de la palabra del nivel */
 async function premio(luego) {
-  const k = KU(), w = SAGA.niveles[LV().n].w, e = capa(`<p class="rot arriba">¡Una pieza de la palabra perdida!</p><div class="losa">${[0, 1, 2, 3, 4, 5].map(i => `<div class="${i === k ? 'mia' : ''}">${i === k ? im('pieza') : '<b>?</b>'}</div>`).join('')}</div><p class="rot abajo">${k === 5 ? `¡La palabra es «${w}»!` : 'Hacen falta seis para leerla.'}</p>`, 'negro'); BLOQ = true;
+  if (KU() === 5) return palabra(luego);
+  const k = KU(), e = capa(`<p class="rot arriba">¡Una pieza de la palabra perdida!</p><div class="losa">${[0, 1, 2, 3, 4, 5].map(i => `<div class="${i === k ? 'mia' : ''}">${i === k ? im('pieza') : '<b>?</b>'}</div>`).join('')}</div><p class="rot abajo">Hacen falta seis para leerla.</p>`, 'negro'); BLOQ = true;
   FX.redoble(1); mueve(e.querySelector('.mia img'), [{ transform: 'translateY(-90vh) rotate(-300deg) scale(2)' }, { transform: 'none' }], { duration: 1200, easing: 'cubic-bezier(.4,0,.9,.7)' }); await espera(1180); FX.bum(); FX.tachan(); chispas(e.querySelector('.mia'), 26); mueve(e.querySelector('.losa'), [{ transform: 'none' }, { transform: 'translateY(16px) scale(1.03)' }, { transform: 'none' }], { duration: 420 }); await espera(2600); e.remove(); BLOQ = false; luego();
+}
+/* última unidad del nivel: caen las seis piezas y se convierten en las letras de la palabra */
+async function palabra(luego) {
+  const w = [...SAGA.niveles[LV().n].w], pro = Object.keys(SAGA.unidades), k = pro.indexOf(C.unidad), q = pro.slice(k - 5, k + 1).map(u => SAGA.unidades[u].q);
+  const e = capa(`<p class="rot arriba">¡Las seis piezas están juntas!</p><div class="losa">${q.map(x => `<div><i class="quien">${im(x)}</i>${im('pieza')}</div>`).join('')}</div><p class="rot abajo">¿Qué palabra es?</p>`, 'negro'), L = e.querySelector('.losa'), D = [...L.children]; BLOQ = true; FX.redoble(2.2);
+  D.forEach((d, i) => { const p = d.querySelector('img[src*="pieza"]'), g = p.closest('.fig') || p; mueve(d.firstElementChild, [{ transform: 'translateY(60vh)' }, { transform: 'none' }], { duration: 700, delay: i * 330, easing: MUELLE, fill: 'backwards' }); mueve(g, [{ transform: 'translateY(-90vh) rotate(-300deg) scale(2)' }, { transform: 'none' }], { duration: 700, delay: i * 330, easing: 'cubic-bezier(.4,0,.9,.7)', fill: 'backwards' }); T(() => { d.classList.add('mia'); FX.plof(); nota(330 + i * 70, 340 + i * 70, .2, 0, 'triangle', .14); chispas(d, 10); }, i * 330 + 690); });
+  await espera(3100); FX.sube(); await mueve(L, [{ transform: 'none' }, { transform: 'scale(.1) rotate(400deg)' }], { duration: 620, easing: 'ease-in' }).finished;
+  L.classList.add('letras'); L.innerHTML = w.map(x => `<div class="mia"><b>${esc(x)}</b></div>`).join(''); FX.bum(); FX.tachan(); confeti(160); entra(L.children, 170); chispas(L, 30); e.querySelector('.abajo').textContent = '¡La isla despierta!'; await espera(3600); e.remove(); BLOQ = false; luego();
 }
 /* ── gala: certificado de la unidad, dentro de la última clase ── */
 const TINTAS = ['#D93A45', '#2F6FE4', '#1F9D63', '#8B3FD1'];
