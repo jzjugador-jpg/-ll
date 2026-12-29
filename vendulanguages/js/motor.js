@@ -2,7 +2,7 @@
    _('texto') busca la traducción de la interfaz en TR (js/textos.js del juego de español); si no hay, deja el texto como está */
 const TX = typeof TR === 'undefined' ? {} : TR, FALTA_TR = new Set(), _ = (t, ...a) => { if (CURSO.ui !== 'es' && !(t in TX)) FALTA_TR.add(t); return (TX[t] ?? t).replace(/\{(\d)\}/g, (m, i) => a[i]); };
 const RAIZ = document.documentElement.dataset.raiz || '';
-const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const $ = (s, e = document) => s ? e.querySelector(s) : null, $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const espera = ms => new Promise(r => setTimeout(r, ms)), azar = a => a[Math.floor(Math.random() * a.length)], mezcla = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const CALMA = matchMedia('(prefers-reduced-motion: reduce)').matches;

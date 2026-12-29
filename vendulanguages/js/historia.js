@@ -248,7 +248,7 @@ const CLASES = (x, s = {}) => {
       { t: 'Room ten or room twelve?', es: '¿La diez o la doce?', r: [['Room twelve, please.'], ['Room ten, please.']], luego: ["Room twelve. There's a bathtub.", 'La doce. Tiene bañera.'] },
       { t: 'What time is it, please?', es: '¿Qué hora es, por favor?', r: [["It's nine o'clock."], ["It's late."]], luego: ['Thank you. Good night.', 'Gracias. Buenas noches.'] },
       { q: 'otis', t: 'Whose is this suitcase?', es: '¿De quién es esta maleta?', r: [["It's my suitcase."], ["It's your suitcase."]], luego: ['Okay. A photo?', 'Está bien. ¿Una foto?'], nar: 'Otis saca una cámara. Tú saludas. Ya sabes cómo queda la foto.' } ] },
-    { k: 'notas', f: 'cuarto', tx: 'Ahora entiendes la letra. Deja cada nota en su sitio para que mañana la encuentres tú.', items: [['key', 'Debajo de la puerta de la 12, para saludar:', "Hello. It's me.", 'Hola. Soy yo.'], ['lampara', 'En la lámpara, para que encuentres la maleta:', 'Look under the bed.', 'Mira debajo de la cama.'], ['suitcase', 'En el fondo de la maleta, para despedirte:', 'See you yesterday.', 'Nos vemos ayer.']] },
+    { k: 'notas', f: 'cuarto', tx: 'Deja las tres notas para que mañana las encuentres tú.', items: [['key', 'Debajo de la puerta de la 12, para saludar:', "Hello. It's me.", 'Hola. Soy yo.'], ['lampara', 'En la lámpara, para que encuentres la maleta:', 'Look under the bed.', 'Mira debajo de la cama.'], ['suitcase', 'En el fondo de la maleta, para despedirte:', 'See you yesterday.', 'Nos vemos ayer.']] },
     { k: 'random', de: 6 },
     { k: 'escena', final: 1, b: [
       ['pasillo', 'yo', 'w', 'Hello?', '¿Hola?', { fx: 'pasos', nar: 'Alguien viene por el pasillo. Impermeable amarillo, cara de no entender nada.' }],

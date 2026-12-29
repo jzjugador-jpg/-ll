@@ -236,7 +236,7 @@ const CLASES = (x, s = {}) => {
       { t: '¿De dónde eres?', es: 'Where are you from?', r: [['Soy de {C}.', '', 'Soy de {C}.']], luego: ['¡Ah! ¡Yo también estoy allá!', 'Ah! I’m there too!'], nar: 'It’s the sea. It’s got a bit of itself everywhere.' },
       { t: '¿Hay gente en la playa?', es: 'Are there people on the beach?', r: [['Sí, hay gente.'], ['Hay un capitán triste.']], luego: ['¿Tito? ¿Está triste?', 'Tito? Is he sad?'] },
       { t: '¿Qué hora es?', es: 'What time is it?', tuyo: 'You know what time it has to be.', r: [['Son las cinco.']], luego: ['¡Las cinco! ¡Mi playa!', 'Five o’clock! My beach!'] } ] },
-    { k: 'notas', f: 'posada', tx: 'Before it goes, the sea dictates three signs.', items: [['window', 'On the door of room four:', 'El mar no está aquí.', 'The sea isn’t here.'], ['bote', 'On Tito’s boat:', 'Hay agua. ¡Por fin!', 'There’s water. At last!'], ['caracola', 'On the beach, for everybody:', '¿Cómo estás, mar?', 'How are you, sea?']] },
+    { k: 'notas', f: 'posada', tx: 'Before it goes, the sea dictates three signs.', items: [['window', 'On the window of room four:', 'El mar no está aquí.', 'The sea isn’t here.'], ['bote', 'On Tito’s boat:', 'Hay agua. ¡Por fin!', 'There’s water. At last!'], ['caracola', 'On the beach, for everybody:', '¿Cómo estás, mar?', 'How are you, sea?']] },
     { k: 'random', de: 6 },
     { k: 'escena', final: 1, b: [
       ['marea', 'mar', '', 'Son las cinco.', 'It’s five o’clock.', { peli: 'marea', fx: 'viento', m: 'dia', nar: 'It comes back on the dot. It just hadn’t said which day.' }],

@@ -24,11 +24,11 @@ if __name__ == '__main__':
     L = json.load(open(sys.argv[1])); i, n = map(int, (sys.argv[3] if len(sys.argv) > 3 else '0/1').split('/'))
     if i == 0:
         bien = {l['k'] + '.mp3' for l in L}; [f.unlink() for f in OUT.glob('*.mp3') if f.name not in bien]        # solo las que grabó este mismo programa y ya no se usan
-    todo = [l for l in L if not (OUT / (l['k'] + '.mp3')).exists()][i::n]
+    todo = [l for l in L if 'rehace' in sys.argv or not (OUT / (l['k'] + '.mp3')).exists()][i::n]                       # rehace: vuelve a grabarlas todas
     import onnxruntime as rt, soundfile as sf; from kokoro_onnx import Kokoro
     so = rt.SessionOptions(); so.intra_op_num_threads = 1; m = Path(sys.argv[2]); K = Kokoro.from_session(rt.InferenceSession(str(m / 'kokoro-v1.0.onnx'), so, providers=['CPUExecutionProvider']), str(m / 'voices-v1.0.bin'))
     for l in todo:
         v, vel, tono, fil = REPARTO[l['q']]; fo = None if ES else FONEMAS.get(l['t']); s, sr = K.create(fo or limpia(l['t']), voice=v, speed=vel / tono * (.85 if fo else 1), lang='es-419' if ES else 'en-gb' if v[0] == 'b' else 'en-us', is_phonemes=bool(fo)); f = OUT / (l['k'] + '.mp3'); w = f.with_suffix(f'.{i}.wav'); sf.write(w, s, sr)
-        af = ','.join(x for x in [f'asetrate={int(sr * tono)},aresample=24000' if tono != 1 else '', 'silenceremove=start_periods=1:start_threshold=-46dB:start_silence=0.04,areverse,silenceremove=start_periods=1:start_threshold=-46dB:start_silence=0.12,areverse', fil, 'loudnorm=I=-17:TP=-1.5:LRA=9,aresample=24000'] if x)
+        af = ','.join(x for x in [f'asetrate={int(sr * tono)},aresample=24000' if tono != 1 else '', 'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.09,afade=t=in:d=0.03,areverse,silenceremove=start_periods=1:start_threshold=-46dB:start_silence=0.12,areverse', fil, 'loudnorm=I=-17:TP=-1.5:LRA=9,aresample=24000'] if x)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(w), '-af', af, '-ac', '1', '-b:a', '48k', str(f.with_suffix('.tmp.mp3'))], check=True); w.unlink(); f.with_suffix('.tmp.mp3').rename(f)
     print('fin', i, len(todo))

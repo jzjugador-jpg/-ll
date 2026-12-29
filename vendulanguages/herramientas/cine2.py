@@ -71,7 +71,7 @@ class maletas:
         for q, (g, r) in enumerate(s.m):
             t0 = 5 + q * .52; k = sua(tr(i, t0, t0 + 6)); ver(g, i >= t0); a = q * 2.4; cp = q / n; ra = (.85 + .85 * abs(r[1])) * (1.08 - .42 * cp); fin = Vector((ra * math.cos(a), .5 + ra * .5 * math.sin(a) - (.3 if q % 3 == 0 else 0), .24 + cp * 1.45)); ini = Vector(((-1 if q % 2 else 1) * 4.2, r[2] * 1.0 + 1.0, .6 + 1.8 * abs(r[3]))); P = ini.lerp(fin, k); P.z += 1.7 * math.sin(k * math.pi); g.location = P; g.rotation_euler = (r[4] * .25 + (1 - k) * 4 * r[3], (1 - k) * 7 * (1 if q % 2 else -1) + r[5] * .35, r[4] * .5)
         s.v.pose(k='-w' if i > 8 else '', al=95 if i > 10 else 0, ar=95 if i > 10 else 0, ab=16); x, z = tiembla(i, 9, .07); x += .03 * math.sin(i * 5) if i > 9 else 0; camara(c, (x, -4.0, 2.15 + z), (0, 1, 1.85))
-@esc(30, F.recepcion, (.42, .3, .6), .42)
+@esc(30, F.recepcion, (.56, .44, .66), .55)
 class ayer:
     """«Nine o'clock. Yesterday.» Todo corre hacia atrás."""
     def __init__(s):
@@ -83,10 +83,10 @@ class ayer:
         s.y.pose(k='-w' if 3 < i < K + 1 else '-b', rz=-720 * v, dz=1.0 * vuelo, al=30 + 80 * vuelo, ar=30 + 80 * vuelo, ab=20, sz=1 + .1 * vuelo); s.v.ver(i > K); s.v.pose(k='-b' if i % 5 < 3 else '', ar=70 if i > K + 2 else 0)
         for o, r in s.pt: ver(o, 2 < i < K + 4); a = r[0] * 3.14 - 9 * v; ra = 1.1 + 1.1 * abs(r[1]) + (max(0, i - K) * .5); o.location = (ra * math.cos(a), 1.2 + ra * .7 * math.sin(a), 2.2 + r[2] * 1.7 + .5 * vuelo); o.rotation_euler = (r[3] * 3 - 6 * v, r[4] * 3 + 5 * v, r[5] * 3)
         x, z = tiembla(i, K, .1); camara(c, (x + .5 * math.sin(math.pi * v), -3.7 + .5 * vuelo, 2.35 + z), (0, 1, 2.25))
-@esc(30, F.pasillo, (.4, .28, .55), .42)
+@esc(30, F.pasillo, (.6, .46, .62), .62)
 class dobles:
     """Te cruzas contigo en el pasillo."""
-    def __init__(s): s.a = Muneco('yo', ('', '-b', '-w')).pon(-.7, .8, SUELO, .52, 24); s.b = Muneco('yo', ('', '-b', '-w')).pon(.4, 8, SUELO, .52); s.k = Muneco('kevin', ('', '-w')).pon(2.0, 5.2, 2.4, .42, -20); polvo(s, 24, lambda i, r: bola(0, 0, 0, .05, ('#FFC245', '#FF7A62', '#8FD0BF')[i % 3], luz=2))
+    def __init__(s): ESC.luzp(0, -2.4, 4.6, 260, (1, .86, .7), .8); s.a = Muneco('yo', ('', '-b', '-w')).pon(-.7, .8, SUELO, .52, 24); s.b = Muneco('yo', ('', '-b', '-w')).pon(.4, 8, SUELO, .52); s.k = Muneco('kevin', ('', '-w')).pon(2.0, 5.2, 2.4, .42, -20); polvo(s, 24, lambda i, r: bola(0, 0, 0, .05, ('#FFC245', '#FF7A62', '#8FD0BF')[i % 3], luz=2))
     def mueve(s, i, c):
         K = 17; p = sua(tr(i, 0, 14)); s.b.raiz.location = (.4 + .32 * p, 8 - 7.1 * p, SUELO); s.b.raiz.rotation_euler = (0, 0, math.radians(-26 * p)); an = i < 14; j = i - K
         s.b.pose(k='' if i < 12 else '-b', dz=.22 * abs(math.sin(i * 1.2)) if an else (.45 * abs(math.sin(j * .75)) * math.exp(-j * .1) if j > 0 else 0), ry=5 * math.sin(i * 1.2) if an else 0, al=80 if 13 < i else 0, ab=-6, ar=0 if j < 1 else 130)
