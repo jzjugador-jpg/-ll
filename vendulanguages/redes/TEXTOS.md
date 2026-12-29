@@ -58,3 +58,12 @@ Imágenes: Se va la luz. Dices «I'm the sun» y vuelve. Así se aprende inglés
 `v3/pollo.mp4`, 24 segundos, en bucle, con música propia. Fuentes en `v3/fuente/`: voz.py (voces) → tk.py (escenas) → musica.py (música y efectos) → arma.py (letras y montaje).
 
 Texto: él solo quería pollo 🐔 ¿qué es lo peor que has dicho en inglés? · #aprenderingles #ingles #humor #venezuela
+
+## Tres videos para Reels y TikTok (v4/): risa, reto y misterio
+
+Los tres son verticales, 1080×1920, con música propia. Fuentes en `v4/fuente/`: voz.py (voces) → tk.py (escenas) → musica.py + instrumentos.py (música) → arma.py (letras y montaje).
+
+1. `1-risa-el-gringo.mp4` (20 s), para que lo compartan: ¿a quién le ha pasado algo así? 😂 etiqueta a tu amigo gringo · #español #venezuela #humor #idiomas
+2. `2-reto-cuatro-frases.mp4` (26 s), para que comenten: ¿cuántas sacaste? la 4 no te la digo 👇 · #reto #idiomas #frances #japones
+   Respuesta de la 4: B, «se muere de ganas». «Kubi o nagaku shite matte imasu» es esperar algo con muchas ganas.
+3. `3-misterio-la-luna.mp4` (25 s), para que entren a jugar: ¿quién se comió la luna? 🌙🥐 · #aprenderfrances #idiomas #misterio #juegos
