@@ -26,7 +26,7 @@ const urlT = k => `url(${new URL(src(k), document.baseURI).href})`;
 const decoT = () => { const U = uniDe(CLASES(S.x, S)[window.PASO?.[0] || 0].id); return urlT(fondoDe(U.base || CURSO.base)); };
 function tabla(tit, cmp, cuerpo, hz, cl = '', n = 0, de = 0) {
   $('#app').classList.add('estudio'); globo(''); narra(''); verTicket(); const p = window.PARTE;
-  const P = panel(`<header class="lh"><small>${p ? _('Parte {0} de {1}', p.i, p.de) + ' · ' : ''}${tit}</small>${de ? `<span class="puntos" aria-label="${n + 1}/${de}">${Array.from({ length: de }, (_, i) => `<i class="${i < n ? 'h' : i === n ? 'a' : ''}"></i>`).join('')}</span>` : ''}</header><p class="cmp">${cmp}</p><div class="tt ${cl}"><div class="ttf"></div>${cuerpo}</div><div class="dic" aria-live="polite"></div><footer class="lp">${haz(hz)}</footer>`, 'leccion teatro');
+  const P = panel(`<header class="lh"><small>${tit}${p && !cl.includes('tel') ? ' · ' + esc(p.n) : ''}</small>${de ? `<span class="puntos" aria-label="${n + 1}/${de}">${Array.from({ length: de }, (_, i) => `<i class="${i < n ? 'h' : i === n ? 'a' : ''}"></i>`).join('')}</span>` : ''}</header><p class="cmp">${cmp}</p><div class="tt ${cl}"><div class="ttf"></div>${cuerpo}</div><div class="dic" aria-live="polite"></div><footer class="lp">${haz(hz)}</footer>`, 'leccion teatro');
   P.style.setProperty('--tf', decoT()); dedo(); return P;
 }
 /* si pasan unos segundos sin tocar nada, una mano enseña el gesto: qué se agarra y adónde va */

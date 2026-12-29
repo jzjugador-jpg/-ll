@@ -75,7 +75,9 @@ Las mismas cinco figuras pasan también en la historia (Walt dice «I’m a chic
 
 ## Cómo funciona
 
-- **Menú** (`js/app.js`): Ruta, El caso, Repaso y Mi avance. Las unidades 3 a 5 (`UNIDADES` en `historia.js` del curso) están puestas como «Próximamente».
+- **Menú** (`js/menu.js` y `css/menu.css`): cuatro sitios, cada uno con su color. **Ruta** es un mapa con una parada por clase: la cosa que está encima es lo que se practica, lo cerrado va tapado con una sábana y tu muñeco salta a la siguiente al terminar. **El caso** es el corcho (tocas a alguien y habla), **Palabras** es una máquina de bolas que pregunta lo que ya viste, y **Yo** es tu vitrina. Los mapas, los iconos y la máquina se dibujan con `herramientas/mapas.py`. Las unidades 3 a 5 (`UNIDADES` en `historia.js`) están como «Próximamente» en el botón del nombre del mundo.
+- **Siempre se dice qué se va a practicar**: al elegir idioma, en la hoja de cada clase, en el telón y antes de cada práctica (`anuncia` en `js/leccion.js`).
+- **Los cafés** son los días seguidos (`vendu-cafe`, solo en el dispositivo): se gana uno al terminar una clase o con cinco aciertos en la máquina. Si faltas un día empiezas de nuevo y nadie te regaña.
 - **La historia corre sola** (`vineta` en `js/juegos.js`): a pantalla completa, dura lo que la voz más lo que se tarda en leer al narrador. Tocar adelanta; mantener el dedo, o el botón, la detiene.
 - **Película** (`js/cine.js`): los personajes actúan al hablar, alegrarse o asustarse (`anima`); la frase que sirve explota en grande (`golpe`) y provoca una escena animada (`peli`, y en la historia `peli: 'nombre'`). Una frase correcta que no sirve es una **toma falsa**: también se cumple y también se cuenta.
 - **El estreno**: al terminar cada clase se proyecta la película hecha con las frases que dijo el alumno, y puede compartir un cartel con ellas (`cartel`). Las escenas provocadas se guardan en «Mi avance».
@@ -90,7 +92,7 @@ Las mismas cinco figuras pasan también en la historia (Walt dice «I’m a chic
 
 1. La historia está entera en `cursos/xx/historia.js`, como datos.
 2. Si cambias una frase: `cd herramientas && node lineas.js fr > lineas.json && python3 voces.py lineas.json CARPETA_KOKORO 0/1 fr` (o `en`, `es`, `ja`).
-3. Dibujos (`pip install bpy`, Python 3.13), siempre desde `herramientas/`: `dibujos.py ../img nombre` (personajes y cosas), `fondos.py ../img nombre` (decorados y puertas), `escenas.py ../img nombre` (viñetas de cine y maquetas del menú).
+3. Dibujos (`pip install bpy`, Python 3.13), siempre desde `herramientas/`: `dibujos.py ../img nombre` (personajes y cosas), `fondos.py ../img nombre` (decorados y puertas), `escenas.py ../img nombre` (viñetas de cine y maquetas del menú), `mapas.py ../img nombre` (mapas, iconos y máquina del menú).
 4. Animaciones: `python3 escenas.py /tmp/cine v_camino 0/1` y luego
    `ffmpeg -framerate 15 -i /tmp/cine/v_camino/%03d.png -vf "minterpolate=fps=30" -c:v libx264 -crf 25 -pix_fmt yuv420p -movflags +faststart -an ../img/v_camino.mp4`.
 5. Gestos de los personajes: `python3 anima.py ../img 0/1` hace `a_personaje_gesto.webp` (hojas de 5 columnas, 12 poses por segundo; `h` hablar, `j` alegría, `s` susto, `n` decir que no).

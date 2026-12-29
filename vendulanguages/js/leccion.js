@@ -18,7 +18,7 @@ const profe_ = (cl = '') => `<span class="guia ${cl}">${im(CURSO.profes[+(window
 const crudo = t => String(t).replaceAll('\u00a0', ' ').replace(new RegExp(`(?<!\\p{L})${String(S.n || '').replace(/[^\p{L}\p{N} ]/gu, '.') || '\\{N\\}'}(?!\\p{L})`, 'gu'), '{N}');
 const di_ = (t, lento) => habla('yo', crudo(t), lento);
 let RAYA = 0;
-const lamina = (tit, cuerpo, pieH, n = 0, de = 0) => { $('#app').classList.add('estudio'); globo(''); narra(''); verTicket(); const p = window.PARTE, P = panel(`<header class="lh"><small>${p ? _('Parte {0} de {1}', p.i, p.de) + ' · ' : ''}${tit}</small>${de ? `<span class="puntos" aria-label="${n + 1}/${de}">${Array.from({ length: de }, (_, i) => `<i class="${i < n ? 'h' : i === n ? 'a' : ''}"></i>`).join('')}</span>` : ''}</header><div class="lc">${cuerpo}</div><footer class="lp">${pieH}</footer>`, 'leccion'); /* si no cabe, una flecha avisa de que hay más abajo */
+const lamina = (tit, cuerpo, pieH, n = 0, de = 0) => { $('#app').classList.add('estudio'); globo(''); narra(''); verTicket(); const p = window.PARTE, P = panel(`<header class="lh"><small>${tit}${p ? ' · ' + esc(p.n) : ''}</small>${de ? `<span class="puntos" aria-label="${n + 1}/${de}">${Array.from({ length: de }, (_, i) => `<i class="${i < n ? 'h' : i === n ? 'a' : ''}"></i>`).join('')}</span>` : ''}</header><div class="lc">${cuerpo}</div><footer class="lp">${pieH}</footer>`, 'leccion'); /* si no cabe, una flecha avisa de que hay más abajo */
   const l = $('.lc'), mira = () => l.classList.toggle('mas', l.scrollHeight - l.clientHeight - l.scrollTop > 24); mira(); l.onscroll = mira; return P; };
 const cierraHoja = () => { calla(); $('#app').classList.remove('estudio'); panel(''); };
 const sonido = (t, extra = '') => `<span class="suenan"><button class="rson" data-s="${esc(t)}" aria-label="${_('Escuchar')}">${ic('son')}${extra}</button><button class="rson l" data-l="${esc(t)}" aria-label="${_('Escuchar despacio')}">${ic('lento')}<b>${_('Lento')}</b></button></span>`;
@@ -28,7 +28,7 @@ const ejemplo = ([t, es]) => `<button class="ejem" data-s="${esc(llena(t))}">${i
 /* ── EL TELÓN: entre parte y parte. Nada de listas: una frase, los banderines de lo que llevas y un cordón que abre el telón ── */
 JUEGO.parte = async p => {
   window.PARTE = p; const id = VIAJE, c = CLASES(S.x, S)[window.PASO[0]], L = c.partes, i = p.i - 1, x = L[i]; Musica.valle(1); if (i) fx('bien'); quitaPeli(); const tx = i ? _('Abrir la parte {0}', p.i) : _('Abrir el telón'); reparto([prof_()]);
-  tabla(`${_('Clase {0}', c.id)} · ${esc(c.sub)}`, i ? `<em>${_('¡Parte {0} lista!', i)}</em>` : '', `<div class="telo3"><i></i><i></i></div><div class="bande" aria-label="${p.i}/${p.de}">${L.map((y, j) => `<i class="${j < i ? 'h' : j === i ? 'a' : ''}">${j < i ? ic('ok') : j + 1}</i>`).join('')}</div><div class="anun"><b>${esc(x.n)}</b><span>${esc(llena(x.por))}</span></div><button class="cord" id="va" aria-label="${tx}"><i></i></button>`, _('Jala el cordón: se abre el telón.'), 'tel');
+  tabla(`${_('Clase {0}', c.id)} · ${esc(c.sub)}`, i ? `<em>${_('¡Parte {0} lista!', i)}</em>` : '', `<div class="telo3"><i></i><i></i></div><div class="bande" aria-label="${p.i}/${p.de}">${L.map((y, j) => `<i class="${j < i ? 'h' : j === i ? 'a' : ''}">${j < i ? ic('ok') : j + 1}</i>`).join('')}</div><div class="anun"><small>${_('Vas a practicar')}</small><b>${esc(x.n)}</b><span>${esc(llena(x.por))}</span></div><button class="cord" id="va" aria-label="${tx}"><i></i></button>`, _('Jala el cordón: se abre el telón.'), 'tel');
   $('#pan .lh small').textContent = `${_('Clase {0}', c.id)} · ${c.sub}`; if (i) $('#pan .lp').insertAdjacentHTML('beforeend', `<button class="tx" id="desc">${_('Descansar: seguiré justo aquí')}</button>`); window.RESP = '#va'; if (!i) bot_($('.anun'), [{ transform: 'translateY(-160%)' }, { transform: 'none' }], { duration: 700 });
   const sale = await Promise.race([new Promise(r => jala($('#va'), () => r(0))), ...(i ? [clic('#desc').then(() => 1)] : [])]); window.RESP = ''; Musica.valle(0); if (id !== VIAJE) await new Promise(() => { });
   if (sale) { cierraHoja(); portada('ruta'); await new Promise(() => { }); } $('.tt').classList.add('abre_'); fx('viento'); fx('magia'); await espera(CALMA ? 100 : 1050); if (id !== VIAJE) await new Promise(() => { }); cierraHoja();
@@ -64,13 +64,15 @@ const opcion = (t, i, f) => `<button data-i="${i}" class="op_ ${f ? 'cong' : ''}
 /* el dibujo de un significado, si lo tiene: así las opciones son cosas y no renglones */
 const cosaDe = (c, es) => { for (const x of CLASES(S.x, S).slice(0, c)) for (const p of x.pasos) if (p.k === 'aprende') for (const w of p.w) { const f = ficha(w); if (f.es === es && f.g && f.g[0] !== '#' && !f.lug && !f.g.startsWith('p_')) return f.g; } return ''; };
 const letreros = (O, f = [], cl = '') => `<div class="ops_ ${cl} ${f.length && f.every(Boolean) ? 'fotos' : ''}">${O.map((o, i) => opcion(o, i, f.every(Boolean) && f[i])).join('')}</div>`, testigo = () => `<div class="tes">${persona(prof_())}</div>`;
+/* lo que hay que decir, con la orden delante: sin ella solo se veía una frase suelta y no se entendía qué hacer */
+const dilo_ = es => `<small class="dilo">${_('Dilo en inglés')}</small>${esc(llena(es))}`;
 const EJ = {
   /* oír y reconocer el significado */
   e([, t, es, no]) { const O = mezcla([es, ...no]), G = O.map(o => cosaDe(window.PASO[0] + 1, o)); di_(llena(t)); return { q: _('¿Qué significa?'), h: `<div class="oye_">${sonido(llena(t))}<b class="tapada">${esc(llena(t))}</b>${leeH(llena(t))}</div>${letreros(O, G)}${G.every(Boolean) ? '' : testigo()}`, ok: O.indexOf(es), fin: [t, es], n: O.length }; },
   /* del significado a la palabra: se actúa otra vez y hay que nombrarlo */
   s([, f, otros]) { const O = mezcla([f, ...mezcla(otros).slice(0, 2)]); return { q: _('¿Cómo se dice «{0}»?', f.es), h: `<div class="mes_"></div>${letreros(O.map(o => o.t))}`, ok: O.indexOf(f), fin: [f.t, f.es], mim: f }; },
   /* el hueco: la pieza se arrastra a su sitio */
-  h([, t, es, ok, no, por]) { const O = mezcla([ok, ...no]), P = llena(t).split('___'); return { q: esc(llena(es)), h: `${testigo()}<p class="hue_"><span>${esc(P[0])}</span><i id="hu" class="hoyo">&nbsp;</i><span>${esc(P[1] || '')}</span></p><div class="ops_ piez" style="--l:${largo(O.map(o => [o])).toFixed(1)}">${O.map((o, i) => blo([o, 'pvqnx'[i % 5]], `data-i="${i}"`, 'button')).join('')}</div>`, ok: O.indexOf(ok), fin: [conHueco(t, ok), es], por, pon: ok, hz: _('Arrastra al hueco la que falta.') }; },
+  h([, t, es, ok, no, por]) { const O = mezcla([ok, ...no]), P = llena(t).split('___'); return { q: dilo_(es), h: `${testigo()}<p class="hue_"><span>${esc(P[0])}</span><i id="hu" class="hoyo">&nbsp;</i><span>${esc(P[1] || '')}</span></p><div class="ops_ piez" style="--l:${largo(O.map(o => [o])).toFixed(1)}">${O.map((o, i) => blo([o, 'pvqnx'[i % 5]], `data-i="${i}"`, 'button')).join('')}</div>`, ok: O.indexOf(ok), fin: [conHueco(t, ok), es], por, pon: ok, hz: _('Arrastra al hueco la que falta.') }; },
   /* una pregunta sobre lo que se acaba de explicar */
   q([, q, ok, no, por]) { const O = mezcla([ok, ...no]); return { q: esc(llena(q)), h: `${testigo()}${letreros(O)}`, ok: O.indexOf(ok), por }; }
 };
@@ -98,7 +100,7 @@ async function dale(fin, por) { $('.lp').innerHTML = `<div class="fb si"><b>${ic
 /* poner las palabras en orden: son vagones, y con el último el tren se va */
 async function ordena([, t, es, por], cab, n, de) {
   const W = llena(t).replace(/\u00a0/g, ' ').split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)), pon = w => w.replace(/[.!?。？！、,;:¿¡«»]+/gu, ''), T = W.map(pon), M = mezcla(T.map((w, i) => i)); let k = 0, mal = 0;
-  tabla(cab, esc(llena(es)), `<div class="raya_ via" style="--l:${(largo(T.map(w => [w])) - T.length * .8 + 4.2).toFixed(1)}"><div class="vag"><span class="loco"><i></i></span></div></div><div class="fichas_" style="--l:${Math.max(12, Math.max(...T.map(w => largo([[w]]))) * 2).toFixed(1)}">${M.map(i => blo([T[i], 'pvqnx'[i % 5]], `data-i="${i}"`, 'button')).join('')}</div>`, _('Engancha los vagones en orden.'), 'prax k-o', n, de);
+  tabla(cab, dilo_(es), `<div class="raya_ via" style="--l:${(largo(T.map(w => [w])) - T.length * .8 + 4.2).toFixed(1)}"><div class="vag"><span class="loco"><i></i></span></div></div><div class="fichas_" style="--l:${Math.max(12, Math.max(...T.map(w => largo([[w]]))) * 2).toFixed(1)}">${M.map(i => blo([T[i], 'pvqnx'[i % 5]], `data-i="${i}"`, 'button')).join('')}</div>`, _('Engancha los vagones en orden.'), 'prax k-o', n, de);
   const sig = () => { window.RESP = `.fichas_ [data-i="${M.find(i => T[i] === T[k] && !$(`.fichas_ [data-i="${i}"]`).disabled)}"]`; }; sig();
   await new Promise(r => { $$('.fichas_ [data-i]').forEach(b => { const va = () => {
     if (b.disabled || k >= T.length) return; const w = T[b.dataset.i]; if (w !== T[k]) { mal++; mal_(); niega(b); $('#pan .lp').innerHTML = '<p class="fb no" aria-live="polite"></p>'; const f = $('.lp .fb'); f.textContent = k ? _('Después de «{0}» no va «{1}».', T[k - 1], w) : _('No empieza por «{0}».', w); if (mal > 1) f.textContent += ' ' + _('Va «{0}».', T[k]); return; }
@@ -118,7 +120,13 @@ async function pares([, F], cab, n, de) {
   });
   fx('bien'); await dale(); return mal > 1;
 }
-JUEGO.practica = async p => { Musica.valle(1); await ejercita(p.r, _('Práctica')); Musica.valle(0); cierraHoja(); };
+/* antes de practicar se dice qué: el objetivo de la parte y las palabras que van a salir. Un toque y empieza */
+async function anuncia(p) {
+  const id = VIAJE, q = window.PARTE, F = [...new Map(p.r.flatMap(e => e[0] === 'p' ? e[1] : e[0] === 's' ? [e[1]] : e[0] === 'e' ? [{ t: e[1], es: e[2] }] : []).map(f => [f.t, f])).values()].slice(0, 4), D_ = p.r.filter(e => e[0] === 'h' || e[0] === 'o').map(e => e[2]).slice(0, 3);
+  tabla(_('Práctica'), '', `<div class="ahora"><small>${_('Ahora vas a practicar')}</small><b>${esc(q ? q.n : _('Práctica'))}</b>${F.length ? `<div class="conest" style="--l:${Math.max(...F.map(f => largo([[f.t]]))).toFixed(1)}">${F.map((f, i) => `<span>${blo([f.t, 'pvqnx'[i % 5]])}<em>${esc(llena(f.es))}</em></span>`).join('')}</div>` : D_.length ? `<div class="conest dec_"><small>${_('Vas a poder decir:')}</small>${D_.map(t => `<span>${esc(llena(t))}</span>`).join('')}</div>` : ''}</div>`, _('Son {0}, sin prisa. La que falles vuelve a salir.', p.r.length), 'tel aho'); reparto([prof_()]);
+  $('#pan .lp').insertAdjacentHTML('beforeend', `<button class="gr" id="va">${_('¡A practicar!')}</button>`); bot_($('.ahora'), [{ transform: 'translateY(-120%) rotate(-5deg)' }, { transform: 'none' }], { duration: 600 }); await clic('#va'); if (id !== VIAJE) await new Promise(() => { });
+}
+JUEGO.practica = async p => { Musica.valle(1); await anuncia(p); await ejercita(p.r, _('Práctica')); Musica.valle(0); cierraHoja(); };
 
 /* ── REPASO: palabras y frases de la clase, primero lo que más ha costado ── */
 const deClase = c => { const P = CLASES(S.x, S)[c - 1]?.pasos || []; return { w: P.filter(p => p.k === 'aprende').flatMap(p => p.w).map(ficha), r: P.filter(p => p.k === 'practica').flatMap(p => p.r), x: P.filter(p => p.k === 'explica') }; };
