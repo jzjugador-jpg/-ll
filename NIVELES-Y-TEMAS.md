@@ -4,8 +4,8 @@ La ruta va de cero a B1: 6 niveles, 36 unidades y 144 clases. Cada unidad tiene 
 
 ## Cómo va cada clase
 
-- **Nueva** (72): ya está hecha, con modo Peque y Teen.
-- **Por hacer** (72): tiene sitio y tema, pero todavía no existe.
+- **Nueva** (76): ya está hecha, con modo Peque y Teen.
+- **Por hacer** (68): tiene sitio y tema, pero todavía no existe.
 
 Estas cuentas son de las clases principales. La miniserie de B1.1 va aparte.
 
@@ -191,10 +191,10 @@ Describe su casa, su gente y su día con frases enteras.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | ¿Adónde vas? | — | Por hacer |
-| 2 | En bus, en metro, a pie | — | Por hacer |
-| 3 | ¿Qué vas a hacer? | — | Por hacer |
-| 4 | Misión: el mapa del tesoro | — | Por hacer |
+| 1 | ¿Adónde vas? | a + el = al (dos gotas) · a la (agua y aceite) | Nueva |
+| 2 | En bus, en metro, a pie | en = el cinturón · a pie · izquierda y derecha | Nueva |
+| 3 | ¿Qué vas a hacer? | voy a + verbo entero = el trampolín | Nueva |
+| 4 | Misión: el mapa del tesoro | Repaso, final de la isla y certificado | Nueva |
 
 ## A2.1. Cuento mi vida
 

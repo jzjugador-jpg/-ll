@@ -188,10 +188,10 @@
      "antes": "Presente de los verbos básicos.",
      "puede": "Dice adónde va, cómo va y qué va a hacer.",
      "clases": [
-      "¿Adónde vas?",
-      "En bus, en metro, a pie",
-      "¿Qué vas a hacer?",
-      "Misión: el mapa del tesoro"
+      "ciudad-1-adonde-vas",
+      "ciudad-2-en-bus-en-metro-a-pie",
+      "ciudad-3-que-vas-a-hacer",
+      "ciudad-4-mision-el-mapa-del-tesoro"
      ]
     }
    ]

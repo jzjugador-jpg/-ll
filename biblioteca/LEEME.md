@@ -321,6 +321,20 @@ Los dibujos salen de `blender/frases.py`.
 
 **El secreto (no lo cuentes antes de la clase 4):** en el último vagón viaja Shhh. Contesta con golpes: uno es sí y dos es no. Nadie llega a oír su nombre: justo entonces hay un túnel.
 
+## El Váter Volador (La ciudad y mis planes)
+
+Está en `assets/ciudad.js` y `assets/ciudad.css`.
+
+- Metáfora `gotas`: A y EL se juntan en una gota, AL. A y LA son agua y aceite. `{v, g, s: 'el cine', e: 'al'}`.
+- Metáfora `cinturon`: si hay asiento, EN; con los pies, A PIE. `{v, g: el transporte, w: 'en' o 'a', e: el cartel}`.
+- Metáfora `trampolin`: VOY A es la tabla y el segundo verbo salta entero. `{v, p: 'voy', z: 'nadar', h: 'p', 'a' o 'z', lo que falta}`.
+- Juego `gps`: escuchar y girar. `items:[{l: [una indicación por paso], p: 'rrd' (r recto, d derecha, i izquierda), g, f, q, d}]`. El camino cabe en 7 × 5 casillas.
+- Juego `vuela`: volar y cruzar por la puerta buena. `items:[{a: 'Voy ___ cine.', op: [buena, malas], t, g, q, d}]`.
+
+Los dibujos salen de `blender/ciudad.py`.
+
+**El secreto (no lo cuentes antes de la clase 4):** el tesoro es la casa de Shhh. Dentro hay una cama, un plato y una lista de amigos vacía. Con esta unidad se completa la palabra AMIGO.
+
 ## El plató de Clic (miniserie de B1.1)
 
 Sustituye a las cuatro clases antiguas de contar historias. Está en `assets/cine.js` y `assets/cine.css`; solo lo cargan las clases `clic-…`.
