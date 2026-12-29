@@ -52,3 +52,9 @@ Video `v2/vendulanguages.mp4` primero; unos días después, las tres imágenes j
 Video: ¿Quieres hablar inglés y no sabes por dónde empezar? · Hice este juego: armas una frase con cartas, la dices y se cumple. Así aprendes a presentarte, a preguntar y a pedir un café. · Empiezas desde cero, es gratis y no instalas nada: (enlace) · ¿Me cuentas qué tal te fue con la primera clase?
 
 Imágenes: Se va la luz. Dices «I'm the sun» y vuelve. Así se aprende inglés en este juego. 😄 · Son cuatro clases cortas para empezar desde cero. Puedes equivocarte sin pena, porque nadie te califica. · Gratis y sin instalar nada: (enlace) · ¿Qué es lo primero que te gustaría saber decir en inglés?
+
+## TikTok e Instagram (v3/): «El señor que quería pollo»
+
+`v3/pollo.mp4`, 24 segundos, en bucle, con música propia. Fuentes en `v3/fuente/`: voz.py (voces) → tk.py (escenas) → musica.py (música y efectos) → arma.py (letras y montaje).
+
+Texto: él solo quería pollo 🐔 ¿qué es lo peor que has dicho en inglés? · #aprenderingles #ingles #humor #venezuela
