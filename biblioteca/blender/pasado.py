@@ -33,7 +33,7 @@ def kar(p, ab=False):
 def chp(p, ab=False):
     """Chip: pantalla por cara y una cinta que siempre está grabando en la barriga"""
     q = {'achis': 'mal'}.get(p, FELIZ.get(p, p)); A = '#9FB2CF'
-    caja(0, 0, .75, 2.5, 1.6, 1.8, A, .34, brillo=.25); caja(0, -.78, .78, 2.05, .18, 1.35, '#24305E', .2); ojos(0, -1.0, .95, .48, .24, q); boca(0, -1.0, .42, .28, {'mareo': 'mal'}.get(p, q), abierta=ab)
+    caja(0, 0, .75, 2.5, 1.6, 1.8, A, .34, brillo=.25); caja(0, -.78, .78, 2.05, .18, 1.35, '#B9F3EA', .2); ojos(0, -1.0, .95, .48, .24, q); boca(0, -1.0, .42, .28, {'mareo': 'mal'}.get(p, q), abierta=ab)
     if p == 'gafas': _gafas(-1.2, .97, .48, .8)
     for s in (-1, 1): cil(s * 1.32, 0, .75, .32, .26, O, rot=(0, 90, 0)); bola(s * .82, -.92, .5, .13, K, (1, .4, .7))
     tubo([(0, 0, 1.6), (0, 0, 2.15)], .07, N); bola(0, 0, 2.25, .2, '#5B6B8A' if p == 'duerme' else R, luz=0 if p == 'duerme' else .8)
