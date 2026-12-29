@@ -335,6 +335,8 @@ Los dibujos salen de `blender/rutina.py`.
 
 ## Coco, Plátano Karateka y Chip (Más, menos, igual · Hoy he hecho… · Ayer: lo que pasó)
 
+Estado: las 12 clases probadas enteras en Peque y Teen (voces, inglés, charlas y certificado). Con ellas, A2.1 queda completo.
+
 Los tres están en `assets/pasado.js` y `assets/pasado.css` (se carga después de `rutina.js`).
 
 - Metáfora `balancin`: quien tiene MÁS baja, quien tiene MENOS sube y QUE es el punto de apoyo. `{v: [primero, segundo], s: 1 o -1, fu: ['bueno', 'mejor']}`.
