@@ -357,6 +357,7 @@ def phone(k):
 @dib(420, 440, 4.4)
 def ketchup(k): cil(0, 0, -.4, .75, 2.1, ROJO, .15, brillo=.15); cil(0, 0, .95, .72, .5, ROJO, .1, r2=.3, brillo=.15); cil(0, 0, 1.55, .3, .8, W, .02, r2=.06); caja(0, -.74, -.4, .9, .08, .8, CREMA, .06); texto('9', 0, -.8, -.4, .6, ROJO, .01)
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dibujos2.py')).read(), 'dibujos2.py', 'exec'))
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dibujos3.py')).read(), 'dibujos3.py', 'exec'))
 def luz_noche(centro):
     _luz((-4.5, -6, 6), 820, 3.5, (1, .9, .76), centro); _luz((6, -4, 2), 230, 5, (.62, .9, .95), centro); _luz((3.5, 5, 5), 900, 2.5, (.45, .95, .95), centro); _luz((-5, 4, 3), 420, 2.5, (1, .5, .38), centro)
 def saca(n, out, rapido):

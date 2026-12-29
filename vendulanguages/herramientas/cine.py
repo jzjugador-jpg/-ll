@@ -138,6 +138,7 @@ class ohio:
         paso = i - 9; s.j.pose(k='-b' if 3 < i < 7 else '', dz=.22 * abs(math.sin(paso * 1.25)) if paso > 0 else 0, ry=6 * math.sin(paso * 1.25) if paso > 0 else 0, sz=1, ar=0, al=70 + 30 * math.sin(i * 1.7) if i > 22 else 0, hz=0); s.d.pose(k='-b' if i % 6 < 3 and i > 12 else '', al=135 + 18 * math.sin(i * 1.6) if i > 11 else 0, ab=14, ry=3 * math.sin(i * .8))
         q = sua(tr(i, 8, 31)); camara(c, (0, -3.9 + 1.1 * q, 2.25), (0, 3, 2.1))
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cine2.py')).read(), 'cine2.py', 'exec'))
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cine3.py')).read(), 'cine3.py', 'exec'))
 if __name__ == '__main__':
     a = sys.argv[1:]; rap = '--rapido' in a; solo = [int(x) for x in a[a.index('--solo') + 1].split(',')] if '--solo' in a else None; out, n = os.path.abspath(a[0]), a[1]; i0, m = map(int, a[2].split('/')) if len(a) > 2 and '/' in a[2] else (0, 1)
     cls, tot, dec, col, fz = A[n]; sc, c = F.prepara('cine', dec, (0, -3.6, 2.2), (0, 1, 2), 34, col, fz, res=480, spp=4 if rap else 9); sc.render.resolution_x, sc.render.resolution_y = (180, 240) if rap else (480, 640); sc.render.use_persistent_data = True; sc.render.image_settings.file_format = 'PNG'; os.makedirs(f'{out}/{n}', exist_ok=True); s = cls()

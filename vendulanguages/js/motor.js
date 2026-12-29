@@ -35,10 +35,10 @@ const fx = n => { try { FX[n]?.(); } catch { } };
 const A = new Audio(); A.preload = 'auto'; let LENTO = false, HAB = 0;
 /* lo que se lee debajo cuando el idioma no usa nuestras letras (el japonés trae su propio LEE en lengua.js) */
 const lee_ = t => typeof LEE === 'function' ? LEE(String(t)) : '', leeH = (t, e = 'p') => { const r = lee_(t); return r ? `<${e} class="lee">${esc(r)}</${e}>` : ''; };
-const llena = t => String(t).replace(/ ([?!:;»])/g, '\u00a0$1').replaceAll('{N}', S.n).replaceAll('{C}', S.c || PAISES[0][0]);
+const llena = t => String(t).replace(/ ([?!:;»])/g, '\u00a0$1').replaceAll('{N}', S.n).replaceAll('{C}', S.c || PAISES[0][0]).replaceAll('{P}', (PAISES.find(p => p[0] === S.c) || PAISES[0])[1]);
 const voz = t => String(t).replaceAll('{C}', S.c || PAISES[0][0]).replace(/\s*\{N\}\s*\.?/g, '').trim();
 const calla = () => { HAB++; A.onended = A.onerror = null; A.pause(); Musica.sube(); $$('.habla').forEach(e => cierraBoca(e)); };
-const CON_B = ['dot', 'walt', 'june', 'yo', 'earl', 'horse', 'moon', 'sandwich', 'cactus', 'pigeon', 'breakfast', 'gallina', 'portero', 'vera', 'otis', 'kevin', 'chela', 'wilmer', 'aurora', 'nelson', 'colette', 'marcel', 'escargot', 'gargola', 'lune', 'fromage', 'caniche', 'baguette', 'macaron', 'haruko', 'tanuki', 'kiku', 'rana', 'neko', 'onigiri', 'daruma', 'kasa', 'tako', 'burro', 'chiguire', 'arepa', 'guacamaya', 'avila', 'marisol', 'tito', 'pancho', 'mar', 'mango', 'greca'], CON_W = ['dot', 'walt', 'june', 'yo', 'vera', 'otis', 'kevin', 'chela', 'wilmer', 'aurora', 'nelson', 'marisol', 'tito'];
+const CON_B = ['dot', 'walt', 'june', 'yo', 'earl', 'horse', 'moon', 'sandwich', 'cactus', 'pigeon', 'breakfast', 'gallina', 'portero', 'vera', 'otis', 'kevin', 'chela', 'wilmer', 'aurora', 'nelson', 'colette', 'marcel', 'escargot', 'gargola', 'lune', 'fromage', 'caniche', 'baguette', 'macaron', 'haruko', 'tanuki', 'kiku', 'rana', 'neko', 'onigiri', 'daruma', 'kasa', 'tako', 'jefe', 'burro', 'chiguire', 'arepa', 'guacamaya', 'avila', 'marisol', 'tito', 'pancho', 'mar', 'mango', 'greca'], CON_W = ['dot', 'walt', 'june', 'yo', 'vera', 'otis', 'kevin', 'chela', 'wilmer', 'aurora', 'nelson', 'marisol', 'tito'];
 const abreBoca = e => { clearInterval(e._i); if (/-w\./.test($('img', e)?.src) ? anima(e, 's', 'queda') : anima(e, 'h', 'bucle')) { e.classList.add('habla', 'solo'); return; } e.classList.add('habla'); let a = 0; const I = $('img', e), B = $('img.b', e); if (B) e._i = setInterval(() => { a = !a; B.style.opacity = a ? 1 : 0; }, 130); };
 const cierraBoca = e => { clearInterval(e._i); if (e.classList.contains('solo')) quieta(e); e.classList.remove('habla', 'solo'); const B = $('img.b', e); if (B) B.style.opacity = 0; };
 function habla(q, t, lento) {
@@ -74,7 +74,7 @@ async function graba(ms) {
 
 /* ── la escena: decorado, personaje, cosas, narrador y globo ──
    f_ = decorado donde se paran los personajes · s_ = viñeta de cine (se ve entera) · p_ = la puerta abierta a un lugar */
-const CINE = ['regla', 'reloj', 'sol', 'cuentas', 'mesa4', 'camino', 'motel', 'letrero', 'valle', 'vacio', 'nota', 'seco', 'postal'], VIDEO = { camino: 'v_camino', dia: 'v_dia' };
+const CINE = ['regla', 'reloj', 'sol', 'cuentas', 'mesa4', 'camino', 'motel', 'letrero', 'valle', 'vacio', 'nota', 'seco', 'postal', 'enseigne', 'kanban'], VIDEO = { camino: 'v_camino', dia: 'v_dia' };
 const fondoDe = f => f.startsWith('p_') ? f : (CINE.includes(f) ? 's_' : 'f_') + f;
 const src = n => `img/${n}.webp`, im = (n, cl = '') => `<img class="${cl}" src="${src(n)}" alt="" draggable="false">`;
 /* lo que se ve por la puerta abierta, recortado */
