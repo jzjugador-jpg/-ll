@@ -52,7 +52,6 @@ Object.assign(EN, {"¡Blop! ¡Hola! ¡Soy Lola! ¡No! ¡Soy tú! ¡No! ¿Quién 
 "Tienes el pelo largo, los ojos cansados y hambre. No me equivoco nunca.":"You have long hair, tired eyes and you're hungry. I'm never wrong.",
 "¡Qué bonito! ¡Un peine, cariño!":"How lovely! A comb, darling!",
 "¿De qué color tiene los ojos?":"What colour are their eyes?",
-"¿Y tú, profe? ¿Cómo es tu mejor amigo?":"And you, teacher? What is your best friend like?",
 "Descríbete en una frase para un cartel de «Se busca».":"Describe yourself in one sentence for a “Wanted” poster.",
 "Tiene sueño y pelo de almohada":"Is sleepy and has pillow hair",
 "Con ese dato hay seis millones, cariño.":"There are six million people like that, darling.",

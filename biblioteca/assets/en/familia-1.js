@@ -103,7 +103,6 @@ Object.assign(EN, {"Una dragona, un álbum de fotos… ¡y todas las fotos está
 "Tiene barba y cuenta chistes malos.":"He has a beard and tells bad jokes.",
 "Buenas tardes. Busco a una niña. No me acuerdo de su cara.":"Good afternoon. I'm looking for a girl. I can't remember her face.",
 "Buenas tardes. Tengo la sensación de que olvido a alguien. Alguien verde.":"Good afternoon. I have the feeling I'm forgetting someone. Someone green.",
-"¿Cómo es tu mejor amigo o tu mejor amiga?":"What's your best friend like?",
 "¡Como las personas inteligentes!":"Like all clever people!",
 "Dime una cosa más: ¿es alto? ¿Es divertida?":"Tell me one more thing: tall? Funny?",
 "¿Y su mejor amigo, profe? ¿Cómo es?":"And your best friend, teacher? What are they like?",

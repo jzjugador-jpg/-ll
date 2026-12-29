@@ -294,7 +294,6 @@ Object.assign(EN, {"¡Queda poca señal! ¡Una frase por dibujo! ¡Rápido!":"Th
 "¿De verdad? ¡Estoy peinando mi tapa! ¡Un momento!":"Really? I'm combing my lid! One moment!",
 "¡Vale! ¡Las dejo aquí! ¡Al lado de la aceituna!":"OK! I'm leaving them here! Next to the olive!",
 "Estoy… Nadie me pregunta eso… Estoy contento. ¡Chsss!":"I'm… Nobody ever asks me that… I'm happy. Shush!",
-"¿Qué le preguntas tú a Don Pepinillo?":"What do you ask Mr Pickle?",
 "No quiero cortar el cable. Quiero saber qué estáis diciendo.":"I don't want to cut the cable. I want to know what you're all saying.",
 "¿Así de fácil? ¿Sin plan malvado? Qué vacío.":"That easy? With no evil plan? I feel so empty.",
 "Son decorativas. Como mi maldad los domingos.":"They're decorative. Like my evil on Sundays.",

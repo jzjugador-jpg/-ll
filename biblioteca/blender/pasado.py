@@ -219,14 +219,15 @@ def playa(noche):
     else: bola(-4.2, 8.4, 4.0, 1.0, Y, luz=.9); _nube(2.5, 4.0, .9)
 def archivo(noche):
     p, q, s = ('#1E2A52', '#2A3870', '#151D3B') if noche else ('#CFE0F5', '#A9C3E8', '#8FA8CF')
+    def mz(c, k=.8): u, v = [[int(z[i:i + 2], 16) for i in (1, 3, 5)] for z in (c, p)]; return '#' + ''.join('%02X' % round(x * (1 - k) + y * k) for x, y in zip(u, v))  # apagado: el fondo no compite con el texto
     caja(0, 7, 1.5, 34, .4, 18, p, .02, brillo=.9); caja(0, -1, -5.7, 40, 13, 1, s, .1, brillo=.7)
     for x in (-8.9, -6.0, 6.0, 8.9):
         caja(x, 5.8, .8, 2.7, .8, 10, q, .1)
         for i in range(6):
-            z = -3.2 + i * 1.6; caja(x, 5.3, z - .7, 2.6, .5, .12, W if not noche else '#6E8FD9', .03); r = random.Random(int(x * 10) + i)
-            for j in range(5): caja(x - 1.0 + j * .5, 5.2, z, .36, .5, 1.1, r.choice((R, Y, G, B, O, K, V, T)), .05); caja(x - 1.0 + j * .5, 4.93, z + .2, .22, .04, .3, W, .02)
-    for x in (-3.0, 0, 3.0): cil(x, 6, 4.3, 1.0, .3, N, .08, (90, 0, 0)); cil(x, 5.8, 4.3, .8, .1, (R, Y, T)[int(x / 3) + 1], .04, (90, 0, 0), luz=.25); [cil(x + .45 * math.cos(t), 5.7, 4.3 + .45 * math.sin(t), .18, .1, N, .02, (90, 0, 0)) for t in (0, 2.1, 4.2)]
-    [tubo([(-3 + k * 3, 5.7, 5.3), (-1.5 + k * 3, 5.7, 5.7), (k * 3, 5.7, 5.3)], .06, M) for k in range(2)]; [bola(x, 4.6, 5.9, .16, (R, G)[i % 2], luz=2.5) for i, x in enumerate((-4.4, -3.6, 3.6, 4.4))]
+            z = -3.2 + i * 1.6; caja(x, 5.3, z - .7, 2.6, .5, .12, mz(q, .2), .03); r = random.Random(int(x * 10) + i)
+            for j in range(5): caja(x - 1.0 + j * .5, 5.2, z, .36, .5, 1.1, mz(r.choice((R, Y, G, B, O, K, V, T))), .05); caja(x - 1.0 + j * .5, 4.93, z + .2, .22, .04, .3, mz(W, .7), .02)
+    for x in (-3.0, 0, 3.0): cil(x, 6, 5.2, .8, .3, mz(N, .7), .08, (90, 0, 0)); cil(x, 5.8, 5.2, .62, .1, mz((R, Y, T)[int(x / 3) + 1], .7), .04, (90, 0, 0)); [cil(x + .34 * math.cos(t), 5.7, 5.2 + .34 * math.sin(t), .13, .1, mz(N, .7), .02, (90, 0, 0)) for t in (0, 2.1, 4.2)]
+    [tubo([(-3 + k * 3, 5.7, 6.0), (-1.5 + k * 3, 5.7, 6.3), (k * 3, 5.7, 6.0)], .05, mz(M, .6)) for k in range(2)]; [bola(x, 4.6, 5.9, .16, (R, G)[i % 2], luz=2.5) for i, x in enumerate((-4.4, -3.6, 3.6, 4.4))]
 P2 = {'coc': coc, 'kar': kar, 'chp': chp}; F = {'records': records, 'playa': playa, 'archivo': archivo}
 def todos():
     yield from D; yield from (f'fondo-{a}-{b}' for a in F for b in ('peque', 'teen'))

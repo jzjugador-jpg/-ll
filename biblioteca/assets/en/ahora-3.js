@@ -78,7 +78,6 @@ Object.assign(EN, {"¡Pollo habla de fútbol! Preguntas otra vez. ¡Pollo vende 
 "¡A la cama! ¡Con sábanas limpias!":"Off to bed! With clean sheets!",
 "¡Una mochila vacía! ¡Qué limpia! ¡Qué bonita!":"An empty backpack! So clean! So pretty!",
 "¿Cuándo tienes sueño? ¿Cuándo tienes hambre?":"When are you sleepy? When are you hungry?",
-"¿Y tú, profe? ¿Qué llevas en la mochila?":"What about you, teacher? What's in your backpack?",
 "¿Qué haces cuando tienes un mal día? Yo limpio el horno.":"What do you do when you're having a bad day? I clean the oven.",
 "Buen método. Y no raya la cocina.":"Good method. And it doesn't scratch the kitchen.",
 "Yo también. Y después limpio la puerta.":"Me too. And then I clean the door.",
