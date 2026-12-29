@@ -71,3 +71,16 @@ Los tres son verticales, 1080×1920, con música propia. Fuentes en `v4/fuente/`
 ## Los mismos tres, enseñando el juego (v5/): los que se usan
 
 Llevan 6 segundos de pantalla real antes del cierre (26, 32 y 31 s). Los textos de arriba sirven igual. `v5/fuente/graba.mjs` juega y graba la pantalla, `tomas.json` dice qué trozo se usa, `musica.py` alarga la música en un cambio de compás y `arma.py` lo monta.
+
+## Tercera tanda (v6/): tres enfoques nuevos para probar
+
+Verticales, 1080×1920, con música propia y unos segundos de pantalla real. Fuentes en `v6/fuente/`: voz.py → escenas6.py → musica6.py → graba.mjs → arma6.py (`tomas.json` dice qué trozo de pantalla se usa).
+
+1. `1-venezolano-en-ingles.mp4` (24 s). Prueba si lo mandan por mensaje.
+   Texto: Throw it, pigeon! 🐦 ¿qué otra frase nuestra traducimos? · #venezuela #venezolanos #ingles #humor
+2. `2-tu-cerebro.mp4` (27 s). Prueba si se reconocen y etiquetan a alguien.
+   Texto: años viendo inglés en el colegio para esto 😶 etiqueta al que se queda en blanco · #ingles #aprenderingles #humor #idiomas
+3. `3-el-gallo.mp4` (19 s). Prueba si comentan y lo vuelven a ver.
+   Texto: ¿cómo canta el gallo en tu país? 🐓👇 · #idiomas #japones #frances #curiosidades
+
+Cómo comparar: uno cada dos días, a la misma hora, y a las 48 horas anotar tiempo promedio de reproducción, envíos, comentarios y visitas al perfil.
