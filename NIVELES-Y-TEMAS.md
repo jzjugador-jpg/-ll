@@ -4,8 +4,8 @@ La ruta va de cero a B1: 6 niveles, 36 unidades y 144 clases. Cada unidad tiene 
 
 ## Cómo va cada clase
 
-- **Nueva** (84): ya está hecha, con modo Peque y Teen.
-- **Por hacer** (60): tiene sitio y tema, pero todavía no existe.
+- **Nueva** (96): ya está hecha, con modo Peque y Teen.
+- **Por hacer** (48): tiene sitio y tema, pero todavía no existe.
 
 Estas cuentas son de las clases principales. La miniserie de B1.1 va aparte.
 
@@ -237,10 +237,10 @@ Habla de su rutina, de cómo se siente y de lo que hizo ayer.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | Más, menos y mejor | — | Por hacer |
-| 2 | El más grande de todos | — | Por hacer |
-| 3 | Empate: tan y tanto | — | Por hacer |
-| 4 | Misión: el libro de los récords | — | Por hacer |
+| 1 | Más, menos y mejor | más… que = el balancín · mejor = más + bueno fundidos | Nueva |
+| 2 | El más grande de todos | el más… de = el podio, donde solo cabe uno | Nueva |
+| 3 | Empate: tan y tanto | tan = la regla que nunca cambia · tanto = la cesta que cuenta | Nueva |
+| 4 | Misión: el libro de los récords | Repaso, récords y certificado | Nueva |
 
 ### Unidad 16. ¡Me duele! La salud
 
@@ -265,10 +265,10 @@ Habla de su rutina, de cómo se siente y de lo que hizo ayer.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | Hoy he comido… | — | Por hacer |
-| 2 | Los rebeldes: hecho, visto, escrito | — | Por hacer |
-| 3 | ¿Alguna vez has…? | — | Por hacer |
-| 4 | Misión: mi lista de aventuras | — | Por hacer |
+| 1 | Hoy he comido… | he comido = el pan que sale tostado · HE, HAS, HA = quién baja la palanca | Nueva |
+| 2 | Hecho, visto, escrito | hecho, visto, roto = los jerséis que encogen en la lavadora | Nueva |
+| 3 | ¿Alguna vez has…? | ya, todavía no, nunca = el álbum de cromos | Nueva |
+| 4 | Misión: mi lista de aventuras | Repaso, travesía y certificado | Nueva |
 
 ### Unidad 18. Ayer: lo que pasó
 
@@ -279,10 +279,10 @@ Habla de su rutina, de cómo se siente y de lo que hizo ayer.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | Ayer jugué | — | Por hacer |
-| 2 | Fui, hice, tuve | — | Por hacer |
-| 3 | Primero, luego, al final | — | Por hacer |
-| 4 | Misión: el telediario del finde | — | Por hacer |
+| 1 | Ayer jugué | hoy he jugado = la caja abierta · ayer jugué = la caja cerrada de un martillazo | Nueva |
+| 2 | Fui, hice, tuve | fui, hice, tuve = los verbos que se cambian en el vestuario | Nueva |
+| 3 | Primero, luego, al final | primero, luego, al final = las pinzas del tendedero | Nueva |
+| 4 | Misión: el telediario del finde | Repaso, telediario y certificado | Nueva |
 
 ## A2.2. Me apaño solo
 
