@@ -356,6 +356,8 @@ def phone(k):
     tubo([(-1.35, 0, .3), (-.9, 0, .72), (.9, 0, .72), (1.35, 0, .3)], .2, ROJO); [bola(s * 1.35, 0, .2, .38, ROJO, (1, 1, .75)) for s in (-1, 1)]; [caja(s * .7, .1, .1, .3, .7, .35, ROJO, .08) for s in (-1, 1)]
 @dib(420, 440, 4.4)
 def ketchup(k): cil(0, 0, -.4, .75, 2.1, ROJO, .15, brillo=.15); cil(0, 0, .95, .72, .5, ROJO, .1, r2=.3, brillo=.15); cil(0, 0, 1.55, .3, .8, W, .02, r2=.06); caja(0, -.74, -.4, .9, .08, .8, CREMA, .06); texto('9', 0, -.8, -.4, .6, ROJO, .01)
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dibujos2.py')).read(), 'dibujos2.py', 'exec'))
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dibujos3.py')).read(), 'dibujos3.py', 'exec'))
 def luz_noche(centro):
     _luz((-4.5, -6, 6), 820, 3.5, (1, .9, .76), centro); _luz((6, -4, 2), 230, 5, (.62, .9, .95), centro); _luz((3.5, 5, 5), 900, 2.5, (.45, .95, .95), centro); _luz((-5, 4, 3), 420, 2.5, (1, .5, .38), centro)
 def saca(n, out, rapido):
@@ -363,6 +365,7 @@ def saca(n, out, rapido):
     import kit; viejo = kit._luz; kit._luz = lambda *a, **q: None; luz_noche(c)
     try: render(os.path.join(out, n + '.webp'), w if not rapido else w // 2, h if not rapido else h // 2, alto / max(1, w / h) if w > h else alto, c, 7, 0, 20 if rapido else 56)
     finally: kit._luz = viejo
+    if not rapido: from color import revela; from PIL import Image; f = os.path.join(out, n + '.webp'); im = Image.open(f).convert('RGBA'); revela(im, 'suave').save(f, quality=86, method=6)
 if __name__ == '__main__':
     a = sys.argv[1:]; out = os.path.abspath(a.pop(0)); rap = '--rapido' in a; a = [x for x in a if x != '--rapido']; i, m = 0, 1
     if '--parte' in a: j = a.index('--parte'); i, m = map(int, a[j + 1].split('/')); del a[j:j + 2]

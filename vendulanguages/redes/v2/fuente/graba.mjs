@@ -1,0 +1,24 @@
+// node graba.mjs nombre clase filtro(js sobre paso x) — juega un paso y graba pantalla + sonido
+import {createRequire} from 'module';const {chromium}=createRequire('/home/user/-ll/vendulanguages/herramientas/x.mjs')('playwright');import fs from 'fs';
+const [nom,cl,filtro,frase='',max='16']=process.argv.slice(2),D='/tmp/claude-0/s/402907063715/scratchpad/vid/',O=D+nom+'/';fs.rmSync(O,{recursive:true,force:true});fs.mkdirSync(O,{recursive:true});
+const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required','--allow-file-access-from-files','--disable-web-security']});
+const p=await b.newPage({viewport:{width:390,height:780},deviceScaleFactor:2,hasTouch:true});p.on('pageerror',e=>console.log('ERR',e.message));
+await p.addInitScript(()=>{try{localStorage.setItem('vendulanguages-musica','no');localStorage.setItem('vendulanguages-visto',JSON.stringify(['cartas','decir','cine','charla']))}catch{}delete window.SpeechRecognition;delete window.webkitSpeechRecognition;
+ const c=AudioNode.prototype.connect;AudioNode.prototype.connect=function(d,...a){if(d instanceof AudioDestinationNode){this.context.rec||=this.context.createMediaStreamDestination();c.call(this,this.context.rec)}return c.call(this,d,...a)}});
+await p.goto('file:///home/user/-ll/vendulanguages/index.html');await p.waitForTimeout(400);
+await p.evaluate(cl=>{S={...VACIO,n:'Ana',x:'horse',c:'Venezuela',h:[1,2,3].filter(i=>i<cl),o:[],p:[]};inicioClase(cl-1)},+cl);await p.waitForTimeout(2600);
+await p.evaluate(()=>{$('#hora').hidden=true;$('#avz').style.width='46%';$('[data-mus]').forEach?.(x=>x);document.querySelectorAll('[data-mus]').forEach(b=>b.classList.remove('no'));ac();AC.createMediaElementSource(A).connect(AC.destination);const d=document.createElement('div');d.id='toque9';d.style.cssText='position:fixed;z-index:99999;width:46px;height:46px;margin:-23px;border-radius:50%;background:#ffffffb0;border:3px solid #fff;box-shadow:0 3px 14px #0008;pointer-events:none;left:300px;top:850px;transition:left .32s cubic-bezier(.3,.7,.3,1),top .32s cubic-bezier(.3,.7,.3,1),transform .12s';document.body.append(d);
+ window.__r=new MediaRecorder(AC.rec.stream,{mimeType:'audio/webm;codecs=opus',audioBitsPerSecond:192000});window.__c=[];__r.ondataavailable=e=>__c.push(e.data)});
+const T=[],ev=(n)=>{T.push([+(Date.now()/1e3-t0).toFixed(3),n])};
+const toca=async(l,n,pre=0)=>{await l.waitFor({state:'visible',timeout:9000});const q=await l.boundingBox();await p.evaluate(([x,y])=>{toque9.style.left=x+'px';toque9.style.top=y+'px'},[q.x+q.width*.55,q.y+q.height*.6]);await p.waitForTimeout(350+pre);await p.evaluate(()=>{toque9.style.transform='scale(.72)'});ev(n);await l.click({force:true});await p.waitForTimeout(110);await p.evaluate(()=>{toque9.style.transform=''})};
+const c=await p.context().newCDPSession(p),F=[];let k=0;c.on('Page.screencastFrame',e=>{const f=O+String(k++).padStart(5,'0')+'.jpg';fs.writeFileSync(f,Buffer.from(e.data,'base64'));F.push([e.metadata.timestamp,f]);c.send('Page.screencastFrameAck',{sessionId:e.sessionId}).catch(()=>{})});
+await c.send('Page.startScreencast',{format:'jpeg',quality:92,maxWidth:780,maxHeight:1560,everyNthFrame:1});
+let t0=await p.evaluate(()=>new Promise(r=>{__r.onstart=()=>r(Date.now()/1e3);__r.start(200)}));
+await p.evaluate(([cl,f])=>{const P=CLASES('horse',S)[cl-1].pasos,g=new Function('x','return '+f),x=P.find(g);window.__p=x;JUEGO[x.k](x)},[+cl,filtro]);
+const fin=Date.now()+max*1e3;
+if(frase){await p.waitForTimeout(1900);for(const t of frase.split('|'))await toca(p.locator('.carta:not(.us)',{hasText:t}).first(),'carta '+t);await toca(p.locator('#sirve'),'decirla');await p.waitForTimeout(400);await toca(p.locator('#ya'),'ya',1500);await p.evaluate(()=>{toque9.style.top='850px'})}
+else for(let i=0;i<6&&Date.now()<fin;i++){if(i===1)await toca(p.locator('.dice',{hasText:"What's your name?"}).first(),'elige',300);const l=p.locator('#ya:not(:disabled)');if(await l.waitFor({state:'visible',timeout:Math.max(500,fin-Date.now())}).then(()=>1,()=>0))await toca(l,'ya',1300)}
+while(Date.now()<fin)await p.waitForTimeout(100);
+await c.send('Page.stopScreencast');const a=await p.evaluate(()=>new Promise(r=>{__r.onstop=async()=>{const u=new Uint8Array(await new Blob(__c).arrayBuffer());let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));r(btoa(s))};__r.stop()}));
+fs.writeFileSync(D+nom+'.webm',Buffer.from(a,'base64'));let t=`ffconcat version 1.0\n`;F.forEach(([s,f],i)=>{t+=`file ${f}\nduration ${Math.max(.001,((F[i+1]?.[0]??s+.04)-s)).toFixed(4)}\n`});fs.writeFileSync(O+'l.txt',t);
+fs.writeFileSync(D+nom+'.json',JSON.stringify({desfase:+(F[0][0]-t0).toFixed(3),cuadros:F.length,dur:+(F.at(-1)[0]-F[0][0]).toFixed(2),T}));console.log(nom,fs.readFileSync(D+nom+'.json','utf8'));await b.close();

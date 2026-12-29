@@ -1,17 +1,43 @@
-/* Reúne todas las frases que se pueden oír → lineas.json. Uso: node lineas.js > lineas.json */
-const L = require('../js/lengua.js'); Object.assign(global, L); const H = require('../js/historia.js'); const fs = require('fs');
-const o = new Map(), voz = t => String(t).replace(/\s*\{N\}\s*\.?/g, '').trim(), add = (q, t, c) => { t = String(t); if (t.includes('{C}') ) { for (const [p] of L.PAISES) add(q, t.replaceAll('{C}', p)); return; } t = voz(t); if (!t || t === '…' || !/[a-z]/i.test(t)) return; o.set(L.clave(q, t), [q, t]); };
-const { VAR, CARTA, GENTE, COMUN, posibles, lee } = L, X = Object.keys(VAR), N = Object.keys(CARTA).filter(k => CARTA[k].k === 'N'), P = Object.keys(CARTA).filter(k => CARTA[k].k === 'P'), todos = ['dot', 'walt', 'june', 'earl', ...X];
-const b = (x, L) => L.forEach(v => { const q = v[5]?.voz || v[1]; if (q) add(q, v[3]); });
-for (const x of X) for (const fin of ['si', 'no']) for (const c of H.CLASES(x, { fin })) for (const p of c.pasos) {
-  if (p.k === 'escena') b(x, p.b); if (p.k === 'cartas') { add(p.q, p.di[0]); const F = typeof p.bien === 'function' ? posibles(p.mano).filter(r => L.cumple(r, p.ok)).map(p.bien) : [p.bien]; F.forEach(f => b(x, f)); for (const r of [...posibles(p.mano), ...(p.mano.includes('hello') ? posibles(p.mano).map(r => lee(['hello', ...r.sec])) : [])]) add('yo', r.t); if (p.mano.includes('hello')) add('yo', 'Hello.'); }
-  if (p.retos) { posibles(p.mano).forEach(r => add('yo', r.t)); p.retos.forEach(r => { add(r.q, r.di[0]); add(r.q, 'Thank you!'); }); }
-  if (p.turnos) for (const t of p.turnos) { add(t.q || p.q, t.t); (t.r || []).forEach(r => add('yo', r[2] || r[0])); if (t.luego) add(t.q || p.q, t.luego[0]); if (t.oye) add(t.oye[0], t.oye[1]); }
-  if (p.k === 'meta') { if (p.m === 'prensa') p.items.forEach(i => { add('yo', i.r); add(i.q, i.t); }); if (p.m === 'etiqueta') p.cosas.forEach(c => add('yo', `I'm ${CARTA[c].t}.`)); if (p.m === 'vacio') p.items.forEach(([w, ok, , r]) => { add('yo', w[0].toUpperCase() + w.slice(1) + '?'); add(GENTE[ok] ? ok : 'dot', r); }); if (p.m === 'hilo') p.items.forEach(([q, , t]) => add(q, t)); if (p.m === 'sillas') p.items.forEach(([, , r, q]) => { add('yo', `You're ${r}.`); add('yo', `Are you ${r}?`); add(q, COMUN.si); }); if (p.m === 'garra') p.cosas.forEach(c => { add('yo', `I want ${CARTA[c].t}, please.`); }); if (p.m === 'portero') p.items.forEach(([id, q]) => { const c = CARTA[id] ? CARTA[id].t : id; add('yo', `You want ${c}.`); add('yo', `Do you want ${c}?`); add(q, 'Yes, please.'); }); }
-}
-for (const q of todos) { ['hola', 'no', 'gracias', 'que'].forEach(k => add(q, COMUN[k])); N.forEach(n => add(q, `Hello, ${CARTA[n].t}.`)); P.forEach(p => add(q, `I'm from ${CARTA[p].t}?`)); const g = GENTE[q] || { quien: `I'm ${VAR[q].nom}.`, donde: `I'm from ${VAR[q].de}.` }; Object.values(g).forEach(t => add(q, t)); }
-add('walt', COMUN.si); N.forEach(n => add('earl', `No please, no ${CARTA[n].t.replace(/^(an?|the) /, '')}!`)); X.forEach(x => add('yo', VAR[x].pide)); add('dot', 'What do you want?');
-for (const q of ['cactus', 'pigeon', 'breakfast']) { [COMUN.si, COMUN.no, 'Goodbye!'].forEach(t => add(q, t)); ['Texas', 'Alaska', 'New York'].forEach(l => { add(q, `I'm from ${l}.`); add(q, `I'm not from ${l}.`); add('yo', `Are you from ${l}?`); add('yo', `You're from ${l}.`); }); }
-const R = ['coffee', 'pancakes', 'water', 'icecream'], M = n => CARTA[n].t[0].toUpperCase() + CARTA[n].t.slice(1); R.forEach((a, i) => { add('june', `I want ${CARTA[a].t}.`); add('yo', `Do you want ${CARTA[a].t}?`); R.slice(i + 1).forEach(c => ['walt', 'cactus'].forEach(q => add(q, `${M(a)} or ${CARTA[c].t}.`))); }); ['june', 'walt', 'cactus'].forEach(q => { add(q, 'Yes, please.'); add(q, COMUN.gracias); });
-Object.values(H.RAROS).flat().forEach(r => add(r[0], r[1])); Object.entries(H.PERDIDOS).forEach(([k, v]) => { add(k, v[0]); add('yo', v[0]); }); b('', H.SECRETO); b('', H.PROLOGO); Object.values(H.VOCAB).flat().forEach(k => add('yo', CARTA[k].t));
-console.log(JSON.stringify([...o].map(([k, [q, t]]) => ({ k, q, t })), null, 0)); console.error(o.size, 'frases');
+/* Reúne todas las frases que se pueden oír en un juego → JSON. Uso: node lineas.js en|es|fr|ja > lineas.json */
+const ID = process.argv[2] || 'en', es = ID === 'es', D = `../cursos/${ID}/`, G = require('../js/gramatica.js'); Object.assign(global, G, { S: {} }); const piezas = p => p.mano.forEach(i => i !== 'name' && yo(CARTA[i].t));
+const L = require(D + 'lengua.js'); Object.assign(global, L); const H = require(D + 'historia.js'); Object.assign(global, H);
+const PT = CURSO.punto || '.'; const o = new Map(), voz = t => String(t).replace(/\s*\{N\}\s*\.?/g, '').trim(), add = (q, t) => { t = String(t); if (t.includes('{C}')) { for (const [p] of PAISES) add(q, t.replaceAll('{C}', p)); return; } t = voz(t); if (!t || t === '…' || !/[\p{L}]/u.test(t)) return; o.set(clave(q, t), [q, t]); };
+const X = Object.keys(VAR), yo = f => add('yo', Array.isArray(f) ? f[0] : f), vin = L => (L || []).forEach(v => { const q = v[5]?.voz || v[1]; if (q) add(q, v[3]); });
+const barajas = a => a.length < 2 ? [a] : a.flatMap((x, i) => barajas([...a.slice(0, i), ...a.slice(i + 1)]).map(r => [x, ...r]));
+/* las piezas de gramática que se tocan */
+const META = {
+  prensa: p => p.items.forEach(i => { yo(i.r); add(i.q, i.t); }), etiqueta: p => p.cosas.forEach(c => yo(FR.soy(c))),
+  vacio: p => p.items.forEach(([w, ok, , r]) => { yo(VAC[w][1]); add(GENTE[ok] ? ok : CURSO.guia, r); }), hilo: p => p.items.forEach(([q, , t]) => add(q, t)),
+  sillas: p => p.items.forEach(([, , r, q]) => { yo(`You're ${r}.`); yo(`Are you ${r}?`); add(q, COMUN.si); }), garra: p => p.cosas.forEach(c => { yo(FR.quieroP(c)); add(CURSO.modales, FR.sinp(c)[0]); }),
+  portero: p => p.items.forEach(([id, q]) => { const c = CARTA[id] ? CARTA[id].t : id; yo(`You want ${c}.`); yo(`Do you want ${c}?`); add(q, 'Yes, please.'); }),
+  reloj: () => { for (let h = 1; h < 13; h++) yo(FR.hora(h)); }, telon: p => p.cosas.forEach(c => yo(FR.hay(c))), iman: p => p.items.forEach(([c, , ks]) => ks.forEach(k => yo(FR.dequien(k, c)))),
+  caja: p => ['in', 'on', 'under'].forEach(k => yo(FR.donde(k, p.cosa, p.mueble))), genero: p => p.cosas.forEach(c => yo(c.r || FR.un(c))),
+  mudas: p => p.items.forEach(([w]) => yo(w + '.')), kana: p => p.items.forEach(([w]) => { yo(w + '。'); (w.match(/[^ゃゅょっ][ゃゅょ]?|っ/g) || []).forEach(k => yo(k)); }), foco: p => p.items.forEach(([, t, , q]) => add(q || 'yo', t)),
+  subida: p => p.items.forEach(([q, a, , r]) => { yo(a + PT); yo((CURSO.sube || (t => `¿${t}?`))(a)); add(q, r); }), tatuaje: p => p.items.forEach(([, , t]) => add(p.q, t))
+};
+const PASO = {
+  escena: p => vin(p.b), revela: () => { }, rasca: () => { }, antes: () => { },
+  cartas: p => {
+    piezas(p); add(p.q, p.di[0]); if (p.mano.includes('hello')) yo(CURSO.hola + PT); const M = p.mano.filter(i => i !== 'hello');
+    for (const r of posibles(p.mano)) { yo(r.t); if (p.mano.includes('hello')) yo(CURSO.hola + PT + ' ' + r.t); if (cumple(r, p.ok)) vin(typeof p.bien === 'function' ? p.bien(r) : p.bien); const [q, t] = responde(r, p); add(q, t); } if (p.mano.includes('hello')) { const [q, t] = responde({ f: 'hola' }, p); add(q, t); }
+  },
+  mano: p => { piezas(p); posibles(p.mano).forEach(r => { yo(r.t); p.retos.forEach(R => { const [q, t] = responde(r, R); add(q, t); }); }); p.retos.forEach(r => { add(r.q, r.di[0]); add(r.q, FR.gracias[0]); }); },
+  charla: p => p.turnos.forEach(t => { const q = t.q || p.q; add(q, t.t); (t.r || []).forEach(r => yo(r[2] || r[0])); if (t.luego) add(q, t.luego[0]); if (t.oye) add(t.oye[0], t.oye[1]); }),
+  meta: p => { if (!META[p.m]) throw Error('meta sin voz: ' + p.m); META[p.m](p); },
+  maletas: () => MAL.l.forEach(l => { yo(FR.eresdeq(l)); yo(FR.eresde(l)); MAL.q.forEach(q => { add(q, FR.soyde(l)[0]); add(q, FR.nosoyde(l)[0]); add(q, COMUN.si); add(q, COMUN.no); add(q, FR.adios[0]); }); }),
+  reparto: p => { const R = REP[p.de || 1]; for (const n of barajas(R.n)) Object.entries(R.pide(n)).forEach(([q, f]) => add(q, f[0])); R.n.forEach(n => yo(FR.quieresq(n))); R.q.forEach(q => { add(q, FR.sip[0]); add(q, COMUN.gracias); }); },
+  random: p => RAROS[p.de].forEach(r => add(r[0], r[1])),
+  llaves: p => { const N = [...Array(12)].map((_, i) => i + 1); N.forEach(n => { yo(FR.num(n)); p.q.slice(0, 3).forEach(q => add(q, FR.cuarto(n)[0])); }); /* el que cambia de idea es siempre el 1.º o el 2.º */ p.q.slice(0, 2).forEach(q => N.forEach(a => add(q, FR.cambia(a, (a + 4) % 12 + 1)[0]))); },
+  busca: p => { const B = BUSCA[p.de], s = Object.keys(B.sitios); [...B.cosas, B.ultima].forEach(c => s.forEach(k => add(B.q, FR.hayen(c, k)[0]))); s.forEach(k => { add(B.q, FR.nohayen(B.ultima, k)[0]); yo(FR.hayen(B.ultima, k)); }); },
+  duenos: p => DUENOS[p.de].r.forEach(r => add(r[0], r[1])), notas: p => p.items.forEach(i => yo(i[2])), librito: p => { add(p.q, p.di[0]); yo(p.t); }
+};
+const paso = p => { if (!PASO[p.k]) throw Error('paso sin voz: ' + p.k); PASO[p.k](p); };
+for (const x of X) { global.S = { x, n: '{N}', d: 0, h: [], o: [] }; for (const fin of ['si', 'no']) for (const c of H.CLASES(x, { ...S, fin })) c.pasos.forEach(paso); yo(VAR[x].pide || ''); add(x, COMUN.hola); }
+const lista = v => (Array.isArray(v[0]) || !v.length) ? vin(v) : 0; H.PROLOGO.forEach(v => v.k ? paso(v) : vin([v])); H.SECRETO.forEach(v => v.k ? paso(v) : vin([v]));
+UNIDADES.forEach(u => vin(u.secreto));
+/* lo que se oye en el mapa y al terminar */
+add(CURSO.guia, CURSO.saludo); add(CURSO.guia, CURSO.pregunta); Object.values(VOCAB).flat().forEach(k => yo(CARTA[k].t)); Object.entries(PERDIDOS).forEach(([k, v]) => { add(k, v[0]); yo(v[0]); });
+({ en: () => add('dot', 'What do you want?'), es: () => { yo('¡Qué linda! Es mía.'); add('avila', 'Es mía.'); }, fr: () => { add('escargot', "Oh ! C'est un croissant !"); add('escargot', "C'est moi…"); }, ja: () => { add('jefe', 'みなさん、 わたし は かえる！'); add('rana', 'ケロ。'); } })[ID]();
+/* lo que dice cada personaje cuando lo tocas o le contestas con otra cosa */
+for (const [q, g] of Object.entries(GENTE)) { Object.values(g).forEach(t => add(q, Array.isArray(t) ? t[0] : t)); ['hola', 'no', 'gracias', 'que'].forEach(k => add(q, COMUN[k])); }
+console.log(JSON.stringify([...o].map(([k, [q, t]]) => ({ k, q, t })))); console.error(o.size, 'frases');

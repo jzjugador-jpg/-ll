@@ -84,6 +84,7 @@ I = (.28, .5, .6)
 E = {'s_regla': (regla, (0, -3.4, 2.7), (0, 4, 2.7), 40, I, .3), 's_reloj': (reloj, (0, -3.4, 2.7), (0, 4, 2.7), 42, I, .5), 's_sol': (sol, (0, -3.0, 2.8), (0, 4, 2.75), 34, (1, .55, .25), .4), 's_cuentas': (cuentas, (0, -3.2, 2.9), (0, 4, 2.75), 42, I, .4, 7.0),
      's_mesa4': (mesa4, (0, -2.5, 2.9), (0, 1.3, 1.5), 34, I, .35, 3.6, .5), 's_camino': (camino, (.2, -14.5, 1.9), (.2, 0, 3.1), 34, (.02, .07, .09), .4, 8.0, .6), 's_corcho': (corcho, (0, -3.4, 2.7), (0, 4, 2.7), 40, I, .3), 's_motel': (motel, (0, -10, 1.9), (0, 3, 3.0), 34, (.03, .06, .1), .5)}
 # ── maquetas del mapa: una por unidad ──
+def _rev(f): from color import revela; from PIL import Image; revela(Image.open(f), 'suave').save(f, quality=84, method=6)
 def base(c): cil(0, 0, -.25, 3.1, .5, c, .12); cil(0, 0, -.55, 2.9, .3, '#3A2A20', .1)
 def u1():
     base('#8C6A45'); caja(0, .2, .85, 3.4, 1.7, 1.5, '#2E6E66', .2, brillo=.25); caja(0, .2, 1.68, 3.7, 2.0, .2, CROMO, .09, brillo=.2); caja(0, -.68, .3, 3.42, .06, .3, ROJO, .03); tira(0, -.82, 1.56, 3.5, '#FF5B45', (0, 90, 0), 6, .04); [caja(x, -.67, .98, .72, .06, .7, '#FFCB78', .05, luz=2.4) for x in (-1.15, 1.15)]; caja(0, -.68, .75, .6, .08, 1.2, '#FFCB78', .04, luz=1.8)
@@ -101,6 +102,8 @@ def u5():
     base('#33414A'); caja(0, 1.2, 1.7, 4.0, .2, 2.4, '#1A1412', .06); caja(0, 1.06, 1.7, 3.7, .04, 2.1, '#CFE3E8', .03, luz=1.5); bola(-.55, 1.0, 1.75, .5, '#2A2F33', (1, .1, 1.15)); bola(.55, 1.0, 1.75, .5, '#2A2F33', (1, .1, 1.15)); [caja(s * 1.6, 1.3, .4, .16, .16, 1.2, '#6E3A22', .02) for s in (-1, 1)]
     for x, y, c in ((-1.3, -.7, ROJO), (.2, -.7, '#F2B632'), (1.6, -.7, '#7CC4B0'), (-.6, -1.8, '#C9B489'), (.95, -1.8, '#2F6F8F')): caja(x, y, .3, .8, 1.1, .3, c, .12, brillo=.25); caja(x, y + .05, .55, .68, .6, .28, c, .12, brillo=.25); [bola(x + s * .28, y - .56, .32, .06, '#FF5B45', luz=4) for s in (-1, 1)]
 UN = dict(u1=u1, u2=u2, u3=u3, u4=u4, u5=u5)
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'maquetas2.py')).read(), 'maquetas2.py', 'exec'))
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'maquetas3.py')).read(), 'maquetas3.py', 'exec'))
 # ── animaciones: (decorado, fotogramas, función que mueve la cámara o las cosas) ──
 def sua(k): return k * k * (3 - 2 * k)
 def v_camino(i, n, sc, c): k = sua(i / (n - 1)); c.location = Vector((.2, -14.5, 1.9)).lerp(Vector((0, -5.4, 1.75)), k); t = Vector((.2, 0, 3.1)).lerp(Vector((0, 1, 1.75)), k); c.rotation_euler = (t - c.location).to_track_quat('-Z', 'Y').to_euler(); c.data.dof.use_dof = False
@@ -124,6 +127,6 @@ if __name__ == '__main__':
         for i in range(i0, n, m): mu(i, n, sc, c); sc.render.filepath = f'{out}/{a[0]}/{i:03d}.png'; os.path.exists(sc.render.filepath) or bpy.ops.render.render(write_still=True); print('fot', i, flush=True)
         sys.exit()
     for n in a or [*E, *UN]:
-        if n in UN: limpia(); UN[n](); M._luz((-4, -6, 7), 700, 3, (1, .85, .65)); M._luz((5, -3, 3), 260, 4, (.4, .85, .95)); M._luz((2, 6, 5), 500, 3, (1, .5, .4)); vj = kit._luz; kit._luz = lambda *a, **k: None; render(f'{out}/{n}.webp', 260 if rap else 560, 260 if rap else 560, 6.6, (0, 0, .85), 26, 24, 12 if rap else 28); kit._luz = vj
+        if n in UN: limpia(); UN[n](); M._luz((-4, -6, 7), 700, 3, (1, .85, .65)); M._luz((5, -3, 3), 260, 4, (.4, .85, .95)); M._luz((2, 6, 5), 500, 3, (1, .5, .4)); vj = kit._luz; kit._luz = lambda *a, **k: None; render(f'{out}/{n}.webp', 260 if rap else 560, 260 if rap else 560, 6.6 if n[0] == 'u' and n != 'u2' else 6.8, (0, 0, .85 if n[0] == 'u' and n != 'u2' else 1.05 if n == 'e4' else .75), 26, 24, 12 if rap else 28); kit._luz = vj; rap or _rev(f'{out}/{n}.webp')
         else: e = E[n]; sc, c = F.prepara(n[2:], *e[:6], res=420 if rap else 960, spp=10 if rap else 16, foco=e[6] if len(e) > 6 else None, fstop=e[7] if len(e) > 7 else .9); sc.render.filepath = f'{out}/{n}.webp'; bpy.ops.render.render(write_still=True)
         print('hecho', n, flush=True)

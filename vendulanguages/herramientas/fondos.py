@@ -117,12 +117,15 @@ W = '#FFFDF6'
 E = {'mesa': (interior, (0, -3.2, 2.7), (0, 4, 2.35), 34, (.28, .5, .6), .35), 'barra': (barra, (0, -4.6, 2.9), (0, 4, 2.65), 34, (.3, .5, .6), .35), 'puerta': (puerta, (0, -4.6, 2.7), (0, 4, 2.75), 32, (.3, .5, .6), .4),
      'noche': (exterior, (.4, -13, 2.4), (.4, 2, 3.7), 34, (.02, .07, .09), .4), 'dia': (lambda: exterior(True), (.4, -13, 2.4), (.4, 2, 3.7), 34, (1, .62, .42), 1.0)}
 for _l in LUGAR: E['p_' + _l] = ((lambda l=_l: puerta(l)), (0, -4.6, 2.7), (0, 4, 2.75), 32, (.3, .5, .6), .4)
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fondos2.py')).read(), 'fondos2.py', 'exec'))
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fondos3.py')).read(), 'fondos3.py', 'exec'))
 def prepara(n, f, loc, tgt, lente, col, fz, res=1200, spp=40, foco=None, fstop=.9):
     limpia(); f(); sc = bpy.context.scene
     cd = bpy.data.cameras.new('c'); cd.lens = lente; c = bpy.data.objects.new('c', cd); bpy.context.collection.objects.link(c); c.location = loc; c.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); sc.camera = c
     if foco: cd.dof.use_dof = True; cd.dof.focus_distance = foco; cd.dof.aperture_fstop = fstop
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; b = w.node_tree.nodes['Background']; b.inputs[0].default_value = (*col, 1); b.inputs[1].default_value = fz
-    if n in ('noche', 'camino'): _luz((-8, -8, 9), 500, 5, (.45, .8, 1), (0, 2, 2)); _luz((4, -5, 5), 300, 2, (1, .5, .35), (0, 2, 1))
+    if getattr(f, 'luz', '') == 'sol': _luz((-9, -9, 13), 4200, 5, (1, .88, .68), (0, 5, 1)); _luz((9, -8, 7), 1100, 6, (.7, .88, 1), (0, 5, 2)); _luz((0, 30, 22), 9000, 12, (1, .9, .72), (0, 14, 1))
+    elif n in ('noche', 'camino'): _luz((-8, -8, 9), 500, 5, (.45, .8, 1), (0, 2, 2)); _luz((4, -5, 5), 300, 2, (1, .5, .35), (0, 2, 1))
     elif n == 'dia': _luz((-12, 8, 6), 5000, 5, (1, .7, .4), (0, 1, 1)); _luz((6, -10, 8), 1200, 6, (1, .85, .8), (0, 2, 2))
     else: _luz((0, -4, 6), 260, 4, (1, .82, .6), (0, 3, 2)); _luz((-6, 0, 4), 190, 3, (.35, .95, .95), (0, 3, 1)); _luz((6, 1, 3), 120, 2, (1, .45, .35), (0, 3, 2))
     sc.render.engine = 'CYCLES'; sc.render.threads_mode = 'FIXED'; sc.render.threads = int(os.environ.get('HILOS', 4)); sc.cycles.samples = spp; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 4; sc.cycles.use_adaptive_sampling = True
@@ -132,4 +135,5 @@ def prepara(n, f, loc, tgt, lente, col, fz, res=1200, spp=40, foco=None, fstop=.
 if __name__ == '__main__':
     a = sys.argv[1:]; out = os.path.abspath(a.pop(0)); rap = '--rapido' in a; a = [x for x in a if x != '--rapido'] or list(E)
     for n in a:
-        sc, c = prepara(n, *E[n], res=420 if rap else 960, spp=10 if rap else 16); sc.render.filepath = f'{out}/' + (n if n[:2] == 'p_' else 'f_' + n) + '.webp'; bpy.ops.render.render(write_still=True); print('hecho', n, flush=True)
+        sc, c = prepara(n, *E[n], res=420 if rap else 960, spp=10 if rap else 16); sc.render.filepath = f'{out}/' + (n if n[:2] in ('p_', 's_') else 'f_' + n) + '.webp'; bpy.ops.render.render(write_still=True); print('hecho', n, flush=True)
+        if not rap: from color import revela; from PIL import Image; revela(Image.open(sc.render.filepath)).convert('RGB').save(sc.render.filepath, quality=82, method=6)

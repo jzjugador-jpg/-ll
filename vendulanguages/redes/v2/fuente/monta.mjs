@@ -1,0 +1,28 @@
+import {createRequire} from 'module';const {chromium}=createRequire('/home/user/-ll/vendulanguages/herramientas/x.mjs')('playwright');import fs from 'fs';import {execFileSync as X} from 'child_process';
+const D='/tmp/claude-0/s/402907063715/scratchpad/vid/',R='file:///home/user/-ll/vendulanguages/';fs.mkdirSync(D+'capas',{recursive:true});
+// [fuente, trozos [de,a], pausa final, titular, fondo]
+const V='#12302C',N='#7A2F14',G='#5E0F1C';
+const G_=[
+['alaska',[[6.36,11.0]],0,'Aprende inglés<br>desde cero, jugando.',N],
+['luz',[[0,1.75]],.9,'La historia te mete<br>en un problema.',V],
+['luz',[[1.75,3.36]],.7,'Armas la frase<br>con cartas.',V],
+['luz',[[3.55,5.95]],.2,'La dices en voz alta.<br>Nadie te califica.',V],
+['luz',[[5.95,10.3]],0,'Y lo que dijiste,<br>se cumple.',V],
+['charla',[[3.45,4.75],[5.9,8.5]],0,'Así aprendes<br>a presentarte,',V],
+['charla',[[12.95,15.5]],0,'a preguntar<br>un nombre',V],
+['cafe',[[6.15,10.1]],.2,'y a pedir<br>un café.',G]];
+const b=await chromium.launch({args:['--allow-file-access-from-files']}),q=await b.newPage({viewport:{width:1080,height:1920}});await q.goto(R+'LEEME.md');
+const css=`<style>@font-face{font-family:Sh;src:url(${R}fuentes/shrikhand.woff2)}@font-face{font-family:Atk;src:url(${R}fuentes/atkinson.woff2);font-weight:200 800}*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;color:#FBF1DA;font-family:Atk;position:relative;background:transparent}h1{font:400 92px/1.06 Sh;text-align:center}`;
+const L='<span style="color:#FF7A5E">Vendu</span>Languages';
+let i=0;for(const [f,t,h,tx,c] of G_){
+ await q.setContent(`${css}i{position:absolute;left:160px;top:352px;width:760px;height:1520px;border-radius:64px;box-shadow:0 0 0 14px #0A1413,0 0 0 18px #ffffff2e,0 0 0 3000px ${c}}</style><i></i>`);await q.waitForTimeout(120);await q.screenshot({path:`${D}capas/m${i}.png`,omitBackground:true});
+ await q.setContent(`${css}h1{padding-top:104px}</style><h1>${tx}</h1>`);await q.waitForTimeout(200);await q.screenshot({path:`${D}capas/t${i}.png`,omitBackground:true});i++}
+await q.setContent(`${css}body{background:#0B2221}img{position:absolute;left:-30px;top:640px;width:1140px}u{position:absolute;inset:0;background:linear-gradient(#0B2221 37%,#0B222100 47%,#0B222100 84%,#0B2221 98%)}h1{position:absolute;left:0;right:0;top:170px;font-size:132px;letter-spacing:-1px}h2{position:absolute;left:0;right:0;top:350px;text-align:center;font-size:60px;font-weight:750;line-height:1.22}</style><img src="${R}img/poster.webp"><u></u>`);await q.waitForTimeout(500);await q.screenshot({path:D+'capas/fin.png'});
+await q.setContent(`${css}h1{position:absolute;left:0;right:0;top:160px;font-size:108px}h2{position:absolute;left:0;right:0;top:322px;text-align:center;font-size:62px;font-weight:750;line-height:1.2}b{position:absolute;left:50%;top:520px;transform:translateX(-50%);background:#F2B632;color:#16211F;font-size:58px;font-weight:800;padding:26px 58px 30px;border-radius:26px;white-space:nowrap;box-shadow:0 10px 0 #B37F12}</style><h1>${L}</h1><h2>Cuatro clases cortas, gratis.<br>En tu teléfono, sin instalar nada.</h2><b>Prueba la primera hoy</b>`);await q.waitForTimeout(300);await q.screenshot({path:D+'capas/tfin.png',omitBackground:true});await b.close();
+const ff=a=>X('ffmpeg',['-v','error','-y',...a]);const P=[];i=0;let tot=0;
+for(const [f,t,h] of G_){const d=t.reduce((s,[a,z])=>s+z-a,0)+h;tot+=d;let fl='';t.forEach(([a,z],k)=>{fl+=`[0:v]trim=${a}:${z},setpts=PTS-STARTPTS[v${k}];[1:a]atrim=${a}:${z},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=${(z-a-.05).toFixed(3)}:d=0.05[a${k}];`});
+ fl+=t.map((_,k)=>`[v${k}][a${k}]`).join('')+`concat=n=${t.length}:v=1:a=1[vv][aa];[vv]scale=760:1520:flags=lanczos,tpad=stop_mode=clone:stop_duration=${h},fps=30,pad=1080:1920:160:352[p];[aa]apad=pad_dur=${h},aresample=48000,aformat=channel_layouts=stereo[a];[p][2:v]overlay=0:0:shortest=0[q];[3:v]format=rgba,${i?'fade=t=in:d=0.18:alpha=1':'null'}[t];[q][t]overlay=0:'${i?'if(lt(t,.24),70*pow(1-t/.24,2),0)':'0'}':shortest=0,format=yuv420p[v]`;
+ const o=`${D}capas/s${i}.mp4`;ff(['-i',D+f+'.mp4','-i',D+f+'.webm','-loop','1','-framerate','30','-i',`${D}capas/m${i}.png`,'-loop','1','-framerate','30','-i',`${D}capas/t${i}.png`,'-filter_complex',fl,'-map','[v]','-map','[a]','-t',d.toFixed(3),'-c:v','libx264','-preset','veryfast','-crf','13','-c:a','pcm_s16le','-f','mov',o]);P.push(o);i++}
+const de=4.6;tot+=de;ff(['-loop','1','-framerate','30','-i',D+'capas/fin.png','-loop','1','-framerate','30','-i',D+'capas/tfin.png','-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-filter_complex',`[0:v]scale=2160:3840,zoompan=z='1.10-0.10*min(on/50,1)*(2-min(on/50,1))':x='iw/2-iw/zoom/2':y='ih*.8-ih/zoom*.8':d=1:s=1080x1920:fps=30[b];[1:v]format=rgba,fade=t=in:st=0.15:d=0.25:alpha=1[t];[b][t]overlay=0:'if(lt(t,.45),60*pow(1-t/.45,2),0)',format=yuv420p[v]`,'-map','[v]','-map','2:a','-t',String(de),'-c:v','libx264','-preset','veryfast','-crf','13','-c:a','pcm_s16le','-f','mov',D+'capas/s8.mp4']);P.push(D+'capas/s8.mp4');
+fs.writeFileSync(D+'capas/l.txt',P.map(x=>`file ${x}`).join('\n'));
+ff(['-f','concat','-safe','0','-i',D+'capas/l.txt','-i',D+'musica.webm','-filter_complex',`[0:a]volume=1.5,asplit[j][k];[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=2.6,atrim=0:${tot},afade=t=in:d=0.3,afade=t=out:st=${(tot-1.4).toFixed(2)}:d=1.4[m];[m][k]sidechaincompress=threshold=0.03:ratio=5:attack=20:release=350[mm];[j][mm]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=9[a]`,'-map','0:v','-map','[a]','-c:v','libx264','-preset','medium','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',D+'vendulanguages.mp4']);console.log('total',tot.toFixed(1));
