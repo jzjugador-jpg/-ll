@@ -12,22 +12,19 @@ const pideCurso = () => {
   const c = new URLSearchParams(location.search).get('c') || guardado(LLAVEC) || (guardado('vendulanguages-1') ? 'en' : guardado('vendulanguages-es-1') ? 'es' : ''); return CURSOS.find(x => x.id === c)?.id || '';
 };
 const eligeCurso = id => { try { localStorage.setItem(LLAVEC, id); location.assign(location.pathname); } catch { location.assign(location.pathname + '?c=' + id); } };
-/* la pantalla de idiomas. Con «ahora», se abre encima del juego y se puede cerrar */
-function idiomas(ahora) {
-  document.querySelector('.idi')?.remove(); const E = document.createElement('main'); E.className = 'pant idi'; E.setAttribute('role', ahora ? 'dialog' : 'main');
-  E.innerHTML = `<div class="icab"><h1 class="logo"><span>Vendu</span>Languages</h1>${ahora ? '<button class="ix" aria-label="Cerrar">×</button>' : ''}</div><p class="lema">¿Qué quieres hablar?<small>What do you want to speak?</small></p>
-    <div class="ilis">${CURSOS.map(c => `<button data-id="${c.id}" style="--ci:${c.col}" ${c.id === ahora ? 'aria-current="true"' : ''}><span class="ifo"><img src="img/${c.f}.webp" alt=""><img class="iq" src="img/${c.img}.webp" alt=""></span><span class="itx"><b>${c.n}</b>${c.propio === c.n ? '' : `<em lang="${c.id}">${c.propio}</em>`}<i>${c.gancho}</i><small>${c.lugar}</small></span></button>`).join('')}</div>
-    <p class="nota cen">${ahora ? 'Tu avance en cada idioma se guarda por separado.' : 'Puedes cambiar cuando quieras. Cada idioma guarda su avance.'}</p>`;
-  document.getElementById('app').append(E); E.querySelector('.ix')?.addEventListener('click', () => E.remove());
-  E.querySelector('.ilis').onclick = v => { const b = v.target.closest('[data-id]'); if (!b) return; if (b.dataset.id === ahora) return E.remove(); b.classList.add('s'); eligeCurso(b.dataset.id); };
-}
-const IDC = pideCurso(), VOZDIR = `cursos/${IDC}/voz/`;
-if (IDC) {
-  if (new URLSearchParams(location.search).get('c')) try { localStorage.setItem(LLAVEC, IDC); } catch { }
+/* al elegir: si no hay ningún curso abierto se carga aquí mismo (así el sonido sigue desbloqueado); si hay otro, se vuelve a abrir la página con el nuevo */
+let IDC = '', VOZDIR = '', ENTRADO = '';
+try { ENTRADO = sessionStorage.getItem('vendu-entra') || ''; sessionStorage.removeItem('vendu-entra'); } catch { }
+function carga_(id) {
+  IDC = id; VOZDIR = `cursos/${IDC}/voz/`; try { localStorage.setItem(LLAVEC, IDC); } catch { }
   document.documentElement.lang = IDC === 'es' ? 'en' : 'es'; document.documentElement.dataset.curso = IDC;
   const p = f => `cursos/${IDC}/${f}.js`, m = f => `js/${f}.js`;
   /* async = false: se bajan a la vez, pero se ejecutan en este orden */
-  for (const f of [p('lengua'), ...(IDC === 'es' ? [p('textos')] : []), m('gramatica'), p('historia'), p('guion'), ...['motor', 'cine', 'musica', 'ritmo', 'juegos', 'leccion', 'metaforas', 'juegos2'].map(m), p('propio'), m('app')]) { const s = document.createElement('script'); s.src = f; s.async = false; document.body.append(s); }
-} else idiomas();
+  for (const f of [p('lengua'), ...(IDC === 'es' ? [p('textos')] : []), m('gramatica'), p('escenas'), p('historia'), p('guion'), ...['motor', 'cine', 'musica', 'ritmo', 'juegos', 'leccion', 'teatro', 'mimica', 'metaforas', 'juegos2'].map(m), p('propio'), m('app')]) { const s = document.createElement('script'); s.src = f; s.async = false; document.body.append(s); }
+}
+/* «cod»: viene a pegar su código, no a empezar */
+const eligeEntrada = (id, cod) => { const que = cod || 'si'; if (!IDC) { ENTRADO = que; carga_(id); baja_(); } else if (id === IDC) arranca(que); else { try { sessionStorage.setItem('vendu-entra', que); } catch { } eligeCurso(id); } };
+const idiomas = ahora => entrada({ ahora, elige: eligeEntrada });
 /* para jugar sin internet: se guarda lo común y el curso elegido, no los cuatro */
-if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => { if (IDC) r.active.postMessage({ curso: IDC }); }).catch(() => { });
+const baja_ = () => { if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => { if (IDC) r.active.postMessage({ curso: IDC }); }).catch(() => { }); };
+pideCurso() ? carga_(pideCurso()) : idiomas(); baja_();

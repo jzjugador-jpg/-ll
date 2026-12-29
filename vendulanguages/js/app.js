@@ -5,10 +5,9 @@ const LOGO = '<h1 class="logo"><span>Vendu</span>Languages</h1>', BMUS = '<butto
 const uniDe = c => UNIDADES.find(u => u.ids?.includes(c)) || UNIDADES[0], viste = u => { document.documentElement.dataset.u = u.pal; };
 /* el registro ES el pedido: esta misma pantalla vuelve al final */
 const pedidoHTML = sel => `<div class="pedido">${cuenta({ cl: 'gran', hora: `<span class="reloj">${CURSO.antes}</span>`, l: [`${CURSO.cuenta[3]} <q>${esc(S.n)}</q>`] })}<h2>${CURSO.pregunta}</h2><div class="ops3">${Object.entries(VAR).map(([k, v]) => `<button data-x="${k}" ${sel ? 'disabled' : ''}>${v.pide}</button>`).join('')}</div></div>`;
-function inicio() {
-  viste(UNIDADES[0]); pantalla('ini', `<div class="foto">${im(CURSO.poster)}${LOGO}</div><div class="hoja"><p class="lema">${CURSO.lema}</p><button class="gr" id="em">${_('Empezar')}</button><button class="tx" id="cod">${_('Ya tengo un código')}</button><button class="tx" id="oidi">${_('Otro idioma')}</button></div>`);
-  $('#em').onclick = () => { ac(); Musica.pon('noche'); Musica.empieza(); fx('ding'); A.src = `${VOZDIR}${clave(CURSO.guia, CURSO.saludo)}.mp3`; A.volume = 0; A.play().then(() => { A.pause(); A.volume = 1; }).catch(() => { A.volume = 1; }); prologo(); }; $('#cod').onclick = () => codigo(inicio); $('#oidi').onclick = () => idiomas(IDC);
-}
+/* la primera pantalla es la entrada (js/entrada.js): la palabra colgada de este idioma. «arranca» es lo que pasa al entrar */
+function inicio() { viste(UNIDADES[0]); calla(); $$('.pant').forEach(e => e.remove()); $('#juego').hidden = true; entrada({ solo: IDC, elige: eligeEntrada }); }
+function arranca(que) { if (que === 'cod') { inicio(); return codigo(inicio); } ac(); Musica.pon('noche'); Musica.empieza(); prologo(); }
 /* llegas: unas viñetas antes de que te pidan nada */
 async function prologo() { const id = ++VIAJE; pantalla('x', ''); $$('.pant').forEach(e => e.remove()); abreJuego(); reparto(CURSO.primeros); for (const p of PROLOGO) { await JUEGO[p.k](p); if (id !== VIAJE) return; } ROLLO = []; registro(); }
 function registro() {
@@ -120,6 +119,6 @@ $('#sal').onclick = () => { calla(); ESC?.(); $$('.raro,.recuerdo').forEach(e =>
 $('#cua').onclick = () => { fx('toque'); calla(); cuaderno(); }; $('#cua').setAttribute('aria-label', _('Tu cuaderno')); $('#sal').innerHTML = ic('x'); $('#mus').innerHTML = ic('mus'); botonMus($('#mus')); S = carga();
 addEventListener('pointerdown', () => { ac(); Musica.empieza(); }, { once: true });
 const leeEnlace = () => { const m = /^#avance-(.+)$/.exec(location.hash); if (!m) return false; const s = deCodigo(m[1]); history.replaceState(null, '', location.pathname + location.search); if (s) aplica(s); return !!s; };
-if (!leeEnlace()) S.n && S.x ? portada() : (S = { ...VACIO }, inicio());
+if (!leeEnlace()) S.n && S.x ? portada() : (S = { ...VACIO }, ENTRADO ? arranca(ENTRADO) : inicio());
 addEventListener('hashchange', leeEnlace);
 if (/WhatsApp|Instagram|FBAN|FBAV|; wv\)/.test(navigator.userAgent)) { const a = document.createElement('p'); a.className = 'aviso'; a.textContent = _('Para hablar con el micrófono, abre esta página en Chrome o Safari (menú ⋮ o compartir).'); a.onclick = () => a.remove(); document.body.append(a); }

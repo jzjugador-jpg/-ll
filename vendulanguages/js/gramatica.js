@@ -24,8 +24,10 @@ function clave(q, t) { let h = 2166136261, k = 5381; for (const c of q + '|' + t
 /* une la historia (qué pasa) con el guion (en qué orden se enseña). Un número en el guion es un paso de la historia; [clase, paso], de otra clase */
 const montaClases = (H, G) => (x, s) => { const h = H(x, s), g = G(VAR[x], x); return h.map(c => {
   const P = g[c.id].map((p, i, L) => ({ k: 'parte', i: i + 1, de: L.length, n: p.n, por: p.por }));
-  return { ...c, partes: P, pasos: g[c.id].flatMap((p, i) => [P[i], ...p.s.map((y, j) => typeof y === 'number' ? c.pasos[y] : Array.isArray(y) ? h[y[0] - 1].pasos[y[1]] : y.k === 'explica' ? { ...y, id: [c.id, i + 1, j].join('.') } : y)]) };
+  return { ...c, partes: P, pasos: g[c.id].flatMap((p, i) => [P[i], ...p.s.map((y, j) => typeof y === 'number' ? c.pasos[y] : Array.isArray(y) ? h[y[0] - 1].pasos[y[1]] : y.k === 'explica' ? { ...y, v: ESCENAS[y.t], id: [c.id, i + 1, j].join('.') } : y)]) };
 }); };
 /* la frase del ejercicio con su hueco lleno, escrita como se debe */
 const conHueco = (t, ok) => { const r = t.replace('___', ok).replace(/¿ /g, '¿'); return CURSO.id === 'fr' ? r : r.replace(/ ([?.？。])/g, '$1'); };
-if (typeof module !== 'undefined') module.exports = { montaClases, conHueco, lee, posibles, cumple, resoluble, clave };
+/* una frase que suena dentro de una explicación: qué se dice, qué significa y quién la dice (js/teatro.js) */
+const oral = (t, es, q = 'yo') => ({ t, es, q }), dichos = v => v && typeof v === 'object' ? 't' in v && 'es' in v && 'q' in v ? [v] : Object.values(v).flatMap(dichos) : [];
+if (typeof module !== 'undefined') module.exports = { oral, dichos, montaClases, conHueco, lee, posibles, cumple, resoluble, clave };

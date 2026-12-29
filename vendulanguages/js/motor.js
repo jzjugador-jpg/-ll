@@ -18,7 +18,7 @@ const guarda = () => { try { localStorage.setItem(LLAVE, JSON.stringify(S)); } c
 const carga = () => { try { return limpiaS(JSON.parse(localStorage.getItem(LLAVE))); } catch { GUARDA = false; return { ...VACIO }; } };
 
 /* ── sonidos hechos en el momento ── */
-let AC; const ac = () => { try { AC ||= new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch { } return AC; };
+let AC = window.AC_; const ac = () => { try { AC ||= new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch { } return AC; };
 const nota = (f, g, d, t = 0, tipo = 'sine', v = .2) => { const a = ac(); if (!a) return; const o = a.createOscillator(), n = a.createGain(), t0 = a.currentTime + t; o.type = tipo; o.frequency.setValueAtTime(f, t0); o.frequency.exponentialRampToValueAtTime(Math.max(20, g), t0 + d); n.gain.setValueAtTime(.0001, t0); n.gain.exponentialRampToValueAtTime(v, t0 + .008); n.gain.exponentialRampToValueAtTime(.0001, t0 + d); o.connect(n).connect(a.destination); o.start(t0); o.stop(t0 + d + .05); };
 const ruido = (d, f, t = 0, v = .2, q = 1) => { const a = ac(); if (!a) return; const b = a.createBuffer(1, a.sampleRate * d, a.sampleRate), c = b.getChannelData(0); for (let i = 0; i < c.length; i++) c[i] = (Math.random() * 2 - 1) * (1 - i / c.length); const s = a.createBufferSource(), F = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; F.type = 'bandpass'; F.frequency.value = f; F.Q.value = q; g.gain.value = v; s.connect(F).connect(g).connect(a.destination); s.start(a.currentTime + t); };
 const FX = {
@@ -32,7 +32,7 @@ const FX = {
 const fx = n => { try { FX[n]?.(); } catch { } };
 
 /* ── voz: cada frase es un archivo grabado ── */
-const A = new Audio(); A.preload = 'auto'; let LENTO = false, HAB = 0;
+const A = window.A_ || new Audio(); A.preload = 'auto'; let LENTO = false, HAB = 0;
 /* lo que se lee debajo cuando el idioma no usa nuestras letras (el japonés trae su propio LEE en lengua.js) */
 const lee_ = t => typeof LEE === 'function' ? LEE(String(t)) : '', leeH = (t, e = 'p') => { const r = lee_(t); return r ? `<${e} class="lee">${esc(r)}</${e}>` : ''; };
 const llena = t => String(t).replace(/ ([?!:;»])/g, '\u00a0$1').replaceAll('{N}', S.n).replaceAll('{C}', S.c || PAISES[0][0]).replaceAll('{P}', (PAISES.find(p => p[0] === S.c) || PAISES[0])[1]);
