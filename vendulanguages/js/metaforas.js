@@ -1,7 +1,7 @@
 /* ── LAS CINCO FIGURAS: cada pieza de gramática es un objeto del diner que se toca, y dice con qué figura se explica ── */
 const META = {};
 let FIGA = '';
-JUEGO.meta = async p => { verTicket(); narra(''); $('#globo').hidden = true; FIGA = p.fig; escenario({ f: CURSO.base, q: CURSO.guia }); $('#app').classList.add('enmeta'); try { await META[p.m](p); } finally { $('#app').classList.remove('enmeta'); } };
+JUEGO.meta = async p => { verTicket(); narra(''); $('#globo').hidden = true; FIGA = p.fig; const U = uniDe(CLASES(S.x, S)[window.PASO?.[0] || 0].id); escenario({ f: U.base || CURSO.base, q: U.guia || CURSO.guia }); $('#app').classList.add('enmeta'); try { await META[p.m](p); } finally { $('#app').classList.remove('enmeta'); } };
 const taller = (tx, h, cl, hz) => panel(`${FIGA ? `<p class="fig"><b>${FIG[FIGA][0]}</b> ${FIG[FIGA][1]}</p>` : ''}<p class="orden met">${tx}</p>${haz(hz)}<div class="taller ${cl}">${h}</div><p class="pista v" aria-live="polite">&nbsp;</p><div class="pie"></div>`, 'meta');
 const pie = async (t = _('Entendido')) => { GUIA = null; pideHaz(''); $('.pie').innerHTML = `<button class="gr" id="sg">${t}</button>`; await clic('#sg'); };
 const di = t => { $('.pista').textContent = t; };
@@ -110,5 +110,5 @@ META.tatuaje = async p => {
     k0 = k; window.RESP = `.elige [data-k="${k}"]`; $('.ttat .ft').textContent = '___ ' + resto; $('.pista').innerHTML = '&nbsp;'; $('.elige').style.opacity = 1;
     await new Promise(r => { $('.elige').onclick = async v => { const b = v.target.closest('[data-k]'); if (!b) return; if (b.dataset.k !== k) { fx('mal'); di(k === 'ser' ? _('Eso no se quita con agua: es parte de quién es. Tatuaje.') : _('Eso cambia: hoy sí, mañana quién sabe. Pegatina.')); return; } $('.elige').onclick = null; $('.ttat .ft').textContent = t; $('.mar_').insertAdjacentHTML('beforeend', `<i class="${k}">${t}</i>`); fx('sello'); di(es); await habla(p.q, t); r(); }; });
   }
-  window.RESP = ''; $('.elige').innerHTML = `<button class="gr" id="agua">${_('Echarle agua')}</button>`; pideHaz(_('Toca el botón: a ver qué se queda.')); await clic('#agua'); fx('viento'); $('.piel').classList.add('moja'); await espera(900); di(_('ESTAR se fue con el agua. SER sigue ahí.')); await pie();
+  window.RESP = ''; $('.elige').innerHTML = `<button class="gr" id="agua">${_('Echarle agua')}</button>`; pideHaz(_('Toca el botón: a ver qué se queda.')); await clic('#agua'); $('.elige').innerHTML = ''; fx('viento'); $('.piel').classList.add('moja'); await espera(900); di(_('ESTAR se fue con el agua. SER sigue ahí.')); await pie();
 };

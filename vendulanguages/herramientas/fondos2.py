@@ -191,3 +191,4 @@ E.update(recepcion=(recepcion, (0, -4.6, 2.9), (0, 4, 2.75), 34, (.42, .3, .6), 
 E['marea'][0].luz = 'sol'
 for _l in ('merida', 'maracaibo', 'margarita', 'canaima'): E['p_' + _l] = ((lambda l=_l: bus(l)), (0, -4.6, 2.7), (0, 4, 2.85), 32, (.65, .8, .95), .7)
 E.update(s_letrero=(letrero, (0, -3.4, 3.4), (0, 4, 3.45), 38, (.7, .6, .4), .4), s_valle=(valle, (0, -7, 3.6), (0, 20, 3.6), 32, (.55, .8, 1), .8), s_postal=((lambda: valle(True)), (0, -7, 3.6), (0, 20, 3.6), 32, (.55, .8, 1), .8)); E['s_postal'][0].luz = 'sol'
+E['p_casab'] = ((lambda: bus('casa')), (0, -4.6, 2.7), (0, 4, 2.85), 32, (.65, .8, .95), .7)                       # tu casa, vista desde la puerta del bus

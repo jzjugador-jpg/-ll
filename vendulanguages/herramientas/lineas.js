@@ -33,6 +33,7 @@ const PASO = {
 const paso = p => { if (!PASO[p.k]) throw Error('paso sin voz: ' + p.k); PASO[p.k](p); };
 for (const x of X) { global.S = { x, n: '{N}', d: 0, h: [], o: [] }; for (const fin of ['si', 'no']) for (const c of H.CLASES(x, { ...S, fin })) c.pasos.forEach(paso); yo(VAR[x].pide || ''); add(x, COMUN.hola); }
 const lista = v => (Array.isArray(v[0]) || !v.length) ? vin(v) : 0; H.PROLOGO.forEach(v => v.k ? paso(v) : vin([v])); H.SECRETO.forEach(v => v.k ? paso(v) : vin([v]));
+UNIDADES.forEach(u => vin(u.secreto));
 /* lo que se oye en el mapa y al terminar */
 add(CURSO.guia, CURSO.saludo); add(CURSO.guia, CURSO.pregunta); Object.values(VOCAB).flat().forEach(k => yo(CARTA[k].t)); Object.entries(PERDIDOS).forEach(([k, v]) => { add(k, v[0]); yo(v[0]); });
 if (es) { yo('¡Qué linda! Es mía.'); add('avila', 'Es mía.'); } else { ['dot'].forEach(q => add(q, 'What do you want?')); }

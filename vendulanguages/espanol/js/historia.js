@@ -31,7 +31,7 @@ const CLASES = (x, s = {}) => {
       ['bus', 'burro', '', '¡¿Soy un burro?!', 'I’m a donkey?!', { voz: 'wilmer', nar: 'It wasn’t advertising. Here, whatever you say in Spanish comes true. Word for word.', peli: 'burro' }],
       ['bus', 'burro', '', '¡No, no, no! ¡Soy Wilmer!', 'No, no, no! I’m Wilmer!', { voz: 'wilmer' }],
       ['bus', 'wilmer', '', 'Soy Wilmer.', 'I’m Wilmer.', { nar: 'Saying your name turns you back into you. Remember that.', fx: 'magia' }] ] },
-    { k: 'meta', m: 'etiqueta', fig: 'simil', cosas: ['icecream', 'key', 'hat'], tx: '“Soy” is like the name tag on your chest: whatever you write after it, that’s what you are. Try three.' },
+    { k: 'meta', m: 'etiqueta', fig: 'simil', cosas: ['icecream', 'key', 'hat'], tx: '“Soy” is like a name tag: whatever you write on it, you are. Try three.' },
     { k: 'cartas', f: 'arepera', q: 'chela', di: ['¿Quién eres?', 'Who are you?'], meta: 'Answer her: tell her your name.', mano: ['hello', 'soy', 'name'], ok: ['soy:name'], pista: 'First the name tag (soy), then your name.',
       bien: [['arepera', 'chela', '', '¡Mucho gusto, mi amor!', 'Nice to meet you, my love!', { nar: 'You’re table seven now. You don’t get to choose.', fx: 'sello' }]] },
     { k: 'meta', m: 'genero', fig: 'personificacion', cosas: ['hat', 'apple', 'icecream', 'arepita', 'key'], tx: 'In Spanish every thing hangs from one of two hangers, UN or UNA. It was like that before you got here. Don’t argue with the furniture.' },
@@ -63,7 +63,7 @@ const CLASES = (x, s = {}) => {
       ['bus', 'aurora', '', '¡Es como un horno!', 'It’s like an oven!', { nar: 'With COMO it only looks like one. That’s why the bus didn’t turn into an oven. You’re welcome.', fig: 'simil', c: 'calor' }],
       ['bus', 'wilmer', '', 'Soy de Maracaibo.', 'I’m from Maracaibo.', { nar: 'Wilmer sighs. He’s only making conversation.', c: 'calor' }],
       ['p_maracaibo', 'wilmer', 'w', '¡¿Maracaibo?!', 'Maracaibo?!', { nar: 'The bus door was listening. It opens to the place you say you’re from. The bus, sadly, doesn’t fit through its own door.', fx: 'puerta', c: 'calor' }] ] },
-    { k: 'meta', m: 'hilo', fig: 'metafora', items: [['wilmer', 'Maracaibo', 'Soy de Maracaibo.', 'p_maracaibo'], [X, v.de, `Soy de ${v.de}.`], ['yo', '{C}', 'Soy de {C}.', 'p_casa']], tx: 'DE is a rubber band. One end is on you, the other on the place you came from. However far you go, it pulls.' },
+    { k: 'meta', m: 'hilo', fig: 'metafora', items: [['wilmer', 'Maracaibo', 'Soy de Maracaibo.', 'p_maracaibo'], [X, v.de, `Soy de ${v.de}.`], ['yo', '{C}', 'Soy de {C}.', 'p_casab']], tx: 'DE is a rubber band. One end is on you, the other on the place you came from. However far you go, it pulls.' },
     { k: 'cartas', f: 'bus', q: 'wilmer', cara: 'w', calor: 1, di: ['¡Calor! ¡Calor! ¡Calor!', 'Hot! Hot! Hot!'], meta: 'The air conditioning died in 1994. The door opens to any place you say: pick the one up in the mountains.', mano: ['soy', 'eres', 'de', 'merida', 'maracaibo', 'margarita'], ok: ['soyde:merida', 'eresde:merida'], pista: 'Person, rubber band, and the place with the snowy peaks.',
       bien: [['p_merida', 'wilmer', 'w', '¡Achís!', 'Achoo!', { nar: 'Snow comes in. ACHÍS is what a sneeze sounds like in Spanish. Noses have accents too.', fig: 'onomatopeya', peli: 'merida' }], ['p_merida', 'aurora', '', '¡Mi casa!', 'My home!', { nar: 'Aurora waves at someone inside. Then the door shuts on her hat.', c: 'nieve', fx: 'puerta' }]] },
     { k: 'random', de: 1 },
@@ -74,7 +74,7 @@ const CLASES = (x, s = {}) => {
     { k: 'cartas', f: 'calle', q: 'aurora', di: ['Mmm. Hola.', 'Hmm. Hello.'], meta: 'She was looking through her binoculars at noon. Break the ice: ask where she’s from.', mano: ['de', 'donde', 'quien', 'eres', 'soy', 'merida'], ok: ['donde'], pista: 'In Spanish the rubber band goes in front: DE DÓNDE…',
       bien: [['calle', 'aurora', '', 'Soy Aurora. Soy de Mérida.', 'I’m Aurora. I’m from Mérida.', { nar: 'She counts birds. Today she counted forty-one birds and minus one mountain.' }], ['calle', 'aurora', '', 'Una persona. Con un libro.', 'A person. With a book.', { fx: 'uh', nar: 'That’s what she saw in front of El Ávila at twelve o’clock.' }]] },
     { k: 'charla', f: 'calle', q: 'aurora', tx: 'Aurora lowers her binoculars. She wants to talk to you.', turnos: [
-      { t: '¿De dónde eres?', es: 'Where are you from?', r: [['Soy de {C}.', '', 'Soy de {C}.']], ve: 'p_casa', luego: ['¡Hola, casa!', 'Hello, home!'], nar: 'There it is, three steps away. It smells like your kitchen. But your backpack doesn’t fit through the door. Strange. It’s a small backpack.' },
+      { t: '¿De dónde eres?', es: 'Where are you from?', r: [['Soy de {C}.', '', 'Soy de {C}.']], ve: 'p_casab', luego: ['¡Hola, casa!', 'Hello, home!'], nar: 'There it is, three steps away. It smells like your kitchen. But your backpack doesn’t fit through the door. Strange. It’s a small backpack.' },
       { t: '¿Eres de Caracas?', es: 'Are you from Caracas?', r: [['No, no soy de Caracas.'], ['¡Sí, soy de Caracas!']], luego: ['Ajá.', 'Uh-huh.'] },
       { t: 'Una persona con un libro.', es: 'A person with a book.', tuyo: 'Ask her who it was.', r: [['¿Quién es?'], ['¿De dónde es?']], luego: ['No sé. Una persona nueva.', 'I don’t know. A new person.'] } ] },
     { k: 'escena', b: [
@@ -137,7 +137,7 @@ const CLASES = (x, s = {}) => {
       ...(s.fin === 'si' ? [['arepera', X, '', 'Soy feliz aquí.', 'I’m happy here.', { fx: 'magia', nar: `${v.nom} stays. Chela is already looking for an apron its size.` }]] : [['calle', X, '', 'Adiós, mesa siete.', 'Goodbye, table seven.', { fx: 'magia', nar: `${v.nom} leaves with no hard feelings. Not every lunch is this polite.` }]]),
       ['arepera', 'chela', '', 'Mesa siete. Pagada.', 'Table seven. Paid.', { ticket: 'pagado', fx: 'sello' }],
       ['calle', 'nelson', '', '¿Un helado? Es tuyo.', 'An ice cream? It’s yours.', { y: ['icecream'], nar: 'He knew all along. He wanted to see if you’d learn to say something else.' }],
-      ['p_casa', 'chela', '', '¡Adiós, mi amor!', 'Goodbye, my love!', { fx: 'puerta', nar: 'You say where you’re from, and now the backpack fits through the door.' }] ] }
+      ['p_casab', 'chela', '', '¡Adiós, mi amor!', 'Goodbye, my love!', { fx: 'puerta', nar: 'You say where you’re from, and now the backpack fits through the door.' }] ] }
   ], gancho: '' },
 
   /* ═════════════ UNIDAD 2 · EL MAR SE FUE ═════════════
@@ -177,11 +177,11 @@ const CLASES = (x, s = {}) => {
       ['playa', 'pancho', '', `Hay ${N} en la playa.`, `There’s ${v.es} on the beach.`, { nar: 'Pancho was making small talk.' }],
       ['playa', X, '', 'Hola, mesa siete.', 'Hello, table seven.', { fx: 'magia', nar: `But he made it in Spanish. So now there is ${v.es} on the beach. You two have met.` }],
       ['playa', 'tito', 'w', '¡Hay mucho sol!', 'There’s so much sun!', { c: 'calor', nar: 'Whatever you say there is, there is. Tito should really stop talking.' }] ] },
-    { k: 'meta', m: 'telon', fig: 'metafora', cosas: ['coco', 'hamaca', 'gafas'], tx: 'HAY is a curtain. It opens and whatever you say appears. One thing or a thousand: the curtain never changes.' },
+    { k: 'meta', m: 'telon', fig: 'metafora', cosas: ['coco', 'hamaca', 'gafas'], tx: 'HAY is a curtain: it opens, and whatever you say appears. One thing or a thousand.' },
     { k: 'cartas', f: 'playa', q: 'tito', cara: 'w', calor: 1, di: ['¡Quiero dormir!', 'I want to sleep!'], meta: 'Tito has been standing since dawn, waiting for the tide. Make there be somewhere to lie down.', mano: ['hay', 'un', 'una', 'hamacab', 'cocob', 'es'], ok: ['hay:hamacab'], pista: 'Open the curtain (hay), pick the hanger (un or una) and say the thing.',
       bien: [['playa', 'tito', '', '¡Ay, qué rico!', 'Oh, that’s nice!', { y: ['hamaca'], fx: 'magia', nar: 'He’s asleep before he finishes the sentence. The captain goes down with his hammock.' }]] },
     { k: 'random', de: 6 },
-    { k: 'meta', m: 'caja', fig: 'personificacion', cosa: 'coco', mueble: 'cava', tx: 'HAY makes things appear. ESTÁ points at where they are. Move the coconut around and listen.' },
+    { k: 'meta', m: 'caja', fig: 'personificacion', cosa: 'coco', mueble: 'cava', tx: 'HAY makes things appear. ESTÁ tells you where they are.' },
     { k: 'busca', de: 'posada', tx: 'The guest in room four left things all over the inn. Pancho saw everything. He’s retired; what else is he going to do?' },
     { k: 'charla', f: 'playa', q: 'tito', tx: 'Tito wakes up. For one second he’d forgotten.', turnos: [
       { t: '¿Dónde está mi bote?', es: 'Where’s my boat?', r: [['Está en la playa.'], ['No sé.']], luego: ['¡Un bote en la playa!', 'A boat on the beach!'], nar: 'He says it the way other people say “a fish in a tree”.' },
@@ -275,7 +275,7 @@ const UNIDADES = [
     caso: () => 'Who took El Ávila?', papel: () => 'MISSING<br>El Ávila, 2.765 m<br>«Es mía»', sello: 'DEVUELTO', sosp: [['wilmer', 'Wilmer', 6, 5, -4], ['aurora', 'Aurora', 68, 4, 3], ['nelson', 'Nelson', 5, 58, 3], ['chela', 'Chela', 69, 58, -3]],
     reglas: [['Whatever you say in Spanish comes true.', 'Word for word.'], ['Saying your name', 'turns you back into you.'], ['Without the mountain,', 'nobody finds north and every bus comes back.']],
     final: 'It was you, {N}', finalTx: 'You arrived with one phrase and stole a mountain. You leave with a conversation, and gave it back.', secreto: SECRETO },
-  { id: 2, ids: [5, 6, 7, 8], pal: 'es2', amb: 'playa', base: 'posada', img: 'e2', n: 'El mar se fue', lugar: 'An inn on Margarita Island', d: 'The time, what there is, where it is and how you feel', entrar: 'Walk into the inn', intro: 'The sea left a note on the door: BACK AT FIVE. It didn’t say which day.', cerrado: 'Case closed. The tide’s in.', gancho: 'The sea left. It wrote a note.',
+  { id: 2, ids: [5, 6, 7, 8], pal: 'es2', amb: 'playa', base: 'posada', guia: 'marisol', img: 'e2', n: 'El mar se fue', lugar: 'An inn on Margarita Island', d: 'The time, what there is, where it is and how you feel', entrar: 'Walk into the inn', intro: 'The sea left a note on the door: BACK AT FIVE. It didn’t say which day.', cerrado: 'Case closed. The tide’s in.', gancho: 'The sea left. It wrote a note.',
     caso: () => 'Why did the sea leave?', papel: () => 'VUELVO<br>A LAS CINCO<br>— El mar', sello: 'PAGADO', caja: 'Marisol brings out the lost and found. Something in there is humming.', centro: 'mar', quien: 'El mar', sosp: [['marisol', 'Marisol', 6, 5, -4], ['tito', 'Tito', 68, 4, 3], ['pancho', 'Pancho', 5, 58, 3], ['X', '', 69, 58, -3]],
     reglas: [['The time you say', 'is the time it is.'], ['What you say there is,', 'there is.'], ['SOY stays forever.', 'ESTOY wears off.']],
     final: 'It was tired, {N}', finalTx: 'It didn’t want photos or fish. It wanted “¿Cómo estás?”. And you knew how to say it.',

@@ -31,6 +31,7 @@ const tarea = () => p.evaluate(fin => {
   if (q('.ptas')) return v(q('.pta:not(:disabled)')) ? { a: 'puertas', n: 'puertas' + document.querySelectorAll('.pta:disabled').length } : { a: 'nada' }; if (q('.quienes')) return v(q('.quienes button:not(:disabled)')) ? { a: 'quienes', n: 'quienes' + document.querySelectorAll('.quienes .ida').length } : { a: 'nada' }; if (q('.bandeja')) return { a: 'reparto' };
   for (const s of ['#sig', '#va', '#sg', '#s2', '#ab', '#ot']) if (v(q('#pan ' + s))) return { a: 'clic', s: '#pan ' + s, n: s + (q('.orden') ? 'x' : '') }; return { a: 'nada' };
 }, fin);
+let ULTIMO = '';
 for (const c of cl.split(',')) {
   if (c !== '1' || !cl.startsWith('1')) await p.evaluate(c => { S.h = [1, 2, 3, 4, 5, 6, 7].filter(i => i < c); S.c ||= PAISES[0][0]; inicioClase(c - 1); }, +c); let quieto = 0;
   for (;;) {
@@ -46,8 +47,8 @@ for (const c of cl.split(',')) {
       if (t.a === 'rasca') { const b = await p.locator('canvas').boundingBox(); await p.mouse.move(b.x + 8, b.y + 30); await p.mouse.down(); for (let y = 24; y < b.height; y += 24) await p.mouse.move(b.x + ((y / 24) % 2 ? b.width - 8 : 8), b.y + y, { steps: 9 }); await p.mouse.up(); await p.waitForTimeout(250); await foto(String(n++).padStart(3, '0') + '-limpio'); }
       if (t.a === 'puertas' || t.a === 'quienes') { const B = p.locator(t.a === 'puertas' ? '.pta:not(:disabled)' : '.quienes button:not(:disabled)'); await B.nth(Math.floor(Math.random() * await B.count())).click(o); await p.waitForTimeout(130); if (t.a === 'quienes' && !vis.has('fallo') && await p.locator('.quienes small:not([hidden])').count()) { vis.add('fallo'); await sale('quienes-fallo'); await foto(String(n++).padStart(3, '0') + '-quienes-fallo'); } }
       if (t.a === 'reparto') { const s = await p.evaluate(() => { const T = globo; return 0; }); for (const q of await p.evaluate(() => REP[CLASES(S.x, S)[PASO[0]].pasos[PASO[1]].de || 1].q)) { await p.locator(`.cli[data-q="${q}"]`).click(o); await p.waitForTimeout(60); const tx = await p.locator('#globo .en').innerText(); const us = await p.evaluate(() => [...document.querySelectorAll('.bandeja .us')].map(e => e.dataset.n)); const ops = await p.evaluate(tx => { const R = REP[CLASES(S.x, S)[PASO[0]].pasos[PASO[1]].de || 1]; const m = /cansad/.test(tx) ? ['hamaca'] : /triste/.test(tx) ? ['icecream'] : /frío/.test(tx) ? ['abrigo'] : 0; return m || R.n.filter(n => tx.toLowerCase().includes(CARTA[n].t.toLowerCase())); }, tx); await p.locator(`.bandeja [data-n="${ops.find(x => !us.includes(x))}"]`).click(o); } if (!vis.has('rep')) { vis.add('rep'); await foto(String(n++).padStart(3, '0') + '-reparto'); } await p.click('#ofr', o); await p.waitForTimeout(150); }
-    } catch (e) { if (!/Timeout|detached|not visible/i.test(e.message)) E.push(f + ' ' + e.message.split('\n')[0]); }
-    if (Date.now() - D > +(process.env.TOPE || 240000)) { E.push('TIEMPO en ' + pk); await foto('tiempo-' + c); break; }
+    } catch (e) { ULTIMO = e.message.replace(/\s+/g, ' ').slice(0, 300); if (!/Timeout|detached|not visible/i.test(e.message)) E.push(f + ' ' + e.message.split('\n')[0]); }
+    if (Date.now() - D > +(process.env.TOPE || 240000)) { E.push('TIEMPO en ' + pk + ' ' + JSON.stringify(t).slice(0, 120) + ' ' + ULTIMO + ' ' + await p.evaluate(() => { const e = $('#ve') || $('#pan button'), r = e?.getBoundingClientRect(), x = r && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return x ? `${x.id}|${x.className}|${!!e.onclick}` : 'nada'; })); await foto('tiempo-' + c); break; }
   }
   await sale('res' + c); await foto(String(n++).padStart(3, '0') + `-c${c}-resultado`);
 }

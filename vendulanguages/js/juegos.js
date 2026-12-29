@@ -55,7 +55,7 @@ async function decir(ops, { tx = _('Escucha y repite'), q = 'yo', elige = false,
 }
 
 /* ── LAS CARTAS ── */
-const carta = (id, i, us) => { const c = CARTA[id]; return `<button class="carta c-${c.c} ${us ? 'us' : ''}" data-i="${i}" style="--r:${((i * 37) % 7 - 3) * .7}deg">${c.img ? c.k === 'P' ? lug(c.img) : im(c.img) : ''}<b>${esc(llena(c.t))}</b></button>`; };
+const carta = (id, i, us) => { const c = CARTA[id]; return `<button class="carta c-${c.c} ${us ? 'us' : ''}" data-i="${i}" style="--r:${((i * 37) % 7 - 3) * .7}deg">${c.img ? c.k === 'P' ? lug(c.img) : im(c.img) : ''}<b${llena(c.t).split(' ').some(w => w.length > 8) ? ' class="lar"' : ''}>${esc(llena(c.t))}</b></button>`; };
 async function mesa(p, { mano, gastadas = [], cab = '' }) {
   /* p: {f,q,cara,di,meta,ok,pista}. Devuelve {f,o,t,ids} */
   escenario({ f: p.f, q: p.q, cara: p.cara, oscuro: p.oscuro, calor: p.calor }); narra(''); globo(p.di[0], p.di[1], p.q); if (p.oscuro) fx('chispa');
@@ -98,7 +98,7 @@ JUEGO.mano = async p => {
 };
 
 /* ── LOS COLADOS: averiguar de dónde es cada uno y mandarlo a su puerta. Una sola pregunta por pantalla ── */
-const nomL = l => CARTA[l].t, puertaDe = (l, cl, tx, dis) => `<button class="pta ${cl}" data-l="${l}" ${dis ? 'disabled' : ''}>${lug('p_' + l)}<b>${nomL(l)}</b><span>${tx}</span></button>`;
+const lugE = l => CARTA[l].es.replace(/ \(.*/, ''), nomL = l => CARTA[l].t, puertaDe = (l, cl, tx, dis) => `<button class="pta ${cl}" data-l="${l}" ${dis ? 'disabled' : ''}>${lug('p_' + l)}<b>${nomL(l)}</b><span>${tx}</span></button>`;
 const despide = async (q, l, frase) => { fx('puerta'); escenario({ f: 'p_' + l, q, y: ['suitcase'], c: CARTA[l].frio ? 'nieve' : '' }); globo(frase, FR.soyde(l)[1], q); panel('', 'fino'); await habla(q, frase); globo(...FR.adios, q); await habla(q, FR.adios[0]); await espera(400); };
 JUEGO.maletas = async p => {
   /* 1) preguntando */
@@ -111,7 +111,7 @@ JUEGO.maletas = async p => {
     for (;;) {
       const l = await new Promise(r => { $('.ptas').onclick = v => { const b = v.target.closest('[data-l]'); if (b && !b.disabled) r(b.dataset.l); }; }); $('.ptas').onclick = null; $$('.pta').forEach(b => { b.disabled = true; }); fx('toque'); const t = (i < 2 ? FR.eresdeq(l) : FR.eresde(l))[0]; globo(t, '', 'yo'); await habla('yo', t);
       if (casa[q] === l) { se[q] = l; await despide(q, l, i < 2 ? COMUN.si : FR.soyde(l)[0]); break; }
-      globo(COMUN.no, FR.no[1], q); await habla(q, COMUN.no); no.add(l); pinta(); pideHaz(_('No es de {0}. Pregúntale por otro lugar.', CARTA[l].es));
+      globo(COMUN.no, FR.no[1], q); await habla(q, COMUN.no); no.add(l); pinta(); pideHaz(_('No es de {0}. Pregúntale por otro lugar.', lugE(l)));
     }
   }
   /* 2) deduciendo: cada uno da un dato y hay que decidir quién cruza cada puerta */
@@ -125,7 +125,7 @@ JUEGO.maletas = async p => {
     for (;;) {
       const q = await new Promise(r => { $('.quienes').onclick = v => { const e = v.target.closest('[data-q]'); if (e && !e.disabled) r(e.dataset.q); }; }); calla(); if (vive[q] === l) { fuera.add(q); fx('bien'); await despide(q, l, COMUN.si); break; }
       fx('mal'); const e = $(`.quienes [data-q="${q}"]`); $('small', e).hidden = false; e.classList.add('mal'); setTimeout(() => e.classList.remove('mal'), 500);
-      pideHaz(q === A ? _('Dijo que es de {0}. Aquí vive otro.', CARTA[a].es) : _('En {0} vive {1}, y {2} dijo que no es de {3}. ¿Qué lugar le queda?', CARTA[a].es, MAL.n[A], MAL.n[q], CARTA[q === B ? c : b].es)); habla(q, dato[q][0]);
+      pideHaz(q === A ? _('Dijo que es de {0}. Aquí vive otro.', lugE(a)) : _('En {0} vive {1}, y {2} dijo que no es de {3}. ¿Qué lugar le queda?', lugE(a), MAL.n[A], MAL.n[q], lugE(q === B ? c : b))); habla(q, dato[q][0]);
     }
   }
 };

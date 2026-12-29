@@ -1,4 +1,5 @@
 """Las escenas de la segunda tanda: Room 12 (inglés) y las dos unidades de Venezuela (español). cine.py ejecuta este archivo dentro de su propio espacio."""
+W, N = F.W, F.N
 def luces(s):
     s.lu = [(o, o.data.energy, tuple(o.data.color)) for o in bpy.data.objects if o.type == 'LIGHT']; w = bpy.context.scene.world.node_tree.nodes['Background'].inputs; s.wo = (tuple(w[0].default_value), w[1].default_value)
 def tono(s, m, col=None, q=0):
@@ -151,7 +152,7 @@ class regresa:
         K = 12; k = tr(i, 0, K); s.a.ver(i < K); y = 1.5 + 24 * k ** 2; s.a.raiz.location = (0, y, 1.6 + 1.6 * abs(math.sin(i * .78)) * (1 + 2.4 * k)); s.a.pose(k='-b' if i % 4 < 2 else '', sz=1 + .1 * math.sin(i * 1.56), al=100, ar=100, ab=10, ry=6 * math.sin(i))
         j = i - K; e = .001 if j < 0 else max(.02, sua(j / 7)) * (1 + .13 * bote(max(0, j - 7) / 10, 1.6) if j > 7 else 1); ver(s.g, j >= 0); A_ = Vector((0, 38.4, -1.8)); s.g.scale = (e, 1, e); s.g.location = (0, 0, -1.8 * (1 - e))
         for o, r in s.pt: t = max(0, j - 3) / 15; nada(o, j < 3 or t > 1); o.location = (r[0] * (8 + 9 * t), 33 - 4 * abs(r[1]), .5 + (1 + r[2]) * 6 * t); o.scale = [max(.05, 1 - t)] * 3
-        x, z = tiembla(i, K + 6, .16); camara(c, (x, -7, 3.6 + z), (0, 20, 3.9))
+        x, z = tiembla(i, K + 6, .16); c.data.lens = 36 + 12 * sua(tr(i, 2, K + 6)); camara(c, (x, -7, 3.6 + z), (0, 20, 4.3))
 # ══ EL MAR SE FUE ══
 @esc(30, F.playa, (.55, .8, 1), .75)
 class cinco:
@@ -194,7 +195,7 @@ class tapon:
         K = 16; j = i - K; h = sua(tr(i, 0, K - 1)); b = bote(max(0, j) / 10, 2) if j >= 0 else 0
         if j < 0: s.m.pose(k='-b' if i % 4 < 2 else '', rz=i * i * 6, sx=1 - .62 * h, sz=1 + .3 * h, dz=-1.7 * h, al=120, ar=120, ab=10)
         else: s.m.pose(k='-b' if j % 5 < 3 else '', sx=1 + .22 * b, sz=1 - .3 * b, dz=.4 * abs(math.sin(j * .6)) * math.exp(-j * .15), al=80, ar=80, ab=16)
-        k = tr(i, 10, K); z = 7 - 4.9 * k * k if j < 0 else 2.0 + .9 * math.sin(min(1, j / 7) * math.pi); xx = 0 if j < 0 else 1.05 * sua(j / 7); ver(s.c, i >= 10); s.c.scale = (.34, .34, .34); s.c.location = (xx, 1.75 if j < 0 else 1.3, z if j < 7 else 1.95); s.c.rotation_euler = (0, math.radians(0 if j < 0 else 360 * sua(j / 7)), 0)
+        k = tr(i, 10, K); z = 7 - 4.9 * k * k if j < 0 else 2.0 + .9 * math.sin(min(1, j / 7) * math.pi); xx = 0 if j < 0 else .55 * sua(j / 7); ver(s.c, i >= 10); s.c.scale = (.34, .34, .34); s.c.location = (xx, 1.75 if j < 0 else 1.3, z if j < 7 else 1.95); s.c.rotation_euler = (0, math.radians(0 if j < 0 else 360 * sua(j / 7)), 0)
         for q in (s.mi, s.t): a = j > 1; q.pose(k='-b' if a else '-w', al=130 if a else 95, ar=130 if a else 95, ab=16, dz=.5 * abs(math.sin(j * .7)) * math.exp(-j * .05) if a else 0, dx=0 if a else .03 * (-1) ** i)
         for o, r in s.pt:
             if j < 0: nada(o, False); a = r[0] * 3.14 + i * (.35 + .5 * h); ra = (1.7 - 1.0 * h) * (.5 + .5 * abs(r[1])); o.location = (ra * math.cos(a), 2.5 + ra * .55 * math.sin(a), 1.9 + abs(r[2]) * 1.6 * (1 - .4 * h))
@@ -203,10 +204,10 @@ class tapon:
 @esc(32, F.playa, (.55, .8, 1), .75)
 class marea:
     """Las cinco. El mar vuelve."""
-    def __init__(s): s.ag = grupo(lambda: (F.caja(0, 30, -.02, 70, 46, .16, '#16A6C0', .02, brillo=.08), [bola(-9 + q * .75, 7.1 + .25 * math.sin(q * 1.7), .06, .42, W, (1.5, .8, .5), tx='tela') for q in range(25)])); s.o = grupo(lambda: ([bola(-9 + q * .9, 0, .5, .95, '#1FB4CC', (1.2, .9, 1.1), brillo=.1) for q in range(21)], [bola(-9 + q * .6, -.35, 1.35 + .12 * math.sin(q * 2), .36, W, tx='tela') for q in range(31)])); s.m = Muneco('mar', ('', '-b')).pon(.9, 11, 0, .95); s.t = Muneco('tito', ('', '-b', '-w')).pon(-1.0, 1.4, SUELO, .5, 8); s.b = F.barco(-1.2, 8.6, '#E8573E', 10, 0, .9, 'SIN MAR'); s.p = Muneco('pancho', ('', '-b')).pon(1.5, 2.2, SUELO - .15, .42, -14)
+    def __init__(s): s.ag = grupo(lambda: (F.caja(0, 30, -.02, 70, 46, .16, '#16A6C0', .02, brillo=.08), [bola(-9 + q * .75, 7.1 + .25 * math.sin(q * 1.7), .06, .42, W, (1.5, .8, .5), tx='tela') for q in range(25)])); s.o = grupo(lambda: ([bola(-9 + q * .9, 0, .5, .95, '#1FB4CC', (1.2, .9, 1.1), brillo=.1) for q in range(21)], [bola(-9 + q * .6, -.35, 1.35 + .12 * math.sin(q * 2), .36, W, tx='tela') for q in range(31)])); s.m = Muneco('mar', ('', '-b')).pon(.15, 11, 0, 1.25); s.t = Muneco('tito', ('', '-b', '-w')).pon(-1.4, 1.4, SUELO, .46, 12); s.b = F.barco(-1.2, 8.6, '#E8573E', 10, 0, .9, 'SIN MAR'); s.p = Muneco('pancho', ('', '-b')).pon(1.6, 1.8, SUELO - .15, .42, -14)
     def mueve(s, i, c):
         k = sua(tr(i, 2, 18)); y = 42 * (1 - k); s.ag.location = (0, y, 0); v = math.sin(math.pi * min(1, k * 1.02)); s.o.location = (.4 * math.sin(i), 7.6 + y, -1.1 + 1.15 * v); s.o.scale = (1, 1, .6 + .9 * v); f = sua(tr(i, 15, 20))
         s.b.rotation_euler = (math.radians(18 * (1 - f) + 5 * math.sin(i * .7) * f), math.radians(9 * (1 - f) + 6 * math.sin(i * .5) * f), math.radians(10)); s.b.location = (-1.2, 8.8, .28 * f + .1 * math.sin(i * .7) * f)
-        s.m.raiz.location = (.9, 12, -2.6 + 4.9 * sua(tr(i, 14, 21)) + .12 * math.sin(i * .8)); s.m.pose(k='-b' if i % 6 < 3 else '', al=40, ar=130 + 18 * math.sin(i * 1.3), ab=14, ry=5 * math.sin(i * .6))
+        s.m.raiz.location = (.15, 12, -3.2 + 6.6 * sua(tr(i, 14, 21)) + .12 * math.sin(i * .8)); s.m.pose(k='-b' if i % 6 < 3 else '', al=40, ar=130 + 18 * math.sin(i * 1.3), ab=14, ry=5 * math.sin(i * .6))
         a = i > 12; s.t.pose(k='-w' if 4 < i < 14 else '-b', al=130 if a else 60 if i > 4 else 0, ar=130 if a else 60 if i > 4 else 0, ab=16, dz=.55 * abs(math.sin(i * .75)) if a else 0, hz=0); s.p.pose(k='-b' if i % 5 < 2 and a else '', al=90 if a else 0, ar=90 if a else 0, dz=.3 * abs(math.sin(i * .9)) if a else 0)
         x, z = tiembla(i, 16, .09); camara(c, (x, -4.8, 2.6 + z), (0, 5, 2.4))
