@@ -61,3 +61,4 @@ button.blo{cursor:grab;touch-action:none;z-index:3}.lev{z-index:9!important;curs
 :root[data-curso=ja] :is(.blo b,.fr_ b,.burs b,.gira b){font-family:Atk,"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}
 @media(prefers-reduced-motion:reduce){.teatro *,.teatro *::before,.teatro *::after{animation:none!important;transition-duration:.01s!important}}
 .dedo{position:absolute;left:0;top:0;z-index:20;pointer-events:none;color:var(--crema);filter:drop-shadow(0 0 2px #000) drop-shadow(0 5px 6px #000a);opacity:0;margin:0 0 0 -16px}.dedo .ic{width:56px;height:56px}
+.cta{pointer-events:none;top:72px}@container(max-height:640px){.tma .ver_.gr_{height:min(330px,calc(83cqh - 162px))}.mandos .blo{--fb:18px;font-size:18px}.op3 button{scale:.9}}

@@ -9,7 +9,7 @@ Una sola aplicación con cuatro idiomas, para personas de 16 años en adelante. 
 | Francés (`cursos/fr`) | español | «El croissant», una panadería de París | 4 |
 | Japonés (`cursos/ja`) | español | «Kaeru», una estación de pueblo a las 5:55 | 4 |
 
-Al abrir se elige idioma; se cambia con el botón de arriba (`EN ▾`). Cada idioma guarda su avance aparte. `?c=en`, `?c=es`, `?c=fr` y `?c=ja` abren uno directamente, y `espanol/` sigue llevando al de español.
+Al abrir no hay menú ni logo: hay un mundo de plastilina sin pintar y cuatro palabras colgadas. Jalas una, se cumple y pinta el mundo (`js/entrada.js`, dibujos con `herramientas/entrada.py`). Así se elige idioma y se aprende la regla del juego. Se cambia con el botón de arriba (`EN ▾`). Cada idioma guarda su avance aparte. `?c=en`, `?c=es`, `?c=fr` y `?c=ja` abren uno directamente, y `espanol/` sigue llevando al de español.
 
 ## Qué es común y qué es de cada curso
 
@@ -32,7 +32,9 @@ Una clase alterna picos y descansos. `js/ritmo.js` pone los descansos: las pieza
 Cada clase va en 4 o 5 partes cortas y en todas se sigue el mismo orden: **palabras nuevas** (dibujo, sonido, «Lento», significado, cómo se pronuncia y un ejemplo), **reconocerlas**, **cómo funciona** (una sola idea con la frase desarmada, tres ejemplos y un «Ojo»), **práctica** (completar, ordenar, escuchar; siempre dice por qué) y solo entonces **la escena de la historia** donde hace falta. La clase empieza con un repaso de la anterior y termina con uno propio, que saca primero lo que más costó. Lo que se falla vuelve a salir una vez.
 
 - `cursos/<curso>/historia.js` tiene lo que pasa; `cursos/<curso>/guion.js`, en qué orden se enseña. Un número en el guion es un paso de la historia. `montaClases` (js/gramatica.js) los une.
-- `js/leccion.js` pinta las lecciones y `css/leccion.css` su aspecto. Papel claro = se estudia sin prisa; fondo oscuro = historia.
+- **Se explica moviendo cosas, no leyendo.** Cada explicación del guion tiene su escena en `cursos/<curso>/escenas.js` (la llave es el título) y `js/teatro.js` tiene las mecánicas: puente, tren, hueco, palanca, linterna… Una sola comparación por escena, y lo que se mueve es la comparación. El texto largo queda en el cuaderno.
+- `js/leccion.js` lleva el telón entre partes, las palabras que cuelgan y la práctica. Todo se arrastra o se toca. Lo que no tiene dibujo se actúa: `js/mimica.js` busca el gesto por el significado. Estilos en `css/teatro.css` y `css/cuerdas.css`.
+- `[CURSO=fr] node herramientas/escenas_ver.mjs CARPETA [ancho] [alto] [cuáles]` juega y fotografía las escenas. `FOTOS=no` acelera `prueba.mjs`.
 - El botón «?» de arriba abre el cuaderno (explicaciones y palabras de la clase). El de cada globo desarma la frase palabra por palabra. En verde, lo ya aprendido.
 - `node herramientas/audita.js en|es|fr|ja [todo]` recorre el curso y avisa de cualquier palabra o carta que se pida sin haberla enseñado. Tiene que decir «todo se enseña antes de pedirse». Antes de este cambio había 84 avisos.
 

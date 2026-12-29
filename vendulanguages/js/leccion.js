@@ -25,25 +25,33 @@ const sonido = (t, extra = '') => `<span class="suenan"><button class="rson" dat
 document.addEventListener('click', v => { const b = v.target.closest?.('[data-s],[data-l]'); if (!b || b.dataset.s === undefined && b.dataset.l === undefined || !b.closest('.leccion,.xmodal')) return; v.stopPropagation(); di_(b.dataset.s ?? b.dataset.l, b.dataset.l !== undefined); });
 const ejemplo = ([t, es]) => `<button class="ejem" data-s="${esc(llena(t))}">${ic('son')}<span><b>${esc(llena(t))}</b>${leeH(llena(t), 'i')}<small>${esc(llena(es))}</small></span></button>`;
 
-/* ── DÓNDE ESTOY: qué parte viene, para qué sirve en la historia y qué falta ── */
+/* ── EL TELÓN: entre parte y parte. Nada de listas: una frase, los banderines de lo que llevas y un cordón que abre el telón ── */
 JUEGO.parte = async p => {
-  window.PARTE = p; const id = VIAJE, c = CLASES(S.x, S)[window.PASO[0]], L = c.partes, i = p.i - 1; Musica.valle(1); if (i) fx('bien');
-  $('#app').classList.add('estudio'); globo(''); narra(''); verTicket(); quitaPeli();
-  panel(`<header class="lh"><small>${_('Clase {0}', c.id)} · ${esc(c.sub)}</small></header><div class="lc">${profe_('gg')}<h2>${i ? _('¡Parte {0} lista!', i) : _('Así va esta clase')}</h2><ol class="ruta_">${L.map((x, j) => `<li class="${j < i ? 'h' : j === i ? 'a' : ''}"><i>${j < i ? ic('ok') : j + 1}</i><span><b>${esc(x.n)}</b>${j === i ? `<small>${esc(llena(x.por))}</small>` : ''}</span></li>`).join('')}</ol></div><footer class="lp"><button class="gr" id="va">${i ? _('Seguir con la parte {0}', p.i) : _('Empezar')}</button>${i ? `<button class="tx" id="desc">${_('Descansar: seguiré justo aquí')}</button>` : ''}</footer>`, 'leccion');
-  const sale = await Promise.race([clic('#va').then(() => 0), ...(i ? [clic('#desc').then(() => 1)] : [])]); Musica.valle(0); if (id !== VIAJE) await new Promise(() => { }); cierraHoja(); if (sale) { portada('ruta'); await new Promise(() => { }); }
+  window.PARTE = p; const id = VIAJE, c = CLASES(S.x, S)[window.PASO[0]], L = c.partes, i = p.i - 1, x = L[i]; Musica.valle(1); if (i) fx('bien'); quitaPeli(); const tx = i ? _('Abrir la parte {0}', p.i) : _('Abrir el telón'); reparto([prof_()]);
+  tabla(`${_('Clase {0}', c.id)} · ${esc(c.sub)}`, i ? `<em>${_('¡Parte {0} lista!', i)}</em>` : '', `<div class="telo3"><i></i><i></i></div><div class="bande" aria-label="${p.i}/${p.de}">${L.map((y, j) => `<i class="${j < i ? 'h' : j === i ? 'a' : ''}">${j < i ? ic('ok') : j + 1}</i>`).join('')}</div><div class="anun"><b>${esc(x.n)}</b><span>${esc(llena(x.por))}</span></div><button class="cord" id="va" aria-label="${tx}"><i></i></button>`, _('Jala el cordón: se abre el telón.'), 'tel');
+  $('#pan .lh small').textContent = `${_('Clase {0}', c.id)} · ${c.sub}`; if (i) $('#pan .lp').insertAdjacentHTML('beforeend', `<button class="tx" id="desc">${_('Descansar: seguiré justo aquí')}</button>`); window.RESP = '#va'; if (!i) bot_($('.anun'), [{ transform: 'translateY(-160%)' }, { transform: 'none' }], { duration: 700 });
+  const sale = await Promise.race([new Promise(r => jala($('#va'), () => r(0))), ...(i ? [clic('#desc').then(() => 1)] : [])]); window.RESP = ''; Musica.valle(0); if (id !== VIAJE) await new Promise(() => { });
+  if (sale) { cierraHoja(); portada('ruta'); await new Promise(() => { }); } $('.tt').classList.add('abre_'); fx('viento'); fx('magia'); await espera(CALMA ? 100 : 1050); if (id !== VIAJE) await new Promise(() => { }); cierraHoja();
 };
 
-/* ── APRENDE: cada palabra, despacio: cómo suena, qué significa, un ejemplo y cuándo se usa ── */
+/* ── APRENDE: la palabra cuelga; la jalas, cae y se cumple: aparece la cosa o la actúan. Primero se ve, después se lee ── */
 JUEGO.aprende = async p => {
-  const F = p.w.map(ficha), id = VIAJE; Musica.valle(1); let i = 0, max = 0;
+  const F = p.w.map(ficha), id = VIAJE; Musica.valle(1); reparto([prof_(), 'yo']); let i = 0;
   while (i < F.length) {
-    const f = F[i], ult = i === F.length - 1; lamina(p.t || (F.some(x => /\s/.test(x.t)) && F.length < 5 && F.every(x => /[\s!?。]/.test(x.t)) ? _('Frases nuevas') : _('Palabras nuevas')), `<article class="voca ${f.g ? '' : 'sing'}">${f.g ? `<div class="vimg">${dibu(f)}</div>` : profe_()}<h2 class="vt">${esc(llena(f.t))}</h2>${leeH(llena(f.t))}<p class="ves">${esc(llena(f.es))}</p>${sonido(llena(f.t))}${f.n ? `<p class="vn">${esc(llena(f.n))}</p>` : ''}${f.ej ? `<small class="rot">${_('Por ejemplo')}</small>${ejemplo(f.ej)}` : ''}</article>`, `${i ? `<button class="tx2" id="atr">${_('Atrás')}</button>` : ''}<button class="gr" id="va">${ult ? _('Practicarlas') : _('Siguiente')}</button>`, i, F.length);
-    conocida(f.t); if (f.id && !DOM['v:' + f.id]) aprendio('v:' + f.id); if (i >= max) { max = i; di_(llena(f.t)); }
+    const f = F[i], ult = i === F.length - 1, t = llena(f.t); tabla(p.t || (F.some(x => /\s/.test(x.t)) && F.length < 5 && F.every(x => /[\s!?。]/.test(x.t)) ? _('Frases nuevas') : _('Palabras nuevas')), '', `<div class="mes_">${persona(prof_())}</div><button class="col3" style="--l:${largo([[f.t]]).toFixed(1)}"><i></i>${blo([f.t, 'pvqnx'[i % 5]])}</button>`, i ? _('Jala la siguiente.') : _('Jala la palabra y mira qué pasa.'), 'apr', i, F.length);
+    const C = $('.col3'), M = $('.mes_'); bot_(C, [{ transform: 'translateY(-110%)' }, { transform: 'none' }], { duration: 560 }); window.RESP = '.col3'; await new Promise(r => jala(C, r)); if (id !== VIAJE) await new Promise(() => { });
+    window.RESP = ''; hazT(''); fx('garra'); C.disabled = true; C.classList.add('cor'); const P = $('.per', M); cara(P, 1);
+    /* cae de verdad: hasta el suelo, se aplasta, y la palabra vuelve arriba mientras abajo se cumple */
+    if (!CALMA) { const y = M.getBoundingClientRect().bottom - C.getBoundingClientRect().bottom; bot_(P, [{ transform: 'none' }, { transform: 'translateX(-34%) rotate(-7deg)' }, { transform: 'translateX(-34%)' }], { duration: 340, fill: 'forwards' }); await C.animate([{ translate: '0 0' }, { translate: `0 ${y}px` }], { duration: 330, easing: 'cubic-bezier(.5,0,1,.7)', fill: 'forwards' }).finished.catch(() => { }); fx('sello'); zumba(25); polvo($('.blo', C), 14); await C.animate([{ translate: `0 ${y}px`, scale: '1 1' }, { translate: `0 ${y + 12}px`, scale: '1.25 .55' }, { translate: `0 ${y}px`, scale: '1 1' }], { duration: 210 }).finished.catch(() => { }); if (id !== VIAJE || !C.isConnected) await new Promise(() => { }); } else fx('sello');
+    C.getAnimations().forEach(a => a.cancel()); viaja([C], () => C.classList.add('cay')); const otra = mimica(M, f); conocida(f.t); if (f.id && !DOM['v:' + f.id]) aprendio('v:' + f.id); await Promise.race([di_(t), espera(2600)]); if (id !== VIAJE) await new Promise(() => { }); if (!C.isConnected) return;
+    const D = $('#pan .dic'); D.innerHTML = `<p class="sig_">${esc(llena(f.es))}</p>${f.n ? `<p class="nt_">${esc(llena(f.n))}</p>` : ''}${f.ej ? ejemplo(f.ej) : ''}`; bot_(D, [{ transform: 'scale(.7)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300 }); fx('ding');
+    M.insertAdjacentHTML('afterend', `<div class="son3">${sonido(t)}</div>`); M.onclick = () => { otra(); di_(t); };
+    $('#pan .lp').innerHTML = `${i ? `<button class="tx2" id="atr">${_('Atrás')}</button>` : ''}<button class="gr" id="va">${ult ? _('Practicarlas') : _('Siguiente')}</button>`; if (f.ej) conocida(f.ej[0]);
     const d = await Promise.race([clic('#va').then(() => 1), ...(i ? [clic('#atr').then(() => -1)] : [])]); if (id !== VIAJE) await new Promise(() => { }); i += d;
   }
   /* se comprueba al momento: oír y reconocer; luego, juntar cada una con lo suyo */
   const otros = (f, k) => mezcla([...new Set(F.filter(x => x.es !== f.es).map(x => x.es))]).slice(0, k), M = mezcla(F);
-  if (F.length > 1) await ejercita([...M.slice(0, Math.min(F.length, 3)).map(f => ['e', f.t, f.es, otros(f, 2), f]), ...(F.length > 3 ? [['p', M.slice(0, 5)]] : M.slice(0, 1).map(f => ['s', f, F.filter(x => x !== f)]))], _('Reconócelas'));
+  if (F.length > 1) await ejercita([...M.slice(0, Math.min(F.length, 3)).map((f, i) => i % 2 && F.length > 2 ? ['s', f, F.filter(x => x !== f && x.es !== f.es)] : ['e', f.t, f.es, otros(f, 2), f]), ...(F.length > 3 ? [['p', M.slice(0, 5)]] : M.slice(0, 1).map(f => ['s', f, F.filter(x => x !== f)]))], _('Reconócelas'));
   Musica.valle(0); cierraHoja();
 };
 
@@ -51,28 +59,34 @@ JUEGO.aprende = async p => {
 const cartel_ = p => `<article class="expl"><h2>${esc(p.t)}</h2><p class="ed">${esc(llena(p.d))}</p>${p.f ? `<div class="arma_">${p.f.map(([a, b, c]) => `<div class="c-${c || 'x'}"><b>${esc(llena(a))}</b>${leeH(llena(a), 'i')}<span>${esc(llena(b))}</span></div>`).join('')}</div>` : ''}${p.e ? `<small class="rot">${_('Tócalas para oírlas')}</small><div class="ejes">${p.e.map(ejemplo).join('')}</div>` : ''}${p.ojo ? `<p class="ojo"><b>${_('Ojo')}</b> ${esc(llena(p.ojo))}</p>` : ''}</article>`;
 JUEGO.explica = async p => { const id = VIAJE; Musica.valle(1); if (p.v) { aprendio('x:' + p.id); (p.e || []).forEach(e => conocida(e[0])); await teatro(p); if (id !== VIAJE) await new Promise(() => { }); Musica.valle(0); return cierraHoja(); } lamina(_('Cómo funciona'), cartel_(p), `<button class="gr" id="va">${_('Entendido')}</button>`); aprendio('x:' + p.id); (p.e || []).forEach(e => conocida(e[0])); if (p.e) di_(llena(p.e[0][0])); await clic('#va'); if (id !== VIAJE) await new Promise(() => { }); Musica.valle(0); cierraHoja(); };
 
-/* ── PRACTICA: siempre dice por qué. Lo que se falla vuelve a salir al final ── */
-const opcion = (t, i, f) => `<button data-i="${i}" class="op_">${f?.g ? `<span class="omi">${dibu(f)}</span>` : ''}<span><b>${esc(llena(t))}</b>${leeH(llena(t), 'i')}</span></button>`;
+/* ── PRACTICA: siempre dice por qué. Lo que se falla vuelve a salir al final. Todo cuelga, se arrastra o se engancha; lo que está mal se cae solo ── */
+const opcion = (t, i, f) => `<button data-i="${i}" class="op_ ${f ? 'cong' : ''}">${f ? `<span class="omi">${im(f)}</span>` : ''}<span><b>${esc(llena(t))}</b>${leeH(llena(t), 'i')}</span></button>`;
+/* el dibujo de un significado, si lo tiene: así las opciones son cosas y no renglones */
+const cosaDe = (c, es) => { for (const x of CLASES(S.x, S).slice(0, c)) for (const p of x.pasos) if (p.k === 'aprende') for (const w of p.w) { const f = ficha(w); if (f.es === es && f.g && f.g[0] !== '#' && !f.lug && !f.g.startsWith('p_')) return f.g; } return ''; };
+const letreros = (O, f = [], cl = '') => `<div class="ops_ ${cl} ${f.length && f.every(Boolean) ? 'fotos' : ''}">${O.map((o, i) => opcion(o, i, f.every(Boolean) && f[i])).join('')}</div>`, testigo = () => `<div class="tes">${persona(prof_())}</div>`;
 const EJ = {
   /* oír y reconocer el significado */
-  e([, t, es, no]) { const O = mezcla([es, ...no]); di_(llena(t)); return { q: _('¿Qué significa?'), h: `<div class="oye_">${sonido(llena(t))}<b class="tapada">${esc(llena(t))}</b>${leeH(llena(t))}</div><div class="ops_">${O.map((o, i) => opcion(o, i)).join('')}</div>`, ok: O.indexOf(es), fin: [t, es], n: O.length }; },
-  /* del significado a la palabra */
-  s([, f, otros]) { const O = mezcla([f, ...mezcla(otros).slice(0, 2)]); return { q: _('¿Cómo se dice «{0}»?', f.es), h: `${f.g ? `<div class="vimg chi">${dibu(f)}</div>` : ''}<div class="ops_">${O.map((o, i) => opcion(o.t, i)).join('')}</div>`, ok: O.indexOf(f), fin: [f.t, f.es] }; },
-  /* el hueco */
-  h([, t, es, ok, no, por]) { const O = mezcla([ok, ...no]), P = llena(t).split('___'); return { q: _('Completa la frase'), h: `<p class="hue_"><span>${esc(P[0])}</span><i id="hu">&nbsp;</i><span>${esc(P[1] || '')}</span></p><p class="hes">${esc(llena(es))}</p><div class="ops_ ${O.every(o => o.length < 10) ? 'cor' : ''}">${O.map((o, i) => opcion(o, i)).join('')}</div>`, ok: O.indexOf(ok), fin: [conHueco(t, ok), es], por, pon: ok }; },
+  e([, t, es, no]) { const O = mezcla([es, ...no]), G = O.map(o => cosaDe(window.PASO[0] + 1, o)); di_(llena(t)); return { q: _('¿Qué significa?'), h: `<div class="oye_">${sonido(llena(t))}<b class="tapada">${esc(llena(t))}</b>${leeH(llena(t))}</div>${letreros(O, G)}${G.every(Boolean) ? '' : testigo()}`, ok: O.indexOf(es), fin: [t, es], n: O.length }; },
+  /* del significado a la palabra: se actúa otra vez y hay que nombrarlo */
+  s([, f, otros]) { const O = mezcla([f, ...mezcla(otros).slice(0, 2)]); return { q: _('¿Cómo se dice «{0}»?', f.es), h: `<div class="mes_"></div>${letreros(O.map(o => o.t))}`, ok: O.indexOf(f), fin: [f.t, f.es], mim: f }; },
+  /* el hueco: la pieza se arrastra a su sitio */
+  h([, t, es, ok, no, por]) { const O = mezcla([ok, ...no]), P = llena(t).split('___'); return { q: esc(llena(es)), h: `${testigo()}<p class="hue_"><span>${esc(P[0])}</span><i id="hu" class="hoyo">&nbsp;</i><span>${esc(P[1] || '')}</span></p><div class="ops_ piez" style="--l:${largo(O.map(o => [o])).toFixed(1)}">${O.map((o, i) => blo([o, 'pvqnx'[i % 5]], `data-i="${i}"`, 'button')).join('')}</div>`, ok: O.indexOf(ok), fin: [conHueco(t, ok), es], por, pon: ok, hz: _('Arrastra al hueco la que falta.') }; },
   /* una pregunta sobre lo que se acaba de explicar */
-  q([, q, ok, no, por]) { const O = mezcla([ok, ...no]); return { q, h: `<div class="ops_">${O.map((o, i) => opcion(o, i)).join('')}</div>`, ok: O.indexOf(ok), por }; }
+  q([, q, ok, no, por]) { const O = mezcla([ok, ...no]); return { q: esc(llena(q)), h: `${testigo()}${letreros(O)}`, ok: O.indexOf(ok), por }; }
 };
+const bien_ = e => { fx('bien'); if (e) { polvo(e, 12); salto(e); } const P = $('.tes .per'); if (P) anima(P, 'j') || salto(P); }, mal_ = () => { fx('mal'); const P = $('.tes .per'); if (P) anima(P, 'n') || niega(P); };
 async function ejercita(L, tit, salta) {
-  const cola = L.map(e => [e, 0]), de = L.length; let n = 0; const id = VIAJE; let fallas = 0;
+  const cola = L.map(e => [e, 0]), de = L.length; let n = 0; const id = VIAJE; let fallas = 0; reparto([prof_()]);
   while (cola.length) {
     const [e, vez] = cola.shift(); let mal = 0; const cab = vez ? _('Una vez más') : tit, sal = salta && !n ? `<button class="tx" id="sal_">${_('Saltar el calentamiento')}</button>` : '';
     if (e[0] === 'o' || e[0] === 'p') mal = await (e[0] === 'o' ? ordena : pares)(e, cab, Math.min(n, de - 1), de);
     else {
-      const x = EJ[e[0]](e); lamina(cab, `<p class="preg_">${esc(x.q)}</p>${x.h}`, sal || `<p class="fb" aria-live="polite">&nbsp;</p>`, Math.min(n, de - 1), de); window.RESP = `.ops_ [data-i="${x.ok}"]`; let fuera = 0;
-      const S_ = $('#sal_'), espS = S_ ? new Promise(r => { S_.onclick = () => { fuera = 1; r(); }; }) : new Promise(() => { });
-      await Promise.race([espS, new Promise(r => { $('.ops_').onclick = v => { const b = v.target.closest('[data-i]'); if (!b || b.disabled) return; if (+b.dataset.i !== x.ok) { mal++; fx('mal'); b.disabled = true; b.classList.add('no'); $('.lp').innerHTML = `<p class="fb no" aria-live="polite">${x.por ? esc(llena(x.por)) : e[0] === 'e' ? _('Esa no. Escúchala otra vez.') : _('Esa no. Prueba con otra.')}</p>`; if (e[0] === 'e') di_(llena(e[1])); return; } $('.ops_').onclick = null; b.classList.add('si'); r(); }; })]); window.RESP = ''; if (id !== VIAJE) await new Promise(() => { }); if (fuera) return;
-      fx('bien'); if (x.pon) { $('#hu').textContent = x.pon; $('#hu').classList.add('ya'); } $('.oye_')?.classList.add('ve'); $$('.op_').forEach(b => { b.disabled = true; }); await dale(x.fin, x.por);
+      const x = EJ[e[0]](e); tabla(cab, x.q, x.h, x.hz || (e[0] === 'e' ? _('Escucha y jala la que es.') : _('Jala la que es.')), 'prax k-' + e[0], Math.min(n, de - 1), de); if (sal) $('#pan .lp').insertAdjacentHTML('beforeend', sal); window.RESP = `.ops_ [data-i="${x.ok}"]`; let fuera = 0; if (x.mim) mimica($('.mes_'), x.mim);
+      const S_ = $('#sal_'), espS = S_ ? new Promise(r => { S_.onclick = () => { fuera = 1; r(); }; }) : new Promise(() => { }); let B = null;
+      await Promise.race([espS, new Promise(r => { $$('.ops_ [data-i]').forEach(b => { const elige = () => {
+        if (b.disabled || B) return; if (+b.dataset.i !== x.ok) { mal++; mal_(); b.disabled = true; b.classList.add('no'); $('.lp').innerHTML = `<p class="fb no" aria-live="polite">${x.por ? esc(llena(x.por)) : e[0] === 'e' ? _('Esa no. Escúchala otra vez.') : _('Esa no. Prueba con otra.')}</p>`; if (e[0] === 'e') di_(llena(e[1])); return; } B = b; r(); };
+        mano_(b, e[0] === 'h' ? { toca: elige, suelta: (X, Y, dx, dy) => { if (dentroDe(X, Y, $('.hue_'), 26) || dy < -70) elige(); return false; } } : { eje: 'y', toca: elige, mueve: (X, Y, dx, dy) => { b.style.translate = `0 ${Math.max(0, Math.min(46, dy))}px`; return true; }, suelta: (X, Y, dx, dy) => { if (dy > 16) elige(); return false; } }); }); })]); window.RESP = ''; if (id !== VIAJE) await new Promise(() => { }); if (fuera) return;
+      if (x.pon) { const H = $('#hu'), a = B.getBoundingClientRect(), z = H.getBoundingClientRect(); fx('carta'); if (!CALMA) await B.animate([{ transform: 'none' }, { transform: `translate(${z.left + z.width / 2 - a.left - a.width / 2}px,${z.top + z.height / 2 - a.top - a.height / 2}px) scale(.9)` }], { duration: 240, easing: 'ease-in' }).finished.catch(() => { }); B.classList.add('fue'); H.textContent = llena(x.pon); H.className = 'ya'; bien_($('.hue_')); } else { B.classList.add('si'); bien_(B); } $('.ops_').classList.add('listo'); $('.oye_')?.classList.add('ve'); $$('.ops_ [data-i]').forEach(b => { b.disabled = true; }); await dale(x.fin, x.por);
     }
     if (id !== VIAJE) await new Promise(() => { }); const cl = e[0] === 'e' ? e[1] : e[0] === 's' ? e[1].t : ''; if (cl) { if (mal) DOM['w:' + cl] = 3; else if (DOM['w:' + cl]) DOM['w:' + cl]--; aprendio('hechos'); }
     if (mal) fallas++; if (mal && vez < 1) cola.push([e, vez + 1]); n++;
@@ -80,21 +94,28 @@ async function ejercita(L, tit, salta) {
   return fallas;
 }
 /* la respuesta buena, dicha y explicada: abajo, siempre en el mismo sitio */
-async function dale(fin, por) { $('.lp').innerHTML = `<div class="fb si"><b>${ic('ok')}${azar([_('¡Eso es!'), _('¡Bien!'), _('Correcto.')])}</b>${fin ? `<p><q>${esc(llena(fin[0]))}</q> ${lee_(llena(fin[0])) ? `<i>${esc(lee_(llena(fin[0])))}</i> ` : ''}= ${esc(llena(fin[1]))}</p>` : ''}${por ? `<p>${esc(llena(por))}</p>` : ''}</div><button class="gr" id="va">${_('Seguir')}</button>`; $('.lc .si')?.scrollIntoView({ block: 'nearest' }); if (fin) di_(llena(fin[0])); await clic('#va'); calla(); }
-/* poner las palabras en orden */
+async function dale(fin, por) { $('.lp').innerHTML = `<div class="fb si"><b>${ic('ok')}${azar([_('¡Eso es!'), _('¡Bien!'), _('Correcto.')])}</b>${fin ? `<p><q>${esc(llena(fin[0]))}</q> ${lee_(llena(fin[0])) ? `<i>${esc(lee_(llena(fin[0])))}</i> ` : ''}= ${esc(llena(fin[1]))}</p>` : ''}${por ? `<p>${esc(llena(por))}</p>` : ''}</div><button class="gr" id="va">${_('Seguir')}</button>`; if (fin) di_(llena(fin[0])); await clic('#va'); calla(); }
+/* poner las palabras en orden: son vagones, y con el último el tren se va */
 async function ordena([, t, es, por], cab, n, de) {
   const W = llena(t).replace(/\u00a0/g, ' ').split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)), pon = w => w.replace(/[.!?。？！、,;:¿¡«»]+/gu, ''), T = W.map(pon), M = mezcla(T.map((w, i) => i)); let k = 0, mal = 0;
-  lamina(cab, `<p class="preg_">${_('Arma la frase')}</p><p class="hes g">${esc(llena(es))}</p><div class="raya_"></div><div class="fichas_">${M.map(i => `<button data-i="${i}"><b>${esc(T[i])}</b>${leeH(T[i], 'i')}</button>`).join('')}</div>`, `<p class="fb">${_('Toca las palabras en orden.')}</p>`, n, de);
+  tabla(cab, esc(llena(es)), `<div class="raya_ via" style="--l:${(largo(T.map(w => [w])) - T.length * .8 + 4.2).toFixed(1)}"><div class="vag"><span class="loco"><i></i></span></div></div><div class="fichas_" style="--l:${Math.max(12, Math.max(...T.map(w => largo([[w]]))) * 2).toFixed(1)}">${M.map(i => blo([T[i], 'pvqnx'[i % 5]], `data-i="${i}"`, 'button')).join('')}</div>`, _('Engancha los vagones en orden.'), 'prax k-o', n, de);
   const sig = () => { window.RESP = `.fichas_ [data-i="${M.find(i => T[i] === T[k] && !$(`.fichas_ [data-i="${i}"]`).disabled)}"]`; }; sig();
-  await new Promise(r => { $('.fichas_').onclick = v => { const b = v.target.closest('[data-i]'); if (!b || b.disabled) return; const w = T[b.dataset.i]; if (w !== T[k]) { mal++; fx('mal'); if (!CALMA) b.animate([0, -6, 6, 0].map(x => ({ transform: `translateX(${x}px)` })), 220); const f = $('.lp .fb'); f.className = 'fb no'; f.textContent = k ? _('Después de «{0}» no va «{1}».', T[k - 1], w) : _('No empieza por «{0}».', w); if (mal > 1) f.textContent += ' ' + _('Va «{0}».', T[k]); return; } fx('carta'); b.disabled = true; $('.raya_').insertAdjacentHTML('beforeend', `<span>${esc(w)}</span>`); if (++k === T.length) { window.RESP = ''; $('.fichas_').onclick = null; r(); } else sig(); }; });
-  fx('bien'); await dale([t, es], por); return mal > 1;
+  await new Promise(r => { $$('.fichas_ [data-i]').forEach(b => { const va = () => {
+    if (b.disabled || k >= T.length) return; const w = T[b.dataset.i]; if (w !== T[k]) { mal++; mal_(); niega(b); $('#pan .lp').innerHTML = '<p class="fb no" aria-live="polite"></p>'; const f = $('.lp .fb'); f.textContent = k ? _('Después de «{0}» no va «{1}».', T[k - 1], w) : _('No empieza por «{0}».', w); if (mal > 1) f.textContent += ' ' + _('Va «{0}».', T[k]); return; }
+    b.disabled = true; const a = b.getBoundingClientRect(); $('.vag').insertAdjacentHTML('beforeend', blo([w, 'pvqnx'[b.dataset.i % 5]])); const v = $('.vag').lastElementChild, z = v.getBoundingClientRect(); fx('sello'); bot_(v, [{ transform: `translate(${a.left - z.left}px,${a.top - z.top}px)` }, { transform: 'none' }], { duration: 330 }); if (++k === T.length) { window.RESP = ''; r(); } else sig(); };
+    mano_(b, { toca: va, suelta: (X, Y, dx, dy) => { if (dentroDe(X, Y, $('.raya_'), 30) || dy < -60) va(); return false; } }); }); });
+  await espera(CALMA ? 0 : 380); fx('bien'); fx('viento'); $('.raya_')?.classList.add('anda'); $('.fichas_')?.classList.add('listo'); await dale([t, es], por); return mal > 1;
 }
-/* juntar cada palabra con lo que significa */
+/* juntar cada palabra con lo suyo: se lleva hasta allí o se toca una y luego la otra */
 async function pares([, F], cab, n, de) {
-  const A = mezcla(F.map((_, i) => i)), B = mezcla(F.map((_, i) => i)); let a = null, h = 0, mal = 0;
-  lamina(cab, `<p class="preg_">${_('Junta cada una con su significado')}</p><div class="pares_"><div>${A.map(i => `<button data-a="${i}"><b>${esc(llena(F[i].t))}</b>${leeH(llena(F[i].t), 'i')}</button>`).join('')}</div><div>${B.map(i => `<button data-b="${i}">${esc(llena(F[i].es))}</button>`).join('')}</div></div>`, `<p class="fb">${_('Toca una de la izquierda y luego su pareja.')}</p>`, n, de);
-  const sig = () => { const i = a ?? A.find(i => !$(`[data-a="${i}"]`).disabled); window.RESP = a === null ? `.pares_ [data-a="${i}"]` : `.pares_ [data-b="${i}"]`; }; sig();
-  await new Promise(r => { $('.pares_').onclick = v => { const x = v.target.closest('button'); if (!x || x.disabled) return; if (x.dataset.a) { a = +x.dataset.a; $$('.pares_ .s').forEach(e => e.classList.remove('s')); x.classList.add('s'); di_(llena(F[a].t)); return sig(); } const f = $('.lp .fb'); if (a === null) { f.textContent = _('Primero toca una de la izquierda.'); return; } const b = +x.dataset.b; if (b !== a && F[a].es !== F[b].es) { mal++; fx('mal'); f.className = 'fb no'; f.textContent = _('«{0}» no es «{1}».', llena(F[a].t), llena(F[b].es)); return; } fx('sello'); f.innerHTML = '&nbsp;'; f.className = 'fb'; [$(`[data-a="${a}"]`), x].forEach(e => { e.disabled = true; e.classList.remove('s'); e.classList.add('ya'); }); a = null; if (++h === F.length) { window.RESP = ''; $('.pares_').onclick = null; r(); } else sig(); }; });
+  const A = mezcla(F.map((_, i) => i)), B = mezcla(F.map((_, i) => i)), G = f => f.g && f.g[0] !== '#' && !f.lug ? im(f.g) : f.g?.[0] === '#' ? `<strong class="cif">${f.g.slice(1)}</strong>` : ''; let a = null, h = 0, mal = 0;
+  tabla(cab, _('Lleva cada palabra a su pareja'), `<div class="pares_ n${F.length}" style="--l:${Math.max(...F.map(f => largo([[f.t]]))).toFixed(1)}"><div>${A.map(i => blo([F[i].t, 'pvqnx'[i % 5]], `data-a="${i}"`, 'button')).join('')}</div><div>${B.map(i => `<button data-b="${i}">${G(F[i])}<span>${esc(llena(F[i].es))}</span></button>`).join('')}</div></div>`, _('Arrástrala, o toca una y luego la otra.'), 'prax k-p', n, de);
+  const sig = () => { const i = a ?? A.find(i => !$(`[data-a="${i}"]`).disabled); window.RESP = a === null ? `.pares_ [data-a="${i}"]` : `.pares_ [data-b="${i}"]`; }, avisa = t => { $('#pan .lp').innerHTML = `<p class="fb no" aria-live="polite">${esc(t)}</p>`; }; sig();
+  await new Promise(r => {
+    const coge = i => { a = i; $$('.pares_ .s').forEach(e => e.classList.remove('s')); $(`[data-a="${i}"]`).classList.add('s'); di_(llena(F[i].t)); sig(); };
+    const junta = b => { const x = $(`[data-b="${b}"]`); if (x.disabled) return; if (a === null) return avisa(_('Primero toca una de la izquierda.')); if (b !== a && F[a].es !== F[b].es) { mal++; mal_(); niega(x); return avisa(_('«{0}» no es «{1}».', llena(F[a].t), llena(F[b].es))); } fx('sello'); hazT(''); [$(`[data-a="${a}"]`), x].forEach(e => { e.disabled = true; e.classList.remove('s'); e.classList.add('ya'); }); polvo(x, 9); salto(x); a = null; if (++h === F.length) { window.RESP = ''; r(); } else sig(); };
+    $$('.pares_ [data-a]').forEach(e => mano_(e, { toca: () => coge(+e.dataset.a), suelta: (X, Y) => { const z = $$('.pares_ [data-b]').find(q => dentroDe(X, Y, q, 4)); if (z) { a = +e.dataset.a; junta(+z.dataset.b); } return false; } })); $$('.pares_ [data-b]').forEach(e => { e.onclick = () => junta(+e.dataset.b); });
+  });
   fx('bien'); await dale(); return mal > 1;
 }
 JUEGO.practica = async p => { Musica.valle(1); await ejercita(p.r, _('Práctica')); Musica.valle(0); cierraHoja(); };
