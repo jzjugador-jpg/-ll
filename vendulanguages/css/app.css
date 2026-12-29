@@ -197,3 +197,9 @@ dialog{border:0;background:var(--crema);color:var(--tinta);border-radius:22px;pa
 /* la mudanza y el telón: que quepan con el botón puesto */
 .tcaj .encaja{height:clamp(140px,24vh,230px)}.tcaj .ft{font-size:clamp(19px,5.6vw,26px)}.tcaj .elige button{font-size:16.5px;line-height:1.1;padding:9px 6px}.relojote,.relojote *{user-select:none;-webkit-user-select:none}
 .elige #agua{grid-column:1/-1;width:auto;min-width:min(76vw,300px);background:var(--rojo);color:#fff;font-size:19px;padding:13px 22px;white-space:nowrap}
+.telon .tz{position:absolute;inset:6% 13%;height:auto;display:block}.telon .tz img{width:100%;height:100%;object-fit:contain}
+/* taller: en la franja de arriba se le ve la cara entera a quien acompaña */
+@media(max-width:859px){.enmeta #esc{min-height:0}.enmeta #acts{align-items:flex-start}.enmeta .act{height:150%;margin-top:4px}}
+#pan.meta{gap:8px;padding-top:11px}.meta .pie{min-height:56px}.meta .trio small,.meta .trio span{line-height:1.05}
+/* más de ocho cartas: dos filas de cinco, y todo a la vista */
+@media(max-width:859px){.mano:has(.carta:nth-child(9)){gap:6px}.mano:has(.carta:nth-child(9)) .carta{width:calc((100% - 24px)/5);font-size:15px}.mano:has(.carta:nth-child(9)) .lar{font-size:12.5px}}
