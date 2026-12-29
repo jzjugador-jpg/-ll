@@ -106,6 +106,24 @@ def telarana(k):
         for i in range(5): p = [(C[0] + L[j] * f * math.cos(R[j]), 0, C[2] + L[j] * f * math.sin(R[j])) for j in (i, i + 1)]; m = tuple((p[0][q] * .5 + p[1][q] * .5) * .93 + C[q] * .07 for q in range(3)); tubo([p[0], m, p[1]], .013, w)
     x, z = .3, -.55; tubo([(x, 0, 1.75), (x, 0, z)], .014, w); bola(x, -.1, z - .25, .3, N); bola(x, -.3, z - .05, .19, N)
     for s in (-1, 1): bola(x + s * .08, -.46, z, .06, W); bola(x + s * .08, -.51, z, .03, N); [tubo([(x, -.1, z - .2), (x + s * .45, -.2, z + .15 - i * .18), (x + s * .62, -.2, z - .3 - i * .16)], .03, N) for i in range(4)]
+@dib(560, 640, 4.4, (.1, 0, .05), ('', '-b', '-w'))
+def earls(k):
+    """Earl fuera de su ventana, más despierto y amable: es quien te acompaña."""
+    antes = set(bpy.data.objects); o, c = M.ojos, M.cejas; M.ojos = lambda y, z, sep, r, k_, i_, p, d: o(y, z, sep, r * 1.12, k_, i_, p, .42); M.cejas = lambda y, z, sep, l, col, k_, g, inc: c(y, z + .07, sep, l, col, k, g, -.03)
+    try: M.earl(k)
+    finally: M.ojos, M.cejas = o, c
+    bpy.context.view_layer.update()
+    for x in set(bpy.data.objects) - antes:
+        L = x.location
+        if (x.name[:4] == 'Cube' and not (L.x > 1.45 and L.y < -.7)) or (x.name[:4] == 'Cyli' and L.y > .65): bpy.data.objects.remove(x)
+    cil(0, .45, -1.55, 1.0, 1.5, W, .2, r2=.95); caja(0, -.35, -1.75, 1.3, .5, 1.1, '#D8432F', .1, tx='tela')
+@dib(360, 460, 4.2, (0, 0, -.1))
+def mano(k):
+    """La mano que muestra dónde tocar. Guante blanco, como en los letreros viejos."""
+    G = '#FFFDF6'; q = dict(brillo=.4, tx='barro')
+    tubo([(-.35, 0, -.3), (-.38, -.05, .7), (-.38, -.08, 1.5)], .3, G, **q); bola(.1, 0, -.55, .82, G, (1, .6, .95), **q)
+    for x, z in ((.18, .1), (.6, .02), (.95, -.15)): tubo([(x, -.1, z - .3), (x, -.35, z + .12), (x, -.6, z - .25)], .25, G, **q)
+    tubo([(-.55, -.1, -.6), (-.95, -.3, -.3), (-.75, -.5, .05)], .23, G, **q); cil(.1, 0, -1.45, .62, .45, ROJO, .12, r2=.66, brillo=.25); [cil(x, -.62, -1.45, .07, .06, MOST, .01, (90, 0, 0)) for x in (-.1, .3)]
 def _cam(w, h, an, z=0):
     cd = bpy.data.cameras.new('c'); cd.type = 'ORTHO'; cd.ortho_scale = an; c = bpy.data.objects.new('c', cd); bpy.context.collection.objects.link(c); a = math.radians(9); c.location = (0, -20 * math.cos(a), z + 20 * math.sin(a)); c.rotation_euler = (math.pi / 2 - a, 0, 0); bpy.context.scene.camera = c
 def _ondas(x0, x1, z0, z1, y, col, n=14, prof=.38):
@@ -132,8 +150,8 @@ def telon(out, rap):
     limpia(); _ondas(-4.2, 4.0, -.2, 14, 0, '#B32A22', 8, .42); L.mundo((.5, .3, .3), .4); L.area((-6, -9, 10), 1700, 3, (1, .8, .6), (0, 0, 6)); L.area((6, -8, 3), 500, 3, (1, .5, .4), (0, 0, 4))
     aro(0, 0, 0, .01, .004, MOST); caja(0, -.5, .1, 8.4, .1, .35, MOST, .05, tx='tela')
     w, h = 700, 1240; w, h = (w // 3, h // 3) if rap else (w, h); _cam(w, h, 14.4, 6.4); L.rinde(f'{out}/_o.png', w, h, 10 if rap else 24, True); L.revelado(f'{out}/_o.png', f'{out}/telon.webp', q=80)
-for f in (dotx, gary, garys, waltc, waltd, pres): setattr(M, f.__name__, f)
-AN.CU.update(dotx=AN.HUM, gary=AN.CU['horse'], garys=AN.CU['horse'], pres=(None, (1.95, 0, -.1), None, -1.95)); AN.PIERNA['dotx'] = AN.PIERNA['dot']; AN.SIN_CUELLO = AN.SIN_CUELLO + ('pres',)
+for f in (earls, dotx, gary, garys, waltc, waltd, pres): setattr(M, f.__name__, f)
+AN.CU.update(earls=(-.35, (1.0, .4, -.6), (1.05, -1.3, .8), -2.1), dotx=AN.HUM, gary=AN.CU['horse'], garys=AN.CU['horse'], pres=(None, (1.95, 0, -.1), None, -1.95)); AN.PIERNA['dotx'] = AN.PIERNA['dot']; AN.SIN_CUELLO = AN.SIN_CUELLO + ('pres',)
 if __name__ == '__main__':
     a = sys.argv[1:]; out = os.path.abspath(a.pop(0)); rap = '--rapido' in a; a = [x for x in a if x != '--rapido']; os.makedirs(out, exist_ok=True)
     for x in a:
