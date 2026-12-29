@@ -166,7 +166,6 @@ Object.assign(EN, {"Es de noche. La puerta del armario de Lola está abierta. ¡
 "Trueno. Debajo de la cama. Suma.":"Thunder. Under the bed. Do the maths.",
 "La tormenta también tiene miedo de los truenos. De los suyos. Lola se sienta a su lado. ¿Qué le dice?":"The storm is afraid of thunder too. Of its own. Lola sits down next to it. What does she say to it?",
 "Es la primera vez que alguien tiembla más que yo.":"It's the first time anyone has shaken more than me.",
-"Yo también tengo miedo a veces":"I get scared sometimes too",
 "La tormenta sonríe. Sale un arcoíris un poco torcido.":"The storm smiles. A slightly wonky rainbow comes out.",
 "¡Llueve en mi bañera! ¡Hoy es fiesta!":"It's raining in my bath! Party time!",
 "¿Tienes miedo de los truenos?":"Are you scared of thunder?",

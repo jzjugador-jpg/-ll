@@ -120,7 +120,6 @@ Object.assign(EN, {"Falta una letra. ¡Hoy buscamos en todo el abecedario!":"One
 "¿Quién te lo ha dicho? ¿El huevo?":"Who told you? The egg?",
 "Directo al corazón de pepinillo.":"Straight to the pickle's heart.",
 "¿Y tú qué quieres ser? Una palabra.":"And what do you want to be? One word.",
-"¿Y tú, profe? ¿Qué querías ser?":"And you, teacher? What did you want to be?",
 "Mezclo dos cosas. ¿Cómo se llama? ¿Cómo se escribe?":"I mix two things. What's its name? How do you spell it?",
 "¿Cómo se llama? ¿Cómo se escribe?":"What's its name? How do you spell it?",
 "Su nombre tiene una letra que no suena. ¿Cuál?":"Its name has a silent letter. Which one?",

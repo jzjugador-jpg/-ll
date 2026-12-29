@@ -407,10 +407,10 @@
      "antes": "Ir a + verbo.",
      "puede": "Hace predicciones y promesas.",
      "clases": [
-      "La bola de cristal",
-      "Tendré, haré, podré",
-      "Si estudio, aprobaré",
-      "Misión: mi vida en 2050"
+      "futuro-1-la-bola-de-cristal",
+      "futuro-2-tendre-hare-podre",
+      "futuro-3-si-estudio-aprobare",
+      "futuro-4-mision-mi-vida-en-2050"
      ]
     },
     {
@@ -422,10 +422,10 @@
      "antes": "El futuro (misma raíz).",
      "puede": "Da un buen consejo y pide las cosas con educación.",
      "clases": [
-      "¿Podrías ayudarme?",
-      "Yo que tú…",
-      "¿Qué harías con un millón?",
-      "Misión: el consultorio"
+      "condicional-1-podrias-ayudarme",
+      "condicional-2-yo-que-tu",
+      "condicional-3-que-harias-con-un-millon",
+      "condicional-4-mision-el-consultorio"
      ]
     },
     {
