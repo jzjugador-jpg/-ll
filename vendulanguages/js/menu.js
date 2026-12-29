@@ -29,7 +29,6 @@ function hojaCafe() { const n = cafes(), hoy = leeC().d === HOY(), m = n % 7 || 
 
 const rotulo_ = U => `<button class="cartel_" id="mundos" aria-label="${_('Elegir otro mundo')}"><small>${_('Unidad {0}', U.id)}<i class="pts">${U.ids.map(c => `<u class="${hechas(c) ? 'h' : ''}"></u>`).join('')}</i></small><b>${U.n}</b><i class="fle">▾</i></button>`;
 function portada(tab) {
-  if (conLugar()) return lugar_(tab);
   VIAJE++; delete $('#app').dataset.luz; $$('.golpe,.confeti').forEach(e => e.remove()); if (PEST[tab]) TAB = tab; const U = uniVista(); viste(U); Musica.pon(cerrada(U) ? 'dia' : U.amb || 'noche'); if (AC) Musica.empieza();
   $('#app').classList.remove('estudio'); window.PARTE = null;
   const E = pantalla('port t-' + TAB, `<header class="cab"><button class="bidi" id="bidi" aria-label="${_('Cambiar de idioma')}">${IDC.toUpperCase()}</button>${TAB === 'ruta' ? rotulo_(U) : LOGO}<button class="cafe" id="cafe" aria-label="${_('{0} cafés', cafes())}">${im('coffee')}<b>${cafes()}</b></button>${BMUS}</header><div class="cont" ${TAB === 'ruta' ? `style="--mp:url(${new URL(src(mapaDe(U)), document.baseURI).href})"` : ''}>${VISTA[TAB](U)}</div><nav class="nav">${Object.entries(PEST).map(([k, [n, i]]) => `<button data-t="${k}" ${k === TAB ? 'aria-current="page"' : ''}>${im(i)}<span>${_(n)}</span></button>`).join('')}</nav>`);
@@ -107,7 +106,7 @@ const ARMA = {
   },
   yo(E) {
     $('#yoz').onclick = () => { brinca($('#yoz'), 60); fx('bien'); confeti(); };
-    $('.esc_', E) && ($('.esc_', E).onclick = v => { const b = v.target.closest('[data-e]'); if (!b) return; const n = archivoDe(b.dataset.e); hojaModal(`<h2>${PELIS[b.dataset.e][0]}</h2><video class="car" src="${ruta(`img/c_${n}.mp4`)}" poster="${src('c_' + n)}" autoplay muted playsinline loop></video>`); PELIS[b.dataset.e][1].forEach(([t, s]) => setTimeout(() => fx(s), t * 1000)); });
+    $('.esc_', E) && ($('.esc_', E).onclick = v => { const b = v.target.closest('[data-e]'); if (!b) return; const n = archivoDe(b.dataset.e); hojaModal(`<h2>${PELIS[b.dataset.e][0]}</h2><video class="car" src="img/c_${n}.mp4" poster="${src('c_' + n)}" autoplay muted playsinline loop></video>`); PELIS[b.dataset.e][1].forEach(([t, s]) => setTimeout(() => fx(s), t * 1000)); });
     $('.rep_', E).onclick = v => { const b = v.target.closest('[data-o]'); if (b) { brinca($('img', b), 30); const [t, e] = PERDIDOS[b.dataset.o]; $('#po').textContent = `${t} ${e}`; habla(b.dataset.o, t); } }; $('#gu').onclick = () => guardarHoja(); $('#aj').onclick = ajustes_;
   }
 };

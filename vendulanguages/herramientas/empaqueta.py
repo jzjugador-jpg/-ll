@@ -14,7 +14,6 @@ def nombres(f):
     if m: return {m[1]}
     m = re.match(r'^mapa_(en|es|fr|ja)\d$', s)
     if m: return {'mapa_' + m[1]}
-    if s.startswith('l_'): return {re.sub(r'_f$', '', s)}   # el lugar y su capa de delante
     m = re.match(r'^(c|f|p|s|yo)_(.+)$', s); return {s, *([m[2], m[2].split('_')[0]] if m and m[1] == 'c' else [m[2]] if m else [])}
 IMG = [f for f in sorted(os.listdir(R / 'img')) if f not in SOLO]
 # lo que sale en la entrada (antes de elegir idioma) y lo que usa la mímica en cualquier curso
