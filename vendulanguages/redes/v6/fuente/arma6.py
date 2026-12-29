@@ -57,7 +57,7 @@ def tres(b,t):
             pega(b,L([p],56,NG,0,AM,fn='tt700',pad=(26,14)),W/2-10,440,t,a-(1 if a==0 else 0)); jp=a==4; q=t-t0; s=1+.05*math.sin(q*24)*math.exp(-q*1.5) if q>0 else 1
             tam=round((130 if jp else 146 if a!=6 else 138)*s); pega(b,L(w,tam,AM,12 if not jp else 11,fn='jp' if jp else 'tt800'),W/2-10,1430 if a!=6 else 1400,t,t0,-3)
             if r: pega(b,L([r],72,'white',9),W/2-10,1550,t,t0+.3)
-    if 8.5<=t<10: pega(b,L(['…'],150),W/2,420,t,8.6,0,9.15); canta(b,t,'c5',9.15,['¿Perdón?'],'',520,10,160)
+    if 8.5<=t<10: pega(b,L(['👀'],190),W/2,420,t,8.6,0,9.15); canta(b,t,'c5',9.15,['¿Perdón?'],'',520,10,160)
     if 14<=t<17: return
     if t>=17: pega(b,L(['¿y en tu país',[('cómo canta? 👇',AM)]],112),W/2-10,330,t,17,-2); pega(b,L(LOGO,84,'white',9,fn='sh'),W/2-10,560,t,17.6); pega(b,L(['juego gratis, link en el perfil'],50,NG,0,'white',fn='tt700',pad=(26,14)),W/2-10,655,t,17.8)
 def lee_(e,i):
@@ -73,7 +73,7 @@ def cuatro(q):
     for n,(p,fl,w) in enumerate(o):
         a=lee_('b_g_'+p,(i+(n%2)*6)%12); on=n==tu or tu<0; z=1.0 if not on else 1.1+.05*math.exp(-6*((q%.5)/.5)); w_,h_=a.size; k=.80/z; cw,ch=w_*k,w_*k*(H/2)/(W/2); cx,cy=w_/2,h_*.62; a=a.resize((W//2-6,H//2-6),3,(max(0,cx-cw/2),max(0,min(h_-ch,cy-ch/2)),min(w_,cx+cw/2),max(0,min(h_-ch,cy-ch/2))+ch)); a=ImageEnhance.Brightness(a).enhance(1.25 if on else .62); a=ImageEnhance.Color(a).enhance(1.22 if on else .7); X,Y=(n%2)*(W//2)+3,(n//2)*(H//2)+3; im.paste(a,(X,Y))
         t0=n if tu>=0 else 3.5
-        e=emo(fl,92); im.paste(e,(X+26,Y+(26 if n>1 else 190)),e)
+        e=emo(fl,92); im.paste(e,(X+26,Y+(84 if n>1 else 190)),e)
         if on: pega(im,L([w],{0:70,1:80,2:58,3:50}[n],AM,9,fn='jp' if n==2 else 'tt800'),X+W//4-3,Y+(H//2-150 if n<2 else H//2-440+0),q,t0,-4)
     if q>=1.9: pega(im,L(['¿cuál es el correcto?'],78,NG,0,'white'),W/2,H/2,q,1.9,-2)
     return im
