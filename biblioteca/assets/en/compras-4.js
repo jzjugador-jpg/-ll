@@ -355,7 +355,6 @@ Object.assign(EN, {"¡Buenos días! ¡Hoy abrimos un puesto! ¡Vendemos mis tras
 "¡Pobrecito! ¿Tiene pilas? ¿Tiene cosquillas?":"Poor thing! Does it have batteries? Is it ticklish?",
 "¡Ja, ja! ¿Tienes el recibo? ¿No? ¡Pues te lo quedas!":"Ha, ha! Do you have the receipt? No? Then you're keeping him!",
 "¿Qué le pasa? ¿Quién la arregla?":"What's wrong with it? Who fixes it?",
-"¿Y tú, profe? ¿Qué rompiste tú?":"And you, teacher? What did you break?",
 "¿De qué te quejas más? En antena. Sin filtros.":"What do you complain about most? On air. No filters.",
 "Se lo digo al sol. No coge el teléfono.":"I'll tell the sun. It isn't picking up the phone.",
 "Tres segundos. Una tragedia. Abrimos el informativo.":"Three seconds. A tragedy. It's our top story.",

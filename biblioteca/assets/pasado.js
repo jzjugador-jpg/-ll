@@ -142,8 +142,8 @@ VOCES.teledia = d => d.items.map(i => [i.t, 'voz']);
 Object.assign(EXPLICA, {
   mide: 'Primero se apuesta, luego se mide. No hay fallo: o lo sabía o se sorprende. Lo importante es la frase comparando.',
   cartas: 'Batalla de cartas contra Don Pepinillo: el alumno elige con qué número ataca y lo dice comparando las dos cartas.',
-  mentira: 'Dos verdades y una mentira: hay que pillar la falsa. La última ronda es suya: él dice tres frases y tú adivinas.',
+  mentira: 'Dos verdades y una mentira: hay que pillar la falsa. La última ronda es suya: dice tres frases y tú adivinas.',
   pruebas: 'Las pistas salen de una en una. El alumno acusa cuando quiera: con menos pistas, mejor detective.',
-  coartada: 'Se memoriza el día de ayer, se tapa y un policía pregunta hora por hora. Contesta con la frase entera.',
+  coartada: 'Se memoriza el día de ayer, se tapa y alguien pregunta hora por hora. Contesta con la frase entera.',
   teledia: 'Él presenta la noticia con los tres dibujos y tú llevas los sonidos del plató. «¡Corten!» cuando termine.'
 });

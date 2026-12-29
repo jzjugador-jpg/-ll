@@ -271,10 +271,10 @@
      "antes": "Presente y ser / estar.",
      "puede": "Cuenta qué ha hecho hoy y qué no ha hecho nunca.",
      "clases": [
-      "Hoy he comido…",
-      "Los rebeldes: hecho, visto, escrito",
-      "¿Alguna vez has…?",
-      "Misión: mi lista de aventuras"
+      "hoy-1-hoy-he-comido",
+      "hoy-2-los-rebeldes-hecho-visto-escrito",
+      "hoy-3-alguna-vez-has",
+      "hoy-4-mision-mi-lista-de-aventuras"
      ]
     },
     {
@@ -286,10 +286,10 @@
      "antes": "Presente con soltura.",
      "puede": "Cuenta lo que hizo ayer, en orden y en pasado.",
      "clases": [
-      "Ayer jugué",
-      "Fui, hice, tuve",
-      "Primero, luego, al final",
-      "Misión: el telediario del finde"
+      "ayer-1-ayer-jugue",
+      "ayer-2-fui-hice-tuve",
+      "ayer-3-primero-luego-al-final",
+      "ayer-4-mision-el-telediario-del-finde"
      ]
     }
    ]
