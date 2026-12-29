@@ -55,7 +55,7 @@ const RE = window.SpeechRecognition || window.webkitSpeechRecognition;
 let MODO = RE ? 'oye' : (navigator.mediaDevices && window.MediaRecorder ? 'graba' : 'nada');
 const norma = t => CURSO.norma(t.toLowerCase().replace(/[’`]/g, "'")).replace(/[^a-záéíóúñü0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 /* cuánto se parece lo oído a lo esperado, palabra por palabra y en orden (0 a 1) */
-function parecido(oido, meta) { const a = norma(oido).split(' '), b = norma(meta).split(' ').filter(Boolean); if (!b.length) return 0; const M = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0)); for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) M[i][j] = a[i - 1] === b[j - 1] ? M[i - 1][j - 1] + 1 : Math.max(M[i - 1][j], M[i][j - 1]); return M[a.length][b.length] / b.length; }
+function parecido(oido, meta) { const n = CURSO.oido || norma, a = n(oido).split(' '), b = n(meta).split(' ').filter(Boolean); if (!b.length) return 0; const M = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0)); for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) M[i][j] = a[i - 1] === b[j - 1] ? M[i - 1][j - 1] + 1 : Math.max(M[i - 1][j], M[i][j - 1]); return M[a.length][b.length] / b.length; }
 let ESC = null;
 function escucha(alOir) {
   return new Promise(r => {

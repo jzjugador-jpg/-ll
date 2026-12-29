@@ -5,6 +5,8 @@ const CURSO = {
   id: 'ja', ui: 'es', lengua: 'japonés', voz: 'ja-JP', llave: 'vendulanguages-ja-1', hola: 'こんにちは', punto: '。', coma: ' ', saludo: 'こんにちは。', pregunta: 'なに が いい です か？', guia: 'haruko', base: 'eki', modales: 'haruko', poster: 'cartel_ja', prensa: 'press', rueda: 'dango',
   lema: 'Japonés desde cero, en una estación donde nunca anochece.', camino: 'La vía sigue', primeros: ['haruko', 'rana'], caja: 'Haruko abre su bandeja de devoluciones. Algo adentro cambia de forma.',
   cuenta: ['きっぷ', 'ASIENTO', 'HORA', 'なまえ'], mesa: 5, antes: '5:54 PM', hora: '5:55 PM', etiqueta: ['こんにちは', '', 'です'], liga: 'から', garra: ['', 'を ください'], hay: '', preps: [],
+  /* el teléfono escribe con kanji lo que oye: se pasa a hiragana y se compara letra por letra */
+  oido: t => { const K = { '私': 'わたし', '来': 'き', '駅長': 'えきちょう', '京都': 'きょうと', '東京': 'とうきょう', '北海道': 'ほっかいどう', '沖縄': 'おきなわ', '名前': 'なまえ', '猫': 'ねこ', '鍵': 'かぎ', '蛙': 'かえる', '帰る': 'かえる', '水': 'みず', '茶': 'ちゃ', '太陽': 'たいよう', '帽子': 'ぼうし', '結構': 'けっこう', '下さい': 'ください', '何処': 'どこ', '何': 'なに', '誰': 'だれ', '魚': 'さかな', '傘': 'かさ', '団子': 'だんご', '切符': 'きっぷ', '電話': 'でんわ', '林檎': 'りんご', '有': 'あ', '居': 'い', '違': 'ちが', '良': 'い' }; for (const k of Object.keys(K).sort((a, b) => b.length - a.length)) t = t.replaceAll(k, K[k]); return [...t.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96)).toLowerCase().replace(/[^\p{L}\p{N}ー]/gu, '')].join(' '); },
   sube: t => t + ' か？', norma: t => t.replace(/\s/g, '')
 };
 /* ── kana → nuestras letras. «は», «へ» y «を» sueltas son partículas y suenan wa, e, o ── */
