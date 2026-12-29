@@ -27,7 +27,7 @@ const claseSig = () => CLASES(S.x, S).find(c => !hechas(c.id)), sigDe = u => CLA
 const uniVista = () => UNIDADES.find(u => u.id === UV && u.ids) || uniDe(claseSig()?.id || NCL);
 function portada(tab) {
   VIAJE++; delete $('#app').dataset.luz; $$('.golpe,.confeti').forEach(e => e.remove()); if (PEST[tab]) TAB = tab; const U = uniVista(); viste(U); Musica.pon(cerrada(U) ? 'dia' : U.amb || 'noche'); if (AC) Musica.empieza();
-  const E = pantalla('port t-' + TAB, `<header class="cab">${LOGO}<button class="bidi" id="bidi" aria-label="${_('Cambiar de idioma')}">${IDC.toUpperCase()}</button>${BMUS}</header><div class="cont">${VISTA[TAB](U)}</div><nav class="nav">${Object.entries(PEST).map(([k, [n, i]]) => `<button data-t="${k}" ${k === TAB ? 'aria-current="page"' : ''}>${ic(i)}<span>${_(n)}</span></button>`).join('')}</nav>`);
+  $('#app').classList.remove('estudio'); window.PARTE = null; const E = pantalla('port t-' + TAB, `<header class="cab">${LOGO}<button class="bidi" id="bidi" aria-label="${_('Cambiar de idioma')}">${IDC.toUpperCase()}</button>${BMUS}</header><div class="cont">${VISTA[TAB](U)}</div><nav class="nav">${Object.entries(PEST).map(([k, [n, i]]) => `<button data-t="${k}" ${k === TAB ? 'aria-current="page"' : ''}>${ic(i)}<span>${_(n)}</span></button>`).join('')}</nav>`);
   $$('[data-mus]', E).forEach(b => { b.innerHTML = ic('mus'); botonMus(b); });
   $('#bidi').onclick = () => { fx('toque'); idiomas(IDC); };
   $('.nav', E).onclick = v => { const b = v.target.closest('[data-t]'); if (b && b.dataset.t !== TAB) { fx('carta'); portada(b.dataset.t); } }; ARMA[TAB]?.(E, U);
@@ -38,7 +38,7 @@ const VISTA = {
     const C = CLASES(S.x, S).filter(c => U.ids.includes(c.id)), sig = sigDe(U), n = C.filter(c => hechas(c.id)).length;
     return `<section class="uni"><div class="uimg">${im(U.img)}</div><div class="utx"><small>${_('Unidad {0}', U.id)}</small><h2>${U.n}</h2><p>${!sig ? U.cerrado : n ? esc(C.find(c => c.id === sig.id - 1)?.gancho || U.intro) : U.intro}</p><div class="pasos4" aria-label="${_('{0} de 4 clases hechas', n)}">${C.map(c => `<i class="${hechas(c.id) ? 'h' : ''}"></i>`).join('')}</div></div></section>
     ${sig ? `<button class="gr" id="ir">${S.k?.[0] === sig.id - 1 && S.k[1] ? _('Seguir donde iba: clase {0}', sig.id) : n ? _('Seguir: clase {0}', sig.id) : U.entrar}</button>` : `<button class="gr" id="fin2">${_('Ver el final otra vez')}</button>`}
-    <div class="riel">${C.map(c => `<button class="tk ${hechas(c.id) ? 'h' : ''} ${sig?.id === c.id ? 'a' : ''}" data-c="${c.id}" ${libre(c.id) ? '' : 'disabled'}><small>No. ${c.id}</small><b>${c.tit}</b>${leeH(c.tit, 'i')}<span>${c.sub}</span>${hechas(c.id) ? `<em>${ic('ok')}</em>` : libre(c.id) ? '' : ic('candado')}</button>`).join('')}</div>
+    <div class="riel">${C.map(c => `<button class="tk ${hechas(c.id) ? 'h' : ''} ${sig?.id === c.id ? 'a' : ''}" data-c="${c.id}" ${libre(c.id) ? '' : 'disabled'}><small>No. ${c.id}</small><b>${c.tit}</b>${leeH(c.tit, 'i')}<span>${c.sub}</span><i class="npar">${_('{0} partes cortas', c.partes.length)}</i>${hechas(c.id) ? `<em>${ic('ok')}</em>` : libre(c.id) ? '' : ic('candado')}</button>`).join('')}</div>
     <div class="camino"><h2>${CURSO.camino}</h2>${UNIDADES.filter(u => u !== U).map(u => `<button class="parada ${u.ids ? 'lista' : ''}" data-u="${u.id}">${im(u.img)}<span><small>${_('Unidad {0}', u.id)}</small><b>${u.n}</b><i>${u.lugar}</i>${u.ids ? `<em class="prox si">${cerrada(u) ? _('Caso cerrado') : _('Lista para jugar')}</em>` : PROX()}</span></button>`).join('')}</div>`;
   },
   caso(U) {
@@ -49,6 +49,7 @@ const VISTA = {
   repaso() {
     const ab = c => PRUEBA || hechas(c), NV = Object.keys(VOCAB).map(Number), W = NV.filter(ab).flatMap(c => VOCAB[c]), F = [...new Set(CLASES(S.x, S).filter(c => ab(c.id)).flatMap(c => c.figs))], T = Object.keys(FIG);
     return `<h2 class="th">${_('Tus palabras')} <i>${_('{0} de {1}', W.length, Object.values(VOCAB).flat().length)}</i></h2>${W.length ? `<div class="pals">${W.map(k => { const c = CARTA[k]; return `<button data-p="${k}" class="c-${c.c}">${c.img ? c.k === 'P' ? lug(c.img) : im(c.img) : ''}<b>${esc(c.t)}</b><span hidden>${esc(c.es)}</span></button>`; }).join('')}</div>` : `<p class="nota izq">${_('Aquí aparecen las palabras de cada clase que termines. Tócalas para oírlas y ver qué significan.')}</p>`}
+    <h2 class="th">${_('Tus explicaciones')}</h2>${(X => X.length ? `<div class="ley">${X.map(x => `<button data-lx="${x.id}">${esc(x.t)}</button>`).join('')}</div>` : `<p class="nota izq">${_('Cada vez que una clase explica algo, se guarda aquí para volver a leerlo.')}</p>`)(CLASES(S.x, S).flatMap(c => explicadas(c.id)))}
     <h2 class="th">${_('Las cinco figuras')} <i>${_('{0} de {1}', F.length, 5)}</i></h2><p class="nota izq">${_('Los trucos con los que este sitio explica el inglés.')}</p><div class="figs">${T.map(k => F.includes(k) ? `<div><b>${FIG[k][0]}</b><p>${FIG[k][1]}</p><q>${FIG[k][2]}</q></div>` : `<div class="falta"><b>${FIG[k][0]}</b><p>${_('Todavía no te ha salido.')}</p></div>`).join('')}</div>
     <h2 class="th">${_('Practicar')}</h2><div class="prac"><button id="inter" ${ab(1) ? '' : 'disabled'}>${im('phone')}<b>${_('Interrupción')}</b><span>${ab(1) ? _('Alguien dice algo raro. Entiéndelo.') : _('Se abre al terminar la clase 1.')}</span></button><button id="nums" ${NCL > 4 && ab(5) ? '' : 'disabled'}>${im('key')}<b>${_('Las llaves')}</b>${NCL > 4 ? `<span>${ab(5) ? _('Oyes un número y das la llave.') : _('Se abre al terminar la clase 5.')}</span>` : PROX()}</button><button disabled>${im('tele')}<b>${_('Escuchar la tele')}</b>${PROX()}</button></div>`;
   },
@@ -73,6 +74,7 @@ const ARMA = {
   },
   repaso(E) {
     const P = $('.pals', E); if (P) P.onclick = v => { const b = v.target.closest('[data-p]'); if (!b) return; const s = $('span', b); s.hidden = !s.hidden; b.classList.toggle('v', !s.hidden); if (!s.hidden) habla('yo', CARTA[b.dataset.p].t); };
+    $('.ley', E) && ($('.ley', E).onclick = v => { const b = v.target.closest('[data-lx]'); if (b) verExpl(CLASES(S.x, S)[b.dataset.lx.split('.')[0] - 1].pasos.find(p => p.id === b.dataset.lx)); });
     $('#inter').onclick = async () => { const id = ++VIAJE; await JUEGO.random({ de: +azar(Object.keys(RAROS).filter(c => PRUEBA || hechas(+c))) }); if (id === VIAJE) portada('repaso'); };
     $('#nums').onclick = async () => { const id = ++VIAJE, c = CLASES(S.x, S)[4], p = c.pasos.find(p => p.k === 'llaves'); $$('.pant').forEach(e => e.remove()); viste(uniDe(5)); abreJuego(); reparto(p.q); await JUEGO.llaves(p); if (id === VIAJE) portada('repaso'); };
   },
@@ -90,8 +92,8 @@ async function inicioClase(i, desde = -1) {
   const id = ++VIAJE, c0 = CLASES(S.x, S)[i], U = uniDe(i + 1), t0 = Date.now(), d0 = S.d; ac(); ROLLO = []; TOMAS = 0; RAROS_HOY = 0; viste(U); UV = U.id; $('#app').dataset.luz = c0.luz || ''; reparto(c0.gente); precarga(c0.pelis.map(archivoDe)); $$('.pant,.raro,.recuerdo,.golpe,.confeti').forEach(e => e.remove()); abreJuego(); Musica.pon(c0.amb); Musica.empieza();
   escenario({ f: c0.f }); $('#hora').innerHTML = `<small>${_('Clase {0}', c0.id)}</small>${c0.tit}${leeH(c0.tit, 'em')}<span>${c0.sub}</span>`; $('#hora').hidden = false; if (desde < 0 && S.k?.[0] === i && S.k[1] > 0 && S.k[1] < c0.pasos.length) { panel(`<button class="gr" id="va">${_('Seguir donde iba')}</button><button class="tx" id="cero">${_('Empezar la clase de nuevo')}</button>`, 'fino'); desde = await Promise.race([clic('#va').then(() => S.k[1]), clic('#cero').then(() => 0)]); }
   else { panel(`<button class="gr" id="va">${primera(i + 1) ? _('Entrar') : _('Seguir la historia')}</button>`, 'fino'); await clic('#va'); }
-  $('#hora').hidden = true; const medio = puntoMedio(c0.pasos);
-  for (let k = Math.max(0, desde); k < c0.pasos.length; k++) { if (id !== VIAJE) return; S.k = [i, k]; guarda(); if (k === medio && k !== desde) { await parada_(c0); if (id !== VIAJE) return; } const p = CLASES(S.x, S)[i].pasos[k]; $('#avz').style.width = 100 * k / c0.pasos.length + '%'; window.PASO = [i, k]; $$('.raro').forEach(e => e.remove()); await JUEGO[p.k](p); }
+  $('#hora').hidden = true;
+  for (let k = Math.max(0, desde); k < c0.pasos.length; k++) { if (id !== VIAJE) return; S.k = [i, k]; guarda(); const p = CLASES(S.x, S)[i].pasos[k]; $('#avz').style.width = 100 * k / c0.pasos.length + '%'; window.PASO = [i, k]; window.PARTE = c0.pasos.slice(0, k + 1).findLast(p => p.k === 'parte'); $$('.raro').forEach(e => e.remove()); await JUEGO[p.k](p); } window.PARTE = null;
   if (id !== VIAJE) return; $('#avz').style.width = '100%'; if (!hechas(c0.id)) S.h.push(c0.id); S.k = null; guarda(); await estreno(i); if (id !== VIAJE) return; await perdido(U); if (id !== VIAJE) return; resultado(i, Date.now() - t0, S.d - d0);
 }
 async function perdido(U) {
@@ -115,7 +117,7 @@ function codigo(vuelta) { const D = hojaModal(`<h2>${_('Pega tu código o tu enl
 function aplica(s) { if (S.n && S.h.length > s.h.length) { const D = hojaModal(`<h2>${_('Aquí tienes más avance')}</h2><p>${_('En este dispositivo hay {0} clases hechas y el código trae {1}.', S.h.length, s.h.length)}</p><button class="gr" id="m">${_('Quedarme con el de aquí')}</button><button class="tx2" id="o">${_('Usar el del código')}</button>`); $('#m', D).onclick = () => { D.close(); portada(); }; $('#o', D).onclick = () => { S = s; guarda(); D.close(); portada(); }; } else { S = s; guarda(); portada(); } }
 
 $('#sal').onclick = () => { calla(); ESC?.(); $$('.raro,.recuerdo').forEach(e => e.remove()); S.x ? portada('ruta') : (VIAJE++, inicio()); };
-$('#sal').innerHTML = ic('x'); $('#mus').innerHTML = ic('mus'); botonMus($('#mus')); S = carga();
+$('#cua').onclick = () => { fx('toque'); calla(); cuaderno(); }; $('#cua').setAttribute('aria-label', _('Tu cuaderno')); $('#sal').innerHTML = ic('x'); $('#mus').innerHTML = ic('mus'); botonMus($('#mus')); S = carga();
 addEventListener('pointerdown', () => { ac(); Musica.empieza(); }, { once: true });
 const leeEnlace = () => { const m = /^#avance-(.+)$/.exec(location.hash); if (!m) return false; const s = deCodigo(m[1]); history.replaceState(null, '', location.pathname + location.search); if (s) aplica(s); return !!s; };
 if (!leeEnlace()) S.n && S.x ? portada() : (S = { ...VACIO }, inicio());

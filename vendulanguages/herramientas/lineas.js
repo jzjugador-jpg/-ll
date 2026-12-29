@@ -1,6 +1,6 @@
 /* Reúne todas las frases que se pueden oír en un juego → JSON. Uso: node lineas.js en|es|fr|ja > lineas.json */
 const ID = process.argv[2] || 'en', es = ID === 'es', D = `../cursos/${ID}/`, G = require('../js/gramatica.js'); Object.assign(global, G, { S: {} }); const piezas = p => p.mano.forEach(i => i !== 'name' && yo(CARTA[i].t));
-const L = require(D + 'lengua.js'); Object.assign(global, L); const H = require(D + 'historia.js'); Object.assign(global, H);
+const L = require(D + 'lengua.js'); Object.assign(global, L); const H = require(D + 'historia.js'); Object.assign(global, H); Object.assign(global, require(D + 'guion.js'));
 const PT = CURSO.punto || '.'; const o = new Map(), voz = t => String(t).replace(/\s*\{N\}\s*\.?/g, '').trim(), add = (q, t) => { t = String(t); if (t.includes('{C}')) { for (const [p] of PAISES) add(q, t.replaceAll('{C}', p)); return; } t = voz(t); if (!t || t === '…' || !/[\p{L}]/u.test(t)) return; o.set(clave(q, t), [q, t]); };
 const X = Object.keys(VAR), yo = f => add('yo', Array.isArray(f) ? f[0] : f), vin = L => (L || []).forEach(v => { const q = v[5]?.voz || v[1]; if (q) add(q, v[3]); });
 const barajas = a => a.length < 2 ? [a] : a.flatMap((x, i) => barajas([...a.slice(0, i), ...a.slice(i + 1)]).map(r => [x, ...r]));
@@ -16,6 +16,8 @@ const META = {
   subida: p => p.items.forEach(([q, a, , r]) => { yo(a + PT); yo((CURSO.sube || (t => `¿${t}?`))(a)); add(q, r); }), tatuaje: p => p.items.forEach(([, , t]) => add(p.q, t))
 };
 const PASO = {
+  parte: () => { }, repaso: () => { }, calienta: () => { }, aprende: p => p.w.forEach(([a, , , e]) => { yo(CARTA[a] ? CARTA[a].t : a); if (e) yo(e[0]); }), explica: p => (p.e || []).forEach(e => yo(e[0])),
+  practica: p => p.r.forEach(e => { if (e[0] === 'h') yo(conHueco(e[1], e[3])); if (e[0] === 'o' || e[0] === 'e') yo(e[1]); }),
   escena: p => vin(p.b), revela: () => { }, rasca: () => { }, antes: () => { },
   cartas: p => {
     piezas(p); add(p.q, p.di[0]); if (p.mano.includes('hello')) yo(CURSO.hola + PT); const M = p.mano.filter(i => i !== 'hello');
@@ -32,7 +34,7 @@ const PASO = {
   duenos: p => DUENOS[p.de].r.forEach(r => add(r[0], r[1])), notas: p => p.items.forEach(i => yo(i[2])), librito: p => { add(p.q, p.di[0]); yo(p.t); }
 };
 const paso = p => { if (!PASO[p.k]) throw Error('paso sin voz: ' + p.k); PASO[p.k](p); };
-for (const x of X) { global.S = { x, n: '{N}', d: 0, h: [], o: [] }; for (const fin of ['si', 'no']) for (const c of H.CLASES(x, { ...S, fin })) c.pasos.forEach(paso); yo(VAR[x].pide || ''); add(x, COMUN.hola); }
+for (const x of X) { global.S = { x, n: '{N}', d: 0, h: [], o: [] }; for (const fin of ['si', 'no']) for (const c of CLASES(x, { ...S, fin })) c.pasos.forEach(paso); yo(VAR[x].pide || ''); add(x, COMUN.hola); }
 const lista = v => (Array.isArray(v[0]) || !v.length) ? vin(v) : 0; H.PROLOGO.forEach(v => v.k ? paso(v) : vin([v])); H.SECRETO.forEach(v => v.k ? paso(v) : vin([v]));
 UNIDADES.forEach(u => vin(u.secreto));
 /* lo que se oye en el mapa y al terminar */
