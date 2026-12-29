@@ -20,7 +20,7 @@ function carga_(id) {
   document.documentElement.lang = IDC === 'es' ? 'en' : 'es'; document.documentElement.dataset.curso = IDC;
   const p = f => `cursos/${IDC}/${f}.js`, m = f => `js/${f}.js`;
   /* async = false: se bajan a la vez, pero se ejecutan en este orden */
-  for (const f of [p('lengua'), ...(IDC === 'es' ? [p('textos')] : []), m('gramatica'), p('escenas'), p('historia'), p('guion'), ...['motor', 'cine', 'musica', 'ritmo', 'juegos', 'leccion', 'teatro', 'mimica', 'metaforas', 'juegos2'].map(m), p('propio'), m('app')]) { const s = document.createElement('script'); s.src = f; s.async = false; document.body.append(s); }
+  for (const f of [p('lengua'), ...(IDC === 'es' ? [p('textos')] : []), m('gramatica'), p('escenas'), p('historia'), p('guion'), ...['motor', 'cine', 'musica', 'ritmo', 'juegos', 'leccion', 'teatro', 'mimica', 'metaforas', 'juegos2'].map(m), p('propio'), m('menu'), m('app')]) { const s = document.createElement('script'); s.src = f; s.async = false; document.body.append(s); }
 }
 /* «cod»: viene a pegar su código, no a empezar */
 const eligeEntrada = (id, cod) => { const que = cod || 'si'; if (!IDC) { ENTRADO = que; carga_(id); baja_(); } else if (id === IDC) arranca(que); else { try { sessionStorage.setItem('vendu-entra', que); } catch { } eligeCurso(id); } };

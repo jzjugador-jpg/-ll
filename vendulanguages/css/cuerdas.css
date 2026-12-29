@@ -35,3 +35,11 @@
 .teatro .lp .tx{color:var(--crema)}.teatro .fb{color:var(--crema)}.teatro .fb.no{color:#FFD0A8;font-size:18px}.teatro .fb.si{color:var(--tinta)}.teatro .fb.si i{color:#1C6470}
 @media(max-height:700px){.son3{height:50px}.apr .mes_{height:calc(100cqh - 66px - 52px)}.teatro:has(.apr) .dic{min-height:78px}.prax .op_{min-height:46px}.prax .fotos .op_{min-height:min(46cqh,170px)}.prax .ops_{gap:12px}.prax .hue_{padding:9px 14px 11px}.col3{--fb:min(38px,calc(80cqw/(var(--l)*.55)))}.teatro .lp{min-height:62px}.teatro .fb.si{padding:6px 12px}.bande{margin-top:26px}.anun span{font-size:16.5px}}
 @media(prefers-reduced-motion:reduce){.col3,.cord{animation:none}}
+
+/* ── qué se va a practicar: en el telón, antes de cada práctica y encima de cada frase ── */
+.anun small,.ahora small{font-weight:800;font-size:15px;color:#1C6470}.lh small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aho{display:grid;place-content:center;justify-items:center}.ahora{z-index:2;background:#FFD84D;color:#2A1B4D;border-radius:26px;padding:16px 18px 20px;width:min(90cqw,430px);text-align:center;display:grid;gap:8px;box-shadow:0 8px 0 #B97A08,0 18px 24px #0006}.ahora small{color:#6b4300;font-size:17px}.ahora>b{font:400 clamp(27px,8vw,38px)/1.05 Shrikhand,serif;text-wrap:balance}
+.conest{display:grid;gap:9px;margin-top:6px;--fb:min(22px,calc(46cqw/(var(--l)*.6)))}.conest>span{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;background:#fff;border-radius:15px;padding:6px 10px 9px 7px}.conest .blo{font-size:var(--fb);min-height:0;padding:6px 8px 8px}.conest em{font-style:normal;font-weight:700;font-size:17px;line-height:1.15;text-align:left}
+.dilo{display:block;width:fit-content;margin:0 auto 5px;background:#FFD84D;color:#2A1B4D;border-radius:99px;padding:2px 13px 3px;font:800 15px/1.3 Atk;text-shadow:none}
+@media(max-height:700px){.ahora{padding:11px 14px 15px;gap:5px}.conest{gap:6px}.conest em{font-size:15.5px}}
+.conest.dec_>span{display:block;font-weight:700;font-size:18px;padding:8px 12px 10px;line-height:1.2}

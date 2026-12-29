@@ -12,12 +12,14 @@ comun = pal('\n'.join(l for m in MOTOR for l in lee(f'js/{m}').split('\n') if 'C
 def nombres(f):
     s = re.sub(r'-[bwp]$', '', f.rsplit('.', 1)[0]); m = re.match(r'^a_(.+)_[hjsn]$', s)
     if m: return {m[1]}
+    m = re.match(r'^mapa_(en|es|fr|ja)\d$', s)
+    if m: return {'mapa_' + m[1]}
     m = re.match(r'^(c|f|p|s|yo)_(.+)$', s); return {s, *([m[2], m[2].split('_')[0]] if m and m[1] == 'c' else [m[2]] if m else [])}
 IMG = [f for f in sorted(os.listdir(R / 'img')) if f not in SOLO]
 # lo que sale en la entrada (antes de elegir idioma) y lo que usa la mímica en cualquier curso
 INI = set(re.findall(r"[wof]: '(\w+)'", lee('js/entrada.js'))) | {'f_blanco'}; MIMA = pal(lee('js/mimica.js'))
-de = {k: [f for f in IMG if nombres(f) & suyo[k] or re.sub(r'\.webp$', '', f) in MIMA] for k in CUR}
-enun = lambda f: f == 'icono.png' or re.sub(r'\.webp$', '', f) in INI or (nombres(f) & comun and not any(f in de[k] for k in CUR)); base = [f for f in IMG if enun(f)]
+de = {k: [f for f in IMG if nombres(f) & {*suyo[k], 'mapa_' + k} or re.sub(r'\.webp$', '', f) in MIMA] for k in CUR}
+enun = lambda f: f == 'icono.png' or f.startswith('n_') or re.sub(r'\.webp$', '', f) in INI or (nombres(f) & comun and not any(f in de[k] for k in CUR)); base = [f for f in IMG if enun(f)]
 NUC = ['./', 'index.html', 'manifest.webmanifest'] + [f'css/{f.name}' for f in sorted((R / 'css').iterdir())] + [f'fuentes/{f.name}' for f in sorted((R / 'fuentes').iterdir()) if f.suffix == '.woff2'] + [f'js/{m}' for m in MOTOR] + ['img/' + f for f in base]
 F = {k: [f'cursos/{k}/{f.relative_to(R / "cursos" / k).as_posix()}' for f in sorted((R / f'cursos/{k}').rglob('*')) if f.is_file()] + ['img/' + f for f in de[k] if f not in base] for k in CUR}
 def suma(L): return hashlib.md5(b''.join((R / f).read_bytes() for f in L if f != './')).hexdigest()[:10]
