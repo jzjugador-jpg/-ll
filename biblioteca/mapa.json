@@ -158,10 +158,10 @@
      "antes": "Números hasta sesenta.",
      "puede": "Cuenta qué hace cada día y a qué hora.",
      "clases": [
-      "Hablo, como, vivo",
-      "Yo, tú y el cartero",
-      "El reloj de la semana",
-      "Misión: un día en mi piel"
+      "dia-1-hablo-como-vivo",
+      "dia-2-yo-tu-y-el-cartero",
+      "dia-3-el-reloj-de-la-semana",
+      "dia-4-mision-un-dia-en-mi-piel"
      ]
     },
     {

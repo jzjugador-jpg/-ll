@@ -4,8 +4,8 @@ La ruta va de cero a B1: 6 niveles, 36 unidades y 144 clases. Cada unidad tiene 
 
 ## Cómo va cada clase
 
-- **Nueva** (64): ya está hecha, con modo Peque y Teen.
-- **Por hacer** (80): tiene sitio y tema, pero todavía no existe.
+- **Nueva** (68): ya está hecha, con modo Peque y Teen.
+- **Por hacer** (76): tiene sitio y tema, pero todavía no existe.
 
 Estas cuentas son de las clases principales. La miniserie de B1.1 va aparte.
 
@@ -163,10 +163,10 @@ Describe su casa, su gente y su día con frases enteras.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | Hablo, como, vivo | — | Por hacer |
-| 2 | Yo, tú y el cartero | — | Por hacer |
-| 3 | El reloj de la semana | — | Por hacer |
-| 4 | Misión: un día en mi piel | — | Por hacer |
+| 1 | Hablo, como, vivo | yo: -o siempre = el sello del cartero | Nueva |
+| 2 | Yo, tú y el cartero | -o, -as / -es, -a / -e = la llave de cada puerta | Nueva |
+| 3 | El reloj de la semana | y cuarto, y media, menos cuarto = la pizza · días de la semana | Nueva |
+| 4 | Misión: un día en mi piel | Repaso, un día entero y certificado | Nueva |
 
 ### Unidad 11. Hago frases y preguntas
 

@@ -291,6 +291,21 @@ Está en `assets/viajes.js` y `assets/viajes.css`. Aquí `{llaves}` es la palabr
 - Juego `agenda`: se escuchan las excusas y se busca el día en que pueden todos.
 - Juego `vuelo`: con pistas, se vuela por el mapa de Latinoamérica.
 
+## Caracamión (Mi día y la hora)
+
+Está en `assets/dia.js` y `assets/dia.css`.
+
+- Metáfora `sello`: se arranca el papelito (-AR, -ER, -IR) y se pone el sello de la persona. `{v, g, r: 'HABL', c: 'AR', e: 'O'}`.
+- Metáfora `llave`: el final del verbo abre la puerta de una sola persona. `{w: 'yo', 'tu' o 'el', v, r: 'HABL', e: 'AS'}`. Con `h: 1` se adivina la puerta.
+- Metáfora `pizza`: «y» es lo que ya te has comido y «menos», lo que falta. `{v, h, m, e: 'las tres menos cuarto'}`; en las menos cuarto, `h` es la hora anterior.
+- Juego `estampa`: sellar cuando el final bueno pasa por debajo. `items:[{y: 'yo', r, c, e: [bueno, otros], g, t, q, d}]`.
+- Juego `ponhora`: se oye una hora y se pone en el reloj. `items:[{t, h, m, q, d}]`, `paso`: 15 o 5 minutos.
+- Juego `semana`: cada plan, en su día y su momento. `items:[{t, r: [día de 0 a 6, 0 mañana, 1 tarde o 2 noche], g, q, d}]`, `lee`: la pregunta final.
+
+Los dibujos salen de `blender/dia.py`.
+
+**El secreto (no lo cuentes antes de la clase 4):** la carta es para el propio Caracamión. La manda Shhh, y el sobre está vacío: no tiene palabras. Desplegado, es el cuarto trozo del mapa.
+
 ## El plató de Clic (miniserie de B1.1)
 
 Sustituye a las cuatro clases antiguas de contar historias. Está en `assets/cine.js` y `assets/cine.css`; solo lo cargan las clases `clic-…`.

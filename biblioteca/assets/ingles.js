@@ -21,7 +21,7 @@ function eng(t) {
   const P = t.match(/[^.!?…]+(?:[.!?…]+[»”]?|$)/g); if (P && P.length > 1) for (let i = P.length - 1; i > 0; i--) { const x = P.slice(0, i).join('').trim(), y = P.slice(i).join('').trim(), A = x in EN ? EN[x] : null; if (A !== null) { const B = eng(y); if (B !== null) return A + ' ' + B; } }
   return null;
 }
-const FUERA = '.nota,.plan,.modos,.nom,svg,script,style,.dano,#be,.co-n,.co-a', CAJAS = 'button,input,p,h1,h2,h3,li,div,label,small,section,ul,form,aside,em';
+const FUERA = '.dllav .k-l,.nota,.plan,.modos,.nom,svg,script,style,.dano,#be,.co-n,.co-a', CAJAS = 'button,input,p,h1,h2,h3,li,div,label,small,section,ul,form,aside,em';
 const lee = e => [...e.childNodes].map(n => n.nodeType === 3 ? n.data : n.nodeType !== 1 || n.matches('i,svg') ? '' : n.classList.contains('hueco') && n.textContent === '?' ? '___' : lee(n)).join('');
 function traduce(e) {
   if (e.matches(FUERA)) return; const pon = t => { if (t) e.dataset.en = t; }; if (e.tagName === 'INPUT') { if (e.placeholder && !e.dataset.es) { const x = eng(e.placeholder); if (x) { e.dataset.es = e.placeholder; e.placeholder += ' · ' + x; } } return; }

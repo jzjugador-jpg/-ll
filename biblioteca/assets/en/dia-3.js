@@ -228,7 +228,6 @@ Object.assign(EN, {"¡Hola…! ¿Qué hora es? ¡Yo nunca… lo sé!":"Hello…!
 "Mejor a las cuatro: por la mañana duerme.":"Better at four: he sleeps in the morning.",
 "Mejor son las cuatro: por la mañana duerme.":"Better it is four: he sleeps in the morning.",
 "Un plan con hora: A LAS cuatro. Y a la Vaca nunca se le dice «nunca».":"A plan with a time: A LAS cuatro. And you never say “never” to the Cow.",
-"Número desconocido ha escrito: «8:00». Nada más.":"Unknown number has written: “8:00”. Nothing else.",
 "Las ocho en punto. ¿Quién eres?":"Eight o'clock sharp. Who are you?",
 "Las ocho y media. ¿Quién eres?":"Half past eight. Who are you?",
 "Te equivocas de número, adiós.":"Wrong number, bye.",
