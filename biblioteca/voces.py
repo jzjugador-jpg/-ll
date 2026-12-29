@@ -46,20 +46,40 @@ def graba(o, mod, cache, parte):
     tts = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=so.OfflineTtsSupertonicModelConfig(**{k: D + k + '.int8.onnx' for k in ('duration_predictor', 'text_encoder', 'vector_estimator', 'vocoder')}, tts_json=D + 'tts.json', unicode_indexer=D + 'unicode_indexer.bin', voice_style=D + 'voice.bin'), num_threads=1)))
     rec = so.OfflineRecognizer.from_whisper(encoder=W + 'encoder.int8.onnx', decoder=W + 'decoder.int8.onnx', tokens=W + 'tokens.txt', language='es', num_threads=1)
     i, n = map(int, parte.split('/')); L = todas(o)[i::n]; os.makedirs(cache, exist_ok=True)
-    for c, (h, (m, q, t)) in enumerate(L):
-        f = Path(cache) / h
-        if f.with_suffix('.mp3').exists(): continue
-        voz, tono = REPARTO[q][0], REPARTO[q][1 if m == 'peque' else 2]; mejor = None; txt = limpia(t)
-        for k, r in enumerate((1, 1, .94, 1.05, .9)):
-            g = so.GenerationConfig(); g.sid = voz; g.num_steps = 12; g.speed = RITMO[m] / tono * r; g.extra = {'lang': 'es'}
-            a = tts.generate(txt, g); x = np.array(a.samples, dtype=np.float32); s = rec.create_stream(); s.accept_waveform(a.sample_rate, x); rec.decode_stream(s)
-            oido = s.result.text.strip(); e = dist(''.join(norm(txt)), ''.join(norm(oido))) / max(1, len(''.join(norm(txt))))
-            if mejor is None or e < mejor[0]: mejor = (e, oido, x, a.sample_rate)
-            if e == 0 or (k and mejor[0] <= .06): break   # una letra de diferencia ya es entenderse
-        w = f.with_suffix('.wav'); sf.write(w, mejor[2], mejor[3]); sr = mejor[3]
+    def crea(m, q, t, r=1):
+        g = so.GenerationConfig(); g.sid = REPARTO[q][0]; g.num_steps = 12; g.speed = RITMO[m] / REPARTO[q][1 if m == 'peque' else 2] * r; g.extra = {'lang': 'es'}
+        a = tts.generate(limpia(t), g); return np.array(a.samples, dtype=np.float32), a.sample_rate
+    def oye(x, sr): s = rec.create_stream(); s.accept_waveform(sr, x); rec.decode_stream(s); return s.result.text.strip()
+    def guarda(h, m, q, t, e, oido, x, sr):
+        f = Path(cache) / h; tono = REPARTO[q][1 if m == 'peque' else 2]; w = f.with_suffix('.wav'); sf.write(w, x, sr)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(w), '-af', f'asetrate={int(sr * tono)},aresample=44100,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.12,areverse,highpass=f=70,loudnorm=I=-17:TP=-2:LRA=7,aresample=32000', '-ac', '1', '-b:a', '48k', str(f.with_suffix('.tmp.mp3'))], check=True)
-        w.unlink(); f.with_suffix('.txt').write_text(json.dumps([round(mejor[0], 2), m, q, txt, mejor[1]], ensure_ascii=False)); f.with_suffix('.tmp.mp3').rename(f.with_suffix('.mp3'))
+        w.unlink(); f.with_suffix('.txt').write_text(json.dumps([round(e, 2), m, q, limpia(t), oido], ensure_ascii=False)); f.with_suffix('.tmp.mp3').rename(f.with_suffix('.mp3'))
+    def sola(h, m, q, t):   # hasta cinco intentos, se queda la que mejor se entiende
+        mejor = None; txt = ''.join(norm(limpia(t)))
+        for k, r in enumerate((1, .94, 1, 1.05, .9)):
+            x, sr = crea(m, q, t, r); oido = oye(x, sr); e = dist(txt, ''.join(norm(oido))) / max(1, len(txt))
+            if mejor is None or e < mejor[0]: mejor = (e, oido, x, sr)
+            if e == 0 or (k and mejor[0] <= .06): break   # una letra de diferencia ya es entenderse
+        guarda(h, m, q, t, *mejor)
+    def juntas(G):   # varias en una sola escucha: la que no se entienda bien, se repite sola
+        from difflib import SequenceMatcher
+        sr = G[0][2]; hueco = np.zeros(int(sr * .7), dtype=np.float32); R = [''.join(norm(limpia(i[1][2]))) for i in G]
+        o = ''.join(norm(oye(np.concatenate([p for i in G for p in (i[3], hueco)]), sr))); ref = ''.join(R); E = [0] * len(ref + '.')
+        for op, a, b, c, d in SequenceMatcher(None, ref, o, False).get_opcodes():
+            if op != 'equal':
+                for k in range(a, max(b, a + 1)): E[k] += max(1, (d - c) / max(1, b - a)) if op != 'insert' else d - c
+        p = 0
+        for (h, (m, q, t), _, x), r in zip(G, R):
+            e = sum(E[p:p + len(r)]) / max(1, len(r)); p += len(r)
+            guarda(h, m, q, t, e, '(en grupo)', x, sr) if r and e <= .06 else sola(h, m, q, t)
+    G, seg = [], 0
+    for c, (h, d) in enumerate(L):
+        if (Path(cache) / h).with_suffix('.mp3').exists(): continue
+        x, sr = crea(*d); s = len(x) / sr + .7
+        if G and seg + s > 27: juntas(G); G, seg = [], 0
+        G.append((h, d, sr, x)); seg += s
         if c % 25 == 0: print(c, len(L), flush=True)
+    if G: juntas(G)
     print('fin', parte)
 def ligera(f):
     # la web lleva Opus a 24k: suena igual y pesa la mitad que el mp3 de la caché
