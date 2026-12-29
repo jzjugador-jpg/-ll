@@ -80,7 +80,7 @@ async function ejercita(L, tit, salta) {
   return fallas;
 }
 /* la respuesta buena, dicha y explicada: abajo, siempre en el mismo sitio */
-async function dale(fin, por) { $('.lp').innerHTML = `<div class="fb si"><b>${ic('ok')}${azar([_('¡Eso es!'), _('¡Bien!'), _('Correcto.')])}</b>${fin ? `<p><q>${esc(llena(fin[0]))}</q> ${lee_(llena(fin[0])) ? `<i>${esc(lee_(llena(fin[0])))}</i> ` : ''}= ${esc(llena(fin[1]))}</p>` : ''}${por ? `<p>${esc(llena(por))}</p>` : ''}</div><button class="gr" id="va">${_('Seguir')}</button>`; if (fin) di_(llena(fin[0])); await clic('#va'); calla(); }
+async function dale(fin, por) { $('.lp').innerHTML = `<div class="fb si"><b>${ic('ok')}${azar([_('¡Eso es!'), _('¡Bien!'), _('Correcto.')])}</b>${fin ? `<p><q>${esc(llena(fin[0]))}</q> ${lee_(llena(fin[0])) ? `<i>${esc(lee_(llena(fin[0])))}</i> ` : ''}= ${esc(llena(fin[1]))}</p>` : ''}${por ? `<p>${esc(llena(por))}</p>` : ''}</div><button class="gr" id="va">${_('Seguir')}</button>`; $('.lc .si')?.scrollIntoView({ block: 'nearest' }); if (fin) di_(llena(fin[0])); await clic('#va'); calla(); }
 /* poner las palabras en orden */
 async function ordena([, t, es, por], cab, n, de) {
   const W = llena(t).replace(/\u00a0/g, ' ').split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)), pon = w => w.replace(/[.!?。？！、,;:¿¡«»]+/gu, ''), T = W.map(pon), M = mezcla(T.map((w, i) => i)); let k = 0, mal = 0;
