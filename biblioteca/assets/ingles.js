@@ -27,6 +27,7 @@ function traduce(e) {
   if (e.matches(FUERA)) return; const pon = t => { if (t) e.dataset.en = t; }; if (e.tagName === 'INPUT') { if (e.placeholder && !e.dataset.es) { const x = eng(e.placeholder); if (x) { e.dataset.es = e.placeholder; e.placeholder += ' · ' + x; } } return; }
   if (!e.textContent.trim()) { [...e.children].forEach(traduce); return; }
   if (e.matches('.hue,.fichas')) { e.querySelectorAll('b,span:not(.aro)').forEach(traduce); return; }
+  if (e.closest('[data-noen]')) return;   // palabras a medio montar
   if (!e.querySelector(CAJAS)) { const t = nk(lee(e)); if (!t) return; const r = eng(t); if (r !== null) return pon(r); const H = [...e.childNodes].filter(n => n.textContent.trim() && n.nodeType !== 8), L = H.length > 1 ? H.map(n => eng(n.textContent)) : [null]; if (!L.includes(null)) return pon(L.join(' ')); SINEN.add(t); return; }
   const s = [...e.childNodes].filter(n => n.nodeType === 3 || (n.nodeType === 1 && n.matches('.va,.vb,.jt,.hueco') )), t = nk(s.map(n => n.nodeType === 1 && n.matches('.hueco') ? '___' : n.textContent).join('')); if (t) { const r = eng(t); r === null ? SINEN.add(t) : pon(r); }
   [...e.children].forEach(c => { if (!s.includes(c)) traduce(c); });
