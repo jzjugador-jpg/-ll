@@ -4,8 +4,8 @@ La ruta va de cero a B1: 6 niveles, 36 unidades y 144 clases. Cada unidad tiene 
 
 ## Cómo va cada clase
 
-- **Nueva** (68): ya está hecha, con modo Peque y Teen.
-- **Por hacer** (76): tiene sitio y tema, pero todavía no existe.
+- **Nueva** (72): ya está hecha, con modo Peque y Teen.
+- **Por hacer** (72): tiene sitio y tema, pero todavía no existe.
 
 Estas cuentas son de las clases principales. La miniserie de B1.1 va aparte.
 
@@ -177,10 +177,10 @@ Describe su casa, su gente y su día con frases enteras.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | ¿Quién y qué hace? | — | Por hacer |
-| 2 | El tren de las frases | — | Por hacer |
-| 3 | ¿Qué, dónde y cuándo? | — | Por hacer |
-| 4 | Misión: la agencia de preguntas | — | Por hacer |
+| 1 | ¿Quién y qué hace? | quién + qué hace = el conductor y el motor | Nueva |
+| 2 | El tren de las frases | en, con, a = los ganchos entre vagones | Nueva |
+| 3 | ¿Qué, dónde y cuándo? | qué, quién, dónde, cuándo = cada cebo pesca un pez | Nueva |
+| 4 | Misión: la agencia de preguntas | Repaso, casos y certificado | Nueva |
 
 ### Unidad 12. La ciudad y mis planes
 

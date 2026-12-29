@@ -173,10 +173,10 @@
      "antes": "Vocabulario básico. Sirve para pasar de palabras a frases.",
      "puede": "Dice frases completas y hace preguntas.",
      "clases": [
-      "¿Quién y qué hace?",
-      "El tren de las frases",
-      "¿Qué, dónde y cuándo?",
-      "Misión: la agencia de preguntas"
+      "frases-1-quien-y-que-hace",
+      "frases-2-el-tren-de-las-frases",
+      "frases-3-que-donde-y-cuando",
+      "frases-4-mision-la-agencia-de-preguntas"
      ]
     },
     {

@@ -306,6 +306,21 @@ Los dibujos salen de `blender/dia.py`.
 
 **El secreto (no lo cuentes antes de la clase 4):** la carta es para el propio Caracamión. La manda Shhh, y el sobre está vacío: no tiene palabras. Desplegado, es el cuarto trozo del mapa.
 
+## Tuki (Hago frases y preguntas)
+
+Está en `assets/frases.js` y `assets/frases.css`.
+
+- Metáfora `conductor`: QUIÉN conduce y QUÉ HACE es el motor. `{v, n: 'la Vaca', a: 'come pizza', w: 'quien' o 'hace', lo que falta}`.
+- Metáfora `gancho`: EN, CON y A unen dos vagones. `{a, z, e: 'en', k y c: colores, g}`. Con `e: ''` van pegados, sin gancho.
+- Metáfora `cana`: cada pregunta pesca una cosa distinta. `{v, q: '¿Dónde?', g, z: la respuesta}`.
+- Juego `vagones`: cargar la frase por orden. `items:[{w: [[trozo, 'quien', 'hace', 'que', 'donde', 'cuando' o 'con']], x: [los que sobran], t, q, d}]`.
+- Juego `pesca`: pescar lo que contesta a la pregunta. `items:[{t, si: [[dibujo, texto]], no: [[dibujo, texto]], q, d}]`.
+- Juego `misterio`: preguntar y adivinar quién es. `caras:[[dibujo, nombre]]`, `items:[{r: la cara, p: [[pregunta, respuesta]], t, q, d}]`.
+
+Los dibujos salen de `blender/frases.py`.
+
+**El secreto (no lo cuentes antes de la clase 4):** en el último vagón viaja Shhh. Contesta con golpes: uno es sí y dos es no. Nadie llega a oír su nombre: justo entonces hay un túnel.
+
 ## El plató de Clic (miniserie de B1.1)
 
 Sustituye a las cuatro clases antiguas de contar historias. Está en `assets/cine.js` y `assets/cine.css`; solo lo cargan las clases `clic-…`.
