@@ -72,13 +72,13 @@ def cierre(b,t,t0,y=1440): pega(b,letrero(LOGO,88,'white',9,fn='sh'),W/2,y,t,t0)
 L=letrero
 # ── 1 · el gringo ──
 def uno(b,t):
-    pega(b,L(['POV: el gringo quería decir','que le daba pena'],62,NG,0,'white'),W/2,290,t,-1,0,2.0); canta(b,t,'a1',.25,['Estoy muy','embarazado.'],'',1420,2.0,124)
+    pega(b,L(['POV: el gringo quería decir','que le daba pena'],62,NG,0,'white'),W/2,290,t,-1,0,2.0); canta(b,t,'a1',.25,['Estoy muy','embarazado.'],'',1510,2.0,120)
     pega(b,L(['silencio en la arepera 🦗'],66,NG,0,'white'),W/2,290,t,2.35,0,3.42)
     pega(b,L(['aquí, lo que dices'],84),W/2,270,t,3.5,-2,6); pega(b,L([[('SE CUMPLE',AM)]],140),W/2,400,t,4.5,-3,6)
-    canta(b,t,'a2',6.2,['¿De cuántos','meses?'],'',1440,8.0,120); canta(b,t,'a3',8.15,['No, no, no!','Embarrassed!'],'(¡que me da pena!)',1400,10.1,112)
+    canta(b,t,'a2',6.2,['¿De cuántos','meses?'],'',330,8.0,120); canta(b,t,'a3',8.15,['No, no, no!','Embarrassed!'],'(¡que me da pena!)',1400,10.1,112)
     pega(b,L(['ay, papá 😬'],116),W/2,310,t,10.5,-3,12)
-    canta(b,t,'a4',12.5,['¡Felicidades!','¡Es una arepa!'],'',1430,14.0,112); canta(b,t,'a5',14.3,['Tiene mis ojos.'],'',1480,15.45,112); canta(b,t,'a6',15.5,['¡Mamá!'],'',1480,16.0,130)
-    pega(b,L([[('embarazado',AM),(' = pregnant 🤰','white')]],70),W/2,270,t,16.25,-1); pega(b,L([[('«me da pena»',AM)],[("= I'm embarrassed 😳",'white')]],70),W/2,400,t,17.25,1); cierre(b,t,18.0)
+    canta(b,t,'a4',12.5,['¡Felicidades!','¡Es una arepa!'],'',330,14.0,112); canta(b,t,'a5',14.3,['Tiene mis ojos.'],'',290,15.4,118); canta(b,t,'a6',15.4,['¡Mamá!'],'',290,16.0,140)
+    pega(b,L([[('embarazado',AM),(' = pregnant 🤰','white')]],70),W/2,270,t,16.1,-1,18.4); pega(b,L([[('«me da pena»',AM)],[("= I'm embarrassed 😳",'white')]],70),W/2,400,t,16.75,1,18.4); cierre(b,t,18.4,290)
 # ── 2 · el reto ──
 R2=((0,'🇫🇷 francés',"J'ai un chat dans la gorge",'«tengo un gato en la garganta»','b1',.05,('Está ronco','Se tragó un gato'),0),(6,'🇺🇸 inglés','Spill the beans!','«¡derrama los frijoles!»','b2',.55,('Limpia ese desastre','Cuenta el secreto'),1),
     (12,'🇯🇵 japonés','ねこのてもかりたい','«aceptaría hasta la mano de un gato»','b3',.15,('Tiene demasiado trabajo','Quiere un gato'),0),(18,'🇯🇵 japonés','くびをながくしてまっています','«espero con el cuello largo»','b4',.15,('Le duele el cuello','Se muere de ganas'),None))
