@@ -74,4 +74,4 @@ function responde(l, p) {
   if (l.f.startsWith('es_')) return [q, COMUN.que, '¿Qué?', { fx: 'sello', y: [o] }];
   const k = l.f === 'nombre' ? 'quien' : l.f; return [q, g[k] || COMUN.que, AES[g[k]] || (g[k] || '¿Qué?').replace("I'm from the", 'Soy de').replace("I'm from", 'Soy de').replace("I'm", 'Soy').replace('kitchen', 'la cocina').replace('sky', 'el cielo').replace('New Jersey', 'Nueva Jersey')];
 }
-if (typeof module !== 'undefined') module.exports = { CURSO, NUMS, VAR, CARTA, FORMAS, PREG, ESCRIBE, PAISES, GENTE, COMUN, FR, VAC, responde };
+if (typeof module !== 'undefined') module.exports = { CURSO, NUMS, VAR, CARTA, FORMAS, PREG, ESCRIBE, PAISES, GENTE, COMUN, FR, VAC, sinArt, responde };

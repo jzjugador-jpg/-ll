@@ -1,7 +1,8 @@
 /* ── LAS ACTIVIDADES DE LA SEGUNDA TANDA ── window.RESP dice cuál es la respuesta: la usan el dedo que ayuda y prueba.mjs */
 /* LAS LLAVES: suena el teléfono, oyes un número y das la llave. Algunos se arrepienten a mitad de frase */
+const LLAVE2 = n => (n + 4) % 12 + 1;                                                    // el que cambia de idea siempre salta al mismo número: así caben sus voces
 JUEGO.llaves = async p => {
-  const Q = p.q, N = mezcla([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]).slice(0, 7), ron = [[N[0]], [N[1]], [N[2]], [N[3], N[4]], [N[5], N[6]]]; verTicket(); escenario({ f: p.f, q: Q[0] }); globo('');
+  const Q = p.q, N = mezcla([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]).slice(0, 7), ron = [[N[0]], [N[1]], [N[2]], [N[3], LLAVE2(N[3])], [N[4], LLAVE2(N[4])]]; verTicket(); escenario({ f: p.f, q: Q[0] }); globo('');
   panel(`<p class="orden">${p.tx}</p><button class="gr" id="va">${_('Contestar')}</button>`); fx('timbre'); await clic('#va');
   for (const [i, r] of ron.entries()) {
     const q = Q[i % Q.length], [t, es] = r.length > 1 ? FR.cambia(r[0], r[1]) : FR.cuarto(r[0]), ok = r.at(-1); escenario({ f: p.f, q }); globo(''); panel(`<p class="orden">${_('{0} de {1}. ¿Qué llave le das?', i + 1, ron.length)}</p>${haz(_('Escucha el número y toca esa llave.'))}<div class="llavero">${Array.from({ length: 12 }, (_, j) => `<button data-n="${j + 1}">${im('key')}<b>${j + 1}</b></button>`).join('')}</div><div class="fila"><button class="tx2" id="ro">${ic('son')} ${_('Otra vez')}</button><button class="tx2" id="rl">${ic('lento')} ${_('Lento')}</button></div>`, 'llaves');

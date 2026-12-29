@@ -66,21 +66,21 @@ class sol:
         s.p.data.energy = 30 if i < K else 60 + 900 * on; w = bpy.context.scene.world.node_tree.nodes['Background'].inputs; w[0].default_value = (.1 + .9 * on, .2 + .42 * on, .3 - .0 * on, 1); w[1].default_value = .12 + .5 * on
         s.y.pose(k='-w' if i > 4 else '-b', sz=(1, 1, 1, 1, 1, .92, .86, .84, 1.05, 1.15, 1.2)[min(i, 10)], sx=(1, 1, 1, 1, 1, 1.05, 1.1, 1.12, .96, .9, .86)[min(i, 10)], dz=(0, 0, 0, 0, 0, 0, 0, 0, .4, .8, 1.1)[min(i, 10)], al=20 if i < 8 else 120, ar=20 if i < 8 else 120, ab=34, hz=(6, -6)[i // 2 % 2] if i < 5 else 0)
         j = max(0, i - K); e = .5 * (1 + .5 * math.exp(-j * .5) * math.cos(j * 1.6)) if i >= K else .1; s.s.scale = (e, e, e); s.s.location = (0, .9, 2.45 + .1 * math.sin(i * .7)); s.s.rotation_euler = (0, math.radians(8 * math.sin(i * .6)), 0)
-        for q, d in ((s.wa, 0), (s.d, 1)): q.pose(k='-w' if i > K else '', al=100 if i > K + d else 0, ar=100 if i > K + d and q.n == 'walt' else 0, ab=-10, rx=6 if i > K else 0, dz=.12 * abs(math.sin(i * 1.2)) if i > K else 0)
+        for q, d in ((s.wa, 0), (s.d, 1)): q.pose(k='-w' if i > K else '', al=100 if i > K + d else 0, ar=100 if i > K + d and q.n != 'dot' else 0, ab=-10, rx=6 if i > K else 0, dz=.12 * abs(math.sin(i * 1.2)) if i > K else 0)
         x, z = tiembla(i, K, .1); k = sua(tr(i, 8, 14)); camara(c, (x, -2.6 - .9 * k, 2.1 + z), (0, 1, 2.05))
-def cae(quien):
+def cae(quien, qa='walt', qb='dot', y=2.3, ex=1.42, nom='cae_'):
     class _c:
         """El pedido llega. Por el techo."""
-        def __init__(s): s.o = Muneco(quien, ('', '-b')).pon(0, 1.3, 1.6, .62); caja_ = F.caja; s.me = grupo(lambda: (caja_(0, .9, 1.0, 3.0, 1.5, .12, '#F3EBD8', .05, brillo=.15), caja_(0, .9, 1.0, 3.06, 1.55, .07, F.CROMO, .02, brillo=.1), cil(0, .9, .5, .11, 1, F.CROMO, .01, brillo=.12))); s.pl = [grupo(f, '') for f in (M.coffee, M.ketchup, M.plate)]; s.wa = Muneco('walt', ('', '-w')).pon(-1.42, 2.3, 1.5, .4, 18); s.d = Muneco('dot', ('', '-w')).pon(1.42, 2.3, 1.5, .4, -18); polvo(s, 22, lambda i, r: bola(0, 0, 0, .09 + .06 * abs(r[5]), '#D8CDB4', (1, 1, .8)))
+        def __init__(s): s.o = Muneco(quien, ('', '-b')).pon(0, 1.3, 1.6, .62); caja_ = F.caja; s.me = grupo(lambda: (caja_(0, .9, 1.0, 3.0, 1.5, .12, '#F3EBD8', .05, brillo=.15), caja_(0, .9, 1.0, 3.06, 1.55, .07, F.CROMO, .02, brillo=.1), cil(0, .9, .5, .11, 1, F.CROMO, .01, brillo=.12))); s.pl = [grupo(f, '') for f in (M.coffee, M.ketchup, M.plate)]; s.wa = Muneco(qa, ('', '-w')).pon(-ex, y, 1.5, .4, 18); s.d = Muneco(qb, ('', '-w')).pon(ex, y, 1.5, .4, -18); polvo(s, 22, lambda i, r: bola(0, 0, 0, .09 + .06 * abs(r[5]), '#D8CDB4', (1, 1, .8)))
         def mueve(s, i, c):
             K = 9; h = 1.62 if quien != 'horse' else 1.95; z0 = 1.06 + h * .62; k = tr(i, 5, K); j = i - K; z = z0 + 5.5 * (1 - k * k) if i < K else z0 + .35 * abs(math.sin(min(j, 6) * math.pi / 3)) * math.exp(-j * .35); s.o.raiz.location.z = z; s.o.ver(i >= 4)
             s.o.pose(k='-b' if j > 12 else '', sz=1.18 if i < K else 1 - .34 * bote(j / 9, 1.6), sx=.92 if i < K else 1 + .2 * bote(j / 9, 1.6), ry=0 if j < 8 else 4 * math.sin(j * .8), al=60 if j > 11 else 90 if i < K else 0, ar=60 if j > 11 and j % 4 < 2 else 90 if i < K else 0, ab=10)
             s.me.location.z = -.1 * max(0, bote(max(0, j) / 8, 2)) if j >= 0 else 0
             for n, (g, x, y, e) in enumerate(zip(s.pl, (-1.15, 1.2, .72), (.5, .5, .35), (.22, .2, .2))): t = max(0, j) / 11; v = 2.0 + n * .4; zz = max(0, v * t * 2 - 4.2 * t * t) if j >= 0 else 0; g.scale = (e, e, e); g.location = (x + (x * .35 * min(t * 2, 1) if j > 0 else 0), y, 1.06 + e * 1.25 + zz); g.rotation_euler = (0, math.radians(90 * t * 4 if zz > .02 else 0), 0)
-            for q in (s.wa, s.d): a = i > K; q.pose(k='-w' if a else '', dz=.5 * abs(math.sin((j) * .75)) * math.exp(-j * .08) if a else 0, al=105 if a else 0, ar=105 if a and q.n == 'walt' else 0, ab=16, hx=-14 if 3 < i <= K else 0, gorro=max(0, .8 - abs(j - 3) * .2) if a else 0)
+            for q in (s.wa, s.d): a = i > K; q.pose(k='-w' if a else '', dz=.5 * abs(math.sin((j) * .75)) * math.exp(-j * .08) if a else 0, al=105 if a else 0, ar=105 if a and q.n != 'dot' else 0, ab=16, hx=-14 if 3 < i <= K else 0, gorro=max(0, .8 - abs(j - 3) * .2) if a else 0)
             for o, r in s.pt: t = max(0, j) / 13; o.hide_render = j < 0 or t > 1; a = r[0] * 3.14; o.location = (math.cos(a) * 2.2 * t ** .5, .8 + math.sin(a) * .7 * t, 1.1 + abs(r[2]) * .8 * t); q = max(.05, 1 - t); o.scale = (q * 1.4, q * 1.4, q)
             x, zz = tiembla(i, K, .16); camara(c, (x, -3.7, 2.35 + zz), (0, 1, 2.05))
-    _c.__name__ = 'cae_' + quien; return _c
+    _c.__name__ = nom + quien; return _c
 for _q in ('moon', 'horse', 'sandwich'): esc(26, F.interior)(cae(_q))
 def ventisca(s, c_, n=70, r0=.03): polvo(s, n, lambda i, r: bola(0, 0, 0, r0 + abs(r[5]) * .045, c_, luz=.6))
 @esc(28, lambda: F.puerta('alaska'), (.3, .5, .6), .4)
@@ -137,6 +137,7 @@ class ohio:
         k = sua(tr(i, 1, 8)); s.h.rotation_euler = (0, 0, math.radians(112 * (1 - k))); s.l.data.energy = 8 + 240 * k; p = tr(i, 9, 30); y = 1.0 + 9.5 * p ** 1.25; s.j.raiz.location = (-.2 + .32 * p, y, SUELO); s.j.raiz.rotation_euler = (0, 0, math.radians(180 * sua(tr(i, 7, 11))))
         paso = i - 9; s.j.pose(k='-b' if 3 < i < 7 else '', dz=.22 * abs(math.sin(paso * 1.25)) if paso > 0 else 0, ry=6 * math.sin(paso * 1.25) if paso > 0 else 0, sz=1, ar=0, al=70 + 30 * math.sin(i * 1.7) if i > 22 else 0, hz=0); s.d.pose(k='-b' if i % 6 < 3 and i > 12 else '', al=135 + 18 * math.sin(i * 1.6) if i > 11 else 0, ab=14, ry=3 * math.sin(i * .8))
         q = sua(tr(i, 8, 31)); camara(c, (0, -3.9 + 1.1 * q, 2.25), (0, 3, 2.1))
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cine2.py')).read(), 'cine2.py', 'exec'))
 if __name__ == '__main__':
     a = sys.argv[1:]; rap = '--rapido' in a; solo = [int(x) for x in a[a.index('--solo') + 1].split(',')] if '--solo' in a else None; out, n = os.path.abspath(a[0]), a[1]; i0, m = map(int, a[2].split('/')) if len(a) > 2 and '/' in a[2] else (0, 1)
     cls, tot, dec, col, fz = A[n]; sc, c = F.prepara('cine', dec, (0, -3.6, 2.2), (0, 1, 2), 34, col, fz, res=480, spp=4 if rap else 9); sc.render.resolution_x, sc.render.resolution_y = (180, 240) if rap else (480, 640); sc.render.use_persistent_data = True; sc.render.image_settings.file_format = 'PNG'; os.makedirs(f'{out}/{n}', exist_ok=True); s = cls()

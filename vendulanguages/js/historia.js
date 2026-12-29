@@ -206,7 +206,7 @@ const CLASES = (x, s = {}) => {
 
   /* ───────────── CLASE 7 ───────────── */
   { id: 7, f: 'cuarto', amb: 'cocina', luz: 'alba', gente: ['vera', 'otis', 'kevin', 'yo', X], pelis: ['maletas'], tit: 'Whose is this?', sub: 'Decir de quién es algo', puede: 'Dices de quién es cada cosa y lo preguntas', figs: ['metafora'],
-    pista: ['La maleta', 'Todo lo de adentro es tuyo. Hasta una foto tuya aquí, con fecha de ayer.'], fuera: ['vera', 'otis', 'X'], pasos: [
+    pista: ['La maleta', 'Todo lo de adentro es tuyo. Hasta una foto tuya aquí, con fecha de ayer.'], fuera: ['vera', 'otis', X], pasos: [
     { k: 'antes', f: 'recepcion', b: [['f_cuarto', 'En la 12 durmió alguien con tu nombre.'], ['f_pasillo', 'Kevin vio salir un abrigo amarillo.'], ['suitcase', 'Debajo de la cama había una maleta con tu nombre.']] },
     { k: 'escena', b: [
       ['recepcion', 'kevin', '', "It's my suitcase!", '¡Es mi maleta!', { nar: 'Kevin quería ayudar. Lo dijo en inglés y en plena recepción.', fx: 'grito' }],
@@ -232,7 +232,7 @@ const CLASES = (x, s = {}) => {
 
   /* ───────────── CLASE 8 ───────────── */
   { id: 8, f: 'recepcion', amb: 'misterio', luz: 'noche', gente: ['vera', 'otis', 'kevin', 'yo', X], pelis: ['ayer', 'dobles'], tit: 'Check out', sub: 'Nada nuevo: usarlo todo', puede: 'Te registras en un hotel: nombre, habitación, hora y lo que necesitas', figs: ['personificacion', 'metafora'],
-    pista: ['Quien duerme en la 12', '{N}. Ayer. A las nueve.'], fuera: ['vera', 'otis', 'kevin', 'X'], pasos: [
+    pista: ['Quien duerme en la 12', '{N}. Ayer. A las nueve.'], fuera: ['vera', 'otis', 'kevin', X], pasos: [
     { k: 'antes', f: 'recepcion', b: [['f_recepcion', 'Alguien se registró ayer con tu nombre y tu letra.'], ['suitcase', 'Dejó tu maleta, tu abrigo y una foto contigo.'], ['f_pasillo', 'Y tu nombre se está borrando del libro.']] },
     { k: 'escena', b: [
       ['recepcion', 'vera', '', 'No name, no room.', 'Sin nombre no hay habitación.', { ticket: 'registro2', nar: 'Si nadie se registró ayer, hoy no hay cama. Ni motel, ni tú aquí.' }],
