@@ -202,17 +202,17 @@ def tambor(): cil(0, 0, -.3, 1.4, 1.5, R, .08); [cil(0, 0, z, 1.46, .2, Y, .05) 
 def _nube(x, z, k=1): [bola(x + a * k, 6.6, z + b * k, r * k, W, (1, .4, 1)) for a, b, r in ((-.8, 0, .7), (0, .25, .95), (.9, 0, .7))]
 def records(noche):
     c, m, a = ('#23306E', '#1D3F8A', '#C99A5B') if noche else ('#A9E4FF', '#4FB8F0', '#FFE3A6')
-    caja(0, 9, 3, 40, .4, 20, c, .02, brillo=.9, luz=0 if noche else .25); caja(0, 4, -2.3, 40, 6, 1.2, m, .1, brillo=.2); caja(0, -2, -5.7, 40, 10, 1.6, a, .1, brillo=.9)
-    [(bola(x, 5, -1.7, 1.5 * k, q, (1.3, .8, .4)), cil(x, 5, -.6, .12, 1.8 * k, M), [bola(x + .5 * math.cos(t), 4.8, .4 * k + .15 * math.sin(t), .4 * k, G, (1.5, .6, .5)) for t in (0, 1.6, 3.1)]) for x, k, q in ((-7.6, 1.1, '#FF7FA8'), (7.8, 1, '#8B5CF6'), (3.6, .6, '#34B36B'), (-3.8, .55, '#FF8A3D'))]
-    caja(0, 1.6, -4.55, 22, .2, .5, '#FFE07A', .03); [caja(-10.6 + i * .7, 1.45, -4.48, .07, .05, .26 if i % 5 else .42, N, .01) for i in range(31)]
-    [(tubo([(x, 2, -4.6), (x, 2, 2.6)], .1, W), caja(x + s * 1.0, 2, 2.0, 1.9, .08, 1.1, q, .04, (0, s * 6, 0))) for x, s, q in ((-9.4, 1, R), (9.4, -1, B))]; tubo([(-9.4, 2.4, 5.6), (0, 2.4, 4.6), (9.4, 2.4, 5.6)], .06, N); [cil(-7.8 + i * 1.95, 2.3, 4.65 + abs(-7.8 + i * 1.95) * .055, .5, .85, (R, Y, G, B, O)[i % 5], .02, (180, 0, 0), r2=.02) for i in range(9)]
+    caja(0, 9, 3, 40, .4, 20, c, .02, brillo=.9, luz=0 if noche else .25); caja(0, 4, -3.7, 40, 6, 4, m, .1, brillo=.2); caja(0, -2, -5.7, 40, 10, 1.6, a, .1, brillo=.9)
+    [(bola(x, 5, -1.7, 1.5 * k, q, (1.3, .8, .4)), cil(x, 5, (.4 * k - 1.5) / 2, .13, .4 * k + 1.9, M), [bola(x + .5 * math.cos(t), 4.8, .4 * k + .15 * math.sin(t), .4 * k, G, (1.5, .6, .5)) for t in (0, 1.6, 3.1)]) for x, k, q in ((-7.6, 1.1, '#FF7FA8'), (7.8, 1, '#8B5CF6'), (3.6, .6, '#34B36B'), (-3.8, .55, '#FF8A3D'))]
+    caja(0, .5, -4.55, 22, .2, .5, '#FFE07A', .03); [caja(-10.6 + i * .7, .36, -4.48, .07, .05, .26 if i % 5 else .42, N, .01) for i in range(31)]
+    [(tubo([(x, .7, -4.6), (x, .7, 2.6)], .1, W), caja(x + s * 1.0, .7, 2.0, 1.9, .08, 1.1, q, .04, (0, s * 6, 0))) for x, s, q in ((-9.4, 1, R), (9.4, -1, B))]; tubo([(-9.4, 2.4, 5.6), (0, 2.4, 4.6), (9.4, 2.4, 5.6)], .06, N); [cil(-7.8 + i * 1.95, 2.3, 4.65 + abs(-7.8 + i * 1.95) * .055, .5, .85, (R, Y, G, B, O)[i % 5], .02, (180, 0, 0), r2=.02) for i in range(9)]
     if noche: [bola(random.Random(i).uniform(-13, 13), 8.4, random.Random(i + 50).uniform(1.5, 6.4), .07, '#FFF3B8', luz=2) for i in range(40)]; bola(6.2, 8, 4.6, .8, '#FFF3B8', luz=1.2)
     else: _nube(-4.5, 3.4, .9); _nube(5.6, 3.0, .8)
 def playa(noche):
     c, m, a = ('#3B2A63', '#2A3F8F', '#B98A5C') if noche else ('#BDEBFF', '#3FB6E8', '#FFE0A0')
-    caja(0, 9, 3, 40, .4, 20, c, .02, brillo=.9, luz=0 if noche else .3); caja(0, 4, -1.9, 40, 6, 1.2, m, .1, brillo=.2); [bola(-12 + i * 2.6, 1.1, -2.35, 1.5, W, (1, .5, .13)) for i in range(10)]; caja(0, -2.5, -5.4, 40, 9, 1.8, a, .3, brillo=.9)
-    [(tubo([(x, 2, -4.4), (x - s * .5, 2, -.5), (x + s * .4, 2, 3.4)], .34, M), [bola(x + s * .4 + 1.5 * math.cos(t), 1.8, 3.5 + .45 * math.sin(t * 2), 1.2, G, (1.35, .5, .34), (0, math.degrees(-math.cos(t)) * .55, 0)) for t in (0, .8, 1.6, 2.4, 3.1)], [bola(x + s * .4 + q, 1.4, 3.0, .28, M) for q in (-.3, .3)]) for x, s in ((-9.0, 1), (9.2, -1))]
-    pon(_balsa, dx=6.0, dy=1.5, dz=-2.9, k=.75); bola(3.2, 7.5, -.9, 1.3, '#8B5CF6' if noche else '#C9A6FF', (1.6, .6, .5)); [bola(x, .2, -4.35, .28, K if i % 2 else W, (1.2, 1, .5)) for i, x in enumerate((-6.2, -5.2, 4.0))]
+    caja(0, 9, 3, 40, .4, 20, c, .02, brillo=.9, luz=0 if noche else .3); caja(0, 4, -3.3, 40, 6, 4, m, .1, brillo=.2); [bola(-12 + i * 2.6, 1.0, -4.45, 1.5, W, (1, .5, .13)) for i in range(10)]; caja(0, -2.5, -5.4, 40, 9, 1.8, a, .3, brillo=.9)
+    [(tubo([(x, .5, -4.6), (x - s * .5, .5, -.5), (x + s * .4, .5, 3.4)], .34, M), [bola(x + s * .4 + 1.5 * math.cos(t), .3, 3.5 + .45 * math.sin(t * 2), 1.2, G, (1.35, .5, .34), (0, math.degrees(-math.cos(t)) * .55, 0)) for t in (0, .8, 1.6, 2.4, 3.1)], [bola(x + s * .4 + q, -.1, 3.0, .28, M) for q in (-.3, .3)]) for x, s in ((-9.0, 1), (9.2, -1))]
+    pon(_balsa, dx=5.6, dy=-.6, dz=-3.75, k=.8); bola(3.2, 7.5, -.9, 1.3, '#8B5CF6' if noche else '#C9A6FF', (1.6, .6, .5)); [bola(x, .2, -4.35, .28, K if i % 2 else W, (1.2, 1, .5)) for i, x in enumerate((-6.2, -5.2, 4.0))]
     if noche: bola(-3.8, 8.4, 3.6, 1.0, '#FFB36B', luz=1.0)
     else: bola(-4.2, 8.4, 4.0, 1.0, Y, luz=.9); _nube(2.5, 4.0, .9)
 def archivo(noche):

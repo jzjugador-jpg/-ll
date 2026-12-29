@@ -226,7 +226,7 @@ La nota del Modo profe explica sola cómo se juega (`EXPLICA`).
 
 **Regla de variedad:** la batalla final (`jefe`) solo sale en la clase 4 de cada unidad, y dos clases seguidas no repiten los mismos juegos.
 
-**Regla de nivel:** en A1 todo el texto va en presente (más «voy a», «quiero», «puedo» y «tengo que»). «He hecho» y «está haciendo» empiezan en A2.1; «hice» y «hacía», en A2.2; «haré», «haría» y los deseos, en B1.
+**Regla de nivel:** en A1 todo el texto va en presente (más «voy a», «quiero», «puedo» y «tengo que»). «Está haciendo», «he hecho» y «hice» empiezan en A2.1, en ese orden; «hacía», en A2.2; «haré», «haría» y los deseos, en B1.
 
 ## El tiovivo de la Abuela Tanque (Antes y ahora)
 
@@ -332,6 +332,30 @@ Los dos están en `assets/rutina.js` y `assets/rutina.css`.
 Los dibujos salen de `blender/rutina.py`.
 
 **Los secretos (no los cuentes antes de la clase 4):** en el espejo del castillo solo sale quien le cuenta su día a alguien, y a Vladi nadie le pregunta nunca. El Pollo emite para nadie, y la antena solo coge señal cuando dice de verdad cómo está.
+
+## Coco, Plátano Karateka y Chip (Más, menos, igual · Hoy he hecho… · Ayer: lo que pasó)
+
+Los tres están en `assets/pasado.js` y `assets/pasado.css` (se carga después de `rutina.js`).
+
+- Metáfora `balancin`: quien tiene MÁS baja, quien tiene MENOS sube y QUE es el punto de apoyo. `{v: [primero, segundo], s: 1 o -1, fu: ['bueno', 'mejor']}`.
+- Metáfora `podio`: arriba solo cabe uno (EL, LA) y el suelo es DE. `{v: [tres dibujos], k: el que gana, de: 'DE LA ISLA'}`.
+- Metáfora `medida`: TAN es una regla, que nunca cambia; TANTO, una cesta, que copia lo que lleva. `{v: [dos], k: 'tan' o 'tanto', g: lo que se cuenta, n}`.
+- Metáfora `tostadora`: el verbo entra crudo y sale tostado; HE, HAS, HA es quien baja la palanca. `{v, h: 'HA', r: 'comer', p: 'comido', g}`.
+- Metáfora `lavadora`: los verbos rebeldes salen encogidos. `{r: 'hacer', p: 'hecho', g}`.
+- Metáfora `cromos`: el álbum de la vida. `{g, k: 'ya', 'tod', 'nunca' o 'alg'}`.
+- Metáfora `martillo`: la caja de HOY está abierta; la de AYER se cierra con un golpe, que es la tilde. `{g, k: 'hoy' o 'ayer', w: 'jugué', a: qué letra recibe el golpe}`.
+- Metáfora `vestuario`: para entrar en ayer, algunos verbos se cambian de ropa. `{r: 'tener', p: 'tuve', g}`.
+- Metáfora `tendal`: primero, luego y al final son las pinzas de la historia. `{l: [tres dibujos], w: [tres pinzas], k: la que falta}`.
+- Juego `mide`: apostar, medir y comparar con números de verdad. `items:[{p, a: [dibujo, nombre, número], b, u: 'metros', t, q, d}]`.
+- Juego `cartas`: batalla de cartas con cuatro números. `rival, cat:[[palabra, dibujo] ×4], items:[{yo: [dibujo, nombre, [4]], el, t: [4 frases]}]`.
+- Juego `mentira`: dos verdades y una mentira; la última ronda es del alumno. `items:[{v, f: [[dibujo, frase] ×3], r: la mentira, d}]`.
+- Juego `pruebas`: tres pistas, cuatro sospechosos. `items:[{pr, p: [[dibujo, pista] ×3], s: [4], r, t, q, d}]`.
+- Juego `coartada`: memorizar un día y responder hora por hora. `q, items:[{h: '10:00', g, p, t, d}]`.
+- Juego `teledia`: presentar una noticia; el profe lleva los sonidos. `items:[{ti, g: [3 dibujos], t}]`.
+
+Los dibujos salen de `blender/pasado.py`. En `mide` solo van datos comprobados.
+
+**Los secretos (no los cuentes antes de la clase 4):** el mar crece cuando la gente compite a gritos y encoge cuando habla. El Plátano no tiene miedo del mar, sino de ir solo. La isla no la rompió Shhh: todos discutían por una tortilla.
 
 ## Caracamión (Mi día y la hora)
 
