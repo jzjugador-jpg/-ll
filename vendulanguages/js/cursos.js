@@ -27,7 +27,7 @@ if (IDC) {
   document.documentElement.lang = IDC === 'es' ? 'en' : 'es'; document.documentElement.dataset.curso = IDC;
   const p = f => `cursos/${IDC}/${f}.js`, m = f => `js/${f}.js`;
   /* async = false: se bajan a la vez, pero se ejecutan en este orden */
-  for (const f of [p('lengua'), ...(IDC === 'es' ? [p('textos')] : []), m('gramatica'), p('historia'), ...['motor', 'cine', 'musica', 'ritmo', 'juegos', 'metaforas', 'juegos2'].map(m), p('propio'), m('app')]) { const s = document.createElement('script'); s.src = f; s.async = false; document.body.append(s); }
+  for (const f of [p('lengua'), ...(IDC === 'es' ? [p('textos')] : []), m('gramatica'), p('historia'), p('guion'), ...['motor', 'cine', 'musica', 'ritmo', 'juegos', 'leccion', 'metaforas', 'juegos2'].map(m), p('propio'), m('app')]) { const s = document.createElement('script'); s.src = f; s.async = false; document.body.append(s); }
 } else idiomas();
 /* para jugar sin internet: se guarda lo común y el curso elegido, no los cuatro */
 if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => { if (IDC) r.active.postMessage({ curso: IDC }); }).catch(() => { });

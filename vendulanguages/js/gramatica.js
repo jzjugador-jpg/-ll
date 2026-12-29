@@ -21,4 +21,11 @@ function resoluble(mano, metas) {
 }
 /* nombre de archivo de una frase grabada */
 function clave(q, t) { let h = 2166136261, k = 5381; for (const c of q + '|' + t) { const n = c.codePointAt(0); h = Math.imul(h ^ n, 16777619) >>> 0; k = (Math.imul(k, 33) ^ n) >>> 0; } return h.toString(36) + k.toString(36); }
-if (typeof module !== 'undefined') module.exports = { lee, posibles, cumple, resoluble, clave };
+/* une la historia (qué pasa) con el guion (en qué orden se enseña). Un número en el guion es un paso de la historia; [clase, paso], de otra clase */
+const montaClases = (H, G) => (x, s) => { const h = H(x, s), g = G(VAR[x], x); return h.map(c => {
+  const P = g[c.id].map((p, i, L) => ({ k: 'parte', i: i + 1, de: L.length, n: p.n, por: p.por }));
+  return { ...c, partes: P, pasos: g[c.id].flatMap((p, i) => [P[i], ...p.s.map((y, j) => typeof y === 'number' ? c.pasos[y] : Array.isArray(y) ? h[y[0] - 1].pasos[y[1]] : y.k === 'explica' ? { ...y, id: [c.id, i + 1, j].join('.') } : y)]) };
+}); };
+/* la frase del ejercicio con su hueco lleno, escrita como se debe */
+const conHueco = (t, ok) => { const r = t.replace('___', ok).replace(/¿ /g, '¿'); return CURSO.id === 'fr' ? r : r.replace(/ ([?.？。])/g, '$1'); };
+if (typeof module !== 'undefined') module.exports = { montaClases, conHueco, lee, posibles, cumple, resoluble, clave };

@@ -1,7 +1,7 @@
 /* ── EL INGLÉS: las cartas, las frases que se pueden formar y lo que contesta la gente ──
    Este archivo lo usa también herramientas/lineas.js para saber qué voces hay que grabar. */
 const CURSO = {
-  id: 'en', ui: 'es', voz: 'en-US', llave: 'vendulanguages-1', hola: 'Hello', saludo: 'Hello!', pregunta: 'What do you want?', guia: 'dot', base: 'barra', modales: 'earl', poster: 'poster', prensa: 'press', rueda: 'pancakes',
+  id: 'en', ui: 'es', voz: 'en-US', llave: 'vendulanguages-1', hola: 'Hello', saludo: 'Hello!', pregunta: 'What do you want?', profes: ['dot', 'vera'], guia: 'dot', base: 'barra', modales: 'earl', poster: 'poster', prensa: 'press', rueda: 'pancakes',
   lema: 'Inglés desde cero, dentro de un misterio absurdo.', camino: 'La carretera sigue', primeros: ['dot', 'walt'], caja: 'Dot saca la caja de objetos perdidos. Algo se mueve dentro.',
   cuenta: ['GUEST CHECK', 'TABLE', 'TIME', 'NAME'], mesa: 9, antes: '3:06 AM', hora: '3:07 AM', etiqueta: ['HELLO', "I'm"], liga: 'from', garra: ['I want', 'please'], hay: "There's a", preps: [['in', 'in'], ['on', 'on'], ['under', 'under']],
   norma: t => t.replace(/\bwhat's\b/g, 'what is').replace(/\bi'm\b/g, 'i am').replace(/\byou're\b/g, 'you are').replace(/\bit's\b/g, 'it is').replace(/\bthere's\b/g, 'there is').replace(/\bpancake\b/g, 'pancakes').replace(/\bdon't\b/g, 'do not').replace(/\b(\d+)(:00)?\b/g, (m, n) => NUMS[+n] || m)

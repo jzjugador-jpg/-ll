@@ -2,7 +2,7 @@
    La interfaz está en inglés: aquí el campo «es» guarda el significado en inglés. Cada nombre lleva su artículo (g: un / una).
    Este archivo lo usa también herramientas/lineas.js para saber qué voces hay que grabar. */
 const CURSO = {
-  id: 'es', ui: 'en', voz: 'es-419', llave: 'vendulanguages-es-1', hola: 'Hola', saludo: '¡Hola, mi amor!', pregunta: '¿Qué quieres?', guia: 'chela', base: 'arepera', modales: 'chela', poster: 'cartel', prensa: 'press', rueda: 'arepita',
+  id: 'es', ui: 'en', voz: 'es-419', llave: 'vendulanguages-es-1', hola: 'Hola', saludo: '¡Hola, mi amor!', pregunta: '¿Qué quieres?', profes: ['chela', 'marisol'], guia: 'chela', base: 'arepera', modales: 'chela', poster: 'cartel', prensa: 'press', rueda: 'arepita',
   lema: 'Spanish from zero, inside an absurd Venezuelan mystery.', camino: 'The road goes on', primeros: ['nelson', 'chela'], caja: 'Chela pulls out the lost and found. Something in there is moving.',
   cuenta: ['LA CUENTA', 'MESA', 'HORA', 'NOMBRE'], mesa: 7, antes: '11:59 AM', hora: '12:00 PM', etiqueta: ['HOLA', 'Soy'], liga: 'de', garra: ['Quiero', 'por favor'], hay: 'Hay', preps: [['in', 'en'], ['on', 'encima de'], ['under', 'debajo de']],
   norma: t => t.replace(/\b(\d+)(:00)?\b/g, (m, n) => NUMS[+n] || m).replace(/\bchigüire\b/g, 'chiguire')
