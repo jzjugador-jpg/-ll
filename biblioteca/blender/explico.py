@@ -194,7 +194,7 @@ def tribunal(noche):
     p, q, s = ('#3A2A3E', '#4C3750', '#2A1E2E') if noche else ('#F4E6D3', '#E6CFB2', '#C49A6C')
     caja(0, 8, 2, 40, .4, 18, p, .02, brillo=.9, luz=0 if noche else .12); caja(0, -1, -6.7, 40, 13, 3, s, .1, brillo=.6); caja(0, 5.5, -3.6, 40, .5, 3.4, _mz(M, p, .4), .1); [caja(-12 + i * 2.4, 5.2, -3.6, 1.9, .1, 2.6, _mz('#A46B3C', p, .4), .1) for i in range(11)]
     for x in (-9.4, -6.2, 6.2, 9.4): cil(x, 6.4, 1.2, .72, 7.2, q, .06); caja(x, 6.4, 4.95, 1.9, 1.5, .5, _mz(W, p, .3), .08); caja(x, 6.4, -2.2, 1.9, 1.5, .5, _mz(W, p, .3), .08); [tubo([(x + k * .3, 5.72, -1.7), (x + k * .3, 5.72, 4.6)], .05, _mz(s, q, .5)) for k in (-1, 0, 1)]
-    caja(0, 6.4, 5.8, 24, 1.2, 1.0, _mz(W, p, .35), .1); pon(balanza_j, dx=0, dy=6.6, dz=3.0, k=.72)
+    caja(0, 6.4, 5.8, 24, 1.2, 1.0, _mz(W, p, .35), .1); pon(balanza_j, dx=10.4, dy=3.6, dz=-1.0, k=.5)
     if noche: [bola(x, 5, 3.4, .3, '#FFD98A', luz=3) for x in (-7.8, 7.8)]
 P2 = {'mad': mad, 'nev': nev, 'mue': mue}; F = {'carpa': carpa, 'neveras': neveras, 'tribunal': tribunal}
 def todos():

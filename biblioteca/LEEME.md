@@ -359,6 +359,31 @@ Los dibujos salen de `blender/pasado.py`. En `mide` solo van datos comprobados.
 
 **Los secretos (no los cuentes antes de la clase 4):** el mar crece cuando la gente compite a gritos y encoge cuando habla. El Plátano no tiene miedo del mar, sino de ir solo. La isla no la rompió Shhh: todos discutían por una tortilla.
 
+## Madame Queso, la Nevera Borde y Doña Muela (El futuro · Consejos y buenos modales · Todos los pasados juntos)
+
+Las tres unidades están en `assets/explico.js` y `assets/explico.css` (se carga después de `rutina.js` y `pasado.js`).
+
+- Metáfora `cohete`: VIAJARÉ. El verbo sube entero y el final es el fuego. `{v, r: 'VIAJAR', e: 'É', g}`.
+- Metáfora `apretada`: TENDRÉ. La maleta no cierra: sale una letra y a veces entra una D. `{r: 'TENER', x: [letras que salen], p: 'D' o '', e: 'É', g}`.
+- Metáfora `expende`: SI ESTUDIO, APROBARÉ. La moneda es de ahora y la lata cae después. `{c: moneda, w: lata, g, k: 'moneda' o 'lata'}`.
+- Metáfora `manopla`: pedir a gritos es dar una bandeja a 200 grados; ¿PODRÍAS…? es la manopla. `{v, g, w}`.
+- Metáfora `zapatos`: YO QUE TÚ, HABLARÍA (sus zapatos en mis pies) y DEBERÍAS HABLAR (un cartel en su camino). `{v, g, w, k: 'yo' o 'tu'}`.
+- Metáfora `globo`: HARÍA. La cesta es la del futuro; el globo, ÍA. `{v, r: 'HAR', e: 'ÍA', g}`.
+- Metáfora `chicle`: HOY HE sigue pegado al zapato; AYER FUI ya está en la papelera. `{g, cu: 'ESTA SEMANA', k: 'he' o 'fui', w}`.
+- Metáfora `mesadj`: ERA es la música de fondo, FUE es un golpe y HA SIDO, el directo. `{g, k: 'fondo', 'golpe' o 'directo', w}`.
+- Metáfora `nieve`: HABÍA SALIDO son las huellas: alguien pasó antes de que llegaras. `{v: quién llega, a: lo que pasó antes, g, w}`.
+- Juego `destino`: la bola cae entre clavos y decide el futuro. `items:[{p: pregunta, h: [[dibujo, predicción] ×5]}]`.
+- Juego `cadena`: si…, … El final de una frase empieza la siguiente. `items:[{g, s: principio, p: [{g, f, n: el final en presente, x}]}]`.
+- Juego `nevera`: la puerta solo se abre si lo pides bien. `items:[{g, r: el grito, op: [buena, malas], b, m}]`.
+- Juego `consejo`: tres consejos y tres futuros con estrellas. `items:[{v, p: problema, a: [[dibujo, consejo, dibujo, qué pasa, 1 a 3] ×3]}]`.
+- Juego `millon`: gastar un millón antes de que acabe el tiempo. `min, cosas:[[dibujo, nombre, precio, frase]]`.
+- Juego `juicio`: tres frases del testigo; una es falsa y hay una prueba que lo demuestra. `items:[{v, f: [[dibujo, frase] ×3], r: la falsa, pb: [[dibujo, prueba] ×3], e: la prueba buena, t, d}]`.
+- Juego `rebobina`: se ve el desastre y se rebobina para saber qué había pasado. `items:[{g: [3 dibujos], pr, op: [[dibujo, final]], …}]`. La primera opción es la buena; en pantalla se mezclan.
+
+Los dibujos salen de `blender/explico.py`.
+
+**Los secretos (no los cuentes antes de la clase 4 de cada unidad):** lo negro que ve Madame Queso no es un final terrible: es el ojo de Shhh, que mira desde el otro lado. La Nevera escribía las notas anónimas del consultorio, porque nadie pregunta a una nevera cómo está. A Doña Muela le duele cuando alguien miente porque ella vio a Shhh levantar la mano y no lo dijo.
+
 ## Caracamión (Mi día y la hora)
 
 Está en `assets/dia.js` y `assets/dia.css`.

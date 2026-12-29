@@ -4,8 +4,8 @@ La ruta va de cero a B1: 6 niveles, 36 unidades y 144 clases. Cada unidad tiene 
 
 ## Cómo va cada clase
 
-- **Nueva** (96): ya está hecha, con modo Peque y Teen.
-- **Por hacer** (48): tiene sitio y tema, pero todavía no existe.
+- **Nueva** (108): ya está hecha, con modo Peque y Teen.
+- **Por hacer** (36): tiene sitio y tema, pero todavía no existe.
 
 Estas cuentas son de las clases principales. La miniserie de B1.1 va aparte.
 
@@ -385,10 +385,10 @@ Habla del futuro, da consejos y cuenta historias con todos los pasados.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | La bola de cristal | — | Por hacer |
-| 2 | Tendré, haré, podré | — | Por hacer |
-| 3 | Si estudio, aprobaré | — | Por hacer |
-| 4 | Misión: mi vida en 2050 | — | Por hacer |
+| 1 | La bola de cristal | viajaré = el cohete: el verbo sube entero y el final es el fuego | Nueva |
+| 2 | Tendré, haré, podré | tendré, podré, haré = la maleta que no cierra | Nueva |
+| 3 | Si estudio, aprobaré | si + presente, futuro = la máquina de refrescos: primero la moneda, luego la lata | Nueva |
+| 4 | Misión: mi vida en 2050 | Repaso, mi vida en 2050 y certificado | Nueva |
 
 ### Unidad 26. Consejos y buenos modales
 
@@ -399,10 +399,10 @@ Habla del futuro, da consejos y cuenta historias con todos los pasados.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | ¿Podrías ayudarme? | — | Por hacer |
-| 2 | Yo que tú… | — | Por hacer |
-| 3 | ¿Qué harías con un millón? | — | Por hacer |
-| 4 | Misión: el consultorio | — | Por hacer |
+| 1 | ¿Podrías ayudarme? | ¿podrías…?, ¿te importaría…? = la manopla del horno | Nueva |
+| 2 | Yo que tú… | yo que tú… = me pongo tus zapatos · deberías = te señalo el camino | Nueva |
+| 3 | ¿Qué harías con un millón? | compraría, tendría = el globo (la misma cesta que el futuro) | Nueva |
+| 4 | Misión: el consultorio | Repaso, el consultorio, la invitación y certificado | Nueva |
 
 ### Unidad 27. Todos los pasados juntos
 
@@ -413,10 +413,10 @@ Habla del futuro, da consejos y cuenta historias con todos los pasados.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | ¿He ido o fui? | — | Por hacer |
-| 2 | La máquina de los tres pasados | — | Por hacer |
-| 3 | Ya había salido | — | Por hacer |
-| 4 | Misión: el caso sin resolver | — | Por hacer |
+| 1 | ¿He ido o fui? | he perdido = el chicle pegado al zapato de hoy · perdí = ya está en la papelera | Nueva |
+| 2 | La máquina de los tres pasados | hacía = la música de fondo · hice = el golpe · he hecho = en directo | Nueva |
+| 3 | Ya había salido | ya había salido = las huellas en la nieve | Nueva |
+| 4 | Misión: el caso sin resolver | Repaso, el veredicto y certificado | Nueva |
 
 **Miniserie: Clic, la cámara testigo**
 
