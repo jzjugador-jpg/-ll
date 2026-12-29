@@ -21,7 +21,7 @@ $('#acts').addEventListener('click', v => { const e = v.target.closest('.act'); 
 
 /* ── las escenas que se cumplen: [título, sonidos [segundo, cuál]] ── */
 const quitaPeli = () => { $$('#esc .clip').forEach(e => e.remove()); $('#esc').classList.remove('conpeli'); };
-function peli(n) {
+function peli(n) { n = archivoDe(n);
   quitaPeli(); const k = n.split('_')[0], E = $('#esc'), D = document.createElement('div'); D.className = 'clip'; D.innerHTML = `${im('c_' + n, 'bor')}${CALMA ? im('c_' + n) : `<video src="img/c_${n}.mp4" muted playsinline preload="auto"></video>`}`; E.append(D); E.classList.add('conpeli'); if (!S.p.includes(k)) { S.p.push(k); guarda(); }
   PELIS[k][1].forEach(([t, s]) => setTimeout(() => { if (D.isConnected) fx(s); }, t * 1000)); if (CALMA) return espera(900);
   const V = $('video', D); return new Promise(r => { let ya = 0; const fin = ok => { if (ya) return; ya = 1; if (!ok && D.isConnected) { V.outerHTML = im('c_' + n, 'fij'); $('.fij', D).onerror = quitaPeli; } r(); }; V.onended = () => fin(1); V.onerror = () => fin(0); setTimeout(() => fin(V.currentTime > 0), 4200); V.play().catch(() => fin(0)); });
