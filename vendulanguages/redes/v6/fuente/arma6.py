@@ -55,7 +55,7 @@ def tres(b,t):
     for a,z,p,w,r,t0 in G3:
         if a<=t<z:
             pega(b,L([p],56,NG,0,AM,fn='tt700',pad=(26,14)),W/2-10,440,t,a-(1 if a==0 else 0)); jp=a==4; q=t-t0; s=1+.05*math.sin(q*24)*math.exp(-q*1.5) if q>0 else 1
-            tam=round((112 if jp else 146 if a!=6 else 138)*s); pega(b,L(w,tam,AM,12 if not jp else 11,fn='jp' if jp else 'tt800'),W/2-10,1430 if a!=6 else 1400,t,t0,-3)
+            tam=round((130 if jp else 146 if a!=6 else 138)*s); pega(b,L(w,tam,AM,12 if not jp else 11,fn='jp' if jp else 'tt800'),W/2-10,1430 if a!=6 else 1400,t,t0,-3)
             if r: pega(b,L([r],72,'white',9),W/2-10,1550,t,t0+.3)
     if 8.5<=t<10: pega(b,L(['…'],150),W/2,420,t,8.6,0,9.15); canta(b,t,'c5',9.15,['¿Perdón?'],'',520,10,160)
     if 14<=t<17: return
