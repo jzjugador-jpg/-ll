@@ -18,7 +18,7 @@ const REGLAS = [
 function eng(t) {
   t = nk(t); if (NADA.test(t) || LETRAS.test(t) || t === S.nombre) return ''; if (t in EN) return EN[t]; const a = t[0].toUpperCase() + t.slice(1), b = t[0].toLowerCase() + t.slice(1); for (const x of [a, b, t + '.', a + '.', t.replace(/[.…]$/, ''), b.replace(/[.…]$/, '')]) if (x in EN) return EN[x];
   for (const [r, f] of REGLAS) { const m = t.match(r); if (m) { const x = f(m); if (x !== null) return x; } }
-  const P = t.match(/[^.!?…]+(?:[.!?…]+[»”]?|$)/g); if (P && P.length > 1) for (let i = P.length - 1; i > 0; i--) { const x = P.slice(0, i).join('').trim(), y = P.slice(i).join('').trim(), A = x in EN ? EN[x] : null; if (A !== null) { const B = eng(y); if (B !== null) return A + ' ' + B; } }
+  const P = t.match(/[^.!?…]+(?:[.!?…]+(?:[»”]\.?)?|$)/g); if (P && P.length > 1) for (let i = P.length - 1; i > 0; i--) { const x = P.slice(0, i).join('').trim(), y = P.slice(i).join('').trim(), A = x in EN ? EN[x] : null; if (A !== null) { const B = eng(y); if (B !== null) return A + ' ' + B; } }
   return null;
 }
 const FUERA = '.dllav .k-l,.nota,.plan,.modos,.nom,svg,script,style,.dano,#be,.co-n,.co-a', CAJAS = 'button,input,p,h1,h2,h3,li,div,label,small,section,ul,form,aside,em';
