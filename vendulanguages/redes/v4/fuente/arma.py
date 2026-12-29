@@ -5,7 +5,7 @@ from multiprocessing import Pool
 from PIL import Image,ImageDraw,ImageFont,ImageEnhance
 AQ=os.path.abspath(sys.argv[1]); V=int(sys.argv[2]); W,H,FPS=1080,1920,30; TOT={1:20,2:26,3:25}[V]; CX=520                 # un poco a la izquierda: a la derecha van los botones
 AM,NG,CR,RJ,VD='#FFE03A','#111111','#FBF1DA','#FF5B45','#2FBF71'; JP='/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf'; F,C={},{}
-ESC={1:[('gringo',0,0)],2:[('gato',0,0),('frijol',6,0),('manos',12,0),('cuello',18,0)],
+ESC={1:[('gringo',0,0)],2:[('gato',0,4),('frijol',6,0),('manos',12,0),('cuello',18,0)],
  3:[('luna',0,0),('vitrina',3,0),('testigos',6.5,0),('testigos',9,30),('hablar',11.5,0),('cumple',14,0),('m_fr',17,0),('m_ja',18,0),('m_en',19,0),('m_es',20,0),('susurro',21,0)]}[V]
 def fu(n,t): return F.setdefault((n,t),ImageFont.truetype(JP if n=='jp' else f'{AQ}/{n}.ttf',t))
 def emo(ch,t):
@@ -80,7 +80,7 @@ def uno(b,t):
     canta(b,t,'a4',12.5,['¡Felicidades!','¡Es una arepa!'],'',1430,14.0,112); canta(b,t,'a5',14.3,['Tiene mis ojos.'],'',1480,15.45,112); canta(b,t,'a6',15.5,['¡Mamá!'],'',1480,16.0,130)
     pega(b,L([[('embarazado',AM),(' = pregnant 🤰','white')]],70),W/2,270,t,16.25,-1); pega(b,L([[('«me da pena»',AM)],[("= I'm embarrassed 😳",'white')]],70),W/2,400,t,17.25,1); cierre(b,t,18.0)
 # ── 2 · el reto ──
-R2=((0,'🇫🇷 francés',"J'ai un chat dans la gorge",'«tengo un gato en la garganta»','b1',.15,('Está ronco','Se tragó un gato'),0),(6,'🇺🇸 inglés','Spill the beans!','«¡derrama los frijoles!»','b2',.55,('Limpia ese desastre','Cuenta el secreto'),1),
+R2=((0,'🇫🇷 francés',"J'ai un chat dans la gorge",'«tengo un gato en la garganta»','b1',.05,('Está ronco','Se tragó un gato'),0),(6,'🇺🇸 inglés','Spill the beans!','«¡derrama los frijoles!»','b2',.55,('Limpia ese desastre','Cuenta el secreto'),1),
     (12,'🇯🇵 japonés','ねこのてもかりたい','«aceptaría hasta la mano de un gato»','b3',.15,('Tiene demasiado trabajo','Quiere un gato'),0),(18,'🇯🇵 japonés','くびをながくしてまっています','«espero con el cuello largo»','b4',.15,('Le duele el cuello','Se muere de ganas'),None))
 def opcion(tx,le,est):
     k=('o',tx,est)
@@ -90,7 +90,7 @@ def opcion(tx,le,est):
     d.text((152,72),tx,font=f,fill=ti,anchor='lm'); C[k]=im; return im
 def dos(b,t):
     if t>=24: 
-        pega(b,L([[('¿Cuántas',"white")],[('sacaste?',AM)]],130),W/2,370,t,24,-2); pega(b,L(['dime la 4 en los comentarios 👇'],60,NG,0,'white'),W/2,590,t,24.35); return cierre(b,t,24.5)
+        pega(b,L([[('¿Cuántas',"white")],[('sacaste?',AM)]],130),W/2,370,t,24,-2); pega(b,L(['dime la 4 en los comentarios 👇'],52,NG,0,'white'),W/2,590,t,24.35); return cierre(b,t,24.5)
     r=min(3,int(t//6)); T0,idi,fr,li,vz,tv,op,ok=R2[r]; q=t-T0; jp=r>1
     pega(b,L([f'{idi} · {r+1} de 4'],50,NG,0,AM,fn='tt700',pad=(26,14)),W/2,232,t,T0-(1 if r==0 else 0)); pega(b,L([fr],(72 if r<3 else 62) if jp else 74 if r==0 else 100,NG if jp else 'white',9,'white' if jp else None,fn='jp' if jp else 'tt800',pad=(26,18)),W/2,345,t,T0+(tv if r else -1)); pega(b,L([li],50,'white',7,fn='tt700'),W/2,455 if jp else 445,t,T0+tv+.55)
     if q>=2: 
@@ -102,14 +102,14 @@ def dos(b,t):
         elif ok is None: pega(b,L([[('esta no te la digo ',"white"),('🤐','white')]],78,'white',10),CX,1165,t,T0+4.75,-2)
         else: pega(b,L([[('¡'+op[ok]+'!',AM)]],80 if len(op[ok])<20 else 66,AM,10),CX,1165,t,T0+4.75,-2)
 # ── 3 · la luna ──
-S3=((.3,2.95,[['Anoche, alguien'],[('se comió la luna.',AM)]],108),(3.1,4.95,[['Y esta mañana, en una'],['panadería de París…']],82),(5.1,6.48,[[('apareció esto.',AM)]],112),(9.15,10.0,[['Y estás ',('tú.',AM)]],130),(10.05,11.5,[['Que ',('no hablas',AM)],[('francés.',AM)]],118),
+S3=((.05,2.95,[['Anoche, alguien'],[('se comió la luna.',AM)]],108),(3.1,4.95,[['Y esta mañana, en una'],['panadería de París…']],82),(5.1,6.48,[[('apareció esto.',AM)]],112),(9.15,10.0,[['Y estás ',('tú.',AM)]],130),(10.05,11.5,[['Que ',('no hablas',AM)],[('francés.',AM)]],118),
     (11.6,12.75,[['Para salir de aquí…']],92),(12.75,14.0,[['vas a tener'],['que ',('hablar.',AM)]],118),(14.1,14.9,[['Pero cuidado.']],112),(14.95,16.0,[['Lo que dices…']],112),(16.0,17.0,[[('SE CUMPLE',AM)]],150))
 def tres(b,t):
     for a,z,l,tam in S3:
         if a<=t<z: pega(b,L([[x if isinstance(x,tuple) else (x,'white') for x in q] for q in l],tam,'white',11),W/2,1400,t,a)
     if 14.3<=t<17: pega(b,L(["J'ai un chat dans la gorge."],58,NG,0,'white'),W/2,290,t,14.3); pega(b,L(['«tengo un gato en la garganta»'],50,'white',7,fn='tt700'),W/2,395,t,14.7)
     for a,z,n,s in ((6.5,7.333,'COLETTE','la panadera'),(7.333,8.167,'MARCEL','el mimo que no se calla'),(8.167,9,'ESCARGOT','inspector. muy lento')):
-        pega(b,L([n],120,AM,11),W/2,1360,t,a,-3,z); pega(b,L([s],56,NG,0,'white',fn='tt700',pad=(24,14)),W/2,1480,t,a+.12,0,z)
+        pega(b,L([n],120,AM,11),W/2,1415,t,a,-3,z); pega(b,L([s],56,NG,0,'white',fn='tt700',pad=(24,14)),W/2,1530,t,a+.12,0,z)
     if 11.5<=t<14: [pega(b,L([w],s,'white',8,fn='sh'),x,y,t,a,g,op=.95) for w,s,x,y,a,g in (('Bonjour ?',84,300,330,11.7,-8),('Je suis…',84,770,440,12.1,6),('Euh…',84,330,540,12.5,-4))]
     for a,n,s in ((17,'🇫🇷 FRANCÉS','se perdió la luna'),(18,'🇯🇵 JAPONÉS','siempre son las 5:55'),(19,'🇺🇸 INGLÉS','un pedido sin nombre'),(20,'🇻🇪 ESPAÑOL','se perdió la montaña')): pega(b,L([n],96,AM,11),W/2,290,t,a,0,a+1); pega(b,L([s],60,NG,0,'white',fn='tt700',pad=(24,14)),W/2,1450,t,a+.1,0,a+1)
     canta(b,t,'c8',21.55,['Ne me mange pas.'],'(no me comas)',1450,23,104)
@@ -123,12 +123,12 @@ def dibujo(e,i):
     while not os.path.exists(p) and i>0: i-=1; p=f'{AQ}/fin/{e}/{i:03d}.png'
     if not os.path.exists(p) and os.path.isdir(f'{AQ}/pr/{e}'): p=f'{AQ}/pr/{e}/'+sorted(os.listdir(f'{AQ}/pr/{e}'))[0]
     return Image.open(p).convert('RGB') if os.path.exists(p) else Image.new('RGB',(576,1024),'#445')
-OSC=dict(luna=1.25,m_fr=1.25,susurro=1.05,vitrina=1.12)
+OSC=dict(luna=1.06,m_fr=1.15,susurro=.98,vitrina=.88)
 def cuadro(n):
     t=n/FPS; e,t0,i0=[x for x in ESC if x[1]<=t+1e-6][-1]; im=dibujo(e,i0+int((t-t0)*12+1e-6)); w,h=im.size; p=(t%.5)/.5
     fuerte=(12<=t<14 or t>=16 or 3.5<=t<6) if V==1 else (t%6<2 or t%6>=4.75) if V==2 else 16<=t<21; z=1+(.035*math.exp(-6*p) if fuerte else 0)
-    if V==2 and t<24: q=t%6; z*=1+.05*suave((q-2)/2.7) if q<4.75 else 1.0
-    s_=suave((t%6-1.7)/.4) if V==2 and t<24 else 0; z*=1+.13*s_; mx,my=w*(1-1/z)/2,h*(1-1/z)/2; a_=1+s_*.95; im=im.resize((W,H),3,(mx,my*a_,w-mx,h-my*(2-a_)))
+    if V==2 and t<24: q=t%6; z*=1+(.05*suave((q-2)/2.7) if q<4.75 and e in('frijol','manos') else 0)
+    s_=suave((t%6-1.7)/.4) if V==2 and t<24 and e in('frijol','manos') else 0; z*=1+.13*s_; mx,my=w*(1-1/z)/2,h*(1-1/z)/2; a_=1+s_*.95; im=im.resize((W,H),3,(mx,my*a_,w-mx,h-my*(2-a_)))
     im=ImageEnhance.Brightness(im).enhance(OSC.get(e,1.2)); im=ImageEnhance.Contrast(im).enhance(1.1); im=ImageEnhance.Color(im).enhance(1.22)
     if V==3 and t>=23: im=ImageEnhance.Brightness(im).enhance(max(.13,1-(t-23)*6))
     if V==2 and t>=24: im=ImageEnhance.Brightness(im).enhance(.62)

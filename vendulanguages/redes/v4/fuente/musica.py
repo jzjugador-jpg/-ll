@@ -57,8 +57,8 @@ if V==2:
             elif r==1: [pon(MU,puntea(m+12,.16,5200),t0+q*P,.5,.2*(-1)**q) for q,m in enumerate((ac[1]+(ac[1][1]+12,))*4) if q<n]
             else: [pon(MU,campana(m,.5)+0*1,t0+q*P,.62,.2) for q,m in zip((0,2,3,6,8,10,11,14),(69,72,76,81,79,76,72,74)) if q<n]
         ritmo(T0,a); bum(T0,.5) if r else 0
-        ev={0:1.08,1:1.66,2:.75,3:.5}[r]
-        if r==0: plop(ev,350,1); miau(1.25,.36)
+        ev={0:.75,1:1.66,2:.75,3:.5}[r]
+        if r==0: plop(ev,350,1); miau(.95,.36)
         if r==1: [pon(FX,filt(ru(.03),900,5000)*np.exp(-120*t_(.03)),T0+ev+.3+i*.062+rng.uniform(0,.03),.5,rng.uniform(-.6,.6)) for i in range(50)]; plop(T0+ev,280,1)
         if r==2: [plop(T0+ev+i*.133,330+60*i,.55) for i in range(8)]
         if r==3: silba(T0+ev,.7,260,1150,.26)
@@ -70,7 +70,7 @@ if V==2:
         if r<3: [pon(FX,campana(m),T0+fin+i*.06,.5,(-.4,.4)[i%2]) for i,m in enumerate((79,84,88,91))]; ritmo(T0+5,b,8); pon(MU,bombo(),T0+fin,.9)
         else: [pon(MU,metal((57,60,63)),T0+fin+q*.0,.8) for q in (0,)]; silba(T0+fin,.5,700,240,.2)
     for t0,a in ((24,AM),): ritmo(24,a); [pon(MU,metal([m+12 for m in a[1]],.3),24+q*P,.5) for q in (0,3,6,8,11,14)]
-    bum(24,.7); lineas((('b1',.15,1.1),('b0',2.0,1),('b5',4.82,1.1),('b2',6.15,1.1),('b6',10.82,1.1),('b3',12.15,1.1),('b7',16.82,1.1),('b4',18.15,1.1),('b8',22.82,1.05)))
+    bum(24,.7); lineas((('b1',.05,1.1),('b0',2.0,1),('b5',4.82,1.1),('b2',6.15,1.1),('b6',10.82,1.1),('b3',12.15,1.1),('b7',16.82,1.1),('b4',18.15,1.1),('b8',22.82,1.05)))
 if V==3:
     def dron(t0,d,m=33,g=.32): t=t_(d); x=filt(saw(hz(m),t,3,.004)+.6*saw(hz(m+7),t,3,.004),30,420)*(1+.25*np.sin(2*np.pi*.35*t)); pon(B,x*np.minimum(1,t/.4)*np.minimum(1,(d-t)/.25),t0,g)
     def cajita(t0,L,g=.34,paso=.25): [pon(MU,campana(m,1.1),t0+i*paso,g,.25*(-1)**i) for i,m in enumerate(L) if m]
