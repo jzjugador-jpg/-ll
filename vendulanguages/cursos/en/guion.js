@@ -2,28 +2,38 @@
 const GUION = (v, x) => ({
   1: [
     { n: 'Decir quién eres', por: 'Dot no te conoce y no habla español. Preséntate.', s: [0,
-      { k: 'aprende', w: [['hello', 'hola', 'Se dice «jelóu».', ["Hello, Dot.", 'Hola, Dot.']], ['im', 'soy, estoy', 'Se dice «aim». Vale para las dos cosas: ser y estar.', ["I'm Dot.", 'Soy Dot.']], ['I', 'yo', 'Se dice «ai» y se escribe siempre con mayúscula.'], ['No!', 'no', 'Se dice «nóu».']] },
-      { k: 'explica', t: '«I» no se puede quitar', d: 'En español basta con «soy Dot». En inglés hay que decir siempre quién: «I». «I am» se junta y queda «I’m».', f: [['I', 'yo', 'p'], ["'m", 'soy (am)', 'v'], ['Dot', 'Dot', 'n']], e: [["I'm Dot.", 'Soy Dot.'], ["I'm Walt.", 'Soy Walt.']], ojo: '«Am Dot» no existe. Sin «I», al inglés le falta alguien.' },
-      1,
-      { k: 'practica', r: [['h', '___ Walt.', 'Soy Walt.', "I'm", ['Hello', 'No'], '«I’m» es «yo soy», las dos palabras juntas.'], ['o', "Hello, I'm Dot.", 'Hola, soy Dot.', 'Saludas, dices «I’m» y luego tu nombre.']] },
-      3] },
-    { n: 'Ser otra cosa', por: 'Aquí te conviertes en lo que dices. La puerta está cerrada y falta una llave.', s: [
-      { k: 'aprende', w: [['key', 'una llave', 'Se dice «a ki».', ["I'm a key.", 'Soy una llave.']], ['hat', 'un sombrero', 'Se dice «a jat».'], ['coffee', 'café', 'Se dice «cófi». Va sin «a»: es un líquido, no se cuenta.'], ['sun', 'el sol', 'Se dice «de san», con la lengua entre los dientes.']] },
-      { k: 'explica', t: '«A», «the» o nada', d: '«A» es «un» y «una» a la vez: en inglés las cosas no son masculinas ni femeninas. «The» es «el, la, los, las», todo en uno.', f: [["I'm", 'soy', 'v'], ['a', 'un, una', 'x'], ['key', 'llave', 'n']], e: [['a key', 'una llave'], ['a hat', 'un sombrero'], ['the sun', 'el sol']], ojo: 'Si no se puede contar, no lleva «a»: coffee, water.' },
-      2,
-      { k: 'practica', r: [['h', "I'm ___ key.", 'Soy una llave.', 'a', ['the', 'I'], 'Una llave cualquiera: «a».'], ['h', "I'm ___ sun.", 'Soy el sol.', 'the', ['a', 'no'], 'Sol solo hay uno: «the».']] },
-      { k: 'aprende', t: 'Lo que van a gritar', w: [['No key!', '¡no hay llave!', '«No» delante de una cosa: no hay.'], ['No light!', '¡no hay luz!', 'Se dice «nóu láit». La «gh» no suena.'], ['The door!', '¡la puerta!', 'Se dice «de dor».']] },
-      4, 6] },
-    { n: 'Preguntar quién es', por: `En la mesa 9 hay ${v.es}. Alguien tiene que preguntarle quién es.`, s: [
-      { k: 'aprende', w: [['who', '¿quién?', 'Se dice «ju». La «w» no suena.'], ['areyou', '¿eres…?', 'Se dice «ar yu». Para preguntar, «are» se pone delante.', ['Are you Walt?', '¿Eres Walt?']], ['What?', '¿qué?', 'Se dice «uát».'], ['whats', '¿cuál es?', '«What» + «is», aplastados.'], ['yname', 'tu nombre', '«Your» es «tu». «Name» se dice «néim».', ["What's your name?", '¿Cómo te llamas?']]] },
-      7,
-      { k: 'explica', t: 'Dos maneras de preguntar un nombre', d: 'El español pregunta «¿cómo te llamas?». El inglés pregunta «¿cuál es tu nombre?». La palabra del hueco va siempre de primera.', f: [["What's", '¿cuál es?', 'q'], ['your', 'tu', 'p'], ['name', 'nombre', 'n']], e: [["What's your name?", '¿Cómo te llamas?'], ['Who are you?', '¿Quién eres?']], ojo: '«Who are you?» suena un poco brusco. «What’s your name?» es más amable.' },
-      { k: 'practica', r: [['h', '___ are you?', '¿Quién eres?', 'Who', ['What', "I'm"], 'Preguntas por una persona: «who».'], ['h', "What's ___ name?", '¿Cómo te llamas?', 'your', ['you', 'who'], '«You» es tú. «Your» es tu: tu nombre.'], ['o', "What's your name?", '¿Cómo te llamas?', 'El hueco primero, luego «tu nombre».']] },
-      8] },
-    { n: 'Tu primera conversación', por: 'Sin cartas. Walt te habla y tú le contestas.', s: [
-      { k: 'aprende', w: [['Nine', 'nueve', 'Así te llaman a ti: eres la mesa nueve. Se dice «náin».', 0, '#9'], ['pancakes', 'panquecas', 'Se dice «pánkeiks».'], ['your order', 'tu pedido', '«Order» es lo que pides en un restaurante.', ["I'm your order.", 'Soy tu pedido.']], ['Not me.', 'yo no', 'Para lavarte las manos: «yo no fui».']] },
-      { k: 'practica', r: [['e', "What's your name?", '¿Cómo te llamas?', ['¿Quién eres?', 'Soy tu pedido.'], 0], ['e', "I'm your order.", 'Soy tu pedido.', ['¿Tu pedido?', 'Soy tu mesa.'], 0], ['q', "Te preguntan: What's your name? ¿Qué contestas?", "I'm {N}.", ['Not me.', 'Hello, Nine.'], 'Te piden el nombre: «I’m» y el tuyo.']] },
-      9, { k: 'repaso' }, 5, 10] }
+      { k: 'aprende', q: 'dot', f: 'barra', w: [
+        ['hello', 'hola', 'Suena «jelóu».', ['Hello, Dot.', 'Hola, Dot.'], 0, { pien: 'Mueve la mano y dice una palabra. Creo que me saluda.', g0: 'j', r: { ges: 'j', di: ['Hello!', '¡Hola!'] } }, 'x'],
+        ['im', 'yo soy', 'Suena «aim».', ["I'm Dot.", 'Soy Dot.'], 0, { pien: 'Se señala con el dedo y dice su nombre. Eso es «yo soy».', dice: ["I'm Dot.", 'Soy Dot.'], r: { ges: 'h' } }, 'v'] ] },
+      1, 2, 3, 4] },
+    { n: 'Ser algo con «I’m»', por: 'Walt es una gallina. Hay que devolverlo.', s: [
+      { k: 'explica', q: 'gallina', m: 'pila', f: 'mesa', t: '«I» no se puede quitar', d: 'En español basta con «soy Dot». En inglés hay que decir siempre quién: «I». «I am» se junta y queda «I’m».', e: [["I'm Dot.", 'Soy Dot.'], ["I'm Walt.", 'Soy Walt.']], pila: {
+        de: 'gallina', a: 'walt', voz: 'walt', b: [['I', 'p'], ["'m", 'v'], ['Walt', 'n']], mal: ['Am Walt! Am Walt!', '«Soy Walt», pero sin «yo»'], bien: ["I'm Walt.", 'Soy Walt.'],
+        pien: 'Quiere decir «soy Walt» y no pasa nada.', pien2: 'En español «soy Walt» se para solo. En inglés le falta una pata: «I», que es «yo».', fin: [['I', 'es «yo» y nunca se quita', 'p'], ["I'm", 'es «I am» dicho con prisa', 'v']] } },
+      5,
+      { k: 'aprende', q: 'walt', f: 'puerta', w: [
+        ['The door!', '¡la puerta!', 'Suena «de dor».', 0, 0, { pien: 'La empuja, la patea, le habla con cariño.', cara: 'w', fx0: 'golpes', r: { fx: 'golpes', ges: 's' } }, 'n'],
+        ['No key!', '¡no hay llave!', '«Key» es llave. Suena «ki».', 0, 0, { pien: 'Se busca en todos los bolsillos. Nada.', cara: 'w', r: { ges: 'n', y: ['key'] } }, 'n'] ] },
+      6,
+      { k: 'aprende', q: 'dot', m: 'molde', f: 'barra', pien: 'Dot suspira y pone cuatro cosas en la barra.', fin: [['a', 'si lo puedes contar: uno, dos, tres', 'x'], ['nada', 'si se derrama', 'n'], ['the', 'si hay uno solo y todos saben cuál', 'q']], w: [
+        ['key', 'una llave', 'Suena «a ki».', ["I'm a key.", 'Soy una llave.'], 0, { i: 'key', ef: 'cuenta', nota: 'Se cuenta. Lleva «a»: un, una.' }], ['hat', 'un sombrero', 'Suena «a jat».', 0, 0, { i: 'hat', ef: 'cuenta', nota: 'También se cuenta: «a».' }],
+        ['coffee', 'café', 'Suena «cófi».', 0, 0, { i: 'coffee', ef: 'derrama', nota: 'Intenta contar eso. No lleva nada.' }], ['sun', 'el sol', 'Suena «de san».', 0, 0, { i: 'sun', ef: 'unico', nota: 'Hay uno solo: «the».' }] ] },
+      { k: 'explica', callada: 1, t: '«A», «the» o nada', d: '«A» es «un» y «una» a la vez: en inglés las cosas no son masculinas ni femeninas. «The» es «el, la, los, las», todo en uno.', e: [['a key', 'una llave'], ['a hat', 'un sombrero'], ['the sun', 'el sol']] },
+      7] },
+    { n: 'Preguntar quién es alguien', por: 'Se fue la luz y hay alguien en la mesa 9.', s: [8,
+      { k: 'aprende', q: 'dot', f: 'mesa', oscuro: 1, w: [['No light!', '¡no hay luz!', 'Suena «nóu láit».', 0, 0, { pien: 'Señala las lámparas. Como «No key», pero con la luz.', cara: 'w', r: { fx: 'chispa', ges: 's' } }, 'n']] },
+      9, 10,
+      { k: 'aprende', m: 'modales', q: 'dot', con: x, f: 'mesa', pien: 'La misma pregunta tiene dos modos: el de Walt y el de Dot.', w: [['who', '¿quién?', ''], ['areyou', '¿eres…?', ''], ['whats', '¿cuál es?', ''], ['yname', 'tu nombre', '']], dos: [
+        { q: 'walt', modo: 'El modo de Walt', t: 'Who are you?', es: '¿Quién eres?', fx: 'golpes', mal: 1, p: [['Who', '¿quién?', 'q'], ['are you?', 'eres', 'v']], nota: 'Es como tumbar la puerta. Sirve, pero asusta.' },
+        { q: 'dot', modo: 'El modo de Dot', t: "What's your name?", es: '¿Cómo te llamas?', fx: 'ding', p: [["What's", '¿cuál es?', 'q'], ['your', 'tu', 'p'], ['name?', 'nombre', 'n']], nota: 'Es como tocar el timbre. Este se usa casi siempre.' }] },
+      { k: 'explica', callada: 1, t: 'Dos maneras de preguntar un nombre', d: 'El español pregunta «¿cómo te llamas?». El inglés pregunta «¿cuál es tu nombre?». La palabra del hueco va siempre de primera.', e: [["What's your name?", '¿Cómo te llamas?'], ['Who are you?', '¿Quién eres?']] },
+      11] },
+    { n: 'Tu primera conversación', por: 'Todos quieren saber quién eres.', s: [12, 13,
+      { k: 'aprende', q: 'dot', f: 'mesa', w: [
+        ['Nine', 'nueve', 'Tu mesa y, por lo visto, tu nombre. Suena «náin».', 0, '#9', { pien: 'Dot grita mi número y me enseña un papel.', dice: ['Nine!', '¡Nueve!'], r: { ges: 'h' } }, 'n'],
+        ['your order', 'tu pedido', 'Lo que pides en un restaurante. Suena «iór órder».', ["I'm your order.", 'Soy tu pedido.'], 0, { pien: 'Señala el papel, me señala a mí y otra vez el papel.', dice: ['Your order!', '¡Tu pedido!'], antes: ['bell'], r: { ges: 'h' } }, 'n'],
+        ['Not me.', 'yo no', 'Para lavarte las manos. Suena «not mi».', 0, 0, { q: 'walt', pien: 'Walt mira al techo. Esa cara la conozco: él no fue.', r: { ges: 'n' } }, 'x'] ] },
+      14, 15, 16] }
   ],
   2: [
     { n: 'Decir de dónde eres', por: 'La puerta se abre en el lugar que digas. Hace un calor horrible: escoge bien.', s: [0, { k: 'calienta' }, 1,

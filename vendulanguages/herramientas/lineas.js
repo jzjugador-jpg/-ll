@@ -16,7 +16,11 @@ const META = {
   subida: p => p.items.forEach(([q, a, , r]) => { yo(a + PT); yo((CURSO.sube || (t => `¿${t}?`))(a)); add(q, r); }), tatuaje: p => p.items.forEach(([, , t]) => add(p.q, t))
 };
 const PASO = {
-  parte: () => { }, repaso: () => { }, calienta: () => { }, aprende: p => p.w.forEach(([a, , , e]) => { yo(CARTA[a] ? CARTA[a].t : a); if (e) yo(e[0]); }), explica: p => { (p.e || []).forEach(e => yo(e[0])); dichos(p.v).forEach(d => add(d.q, d.t)); },
+  parte: () => { }, repaso: () => { }, calienta: () => { }, mensaje: () => { }, cv: () => { }, chat: () => { }, fotos: () => { },
+  /* en las clases vivas (js/vivo.js) también habla quien enseña, y lo que provocas */
+  aprende: p => { p.w.forEach(([a, , , e, , v]) => { const t = CARTA[a] ? CARTA[a].t : a; yo(t); if (e) yo(e[0]); if (p.q && !p.m) { add(v?.q || p.q, v?.dice ? v.dice[0] : t); if (v?.r?.di) add(v.r.di[2] || v.q || p.q, v.r.di[0]); } }); (p.dos || []).forEach(d => { add(d.q, d.t); d.p.forEach(x => yo(x[0])); }); },
+  dime: p => p.t.forEach(t => { add(t.voz || t.q, t.di[0]); t.ops.forEach(([tx, , r]) => { yo(tx); if (r?.di) add(r.di[2] || t.q, r.di[0]); }); }),
+  explica: p => { if (p.pila) { add(p.pila.voz, p.pila.mal[0]); add(p.pila.voz, p.pila.bien[0]); } (p.e || []).forEach(e => yo(e[0])); dichos(p.v).forEach(d => add(d.q, d.t)); },
   practica: p => p.r.forEach(e => { if (e[0] === 'h') yo(conHueco(e[1], e[3])); if (e[0] === 'o' || e[0] === 'e') yo(e[1]); }),
   escena: p => vin(p.b), revela: () => { }, rasca: () => { }, antes: () => { },
   cartas: p => {
@@ -34,7 +38,7 @@ const PASO = {
   duenos: p => DUENOS[p.de].r.forEach(r => add(r[0], r[1])), notas: p => p.items.forEach(i => yo(i[2])), librito: p => { add(p.q, p.di[0]); yo(p.t); }
 };
 const paso = p => { if (!PASO[p.k]) throw Error('paso sin voz: ' + p.k); PASO[p.k](p); };
-for (const x of X) { global.S = { x, n: '{N}', d: 0, h: [], o: [] }; for (const fin of ['si', 'no']) for (const c of CLASES(x, { ...S, fin })) c.pasos.forEach(paso); yo(VAR[x].pide || ''); add(x, COMUN.hola); }
+for (const x of X) { global.S = { x, n: '{N}', d: 0, h: [], o: [] }; for (const fin of ['si', 'no']) for (const c of CLASES(x, { ...S, fin })) if (!+process.argv[3] || c.id === +process.argv[3]) c.pasos.forEach(paso); yo(VAR[x].pide || ''); add(x, COMUN.hola); }
 const lista = v => (Array.isArray(v[0]) || !v.length) ? vin(v) : 0; H.PROLOGO.forEach(v => v.k ? paso(v) : vin([v])); H.SECRETO.forEach(v => v.k ? paso(v) : vin([v]));
 UNIDADES.forEach(u => vin(u.secreto));
 /* lo que se oye en el mapa y al terminar */

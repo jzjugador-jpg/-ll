@@ -45,7 +45,7 @@ function habla(q, t, lento) {
   calla(); const id = HAB, tx = voz(t); if (!tx || tx === '…') return espera(500); const e = $(`#esc .act[data-q="${q}"], #esc .act[data-v="${q}"]`); Musica.baja();
   return new Promise(r => {
     let ya = 0; const fin = () => { if (ya) return; ya = 1; if (e) cierraBoca(e); if (id === HAB) Musica.sube(); r(id === HAB); };
-    A.src = `${VOZDIR}${clave(q, tx)}.mp3`; A.playbackRate = lento ? .7 : 1; if ('preservesPitch' in A) A.preservesPitch = true; if (e) abreBoca(e);
+    A.src = ruta(`${VOZDIR}${clave(q, tx)}.mp3`); A.playbackRate = lento ? .7 : 1; if ('preservesPitch' in A) A.preservesPitch = true; if (e) abreBoca(e);
     A.onended = fin; A.onerror = () => { (window.FALTAN ||= new Set()).add(q + '|' + tx); setTimeout(fin, 400 + tx.length * 45); }; const p = A.play(); if (p) p.catch(() => setTimeout(fin, 400 + tx.length * 45)); setTimeout(fin, 9000);
   });
 }
@@ -76,7 +76,7 @@ async function graba(ms) {
    f_ = decorado donde se paran los personajes · s_ = viñeta de cine (se ve entera) · p_ = la puerta abierta a un lugar */
 const CINE = ['regla', 'reloj', 'sol', 'cuentas', 'mesa4', 'camino', 'motel', 'letrero', 'valle', 'vacio', 'nota', 'seco', 'postal', 'enseigne', 'kanban'], VIDEO = { camino: 'v_camino', dia: 'v_dia' };
 const fondoDe = f => f.startsWith('p_') ? f : (CINE.includes(f) ? 's_' : 'f_') + f;
-const src = n => `img/${n}.webp`, im = (n, cl = '') => `<img class="${cl}" src="${src(n)}" alt="" draggable="false">`;
+const ruta = u => window.RUTA ? RUTA(u) : u, src = n => ruta(`img/${n}.webp`), im = (n, cl = '') => `<img class="${cl}" src="${src(n)}" alt="" draggable="false">`;
 /* lo que se ve por la puerta abierta, recortado */
 const lug = n => `<i class="lug" style="background-image:url(${src(n)})"></i>`;
 const agujas = h => { const [H, M] = h.split(':').map(Number); return `<svg class="agujas" viewBox="-50 -50 100 100" aria-hidden="true"><g style="--g:${H * 30 + M / 2}deg"><path d="M0 4V-16" stroke-width="2.6"/></g><g style="--g:${M * 6}deg"><path d="M0 5V-25" stroke-width="1.7"/></g><circle r="2.4"/></svg>`; };
@@ -86,7 +86,7 @@ function escenario({ f, q, cara = '', y = [], c = '', oscuro, calor, voz, reloj,
   if (f && E.dataset.kf !== kf) {
     const antes = E.dataset.f; E.dataset.f = f; E.dataset.kf = kf; const n = fondoDe(f), v = video && VIDEO[f] && !CALMA;
     if (antes === f && reloj && $('.agujas')) { const [H, M] = reloj.split(':').map(Number), G = $$('.agujas g'); G[0].style.setProperty('--g', H * 30 + M / 2 + 'deg'); G[1].style.setProperty('--g', M * 6 + 'deg'); }
-    else { $('#fon').innerHTML = `${CINE.includes(f) ? im(n, 'bor') : ''}<div class="cuadro">${v ? `<video src="img/${VIDEO[f]}.mp4" poster="${src(n)}" autoplay muted playsinline></video>` : im(n)}${reloj ? agujas(reloj) : ''}</div>`; const V = $('#fon video'); if (V) { V.onerror = () => { V.outerHTML = im(n); }; V.play?.().catch(() => { }); }
+    else { $('#fon').innerHTML = `${CINE.includes(f) ? im(n, 'bor') : ''}<div class="cuadro">${v ? `<video src="${ruta(`img/${VIDEO[f]}.mp4`)}" poster="${src(n)}" autoplay muted playsinline></video>` : im(n)}${reloj ? agujas(reloj) : ''}</div>`; const V = $('#fon video'); if (V) { V.onerror = () => { V.outerHTML = im(n); }; V.play?.().catch(() => { }); }
       if (!CALMA) $('#fon').animate([{ opacity: 0, transform: 'scale(1.06)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.7,.2,1)' }); }
   }
   E.className = [c, oscuro && 'oscuro', calor && 'calor', CINE.includes(f) && 'cine', f?.startsWith('p_') && 'lado', ['puerta', 'bus', 'pasillo'].includes(f) && q && !/^yo/.test(q) && 'apar'].filter(Boolean).join(' '); const kk = [q, cara, voz, ...y].join();

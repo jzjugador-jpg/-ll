@@ -7,6 +7,8 @@ const CURSOS = [
   { id: 'ja', n: 'Japonés', propio: '日本語', lugar: 'Una estación donde siempre atardece', gancho: 'El jefe de estación desapareció.', img: 'haruko', f: 'f_eki', col: '#C2413A' },
   { id: 'es', n: 'Spanish', propio: 'Español', lugar: 'Caracas, Venezuela · in English', gancho: 'Someone walked off with the mountain.', img: 'chela', f: 'f_arepera', col: '#1F6F9A' }
 ];
+/* los que ya tienen su lugar para recorrer (cursos/<id>/lugar.js); los demás siguen con el menú de siempre */
+const CONLUGAR = ['en'];
 const LLAVEC = 'vendu-curso', guardado = k => { try { return localStorage.getItem(k); } catch { return null; } };
 const pideCurso = () => {
   const c = new URLSearchParams(location.search).get('c') || guardado(LLAVEC) || (guardado('vendulanguages-1') ? 'en' : guardado('vendulanguages-es-1') ? 'es' : ''); return CURSOS.find(x => x.id === c)?.id || '';
@@ -20,7 +22,7 @@ function carga_(id) {
   document.documentElement.lang = IDC === 'es' ? 'en' : 'es'; document.documentElement.dataset.curso = IDC;
   const p = f => `cursos/${IDC}/${f}.js`, m = f => `js/${f}.js`;
   /* async = false: se bajan a la vez, pero se ejecutan en este orden */
-  for (const f of [p('lengua'), ...(IDC === 'es' ? [p('textos')] : []), m('gramatica'), p('escenas'), p('historia'), p('guion'), ...['motor', 'cine', 'musica', 'ritmo', 'juegos', 'leccion', 'teatro', 'mimica', 'metaforas', 'juegos2'].map(m), p('propio'), m('menu'), m('app')]) { const s = document.createElement('script'); s.src = f; s.async = false; document.body.append(s); }
+  for (const f of [p('lengua'), ...(IDC === 'es' ? [p('textos')] : []), m('gramatica'), p('escenas'), p('historia'), p('guion'), ...(CONLUGAR.includes(IDC) ? [p('lugar')] : []), ...['motor', 'cine', 'musica', 'ritmo', 'juegos', 'leccion', 'teatro', 'mimica', 'metaforas', 'juegos2', 'vivo'].map(m), p('propio'), m('menu'), m('lugar'), m('app')]) { const s = document.createElement('script'); s.src = f; s.async = false; document.body.append(s); }
 }
 /* «cod»: viene a pegar su código, no a empezar */
 const eligeEntrada = (id, cod) => { const que = cod || 'si'; if (!IDC) { ENTRADO = que; carga_(id); baja_(); } else if (id === IDC) arranca(que); else { try { sessionStorage.setItem('vendu-entra', que); } catch { } eligeCurso(id); } };
