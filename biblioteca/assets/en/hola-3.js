@@ -134,4 +134,15 @@ Object.assign(EN, {"Falta una letra. ¡Hoy buscamos en todo el abecedario!":"One
 "Hay croquetas. Y un gato nervioso.":"There are croquettes. And a nervous cat.",
 "Te mando el gato. Y las croquetas.":"I'll send you the cat. And the croquettes.",
 "¿Qué hay en una buena fiesta? Dime tres cosas.":"What is there at a good party? Tell me three things.",
-"¿Y tú, profe? ¿Vienes? ¿Qué traes?":"And you, teacher? Are you coming? What will you bring?"});
+"¿Y tú, profe? ¿Vienes? ¿Qué traes?":"And you, teacher? Are you coming? What will you bring?",
+"A de abuela, G de gato… ¡Un dibujo se esconde! ¿Cuál falta?":"G for granny, C for cat… One picture is hiding! Which one is missing?",
+"¡Uy, las letras se van! Tú te acuerdas, ¿verdad?":"Oops, the letters are leaving! You remember them, don't you?",
+"¡La patata quema! Di las letras, ¡una a una!":"The potato is hot! Say the letters, one by one!",
+"En el episodio dos, la A cae del cielo. Casi me da en la cabeza.":"In episode two, the A falls from the sky. It nearly hits me on the head.",
+"Con V de vaca. Con B es otra cosa. Bueno, nada.":"With a V for vaca (cow). With a B it's something else. Well, nothing.",
+"¡Chu, chu! Tengo un problema: me falta un vagón. O seis.":"Choo, choo! I have a problem: I'm missing a carriage. Or six.",
+"Nadie va a escribir mal tu nombre":"Nobody is going to misspell your name",
+"Pío. Cuenta nueva para ti. ¿Cómo se escribe tu nombre?":"Cheep. A new account for you. How do you spell your name?",
+"La máquina come diccionarios. Mira qué sale.":"The machine eats dictionaries. Look what comes out.",
+"¿Y tú, profe? ¿Qué quieres ser de mayor?":"And you, teacher? What do you want to be when you grow up?",
+"¡Llueven letras! ¡La boca, cerrada!":"It's raining letters! Mouth closed!"});

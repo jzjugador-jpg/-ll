@@ -70,10 +70,10 @@
      "id": "comida",
      "icono": "comida",
      "titulo": "La comida que me gusta",
-     "gramatica": "quiero · como · bebo · me gusta / me gustan",
+     "gramatica": "quiero · como · bebo · me gusta / me gustan · ¿cuánto cuesta?",
      "vocabulario": "frutas, verduras, comidas, bebidas y restaurante",
      "antes": "Colores y plural.",
-     "puede": "Pide lo que quiere y dice qué le gusta y qué no.",
+     "puede": "Pide lo que quiere, dice qué le gusta y qué no, y pregunta cuánto cuesta.",
      "clases": [
       "comida-1-el-restaurante-en-silencio",
       "comida-2-comes-o-bebes",
@@ -123,10 +123,10 @@
      "id": "ropa",
      "icono": "ropa",
      "titulo": "Ropa, tiempo y estaciones",
-     "gramatica": "llevo, llevas · hace, está, llueve · en + mes",
+     "gramatica": "llevo, llevas · este, ese, aquel · hace, está, llueve · en + mes",
      "vocabulario": "ropa, clima, estaciones, meses, cumpleaños",
      "antes": "Colores y concordancia.",
-     "puede": "Dice qué lleva puesto según el tiempo que hace.",
+     "puede": "Dice qué lleva puesto según el tiempo que hace y señala la ropa que quiere.",
      "clases": [
       "ropa-1-el-armario-de-lola",
       "ropa-2-que-tiempo-hace",
@@ -138,7 +138,7 @@
      "id": "describir",
      "icono": "describir",
      "titulo": "¿Cómo es? Describo a mi gente",
-     "gramatica": "es / tiene · -o, -a, -os, -as · mi, tu, su",
+     "gramatica": "es / tiene · -o, -a, -os, -as · muy / mucho · mi, tu, su",
      "vocabulario": "físico, carácter, familia",
      "antes": "Cuerpo, colores y «tiene».",
      "puede": "Describe a una persona para que otro adivine quién es.",
@@ -334,15 +334,15 @@
      "id": "compras",
      "icono": "compras",
      "titulo": "De compras",
-     "gramatica": "este, ese, aquel · muy / mucho · ¿cuánto cuesta?",
-     "vocabulario": "tiendas, precios, la paga, números hasta mil",
-     "antes": "Números hasta cien y ropa.",
-     "puede": "Compra algo, pregunta el precio y elige.",
+     "gramatica": "me queda bien · demasiado, bastante · algo / nada, alguien / nadie · el de, la que · -ísimo",
+     "vocabulario": "ropa y tallas, tiendas, devoluciones, regateo",
+     "antes": "Me gusta, el pasado y pedir con educación.",
+     "puede": "Se prueba ropa, explica cuál quiere, regatea y devuelve lo que no funciona.",
      "clases": [
-      "compras-1-este-ese-y-aquel",
-      "compras-2-muy-o-mucho",
-      "compras-3-cuanto-cuesta-la-paga",
-      "compras-4-mision-el-mercadillo"
+      "¿Me queda bien?",
+      "Algo, nada, nadie",
+      "El de rayas, la que no funciona",
+      "Misión: el mercadillo"
      ]
     },
     {

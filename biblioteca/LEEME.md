@@ -9,6 +9,7 @@ Son 144 clases, más una evaluación con certificado por nivel (pendientes).
 - `mapa.json`: el programa completo. Es el único sitio donde se decide qué clase va en cada hueco.
 - `clases/`: las clases.
 - `assets/motor.js` y `motor.css`: los 17 juegos que comparten las clases nuevas. Un arreglo aquí mejora todas.
+- `assets/juegos.js` y `juegos.css`: 19 juegos más, para que ninguna unidad repita siempre lo mismo.
 - `assets/img/`: dibujos hechos en Blender y exportados a 2D.
 - `plantilla.html`: el diseño de la portada. `index.html` se genera, no se edita a mano.
 - `blender/`, `_fuente/`, `voces.py` y `voces_lineas.js`: herramientas. No hace falta publicarlas.
@@ -211,6 +212,22 @@ Los dibujos salen de `blender/describir.py`.
 
 **El secreto (no lo cuentes antes de la clase 4):** el desconocido azul del dibujo es Plim, y lo dibujó Shhh. Detrás del dibujo está el tercer trozo del mapa. Plim le devuelve el regalo: hace el primer retrato de Shhh.
 
+## Los 19 juegos de `juegos.js`
+
+Cambiar `tipo` en una actividad cambia el juego sin tocar las frases. Los que comparten formato se pueden intercambiar:
+
+- Formato de hueco o jefe (`[frase con ___, [buena, malas], dibujo]`): `tablero`, `tresraya`, `catapulta`, `bomba`, `concurso`, `escalada`.
+- Formato de ruleta (hablar): `dados`, `patata`, `pizarra`, `apuesta`.
+- Formato de memoria (parejas): `bingo`, `falta`, `rasca`, `letras`.
+- Formato de fábrica (frase en trozos): `eco`, `serpiente`.
+- Formato de cestas: `desliza`. De atrapar: `topos`. De máquina: `comic`.
+
+La nota del Modo profe explica sola cómo se juega (`EXPLICA`).
+
+**Regla de variedad:** la batalla final (`jefe`) solo sale en la clase 4 de cada unidad, y dos clases seguidas no repiten los mismos juegos.
+
+**Regla de nivel:** en A1 todo el texto va en presente (más «voy a», «quiero», «puedo» y «tengo que»). «He hecho» y «está haciendo» empiezan en A2.1; «hice» y «hacía», en A2.2; «haré», «haría» y los deseos, en B1.
+
 ## El tiovivo de la Abuela Tanque (Antes y ahora)
 
 Está en `assets/antes.js` y `assets/antes.css`. Aquí `{llaves}` es el imperfecto y `[corchetes]`, el indefinido.
@@ -273,12 +290,18 @@ Está en `assets/ordenes.js` y `assets/ordenes.css`. Aquí `{llaves}` es la orde
 
 Está en `assets/compras.js` y `assets/compras.css`. Aquí `{llaves}` es la palabra que se aprende y `[corchetes]`, la cosa o el precio.
 
-- Metáfora `lejos`: ESTE lo toco con la mano, ESE lo señalo con el dedo y AQUEL necesita prismáticos. `{v: quién mira, g: la cosa, p: 0 cerca, 1 en medio, 2 lejos, w}`.
-- Metáfora `hincha`: MUY es una bomba que hincha una cualidad y MUCHO es un carrito que acumula cosas o veces. `{w, g, c: lo que pone la etiqueta}`.
-- Metáfora `balanza`: varias cosas pesan más y al verbo se le pone una pesa, la N. `{g, k: cuántas, w, e: el precio}`.
-- Juego `mercado`: las mismas cosas a tres distancias; solo el demostrativo dice cuál es. `{cosas ×4, items:[{t, r: [fila, cosa], q, d}]}`.
-- Juego `paga`: se oye un precio y se paga exacto con billetes y monedas.
 - Juego `regateo`: con cada frase amable y bien dicha, el precio baja.
+- Metáfora `vaso` (en `rutina.js`): UN POCO es un dedo de agua, BASTANTE llena el vaso y DEMASIADO moja la mesa. `{g, c: la cualidad, n: 0, 1 o 2}`.
+- Metáfora `sacude`: si la caja suena, hay ALGO; si no suena, dos candados: NO y NADA. `{n: 1 suena o 0 no, g, w2: 'NADA', 'NADIE'…}`.
+- Metáfora `etiq`: la cosa desaparece y queda la etiqueta: «la de rayas». `{g, r: [otras cosas], l: lo que pone la etiqueta}`.
+- Juego `probador`: decir cómo queda y pedir otra talla. `items:[{v, g, s: tamaño, pr, op, t, q, d}]`.
+- Juego `cajas`: leer tres carteles y abrir la buena. `items:[{t, c: [[cartel, lo que hay o '']], r, q, d, ay}]`.
+
+En el mismo archivo están tres metáforas y dos juegos que usan las unidades de A1:
+
+- `lejos` y `mercado` («El armario de Lola»): ESTE con la mano, ESE con el dedo y AQUEL con prismáticos.
+- `hincha` («Alto, bajo y rizado»): MUY es una bomba de aire y MUCHO, un carrito.
+- `balanza` y `paga` («Misión: el restaurante»): cuesta o cuestan, y pagar la cuenta exacta.
 
 ## La Hipopatata (Viajes y planes con amigos)
 
@@ -290,6 +313,25 @@ Está en `assets/viajes.js` y `assets/viajes.css`. Aquí `{llaves}` es la palabr
 - Juego `pong`: una conversación como un partido: cada respuesta amable mantiene la pelota en el aire.
 - Juego `agenda`: se escuchan las excusas y se busca el día en que pueden todos.
 - Juego `vuelo`: con pistas, se vuela por el mapa de Latinoamérica.
+
+## El Conde Vladi y el Pollo Wifi (Mi rutina · ¿Qué estás haciendo?)
+
+Los dos están en `assets/rutina.js` y `assets/rutina.css`.
+
+- Metáfora `espejo`: si la acción vuelve a mí, salgo en el espejo: ME. `{v, g: la cosa, s: 1 o 0, w: 'ME', a: la acción}`.
+- Metáfora `huevo`: la voz fuerte es una bota que rompe la vocal. `{v, p: 'd', h: 'o', r: 'ue', f: 'rmo'}`.
+- Metáfora `siete`: siete bombillas, una por día. `{g, n: cuántas se encienden}`.
+- Metáfora `directo`: ESTOY JUGANDO es la cámara encendida; JUEGO, una foto en la pared. `{v, g, on: 1 o 0}`.
+- Metáfora `tatu`: SER es un tatuaje y ESTAR, una pegatina. `{v, g, k: 's' o 'e'}`.
+- Metáfora `mochi`: TENGO va en la mochila y ESTOY, en la cara. `{v, g, k: 't' o 'e'}`.
+- Juego `fila`: se oye una historia y se ordenan cuatro dibujos. `items:[{v, l: [[dibujo, frase] ×4], q, d}]`.
+- Juego `prisa`: una frase por dibujo contra el reloj. `seg, corre, meta, items:[[dibujo, frase]]`.
+- Juego `camaras`: seis pantallas en directo; se oye una y se busca. `cams:[[quién, con qué, movimiento de 0 a 3] ×6], items:[{t, r, q, d}]`.
+- Juego `mimo`: mímica con la cámara. `cosas:[[dibujo, pregunta, respuesta]], n: rondas`.
+
+Los dibujos salen de `blender/rutina.py`.
+
+**Los secretos (no los cuentes antes de la clase 4):** en el espejo del castillo solo sale quien le cuenta su día a alguien, y a Vladi nadie le pregunta nunca. El Pollo emite para nadie, y la antena solo coge señal cuando dice de verdad cómo está.
 
 ## Caracamión (Mi día y la hora)
 

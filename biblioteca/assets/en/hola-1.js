@@ -113,4 +113,11 @@ Object.assign(EN, {"Un monstruo ha perdido su nombre. Tú sabes muchas palabras.
 "¿Y tu palabra favorita, profe?":"And your favourite word, teacher?",
 "¿Eres un pepinillo normal? ¡No!":"Are you a normal pickle? No!",
 "¿Qué es? Es un váter volador.":"What is it? It's a flying toilet.",
-"¡Adiós, pepinillo! No vuelvas.":"Bye, pickle! Don't come back."});
+"¡Adiós, pepinillo! No vuelvas.":"Bye, pickle! Don't come back.",
+"¡Bingo! Escucha la palabra y busca el dibujo. ¡Despacio!":"Bingo! Listen to the word and look for the picture. Slowly!",
+"¡Las palabras salen del suelo! ¡Toca solo las buenas!":"The words are coming out of the ground! Tap only the right ones!",
+"¡Adiós, pepinillo! Hasta nunca.":"Goodbye, pickle! See you never.",
+"Un monstruo no sabe su nombre. Tú sabes muchas palabras. ¿Le ayudas?":"A monster doesn't know his name. You know lots of words. Will you help him?",
+"¡Cuidado con sus ojos! ¿Qué es?":"Watch out for his eyes! What is he?",
+"Tengo una máquina. No sé qué hace. ¡Perfecto!":"I have a machine. I don't know what it does. Perfect!",
+"¿Con huevo? ¡No, no! ¡Silencio!":"With egg? No, no! Silence!"});

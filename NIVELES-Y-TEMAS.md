@@ -4,8 +4,8 @@ La ruta va de cero a B1: 6 niveles, 36 unidades y 144 clases. Cada unidad tiene 
 
 ## Cómo va cada clase
 
-- **Nueva** (76): ya está hecha, con modo Peque y Teen.
-- **Por hacer** (68): tiene sitio y tema, pero todavía no existe.
+- **Nueva** (84): ya está hecha, con modo Peque y Teen.
+- **Por hacer** (60): tiene sitio y tema, pero todavía no existe.
 
 Estas cuentas son de las clases principales. La miniserie de B1.1 va aparte.
 
@@ -82,17 +82,17 @@ Se presenta, nombra lo que tiene cerca y dice lo que le gusta.
 
 ### Unidad 5. La comida que me gusta
 
-- **Gramática:** quiero · como · bebo · me gusta / me gustan
+- **Gramática:** quiero · como · bebo · me gusta / me gustan · ¿cuánto cuesta?
 - **Vocabulario:** frutas, verduras, comidas, bebidas y restaurante
 - **Antes debe saber:** Colores y plural.
-- **Al terminar:** Pide lo que quiere y dice qué le gusta y qué no.
+- **Al terminar:** Pide lo que quiere, dice qué le gusta y qué no, y pregunta cuánto cuesta.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
 | 1 | El restaurante en silencio | — | Nueva |
 | 2 | ¿Comes o bebes? | — | Nueva |
 | 3 | Corazones en el plato | — | Nueva |
-| 4 | Misión: el restaurante | — | Nueva |
+| 4 | Misión: el restaurante | Repaso, ¿cuánto cuesta? = la balanza, pagar la cuenta y certificado | Nueva |
 
 ### Unidad 6. Mi colegio
 
@@ -128,21 +128,21 @@ Describe su casa, su gente y su día con frases enteras.
 
 ### Unidad 8. Ropa, tiempo y estaciones
 
-- **Gramática:** llevo, llevas · hace, está, llueve · en + mes
+- **Gramática:** llevo, llevas · este, ese, aquel · hace, está, llueve · en + mes
 - **Vocabulario:** ropa, clima, estaciones, meses, cumpleaños
 - **Antes debe saber:** Colores y concordancia.
-- **Al terminar:** Dice qué lleva puesto según el tiempo que hace.
+- **Al terminar:** Dice qué lleva puesto según el tiempo que hace y señala la ropa que quiere.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | El armario de Lola | La ropa y los colores · llevo, llevas, lleva | Nueva |
+| 1 | El armario de Lola | La ropa y los colores · llevo, llevas, lleva · este, ese, aquel = la mano, el dedo y los prismáticos | Nueva |
 | 2 | ¿Qué tiempo hace? | Hace, está, llueve, nieva | Nueva |
 | 3 | Meses, estaciones y cumpleaños | En + mes · el + día | Nueva |
 | 4 | Misión: la maleta de las cuatro estaciones | Repaso y certificado | Nueva |
 
 ### Unidad 9. ¿Cómo es? Describo a mi gente
 
-- **Gramática:** es / tiene · -o, -a, -os, -as · mi, tu, su
+- **Gramática:** es / tiene · -o, -a, -os, -as · muy / mucho · mi, tu, su
 - **Vocabulario:** físico, carácter, familia
 - **Antes debe saber:** Cuerpo, colores y «tiene».
 - **Al terminar:** Describe a una persona para que otro adivine quién es.
@@ -150,7 +150,7 @@ Describe su casa, su gente y su día con frases enteras.
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
 | 1 | Ojos azules, pelo verde | La cara · es / tiene | Nueva |
-| 2 | Alto, bajo y rizado | -o, -a, -os, -as | Nueva |
+| 2 | Alto, bajo y rizado | -o, -a, -os, -as · muy = la bomba de aire, mucho = el carrito | Nueva |
 | 3 | Mi, tu, su: ¿de quién es? | Mi, tu, su · mis, tus, sus · es de | Nueva |
 | 4 | Misión: ¿quién es Plim? | Repaso y certificado | Nueva |
 
@@ -209,10 +209,10 @@ Habla de su rutina, de cómo se siente y de lo que hizo ayer.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | Me levanto, te levantas | — | Por hacer |
-| 2 | El presente rebelde | — | Por hacer |
-| 3 | ¿Siempre, a veces o nunca? | — | Por hacer |
-| 4 | Misión: un día en mi vida | — | Por hacer |
+| 1 | Me levanto, te levantas | me, te, se = el espejo · me lavo / lavo el coche | Nueva |
+| 2 | El presente rebelde | o > ue, e > ie, e > i = el huevo y la bota | Nueva |
+| 3 | ¿Siempre, a veces o nunca? | siempre, a veces, nunca = las siete bombillas | Nueva |
+| 4 | Misión: un día en mi vida | Repaso, contar el día entero y certificado | Nueva |
 
 ### Unidad 14. ¿Qué estás haciendo?
 
@@ -223,10 +223,10 @@ Habla de su rutina, de cómo se siente y de lo que hizo ayer.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | ¡Estoy jugando! | — | Por hacer |
-| 2 | ¿Ser o estar? | — | Por hacer |
-| 3 | ¿Cómo te sientes? | — | Por hacer |
-| 4 | Misión: la videollamada | — | Por hacer |
+| 1 | ¡Estoy jugando! | estoy jugando = la cámara en directo · juego = la foto de la pared | Nueva |
+| 2 | ¿Ser o estar? | ser = el tatuaje · estar = la pegatina | Nueva |
+| 3 | ¿Cómo te sientes? | tengo miedo = la mochila · estoy triste = la cara | Nueva |
+| 4 | Misión: la videollamada | Repaso, videollamada y certificado | Nueva |
 
 ### Unidad 15. Más, menos, igual
 
@@ -318,17 +318,17 @@ Cuenta historias, compra, pide, da instrucciones y hace planes.
 
 ### Unidad 21. De compras
 
-- **Gramática:** este, ese, aquel · muy / mucho · ¿cuánto cuesta?
-- **Vocabulario:** tiendas, precios, la paga, números hasta mil
-- **Antes debe saber:** Números hasta cien y ropa.
-- **Al terminar:** Compra algo, pregunta el precio y elige.
+- **Gramática:** me queda bien · demasiado, bastante · algo / nada, alguien / nadie · el de, la que · -ísimo
+- **Vocabulario:** ropa y tallas, tiendas, devoluciones, regateo
+- **Antes debe saber:** Me gusta, el pasado y pedir con educación.
+- **Al terminar:** Se prueba ropa, explica cuál quiere, regatea y devuelve lo que no funciona.
 
 | Nº | Clase | Qué se trabaja | Estado |
 |---|---|---|---|
-| 1 | Este, ese y aquel | este = la mano · ese = el dedo · aquel = los prismáticos | Nueva |
-| 2 | ¿Muy o mucho? | muy = la bomba de aire · mucho = el carrito | Nueva |
-| 3 | ¿Cuánto cuesta? La paga | cuesta, cuestan = la balanza · números hasta mil | Nueva |
-| 4 | Misión: el mercadillo | Repaso, puesto de venta y certificado | Nueva |
+| 1 | ¿Me queda bien? | me queda, me quedan · un poco, bastante, demasiado = el vaso de agua | Nueva |
+| 2 | Algo, nada, nadie | algo, nada, alguien, nadie = la caja que suena o no suena | Nueva |
+| 3 | El de rayas, la que no funciona | el de rayas, la que no funciona = la etiqueta · -ísimo | Nueva |
+| 4 | Misión: el mercadillo | Repaso, devolver cosas y certificado | Nueva |
 
 ### Unidad 22. Lo, la, los, las
 

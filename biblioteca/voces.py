@@ -16,7 +16,7 @@ REPARTO = {'curi': (1, 1.0, 1.0), 'voz': (0, 1.03, 1.0), 'leo': (5, 1.2, 1.06), 
   # protagonistas de las unidades y personajes de la historia
   'nam': (7, 1.24, 1.12), 'tos': (5, 1.12, 1.12), 'chi': (2, 1.24, 1.17), 'h_lalo': (8, 1.28, 1.2), 'lal': (8, 1.28, 1.2), 'cli': (2, 1.1, 1.06), 'fantasma': (9, 1.2, 1.2), 'mom': (6, 1.1, 1.08), 'moc': (4, 1.1, 1.05), 'tom': (7, 1.2, 1.14), 'lol': (3, 1.02, .96), 'pli': (6, 1.32, 1.26), 'abu': (2, .97, .97), 'h_momo': (6, 1.1, 1.08), 'm_pego': (9, 1.14, 1.14), 'm_uno': (5, .9, .9), 'm_seis': (1, 1.16, 1.16), 'm_piernas': (7, 1.24, 1.24), 'm_brazos': (6, .96, .96), 'm_bocas': (4, 1.2, 1.2), 'm_orejas': (0, 1.18, 1.14), 'm_narices': (8, .94, .94), 'a_caja': (6, 1.02, 1.02), 'h_tuki': (5, 1.16, 1.16), 'car': (9, .95, .95), 'tuk': (5, 1.16, 1.16), 'vat': (7, .85, .85), 'h_paco': (7, 1.0, 1.0), 'h_coco': (9, 1.08, 1.08), 'h_lola': (3, .94, .94), 'h_madame': (4, 1.08, 1.02), 'h_plim': (1, 1.22, 1.22), 'an_leon': (9, .9, .9), 'an_pez': (1, 1.34, 1.34), 'an_perro': (0,1.0,1.15), 'an_mono': (7, 1.3, 1.3), 'robot': (8, .9, .9), 'gato': (7, 1.2, 1.14), 'fiesta': (0, 1.03, 1.0), 'dragon': (6, 1.05, 1.05), 'vampiro': (6, .82, .82), 'eco': (0, 1.03, 1.0),
   # las visitas, la mochila y la nube
-  'tin': (8, 1.04, 1.0), 'an_pajaro': (5, 1.4, 1.4), 'timbre': (9, .95, .95), 'f_mama': (1, 1.0, 1.0), 'f_hermano': (7, 1.3, 1.3), 'nub': (0, 1.24, 1.2), 'cro': (1, 1.24, 1.2), 'huv': (8, 1.04, 1.0), 'pat': (9, .92, .9), 'v_pie': (5, 1.3, 1.3), 'v_muela': (1, 1.34, 1.34), 'v_ojo': (3, 1.25, 1.25), 'v_cabeza': (7, 1.2, 1.2), 'v_barriga': (9, 1.04, 1.04), 'v_mochila': (4, .96, .96), 'v_nube': (0, 1.24, 1.24)}
+  'tin': (8, 1.04, 1.0), 'an_pajaro': (5, 1.4, 1.4), 'timbre': (9, .95, .95), 'f_mama': (1, 1.0, 1.0), 'f_hermano': (7, 1.3, 1.3), 'nub': (0, 1.24, 1.2), 'cro': (1, 1.24, 1.2), 'huv': (8, 1.04, 1.0), 'vla': (6, .87, .87), 'pow': (5, 1.36, 1.36), 'pat': (9, .92, .9), 'v_pie': (5, 1.3, 1.3), 'v_muela': (1, 1.34, 1.34), 'v_ojo': (3, 1.25, 1.25), 'v_cabeza': (7, 1.2, 1.2), 'v_barriga': (9, 1.04, 1.04), 'v_mochila': (4, .96, .96), 'v_nube': (0, 1.24, 1.24)}
 RITMO = {'peque': .86, 'teen': .97, 'comun': .94}
 ESPECIAL = {'ir': 'Tienes que ir.', 'reír': 'Hay que reír.', 'beber': 'Tienes que beber.', '___ hambre': '¿Tengo o estoy? Hambre.', 'Ana dice: «Estoy…»': 'Soy Ana. Hoy estoy...', 'A un dragón': 'Y a un dragón.', 'Una cabeza → me duele': 'Una cabeza: me duele.', 'Dos pies → me…': 'Dos pies: me...', 'la espalda → duele': 'La espalda: duele.', 'I am thirsty = ___ sed': '¿Cómo se dice? ... sed.', 'Tengo + cosa': 'Tengo... más una cosa.', 'Estoy + cómo': 'Estoy... más cómo.'}
 # los nombres de las letras: «L, E, O» se lee «ele, e, o»
@@ -50,12 +50,12 @@ def graba(o, mod, cache, parte):
         f = Path(cache) / h
         if f.with_suffix('.mp3').exists(): continue
         voz, tono = REPARTO[q][0], REPARTO[q][1 if m == 'peque' else 2]; mejor = None; txt = limpia(t)
-        for r in (1, 1, .94, 1.05, .9):
+        for k, r in enumerate((1, 1, .94, 1.05, .9)):
             g = so.GenerationConfig(); g.sid = voz; g.num_steps = 12; g.speed = RITMO[m] / tono * r; g.extra = {'lang': 'es'}
             a = tts.generate(txt, g); x = np.array(a.samples, dtype=np.float32); s = rec.create_stream(); s.accept_waveform(a.sample_rate, x); rec.decode_stream(s)
             oido = s.result.text.strip(); e = dist(''.join(norm(txt)), ''.join(norm(oido))) / max(1, len(''.join(norm(txt))))
             if mejor is None or e < mejor[0]: mejor = (e, oido, x, a.sample_rate)
-            if e == 0: break
+            if e == 0 or (k and mejor[0] <= .06): break   # una letra de diferencia ya es entenderse
         w = f.with_suffix('.wav'); sf.write(w, mejor[2], mejor[3]); sr = mejor[3]
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(w), '-af', f'asetrate={int(sr * tono)},aresample=44100,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.12,areverse,highpass=f=70,loudnorm=I=-17:TP=-2:LRA=7,aresample=32000', '-ac', '1', '-b:a', '48k', str(f.with_suffix('.tmp.mp3'))], check=True)
         w.unlink(); f.with_suffix('.txt').write_text(json.dumps([round(mejor[0], 2), m, q, txt, mejor[1]], ensure_ascii=False)); f.with_suffix('.tmp.mp3').rename(f.with_suffix('.mp3'))
@@ -70,7 +70,7 @@ def ligera(f):
 def empaqueta(o, cache):
     (A / 'assets/voz').mkdir(exist_ok=True); T = 0
     for k, v in o.items():
-        m = k.split('-')[-1]; d = {f'{q}|{t}': base64.b64encode(ligera(Path(cache) / (nombre(m, q, t) + '.mp3'))).decode() for t, q in v}
+        m = k.split('-')[-1]; d = {f'{q}|{t}': base64.b64encode(ligera(Path(cache) / (nombre(m, q, t) + '.mp3'))).decode() for t, q in v if (Path(cache) / (nombre(m, q, t) + '.mp3')).exists()}
         s = f'(window.VDATA=window.VDATA||{{}}).{m}={json.dumps(d, ensure_ascii=False)};'; (A / f'assets/voz/{k}.js').write_text(s, 'utf-8'); T += len(s); print(k, len(d), len(s) // 1024, 'KB')
     print('total', T // 1024, 'KB')
 if __name__ == '__main__':

@@ -129,4 +129,12 @@ Object.assign(EN, {"Hoy vas a conocer a mucha gente. ¡Y todos tienen nombre! Bu
 "Bien. Un nombre es un tesoro. Yo lo sé.":"Good. A name is a treasure. I know that.",
 "Preséntate con ese nombre. ¡Y con acento!":"Introduce yourself with that name. And with an accent!",
 "¿Y tú cómo te llamas ese día, profe?":"And what would your name be that day, teacher?",
-"Buenos días. Son las ocho. Uf.":"Good morning. It's eight o'clock. Ugh."});
+"Buenos días. Son las ocho. Uf.":"Good morning. It's eight o'clock. Ugh.",
+"¡Hacemos un cómic! ¿Cómo te llamas hoy?":"Let's make a comic! What's your name today?",
+"¡Un cómic! Hoy el cómic tiene nombres. ¡Muchos!":"A comic! Today the comic has names. Lots of them!",
+"Este cómic regala nombres. ¿Uno es el mío?":"This comic gives names away. Is one of them mine?",
+"M, A. ¿«Ma»? ¿«Am»? Suena a hambre. Busco más.":"M, A. “Ma”? “Am”? Sounds like hunger. I'll look for more.",
+"Shhh lo oye todo. Cien nombres. Y nadie le pregunta el suyo.":"Shhh hears everything. A hundred names. And nobody asks him his.",
+"¿Qué tal hoy? De verdad. «Bien» no es suficiente.":"How are you today? Really. “Fine” isn't enough.",
+"Me llamo Tanque. Abuela Tanque. ¿Tienes hambre?":"My name is Tank. Granny Tank. Are you hungry?",
+"Buenos días. Son las ocho. Silencio, por favor.":"Good morning. It's eight o'clock. Silence, please."});

@@ -137,7 +137,6 @@ Object.assign(EN, {"¡Hoy es el juicio! ¡Clic tiene que hablar!":"Today is the 
 "A lo mejor solo está cansada.":"Maybe she's just tired.",
 "¡Una puerta! ¡Ciérrala, que entra frío! ¡No, espera! ¡Ábrela!":"A door! Close it, there's a draught! No, wait! Open it!",
 "Yo llevo cuatro frases de emergencia. Por si alguien se queda en blanco.":"I carry four emergency phrases. In case someone's mind goes blank.",
-"¿Qué haces cuando no sabes una palabra?":"What do you do when you don't know a word?",
 "¡Funciona! Una vez pedí un tanque así.":"It works! I once ordered a tank like that.",
 "Siempre es una buena respuesta.":"It's always a good answer.",
 "¿Qué palabra se te olvida siempre?":"Which word do you always forget?",
