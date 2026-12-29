@@ -141,7 +141,7 @@ exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cine
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cine3.py')).read(), 'cine3.py', 'exec'))
 if __name__ == '__main__':
     a = sys.argv[1:]; rap = '--rapido' in a; solo = [int(x) for x in a[a.index('--solo') + 1].split(',')] if '--solo' in a else None; out, n = os.path.abspath(a[0]), a[1]; i0, m = map(int, a[2].split('/')) if len(a) > 2 and '/' in a[2] else (0, 1)
-    cls, tot, dec, col, fz = A[n]; sc, c = F.prepara('cine', dec, (0, -3.6, 2.2), (0, 1, 2), 34, col, fz, res=480, spp=4 if rap else 9); sc.render.resolution_x, sc.render.resolution_y = (180, 240) if rap else (480, 640); sc.render.use_persistent_data = True; sc.render.image_settings.file_format = 'PNG'; os.makedirs(f'{out}/{n}', exist_ok=True); s = cls()
+    cls, tot, dec, col, fz = A[n]; sc, c = F.prepara('cine', dec, (0, -3.6, 2.2), (0, 1, 2), 34, col, fz, res=480, spp=4 if rap else 5); y = sc.cycles; y.max_bounces, y.diffuse_bounces, y.glossy_bounces, y.caustics_reflective, y.caustics_refractive = 3, 2, 2, False, False; sc.render.resolution_x, sc.render.resolution_y = (180, 240) if rap else (480, 640); sc.render.use_persistent_data = True; sc.render.image_settings.file_format = 'PNG'; os.makedirs(f'{out}/{n}', exist_ok=True); s = cls()
     for i in solo or range(i0, tot, m):
         f = f'{out}/{n}/{i:03d}.png'
         if os.path.exists(f) and not rap: continue

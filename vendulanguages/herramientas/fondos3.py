@@ -101,7 +101,7 @@ def chamonix():
 def paris_():
     cielo('#2A3A7A', .9); caja(0, 22, -.12, 60, 36, .2, '#4C7A52', 0); eiffel(.05, 22, 9.5, 1.6); [bola(s * (1.5 + i * .5), 14 + i * 2, .8, .75, '#2F6B45', tx='tela') for s in (-1, 1) for i in range(4)]; estrellas(30, z0=5); caja(0, 12, -.01, 1.8, 14, .04, '#D9CBB0', .01); farol(-.95, 8, 2.2, 60); farol(1.0, 10, 2.2, 60); sol_(260, (.6, .7, 1))
 def _tejados():
-    cielo('#1B2A5E', .8); estrellas(70, z0=4)
+    caja(0, 40, 20, 120, .1, 90, '#1B2A5E', 0, luz=.8); estrellas(70, z0=4)
     r = _rnd.Random(12)
     for k, (y, z, c) in enumerate(((22, 1.6, '#2C3C5A'), (15, .8, '#3B4E6C'), (9, -.1, '#4F6580'))):
         for i in range(9): x = -13 + i * 3.2 + (k % 2) * 1.4; h = z + r.uniform(0, 1.0); caja(x, y, h - 1.0, 3.0, 2.4, 3.4, c, .3); caja(x, y - 1.22, h - .1, .55, .1, .7, '#FFD27A' if r.random() < .5 else '#22384E', .03, luz=2.6); caja(x + 1.0, y, h + 1.1, .7, .5, 1.0, '#8E4A38', .03); [cil(x + .8 + j * .2, y, h + 1.75, .08, .35, '#B5583A', .02) for j in range(3)]

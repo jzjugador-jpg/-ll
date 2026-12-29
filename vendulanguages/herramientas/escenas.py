@@ -103,6 +103,7 @@ def u5():
     for x, y, c in ((-1.3, -.7, ROJO), (.2, -.7, '#F2B632'), (1.6, -.7, '#7CC4B0'), (-.6, -1.8, '#C9B489'), (.95, -1.8, '#2F6F8F')): caja(x, y, .3, .8, 1.1, .3, c, .12, brillo=.25); caja(x, y + .05, .55, .68, .6, .28, c, .12, brillo=.25); [bola(x + s * .28, y - .56, .32, .06, '#FF5B45', luz=4) for s in (-1, 1)]
 UN = dict(u1=u1, u2=u2, u3=u3, u4=u4, u5=u5)
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'maquetas2.py')).read(), 'maquetas2.py', 'exec'))
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'maquetas3.py')).read(), 'maquetas3.py', 'exec'))
 # ── animaciones: (decorado, fotogramas, función que mueve la cámara o las cosas) ──
 def sua(k): return k * k * (3 - 2 * k)
 def v_camino(i, n, sc, c): k = sua(i / (n - 1)); c.location = Vector((.2, -14.5, 1.9)).lerp(Vector((0, -5.4, 1.75)), k); t = Vector((.2, 0, 3.1)).lerp(Vector((0, 1, 1.75)), k); c.rotation_euler = (t - c.location).to_track_quat('-Z', 'Y').to_euler(); c.data.dof.use_dof = False

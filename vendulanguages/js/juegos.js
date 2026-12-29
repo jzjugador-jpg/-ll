@@ -57,7 +57,7 @@ async function decir(ops, { tx = _('Escucha y repite'), q = 'yo', elige = false,
 }
 
 /* ── LAS CARTAS ── */
-const carta = (id, i, us) => { const c = CARTA[id]; return `<button class="carta c-${c.c} ${us ? 'us' : ''}" data-i="${i}" style="--r:${((i * 37) % 7 - 3) * .7}deg">${c.img ? c.k === 'P' ? lug(c.img) : im(c.img) : ''}<b${llena(c.t).split(' ').some(w => w.length > 8) ? ' class="lar"' : ''}>${esc(llena(c.t))}</b>${leeH(llena(c.t), 'i')}${AJ.trad && id !== 'name' && verde('c:' + id, 3) ? `<small>${esc(c.es.replace(/ [(\/].*/, '').replace(/^el portero.*/, _('abre la pregunta')))}</small>` : ''}</button>`; };
+const carta = (id, i, us) => { const c = CARTA[id]; return `<button class="carta c-${c.c} ${us ? 'us' : ''}" data-i="${i}" style="--r:${((i * 37) % 7 - 3) * .7}deg">${c.img ? c.k === 'P' ? lug(c.img) : im(c.img) : ''}<b${llena(c.t).split(' ').some(w => w.length > (CURSO.id === 'ja' && /[ぁ-ヿ]/.test(w) ? 4 : 7)) ? ' class="lar"' : ''}>${esc(llena(c.t))}</b>${leeH(llena(c.t), 'i')}${AJ.trad && id !== 'name' && verde('c:' + id, 3) ? `<small>${esc(c.es.replace(/ [(\/].*/, '').replace(/^el portero.*/, _('abre la pregunta')))}</small>` : ''}</button>`; };
 async function mesa(p, { mano, gastadas = [], cab = '' }) {
   /* p: {f,q,cara,di,meta,ok,pista}. Devuelve {f,o,t,ids} */
   escenario({ f: p.f, q: p.q, cara: p.cara, oscuro: p.oscuro, calor: p.calor }); narra(''); globo(p.di[0], p.di[1], p.q); if (p.oscuro) fx('chispa');

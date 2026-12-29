@@ -15,15 +15,15 @@ def zarpa_(c, col='#FBF3EE'):
 @esc(28, F.boulangerie, *PANA)
 class chat:
     """«J'ai un chat dans la gorge.» Y sale."""
-    def __init__(s): s.m = Muneco('marcel', ('', '-b', '-w')).pon(-.25, .9, SUELO, .52); s.c = Muneco('colette', ('', '-w')).pon(1.35, 1.9, SUELO - .1, .44, -14); s.g = grupo(gato_); s.b = grupo(lambda: bola(0, 0, 0, .34, '#F4EDE6', (1, .8, 1))); polvo(s, 22, lambda i, r: bola(0, 0, 0, .035, '#5B6066', tx='pelo'))
+    def __init__(s): s.m = Muneco('marcel', ('', '-b', '-w')).pon(-.25, .9, 3.33 * .52, .52); s.c = Muneco('colette', ('', '-w')).pon(1.35, 1.9, 3.33 * .44, .44, -14); s.g = grupo(gato_); s.b = grupo(lambda: bola(0, 0, 0, .27, '#F4EDE6', (1, .8, 1))); polvo(s, 22, lambda i, r: bola(0, 0, 0, .035, '#5B6066', tx='pelo'))
     def mueve(s, i, c):
         K = 13; j = i - K; b = sua(tr(i, 4, K - 1)); mx, mz = -.25, SUELO
         s.m.pose(k='-b' if i < 4 else '-w' if i < K + 3 else '' if j % 6 < 4 else '-b', hx=-16 * b if j < 3 else 0, sz=1 + .1 * b if j < 0 else 1 - .16 * bote(j / 9), al=20 if i < 4 else 70 if j < 4 else 10, ar=20 if i < 4 else 80 if j < 4 else 10, ab=6, dx=.05 * (-1) ** i if 4 <= i < K else 0)
-        ver(s.b, 5 <= i < K); s.b.location = (mx, .62, mz + .02 + .32 * tr(i, 5, K)); seca(s.b, .55 + .35 * abs(math.sin(i * 1.3)))
+        ver(s.b, 5 <= i < K); s.b.location = (mx, .42, mz - .42 + .3 * tr(i, 5, K)); seca(s.b, .55 + .35 * abs(math.sin(i * 1.3)))
         ver(s.g, i >= K - 2)
-        if j < 0: s.g.location = (mx, .15, mz + .5); seca(s.g, .08 + .05 * (i - K + 3)); s.g.rotation_euler = (0, 0, 0)
+        if j < 0: s.g.location = (mx, .2, mz + .14); seca(s.g, .05 + .035 * (i - K + 3)); s.g.rotation_euler = (0, 0, 0)
         else:
-            q = min(1, j / 7); s.g.location = (mx + .1 * math.sin(q * 3), .15 + .75 * q, mz + .5 + 1.05 * q + 1.5 * math.sin(q * math.pi) * .8); e = .16 + .2 * sua(j / 5); s.g.scale = (e * (1 + .15 * bote(max(0, j - 7) / 8)), e, e * (1 - .2 * bote(max(0, j - 7) / 8) if j >= 7 else 1)); s.g.rotation_euler = (0, math.radians(360 * q if q < 1 else 4 * math.sin(i * .8)), 0)
+            q = min(1, j / 7); s.g.location = (mx + .1 * math.sin(q * 3), .2 + .7 * q, mz + .14 + 1.41 * q + 1.5 * math.sin(q * math.pi) * .8); e = .16 + .2 * sua(j / 5); s.g.scale = (e * (1 + .15 * bote(max(0, j - 7) / 8)), e, e * (1 - .2 * bote(max(0, j - 7) / 8) if j >= 7 else 1)); s.g.rotation_euler = (0, math.radians(360 * q if q < 1 else 4 * math.sin(i * .8)), 0)
         a = j > 0; s.c.pose(k='-w' if a else '', al=105 if a else 0, ar=105 if a else 0, ab=16, dz=.45 * abs(math.sin(j * .8)) * math.exp(-j * .12) if a else 0)
         for o, r in s.pt: t = max(0, j) / 12; nada(o, j < 0 or t > 1); o.location = (mx + r[0] * 1.7 * t ** .6, .1, mz + .5 + r[1] * .8 * t + .6 * t)
         x, z = tiembla(i, K, .11); k = sua(tr(i, 2, 11)) * (1 - sua(tr(i, K, K + 5))); camara(c, (x - .1 * k, -3.7 + 1.0 * k, 2.35 + z), (-.1 * k, 1, 2.2 + .1 * k))
@@ -31,7 +31,7 @@ def solazo_(qa, qb, cara=1):
     class _c(A['sol'][0]):
         """Te conviertes en el sol y enciendes el local entero."""
         def __init__(s):
-            s.l = [(o, o.data.energy) for o in bpy.data.objects if o.type == 'LIGHT']; s.y = Muneco('yo', ('', '-b', '-w')).pon(0, .9, SUELO); s.s = grupo(M.D['yo_sun'][0], ''); s.p = ESC.luzp(0, 1.9, 4.0, 1, (1, .74, .34), .9); s.wa = Muneco(qa, ('', '-w')).pon(-1.4, 2.0, SUELO, .42, 12); s.d = Muneco(qb, ('', '-w')).pon(1.4, 2.0, SUELO, .42, -12)
+            s.l = [(o, o.data.energy) for o in bpy.data.objects if o.type == 'LIGHT']; s.y = Muneco('yo', ('', '-b', '-w')).pon(0, .9, SUELO); s.s = grupo(M.D['yo_sun'][0], ''); s.p = ESC.luzp(0, 1.9, 4.0, 1, (1, .74, .34), .9); s.wa = Muneco(qa, ('', '-w')).pon(-1.4, 2.0, 3.33 * .42, .42, 12); s.d = Muneco(qb, ('', '-w')).pon(1.4, 2.0, 3.33 * .42, .42, -12)
             nodo = lambda m: m.use_nodes and m.node_tree.nodes.get('Principled BSDF'); s.em = [m for m in bpy.data.materials if nodo(m) and nodo(m).inputs['Emission Strength'].default_value > .5 and nodo(m).inputs['Emission Color'].default_value[0] > .6]; s.e0 = [nodo(m).inputs['Emission Strength'].default_value for m in s.em]; s.em = [m for m in s.em if not any(m.name in [x.name for x in o.data.materials if x] for o in s.s.children_recursive if hasattr(o.data, 'materials'))]; s.e0 = [nodo(m).inputs['Emission Strength'].default_value for m in s.em]
     return _c
 def _pon(nom, n, dec, amb, cls): cls.__name__ = nom; esc(n, dec, *amb)(cls)
@@ -41,7 +41,7 @@ for _q in ('fromage', 'caniche', 'baguette'): esc(26, F.boulangerie, *PANA)(cae(
 class cordes:
     """«Il pleut des cordes !» En español llueven cántaros; en francés, cuerdas."""
     def __init__(s):
-        s.c = Muneco('colette', ('', '-b', '-w')).pon(-1.05, 1.0, SUELO, .48, 8); s.m = Muneco('marcel', ('', '-b', '-w')).pon(1.05, .9, SUELO, .48, -8)
+        s.c = Muneco('colette', ('', '-b', '-w')).pon(-1.05, 1.0, 3.33 * .48, .48, 8); s.m = Muneco('marcel', ('', '-b', '-w')).pon(1.05, .9, 3.33 * .48, .48, -8)
         def soga(i, r): return grupo(lambda: (tubo([(.09 * math.sin(k * 1.1 + i), 0, k * .55) for k in range(7)], .055, ('#D9B277', '#C99A58', '#E7C78F')[i % 3], tx='tela'), bola(.09 * math.sin(i), 0, 0, .1, '#8A5F3C'), [tubo([(.09 * math.sin(i) + d, 0, -.02), (.09 * math.sin(i) + d * 2, 0, -.22)], .02, '#E7C78F') for d in (-.05, 0, .05)]))
         polvo(s, 36, soga); s.ro = [grupo(lambda: [aro(0, 0, .06 + h * .1, .4 - h * .05, .06, '#D9B277', tx='tela') for h in range(4)]) for _ in range(5)]
     def mueve(s, i, c):
@@ -58,7 +58,7 @@ def nevada(quien, hoja_, fin):
     class _c:
         """La puerta se abre en el lugar que dijiste, y entra."""
         def __init__(s):
-            s.h = [grupo(lambda: (F.caja(0, 0, 0, 1.12, .12, 4.8, hoja_, .05, brillo=.25), F.caja(0, -.08, .65, .74, .06, 2.4, '#2B4C5E', .1, luz=.15, brillo=.05), F.caja(-q * .46, -.09, -.95, .06, .06, .8, F.CROMO, .02))) for q in (-1, 1)]; s.w = Muneco(quien, ('', '-b', '-w', '-p')).pon(-.1, .9, SUELO, .54); ventisca(s, '#FFFFFF', 96); s.l = ESC.luzp(0, 3.0, 2.6, 1, (.6, .82, 1), .5)
+            s.h = [grupo(lambda: (F.caja(0, 0, 0, 1.12, .12, 4.8, hoja_, .05, brillo=.25), F.caja(0, -.08, .65, .74, .06, 2.4, '#2B4C5E', .1, luz=.15, brillo=.05), F.caja(-q * .46, -.09, -.95, .06, .06, .8, F.CROMO, .02))) for q in (-1, 1)]; s.w = Muneco(quien, ('', '-b', '-w', '-p')).pon(-.1, .9, 3.33 * .54, .54); ventisca(s, '#FFFFFF', 96); s.l = ESC.luzp(0, 3.0, 2.6, 1, (.6, .82, 1), .5)
             s.hi = grupo(lambda: (F.caja(0, 0, 0, 1.75, 1.2, 2.9, '#BFE6F5', .16, vidrio=True), [F.caja(d, -.62, z, .06, .02, .7, W, .01, (0, 24, 0), luz=.5) for d, z in ((-.55, .7), (-.35, .85), (.5, -.6))])); s.ni = [(bola(0, 0, 0, r, W, (1.4, .8, .7)), x, y) for x, y, r in ((-1.3, 1.2, .5), (1.2, 1.4, .55), (.2, 2.6, .6), (-.6, .2, .3), (.7, .3, .34))]
         def mueve(s, i, c):
             K = 6; t = i - K; k = sua(tr(i, K - 2, K + 1)); [setattr(h, 'location', (q * (.57 + 1.12 * k), 4.32, 2.45)) for h, q in zip(s.h, (-1, 1))]; s.l.data.energy = 5 + 430 * k; f = tr(i, 13, 19)
@@ -74,7 +74,7 @@ _pon('neige', 28, lambda: F.metro('chamonix'), METR, nevada('marcel', '#2E8C74',
 @esc(30, F.boulangerie, *PANA)
 class pommes:
     """«Je tombe dans les pommes !» Desmayarse, en francés, es caerse en las manzanas."""
-    def __init__(s): s.c = Muneco('colette', ('', '-b', '-w', '-p')).pon(0, 1.2, SUELO, .54); s.m = Muneco('marcel', ('', '-w')).pon(-1.55, 2.0, SUELO - .1, .42, 14); polvo(s, 62, lambda i, r: grupo(lambda: (bola(0, 0, 0, .27, ('#D8432F', '#C8322F', '#E9A23B', '#8FB84A')[i % 4], (1, 1, .92), brillo=.12), tubo([(0, 0, .2), (.04, 0, .36)], .025, '#5B3A22'), bola(.1, 0, .32, .08, '#5E9E4E', (1.4, .5, .5)))), 7)
+    def __init__(s): s.c = Muneco('colette', ('', '-b', '-w', '-p')).pon(0, 1.2, 3.33 * .54, .54); s.m = Muneco('marcel', ('', '-w')).pon(-1.55, 2.0, 3.33 * .42, .42, 14); polvo(s, 62, lambda i, r: grupo(lambda: (bola(0, 0, 0, .27, ('#D8432F', '#C8322F', '#E9A23B', '#8FB84A')[i % 4], (1, 1, .92), brillo=.12), tubo([(0, 0, .2), (.04, 0, .36)], .025, '#5B3A22'), bola(.1, 0, .32, .08, '#5E9E4E', (1.4, .5, .5)))), 7)
     def mueve(s, i, c):
         K = 14; j = i - K; q = sua(tr(i, 9, K)); s.c.pose(k='-b' if i < 5 else '-w' if i < K else '-p', al=95 if 4 < i < K else 30, ar=95 if 4 < i < K else 20 + (120 if j > 9 else 0), ab=16, ry=-6 * math.sin(i) if 4 < i < 9 else 84 * q if j < 0 else 78 + 5 * bote(j / 8), dz=-.55 * q if j < 0 else -.62 + .3 * bote(j / 8), hx=-10 if i < 9 else 0)
         for n, (o, r) in enumerate(s.pt):
@@ -98,7 +98,7 @@ class lune:
 @esc(28, F.eki, *AND)
 class ame:
     """«Ame»: lluvia. O caramelos. La estación entendió caramelos."""
-    def __init__(s): s.t = Muneco('tanuki', ('', '-b', '-w')).pon(-.2, .8, SUELO, .54); s.h = Muneco('haruko', ('', '-b', '-w')).pon(1.75, 2.2, 1.75, .5, -14); C = (('#E2523C', '#F6E7C8'), ('#5FA8C9', W), ('#F2B632', '#E2523C'), ('#A9C98A', W), ('#F2B5C4', '#C79AD6')); polvo(s, 84, lambda i, r: grupo(lambda: caramelo_(*C[i % 5])), 6)
+    def __init__(s): s.t = Muneco('tanuki', ('', '-b', '-w')).pon(-.2, .8, 3.33 * .54, .54); s.h = Muneco('haruko', ('', '-b', '-w')).pon(1.75, 2.2, 1.75, .5, -14); C = (('#E2523C', '#F6E7C8'), ('#5FA8C9', W), ('#F2B632', '#E2523C'), ('#A9C98A', W), ('#F2B5C4', '#C79AD6')); polvo(s, 84, lambda i, r: grupo(lambda: caramelo_(*C[i % 5])), 6)
     def mueve(s, i, c):
         K = 9
         for n, (o, r) in enumerate(s.pt):
@@ -108,7 +108,7 @@ class ame:
 def sale(quien):
     class _c:
         """La máquina tose y sale la cena."""
-        def __init__(s): s.h = Muneco('haruko', ('', '-b', '-w')).pon(0, 1.9, 1.9, .66); s.o = Muneco(quien, ('', '-b')).pon(0, .8, 1, .3); s.t = Muneco('tanuki', ('', '-w')).pon(-1.75, 1.6, SUELO, .42, 14); s.k = Muneco('kiku', ('', '-w')).pon(1.75, 1.6, SUELO, .42, -14); polvo(s, 26, lambda i, r: bola(0, 0, 0, .16, '#F6EFE0', luz=.1))
+        def __init__(s): s.h = Muneco('haruko', ('', '-b', '-w')).pon(0, 1.9, 1.9, .66); s.o = Muneco(quien, ('', '-b')).pon(0, .8, 1, .3); s.t = Muneco('tanuki', ('', '-w')).pon(-1.75, 1.6, 3.33 * .42, .42, 14); s.k = Muneco('kiku', ('', '-w')).pon(1.75, 1.6, 3.33 * .42, .42, -14); polvo(s, 26, lambda i, r: bola(0, 0, 0, .16, '#F6EFE0', luz=.1))
         def mueve(s, i, c):
             K = 11; j = i - K; an = i >= 3 and i < K; s.h.pose(k='-w' if i >= K - 2 and j < 5 else '-b' if i % 4 < 2 else '', dx=.07 * (-1) ** i if an else 0, sz=(1 + .07 * math.sin(i * 1.7)) if an else 1 - .14 * bote(j / 9) if j >= 0 else 1, sx=(1 - .06 * math.sin(i * 1.7)) if an else 1 + .12 * bote(j / 9) if j >= 0 else 1, ry=5 * math.sin(i * 2.1) if an else 0, al=60 if an else 0, rx=9 * tr(i, K - 3, K) if j < 0 else 9 * math.exp(-j * .6), gorro=.4 * max(0, bote(j / 8)) if j >= 0 else 0)
             q = min(1, max(0, j) / 7); h = {'neko': 1.05, 'onigiri': .95, 'daruma': .85}[quien]; e = .12 + .36 * sua(q); s.o.ver(i >= K - 1); z = .95 + (h * e / .48 - .05 - .0) * q + 1.5 * math.sin(q * math.pi) if q < 1 else h + .9 - .0; z = (.95 * (1 - q) + (h + .0) * q) + 1.4 * math.sin(q * math.pi); s.o.raiz.location = (0, 1.4 - 1.0 * q, z); s.o.raiz.scale = (e, e, e)
@@ -121,7 +121,7 @@ for _q in ('neko', 'onigiri', 'daruma'): esc(28, F.eki, *AND)(sale(_q))
 @esc(30, F.eki, *AND)
 class kubi:
     """«Kubi wo nagaku shite…» Esperar con el cuello largo. Larguísimo."""
-    def __init__(s): s.k = Muneco('kiku', ('', '-b', '-w', '-p')).pon(-.1, 1.2, SUELO, .54); s.t = Muneco('tanuki', ('', '-b', '-w')).pon(1.55, 1.7, SUELO, .42, -14); s.c0 = tuple(s.k.cab.location); s.n = [bola(0, 0, 0, .17, '#F0C39C', (1, .95, 1)) for _ in range(26)]
+    def __init__(s): s.k = Muneco('kiku', ('', '-b', '-w', '-p')).pon(-.1, 1.2, 3.33 * .54, .54); s.t = Muneco('tanuki', ('', '-b', '-w')).pon(1.55, 1.7, 3.33 * .42, .42, -14); s.c0 = tuple(s.k.cab.location); s.n = [bola(0, 0, 0, .17, '#F0C39C', (1, .95, 1)) for _ in range(26)]
     def mueve(s, i, c):
         L = 3.0 * sua(tr(i, 5, 14)) * (1 - .12 * bote(max(0, i - 14) / 8, 2) if i > 14 else 1) * (1 - .92 * sua(tr(i, 27, 30))); w = tr(i, 14, 17); xx = 1.5 * math.sin((i - 14) * .42) * w * (1 - tr(i, 26, 29)); s.k.pose(k='' if i < 4 else '-b' if i < 7 else '-w' if i < 15 else ('', '-b')[i // 3 % 2], hz=26 * math.sin((i - 14) * .42) * w, hy=10 * math.cos((i - 14) * .42) * w); s.k.cab.location = (s.c0[0] + xx, s.c0[1] - .3 * w, s.c0[2] + L * 1.35 * (1 - .28 * abs(xx) / 1.5))
         bpy.context.view_layer.update(); a = s.k.cpo.matrix_world @ Vector((0, .05, 2.0)); b = s.k.cab.matrix_world @ Vector((0, 0, .0))
@@ -131,7 +131,7 @@ class kubi:
 class nekote:
     """«Neko no te mo karitai!» Que le presten hasta la mano de un gato. Se la prestan."""
     def __init__(s):
-        s.k = Muneco('kiku', ('', '-b', '-w')).pon(0, 1.3, SUELO, .52); s.z = []; col = (('#E9A23B', '#FBF3EE'), ('#5B6066', '#F4F1EA'), ('#F4F1EA', '#FBF3EE'), ('#2B2B2E', '#F4F1EA'), ('#C9722E', '#FBF3EE'), ('#B7B2A8', '#FBF3EE'), ('#4A3427', '#F4F1EA'), ('#E9A23B', '#F4F1EA')); cosas = ('dango', 'ocha', 'coffee', 'onigiri', 'fish', 'dango', 'ocha', None)
+        s.k = Muneco('kiku', ('', '-b', '-w')).pon(0, 1.3, 3.33 * .52, .52); s.z = []; col = (('#E9A23B', '#FBF3EE'), ('#5B6066', '#F4F1EA'), ('#F4F1EA', '#FBF3EE'), ('#2B2B2E', '#F4F1EA'), ('#C9722E', '#FBF3EE'), ('#B7B2A8', '#FBF3EE'), ('#4A3427', '#F4F1EA'), ('#E9A23B', '#F4F1EA')); cosas = ('dango', 'ocha', 'coffee', 'onigiri', 'fish', 'dango', 'ocha', None)
         for n in range(8): z = grupo(lambda: zarpa_(*col[n])); q = cosas[n]; g = grupo(M.D[q][0], '') if q else None; s.z.append((z, g))
     def mueve(s, i, c):
         D_ = ((-1.55, .2, 2.0, 16), (1.55, .2, 2.05, -16), (-.95, -.2, 1.0, 8), (.95, -.2, 1.05, -8), (-1.75, .4, 3.2, 26), (1.8, .4, 3.25, -26), (-.3, -.4, .75, 0), (.55, 1.9, 3.75, 0))
@@ -144,7 +144,7 @@ class nekote:
 class ekicho:
     """«Kaeru wa ekichō desu.» La rana vuelve a ser quien era, y por fin anochece."""
     def __init__(s):
-        s.r = Muneco('rana', ('', '-b', '-w')).pon(0, 1.0, 1.05, .52); s.j = Muneco('jefe', ('', '-b', '-w')).pon(0, 1.0, SUELO, .56); s.h = Muneco('haruko', ('', '-b', '-w')).pon(1.75, 2.3, 1.7, .46, -14); s.t = Muneco('tanuki', ('', '-b', '-w')).pon(-1.7, 1.9, SUELO - .1, .42, 14); luces(s); s.p = ESC.luzp(0, -.6, 4.2, 1, (1, .95, .8), .4); s.es = grupo(lambda: F.estrellas(80, z0=5)); s.lu2 = grupo(lambda: bola(5.5, 37, 13, 1.5, '#FFF3CF', luz=5)); s.re = grupo(lambda: F.reloj_est(1.2, 3.3, 4.15, .53, '5:56')); polvo(s, 40, lambda i, r: bola(0, 0, 0, .13, ('#F6EFE0', '#CFE3B0', '#FFE08A')[i % 3], luz=.6))
+        s.r = Muneco('rana', ('', '-b', '-w')).pon(0, 1.0, 1.05, .52); s.j = Muneco('jefe', ('', '-b', '-w')).pon(0, 1.0, 3.33 * .56, .56); s.h = Muneco('haruko', ('', '-b', '-w')).pon(1.75, 2.3, 1.7, .46, -14); s.t = Muneco('tanuki', ('', '-b', '-w')).pon(-1.7, 1.9, 3.33 * .42, .42, 14); luces(s); s.p = ESC.luzp(0, -.6, 4.2, 1, (1, .95, .8), .4); s.es = grupo(lambda: F.estrellas(80, z0=5)); s.lu2 = grupo(lambda: bola(5.5, 37, 13, 1.5, '#FFF3CF', luz=5)); s.re = grupo(lambda: F.reloj_est(1.2, 3.3, 4.15, .53, '5:56')); polvo(s, 40, lambda i, r: bola(0, 0, 0, .13, ('#F6EFE0', '#CFE3B0', '#FFE08A')[i % 3], luz=.6))
         s.ci = []
         for c, n in (('#FFC46A', '#2B3A72'), ('#FF9E5E', '#25336A'), ('#F47C5F', '#1F2C60'), ('#D9628A', '#1A2656'), ('#9A55A0', '#16204C'), ('#5E4A9A', '#121A42'), ('#FFE9A0', '#25336A'), ('#8E4F7E', '#1B2B52'), ('#5E3E72', '#16233F'), ('#3F3560', '#101C32'), ('#6E8A4A', '#2A3F3A')):
             for m in bpy.data.materials:

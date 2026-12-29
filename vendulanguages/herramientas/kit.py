@@ -13,7 +13,7 @@ def hexa(h):
 
 def limpia():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    MATS.clear()
+    MATS.clear(); MALLAS.clear()
 
 # de qué está hecho cada color: tela (fieltro), pelo, piel, metal, madera. Lo que no esté aquí es barro pintado
 TX = {}
@@ -44,34 +44,46 @@ def mat(color, brillo=.45, luz=0, vidrio=False, tx=None):
     MATS[k] = m
     return m
 
+MALLAS = {}                             # mallas base ya hechas: copiar una es mucho más rápido que pedírsela a Blender cada vez
+def _malla(nom, k, hace, esc=(1, 1, 1)):
+    """Objeto nuevo a partir de una malla base guardada, estirada en sus propios puntos."""
+    import bmesh, numpy as np
+    if k not in MALLAS:
+        me = bpy.data.meshes.new(nom); bm = bmesh.new(); hace(bm); bm.normal_update(); bm.to_mesh(me); bm.free(); me.use_fake_user = True; MALLAS[k] = me.name
+    me = bpy.data.meshes[MALLAS[k]].copy(); me.use_fake_user = False
+    if esc != (1, 1, 1): n = len(me.vertices); co = np.empty(n * 3, 'f'); me.vertices.foreach_get('co', co); co = (co.reshape(n, 3) * np.array(esc, 'f')).ravel(); me.vertices.foreach_set('co', co); me.update()
+    o = bpy.data.objects.new(nom, me); bpy.context.collection.objects.link(o); return o
 def _fin(o, color, rot, suave=True, bisel=0, **kw):
     o.rotation_euler = [math.radians(a) for a in rot]
     if bisel:
         md = o.modifiers.new('b', 'BEVEL'); md.width = bisel; md.segments = 6; md.limit_method = 'ANGLE'
-    if suave:
-        for p in o.data.polygons: p.use_smooth = True
+    if suave: o.data.polygons.foreach_set('use_smooth', [True] * len(o.data.polygons)); o.data.update()
     if color: o.data.materials.append(mat(color, **kw))
     return o
 
 def bola(x, y, z, r, c, esc=(1, 1, 1), rot=(0, 0, 0), **kw):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=r, location=(x, y, z))
-    o = bpy.context.object; o.scale = esc
+    import bmesh
+    o = _malla('Sphere', 'bola', lambda bm: bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=24, radius=1), (r, r, r)); o.location = (x, y, z); o.scale = esc
     return _fin(o, c, rot, **kw)
 
 def caja(x, y, z, sx, sy, sz, c, b=.08, rot=(0, 0, 0), **kw):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(x, y, z))
-    o = bpy.context.object; o.scale = (sx, sy, sz)
-    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    import bmesh
+    o = _malla('Cube', 'caja', lambda bm: bmesh.ops.create_cube(bm, size=1), (sx, sy, sz)); o.location = (x, y, z)
     return _fin(o, c, rot, bisel=min(b, min(sx, sy, sz) * .49), **kw)
 
 def cil(x, y, z, r, h, c, b=.05, rot=(0, 0, 0), r2=None, **kw):
-    if r2 is None: bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=r, depth=h, location=(x, y, z))
-    else: bpy.ops.mesh.primitive_cone_add(vertices=64, radius1=r, radius2=r2, depth=h, location=(x, y, z))
-    return _fin(bpy.context.object, c, rot, bisel=min(b, h * .45), **kw)
+    import bmesh
+    if r2 is None: o = _malla('Cylinder', 'cil', lambda bm: bmesh.ops.create_cone(bm, cap_ends=True, segments=64, radius1=1, radius2=1, depth=1), (r, r, h))
+    else: q = r2 / r if r else 1; o = _malla('Cone', ('cono', round(q, 4)), lambda bm: bmesh.ops.create_cone(bm, cap_ends=True, segments=64, radius1=1, radius2=max(q, .0005), depth=1), (r, r, h))
+    o.location = (x, y, z); return _fin(o, c, rot, bisel=min(b, h * .45), **kw)
 
 def aro(x, y, z, R, r, c, rot=(0, 0, 0), **kw):
-    bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=r, major_segments=64, minor_segments=20, location=(x, y, z))
-    return _fin(bpy.context.object, c, rot, **kw)
+    q = round(r / R, 4)
+    def hace(bm):
+        V = [[bm.verts.new(((1 + q * math.cos(b)) * math.cos(a), (1 + q * math.cos(b)) * math.sin(a), q * math.sin(b))) for b in (j * math.pi / 10 for j in range(20))] for a in (i * math.pi / 32 for i in range(64))]
+        for i in range(64):
+            for j in range(20): bm.faces.new((V[i][j], V[(i + 1) % 64][j], V[(i + 1) % 64][(j + 1) % 20], V[i][(j + 1) % 20]))
+    o = _malla('Torus', ('aro', q), hace, (R, R, R)); o.location = (x, y, z); return _fin(o, c, rot, **kw)
 
 def tubo(pts, r, c, **kw):
     """Tubo redondo que pasa por los puntos: brazos, piernas, sonrisas, cables."""
