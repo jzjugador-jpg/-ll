@@ -27,6 +27,17 @@ La lista de idiomas está en `js/cursos.js`.
 
 Una clase alterna picos y descansos. `js/ritmo.js` pone los descansos: las piezas nuevas se oyen de a poco antes de usarlas, y luego se comprueban con «¿Cuál es esta?». La historia no avanza hasta que tocas «Seguir». Las prisas (clientes colados, interrupciones) vienen después de haber practicado, nunca encima de algo nuevo. Si añades una clase, respeta ese orden: ver, probar sin prisa, y solo entonces correr.
 
+## Cómo se enseña (nada se pide antes de explicarlo)
+
+Cada clase va en 4 o 5 partes cortas y en todas se sigue el mismo orden: **palabras nuevas** (dibujo, sonido, «Lento», significado, cómo se pronuncia y un ejemplo), **reconocerlas**, **cómo funciona** (una sola idea con la frase desarmada, tres ejemplos y un «Ojo»), **práctica** (completar, ordenar, escuchar; siempre dice por qué) y solo entonces **la escena de la historia** donde hace falta. La clase empieza con un repaso de la anterior y termina con uno propio, que saca primero lo que más costó. Lo que se falla vuelve a salir una vez.
+
+- `cursos/<curso>/historia.js` tiene lo que pasa; `cursos/<curso>/guion.js`, en qué orden se enseña. Un número en el guion es un paso de la historia. `montaClases` (js/gramatica.js) los une.
+- `js/leccion.js` pinta las lecciones y `css/leccion.css` su aspecto. Papel claro = se estudia sin prisa; fondo oscuro = historia.
+- El botón «?» de arriba abre el cuaderno (explicaciones y palabras de la clase). El de cada globo desarma la frase palabra por palabra. En verde, lo ya aprendido.
+- `node herramientas/audita.js en|es|fr|ja [todo]` recorre el curso y avisa de cualquier palabra o carta que se pida sin haberla enseñado. Tiene que decir «todo se enseña antes de pedirse». Antes de este cambio había 84 avisos.
+
+El orden sale de cómo describen las reseñas a Busuu (vocabulario con ejemplo, diálogo corto, gramática, práctica, repaso de lo débil), y de lo que Duolingo cuenta en su blog: pocas palabras por lección y reconocer antes que producir.
+
 ## Las seis historias (con el final)
 
 - **Table 9**: abajo, completa.

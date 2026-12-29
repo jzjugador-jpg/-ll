@@ -2,7 +2,7 @@
    Orden de los temas: el de los cursos para empezar (Irodori, de la Fundación Japón): saludar → quién eres → de dónde vienes → pedir → qué hay y dónde.
    Todo va en kana y con espacios entre palabras; debajo siempre se lee en nuestras letras (LEE). Nada de kanji todavía. */
 const CURSO = {
-  id: 'ja', ui: 'es', lengua: 'japonés', voz: 'ja-JP', llave: 'vendulanguages-ja-1', hola: 'こんにちは', punto: '。', coma: ' ', saludo: 'こんにちは。', pregunta: 'なに が いい です か？', guia: 'haruko', base: 'eki', modales: 'haruko', poster: 'cartel_ja', prensa: 'press', rueda: 'dango',
+  id: 'ja', ui: 'es', lengua: 'japonés', voz: 'ja-JP', llave: 'vendulanguages-ja-1', hola: 'こんにちは', punto: '。', coma: ' ', saludo: 'こんにちは。', pregunta: 'なに が いい です か？', profes: ['haruko', 'haruko'], guia: 'haruko', base: 'eki', modales: 'haruko', poster: 'cartel_ja', prensa: 'press', rueda: 'dango',
   lema: 'Japonés desde cero, en una estación donde nunca anochece.', camino: 'La vía sigue', primeros: ['haruko', 'rana'], caja: 'Haruko abre su bandeja de devoluciones. Algo adentro cambia de forma.',
   cuenta: ['きっぷ', 'ASIENTO', 'HORA', 'なまえ'], mesa: 5, antes: '5:54 PM', hora: '5:55 PM', etiqueta: ['こんにちは', '', 'です'], liga: 'から', garra: ['', 'を ください'], hay: '', preps: [],
   /* el teléfono escribe con kanji lo que oye: se pasa a hiragana y se compara letra por letra */

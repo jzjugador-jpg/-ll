@@ -13,13 +13,16 @@ const conoce = w => !!DOM['t:' + pel(w)] || pel(w) === pel(S.n) || pel(w) === pe
 const ficha = w => { const [a, es, n, ej, g] = w, c = CARTA[a]; return { t: c ? c.t : a, es: es || c?.es || '', n: n || '', ej, g: g || c?.img || '', lug: c?.k === 'P' && !g, id: c ? a : '' }; };
 const dibu = f => f.g ? f.g[0] === '#' ? `<strong class="cifra">${f.g.slice(1)}</strong>` : f.lug || f.g.startsWith('p_') ? lug(f.g) : im(f.g) : '';
 /* quien te enseña en cada curso: sale junto a lo que no se puede dibujar */
-const profe_ = (cl = '') => `<span class="guia ${cl}">${im({ en: ['dot', 'vera'], es: ['chela', 'marisol'], fr: ['colette', 'colette'], ja: ['haruko', 'haruko'] }[CURSO.id][+(window.PASO?.[0] > 3)])}</span>`;
-const di_ = t => habla('yo', t);
+const profe_ = (cl = '') => `<span class="guia ${cl}">${im(CURSO.profes[+(window.PASO?.[0] > 3)])}</span>`;
+/* las voces están grabadas sin tu nombre y con espacios normales */
+const crudo = t => String(t).replaceAll('\u00a0', ' ').replace(new RegExp(`(?<!\\p{L})${String(S.n || '').replace(/[^\p{L}\p{N} ]/gu, '.') || '\\{N\\}'}(?!\\p{L})`, 'gu'), '{N}');
+const di_ = (t, lento) => habla('yo', crudo(t), lento);
 let RAYA = 0;
-const lamina = (tit, cuerpo, pieH, n = 0, de = 0) => { $('#app').classList.add('estudio'); globo(''); narra(''); verTicket(); const p = window.PARTE, P = panel(`<header class="lh"><small>${p ? _('Parte {0} de {1}', p.i, p.de) + ' · ' : ''}${tit}</small>${de ? `<span class="puntos" aria-label="${n + 1}/${de}">${Array.from({ length: de }, (_, i) => `<i class="${i < n ? 'h' : i === n ? 'a' : ''}"></i>`).join('')}</span>` : ''}</header><div class="lc">${cuerpo}</div><footer class="lp">${pieH}</footer>`, 'leccion'); return P; };
+const lamina = (tit, cuerpo, pieH, n = 0, de = 0) => { $('#app').classList.add('estudio'); globo(''); narra(''); verTicket(); const p = window.PARTE, P = panel(`<header class="lh"><small>${p ? _('Parte {0} de {1}', p.i, p.de) + ' · ' : ''}${tit}</small>${de ? `<span class="puntos" aria-label="${n + 1}/${de}">${Array.from({ length: de }, (_, i) => `<i class="${i < n ? 'h' : i === n ? 'a' : ''}"></i>`).join('')}</span>` : ''}</header><div class="lc">${cuerpo}</div><footer class="lp">${pieH}</footer>`, 'leccion'); /* si no cabe, una flecha avisa de que hay más abajo */
+  const l = $('.lc'), mira = () => l.classList.toggle('mas', l.scrollHeight - l.clientHeight - l.scrollTop > 24); mira(); l.onscroll = mira; return P; };
 const cierraHoja = () => { calla(); $('#app').classList.remove('estudio'); panel(''); };
 const sonido = (t, extra = '') => `<span class="suenan"><button class="rson" data-s="${esc(t)}" aria-label="${_('Escuchar')}">${ic('son')}${extra}</button><button class="rson l" data-l="${esc(t)}" aria-label="${_('Escuchar despacio')}">${ic('lento')}<b>${_('Lento')}</b></button></span>`;
-document.addEventListener('click', v => { const b = v.target.closest?.('[data-s],[data-l]'); if (!b || b.dataset.s === undefined && b.dataset.l === undefined || !b.closest('.leccion,.xmodal')) return; v.stopPropagation(); di_(b.dataset.s ?? b.dataset.l); if (b.dataset.l !== undefined) habla('yo', b.dataset.l, true); });
+document.addEventListener('click', v => { const b = v.target.closest?.('[data-s],[data-l]'); if (!b || b.dataset.s === undefined && b.dataset.l === undefined || !b.closest('.leccion,.xmodal')) return; v.stopPropagation(); di_(b.dataset.s ?? b.dataset.l, b.dataset.l !== undefined); });
 const ejemplo = ([t, es]) => `<button class="ejem" data-s="${esc(llena(t))}">${ic('son')}<span><b>${esc(llena(t))}</b>${leeH(llena(t), 'i')}<small>${esc(llena(es))}</small></span></button>`;
 
 /* ── DÓNDE ESTOY: qué parte viene, para qué sirve en la historia y qué falta ── */

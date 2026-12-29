@@ -2,7 +2,7 @@
    Orden de los temas: el de los cursos A1 (Édito, Lingoda): presentarse → de dónde vienes → pedir → señalar y nombrar.
    Se enseña la pregunta tal como se oye en la calle: la palabra que pregunta se queda al final («Tu es qui ?»). */
 const CURSO = {
-  id: 'fr', ui: 'es', lengua: 'francés', voz: 'fr-FR', llave: 'vendulanguages-fr-1', hola: 'Bonjour', saludo: 'Bonjour !', pregunta: 'Vous désirez ?', guia: 'colette', base: 'boulangerie', modales: 'colette', poster: 'affiche', prensa: 'press', rueda: 'croissant',
+  id: 'fr', ui: 'es', lengua: 'francés', voz: 'fr-FR', llave: 'vendulanguages-fr-1', hola: 'Bonjour', saludo: 'Bonjour !', pregunta: 'Vous désirez ?', profes: ['colette', 'colette'], guia: 'colette', base: 'boulangerie', modales: 'colette', poster: 'affiche', prensa: 'press', rueda: 'croissant',
   lema: 'Francés desde cero, dentro de un crimen de panadería.', camino: 'La noche sigue', primeros: ['colette', 'marcel'], caja: 'Colette saca la caja de objetos perdidos. Algo adentro pide un abogado.',
   cuenta: ['LE TICKET', 'TABLE', 'HEURE', 'NOM'], mesa: 5, antes: '5:06', hora: '5:07', etiqueta: ['BONJOUR', 'Je suis'], liga: 'de', garra: ['Je voudrais', "s'il vous plaît"], hay: "C'est", preps: [],
   perchas: [['un', 'UN'], ['une', 'UNE']], avisa: 'No hay truco: cada cosa ya vino con su percha. Prueba con la otra.', sube: t => t + ' ?',

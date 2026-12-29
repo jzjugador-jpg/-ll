@@ -71,7 +71,7 @@ const GUION = (v, x) => ({
       { k: 'aprende', w: [['ou', 'o', 'Sin acento es «o». Con acento, «où», es «dónde».', ['un café ou un croissant', 'un café o un croissant']], ['Non, merci.', 'no, gracias', '«Merci» es gracias.'], ["Oui, s'il te plaît.", 'sí, por favor', 'Para aceptar algo de alguien de confianza.']] },
       7] },
     { n: 'El interrogatorio', por: 'El inspector pregunta quién quiere la luna. Ojo con lo que contestas.', s: [
-      { k: 'aprende', w: [['la lune', 'la luna', 'Se dice «la liun».', 0, 'lalune'], ['inspecteur', 'inspector', 'Lleva sombrero, así que con él siempre «vous».', 0, 'escargot'], ['Et vous ?', '¿y usted?', 'Como «et toi ?», pero en corbata.'], ['Très bien.', 'muy bien', 'Se dice «tre bián».'], ["J'ai mangé.", 'he comido, comí', '«J’ai» más «mangé»: ya pasó.', ["J'ai très bien mangé.", 'Comí muy bien.']]] },
+      { k: 'aprende', w: [['la lune', 'la luna', 'Se dice «la liun».', 0, 'lune'], ['inspecteur', 'inspector', 'Lleva sombrero, así que con él siempre «vous».', 0, 'escargot'], ['Et vous ?', '¿y usted?', 'Como «et toi ?», pero en corbata.'], ['Très bien.', 'muy bien', 'Se dice «tre bián».'], ["J'ai mangé.", 'he comido, comí', '«J’ai» más «mangé»: ya pasó.', ["J'ai très bien mangé.", 'Comí muy bien.']]] },
       { k: 'practica', r: [['e', 'Vous voulez la lune ?', '¿Quiere la luna?', ['Quisiera la luna.', '¿Dónde está la luna?'], 0], ['q', 'El inspector te ofrece la luna. No la quieres. ¿Qué dices?', 'Non, merci.', ["Oui, s'il vous plaît.", 'Et vous ?'], '«Non, merci» y nadie sospecha.'], ['e', "J'ai très bien mangé.", 'Comí muy bien.', ['Quiero comer.', 'Está muy bien.'], 0]] },
       8, { k: 'repaso' }, 4, 9] }
   ],
