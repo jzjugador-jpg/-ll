@@ -4,7 +4,7 @@
    golpe()    tu frase, enorme, palabra por palabra
    estreno()  al final de la clase, la película hecha con las frases que dijiste */
 const VEL = () => window.VEL || 1, GN = { h: 8, j: 10, s: 8, n: 6 };                       // h hablar · j alegría · s susto · n decir que no
-const GEST = { dot: 'hjs', walt: 'hjsn', june: 'hjsn', earl: 'hj', yo: 'hjs', moon: 'hj', horse: 'hj', sandwich: 'hj', cactus: 'hjn', pigeon: 'hjn', breakfast: 'hjn', vera: 'hjsn', otis: 'hjs', kevin: 'hjs', chela: 'hjs', wilmer: 'hjsn', aurora: 'hjn', nelson: 'hjs', chiguire: 'hj', arepa: 'hj', guacamaya: 'hj', avila: 'hjn', marisol: 'hjs', tito: 'hjs', pancho: 'hj', mar: 'hjn', mango: 'hjn', greca: 'hjn' }, HOJAS = {};
+const GEST = { colette: 'hjs', marcel: 'hjsn', escargot: 'hjn', gargola: 'hjn', lune: 'hjn', fromage: 'hj', caniche: 'hj', baguette: 'hj', haruko: 'hjs', tanuki: 'hjsn', kiku: 'hjn', rana: 'hjn', neko: 'hj', onigiri: 'hj', daruma: 'hj', dot: 'hjs', walt: 'hjsn', june: 'hjsn', earl: 'hj', yo: 'hjs', moon: 'hj', horse: 'hj', sandwich: 'hj', cactus: 'hjn', pigeon: 'hjn', breakfast: 'hjn', vera: 'hjsn', otis: 'hjs', kevin: 'hjs', chela: 'hjs', wilmer: 'hjsn', aurora: 'hjn', nelson: 'hjs', chiguire: 'hj', arepa: 'hj', guacamaya: 'hj', avila: 'hjn', marisol: 'hjs', tito: 'hjs', pancho: 'hj', mar: 'hjn', mango: 'hjn', greca: 'hjn' }, HOJAS = {};
 const hoja = (q, g) => { const k = q + '_' + g; if (!HOJAS[k]) { const I = HOJAS[k] = new Image(); I.src = src('a_' + k); } return HOJAS[k]; };
 const reparto = L => L.forEach(q => [...(GEST[q] || '')].forEach(g => hoja(q, g)));
 const quieta = e => { if (!e) return; clearInterval(e._a); e._a = 0; e.classList.remove('vivo'); $('.an', e)?.remove(); };
@@ -22,19 +22,19 @@ $('#acts').addEventListener('click', v => { const e = v.target.closest('.act'); 
 /* ── las escenas que se cumplen: [título, sonidos [segundo, cuál]] ── */
 const quitaPeli = () => { $$('#esc .clip').forEach(e => e.remove()); $('#esc').classList.remove('conpeli'); };
 function peli(n) {
-  quitaPeli(); const k = n.split('_')[0], E = $('#esc'), D = document.createElement('div'); D.className = 'clip'; D.innerHTML = `${im('c_' + n, 'bor')}${CALMA ? im('c_' + n) : `<video src="${RAIZ}img/c_${n}.mp4" muted playsinline preload="auto"></video>`}`; E.append(D); E.classList.add('conpeli'); if (!S.p.includes(k)) { S.p.push(k); guarda(); }
+  quitaPeli(); const k = n.split('_')[0], E = $('#esc'), D = document.createElement('div'); D.className = 'clip'; D.innerHTML = `${im('c_' + n, 'bor')}${CALMA ? im('c_' + n) : `<video src="img/c_${n}.mp4" muted playsinline preload="auto"></video>`}`; E.append(D); E.classList.add('conpeli'); if (!S.p.includes(k)) { S.p.push(k); guarda(); }
   PELIS[k][1].forEach(([t, s]) => setTimeout(() => { if (D.isConnected) fx(s); }, t * 1000)); if (CALMA) return espera(900);
   const V = $('video', D); return new Promise(r => { let ya = 0; const fin = ok => { if (ya) return; ya = 1; if (!ok && D.isConnected) { V.outerHTML = im('c_' + n, 'fij'); $('.fij', D).onerror = quitaPeli; } r(); }; V.onended = () => fin(1); V.onerror = () => fin(0); setTimeout(() => fin(V.currentTime > 0), 4200); V.play().catch(() => fin(0)); });
 }
-const precarga = L => L.forEach(n => { fetch(`${RAIZ}img/c_${n}.mp4`).catch(() => { }); new Image().src = src('c_' + n); });
+const precarga = L => L.forEach(n => { fetch(`img/c_${n}.mp4`).catch(() => { }); new Image().src = src('c_' + n); });
 
 /* ── tu frase, a lo grande ── */
 function confeti() { if (CALMA) return; const D = document.createElement('div'); D.className = 'confeti'; D.innerHTML = Array.from({ length: 34 }, (_, i) => `<i style="--x:${(Math.random() * 2 - 1) * 52}vw;--y:${-14 - Math.random() * 46}vh;--g:${Math.random() * 1400 - 700}deg;background:var(--${['cp', 'cv', 'cq', 'cn', 'crema'][i % 5]});animation-delay:${Math.random() * .12}s"></i>`).join(''); $('#app').append(D); setTimeout(() => D.remove(), 2100); }
 const zumba = p => { try { navigator.vibrate?.(p); } catch { } };
 async function golpe(t, { falsa, suave } = {}) {
   const id = VIAJE;
-  const tx = llena(t), W = tx.split(' '), D = document.createElement('div'), L = Math.max(...W.map(w => w.length)); D.className = 'golpe' + (suave ? ' suave' : '') + (falsa ? ' falsa' : ''); D.style.setProperty('--l', Math.max(L, Math.sqrt(tx.length) * 1.75).toFixed(2));
-  D.innerHTML = `${suave ? '' : '<div class="rayos"></div>'}<p>${W.map(w => `<b>${esc(w)}</b>`).join(' ')}</p>${falsa ? `<em>${_('Toma falsa {0}. Aquí también se cumple.', falsa)}</em>` : ''}`; $('#app').append(D);
+  const tx = llena(t), W = tx.split(' '), D = document.createElement('div'), ANCHO = /[぀-ヿ]/.test(tx) ? 1.75 : 1, L = Math.max(...W.map(w => w.length)) * ANCHO; D.className = 'golpe' + (suave ? ' suave' : '') + (falsa ? ' falsa' : ''); D.style.setProperty('--l', Math.max(L, Math.sqrt(tx.length * ANCHO) * 1.75).toFixed(2));
+  D.innerHTML = `${suave ? '' : '<div class="rayos"></div>'}<p>${W.map(w => `<b>${esc(w)}</b>`).join(' ')}</p>${leeH(tx)}${falsa ? `<em>${_('Toma falsa {0}. Aquí también se cumple.', falsa)}</em>` : ''}`; $('#app').append(D);
   const B = $$('b', D), v = suave ? null : habla('yo', t), paso = Math.min(260, 1100 / B.length) * (suave ? .45 : 1);
   for (const b of B) { b.classList.add('ya'); if (!suave) { fx('sello'); zumba(18); if (!CALMA) $('#juego').animate([{ transform: 'translate(3px,-5px)' }, { transform: 'translate(-3px,3px)' }, { transform: 'none' }], { duration: 130 }); } await espera(paso); }
   await v; if (!suave && !falsa) { confeti(); fx('bien'); zumba([30, 40, 60]); } await espera(suave ? 620 : 520); D.classList.add('sale'); setTimeout(() => D.remove(), 260); await espera(suave ? 60 : 200);

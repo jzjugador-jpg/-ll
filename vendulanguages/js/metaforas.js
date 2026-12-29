@@ -15,7 +15,7 @@ META.prensa = async p => {
 };
 /* ETIQUETA: lo que va detrás de I'm, eso eres */
 META.etiqueta = async p => {
-  taller(p.tx, `<div class="yoen">${im('yo')}</div><div class="gafete"><small>${CURSO.etiqueta[0]}</small><b>${CURSO.etiqueta[1]} <span>______</span></b></div><div class="elige">${p.cosas.map(c => `<button data-c="${c}">${im(c)}<b>${CARTA[c].t}</b></button>`).join('')}</div>`, 'teti', _('Toca las tres cosas, una por una, y mira en qué te conviertes.')); guia('etiqueta', () => $('.elige button:not(.h)')); const V = new Set();
+  taller(p.tx, `<div class="yoen">${im('yo')}</div><div class="gafete"><small>${CURSO.etiqueta[0]}</small><b>${CURSO.etiqueta[1]} <span>______</span> ${CURSO.etiqueta[2] || ''}</b></div><div class="elige">${p.cosas.map(c => `<button data-c="${c}">${im(CARTA[c].img || c)}<b>${CARTA[c].t}</b>${leeH(CARTA[c].t, 'i')}</button>`).join('')}</div>`, 'teti', _('Toca las tres cosas, una por una, y mira en qué te conviertes.')); guia('etiqueta', () => $('.elige button:not(.h)')); const V = new Set();
   await new Promise(r => { $('.elige').onclick = async v => { const b = v.target.closest('[data-c]'); if (!b || b.disabled) return; const c = b.dataset.c; V.add(c); $$('.elige button').forEach(x => x.disabled = true); $('.gafete span').textContent = CARTA[c].t; fx('sello'); await espera(250); const Y = $('.yoen'); Y.innerHTML = im('yo_' + c); fx('magia'); if (!CALMA) Y.animate([{ transform: 'rotate(-200deg) scale(.2)' }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.2,1.4,.4,1)' }); di(FR.soy(c).join(' = ')); b.classList.add('h'); await habla('yo', FR.soy(c)[0]); $$('.elige button').forEach(x => x.disabled = false); if (V.size === p.cosas.length) r(); }; }); $('.yoen').innerHTML = im('yo'); fx('magia'); $('.gafete span').textContent = '______'; di(_('Sin nada detrás, vuelves a ser tú.')); await pie();
 };
 /* VACÍO: silla, plato y chincheta esperan su respuesta */
@@ -49,7 +49,7 @@ META.garra = async p => {
   await new Promise(r => {
     const baja = async () => { oc = true; const c = sel, b = $(`.premios [data-c="${c}"]`), M = $('.maq').getBoundingClientRect(), k = b.getBoundingClientRect(); G.style.left = k.left + k.width / 2 - M.left + 'px'; fx('garra'); await espera(600); if (!moneda) { G.classList.add('medio'); await espera(400); G.classList.remove('medio'); fx('mal'); di(_('Sin moneda, la garra no baja.')); pideHaz(_('Ahora echa la moneda: toca «{0}».', CURSO.garra[1])); await habla(CURSO.modales, FR.sinp(c)[0]); oc = false; $('#mon').classList.add('late'); return; }
       G.classList.add('baja'); await espera(500); b.classList.add('sube'); G.classList.remove('baja'); fx('magia'); await espera(500); fx('ding'); di(_('¡Agarrado!')); await habla('yo', FR.quieroP(c)[0]); b.classList.remove('sube'); b.classList.add('h'); b.disabled = true; moneda = false; U.textContent = ''; F.textContent = '___'; sel = null; oc = false; if (++n >= 2) r(); else pideHaz(_('Otra vez: toca lo que quieres y luego la moneda.')); };
-    $('.premios').onclick = v => { const b = v.target.closest('[data-c]'); if (!b || oc || b.disabled) return; sel = b.dataset.c; F.textContent = CARTA[sel].t; fx('toque'); baja(); }; $('#mon').onclick = () => { if (oc) return; if (!sel) { di(_('Primero toca lo que quieres.')); return; } $('#mon').classList.remove('late'); fx('moneda'); moneda = true; U.textContent = ', ' + CURSO.garra[1]; baja(); };
+    $('.premios').onclick = v => { const b = v.target.closest('[data-c]'); if (!b || oc || b.disabled) return; sel = b.dataset.c; F.textContent = CARTA[sel].t; fx('toque'); baja(); }; $('#mon').onclick = () => { if (oc) return; if (!sel) { di(_('Primero toca lo que quieres.')); return; } $('#mon').classList.remove('late'); fx('moneda'); moneda = true; U.textContent = (CURSO.coma ?? ', ') + CURSO.garra[1]; baja(); };
   }); await pie();
 };
 /* PORTERO: DO no significa nada, solo abre la pregunta */
@@ -89,18 +89,18 @@ META.caja = async p => {
 };
 /* DOS PERCHAS: cada nombre cuelga siempre de la misma (UN o UNA) */
 META.genero = async p => {
-  taller(p.tx, `<div class="perchas">${['un', 'una'].map(g => `<div data-g="${g}"><b>${g.toUpperCase()}</b><span></span></div>`).join('')}</div><div class="cuelga"></div>`, 'tgen', _('Toca la percha que le toca a cada cosa.')); let n = 0; guia('genero', nueva => nueva ? $(`.perchas [data-g="${CARTA[p.cosas[n]]?.g}"]`) : null);
+  taller(p.tx, `<div class="perchas">${(p.per || CURSO.perchas || [['un', 'UN'], ['una', 'UNA']]).map(([g, l]) => `<div data-g="${g}"><b>${l}</b>${leeH(l, 'i')}<span></span></div>`).join('')}</div><div class="cuelga"></div>`, 'tgen', p.hz || _('Toca la percha que le toca a cada cosa.')); let n = 0; guia('genero', nueva => nueva ? $(`.perchas [data-g="${(CARTA[p.cosas[n]] || p.cosas[n])?.g}"]`) : null);
   for (const c of p.cosas) {
-    const C = CARTA[c], pelada = C.t.replace(/^una? /, ''); $('.cuelga').innerHTML = `${im(C.img || c)}<b>${pelada}</b>`; if (!CALMA) $('.cuelga').animate([{ transform: 'translateY(30px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 260); window.RESP = `.perchas [data-g="${C.g}"]`;
-    await new Promise(r => { $('.perchas').onclick = v => { const b = v.target.closest('[data-g]'); if (!b) return; if (b.dataset.g !== C.g) { fx('mal'); if (!CALMA) b.animate([0, -7, 7, 0].map(x => ({ transform: `translateX(${x}px)` })), 240); di(C.avisa || _('Mira cómo termina la palabra: -o suele ir con UN y -a con UNA.')); return; } $('.perchas').onclick = null; $('span', b).insertAdjacentHTML('beforeend', im(C.img || c)); $('.cuelga').innerHTML = ''; fx('sello'); di(FR.un(c).join(' = ')); habla('yo', FR.un(c)[0]).then(r); }; }); n++;
+    const C = CARTA[c] || c, pelada = C.t.replace(/^une? |^una? /, ''); $('.cuelga').innerHTML = `${im(C.img || c)}<b>${pelada}</b>${leeH(pelada, 'i')}`; if (!CALMA) $('.cuelga').animate([{ transform: 'translateY(30px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 260); window.RESP = `.perchas [data-g="${C.g}"]`;
+    await new Promise(r => { $('.perchas').onclick = v => { const b = v.target.closest('[data-g]'); if (!b) return; if (b.dataset.g !== C.g) { fx('mal'); if (!CALMA) b.animate([0, -7, 7, 0].map(x => ({ transform: `translateX(${x}px)` })), 240); di(C.avisa || CURSO.avisa || _('Mira cómo termina la palabra: -o suele ir con UN y -a con UNA.')); return; } $('.perchas').onclick = null; $('span', b).insertAdjacentHTML('beforeend', im(C.img || c)); $('.cuelga').innerHTML = ''; fx('sello'); const f = C.r || FR.un(c); di(f.join(' = ')); habla('yo', f[0]).then(r); }; }); n++;
   }
   window.RESP = ''; await pie();
 };
 /* LA CUESTA: en español, preguntar es decir lo mismo cuesta arriba */
 META.subida = async p => {
   for (const [q, a, b, resp] of p.items) {
-    const W = a.split(' '); taller(p.tx, `<div class="cuesta">${W.map((w, i) => `<b style="--i:${i / Math.max(1, W.length - 1)}">${w}</b>`).join(' ')}</div><button class="gr" id="cam">${_('Subir la voz al final')}</button>`, 'tcue', _('Toca el botón y escucha la diferencia.')); guia('subida', () => $('#cam')); await habla('yo', a + '.');
-    await clic('#cam'); $('#cam').disabled = true; $('.cuesta').classList.add('sube'); fx('liga'); await espera(300); const B = $$('.cuesta b'); B[0].textContent = '¿' + W[0]; B[0].style.textTransform = 'none'; B.at(-1).textContent = W.at(-1) + '?'; di(b); await habla('yo', '¿' + a + '?'); await habla(q, resp); $('#cam').remove(); await pie();
+    const W = a.split(' '); taller(p.tx, `<div class="cuesta">${W.map((w, i) => `<b style="--i:${i / Math.max(1, W.length - 1)}">${w}</b>`).join(' ')}</div><button class="gr" id="cam">${p.bt || _('Subir la voz al final')}</button>`, 'tcue', p.hz || _('Toca el botón y escucha la diferencia.')); guia('subida', () => $('#cam')); await habla('yo', a + (CURSO.punto || '.'));
+    await clic('#cam'); $('#cam').disabled = true; $('.cuesta').classList.add('sube'); fx('liga'); await espera(300); const B = $$('.cuesta b'), pg = (CURSO.sube || (t => `¿${t}?`))(a), Q = llena(pg).split(' '); B[0].textContent = Q[0]; B[0].style.textTransform = 'none'; Q.slice(1).forEach((w, i) => { if (B[i + 1]) B[i + 1].textContent = w; else $('.cuesta').insertAdjacentHTML('beforeend', ` <b class="nace" style="--i:1">${w}</b>`); }); di([lee_(pg), b].filter(Boolean).join(' = ')); await habla('yo', pg); await habla(q, resp); $('#cam').remove(); await pie();
   }
 };
 /* TATUAJE y PEGATINA: SER se queda, ESTAR se cae con el agua */
@@ -111,4 +111,26 @@ META.tatuaje = async p => {
     await new Promise(r => { $('.elige').onclick = async v => { const b = v.target.closest('[data-k]'); if (!b) return; if (b.dataset.k !== k) { fx('mal'); di(k === 'ser' ? _('Eso no se quita con agua: es parte de quién es. Tatuaje.') : _('Eso cambia: hoy sí, mañana quién sabe. Pegatina.')); return; } $('.elige').onclick = null; $('.ttat .ft').textContent = t; $('.mar_').insertAdjacentHTML('beforeend', `<i class="${k}">${t}</i>`); fx('sello'); di(es); await habla(p.q, t); r(); }; });
   }
   window.RESP = ''; $('.elige').innerHTML = `<button class="gr" id="agua">${_('Echarle agua')}</button>`; pideHaz(_('Toca el botón: a ver qué se queda.')); await clic('#agua'); $('.elige').innerHTML = ''; fx('viento'); $('.piel').classList.add('moja'); await espera(900); di(_('ESTAR se fue con el agua. SER sigue ahí.')); await pie();
+};
+/* FANTASMAS: en francés, muchas letras del final se ven pero no suenan. Se apaga la luz y se van volando */
+META.mudas = async p => {
+  for (const [i, [w, suena, son, es]] of p.items.entries()) {
+    const L = [...w]; taller(i ? p.tx2 || p.tx : p.tx, `<div class="mudas">${L.map((c, k) => `<b class="${k >= suena ? 'mu' : ''}" style="--i:${k}">${c}</b>`).join('')}</div>`, 'tmud', _('Toca las letras del final que sobran.')); guia('mudas', () => $('.mudas .mu:not(.va)')); let q = L.length - suena;
+    await new Promise(r => { $('.mudas').onclick = v => { const b = v.target.closest('b'); if (!b || b.classList.contains('va')) return; if (!b.classList.contains('mu')) { fx('toque'); di(_('Esa sí suena. Mira las del final.')); if (!CALMA) b.animate([0, -5, 5, 0].map(x => ({ transform: `translateX(${x}px)` })), 220); return; } b.classList.add('va'); fx('uh'); if (!--q) r(); }; });
+    di(`${w} → «${son}» = ${es}`); await habla('yo', w + '.'); await pie(i < p.items.length - 1 ? _('Otra') : undefined);
+  }
+};
+/* PIEZAS DE KANA: cada dibujito es una sílaba. Se ponen en orden y aparece la cosa */
+META.kana = async p => {
+  for (const [i, [w, img, es]] of p.items.entries()) {
+    const K = w.match(/[^ゃゅょっ][ゃゅょ]?|っ/g), M = mezcla(K.map((k, j) => [k, j])); let n = 0;
+    taller(i ? p.tx2 || p.tx : p.tx, `<div class="kana"><div class="kv">${im(img)}</div><div class="kr">${K.map(() => '<b></b>').join('')}</div><div class="kf">${M.map(([k, j]) => `<button data-j="${j}"><b>${k}</b><i>${lee_(k)}</i></button>`).join('')}</div></div>`, 'tkan', _('Forma «{0}»: toca las sílabas en orden.', lee_(w))); guia('kana', () => $(`.kf [data-j="${n}"]`)); window.RESP = '.kf [data-j="0"]';
+    await new Promise(r => { $('.kf').onclick = async v => { const b = v.target.closest('[data-j]'); if (!b || b.disabled) return; const k = K[n]; if (b.querySelector('b').textContent !== k) { fx('mal'); habla('yo', b.querySelector('b').textContent); di(_('Esa suena «{0}». Busca «{1}».', b.querySelector('i').textContent, lee_(k))); return; } b.disabled = true; b.classList.add('h'); $$('.kr b')[n].textContent = k; fx('sello'); n++; window.RESP = n < K.length ? `.kf [data-j="${n}"]` : ''; if (n === K.length) r(); else habla('yo', k); }; });
+    window.RESP = ''; $('.kv').classList.add('sale'); fx('magia'); di(`${w} · ${lee_(w)} = ${es}`); await habla('yo', w + '。'); await pie(i < p.items.length - 1 ? _('Otra') : undefined);
+  }
+};
+/* EL FOCO: は ilumina de qué (o de quién) se habla. Lo demás sale al escenario después */
+META.foco = async p => {
+  taller(p.tx, `<div class="foco"><div class="haz_"></div>${p.items.map(([c], i) => `<button data-i="${i}">${im(CARTA[c]?.img || c)}</button>`).join('')}</div><p class="ft">___ <span class="ha">は</span> …</p>`, 'tfoc', _('Toca a cada uno para ponerle el foco.')); const V = new Set(); guia('foco', () => $('.foco button:not(.h)'));
+  await new Promise(r => { let oc = false; $('.foco').onclick = async v => { const b = v.target.closest('[data-i]'); if (!b || oc) return; oc = true; const [, t, es, q] = p.items[b.dataset.i], h = $('.foco').getBoundingClientRect(), k = b.getBoundingClientRect(); $('.foco').style.setProperty('--x', k.left + k.width / 2 - h.left + 'px'); $('.foco').classList.add('on'); $$('.foco button').forEach(x => x.classList.toggle('luz', x === b)); fx('ding'); $('.tfoc .ft').innerHTML = `${esc(t).replace(' は ', ' <span class="ha">は</span> ')}${leeH(t, 'i')}`; di(es); await habla(q || 'yo', t); b.classList.add('h'); V.add(b.dataset.i); oc = false; if (V.size === p.items.length) r(); }; }); await pie();
 };

@@ -1,6 +1,6 @@
-/* ¿Se puede resolver cada reto de cartas? ¿y qué respuestas raras son también frases? Uso: node gramatica_prueba.js [es] */
-const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), es = process.argv[2] === 'es', D = es ? 'espanol/js/' : 'js/', lee_ = f => fs.readFileSync(path.join(R, f), 'utf8').replace(/^if \(typeof module.*$/m, '');
-const S = { n: 'Ana', x: '', c: '' }; const M = new Function('S', [D + 'lengua.js', 'js/gramatica.js', D + 'historia.js'].map(lee_).join('\n') + ';return {VAR,CARTA,CLASES,posibles,cumple,resoluble,responde,PELIS,VARIAS,VOCAB,FR,REP,RAROS}')(S);
+/* ¿Se puede resolver cada reto de cartas? ¿y qué respuestas raras son también frases? Uso: node gramatica_prueba.js en|es|fr|ja */
+const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), D = `cursos/${process.argv[2] || 'en'}/`, lee_ = f => fs.readFileSync(path.join(R, f), 'utf8').replace(/^if \(typeof module.*$/m, '');
+const S = { n: 'Ana', x: '', c: '' }; const M = new Function('S', [D + 'lengua.js', 'js/gramatica.js', D + 'historia.js'].map(lee_).join('\n') + ';return {VAR,CARTA,CLASES,posibles,cumple,resoluble,responde,PELIS,VARIAS,VOCAB,FR,REP,RAROS,PERDIDOS,MAL,UNIDADES,TRAD,DICE}')(S);
 let mal = 0; const ko = (...a) => { mal++; console.log('MAL', ...a); };
 for (const x of Object.keys(M.VAR)) { S.x = x; for (const c of M.CLASES(x, {})) for (const p of c.pasos) {
   const mira = (mano, r) => { for (const i of mano) if (!M.CARTA[i]) ko(c.id, 'no hay carta', i); const P = M.posibles(mano), b = P.filter(l => M.cumple(l, r.ok)); if (!b.length) ko(c.id, r.meta); for (const l of P) { const z = M.responde(l, r); if (!z || !z[1] || !z[2] || /undefined/.test(z.join(' '))) ko(c.id, l.t, z); } if (x === Object.keys(M.VAR)[0]) console.log(c.id, [...new Set(b.map(l => l.t))].join(' / '), '· otras:', [...new Set(P.filter(l => !M.cumple(l, r.ok)).map(l => l.t))].slice(0, 6).join(' ')); };

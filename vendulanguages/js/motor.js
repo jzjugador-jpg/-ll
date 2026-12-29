@@ -1,7 +1,6 @@
 /* ── MOTOR: pantalla, voz, micrófono, sonidos y guardado. Lo comparten los dos juegos (inglés y español) ──
    _('texto') busca la traducción de la interfaz en TR (js/textos.js del juego de español); si no hay, deja el texto como está */
-const TX = typeof TR === 'undefined' ? {} : TR, FALTA_TR = new Set(), _ = (t, ...a) => { if (CURSO.ui !== 'es' && !(t in TX)) FALTA_TR.add(t); return (TX[t] ?? t).replace(/\{(\d)\}/g, (m, i) => a[i]); };
-const RAIZ = document.documentElement.dataset.raiz || '';
+const TX = typeof TR === 'undefined' ? {} : TR, FALTA_TR = new Set(), _ = (t, ...a) => { if (CURSO.ui !== 'es' && !(t in TX)) FALTA_TR.add(t); return (TX[t] ?? (CURSO.lengua ? t.replace(/inglés/g, CURSO.lengua) : t)).replace(/\{(\d)\}/g, (m, i) => a[i]); };
 const $ = (s, e = document) => s ? e.querySelector(s) : null, $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const espera = ms => new Promise(r => setTimeout(r, ms)), azar = a => a[Math.floor(Math.random() * a.length)], mezcla = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -10,8 +9,8 @@ const IC = { pausa: '<rect x="6" y="5" width="4" height="14" rx="1.4"/><rect x="
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${IC[n]}</svg>`;
 
 /* ── guardado: en este teléfono, y en un código que cabe en un enlace ── */
-const LLAVE = CURSO.llave, NCL = CLASES(Object.keys(VAR)[0], {}).length, VACIO = { n: '', x: '', c: '', h: [], o: [], p: [], d: 0, fin: '' };
-const limpiaS = o => { const s = { ...VACIO }; if (o && typeof o === 'object') { s.n = String(o.n || '').slice(0, 16); s.x = VAR[o.x] ? o.x : ''; s.c = PAISES.some(p => p[0] === o.c) ? o.c : ''; s.h = Array.from({ length: NCL }, (_, i) => i + 1).filter(i => Array.isArray(o.h) && o.h.includes(i)); s.o = Object.keys(PERDIDOS).filter(k => Array.isArray(o.o) && o.o.includes(k)); s.p = Object.keys(PELIS).filter(k => Array.isArray(o.p) && o.p.includes(k)); s.d = Math.min(99999, Math.max(0, o.d | 0)); s.fin = o.fin === 'si' || o.fin === 'no' ? o.fin : ''; } return s; };
+const LLAVE = CURSO.llave, NCL = CLASES(Object.keys(VAR)[0], {}).length, VACIO = { n: '', x: '', c: '', h: [], o: [], p: [], d: 0, fin: '', k: null };
+const limpiaS = o => { const s = { ...VACIO }; if (o && typeof o === 'object') { s.n = String(o.n || '').slice(0, 16); s.x = VAR[o.x] ? o.x : ''; s.c = PAISES.some(p => p[0] === o.c) ? o.c : ''; s.h = Array.from({ length: NCL }, (_, i) => i + 1).filter(i => Array.isArray(o.h) && o.h.includes(i)); s.o = Object.keys(PERDIDOS).filter(k => Array.isArray(o.o) && o.o.includes(k)); s.p = Object.keys(PELIS).filter(k => Array.isArray(o.p) && o.p.includes(k)); s.d = Math.min(99999, Math.max(0, o.d | 0)); s.fin = o.fin === 'si' || o.fin === 'no' ? o.fin : ''; s.k = Array.isArray(o.k) && o.k.length === 2 && o.k.every(n => Number.isInteger(n) && n >= 0 && n < 60) && o.k[0] < NCL ? o.k : null; } return s; };
 let S = { ...VACIO }, GUARDA = true, PRUEBA = false;
 const aCodigo = s => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(s)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const deCodigo = c => { try { const m = /([A-Za-z0-9_-]{12,})=*\s*$/.exec(c.trim()); const b = atob(m[1].replace(/-/g, '+').replace(/_/g, '/')); const s = limpiaS(JSON.parse(new TextDecoder().decode(Uint8Array.from(b, x => x.charCodeAt(0))))); return s.n && s.x ? s : null; } catch { return null; } };
@@ -34,17 +33,19 @@ const fx = n => { try { FX[n]?.(); } catch { } };
 
 /* ── voz: cada frase es un archivo grabado ── */
 const A = new Audio(); A.preload = 'auto'; let LENTO = false, HAB = 0;
-const llena = t => String(t).replaceAll('{N}', S.n).replaceAll('{C}', S.c || PAISES[0][0]);
+/* lo que se lee debajo cuando el idioma no usa nuestras letras (el japonés trae su propio LEE en lengua.js) */
+const lee_ = t => typeof LEE === 'function' ? LEE(String(t)) : '', leeH = (t, e = 'p') => { const r = lee_(t); return r ? `<${e} class="lee">${esc(r)}</${e}>` : ''; };
+const llena = t => String(t).replace(/ ([?!:;»])/g, '\u00a0$1').replaceAll('{N}', S.n).replaceAll('{C}', S.c || PAISES[0][0]);
 const voz = t => String(t).replaceAll('{C}', S.c || PAISES[0][0]).replace(/\s*\{N\}\s*\.?/g, '').trim();
 const calla = () => { HAB++; A.onended = A.onerror = null; A.pause(); Musica.sube(); $$('.habla').forEach(e => cierraBoca(e)); };
-const CON_B = ['dot', 'walt', 'june', 'yo', 'earl', 'horse', 'moon', 'sandwich', 'cactus', 'pigeon', 'breakfast', 'gallina', 'portero', 'vera', 'otis', 'kevin', 'chela', 'wilmer', 'aurora', 'nelson', 'burro', 'chiguire', 'arepa', 'guacamaya', 'avila', 'marisol', 'tito', 'pancho', 'mar', 'mango', 'greca'], CON_W = ['dot', 'walt', 'june', 'yo', 'vera', 'otis', 'kevin', 'chela', 'wilmer', 'aurora', 'nelson', 'marisol', 'tito'];
+const CON_B = ['dot', 'walt', 'june', 'yo', 'earl', 'horse', 'moon', 'sandwich', 'cactus', 'pigeon', 'breakfast', 'gallina', 'portero', 'vera', 'otis', 'kevin', 'chela', 'wilmer', 'aurora', 'nelson', 'colette', 'marcel', 'escargot', 'gargola', 'lune', 'fromage', 'caniche', 'baguette', 'macaron', 'haruko', 'tanuki', 'kiku', 'rana', 'neko', 'onigiri', 'daruma', 'kasa', 'tako', 'burro', 'chiguire', 'arepa', 'guacamaya', 'avila', 'marisol', 'tito', 'pancho', 'mar', 'mango', 'greca'], CON_W = ['dot', 'walt', 'june', 'yo', 'vera', 'otis', 'kevin', 'chela', 'wilmer', 'aurora', 'nelson', 'marisol', 'tito'];
 const abreBoca = e => { clearInterval(e._i); if (/-w\./.test($('img', e)?.src) ? anima(e, 's', 'queda') : anima(e, 'h', 'bucle')) { e.classList.add('habla', 'solo'); return; } e.classList.add('habla'); let a = 0; const I = $('img', e), B = $('img.b', e); if (B) e._i = setInterval(() => { a = !a; B.style.opacity = a ? 1 : 0; }, 130); };
 const cierraBoca = e => { clearInterval(e._i); if (e.classList.contains('solo')) quieta(e); e.classList.remove('habla', 'solo'); const B = $('img.b', e); if (B) B.style.opacity = 0; };
 function habla(q, t, lento) {
   calla(); const id = HAB, tx = voz(t); if (!tx || tx === '…') return espera(500); const e = $(`#esc .act[data-q="${q}"], #esc .act[data-v="${q}"]`); Musica.baja();
   return new Promise(r => {
     let ya = 0; const fin = () => { if (ya) return; ya = 1; if (e) cierraBoca(e); if (id === HAB) Musica.sube(); r(id === HAB); };
-    A.src = `voz/${clave(q, tx)}.mp3`; A.playbackRate = lento ? .7 : 1; if ('preservesPitch' in A) A.preservesPitch = true; if (e) abreBoca(e);
+    A.src = `${VOZDIR}${clave(q, tx)}.mp3`; A.playbackRate = lento ? .7 : 1; if ('preservesPitch' in A) A.preservesPitch = true; if (e) abreBoca(e);
     A.onended = fin; A.onerror = () => { (window.FALTAN ||= new Set()).add(q + '|' + tx); setTimeout(fin, 400 + tx.length * 45); }; const p = A.play(); if (p) p.catch(() => setTimeout(fin, 400 + tx.length * 45)); setTimeout(fin, 9000);
   });
 }
@@ -75,7 +76,7 @@ async function graba(ms) {
    f_ = decorado donde se paran los personajes · s_ = viñeta de cine (se ve entera) · p_ = la puerta abierta a un lugar */
 const CINE = ['regla', 'reloj', 'sol', 'cuentas', 'mesa4', 'camino', 'motel', 'letrero', 'valle', 'vacio', 'nota', 'seco', 'postal'], VIDEO = { camino: 'v_camino', dia: 'v_dia' };
 const fondoDe = f => f.startsWith('p_') ? f : (CINE.includes(f) ? 's_' : 'f_') + f;
-const src = n => `${RAIZ}img/${n}.webp`, im = (n, cl = '') => `<img class="${cl}" src="${src(n)}" alt="" draggable="false">`;
+const src = n => `img/${n}.webp`, im = (n, cl = '') => `<img class="${cl}" src="${src(n)}" alt="" draggable="false">`;
 /* lo que se ve por la puerta abierta, recortado */
 const lug = n => `<i class="lug" style="background-image:url(${src(n)})"></i>`;
 const agujas = h => { const [H, M] = h.split(':').map(Number); return `<svg class="agujas" viewBox="-50 -50 100 100" aria-hidden="true"><g style="--g:${H * 30 + M / 2}deg"><path d="M0 4V-16" stroke-width="2.6"/></g><g style="--g:${M * 6}deg"><path d="M0 5V-25" stroke-width="1.7"/></g><circle r="2.4"/></svg>`; };
@@ -85,7 +86,7 @@ function escenario({ f, q, cara = '', y = [], c = '', oscuro, calor, voz, reloj,
   if (f && E.dataset.kf !== kf) {
     const antes = E.dataset.f; E.dataset.f = f; E.dataset.kf = kf; const n = fondoDe(f), v = video && VIDEO[f] && !CALMA;
     if (antes === f && reloj && $('.agujas')) { const [H, M] = reloj.split(':').map(Number), G = $$('.agujas g'); G[0].style.setProperty('--g', H * 30 + M / 2 + 'deg'); G[1].style.setProperty('--g', M * 6 + 'deg'); }
-    else { $('#fon').innerHTML = `${CINE.includes(f) ? im(n, 'bor') : ''}<div class="cuadro">${v ? `<video src="${RAIZ}img/${VIDEO[f]}.mp4" poster="${src(n)}" autoplay muted playsinline></video>` : im(n)}${reloj ? agujas(reloj) : ''}</div>`; const V = $('#fon video'); if (V) { V.onerror = () => { V.outerHTML = im(n); }; V.play?.().catch(() => { }); }
+    else { $('#fon').innerHTML = `${CINE.includes(f) ? im(n, 'bor') : ''}<div class="cuadro">${v ? `<video src="img/${VIDEO[f]}.mp4" poster="${src(n)}" autoplay muted playsinline></video>` : im(n)}${reloj ? agujas(reloj) : ''}</div>`; const V = $('#fon video'); if (V) { V.onerror = () => { V.outerHTML = im(n); }; V.play?.().catch(() => { }); }
       if (!CALMA) $('#fon').animate([{ opacity: 0, transform: 'scale(1.06)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.7,.2,1)' }); }
   }
   E.className = [c, oscuro && 'oscuro', calor && 'calor', CINE.includes(f) && 'cine', f?.startsWith('p_') && 'lado', ['puerta', 'bus', 'pasillo'].includes(f) && q && !/^yo/.test(q) && 'apar'].filter(Boolean).join(' '); const kk = [q, cara, voz, ...y].join();
@@ -101,10 +102,10 @@ setInterval(() => { const p = $('#acts img.p'); if (!p || CALMA || p.parentNode.
 /* el narrador: una línea en español que cuenta lo que no dicen los personajes */
 function narra(t, fig) { const N = $('#nar'); N.hidden = !t; if (!t) return; N.innerHTML = `${fig ? `<b>${FIG[fig][0]}</b>` : ''}<span>${esc(llena(t))}</span>`; if (!CALMA) N.animate([{ transform: 'translateY(14px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, delay: 120, fill: 'backwards', easing: 'ease-out' }); }
 function globo(t, es, q) {
-  const G = $('#globo'); G.hidden = !t || t === '…'; if (G.hidden) return; G.innerHTML = `<p class="en">${palabras(llena(t))}</p><p class="es" hidden>${esc(llena(es || ''))}</p><div class="gb"><button data-g="oir" aria-label="${_('Escuchar otra vez')}">${ic('son')}</button><button data-g="len" aria-label="${_('Escuchar despacio')}">${ic('lento')}<span>${_('Lento')}</span></button>${es ? `<button data-g="es" data-c="${CURSO.ui.toUpperCase()}">${_('Español')}</button>` : ''}</div>`;
-  G.onclick = v => { v.stopPropagation(); const b = v.target.closest('[data-g]'), w = v.target.closest('.pal'); if (b) { if (b.dataset.g === 'es') { const p = $('.es', G); p.hidden = !p.hidden; } else habla(q, t, b.dataset.g === 'len'); } else if (w) traduce(w); };
+  const G = $('#globo'); G.hidden = !t || t === '…'; if (G.hidden) return; G.innerHTML = `<p class="en">${palabras(llena(t))}</p>${leeH(llena(t))}<p class="es" ${AJ.trad && es ? '' : 'hidden'}>${esc(llena(es || ''))}</p><div class="gb"><button data-g="oir" aria-label="${_('Escuchar otra vez')}">${ic('son')}</button><button data-g="len" aria-label="${_('Escuchar despacio')}">${ic('lento')}<span>${_('Lento')}</span></button>${es ? `<button data-g="es" data-c="${CURSO.ui.toUpperCase()}" aria-pressed="${!!AJ.trad}">${_('Español')}</button>` : ''}</div>`;
+  G.onclick = v => { v.stopPropagation(); const b = v.target.closest('[data-g]'), w = v.target.closest('.pal'); if (b) { if (b.dataset.g === 'es') { const p = $('.es', G); p.hidden = !p.hidden; ajusta('trad', p.hidden ? 0 : 1); b.setAttribute('aria-pressed', !p.hidden); } else habla(q, t, b.dataset.g === 'len'); } else if (w) traduce(w); };
 }
-function traduce(w) { const k = w.dataset.w.toLowerCase().replace(/’/g, "'").replace(/[^a-záéíóúñü' ]/g, ''), e = DIC[k]; $('.trad')?.remove(); if (!e) return; const d = document.createElement('div'); d.className = 'trad'; d.textContent = e; document.body.append(d); const r = w.getBoundingClientRect(); d.style.left = Math.max(8, Math.min(innerWidth - d.offsetWidth - 8, r.left + r.width / 2 - d.offsetWidth / 2)) + 'px'; d.style.top = r.bottom + 6 + 'px'; setTimeout(() => d.remove(), 1900); }
+function traduce(w) { const k = w.dataset.w.toLowerCase().replace(/’/g, "'").replace(/[^\p{L}\p{M}ー' -]/gu, '').trim(), e = DIC[k]; $('.trad')?.remove(); if (!e) return; const d = document.createElement('div'); d.className = 'trad'; d.textContent = e; document.body.append(d); const r = w.getBoundingClientRect(); d.style.left = Math.max(8, Math.min(innerWidth - d.offsetWidth - 8, r.left + r.width / 2 - d.offsetWidth / 2)) + 'px'; d.style.top = r.bottom + 6 + 'px'; setTimeout(() => d.remove(), 1900); }
 const panel = (h, cl = '') => { GUIA = null; const p = $('#pan'); p.className = cl; p.innerHTML = h; p.scrollTop = 0; if (!CALMA) p.animate([{ transform: 'translateY(24px)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'ease-out' }); return p; };
 const clic = (s, e = $('#pan')) => new Promise(r => { $(s, e).onclick = v => { fx('toque'); r(v); }; });
 /* ── QUÉ HAY QUE HACER ──

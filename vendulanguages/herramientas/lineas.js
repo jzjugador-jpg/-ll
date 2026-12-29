@@ -1,5 +1,5 @@
-/* Reúne todas las frases que se pueden oír en un juego → JSON. Uso: node lineas.js [es] > lineas.json   (sin nada, el de inglés; con «es», el de español) */
-const es = process.argv[2] === 'es', D = es ? '../espanol/js/' : '../js/', G = require('../js/gramatica.js'); Object.assign(global, G, { S: {} });
+/* Reúne todas las frases que se pueden oír en un juego → JSON. Uso: node lineas.js en|es|fr|ja > lineas.json */
+const ID = process.argv[2] || 'en', es = ID === 'es', D = `../cursos/${ID}/`, G = require('../js/gramatica.js'); Object.assign(global, G, { S: {} }); const piezas = p => p.mano.forEach(i => i !== 'name' && yo(CARTA[i].t));
 const L = require(D + 'lengua.js'); Object.assign(global, L); const H = require(D + 'historia.js'); Object.assign(global, H);
 const o = new Map(), voz = t => String(t).replace(/\s*\{N\}\s*\.?/g, '').trim(), add = (q, t) => { t = String(t); if (t.includes('{C}')) { for (const [p] of PAISES) add(q, t.replaceAll('{C}', p)); return; } t = voz(t); if (!t || t === '…' || !/[a-zñáéíóú]/i.test(t)) return; o.set(clave(q, t), [q, t]); };
 const X = Object.keys(VAR), yo = f => add('yo', Array.isArray(f) ? f[0] : f), vin = L => (L || []).forEach(v => { const q = v[5]?.voz || v[1]; if (q) add(q, v[3]); });
@@ -17,10 +17,10 @@ const META = {
 const PASO = {
   escena: p => vin(p.b), revela: () => { }, rasca: () => { }, antes: () => { },
   cartas: p => {
-    add(p.q, p.di[0]); if (p.mano.includes('hello')) yo(CURSO.hola + '.'); const M = p.mano.filter(i => i !== 'hello');
+    piezas(p); add(p.q, p.di[0]); if (p.mano.includes('hello')) yo(CURSO.hola + '.'); const M = p.mano.filter(i => i !== 'hello');
     for (const r of posibles(p.mano)) { yo(r.t); if (p.mano.includes('hello')) yo(CURSO.hola + '. ' + r.t); if (cumple(r, p.ok)) vin(typeof p.bien === 'function' ? p.bien(r) : p.bien); const [q, t] = responde(r, p); add(q, t); } if (p.mano.includes('hello')) { const [q, t] = responde({ f: 'hola' }, p); add(q, t); }
   },
-  mano: p => { posibles(p.mano).forEach(r => { yo(r.t); p.retos.forEach(R => { const [q, t] = responde(r, R); add(q, t); }); }); p.retos.forEach(r => { add(r.q, r.di[0]); add(r.q, FR.gracias[0]); }); },
+  mano: p => { piezas(p); posibles(p.mano).forEach(r => { yo(r.t); p.retos.forEach(R => { const [q, t] = responde(r, R); add(q, t); }); }); p.retos.forEach(r => { add(r.q, r.di[0]); add(r.q, FR.gracias[0]); }); },
   charla: p => p.turnos.forEach(t => { const q = t.q || p.q; add(q, t.t); (t.r || []).forEach(r => yo(r[2] || r[0])); if (t.luego) add(q, t.luego[0]); if (t.oye) add(t.oye[0], t.oye[1]); }),
   meta: p => { if (!META[p.m]) throw Error('meta sin voz: ' + p.m); META[p.m](p); },
   maletas: () => MAL.l.forEach(l => { yo(FR.eresdeq(l)); yo(FR.eresde(l)); MAL.q.forEach(q => { add(q, FR.soyde(l)[0]); add(q, FR.nosoyde(l)[0]); add(q, COMUN.si); add(q, COMUN.no); add(q, FR.adios[0]); }); }),

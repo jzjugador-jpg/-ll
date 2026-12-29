@@ -5,9 +5,9 @@
 function lee(ids) {
   if (!ids.length) return null;
   let r = ids.slice(), h = false; if (CARTA[r[0]].k === 'HOLA') { h = true; r.shift(); }
-  if (!r.length) return { f: 'hola', o: null, t: CURSO.hola + '.' };
+  if (!r.length) return { f: 'hola', o: null, t: CURSO.hola + (CURSO.punto || '.') };
   const ks = r.map(i => CARTA[i].k).join(' '), F = FORMAS.find(f => f[1].test(ks)); if (!F) return null; const f = typeof F[0] === 'function' ? F[0](r) : F[0]; if (!f) return null;
-  return { f, o: F[2] !== undefined ? r[F[2]] : null, t: (h ? CURSO.hola + '. ' : '') + ESCRIBE(r.map(i => CARTA[i].t).join(' '), PREG.includes(f)) };
+  return { f, o: F[2] !== undefined ? r[F[2]] : null, t: (h ? CURSO.hola + (CURSO.punto || '.') + ' ' : '') + ESCRIBE(r.map(i => CARTA[i].t).join(' '), PREG.includes(f)) };
 }
 const cumple = (r, ok) => !!r && ok.some(e => { const [f, o] = e.split(':'); return f === r.f && (!o || o === '*' || o === r.o); });
 /* ¿se puede todavía resolver lo que falta con las cartas que quedan? */

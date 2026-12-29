@@ -13,6 +13,7 @@ const AMB = {
 const Musica = (() => {
   const L = CURSO.llave + '-musica', VOL = .3; let si = true, amb = 'noche', bus, eco, reloj, prox = 0, paso = 0, motivo = [], bajo = 0;
   try { si = localStorage.getItem(L) !== 'no'; } catch { }
+  let hondo = 1;                                                                 // en los valles suena a la mitad
   const hz = n => 110 * 2 ** (n / 12);
   function monta(a) { bus = a.createGain(); bus.gain.value = 0; const F = a.createBiquadFilter(), c = a.createDynamicsCompressor(), d = a.createDelay(1), r = a.createGain(); F.type = 'lowpass'; F.frequency.value = 3400; d.delayTime.value = .33; r.gain.value = .26; eco = a.createGain(); eco.gain.value = .35; eco.connect(d); d.connect(r).connect(d); d.connect(F); bus.pre = a.createGain(); bus.pre.connect(F); F.connect(c).connect(bus).connect(a.destination); }
   const toca = (a, f, t, d, v, tipo = 'sine', ec = 0, at = .008) => { const o = a.createOscillator(), g = a.createGain(); o.type = tipo; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + at); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(bus.pre); if (ec) g.connect(eco); o.start(t); o.stop(t + d + .05); };
@@ -35,7 +36,7 @@ const Musica = (() => {
     get si() { return si; }, get nivel() { return bus ? bus.gain.value : 0; }, get amb() { return amb; },
     empieza() { const a = ac(); if (!a || !si) return; if (!bus) monta(a); if (!reloj) reloj = setInterval(late, 150); vol(VOL, .8); late(); },
     pon(m) { if (AMB[m] && m !== amb) { amb = m; paso = 0; } },
-    baja() { vol(si ? VOL * .32 : 0, .08); }, sube() { vol(si ? VOL : 0, .5); }, calla() { vol(0, .05); },
+    valle(v) { hondo = v ? .5 : 1; this.sube(); }, baja() { vol(si ? VOL * .32 * hondo : 0, .08); }, sube() { vol(si ? VOL * hondo : 0, .5); }, calla() { vol(0, .05); },
     cambia() { si = !si; try { localStorage.setItem(L, si ? 'si' : 'no'); } catch { } si ? this.empieza() : vol(0, .1); $$('[data-mus]').forEach(botonMus); return si; }
   };
 })();

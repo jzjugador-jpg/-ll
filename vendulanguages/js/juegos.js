@@ -2,31 +2,33 @@
 const JUEGO = {};
 const verTicket = n => { const T = $('#tic'); T.innerHTML = n ? TICKET[n]() : ''; T.hidden = !n; if (n && !CALMA) T.firstChild.animate([{ transform: 'translateY(-120%) rotate(-14deg)' }, { transform: 'rotate(-3deg)' }], { duration: 600, easing: 'cubic-bezier(.2,1.2,.4,1)' }); };
 const NOMBRE = q => q === S.x ? VAR[S.x].nom : q === 'yo' ? S.n : NOMB[q] || q[0].toUpperCase() + q.slice(1);
-/* LA HISTORIA CORRE SOLA, a pantalla completa, como una película. Tocar adelanta; mantener el dedo o el botón la detiene.
-   Dura lo que la voz más lo que se tarda en leer al narrador. Quien pide menos movimiento avanza a mano */
-let VIN = 0, AVISOS = VISTO.has('cine') ? 0 : 2;
+/* LA HISTORIA, a pantalla completa, como una película. Cada viñeta espera: cuando termina la voz aparece «Seguir».
+   Quien la prefiera corrida lo cambia en «Mi avance» (AJ.auto): entonces dura lo que la voz más lo que se tarda en leer */
+let VIN = 0, AVISOS = VISTO.has('cine2') ? 0 : 1;
 async function vineta(b, i = 0, n = 1) {
   if ($('#juego').hidden) return;
   const [f, q, cara, t, es, x = {}] = b, v = x.voz || q, J = $('#juego'), yo = ++VIN; if (x.m) Musica.pon(x.m); J.classList.add('peli'); verTicket(x.ticket); escenario({ f, q, cara, y: x.y || [], c: x.c || '', voz: x.voz, reloj: x.reloj, video: 1 }); tramos(i, n); globo(''); narra('');
   const P = panel(`${x.fig ? `<p class="fig"><b>${FIG[x.fig][0]}</b></p>` : ''}<p class="sub">${esc(llena(x.nar || ''))}</p><button id="pau" aria-label="${_('Detener la historia')}">${ic('pausa')}</button><button class="gr" id="sig" hidden>${ic('play')} ${_('Seguir')}</button>`, 'franja');
-  if (AVISOS && !CALMA) { AVISOS--; if (!AVISOS) guia('cine', () => null); $('#esc').insertAdjacentHTML('beforeend', `<p class="chip">${ic('mano')}${_('Corre sola. Toca para adelantar.')}</p>`); }
-  let alto = CALMA, fin = 0, hablo = 0, t1 = performance.now(), pas = 0; const dura = 900 + (x.nar || '').length * 52 + (t ? 500 + t.length * 60 : 0) + (x.peli ? 900 : 0), para = s => { alto = s; $('#sig').hidden = !s; $('#pau').hidden = s; if (s && $('#sig')) $('#sig').focus({ preventScroll: true }); }; if (CALMA) para(true);
-  const voces = (async () => { if (x.peli) await peli(x.peli); else if (x.fx) fx(x.fx); if (fin || yo !== VIN) return; globo(t, es, v); if (v && t) await habla(v, t); if (fin || yo !== VIN) return; if (!x.nar && es) { const s = $('.sub', P); if (s) { s.textContent = llena(es); s.classList.add('tr'); } } hablo = 1; })();
+  if (AVISOS) { AVISOS--; guia('cine2', () => null); $('#esc').insertAdjacentHTML('beforeend', `<p class="chip">${ic('mano')}${_('Sin prisa: avanza cuando tú toques.')}</p>`); }
+  const mio = CALMA || !AJ.auto, nace = performance.now(); let alto = mio, fin = 0, hablo = 0, t1 = performance.now(), pas = 0; const dura = 1200 + (x.nar || '').length * 66 + (t ? 600 + t.length * 75 : 0) + (x.peli ? 900 : 0), para = s => { alto = s; $('#sig').hidden = !s; $('#pau').hidden = s; if (s && $('#sig')) $('#sig').focus({ preventScroll: true }); }; if (mio) $('#pau').hidden = true;
+  const voces = (async () => { if (x.peli) await peli(x.peli); else if (x.fx) fx(x.fx); if (fin || yo !== VIN) return; globo(t, es, v); if (v && t) await habla(v, t); if (fin || yo !== VIN) return; if (!x.nar && es) { const s = $('.sub', P); if (s) { s.textContent = llena(es); s.classList.add('tr'); } } hablo = 1; if (mio) setTimeout(() => { if (!fin && yo === VIN && P.contains($('#sig'))) para(true); }, t || x.peli ? 120 : 700); })();
   await new Promise(r => {
+    /* a tu ritmo, el primer toque corta la voz y enseña «Seguir»; el segundo avanza. Así un toque de más no se salta la historia */
+    const toca = () => { if (mio) { if (!$('#sig').hidden) return avanza(); if (performance.now() - nace > 350) { calla(); hablo = 1; para(true); } return; } if (!alto && pas > 250) avanza(); };
     let ini = 0; const E = $('#esc'), va = () => { if (fin) return; fin = 1; clearInterval(I); E.onclick = E.onpointerdown = E.onpointerup = E.onpointerleave = P.onclick = null; r(); }, avanza = () => { fx('toque'); va(); };
-    const I = setInterval(() => { const a = performance.now(), d = Math.min(400, a - t1) * VEL(); t1 = a; if (!P.contains($('#sig')) || $('#juego').hidden) return va(); if (alto || document.hidden || $('dialog')) return; pas += d; tramos(i, n, Math.min(hablo ? 1 : .94, pas / dura)); if (pas >= dura && hablo) va(); }, 60);
+    const I = setInterval(() => { const a = performance.now(), d = Math.min(400, a - t1) * VEL(); t1 = a; if (!P.contains($('#sig')) || $('#juego').hidden) return va(); if (mio) return tramos(i, n, hablo ? 1 : .5); if (alto || document.hidden || $('dialog')) return; pas += d; tramos(i, n, Math.min(hablo ? 1 : .94, pas / dura)); if (pas >= dura && hablo) va(); }, 60);
     $('#pau').onclick = w => { w.stopPropagation(); fx('toque'); para(true); }; $('#sig').onclick = w => { w.stopPropagation(); avanza(); };
-    E.onpointerdown = w => { if (!w.target.closest('#globo')) ini = performance.now(); }; E.onclick = w => { if (w.target.closest('#globo')) return para(true); if (ini && performance.now() - ini > 420) { ini = 0; return para(true); } if (pas > 250) avanza(); }; P.onclick = () => { if (!alto && pas > 250) avanza(); };
+    E.onpointerdown = w => { if (!w.target.closest('#globo')) ini = performance.now(); }; E.onclick = w => { if (w.target.closest('#globo')) return para(true); if (ini && performance.now() - ini > 420) { ini = 0; return para(true); } toca(); }; P.onclick = () => toca();
   }); calla(); narra(''); $('.chip')?.remove();
 }
 async function vinetas(L) { const id = VIAJE; for (const [i, b] of L.entries()) { await vineta(b, i, L.length); if (id !== VIAJE) return; } $('#juego').classList.remove('peli'); quitaPeli(); verTicket(); globo(''); }
 /* deja leer una línea y sigue solo; tocar la pantalla adelanta */
-const respira = t => new Promise(r => { const id = VIAJE, J = $('#juego'), T = setTimeout(() => va(), 900 + String(t).length * 50), va = () => { clearTimeout(T); J.removeEventListener('click', va); if (id === VIAJE) r(); }; setTimeout(() => J.addEventListener('click', va), 200); });
+const respira = t => new Promise(r => { const id = VIAJE, J = $('#juego'), T = setTimeout(() => va(), 1300 + String(t).length * 72), va = () => { clearTimeout(T); J.removeEventListener('click', va); if (id === VIAJE) r(); }; setTimeout(() => J.addEventListener('click', va), 200); });
 JUEGO.escena = async p => { await vinetas(p.b); };
 /* ANTERIORMENTE: la tele del diner resume lo que ya pasó, con las imágenes de la historia */
 JUEGO.antes = async p => {
   escenario({ f: p.f || CURSO.base }); globo(''); narra(''); verTicket(); const T = $('#tic'); T.hidden = false; T.innerHTML = `<div class="tele"><div class="pantalla"></div>${im('tele')}</div>`; if (!CALMA) T.firstChild.animate([{ transform: 'translateY(40%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 500, easing: 'cubic-bezier(.2,1.3,.4,1)' });
-  for (let i = 0; i < p.b.length; i++) { const [g, tx] = p.b[i]; fx('estatica'); $('.pantalla', T).innerHTML = im(g) + '<i></i>'; panel(`<p class="nota">${_('Anteriormente, en {0}', uniDe(window.PASO[0] + 1).n)}</p><p class="orden">${esc(tx)}</p>`); await respira('Anteriormente ' + tx); }
+  for (let i = 0; i < p.b.length; i++) { const [g, tx] = p.b[i]; fx('estatica'); $('.pantalla', T).innerHTML = im(g) + '<i></i>'; await sigue(`<p class="nota">${_('Anteriormente, en {0}', uniDe(window.PASO[0] + 1).n)}</p><p class="orden">${esc(tx)}</p>`); }
   verTicket();
 };
 
@@ -34,7 +36,7 @@ JUEGO.antes = async p => {
    El micrófono es opcional y solo da ánimo. ops: [[texto, —, texto para la voz, valor]]. Devuelve cuál dijo ── */
 async function decir(ops, { tx = _('Escucha y repite'), q = 'yo', elige = false, boton = _('Ya lo dije'), grande } = {}) {
   let sel = ops.length > 1 && elige ? -1 : 0;
-  const P = panel(`<p class="orden">${tx}</p>${haz(sel < 0 ? _('Toca una respuesta para oírla.') : _('Dilo en voz alta, sin pena. No se califica.'))}<div class="dices">${ops.map((o, i) => `<button class="dice" data-i="${i}"><span>${palabras(llena(o[0])).replace(/<(\/?)button/g, '<$1i').replace(/style="[^"]*"/g, '')}</span>${ic('son')}</button>`).join('')}</div><p class="oido" aria-live="polite"></p><div class="fila hablar"><button class="gr" id="ya" disabled>${boton}</button>${MODO === 'nada' ? '' : `<button class="mic" id="mic" aria-label="${_('Decirlo al micrófono')}">${ic('mic')}</button>`}</div>`, 'decir');
+  const P = panel(`<p class="orden">${tx}</p>${haz(sel < 0 ? _('Toca una respuesta para oírla.') : _('Dilo en voz alta, sin pena. No se califica.'))}<div class="dices">${ops.map((o, i) => `<button class="dice" data-i="${i}"><span>${palabras(llena(o[0])).replace(/<(\/?)button/g, '<$1i').replace(/style="[^"]*"/g, '')}${leeH(llena(o[0]), 'em')}${AJ.trad && (o[1] || DICE[o[0]]) ? `<small>${esc(llena(o[1] || DICE[o[0]]))}</small>` : ''}</span>${ic('son')}</button>`).join('')}</div><p class="oido" aria-live="polite"></p><div class="fila hablar"><button class="gr" id="ya" disabled>${boton}</button>${MODO === 'nada' ? '' : `<button class="mic" id="mic" aria-label="${_('Decirlo al micrófono')}">${ic('mic')}</button>`}</div>`, 'decir');
   const O = $('.oido', P), M = $('#mic'), Y = $('#ya');
   /* karaoke: las palabras se encienden al ritmo de la voz */
   const suena = async i => { sel = i; $$('.dice', P).forEach((d, j) => d.classList.toggle('s', j === i)); Y.disabled = false; pideHaz(ops.length > 1 ? _('Dila en voz alta. Si prefieres la otra, tócala.') : _('Dilo en voz alta, sin pena. No se califica.')); const W = $$('.dice', P)[i].querySelectorAll('.pal'); W.forEach(w => w.classList.remove('on')); const sigue = () => { if (sel !== i || !P.contains(Y)) return; const k = A.duration ? A.currentTime / A.duration : 0; W.forEach((w, j) => w.classList.toggle('on', j <= k * W.length)); if (!A.paused && !A.ended) requestAnimationFrame(sigue); else W.forEach(w => w.classList.add('on')); }; const h = habla(q, ops[i][2] || ops[i][0]); setTimeout(() => requestAnimationFrame(sigue), 60); return h; };
@@ -55,36 +57,40 @@ async function decir(ops, { tx = _('Escucha y repite'), q = 'yo', elige = false,
 }
 
 /* ── LAS CARTAS ── */
-const carta = (id, i, us) => { const c = CARTA[id]; return `<button class="carta c-${c.c} ${us ? 'us' : ''}" data-i="${i}" style="--r:${((i * 37) % 7 - 3) * .7}deg">${c.img ? c.k === 'P' ? lug(c.img) : im(c.img) : ''}<b${llena(c.t).split(' ').some(w => w.length > 8) ? ' class="lar"' : ''}>${esc(llena(c.t))}</b></button>`; };
+const carta = (id, i, us) => { const c = CARTA[id]; return `<button class="carta c-${c.c} ${us ? 'us' : ''}" data-i="${i}" style="--r:${((i * 37) % 7 - 3) * .7}deg">${c.img ? c.k === 'P' ? lug(c.img) : im(c.img) : ''}<b${llena(c.t).split(' ').some(w => w.length > 8) ? ' class="lar"' : ''}>${esc(llena(c.t))}</b>${leeH(llena(c.t), 'i')}${AJ.trad && id !== 'name' && verde('c:' + id, 3) ? `<small>${esc(c.es.replace(/ [(\/].*/, '').replace(/^el portero.*/, _('abre la pregunta')))}</small>` : ''}</button>`; };
 async function mesa(p, { mano, gastadas = [], cab = '' }) {
   /* p: {f,q,cara,di,meta,ok,pista}. Devuelve {f,o,t,ids} */
   escenario({ f: p.f, q: p.q, cara: p.cara, oscuro: p.oscuro, calor: p.calor }); narra(''); globo(p.di[0], p.di[1], p.q); if (p.oscuro) fx('chispa');
-  const P = panel(`${cab}<p class="orden">${esc(p.meta)}</p><div class="linea" aria-label="${_('Tu frase')}"></div><p class="pista" aria-live="polite"></p><div class="mano"></div><div class="fila"><button class="tx" id="ay">${_('Pista')}</button><button class="gr" id="sirve" disabled>${_('Decirla')}</button></div>`, 'cartas'); let sec = [], fallos = 0;
+  const P = panel(`${cab}<p class="orden">${esc(p.meta)}</p><div class="linea" aria-label="${_('Tu frase')}"></div><p class="pista" aria-live="polite"></p><div class="mano"></div><div class="fila"><button class="tx" id="ay">${_('Pista')}</button><button class="gr" id="sirve" disabled>${_('Decirla')}</button></div>`, 'cartas'); let sec = [], fallos = 0, pistas = 0;
   const L = $('.linea', P), H = $('.mano', P), PI = $('.pista', P); if (p.di[0] !== '…') habla(p.q, p.di[0]);
-  const pinta = () => { L.innerHTML = sec.length ? sec.map(i => { const c = CARTA[mano[i]]; return `<button class="ficha c-${c.c}" data-i="${i}">${esc(llena(c.t))}</button>`; }).join('') : `<span class="arma">${ic('mano')}${_('Toca las cartas en orden y arma la frase')}</span>`; H.innerHTML = mano.map((id, i) => gastadas.includes(i) ? '' : carta(id, i, sec.includes(i))).join(''); $('#sirve').disabled = !sec.length; };
+  const sol = posibles(mano.filter((_, i) => !gastadas.includes(i))).filter(l => cumple(l, p.ok)).sort((a, b) => a.sec.length - b.sec.length)[0]; let molde = sol && verde('f:' + sol.f, 2);
+  /* el molde: cuántas cartas son y de qué color. Con la pista, además, qué significa cada una */
+  const huecos = () => molde && sol ? sol.sec.slice(sec.length).map(i => `<i class="hue c-${CARTA[i].c}">${pistas ? esc(CARTA[i].es.replace(/ \(.*/, '').replace(/^el portero.*/, _('abre la pregunta'))) : ''}</i>`).join('') : '';
+  const pinta = () => { L.innerHTML = (sec.length ? sec.map(i => { const c = CARTA[mano[i]]; return `<button class="ficha c-${c.c}" data-i="${i}">${esc(llena(c.t))}${leeH(llena(c.t), 'i')}</button>`; }).join('') + huecos() : `<span class="arma">${ic('mano')}${_('Toca las cartas en orden y arma la frase')}</span>` + huecos()); H.innerHTML = mano.map((id, i) => gastadas.includes(i) ? '' : carta(id, i, sec.includes(i))).join(''); $('#sirve').disabled = !sec.length; };
   pinta(); if (!CALMA) $$('.carta', H).forEach((c, i) => c.animate([{ transform: 'translateY(140%) rotate(20deg)' }, { transform: `rotate(var(--r))` }], { duration: 380, delay: i * 55, fill: 'backwards', easing: 'cubic-bezier(.2,1.2,.4,1)' }));
-  const sol = posibles(mano.filter((_, i) => !gastadas.includes(i))).find(l => cumple(l, p.ok));
   guia('cartas', nueva => { if (!nueva) return sec.length && lee(sec.map(i => mano[i])) ? null : $('#ay'); const s = sol?.sec || [], h = sec.map(i => mano[i]); if (h.some((x, i) => x !== s[i])) return L.querySelector('.ficha:last-child'); if (h.length === s.length) return $('#sirve'); const u = mano.findIndex((x, i) => x === s[h.length] && !sec.includes(i) && !gastadas.includes(i)); return $(`.carta[data-i="${u}"]`, H); });
-  $('#ay').onclick = () => { PI.textContent = p.pista; PI.className = 'pista v'; };
+  /* primera pista: la idea y el molde. Segunda: el dedo te lleva de la mano */
+  $('#ay').onclick = () => { pistas++; molde = true; PI.textContent = p.pista; PI.className = 'pista v'; pinta(); if (pistas > 1) { NUEVA = true; QUIETO = 0; } else $('#ay').textContent = _('Muéstrame'); };
   return new Promise(r => {
     H.onclick = v => { const c = v.target.closest('.carta'); if (!c || c.classList.contains('us')) return; fx('carta'); sec.push(+c.dataset.i); pinta(); }; L.onclick = v => { const c = v.target.closest('.ficha'); if (!c) return; fx('quita'); sec = sec.filter(i => i !== +c.dataset.i); pinta(); };
     $('#sirve').onclick = async () => {
-      const l = lee(sec.map(i => mano[i])); if (l && cumple(l, p.ok)) { calla(); return r({ ...l, ids: sec.slice(), fallos }); }
+      const l = lee(sec.map(i => mano[i])); if (l && cumple(l, p.ok)) { calla(); aprendio('f:' + l.f); sec.forEach(i => aprendio('c:' + mano[i])); return r({ ...l, ids: sec.slice(), fallos }); }
       fallos++; $('#sirve').disabled = true; if (!l) { fx('mal'); if (!CALMA) L.animate([0, -8, 8, -5, 5, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 320 }); PI.className = 'pista v'; PI.textContent = fallos > 1 ? p.pista : AVISO(sec.map(i => mano[i])) || _('Así no es una frase. Toca una carta de arriba para quitarla.'); $('#sirve').disabled = false; return; }
-      H.style.pointerEvents = L.style.pointerEvents = 'none'; await consecuencia(l, p); if (!H.isConnected) return; H.style.pointerEvents = L.style.pointerEvents = ''; escenario({ f: p.f, q: p.q, cara: p.cara, oscuro: p.oscuro, calor: p.calor }); globo(p.di[0], p.di[1], p.q); sec = []; pinta(); PI.className = 'pista v'; PI.textContent = fallos > 1 ? p.pista : _('Se cumplió, pero no arregla el problema. Prueba con otra frase.');
+      H.style.pointerEvents = L.style.pointerEvents = 'none'; await consecuencia(l, p); if (!H.isConnected) return; H.style.pointerEvents = L.style.pointerEvents = ''; escenario({ f: p.f, q: p.q, cara: p.cara, oscuro: p.oscuro, calor: p.calor }); globo(p.di[0], p.di[1], p.q); sec = []; pinta(); PI.className = 'pista v'; const es = TRAD(l); PI.textContent = (es ? _('Dijiste: «{0}» Se cumplió, pero no es lo que hace falta.', es) : _('Se cumplió, pero no arregla el problema. Prueba con otra frase.')) + ' ' + p.pista; molde = true; pinta();
     };
   });
 }
 /* toda frase correcta se cumple, aunque no sirva: ahí está la gracia. Qué pasa con cada una lo decide responde(), en js/lengua.js */
 async function consecuencia(l, p) {
   escenario({ f: p.f, q: p.q, cara: 'w', oscuro: p.oscuro }); globo(''); await golpe(l.t, { falsa: ++TOMAS });
-  const [k, t, es, o = {}] = responde(l, p); if (o.fx) fx(o.fx); escenario({ f: o.f || p.f, q: o.como || k, y: o.y || [], cara: o.cara, c: o.como ? 'tiembla' : o.c, oscuro: p.oscuro && !o.luz }); globo(t, es, k); await habla(k, t); await espera(500);
+  const [k, t, es, o = {}] = responde(l, p); if (o.fx) fx(o.fx); escenario({ f: o.f || p.f, q: o.como || k, y: o.y || [], cara: o.cara, c: o.como ? 'tiembla' : o.c, oscuro: p.oscuro && !o.luz }); globo(t, es, k); await habla(k, t); await respira(es || t);
 }
 async function dicho(l) { globo(''); await decir([[l.t, '', l.t]], { tx: _('Esta es tu frase'), boton: _('Que se cumpla'), grande: 1 }); await golpe(l.t); }
 const bien = (p, l) => vinetas(typeof p.bien === 'function' ? p.bien(l) : p.bien || []);
-JUEGO.cartas = async p => { const l = await mesa(p, { mano: mezcla(p.mano) }); fx('sello'); if (l.o === 'name') l.t = l.t.replace(S.n, '{N}'); await dicho(l); const v = (typeof p.bien === 'function' ? p.bien(l) : p.bien)?.[0], o = ROLLO.at(-1); if (v && o) Object.assign(o, { f: v[0], q: v[1], y: v[5]?.y, peli: v[5]?.peli }); await bien(p, l); };
+JUEGO.cartas = async p => { await piezas(nuevasDe(p.mano, p.ok)); const l = await mesa(p, { mano: mezcla(p.mano) }); fx('sello'); if (l.o === 'name') l.t = l.t.replace(S.n, '{N}'); await dicho(l); const v = (typeof p.bien === 'function' ? p.bien(l) : p.bien)?.[0], o = ROLLO.at(-1); if (v && o) Object.assign(o, { f: v[0], q: v[1], y: v[5]?.y, peli: v[5]?.peli }); await bien(p, l); };
 /* una sola mano para varios retos: lo que gastas no vuelve */
 JUEGO.mano = async p => {
+  await piezas(p.mano);
   for (;;) {
     const mano = mezcla(p.mano); let g = [], roto = false;
     for (let i = 0; i < p.retos.length; i++) {
@@ -116,7 +122,7 @@ JUEGO.maletas = async p => {
   }
   /* 2) deduciendo: cada uno da un dato y hay que decidir quién cruza cada puerta */
   const [A, B, C] = mezcla(MAL.q), [a, b, c] = mezcla(MAL.l), vive = { [A]: a, [B]: b, [C]: c }, dato = { [A]: FR.soyde(a), [B]: FR.nosoyde(c), [C]: FR.nosoyde(b) }, orden = mezcla(MAL.q), fuera = new Set();
-  fx('puerta'); escenario({ f: MAL.f, q: orden[0], y: ['suitcase'] }); globo(''); panel(`<p class="orden">${_('Volvieron a entrar. Les gustó.')}</p><p class="nota">${_('Ahora no puedes preguntar: cada uno te da un solo dato. Cada quien vive en un lugar distinto.')}</p><button class="gr" id="va">${_('Oír los datos')}</button>`); await clic('#va');
+  fx('puerta'); escenario({ f: MAL.f, q: orden[0], y: ['suitcase'] }); globo(''); panel(`<p class="orden">${_('Volvieron a entrar. Les gustó.')}</p><p class="nota">${_('Reto extra, para pensar: ahora no puedes preguntar. Cada uno te da un solo dato y tú decides quién vive dónde.')}</p><button class="gr" id="va">${_('Acepto el reto')}</button><button class="tx" id="no">${_('Seguir con la historia')}</button>`); if (await Promise.race([clic('#va').then(() => 0), clic('#no').then(() => 1)])) return;
   for (const [i, l] of mezcla(MAL.l).entries()) {
     const quedan = orden.filter(q => !fuera.has(q)); if (i) { fx('puerta'); }
     escenario({ f: i ? 'p_' + l : MAL.f, q: '' }); globo(''); panel(`<p class="orden">${_('La puerta se abre a <b>{0}</b>. ¿Quién vive ahí?', nomL(l))}</p>${haz(i ? _('Toca a quien vive ahí.') : _('Escucha los tres datos.'))}<div class="quienes">${orden.map(q => `<button data-q="${q}" ${fuera.has(q) ? 'disabled class="ida"' : i ? '' : 'disabled'}>${im(q)}<q>${dato[q][0]}</q><small hidden>${dato[q][1]}</small></button>`).join('')}</div><button class="tx" id="otra">${_('Oír los datos otra vez')}</button>`, 'maletas');
@@ -149,25 +155,27 @@ JUEGO.reparto = async p => {
 };
 
 /* ── LO INESPERADO ── */
-let ULT = [];
+let ULT = [], RAROS_HOY = 0;
 const combo = o => `<span class="combo ${o[2] || ''}">${im(o[0])}${o[1] ? im(o[1], 'p') : ''}${o[3] ? `<b>${o[3]}</b>` : ''}</span>`;
+/* una por clase, nunca a la fuerza: se puede dejar para después */
 JUEGO.random = async p => {
+  if (window.PASO && RAROS_HOY >= 1 && !$('.pant')) return; RAROS_HOY++;
   const L = RAROS[p.de].map((r, i) => [r, p.de + '-' + i]).filter(x => !ULT.includes(x[1])), [r, id] = azar(L.length ? L : RAROS[p.de].map(r => [r, ''])); ULT = [...ULT, id].slice(-12); const [q, t, es, ops] = r, k = azar(['suena', 'cruza', 'alreves', 'rueda']);
-  verTicket(); narra(''); $('#globo').hidden = true; const E = document.createElement('div'); E.className = 'raro ' + k; E.innerHTML = `<div class="ry"></div><div class="rq">${k === 'cruza' || k === 'rueda' ? im(k === 'rueda' ? CURSO.rueda : 'pigeon', 'pasa') : ''}<div class="quien">${im(q === 'phone' ? 'phone' : q)}</div><p class="rt">${q === 'phone' ? _('Suena el teléfono') : azar([_('Interrupción'), _('Nadie esperaba esto'), _('Perdón, ¿qué?')])}</p><button class="gr" id="at">${q === 'phone' ? _('Contestar') : _('¿Qué dice?')}</button></div>`; $('#app').append(E);
-  fx(q === 'phone' ? 'timbre' : k === 'rueda' ? 'retumba' : 'grito'); await new Promise(z => { $('#at', E).onclick = () => { fx('toque'); z(); }; });
-  const mz = mezcla(ops.map((o, i) => [o, i])); $('.rq', E).innerHTML = `<p class="rt">${_('¿Cuál de los tres oíste?')}</p><p class="haz">${ic('mano')}<span>${_('Escucha la frase y toca su dibujo.')}</span></p><div class="fila"><button class="tx2" id="ro">${ic('son')} ${_('Otra vez')}</button><button class="tx2" id="rl">${ic('lento')} ${_('Lento')}</button><button class="tx2" id="rv">${_('Ver la frase')}</button></div><p class="fr" hidden>${esc(t)}</p><div class="tresop">${mz.map(([o, i]) => `<button data-i="${i}">${combo(o)}</button>`).join('')}</div><p class="oido" aria-live="polite"></p>`;
-  habla(q, t); $('#ro', E).onclick = () => habla(q, t); $('#rl', E).onclick = () => habla(q, t, true); $('#rv', E).onclick = () => { $('.fr', E).hidden = false; };
-  await new Promise(z => { $$('.tresop button', E).forEach(b => b.onclick = async () => { if (b.dataset.i !== '0') { fx('mal'); b.classList.add('no'); b.disabled = true; $('.fr', E).hidden = false; habla(q, t, true); return; } $$('.tresop button', E).forEach(x => x.disabled = true); b.classList.add('si'); calla(); fx('bien'); $('.fr', E).hidden = false; $('.oido', E).textContent = es; const s = document.createElement('button'); s.className = 'gr'; s.textContent = _('Volver a la historia'); s.onclick = () => { fx('toque'); z(); }; $('.rq', E).append(s); s.focus({ preventScroll: true }); }); }); calla(); E.remove();
+  verTicket(); narra(''); $('#globo').hidden = true; const E = document.createElement('div'); E.className = 'raro ' + k; E.innerHTML = `<div class="ry"></div><div class="rq">${k === 'cruza' || k === 'rueda' ? im(k === 'rueda' ? CURSO.rueda : 'pigeon', 'pasa') : ''}<div class="quien">${im(q === 'phone' ? 'phone' : q)}</div><p class="rt">${q === 'phone' ? _('Suena el teléfono') : azar([_('Interrupción'), _('Nadie esperaba esto'), _('Perdón, ¿qué?')])}</p><button class="gr" id="at">${q === 'phone' ? _('Contestar') : _('¿Qué dice?')}</button><button class="tx osc" id="paso">${_('Ahora no')}</button></div>`; $('#app').append(E);
+  fx(q === 'phone' ? 'timbre' : k === 'rueda' ? 'retumba' : 'grito'); if (await new Promise(z => { $('#at', E).onclick = () => { fx('toque'); z(0); }; $('#paso', E).onclick = () => { fx('toque'); z(1); }; })) { E.remove(); return; }
+  const mz = mezcla(ops.map((o, i) => [o, i])); $('.rq', E).innerHTML = `<p class="rt">${_('¿Cuál de los tres oíste?')}</p><p class="haz">${ic('mano')}<span>${_('Lee, escucha y toca su dibujo. Si no conoces una palabra, tócala.')}</span></p><div class="fila"><button class="tx2" id="ro">${ic('son')} ${_('Otra vez')}</button><button class="tx2" id="rl">${ic('lento')} ${_('Lento')}</button></div><p class="fr">${palabras(t)}</p><div class="tresop">${mz.map(([o, i]) => `<button data-i="${i}">${combo(o)}</button>`).join('')}</div><p class="oido" aria-live="polite"></p>`;
+  habla(q, t); $('#ro', E).onclick = () => habla(q, t); $('#rl', E).onclick = () => habla(q, t, true); $('.fr', E).onclick = v => { const w = v.target.closest('.pal'); if (w) traduce(w); };
+  await new Promise(z => { $$('.tresop button', E).forEach(b => b.onclick = async () => { if (b.dataset.i !== '0') { fx('mal'); b.classList.add('no'); b.disabled = true; habla(q, t, true); return; } $$('.tresop button', E).forEach(x => x.disabled = true); b.classList.add('si'); calla(); fx('bien'); $('.oido', E).textContent = es; const s = document.createElement('button'); s.className = 'gr'; s.textContent = _('Volver a la historia'); s.onclick = () => { fx('toque'); z(); }; $('.rq', E).append(s); s.focus({ preventScroll: true }); }); }); calla(); E.remove();
 };
 
 /* ── CHARLA: hablar de verdad ── */
 JUEGO.charla = async p => {
-  escenario({ f: p.f, q: p.q }); globo(''); narra(''); verTicket(); panel(`<p class="orden">${p.tx}</p>`, 'fino'); actua('j'); await respira(p.tx);
+  escenario({ f: p.f, q: p.q }); globo(''); narra(''); verTicket(); actua('j'); await sigue(`<p class="orden">${p.tx}</p>`, _('Empezar'));
   for (let i = 0; i < p.turnos.length; i++) {
     const t = p.turnos[i], q = t.q || p.q; escenario({ f: t.f || (q === 'earl' ? 'barra' : p.f), q }); globo(t.t, t.es, q); panel(`<p class="orden suave">${t.oye ? _('{0} habla con {1}…', NOMBRE(q), NOMBRE(t.oye[0])) : _('{0} te habla…', NOMBRE(q))}</p>`, 'fino'); await habla(q, t.t);
-    if (t.oye) { const [k, a, b] = t.oye; await espera(300); escenario({ f: p.f, q: k, cara: 'w' }); globo(a, b, k); await habla(k, a); await espera(900); continue; }
+    if (t.oye) { const [k, a, b] = t.oye; await espera(300); escenario({ f: p.f, q: k, cara: 'w' }); globo(a, b, k); await habla(k, a); await sigue(`<p class="orden suave">${esc(b)}</p>`); continue; }
     const j = await decir(t.r, { tx: t.tuyo || (t.r.length > 1 ? _('Elige tu respuesta y dila') : _('Contesta')), elige: 1 }); if (t.guarda) { S[t.guarda] = t.r[j][3]; guarda(); }
     if (t.ve) { escenario({ f: t.ve, q }); fx('puerta'); }
-    if (t.luego) { globo(t.luego[0], t.luego[1], q); panel('', 'fino'); await habla(q, t.luego[0]); if (t.nar) { panel(`<p class="sub">${esc(t.nar)}</p>`, 'franja'); await respira(t.nar); } else await espera(500); }
+    if (t.luego) { globo(t.luego[0], t.luego[1], q); panel('', 'fino'); await habla(q, t.luego[0]); if (t.nar) { panel(`<p class="sub">${esc(t.nar)}</p>`, 'franja'); await respira(t.nar); } else await respira(t.luego[1] || t.luego[0]); }
   }
 };
