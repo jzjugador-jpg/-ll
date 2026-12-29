@@ -1,4 +1,5 @@
-Object.assign(EN, {"Hoy no grito. Tengo las rodillas de gelatina. Pero la balsa está en el agua… ¿Subes conmigo?":"No shouting today. My knees are like jelly. But the raft is in the water… Will you get on with me?",
+Object.assign(EN, {"Alguien ha pintado en la balsa. Debajo de «La Peligrosa», ahora pone «La Nuestra».":"Someone has painted on the raft. Under “The Dangerous One” it now says “Ours”.",
+"Hoy no grito. Tengo las rodillas de gelatina. Pero la balsa está en el agua… ¿Subes conmigo?":"No shouting today. My knees are like jelly. But the raft is in the water… Will you get on with me?",
 "Buenos días. No he dormido, no he desayunado y no he gritado. Es un día histórico. ¿Subes?":"Good morning. I haven't slept, I haven't had breakfast and I haven't shouted. It's a historic day. Are you getting on?",
 "He guardado un sitio para ti. Aquí. A mi lado.":"I've saved a place for you. Here. Next to me.",
 "Es muy pronto. El Plátano mira su álbum. En la página uno hay un cromo blanco.":"It's very early. The Banana is looking at his album. On page one there's a white sticker.",

@@ -437,10 +437,10 @@
      "antes": "Los tres pasados por separado.",
      "puede": "Elige el pasado correcto al contar una historia larga.",
      "clases": [
-      "¿He ido o fui?",
-      "La máquina de los tres pasados",
-      "Ya había salido",
-      "Misión: el caso sin resolver"
+      "pasados-1-he-ido-o-fui",
+      "pasados-2-la-maquina-de-los-tres-pasados",
+      "pasados-3-ya-habia-salido",
+      "pasados-4-mision-el-caso-sin-resolver"
      ],
      "serie": {
       "id": "clic",
