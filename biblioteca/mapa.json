@@ -211,10 +211,10 @@
      "antes": "Presente regular y la hora.",
      "puede": "Cuenta su día entero seguido, con detalles.",
      "clases": [
-      "Me levanto, te levantas",
-      "El presente rebelde",
-      "¿Siempre, a veces o nunca?",
-      "Misión: un día en mi vida"
+      "rutina-1-me-levanto-te-levantas",
+      "rutina-2-el-presente-rebelde",
+      "rutina-3-siempre-a-veces-o-nunca",
+      "rutina-4-mision-un-dia-en-mi-vida"
      ]
     },
     {
@@ -226,10 +226,10 @@
      "antes": "Presente de los verbos frecuentes.",
      "puede": "Dice qué está pasando ahora mismo y cómo se siente.",
      "clases": [
-      "¡Estoy jugando!",
-      "¿Ser o estar?",
-      "¿Cómo te sientes?",
-      "Misión: la videollamada"
+      "ahora-1-estoy-jugando",
+      "ahora-2-ser-o-estar",
+      "ahora-3-como-te-sientes",
+      "ahora-4-mision-la-videollamada"
      ]
     },
     {
@@ -339,10 +339,10 @@
      "antes": "Me gusta, el pasado y pedir con educación.",
      "puede": "Se prueba ropa, explica cuál quiere, regatea y devuelve lo que no funciona.",
      "clases": [
-      "¿Me queda bien?",
-      "Algo, nada, nadie",
-      "El de rayas, la que no funciona",
-      "Misión: el mercadillo"
+      "compras-1-me-queda-bien",
+      "compras-2-algo-nada-nadie",
+      "compras-3-el-de-rayas-la-que-no-funciona",
+      "compras-4-mision-el-mercadillo"
      ]
     },
     {
