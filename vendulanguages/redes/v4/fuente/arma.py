@@ -102,16 +102,16 @@ def dos(b,t):
         elif ok is None: pega(b,L([[('esta no te la digo ',"white"),('🤐','white')]],78,'white',10),CX,1165,t,T0+4.75,-2)
         else: pega(b,L([[('¡'+op[ok]+'!',AM)]],80 if len(op[ok])<20 else 66,AM,10),CX,1165,t,T0+4.75,-2)
 # ── 3 · la luna ──
-S3=((.05,2.95,[['Anoche, alguien'],[('se comió la luna.',AM)]],108),(3.1,4.95,[['Y esta mañana, en una'],['panadería de París…']],82),(5.1,6.48,[[('apareció esto.',AM)]],112),(9.15,10.0,[['Y estás ',('tú.',AM)]],130),(10.05,11.5,[['Que ',('no hablas',AM)],[('francés.',AM)]],118),
+S3=((-1,2.95,[['Anoche, alguien'],[('se comió la luna.',AM)]],108),(3.1,4.95,[['Y esta mañana, en una'],['panadería de París…']],82),(5.1,6.48,[[('apareció esto.',AM)]],112),(9.15,10.0,[['Y estás ',('tú.',AM)]],130),(10.05,11.5,[['Que ',('no hablas',AM)],[('francés.',AM)]],118),
     (11.6,12.75,[['Para salir de aquí…']],92),(12.75,14.0,[['vas a tener'],['que ',('hablar.',AM)]],118),(14.1,14.9,[['Pero cuidado.']],112),(14.95,16.0,[['Lo que dices…']],112),(16.0,17.0,[[('SE CUMPLE',AM)]],150))
 def tres(b,t):
     for a,z,l,tam in S3:
-        if a<=t<z: pega(b,L([[x if isinstance(x,tuple) else (x,'white') for x in q] for q in l],tam,'white',11),W/2,1400,t,a)
+        if a<=t<z: pega(b,L([[x if isinstance(x,tuple) else (x,'white') for x in q] for q in l],tam,'white',11),W/2,1480 if 9<t<14 else 1400,t,a)
     if 14.3<=t<17: pega(b,L(["J'ai un chat dans la gorge."],58,NG,0,'white'),W/2,290,t,14.3); pega(b,L(['«tengo un gato en la garganta»'],50,'white',7,fn='tt700'),W/2,395,t,14.7)
     for a,z,n,s in ((6.5,7.333,'COLETTE','la panadera'),(7.333,8.167,'MARCEL','el mimo que no se calla'),(8.167,9,'ESCARGOT','inspector. muy lento')):
         pega(b,L([n],120,AM,11),W/2,1415,t,a,-3,z); pega(b,L([s],56,NG,0,'white',fn='tt700',pad=(24,14)),W/2,1530,t,a+.12,0,z)
     if 11.5<=t<14: [pega(b,L([w],s,'white',8,fn='sh'),x,y,t,a,g,op=.95) for w,s,x,y,a,g in (('Bonjour ?',84,300,330,11.7,-8),('Je suis…',84,770,440,12.1,6),('Euh…',84,330,540,12.5,-4))]
-    for a,n,s in ((17,'🇫🇷 FRANCÉS','se perdió la luna'),(18,'🇯🇵 JAPONÉS','siempre son las 5:55'),(19,'🇺🇸 INGLÉS','un pedido sin nombre'),(20,'🇻🇪 ESPAÑOL','se perdió la montaña')): pega(b,L([n],96,AM,11),W/2,290,t,a,0,a+1); pega(b,L([s],60,NG,0,'white',fn='tt700',pad=(24,14)),W/2,1450,t,a+.1,0,a+1)
+    for a,n,s in ((17,'🇫🇷 FRANCÉS','se perdió la luna'),(18,'🇯🇵 JAPONÉS','siempre son las 5:55'),(19,'🇺🇸 INGLÉS','un pedido sin nombre'),(20,'🇻🇪 ESPAÑOL','se perdió la montaña')): pega(b,L([n],96,AM,11),W/2,290,t,a,0,a+1); pega(b,L([s],60,NG,0,'white',fn='tt700',pad=(24,14)),W/2,405,t,a+.1,0,a+1)
     canta(b,t,'c8',21.55,['Ne me mange pas.'],'(no me comas)',1450,23,104)
     if t>=23: pega(b,L([['¿Quién se comió'],[('la luna?',AM)]] and [[('¿Quién se comió','white')],[('la luna?',AM)]],116),W/2,760,t,23.05); pega(b,L(LOGO,96,'white',9,fn='sh'),W/2,1120,t,23.5); pega(b,L(['juego gratis, link en el perfil'],54,NG,0,'white',fn='tt700',pad=(26,14)),W/2,1235,t,23.75)
 def dibujo(e,i):
