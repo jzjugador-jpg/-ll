@@ -57,6 +57,7 @@ function habla(q, t, e, dir = DIR, leng = LENG) {
     if (window.MUDO) { (window.DICHO ||= []).push(dir + clave(q, t) + (con ? '_jose' : '')); return setTimeout(fin, 40); }
     if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return setTimeout(fin, 700);            // todavía no has tocado nada: el teléfono no deja sonar
     if (!hay) return boca();
+    const r_ = A._r || 1; A._r = 0; A.preservesPitch = r_ === 1; A.defaultPlaybackRate = r_;                        // _r: la misma voz, más aguda o más grave, una sola vez
     A.src = `${dir}${clave(q, t)}${con ? '_' + nom : ''}.mp3`; A.onended = fin; A.onerror = () => { (window.FALTAN ||= new Set()).add(q + '|' + t); if (id === HAB) boca(); }; A.play().catch(x => { if (x.name === 'NotAllowedError') { subt(true); setTimeout(fin, 1600); } }); setTimeout(fin, 14000);
   });
 }

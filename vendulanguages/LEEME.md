@@ -64,7 +64,7 @@ Arrastrar, la mano que enseña, lo que tiembla o resbala y el momento «Me gusta
 
 Para grabar videos hay una broma escondida: `#broma` (inglés) y `#broma-es` (español), en `js/broma.js`. No sale en ningún menú.
 
-## Momentos exagerados (js/epico.js, js/locura.js y js/caos.js)
+## Momentos exagerados (js/epico.js, js/locura.js, js/caos.js y js/colmo.js)
 
 La misma frase, la misma acción y tres niveles cada vez peores, iguales en los cuatro idiomas:
 
@@ -76,3 +76,5 @@ La misma frase, la misma acción y tres niveles cada vez peores, iguales en los 
 - `hiela` · tengo frío: se congela todo, hasta el guía. En los mismos temas que `duele`.
 - `halla` · dónde está: metes al que busca encima, dentro o debajo; sale de todo, hay un universo adentro y a la tercera la casa se pone al revés. Inglés 6, español 6, francés 8 y japonés 8.
 - `tira` · de quién es: le llevas la cosa a su dueño; se estira como chicle, todas las del mundo se le pegan y a la tercera un sello lo marca todo. Inglés 7, español 13, francés 9 y japonés 9.
+- `compra` · me lo llevo / es muy caro: oyes el precio, miras tu plata (`hay`) y agarras la cosa o la devuelves; el precio se infla hasta explotar, quien vende se encoge con cada rebaja y al comprar te llevas todo, hasta la calle. Inglés 13, español 11, francés 10 y japonés 10. `revisa` comprueba que la cuenta dé.
+- `soy` · quién eres: te pones tu credencial; tu nombre cae en letras gigantes, todos se vuelven tú y a la tercera hay un planeta con tu nombre. Tema 1 de los cuatro.
