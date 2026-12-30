@@ -1,58 +1,70 @@
-/* ── EL JUEGO ── primero tú (tu nombre en la cartelera), luego la película de por qué estás aquí, el currículum donde marcas un idioma, el teléfono y el trabajo.
-   El menú es el propio lugar: entras y alguien está en un apuro. */
-const APP = $('#app'); let CUR = null, ACTOS = {}, TX = {};
+/* ── EL JUEGO ── cuatro pantallas y siempre el mismo camino: tu nombre → los boletos (idioma) → los temas → la clase.
+   Cada una tiene su dirección (#idiomas, #ja, #ja2), así que el botón de atrás del teléfono también sirve. */
+const APP = $('#app'), CAS = $('#cas'); let CUR = null, ACTOS = {}, TX = {};
 const carga = c => new Promise((r, x) => { if (window.CUR_?.[c]) return r(); const s = document.createElement('script'); s.src = `cursos/${c}/clases.js`; s.onload = r; s.onerror = x; document.head.append(s); });
-const LENGUAS = { en: ['Inglés', 'en-US'], fr: ['Francés', 'fr-FR'], ja: ['Japonés', 'ja-JP'], es: ['Español', 'es-VE'] };
-async function abreCurso(c) { await carga(c); CUR = CUR_[c]; ACTOS = CUR.actos; TX = CUR.tx; S.c = c; if (c === 'es') S.ui = 'en'; else S.ui = 'es'; guarda(); idioma(); DIR = `cursos/${c}/voz/`; LENG = LENGUAS[c][1]; GUIAQ = CUR.guia; EA = act(CUR.guiaImg); $('.nar', P).replaceChildren(EA); if (CX) CX.N = EA; navigator.serviceWorker?.controller?.postMessage({ curso: c }); }
-const idioma = () => { document.documentElement.lang = S.ui; $('#sub').textContent = _('Subtítulos'); botonMus($('#son')); $('#cas').setAttribute('aria-label', _('Volver al inicio')); };
-const dibuja = L => { const v = new Set(); JSON.stringify(L, (k, x) => { if (Array.isArray(x)) { if (x[0] === 'pon') v.add(x[4]?.q || x[1]); if (['viste', 'puf'].includes(x[0])) v.add(x[2]); if (x[0] === 'fun' || x[0] === 'f') v.add((/^[ps]_/.test(x[1]) ? '' : 'f_') + x[1]); } return x; }); v.delete(undefined); v.delete('f_diner'); v.forEach(q => { new Image().src = `img/${q}.webp`; [...(GEST[q] || '')].slice(0, 2).forEach(g => hoja(q, g)); [...(CARAS[q] || '')].forEach(k => new Image().src = `img/${q}-${k}.webp`); }); };
+const VOCES = { en: 'en-US', fr: 'fr-FR', ja: 'ja-JP', es: 'es-VE' };
+async function abreCurso(c) { await carga(c); CUR = CUR_[c]; ACTOS = CUR.actos; TX = CUR.tx; S.c = c; UIA = c === 'es' ? 'en' : 'es'; guarda(); idioma(); DIR = `cursos/${c}/voz/`; LENG = VOCES[c]; GUIAQ = CUR.guia; EA = act(CUR.guiaImg); $('.nar', P).replaceChildren(EA); APP.dataset.c = c; navigator.serviceWorker?.controller?.postMessage({ curso: c }); }
+const idioma = () => { document.documentElement.lang = UIA; $('#sub').textContent = _('Subtítulos'); botonMus($('#son')); };
+const dibuja = L => { const v = new Set(); JSON.stringify(L, (k, x) => { if (Array.isArray(x)) { if (x[0] === 'pon') v.add(x[4]?.q || x[1]); if (['viste', 'puf'].includes(x[0])) v.add(x[2]); if (x[0] === 'fun' || x[0] === 'f') v.add((/^[ps]_/.test(x[1]) ? '' : 'f_') + x[1]); if (x[0] === 'tea') x[2]?.forEach(w => w[0][0] !== '#' && v.add(w[0])); } return x; }); v.delete(undefined); v.delete('f_diner'); v.forEach(q => { new Image().src = `img/${q}.webp`; [...(GEST[q] || '')].slice(0, 2).forEach(g => hoja(q, g)); [...(CARAS[q] || '')].forEach(k => new Image().src = `img/${q}-${k}.webp`); }); };
 
-/* ── la cartelera: tú eres quien protagoniza ── */
+/* ── ir de una pantalla a otra ── */
+let ATRAS = null; CAS.onclick = () => { fx('toque'); ATRAS && ir(ATRAS); };
+const ir = d => { if (location.hash !== d) history.pushState(0, '', location.pathname + d); return ruta(); };
+/* deja la mesa limpia: calla las voces y suelta lo que estuviera a medias */
+function pantalla(v, atras, t) { VIDA++; calla(); quitaG(); apaga(); limpia(); window.RESP = window.MAL = null; $$('.tea,.confeti,.salta,.scr', APP).forEach(e => e.remove()); APP.classList.remove('conguia'); APP.removeAttribute('data-oculta'); monta(); E.dataset.clima = ''; APP.dataset.v = v; ATRAS = atras; if (t) { $('span', CAS).textContent = _(t); CAS.setAttribute('aria-label', _(t)); } scrollTo(0, 0); }
+async function ruta(extra) {
+  const m = /^#(en|es|fr|ja)([1-8])?$/.exec(location.hash); if (!S.n) return cartelera(); if (m) { await abreCurso(m[1]); return m[2] && CUR.clases[m[2] - 1] ? clase(+m[2] - 1) : temas(extra); }
+  if (location.hash === '#idiomas') return boletos(); if (location.hash === '#nombre' || !S.c) return S.c || location.hash === '#nombre' ? cartelera() : boletos(); history.replaceState(0, '', location.pathname + '#' + S.c); await abreCurso(S.c); return temas(extra);
+}
+addEventListener('popstate', () => ruta());
+const seccion = (cl, h) => { const D = document.createElement('section'); D.className = 'scr ' + cl; D.innerHTML = h; APP.append(D); return D; };
+
+/* ── 1 · tu nombre en la cartelera ── */
 async function cartelera() {
-  APP.dataset.v = 'inicio'; const D = document.createElement('section'); D.className = 'ini'; const pinta = () => { idioma(); $('.pro_ span', D).textContent = _('Protagonista'); n.placeholder = _('Tu nombre'); n.setAttribute('aria-label', _('Tu nombre')); $('.gr', D).setAttribute('aria-label', _('Listo')); $$('[data-ui]', D).forEach(b => b.setAttribute('aria-pressed', b.dataset.ui === S.ui)); };
-  D.innerHTML = `<div class="mar_"><h1>Vendu<br>Languages</h1><form class="pro_" autocomplete="off"><span></span><div><input id="nom" maxlength="16" autocomplete="given-name" autocapitalize="words" enterkeyhint="done"><button class="gr">${FLE}</button></div></form></div><div class="hab"><button data-ui="es" lang="es">Hablo español</button><button data-ui="en" lang="en">I speak English</button></div>`; APP.append(D); const n = $('#nom', D); n.value = S.n || viejo(); pinta();
-  $$('[data-ui]', D).forEach(b => b.onclick = () => { S.ui = b.dataset.ui; fx('toque'); pinta(); }); window.RESP = $('.gr', D);
-  await new Promise(r => { $('form', D).onsubmit = v => { v.preventDefault(); const t = n.value.replace(/[<>{}[\]]/g, '').trim().split(/\s+/)[0]; if (!t) { fx('blando'); mueve(n, [{ transform: 'none' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'none' }], { duration: 260 }); n.focus(); return; } S.n = t[0].toUpperCase() + t.slice(1); n.blur(); r(); }; });
-  window.RESP = null; S.c = ''; guarda(); scrollTo(0, 0); Musica.empieza(); fx('magia'); return D;
+  UIA = S.ui; delete APP.dataset.c; pantalla('inicio'); const D = seccion('ini', `<div class="mar_"><h1>Vendu<br>Languages</h1><form class="pro_" autocomplete="off"><span></span><div><input id="nom" maxlength="16" autocomplete="given-name" autocapitalize="words" enterkeyhint="done"><button class="gr">${FLE}</button></div></form></div><div class="hab"><button data-ui="es" lang="es">Hablo español</button><button data-ui="en" lang="en">I speak English</button></div>`), n = $('#nom', D);
+  const pinta = () => { idioma(); $('.pro_ span', D).textContent = _('Protagonista'); n.placeholder = _('Tu nombre'); n.setAttribute('aria-label', _('Tu nombre')); $('.gr', D).setAttribute('aria-label', _('Listo')); $$('[data-ui]', D).forEach(b => b.setAttribute('aria-pressed', b.dataset.ui === S.ui)); }; n.value = S.n || viejo(); pinta();
+  $$('[data-ui]', D).forEach(b => b.onclick = () => { S.ui = UIA = b.dataset.ui; fx('toque'); pinta(); }); window.RESP = $('.gr', D);
+  $('form', D).onsubmit = async v => { v.preventDefault(); const t = n.value.replace(/[<>{}[\]]/g, '').trim().split(/\s+/)[0]; if (!t) { fx('blando'); mueve(n, [{ transform: 'none' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'none' }], { duration: 260 }); n.focus(); return; } S.n = t[0].toUpperCase() + t.slice(1); n.blur(); guarda(); Musica.empieza(); fx('magia'); D.classList.remove('scr'); ir('#idiomas'); await mueve(D, [{ transform: 'none' }, { transform: 'translateY(-100%)' }], { duration: 700, easing: 'ease-in-out', fill: 'forwards' }); D.remove(); };
 }
 /* el nombre que ya habías puesto en la versión anterior */
 const viejo = () => { for (const k of ['vendulanguages-1', 'vendulanguages-fr-1', 'vendulanguages-ja-1', 'vendulanguages-es-1']) try { const o = JSON.parse(localStorage.getItem(k)); if (o?.n && typeof o.n === 'string') return o.n.slice(0, 16); } catch { } return ''; };
-/* ── la película: quién eres y por qué mentiste ── */
-async function pelicula(D) {
-  APP.dataset.v = 'peli'; DIR = 'voz/'; GUIAQ = 'narra'; EA = act('yo'); $('.nar', P).replaceChildren(EA); monta(); const s = document.createElement('button'); s.className = 'salta'; s.textContent = _('Saltar'); APP.append(s); let corta; const fuera = new Promise(r => { corta = r; }); s.onclick = () => { fx('toque'); corta(); };
-  dibuja(PELI[S.ui]); const una = PELI[S.ui], va = (async () => { for (const p of una) { if (!s.isConnected) return; await paso(p); } })(); await espera(80); await mueve(D, [{ transform: 'none' }, { transform: 'translateY(-100%)' }], { duration: 800, easing: 'ease-in-out', fill: 'forwards' }); D.remove(); await Promise.race([va, fuera]); s.remove(); calla(); quitaG(); limpia();
-}
-/* ── el escritorio: la casilla que marcas es el idioma que vas a aprender ── */
-async function escritorio(corto) {
-  APP.dataset.v = 'cv'; if (corto) { DIR = 'voz/'; GUIAQ = 'narra'; EA = act('yo'); $('.nar', P).replaceChildren(EA); monta(); } CX.N = EA; const L = S.ui === 'en' ? ['es'] : ['en', 'fr', 'ja'], D = document.createElement('section'); D.className = 'cv';
-  D.innerHTML = `<div class="mesa"></div><div class="hoj"><div class="foto">${im('yo')}</div><p class="nm">${esc(S.n)}</p><div class="fis">${L.map(c => `<button type="button" class="fi" data-c="${c}"><i></i><b>${_(LENGUAS[c][0])}</b></button>`).join('')}</div></div>`; APP.append(D); const H = $('.hoj', D); fx('viento'); await mueve(H, [{ transform: 'translateY(130%) rotate(8deg)' }, { transform: 'none' }], { duration: 520 });
-  if (!corto) await guia(TXI[S.ui].cv); await guia(TXI[S.ui].cual); luz($('.fis', D), L.length === 1 ? 1 : 0); const f = await toca(D, '.fi', $(`[data-c="${window.IDIOMA || L[0]}"]`, D)), c = f.dataset.c; f.classList.add('x'); $$('.fi', D).forEach(x => x.disabled = true); fx('sello'); limpia(); await espera(650);
-  const nuevo = !S.h[c]; if (nuevo) await guia(TXI[S.ui].nadie); await abreCurso(c); limpia();
-  if (!nuevo) { lugar(); return cae(D); }
-  /* suena el teléfono: te dieron el trabajo */
-  fx('viento'); await mueve(H, [{ transform: 'none' }, { transform: 'translateX(-130%) rotate(-12deg)' }], { duration: 420, easing: 'ease-in', fill: 'forwards' }); H.remove(); D.insertAdjacentHTML('beforeend', `<button class="tel" aria-label="${_('Contestar el teléfono')}"><i></i><i></i>${im('phone')}</button>`); const T = $('.tel', D); fx('ring'); const R = setInterval(() => fx('ring'), 2200); await espera(300); luz(T); await toca(D, '.tel', T); clearInterval(R); T.classList.add('des'); T.disabled = true; fx('blando');
-  APP.classList.add('conguia'); D.insertAdjacentHTML('beforeend', `<div class="quien">${im(CUR.guiaImg)}</div>`); mueve($('.quien', D), [{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 520 }); mueve(EA, [{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 480 }); await espera(420); await corre(CUR.llama); limpia(); lugar(0, D);
-}
-/* la mesa se cierra como un ojo y ya estás allá */
-const cae = async D => { await espera(60); fx('viento'); await mueve(D, [{ clipPath: 'circle(75% at 50% 50%)' }, { clipPath: 'circle(0% at 50% 50%)' }], { duration: 700, easing: 'ease-in', fill: 'forwards' }); D.remove(); };
 
-/* ── EL LUGAR ── es el menú: la clase que toca ya está pasando. Abajo, la gente a la que ayudaste */
-async function lugar(k = S.h[S.c] || 0, D) {
-  const hechas = S.h[S.c] || 0, C = CUR.clases[k] || CUR.fin, fin = !CUR.clases[k], repite = k < hechas; APP.dataset.v = 'lugar'; APP.classList.add('conguia'); calla(); quitaG(); limpia(); monta(); E.dataset.clima = ''; dibuja(C); Musica.pon(C.mus || 'noche'); window.CLASE = k;
-  const base = () => { CX.b.innerHTML = `<div class="ayu">${CUR.clases.slice(0, hechas).map((c, i) => `<button data-k="${i}" aria-label="${_('Otra vez')}: ${esc(c.n)}">${im(c.cara)}<b>${esc(c.n)}</b></button>`).reverse().join('')}<button class="otro">${im('telefono')}<b>${_('Otro idioma')}</b></button></div>`; };
-  const abre_ = corre(C.ini); if (D) { await espera(120); await cae(D); } await abre_; if (repite) { await guia(C.e); luz(CX.O[C.toca]); } else { if (hechas) base(); await guia(C.e); if (!fin) luz(CX.O[C.toca]); }
-  const meta = CX.O[C.toca]; if (!fin) { meta.classList.add('tocable'); meta.tabIndex = 0; meta.setAttribute('role', 'button'); } window.LISTO = fin;
-  const b = await toca(APP, '.tocable,.ayu button', fin ? $('.ayu button') : meta); Musica.empieza(); if (b.matches('.otro')) { APP.classList.remove('conguia'); limpia(); return escritorio(1); } if (b.dataset.k) return lugar(+b.dataset.k);
-  meta.classList.remove('tocable'); meta.removeAttribute('role'); limpia(); quitaG(); APP.dataset.v = 'clase'; await corre(C.s);
-  S.h[S.c] = Math.max(hechas, k + 1); guarda(); window.HECHA = k + 1; confeti(); fx('bien'); anima(EA, 'j'); await guia(C.f); if (C.mic) await voz(C.mic); await sigue(); calla(); lugar(repite ? undefined : k + 1);
+/* ── 2 · los boletos: cada idioma es un viaje ── */
+function boletos() {
+  UIA = S.ui; idioma(); delete APP.dataset.c; pantalla('boletos', '#nombre', S.n); CAS.setAttribute('aria-label', _('Cambiar tu nombre')); Musica.pon('dia'); const mio = c => (c === 'es' ? 'en' : 'es') === S.ui, L = Object.keys(VIAJES).sort((a, b) => mio(b) - mio(a));
+  const D = seccion('bol', `<h1>${_('¿Qué idioma quieres aprender?')}</h1><div class="bos">${L.map((c, i) => { const v = VIAJES[c], h = (S.h[c] || []).length, n = v.temas.length; return `<button class="bo" data-c="${c}" style="--i:${i};--g:${[-1.2, .9, -.6, 1.3][i]}deg"><span class="fo_">${im(v.fo, 'lu')}${im(v.cara, 'ca_')}</span><span class="dat"><b>${_(v.len)}</b><i>${_(v.lu)}<br>${_('con')} ${v.con}</i>${mio(c) ? '' : `<em>${_(c === 'es' ? 'Explicado en inglés' : 'Explicado en español')}</em>`}</span><span class="tal"><b>${h ? `${h}/${n}` : n}</b><i>${_(h ? 'hechos' : 'temas')}</i></span></button>`; }).join('')}</div>`);
+  window.RESP = $(`[data-c="${window.IDIOMA || L[0]}"]`, D);
+  $$('.bo', D).forEach(b => b.onclick = async () => { if (D.dataset.ya) return; D.dataset.ya = 1; window.RESP = null; const c = b.dataset.c, v = VIDA; Musica.empieza(); fx('sello'); b.classList.add('va'); const nuevo = !S.h[c]; await Promise.all([abreCurso(c), mueve($('.tal', b), [{ transform: 'none' }, { transform: 'translate(70px,40px) rotate(38deg)', opacity: 0 }], { duration: 520, fill: 'forwards', easing: 'ease-in' })]); await sigo(v); fx('viento'); await mueve(b, [{ transform: `rotate(var(--g))` }, { transform: 'translateY(-60vh) rotate(-14deg) scale(.7)' }], { duration: 420, easing: 'ease-in', fill: 'forwards' }); await sigo(v); if (nuevo) return viaje(c); ir('#' + c); });
 }
-$('#cas').onclick = () => { fx('toque'); location.reload(); };
+/* la primera vez en cada lugar: una película corta, el currículum y la llamada de quien te va a enseñar */
+async function viaje(c) {
+  history.pushState(0, '', location.pathname + '#' + c); pantalla('peli'); const v = VIDA, s = document.createElement('button'), T = PELI[c], quien = GUIAQ; s.className = 'salta'; s.textContent = _('Saltar'); APP.append(s); GUIAQ = 'narra'; dibuja(T.pasos); const YO = act('yo'); CX.N = YO;
+  const fin = () => { S.h[c] ||= []; guarda(); GUIAQ = quien; }, va = (async () => {
+    await corre(T.pasos); limpia(); const D = seccion('cv', `<div class="mesa"></div><div class="hoj"><div class="foto">${im('yo')}</div><p class="nm">${esc(S.n)}</p><div class="fis"><p class="fi"><i></i><b>${UIA === 'en' ? 'I speak Spanish' : 'Hablo ' + VIAJES[c].len.toLowerCase()}</b></p></div></div>`), H = $('.hoj', D); fx('viento'); mueve(H, [{ transform: 'translateY(130%) rotate(8deg)' }, { transform: 'none' }], { duration: 520 }); setTimeout(() => { $('.fi', D).classList.add('x'); fx('sello'); }, 1300 / RAP); await guia(T.fin[0]); await guia(T.fin[1]); limpia();
+    mueve(H, [{ transform: 'none' }, { transform: 'translateX(-130%) rotate(-12deg)' }], { duration: 420, easing: 'ease-in', fill: 'forwards' }); D.insertAdjacentHTML('beforeend', `<button class="tel" aria-label="${_('Contestar el teléfono')}"><i></i><i></i>${im('phone')}</button>`); const Te = $('.tel', D); fx('ring'); const R = setInterval(() => Te.isConnected ? fx('ring') : clearInterval(R), 2200); await espera(500); await sigo(v); luz(Te); await toca(D, '.tel', Te); clearInterval(R); await sigo(v); Te.remove(); fx('blando');
+    GUIAQ = quien; const Q = document.createElement('div'); Q.className = 'quien'; const N = act(CUR.guiaImg); Q.append(N); D.append(Q); CX.N = N; mueve(Q, [{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 520 }); await espera(420); await corre(CUR.llama);
+  })();
+  await Promise.race([va, new Promise(r => { s.onclick = () => { fx('toque'); r(); }; })]); await sigo(v); fin(); temas();
+}
 
-/* ── empezar ── */
-(async () => {
-  idioma(); const m = /^#(en|es|fr|ja)(\d)$/.exec(location.hash); if (m && S.n) { monta(); await abreCurso(m[1]); return lugar(+m[2] - 1); }
-  const q = new URLSearchParams(location.search).get('c'); if (LENGUAS[q] && S.c !== q) { history.replaceState(0, '', location.pathname); if (S.n && S.h[q] !== undefined) { monta(); await abreCurso(q); return lugar(); } S.ui = q === 'es' ? 'en' : 'es'; }         // enlace directo a un idioma: ?c=es
-  if (!q && S.n && S.c && S.h[S.c] || q && q === S.c && S.n && S.h[q]) { monta(); await abreCurso(S.c); return lugar(); }
-  const D = await cartelera(); await pelicula(D); await escritorio();
-})();
+/* ── 3 · los temas: todos a la vista, y todos abiertos ── */
+async function temas(rec) {
+  const c = S.c, V = VIAJES[c], H = S.h[c] || [], nueva_ = !H.length && !localStorage[CURSO.llave + '-visto-' + c]; pantalla('temas', '#idiomas', 'Idiomas'); Musica.pon('dia'); const v = VIDA; window.LISTO = H.length === V.temas.length;
+  const D = seccion('tem', `<header><div><h1>${_(V.len)}</h1><p>${_('Elige un tema')}</p></div><div class="gui"></div></header><div class="lis">${V.temas.map(([q, ab, ca, fo, le], i) => `<button class="tm${i % 2 ? ' d' : ''}${H.includes(i) ? ' ok' : ''}${rec === i ? ' rec' : ''}" data-k="${i}" style="--i:${i}"><span class="ven">${im(fo, 'lu')}</span><span class="qui">${im(ca)}</span><span class="tx"><b>${esc(q)}</b><i>${esc(le)}</i><small>${esc(ab)}</small></span>${H.includes(i) ? `<span class="sel" aria-label="${_('Hecho')}"><svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>` : ''}</button>`).join('')}</div>`);
+  const G = act(CUR.guiaImg); $('.gui', D).append(G); const B = $$('.tm', D); window.RESP = B.find(b => !H.includes(+b.dataset.k)) || B[0]; if (rec >= 0) { B[rec].scrollIntoView({ block: 'center' }); setTimeout(() => VIDA === v && fx('sello'), 500 / RAP); }
+  B.forEach(b => b.onclick = async () => { if (D.dataset.ya) return; D.dataset.ya = 1; window.RESP = null; Musica.empieza(); fx('toque'); calla(); b.classList.add('va'); fx('viento'); const r = b.getBoundingClientRect(), o = APP.getBoundingClientRect(), k = +b.dataset.k; dibuja(CUR.clases[k]); await espera(260); if (v !== VIDA) return; D.classList.remove('scr'); ir('#' + c + (k + 1)); await mueve(D, [{ clipPath: 'inset(0)', opacity: 1 }, { clipPath: `inset(${r.top - o.top}px 0 ${o.bottom - r.bottom}px)`, opacity: 1, offset: .6 }, { clipPath: `inset(${r.top - o.top + r.height / 2}px 0 ${o.bottom - r.bottom + r.height / 2}px)`, opacity: 1 }], { duration: 520, easing: 'ease-in-out', fill: 'forwards' }); D.remove(); });
+  if (nueva_) { try { localStorage[CURSO.llave + '-visto-' + c] = 1; } catch { } await espera(700); if (v === VIDA && !D.dataset.ya) { G.classList.add('dice_'); await habla(GUIAQ, TX.temas, G, DIR, UIA === 'en' ? 'en-US' : 'es-419'); G.classList.remove('dice_'); } }
+}
+
+/* ── 4 · la clase ── alguien está en un apuro: lo tocas, te enseñan las palabras y con ellas lo ayudas */
+async function clase(k) {
+  const c = S.c, C = CUR.clases[k], H = S.h[c] ||= []; pantalla('clase', '#' + c, 'Temas'); const v = VIDA; APP.classList.add('conguia'); mueve(EA, [{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 480 }); dibuja([C.ini, C.s]); Musica.pon(C.mus || 'noche'); window.CLASE = k;
+  await corre(C.ini); await guia(C.e); const meta = CX.O[C.toca]; meta.classList.add('tocable'); meta.tabIndex = 0; meta.setAttribute('role', 'button'); luz(meta); await toca(E, '.tocable', meta); Musica.empieza(); meta.classList.remove('tocable'); meta.removeAttribute('role'); limpia(); quitaG(); await corre(C.s); await sigo(v);
+  const antes = H.length; if (!H.includes(k)) H.push(k); guarda(); window.HECHA = k + 1; confeti(); fx('bien'); anima(EA, 'j'); await guia(C.f); if (C.mic) await voz(C.mic); await sigue(CX, _('Temas')); await sigo(v);
+  if (H.length === CUR.clases.length && antes < H.length) { pantalla('clase', '#' + c, 'Temas'); APP.classList.add('conguia'); const f = CUR.fin, z = VIDA; Musica.pon(f.mus); await corre(f.ini); await guia(f.e); await sigue(CX, _('Temas')); await sigo(z); }
+  history.replaceState(0, '', location.pathname + '#' + c); temas(k);
+}
+
+/* ── empezar ── ?c=es: enlace directo a un idioma */
+(() => { const q = new URLSearchParams(location.search).get('c'); if (VIAJES[q]) { if (!S.n) S.ui = q === 'es' ? 'en' : 'es'; history.replaceState(0, '', location.pathname + (S.n ? S.h[q] ? '#' + q : '#idiomas' : '')); } ruta(); })();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
