@@ -1,0 +1,40 @@
+# ── QUINTA TANDA: «Me gusta / No me gusta». Las cosas enamoradas, el basurero que se las traga y lo que se rompe. Lo carga dibujos.py ──
+def poli(P, y, c, luz=0, g=.05):
+    """una lámina recortada de frente: trozos de vidrio"""
+    import bmesh
+    me = bpy.data.meshes.new('pl'); o = bpy.data.objects.new('pl', me); bpy.context.collection.objects.link(o); bm = bmesh.new(); bm.faces.new([bm.verts.new((x, y, z)) for x, z in P]); bm.normal_update(); bm.to_mesh(me); bm.free(); me.materials.append(mat(c, luz=luz)); m = o.modifiers.new('s', 'SOLIDIFY'); m.thickness = g; return o
+def amada_(y, z, e=1, ax=1.15, az=-.35):
+    """ojos caídos con pestañas, cachetes, labios y guantes abiertos para el abrazo"""
+    for s in (-1, 1):
+        x = s * .34 * e; bola(x, y, z, .27 * e, W, (1, .5, 1.1), brillo=.12); bola(x - s * .04 * e, y - .13 * e, z + .03 * e, .16 * e, '#5A2E1A', (1, .4, 1.1), brillo=.1); bola(x + .05 * e, y - .2 * e, z + .1 * e, .055 * e, W, (1, .5, 1), luz=1)
+        bola(x, y - .03 * e, z + .17 * e, .285 * e, '#C9577E', (1, .6, .55))
+        [tubo([(x + s * d * e, y - .12 * e, z + .12 * e), (x + s * (d + .16) * e, y - .16 * e, z + (.3 + i * .07) * e)], .024 * e, N) for i, d in enumerate((.22, .12, .0))]
+        bola(s * .56 * e, y + .04, z - .36 * e, .15 * e, '#F2728E', (1, .4, .7))
+        tubo([(s * ax, 0, z + az), (s * (ax + .4), -.2, z + az + .05), (s * (ax + .55), -.35, z + az + .5)], .1, N); bola(s * (ax + .55), -.36, z + az + .6, .19, W)
+    [bola(s * .09 * e, y - .1 * e, z - .4 * e, .11 * e, '#D22F45', (1.1, .6, .75), brillo=.12) for s in (-1, 1)]; bola(0, y - .08 * e, z - .48 * e, .13 * e, '#D22F45', (1.1, .6, .6), brillo=.12)
+def _am(n, f, *c, al=4.7, cz=.1):
+    def g(k): f(); amada_(*c)
+    D['am_' + n] = (g, '', 520, 520, al, (0, 0, cz), {})
+_am('coffee', coffee, -1.08, .0, 1.05, 1.1); _am('icecream', icecream, -.87, .5, 1.05, .95, -.3); _am('sun', sun, -.62, .05, 1.25, 1.35, -.2)
+_am('fish', lambda: (bola(0, 0, 0, 1.15, '#EF8354', (1.25, .8, 1.05)), [cil(s * .35, .5, 1.25, .1, .7, '#D9622F', .03, (0, s * 22, 0), .3) for s in (-1, 0, 1)], [cil(s * .5, 0, -1.3, .14, .5, '#D9622F', .05, (0, s * -30, 0), .42) for s in (-1, 1)], caja(0, -.86, -.95, .26, .1, .2, AZUL, .04), caja(0, -.8, -1.4, .36, .1, .7, AZUL, .08)), -.8, .3, 1.15, 1.3, -.4, cz=.1)
+_am('arepita', lambda: (arepa_(0, 0, 0, 2.7, 1)), -1.32, .15, 1.05, 1.35, -.2, al=4.4, cz=.1)
+@dib(520, 640, 5.9, (0, 0, .45), ('', '-b'))
+def basura(k):
+    C, O = '#7F9296', '#5C6D72'; cil(0, 0, -.9, 1.0, 2.5, C, .06, r2=1.22, brillo=.25); [cil(1.12 * math.sin(a), -1.12 * math.cos(a), -.95, .06, 2.0, O, .03, brillo=.25) for a in (i * .42 - 1.68 for i in range(9)) if abs(a) > .9]; aro(0, 0, .35, 1.24, .1, O, brillo=.25); aro(0, 0, -2.1, 1.02, .08, O, brillo=.25)
+    ojos(-1.1, -.25, .4, .24, k, '#3F8F5A', '#93A6AA', .5 if k == '' else .1); cejas(-1.2, .12, .4, .24, '#3A474B', k, .06, .08)
+    if k == '-b': cil(0, 0, .37, 1.15, .06, '#2A1216', .01); bola(0, -.55, .42, .62, '#D9455A', (1, .9, .3)); tubo([(.2, -1.0, .45), (.72, -1.05, .25), (.82, -1.1, -.75)], .22, '#D9455A'); cil(.2, .85, 1.55, 1.3, .16, C, .06, (68, 0, 0), brillo=.25); aro(.2, .72, 1.6, .26, .06, O, (0, 90, 0))
+    else: cil(0, 0, .5, 1.32, .16, C, .06, (0, 4, 0), brillo=.25); aro(0, 0, .66, .3, .07, O, (90, 0, 0)); tubo([(-.4, -1.24, -.85), (0, -1.3, -.78), (.42, -1.24, -.9)], .06, '#3A474B')
+    [bola(s * .55, -.5, -2.2, .24, '#C93A26', (1, 1.4, .6)) for s in (-1, 1)]; tubo([(.95, -.3, .5), (1.35, -.7, .2), (1.3, -.8, -.3)], .13, '#F2C14E'); bola(-1.0, -.62, .5, .2, '#6FAE5A', (1.4, .6, .6))
+@dib(420, 440, 4.4)
+def ventrota(k):
+    caja(0, .1, .1, 2.6, .24, 2.9, W, .08); caja(0, .0, .1, 2.2, .1, 2.5, '#12232B', .02)
+    for i in range(13): a = i / 13 * math.tau; r = .55 + (i * 7 % 5) * .07; q = [(1.1 * max(-1, min(1, 1.5 * math.cos(a + d))), .1 + 1.25 * max(-1, min(1, 1.5 * math.sin(a + d)))) for d in (-.17, .17)]; poli(q + [(r * math.cos(a), .1 + r * math.sin(a))], -.07, '#9ADCF2', .35, .04)
+    caja(0, -.2, -1.45, 2.9, .5, .16, W, .05); [caja(s * 1.25, -.16, .35, .5, .12, 2.5, '#E8694A', .08, (0, s * 11, 0), tx='tela') for s in (-1, 1)]; tubo([(-1.6, -.18, 1.8), (1.6, -.18, 1.4)], .06, '#C9A25A')
+@dib(300, 300, 2.4)
+def vidrio(k): poli([(-.8, -.6), (.3, -.9), (.9, .2), (-.1, .95)], 0, '#9ADCF2', .35, .1); poli([(-.55, -.4), (-.35, -.5), (.15, .55), (0, .65)], -.08, W, .6, .02)
+@dib(760, 170, 6.6, (0, 0, -.3))
+def charco(k): [bola(x, y, -.3, r, c, (1.5, 1, .2), brillo=.08) for x, y, r, c in ((0, 0, 1.6, '#F6B8C4'), (-1.7, .1, .8, '#F6B8C4'), (1.8, -.1, .95, '#F6B8C4'), (.5, -.5, .7, CREMA), (-1, -.4, .5, CREMA))]; bola(-.2, -1.0, .1, .24, ROJO, brillo=.1)
+@dib(420, 460, 3.6)
+def rosa(k):
+    tubo([(.1, 0, .2), (.0, 0, -.7), (.2, 0, -1.5)], .08, '#4F8C50'); [bola(x, 0, z, .3, '#4F8C50', (1.3, .4, .5), (0, r, 0)) for x, z, r in ((.45, -.7, -30), (-.3, -1.0, 30))]
+    bola(.1, 0, .75, .55, '#C8283E'); [aro(.1 + .1 * math.sin(i), -.1 * math.cos(i), .75 + i * .1, .5 - i * .09, .13, ('#E0405A', '#C8283E')[i % 2], (12 * math.sin(i * 2), 14 * math.cos(i * 2), 0), brillo=.3) for i in range(5)]; [bola(.1 + .5 * math.sin(a), -.35 * math.cos(a), .5, .38, '#D6334C', (1, .7, 1)) for a in (0, 1.3, 2.6, 3.9, 5.2)]
