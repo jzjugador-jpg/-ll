@@ -84,3 +84,9 @@ Verticales, 1080×1920, con música propia y unos segundos de pantalla real. Fue
    Texto: ¿cómo canta el gallo en tu país? 🐓👇 · #idiomas #japones #frances #curiosidades
 
 Cómo comparar: uno cada dos días, a la misma hora, y a las 48 horas anotar tiempo promedio de reproducción, envíos, comentarios y visitas al perfil.
+
+## Cuarta tanda (v7/): lo que dices, se cumple
+
+`no-puedo-creer.mp4` (30 s, vertical, 1080×1920). Todo lo que se ve es la app en uso. Fuentes en `v7/fuente/`: graba.mjs (toma la pantalla) → voz.py → musica.py → final.mjs → arma.py.
+   Texto: le dije que soy una gallina y mira 🐔 ¿a quién se lo mandas? · #ingles #aprenderingles #idiomas #humor
+   Primer comentario, fijado: ¿qué frase le dirías tú?
