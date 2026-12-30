@@ -1,8 +1,8 @@
 /* ── LOS GESTOS ── arrastrar, la mano que enseña y el momento «Me gusta / No me gusta».
    En las clases:  en('id', 'frase', 'significa', { a: 'otro' })    se arrastra hasta otro (o se toca, da lo mismo) · a: [x, y] se jala hacia ese lado
-                   gus('dibujo', [sí, significa, corto], [no, …], { ok: 'si|no', quien, e })   lo abrazas o lo tiras. Sin «ok» no hay error: es tu gusto
+                   gus('dibujo', [sí, significa, corto], [no, …], { ok: 'si|no', quien, habla, e })   lo abrazas o lo tiras. Sin «ok» no hay error: es tu gusto
                    sacude(ms) tiembla todo · patina() el sitio resbala · grita('frase', 'significa', 'si|no') la frase en grande */
-const AMA = { coffee: 'am_coffee', icecream: 'am_icecream', sun: 'am_sun', fish: 'am_fish', arepita: 'am_arepita', coco: 'coco' }, ROTO = { a: 'window', b: 'ventrota', c: 'vidrio' }, SITIO = { ocaso: 'f_ocaso', espacio: 'f_espacio', playa: 'f_playa' };
+const AMA = { coffee: 'am_coffee', icecream: 'am_icecream', sun: 'am_sun', fish: 'am_fish', arepita: 'am_arepita', coco: 'coco', apple: 'am_apple', pancakes: 'am_pancakes', sandwich: 'sandwich' }, ROTO = { a: 'window', b: 'ventrota', c: 'vidrio' }, SITIO = { ocaso: 'f_ocaso', espacio: 'f_espacio', playa: 'f_playa' };
 const centro = (e, b) => { const r = rect(e, b); return [r.x + r.w / 2, r.y + r.h / 2]; }, mezcla = (a, b, t) => a + (b - a) * t;
 /* ── arrastrar ── b sigue al dedo; al soltarlo, «suelta» dice si vale. Si no vale, regresa a su sitio como un resorte */
 function arrastra(zona, sel, suelta, puede = () => true, sigue_) {
@@ -108,7 +108,7 @@ async function gusto(q, si, no, o = {}) {
     clearInterval(t); apaga(); window.RESP = window.MAL = null; await sigo(v); cx.b.replaceChildren(); [S_, N_].forEach(b => b.classList.remove('ya'));
     if (!o.ok || o.ok === r) break; cara(bin); fx('blando'); anima(pe, 'n') || anima(pe, 's'); coloca(e, { x: 50, y: 13 }); await guia(o.e, cx);
   }
-  C.remove(); calla(); const [f, es] = r === 'si' ? si : no, di = () => grita(f, es, r, pe.dataset.voz || quien, pe);
+  C.remove(); calla(); const [f, es] = r === 'si' ? si : no, di = () => o.habla ? grita(f, es, r, o.habla) : grita(f, es, r, pe.dataset.voz || quien, pe);
   if (r === 'si') { cx.am = (cx.am || 0) + 1; await ama(e, quien, cx.am, di); } else { cx.la = (cx.la || 0) + 1; await lanza(e, bin, cx.la, di); }
   await sigo(v); e.remove(); delete cx.O.gus; if (q === 'sun') { E.dataset.clima = r === 'si' ? 'calor' : 'noche'; fx(r === 'si' ? 'magia' : 'retumba'); await espera(500); }
   await saca('basura', der ? 'izq' : 'der'); otros.forEach(e => { if (e.isConnected) { e.style.visibility = ''; mueve(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 240 }); } }); return r;

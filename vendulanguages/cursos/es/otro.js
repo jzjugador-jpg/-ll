@@ -1,5 +1,10 @@
 /* El español, explicado en español sencillo. A la izquierda, la frase como está en clases.js; a la derecha, la traducida. g: lo que dice tu compañero · s: lo que significa cada frase */
 (window.OTRO ||= {}).es = { g: {
+  "That’s you. Now talk about her.": "Eso es lo tuyo. Ahora habla de ella.",
+  "Take the sun to her.": "Llévale el sol.",
+  "[Me] is for you. [Le] is for her, or for him.": "[Me] es para ti. [Le] es para ella, o para él.",
+  "Now you say it for him.": "Ahora dilo tú por él.",
+  "She said [no] before that one. Listen again.": "Dijo [no] antes de esa. Escucha otra vez.",
   "Do you like it? Hug it. If not, throw it!": "¿Te gusta? Abrázalo. ¿No te gusta? ¡Lánzalo!",
   "Now listen, and do it for him.": "Ahora escucha y hazlo por él.",
   "There was no [no] this time. Listen again.": "Esta vez no dijo [no]. Escucha otra vez.",

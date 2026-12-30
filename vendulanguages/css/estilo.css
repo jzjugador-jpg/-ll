@@ -133,3 +133,4 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 @media(min-width:760px){.gu{font-size:25px}.grita b{font-size:64px}}
 .nf .ob,.ob[data-id=gus]{transform-origin:0 50%}
 .fre:has(.tocable) .ob:not(.tocable){pointer-events:none}
+.brom{display:flex;gap:12px;width:100%;flex-wrap:wrap}.brom .gu{position:static;transform:none;flex:1;min-height:66px;font-size:clamp(20px,5.6vw,27px)}#esc[data-clima=foco]::after{background:radial-gradient(circle at var(--fx,78%) var(--fy,50%),#fff 0,#ffeec0 calc(var(--fr,90px)*.8),#0d1240c0 calc(var(--fr,90px)*1.15));mix-blend-mode:multiply;opacity:1}#app:has(#esc[data-clima=foco]) #sue{filter:blur(5px) brightness(.42)}

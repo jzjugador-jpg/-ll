@@ -38,3 +38,5 @@ def charco(k): [bola(x, y, -.3, r, c, (1.5, 1, .2), brillo=.08) for x, y, r, c i
 def rosa(k):
     tubo([(.1, 0, .2), (.0, 0, -.7), (.2, 0, -1.5)], .08, '#4F8C50'); [bola(x, 0, z, .3, '#4F8C50', (1.3, .4, .5), (0, r, 0)) for x, z, r in ((.45, -.7, -30), (-.3, -1.0, 30))]
     bola(.1, 0, .75, .55, '#C8283E'); [aro(.1 + .1 * math.sin(i), -.1 * math.cos(i), .75 + i * .1, .5 - i * .09, .13, ('#E0405A', '#C8283E')[i % 2], (12 * math.sin(i * 2), 14 * math.cos(i * 2), 0), brillo=.3) for i in range(5)]; [bola(.1 + .5 * math.sin(a), -.35 * math.cos(a), .5, .38, '#D6334C', (1, .7, 1)) for a in (0, 1.3, 2.6, 3.9, 5.2)]
+_am('apple', apple, -.98, .1, 1.15, 1.15, -.2)
+_am('pancakes', pancakes, -1.34, -.3, 1.0, 1.4, -.1, al=5.0, cz=-.2)

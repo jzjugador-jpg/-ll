@@ -19,6 +19,7 @@ const ir = d => { if (location.hash !== d) history.pushState(0, '', location.pat
 /* deja la mesa limpia: calla las voces y suelta lo que estuviera a medias */
 function pantalla(v, atras, t) { VIDA++; calla(); quitaG(); apaga(); limpia(); window.RESP = window.MAL = null; $$('.tea,.confeti,.salta,.scr,.nov', APP).forEach(e => e.remove()); APP.classList.remove('conguia'); APP.removeAttribute('data-oculta'); monta(); E.dataset.clima = ''; APP.dataset.v = v; ATRAS = atras; if (t) { $('span', CAS).textContent = _(t); CAS.setAttribute('aria-label', _(t)); } scrollTo(0, 0); }
 async function ruta(extra) {
+  if (/^#broma/.test(location.hash)) return broma(location.hash === '#broma-es' ? 'es' : 'en');
   const m = /^#(en|es|fr|ja)(\d+)?$/.exec(location.hash); if (!S.n) return cartelera(); if (m) { await abreCurso(m[1]); return m[2] && CUR.clases[m[2] - 1] ? clase(+m[2] - 1) : temas(extra); }
   if (location.hash === '#idiomas') return boletos(); if (location.hash === '#nombre' || !S.c) return S.c || location.hash === '#nombre' ? cartelera() : boletos(); history.replaceState(0, '', location.pathname + '#' + S.c); await abreCurso(S.c); return temas(extra);
 }
