@@ -2,7 +2,7 @@
    En las clases:  en('id', 'frase', 'significa', { a: 'otro' })    se arrastra hasta otro (o se toca, da lo mismo) · a: [x, y] se jala hacia ese lado
                    gus('dibujo', [sí, significa, corto], [no, …], { ok: 'si|no', quien, habla, e })   lo abrazas o lo tiras. Sin «ok» no hay error: es tu gusto
                    sacude(ms) tiembla todo · patina() el sitio resbala · grita('frase', 'significa', 'si|no') la frase en grande */
-const AMA = { coffee: 'am_coffee', icecream: 'am_icecream', sun: 'am_sun', fish: 'am_fish', arepita: 'am_arepita', coco: 'coco', apple: 'am_apple', pancakes: 'am_pancakes', sandwich: 'sandwich' }, ROTO = { a: 'window', b: 'ventrota', c: 'vidrio' }, SITIO = { ocaso: 'f_ocaso', espacio: 'f_espacio', playa: 'f_playa' };
+const AMA = { coffee: 'am_coffee', icecream: 'am_icecream', sun: 'am_sun', fish: 'am_fish', arepita: 'am_arepita', coco: 'coco', apple: 'am_apple', pancakes: 'am_pancakes', sandwich: 'sandwich', croissant: 'am_croissant', ocha: 'am_ocha', dango: 'am_dango', macaron: 'macaron' }, ROTO = { a: 'window', b: 'ventrota', c: 'vidrio' }, SITIO = { ocaso: 'f_ocaso', espacio: 'f_espacio', playa: 'f_playa' };
 const centro = (e, b) => { const r = rect(e, b); return [r.x + r.w / 2, r.y + r.h / 2]; }, mezcla = (a, b, t) => a + (b - a) * t;
 /* ── arrastrar ── b sigue al dedo; al soltarlo, «suelta» dice si vale. Si no vale, regresa a su sitio como un resorte */
 function arrastra(zona, sel, suelta, puede = () => true, sigue_) {
@@ -37,7 +37,7 @@ const sacude = (ms = 600, f = 9) => { const r = $('.nov') || CX.raiz; if (CALMA)
 const patina = () => mueve(CX.cua, [0, 9, -7, 5, -3, 1, 0].map(x => ({ translate: `calc(-50% + ${x}%)`, rotate: x * .5 + 'deg', scale: x ? 1.16 : 1 })), { duration: 2100, easing: 'ease-in-out' });
 function vuelan(B, h, n, o = {}) { if (CALMA) return; for (let i = 0; i < n; i++) { const e = document.createElement('i'); e.className = 'vue ' + (o.cl || ''); e.innerHTML = h; const a = o.ang ? o.ang[0] + Math.random() * (o.ang[1] - o.ang[0]) : Math.random() * 6.28, d = (o.d || 180) * (.5 + Math.random() * .7), s = .5 + Math.random(); e.style.cssText = `left:${o.x}px;top:${o.y}px`; B.append(e); e.animate([{ translate: '0px 0px', scale: s * .3, opacity: 1 }, { translate: `${Math.cos(a) * d}px ${Math.sin(a) * d}px`, rotate: Math.random() * 500 - 250 + 'deg', scale: s * (o.z || 1), opacity: 1, offset: .5 }, { translate: `${Math.cos(a) * d * 1.3}px ${Math.sin(a) * d * 1.3 + (o.cae ?? 260)}px`, rotate: Math.random() * 900 - 450 + 'deg', scale: s * (o.z || 1), opacity: 0 }], { duration: (o.ms || 1500) * (.8 + Math.random() * .5) / RAP, delay: i * (o.cada || 0) / RAP, fill: 'both', easing: 'ease-out' }).finished.then(() => e.remove(), () => { }); } }
 /* la frase, enorme */
-async function grita(t, es, cl = '', q = 'yo', e = null) { const v = VIDA, cx = CX; quitaG(); $('.grita')?.remove(); const G = document.createElement('div'); G.className = 'grita ' + cl; G.innerHTML = `<b>${esc(llena(t))}</b>${lee(t)}<small>${esc(sig(es || ''))}</small>`; ($('.nov') || cx.raiz).append(G); mueve(G, [{ scale: .2, rotate: '-14deg' }, { scale: 1, rotate: '-3deg' }], { duration: 380 }); await habla(q, t, e); await espera(420); if (cx.muerto) await NUNCA; await sigo(v); mueve(G, [{ opacity: 1 }, { opacity: 0, translate: '0 -40px' }], { duration: 260, fill: 'forwards' }).then(() => G.remove()); }
+async function grita(t, es, cl = '', q = 'yo', e = null) { const v = VIDA, cx = CX; quitaG(); $('.grita')?.remove(); const G = document.createElement('div'); G.className = 'grita ' + cl + (llena(t).length > (S.c === 'ja' ? 13 : 30) ? ' lar' : ''); G.innerHTML = `<b>${esc(llena(t))}</b>${lee(t)}<small>${esc(sig(es || ''))}</small>`; ($('.nov') || cx.raiz).append(G); mueve(G, [{ scale: .2, rotate: '-14deg' }, { scale: 1, rotate: '-3deg' }], { duration: 380 }); await habla(q, t, e); await espera(420); if (cx.muerto) await NUNCA; await sigo(v); mueve(G, [{ opacity: 1 }, { opacity: 0, translate: '0 -40px' }], { duration: 260, fill: 'forwards' }).then(() => G.remove()); }
 /* ── NO ME GUSTA: cada lanzamiento es peor que el anterior ── */
 const alto = () => CX.fre.clientHeight;
 async function lanza(e, bin, n, di) {
@@ -94,11 +94,11 @@ async function ama(e, quien, n, di) {
   await N.quita(); Musica.pon(antes);
 }
 /* ── lo abrazas o lo tiras ── */
-async function gusto(q, si, no, o = {}) {
+async function gusto(q, si, no, o = {}, bote = 'basura') {
   const cx = CX, v = VIDA, F = cx.fre, quien = o.quien || 'yo', pe = cx.O[quien], der = parseFloat(pe.style.left) > 50, otros = Object.entries(cx.O).filter(([k]) => k !== quien && k !== 'vent').map(x => x[1]); quitaG(); if (cx.O.vent) saca('vent', 'cae');
   otros.forEach(e => mueve(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: 'forwards' }).then(() => { e.style.visibility = 'hidden'; e.getAnimations().forEach(a => a.cancel()); }));
-  const bx = der ? 20 : 80; await Promise.all([pon('basura', bx, 36, { q: 'basura', y: 0, de: der ? 'izq' : 'der' }), pon('gus', 50, 25, { q, y: 13, de: 'cae', cl: 'flota' })]); const bin = cx.O.basura, e = cx.O.gus; e.dataset.arr = 1; e.tabIndex = -1;
-  if (o.guia) { cx.gg = o.guia; await guia(o.guia, cx); } const C = document.createElement('div'); C.className = 'gus'; C.innerHTML = `<button class="gu si" style="left:${der ? 77 : 21}%">${esc(si[2])}</button><button class="gu no" style="left:${bx}%">${esc(no[2])}</button>`; F.append(C); const [S_, N_] = C.children; let r;
+  const bx = der ? 20 : 80; await Promise.all([pon('basura', bx, bote === 'basura' ? 36 : 24, { q: bote, y: bote === 'basura' ? 0 : 8, de: der ? 'izq' : 'der' }), pon('gus', 50, 25, { q, y: 13, de: 'cae', cl: 'flota' })]); const bin = cx.O.basura, e = cx.O.gus; e.dataset.arr = 1; e.tabIndex = -1;
+  if (o.guia) { cx.gg = o.guia; await guia(o.guia, cx); } const C = document.createElement('div'); C.className = 'gus'; C.innerHTML = `<button class="gu si" style="left:${der ? 77 : 21}%">${esc(si[2])}${lee(si[2])}</button><button class="gu no" style="left:${bx}%">${esc(no[2])}${lee(no[2])}</button>`; F.append(C); const [S_, N_] = C.children; let r; [S_, N_].forEach(b => { const q = rect(b, F), m = q.x < 6 ? 6 - q.x : Math.min(0, F.clientWidth - 6 - q.x - q.w); if (m) b.style.marginLeft = m + 'px'; });
   for (;;) {
     cx.b.innerHTML = `<div class="ayd"><button class="rep" aria-label="${_('Repetir')}">${ALT}${_('Repetir')}</button></div>`; const rep = $('.rep', cx.b); rep.onclick = async () => { fx('toque'); const a = o.antes; if (a) await habla(cx.O[a[0]]?.dataset.voz || a[0], a[1], cx.O[a[0]]); else if (cx.gg) await habla(GUIAQ, cx.gg, cx.N, DIR, UIA === 'en' ? 'en-US' : 'es-419'); };
     const muestra = () => ensena(e, [bin, pe], 2); let t = setInterval(() => { if (!$('.ense') && !$('.lleva')) muestra(); }, 7000 / RAP); if (!cx.gusya || r) { cx.gusya = 1; muestra(); }
@@ -109,7 +109,8 @@ async function gusto(q, si, no, o = {}) {
     if (!o.ok || o.ok === r) break; cara(bin); fx('blando'); anima(pe, 'n') || anima(pe, 's'); coloca(e, { x: 50, y: 13 }); await guia(o.e, cx);
   }
   C.remove(); calla(); const [f, es] = r === 'si' ? si : no, di = () => o.habla ? grita(f, es, r, o.habla) : grita(f, es, r, pe.dataset.voz || quien, pe);
-  if (r === 'si') { cx.am = (cx.am || 0) + 1; await ama(e, quien, cx.am, di); } else { cx.la = (cx.la || 0) + 1; await lanza(e, bin, cx.la, di); }
-  await sigo(v); e.remove(); delete cx.O.gus; if (q === 'sun') { E.dataset.clima = r === 'si' ? 'calor' : 'noche'; fx(r === 'si' ? 'magia' : 'retumba'); await espera(500); }
+  if (bote !== 'basura') { if (r === 'si') await traga(quien, q, e, di); else { saca('basura', der ? 'izq' : 'der'); cx.of = (cx.of || 0) + 1; await ofende(e, cx.of, di); } }
+  else if (r === 'si') { cx.am = (cx.am || 0) + 1; await ama(e, quien, cx.am, di); } else { cx.la = (cx.la || 0) + 1; await lanza(e, bin, cx.la, di); }
+  await sigo(v); e.remove(); delete cx.O.gus; if (q === 'sun' && bote === 'basura') { E.dataset.clima = r === 'si' ? 'calor' : 'noche'; fx(r === 'si' ? 'magia' : 'retumba'); await espera(500); }
   await saca('basura', der ? 'izq' : 'der'); otros.forEach(e => { if (e.isConnected) { e.style.visibility = ''; mueve(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 240 }); } }); return r;
 }

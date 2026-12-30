@@ -1,5 +1,8 @@
 /* El español, explicado en español sencillo. A la izquierda, la frase como está en clases.js; a la derecha, la traducida. g: lo que dice tu compañero · s: lo que significa cada frase */
 (window.OTRO ||= {}).es = { g: {
+  "Drag him home.": "Arrástralo hasta su casa.",
+  "Listen, and drag the bird home.": "Escucha y lleva al pájaro a su casa.",
+  "Want it? Into your mouth. If not, back on the tray.": "¿Quieres? A la boca. ¿No quieres? A la bandeja.",
   "That’s you. Now talk about her.": "Eso es lo tuyo. Ahora habla de ella.",
   "Take the sun to her.": "Llévale el sol.",
   "[Me] is for you. [Le] is for her, or for him.": "[Me] es para ti. [Le] es para ella, o para él.",
@@ -102,7 +105,6 @@
   "Look at what he’s thinking: a giant waterfall.": "Mira en qué piensa: una cascada gigante.",
   "No clues with this one. Just ask.": "Con esta no hay pistas. Pregúntale.",
   "That’s your place. Ask about theirs.": "Ese es tu lugar. Pregunta por el suyo.",
-  "Listen, and open the right door.": "Escucha y abre la puerta correcta.",
   "Not there. Listen again.": "Ahí no es. Escucha otra vez.",
   "Lie if you want. It’s your thing.": "Miente, si quieres. Es lo tuyo.",
   "Everybody’s home. You’re a very good liar.": "Todos en su casa. Mientes muy bien.",

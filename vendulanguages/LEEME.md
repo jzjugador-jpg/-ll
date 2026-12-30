@@ -63,3 +63,11 @@ Voces hechas con Kokoro (Apache-2.0). Letras Shrikhand, Atkinson Hyperlegible Ne
 Arrastrar, la mano que enseña, lo que tiembla o resbala y el momento «Me gusta / No me gusta» (`gus`). Arriba del archivo está cómo se escribe cada uno en una clase. Estrenados en español 1 y 10 e inglés 9 (ahí también se dice lo que le gusta a otra persona); los otros temas ya usan la mano y las tarjetas que se arrastran.
 
 Para grabar videos hay una broma escondida: `#broma` (inglés) y `#broma-es` (español), en `js/broma.js`. No sale en ningún menú.
+
+## Momentos exagerados (js/epico.js)
+
+La misma frase, la misma acción y tres niveles cada vez peores, iguales en los cuatro idiomas:
+
+- `gus` · me gusta / no me gusta: telenovela o lanzamiento. Inglés 9, español 10, francés 5 y japonés 5.
+- `vuela` · de dónde eres: arrastras a alguien a su lugar y sale disparado; al tercero, el lugar cae del cielo. Tema 2 de los cuatro.
+- `quie` y `traga` · pedir comida: se la traga y se infla, o la comida se ofende. Tema 3 de los cuatro. `come(...)` ya usa `traga` en todos los temas.
