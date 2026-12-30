@@ -3,13 +3,16 @@
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], CURSO = { llave: 'vendu-2' };
 const CALMA = matchMedia('(prefers-reduced-motion: reduce)').matches, RAP = window.RAPIDO || 1, espera = ms => new Promise(r => setTimeout(r, ms / RAP)), azar = L => L[Math.random() * L.length | 0];
 const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), im = (n, c = '') => `<img class="${c}" src="img/${n}.webp" alt="" draggable="false">`;
-/* n: tu nombre · ui: en qué idioma se explica · c: curso abierto · h: clases terminadas de cada curso */
+/* n: tu nombre · ui: el idioma que hablas · c: curso abierto · h: temas terminados de cada curso (antes era cuántos; se convierte) */
 let S = { n: '', ui: /^es/.test(navigator.language || 'es') ? 'es' : 'en', c: '', h: {} };
-try { const o = JSON.parse(localStorage.getItem(CURSO.llave)); if (o?.n) S = { n: String(o.n).slice(0, 16), ui: o.ui === 'en' ? 'en' : 'es', c: ['en', 'es', 'fr', 'ja'].includes(o.c) ? o.c : '', h: Object.fromEntries(Object.entries(o.h || {}).filter(([, v]) => Number.isInteger(v))) }; } catch { }
+try { const o = JSON.parse(localStorage.getItem(CURSO.llave)); if (o?.n) S = { n: String(o.n).slice(0, 16), ui: o.ui === 'en' ? 'en' : 'es', c: ['en', 'es', 'fr', 'ja'].includes(o.c) ? o.c : '', h: Object.fromEntries(Object.entries(o.h || {}).map(([k, v]) => [k, Number.isInteger(v) ? Array.from({ length: Math.min(v, 8) }, (_, i) => i) : Array.isArray(v) ? v.filter(Number.isInteger) : null]).filter(x => x[1])) }; } catch { }
 const guarda = () => { try { localStorage.setItem(CURSO.llave, JSON.stringify(S)); } catch { } };
 /* la interfaz: casi todo son dibujos, así que son muy pocas palabras */
-const EN = { 'Quitar la música': 'Turn the music off', 'Poner la música': 'Turn the music on', 'Subtítulos': 'Subtitles', 'Seguir': 'Continue', 'Saltar': 'Skip', 'Contestar el teléfono': 'Answer the phone', 'Tu nombre': 'Your name', 'Protagonista': 'Starring', 'Otro idioma': 'Languages', 'Volver al inicio': 'Back to the start', 'Decirlo con tu voz': 'Say it out loud', 'Otra vez': 'Play again', 'Explicación': 'Explanation', 'Prueba otra vez.': 'Try again.', 'Inglés': 'English', 'Francés': 'French', 'Japonés': 'Japanese', 'Español': 'Spanish', 'Idiomas': 'Languages', 'Listo': 'Done' };
-const _ = t => S.ui === 'en' ? EN[t] || t : t;
+const EN = { 'Quitar la música': 'Turn the music off', 'Poner la música': 'Turn the music on', 'Subtítulos': 'Subtitles', 'Seguir': 'Continue', 'Saltar': 'Skip', 'Contestar el teléfono': 'Answer the phone', 'Temas': 'Topics', 'Practicar': 'Practice', 'Repetir': 'Repeat', '¿Qué significa?': 'What does it mean?', 'Hecho': 'Done', 'Elige un tema': 'Pick a topic', '¿Qué idioma quieres aprender?': 'Which language do you want to learn?', 'temas': 'topics', 'hechos': 'done', 'con': 'with', 'Nueva York': 'New York', 'París': 'Paris', 'Tokio': 'Tokyo', 'Explicado en español': 'Explained in Spanish', 'Explicado en inglés': 'Explained in English', 'Cambiar tu nombre': 'Change your name', 'Toca una palabra para oírla otra vez': 'Tap a word to hear it again', 'Tu nombre': 'Your name', 'Protagonista': 'Starring', 'Otro idioma': 'Languages', 'Volver al inicio': 'Back to the start', 'Decirlo con tu voz': 'Say it out loud', 'Otra vez': 'Play again', 'Explicación': 'Explanation', 'Prueba otra vez.': 'Try again.', 'Inglés': 'English', 'Francés': 'French', 'Japonés': 'Japanese', 'Español': 'Spanish', 'Idiomas': 'Languages', 'Listo': 'Done' };
+let UIA = S.ui;                                                                // en qué idioma se explica ahora: el español se explica en inglés
+const _ = t => UIA === 'en' ? EN[t] || t : t;
+/* salir de una pantalla: lo que estaba a medias se queda ahí y no vuelve */
+let VIDA = 0; const NUNCA = new Promise(() => { }), sigo = v => v === VIDA ? undefined : NUNCA;
 
 /* ── sonidos hechos en el momento ── */
 let AC; const ac = () => { try { AC ||= new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch { } return AC; };
@@ -25,15 +28,15 @@ const fx = n => { try { FX[n]?.(); } catch { } };
 
 /* ── personajes: dibujos de Blender con hojas de gestos (h hablar · j alegría · s susto) ── */
 const GN = { h: 8, j: 10, s: 8, n: 6 }, HOJAS = {};                            // h hablar · j alegría · s susto · n decir que no. CARAS y GEST: js/dibujos.js
-const hoja = (q, g) => HOJAS[q + g] ||= Object.assign(new Image(), { src: `img/a_${q}_${g}.webp` }), reparto = L => L.forEach(q => [...(GEST[q] || '')].forEach(g => hoja(q, g)));
+const hoja = (q, g) => HOJAS[q + g] ||= (() => { const i = Object.assign(new Image(), { src: `img/a_${q}_${g}.webp` }); i.decode().then(() => i._ya = 1, () => { }); return i; })(), reparto = L => L.forEach(q => [...(GEST[q] || '')].forEach(g => hoja(q, g)));
 const act = (q, cl = '') => { const e = document.createElement('div'); e.className = 'act ' + cl; viste(e, q); return e; };
 const viste = (e, q) => { quieta(e); clearInterval(e._i); e.dataset.q = q; $$(':scope>img:not(.pu)', e).forEach(i => i.remove()); e.insertAdjacentHTML('afterbegin', im(q, 'n') + [...(CARAS[q] || '')].map(c => im(q + '-' + c, c)).join('')); return e; };
 const cara = (e, k = '') => { e.dataset.k = k; };
 const quieta = e => { clearInterval(e._a); e._a = 0; e.classList.remove('vivo'); $('.an', e)?.remove(); };
 function anima(e, g, modo = 'una') {
-  const q = e.dataset.q, I = $('img.n', e); if (CALMA || !I || !GEST[q]?.includes(g)) return false; const H = hoja(q, g); if (!H.complete || !H.naturalWidth || !I.naturalWidth) return false;
+  const q = e.dataset.q, I = $('img.n', e); if (CALMA || !I || !GEST[q]?.includes(g)) return false; const H = hoja(q, g); if (!H._ya || !I.naturalWidth) return false;
   quieta(e); const n = GN[g], filas = Math.ceil(n / 5), r = Math.min(e.clientWidth / I.naturalWidth, e.clientHeight / I.naturalHeight), w = I.naturalWidth * r * 1.24, h = I.naturalHeight * r * 1.3, d = document.createElement('i'); d.className = 'an';
-  d.style.cssText = `width:${w}px;height:${h}px;left:${(e.clientWidth - w) / 2}px;background:url(${H.src}) 0 0/500% ${filas * 100}%`; e.append(d); e.classList.add('vivo'); let i = 0;
+  d.style.cssText = `width:${w}px;height:${h}px;left:${(e.clientWidth - w) / 2}px;background:url(${H.src}) 0 0/500% ${filas * 100}%`; e.append(d); requestAnimationFrame(() => requestAnimationFrame(() => d.isConnected && e.classList.add('vivo'))); let i = 0;
   e._a = setInterval(() => { i++; if (i >= n) { if (modo === 'bucle') i = 0; else if (modo === 'queda') i = n - 3; else return quieta(e); } d.style.backgroundPosition = `${(i % 5) * 25}% ${filas > 1 ? Math.floor(i / 5) * 100 / (filas - 1) : 0}%`; }, 83); return true;
 }
 const abre = (e, fuerte) => { clearInterval(e._i); if (anima(e, 'h', 'bucle')) return; let a = 0; e._i = setInterval(() => { a = !a; cara(e, a ? (fuerte ? 'w' : 'b') : ''); }, 120); }, cierra = e => { clearInterval(e._i); cara(e); if (e._a) quieta(e); };
@@ -44,6 +47,7 @@ const A = new Audio(), norma = n => n.toLowerCase().replace(/ñ/g, 'ny').normali
 function clave(q, t) { let h = 2166136261, k = 5381; for (const c of q + '|' + t) { const n = c.codePointAt(0); h = Math.imul(h ^ n, 16777619) >>> 0; k = (Math.imul(k, 33) ^ n) >>> 0; } return h.toString(36) + k.toString(36); }
 /* tu nombre: en japonés se escribe con sus letras */
 const llena = t => t.replaceAll('{N}', S.c === 'ja' ? kana(S.n) : S.n);
+const sig = t => t.replaceAll('{N}', S.n);                                     // el significado lleva tu nombre como tú lo escribes
 const calla = () => { HAB++; A.onended = A.onerror = null; A.pause(); try { speechSynthesis.cancel(); } catch { } Musica.sube(); };
 /* habla(quién, qué, actor): suena la frase y el personaje mueve la boca */
 function habla(q, t, e, dir = DIR, leng = LENG) {
@@ -57,12 +61,12 @@ function habla(q, t, e, dir = DIR, leng = LENG) {
   });
 }
 const rect = (e, b = $('#esc')) => { const a = e.getBoundingClientRect(), o = b.getBoundingClientRect(); return { x: a.left - o.left, y: a.top - o.top, w: a.width, h: a.height }; };
-/* ── globos ── en el idioma que aprendes; tócalo y sale lo que significa */
+/* ── globos ── en el idioma que aprendes y, debajo, lo que significa. Cuando toca escuchar, el significado se esconde y se pide con un botón */
 const quitaG = () => $$('.glo').forEach(g => g.replaceChildren());
 function globo(cx, e, t, es, cl = '') {
-  quitaG(); const G = cx.glo, r = e ? rect(e, G) : { x: G.clientWidth / 2, y: G.clientHeight * .3, w: 0, h: 0 }, b = document.createElement('button'), pinta = v => { b.classList.toggle('es', v); b.innerHTML = cl.includes('piensa') ? t : v ? `<b>${esc(es)}</b>` : `<b>${esc(llena(t))}</b>${lee(t)}<small>${esc(es || '')}</small>`; }; b.className = 'globo ' + cl; pinta(false); G.append(b);
+  quitaG(); const G = cx.glo, r = e ? rect(e, G) : { x: G.clientWidth / 2, y: G.clientHeight * .3, w: 0, h: 0 }, b = document.createElement('button'), tr = es && es !== t ? sig(es) : ''; b.className = 'globo ' + cl; b.innerHTML = cl.includes('piensa') ? t : `<b>${esc(llena(t))}</b>${lee(t)}<small>${esc(tr)}</small>`; b.disabled = true; G.append(b);
   const w = b.offsetWidth, h = b.offsetHeight, W = G.clientWidth, c = r.x + r.w / 2, x = Math.max(8, Math.min(W - w - 8, c - w / 2)), arr = r.y + r.h * .06 - h - 12, le = cx.raiz && $('.let.hay', cx.raiz), y = Math.max(cx.alto || 58, arr, le ? rect(le, G).y + rect(le, G).h + 4 : 0); b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.setProperty('--c', Math.max(24, Math.min(w - 24, c - x)) + 'px');
-  if (es) b.onclick = v => { v.stopPropagation(); fx('toque'); pinta(!b.classList.contains('es')); }; else b.disabled = true; return b;
+  return b;
 }
 /* japonés: debajo de cada frase, cómo suena con nuestras letras */
 const lee = t => S.c === 'ja' ? `<i class="lee">${esc(romaji(llena(t)))}</i>` : '';
@@ -74,7 +78,7 @@ const limpia = (d = P) => { $('.que', d).replaceChildren(); $('.sub_', d).textCo
 const FLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>', FLECHA = () => `<button class="gr fle" aria-label="${_('Seguir')}">${FLE}</button>`;
 /* la luz: lo que toca se ilumina, lo demás se apaga, y una mano enseña el gesto */
 const apaga = () => $$('.luz').forEach(x => x.remove());
-function luz(e, mano = 1, d = $('#app')) { apaga(); const r = e.getBoundingClientRect(), o = $('#app').getBoundingClientRect(), L = document.createElement('i'); L.className = 'luz'; L.style.cssText = `left:${r.left - o.left - 10}px;top:${r.top - o.top - 8}px;width:${r.width + 20}px;height:${r.height + 16}px`; if (mano) L.innerHTML = im('mano'); d.append(L); }
+function luz(e, mano = 1, d = $('#app')) { if (!e?.isConnected) return; apaga(); const r = e.getBoundingClientRect(), o = $('#app').getBoundingClientRect(), L = document.createElement('i'); L.className = 'luz'; L.style.cssText = `left:${r.left - o.left - 10}px;top:${r.top - o.top - 8}px;width:${r.width + 20}px;height:${r.height + 16}px`; if (mano) L.innerHTML = im('mano'); d.append(L); }
 
 /* ── tu voz: solo si quieres ── */
 const RE = window.SpeechRecognition || window.webkitSpeechRecognition; let MIC = !!RE && !window.SINMIC;

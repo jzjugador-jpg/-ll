@@ -11,33 +11,37 @@ Una sola aplicación con cuatro idiomas, para personas de 16 años en adelante. 
 
 ## Cómo empieza
 
-1. **La cartelera**: lo primero es tu nombre. Eres protagonista de la película.
-2. **La película** (35 segundos): querías conocer el mundo, no entendías nada, se acabó la plata.
-3. **El currículum**: dices que hablas un idioma. La casilla que marcas es el curso que haces.
-4. **La llamada**: te dieron el trabajo. Alguien de allá sabe que es mentira y te ayuda.
-5. **La clase**. No hay menú aparte: el sitio donde caes tiene un problema en marcha, y se toca a quien lo tiene. Abajo están las personas que ya ayudaste, para repetir, y «Otro idioma».
+1. **La cartelera**: lo primero es tu nombre.
+2. **Los boletos**: cada idioma es un viaje. Se ven los cuatro.
+3. **La película** (30 segundos, se puede saltar, solo la primera vez en cada lugar): llegas, no entiendes nada, pones en tu currículum que sí hablas y te contratan. Llama quien te va a enseñar.
+4. **Los temas**: una lista donde cada tema es una ventana a su clase. Se ven todos y se abre cualquiera, en el orden que sea. Los terminados llevan un sello.
+5. **La clase**. Arriba a la izquierda siempre hay un botón que dice a dónde vuelve («Temas», «Idiomas»); el botón de atrás del teléfono hace lo mismo.
 
 ## Las reglas de una clase
 
-- Se empieza tocando, no leyendo. Quien te acompaña habla con la voz, una frase corta cada vez; escrito no sale nada salvo con el botón «Subtítulos».
-- Lo nuevo hace falta para arreglar algo de la historia, y se ve qué pasa cuando lo dices. Equivocarse también pasa de verdad (dices «soy un sombrero» y te vuelves un sombrero) y la pista habla de lo que se vio.
-- La explicación se actúa **después** de haberlo usado: se abre un telón y se representa una sola comparación. *I'm* es un presentador, *from* una liga, *please* la moneda de la garra. Una pregunta es una bandeja vacía: la mandas y vuelve llena.
-- Lo que hay que tocar se ilumina. Con dos errores, o 14 segundos sin tocar, una mano señala la respuesta. Tocar a quien te acompaña repite la indicación.
-- Un globo tocado enseña lo que significa. En japonés, debajo de cada frase está cómo suena.
+- **Primero se enseña y después se practica.** El orden es: alguien está en un apuro, se abre el teatro, se actúa la idea, sale cada palabra con dibujo, voz y significado, y luego viene la actividad. Ninguna actividad usa una palabra que no se haya presentado en esa misma clase (`revisa.mjs` lo comprueba).
+- Todo lo que se dice en el idioma nuevo lleva su significado debajo. Cuando toca escuchar o elegir una frase se esconde, y el botón «¿Qué significa?» lo enseña.
+- Quien te acompaña habla con la voz, una frase corta cada vez; escrito solo sale con «Subtítulos». «Repetir» lo dice otra vez.
+- Lo nuevo hace falta para arreglar algo de la historia, y se ve qué pasa cuando lo dices. Equivocarse también pasa de verdad, y la pista habla de lo que se vio.
+- Una explicación, una comparación: *I'm* es un presentador, *from* una liga, *please* la moneda de la garra. Una pregunta es una bandeja vacía: la mandas y vuelve llena.
+- Lo que hay que tocar se ilumina. Con dos errores, o 14 segundos sin tocar, una mano señala la respuesta.
+- En japonés, debajo de cada frase está cómo suena.
 - El micrófono sale solo al final de la clase, es opcional y no pone nota.
+- Cada lugar tiene sus colores (`data-c` en `css/estilo.css`), y el piso de quien te acompaña es la misma escena que sigue hacia abajo.
 
 ## Los archivos
 
 - `cursos/<curso>/clases.js`: todo lo que pasa, como listas de pasos. Los pasos están explicados arriba de `js/escena.js`, y los atajos en `cursos/pasos.js`.
-- `cursos/inicio.js`: la película del comienzo.
-- `js/escena.js` representa los pasos; `js/juego.js` lleva la cartelera, el currículum y los sitios; `js/motor.js` tiene las voces, los globos, la luz y los sonidos; `js/kana.js`, el japonés; `js/musica.js`, la música, que se inventa con código.
+- `cursos/temas.js`: los boletos, la lista de temas y qué significa cada pieza de los letreros del teatro.
+- `cursos/inicio.js`: la película de cada lugar.
+- `js/escena.js` representa los pasos; `js/juego.js` lleva las cuatro pantallas y el paso de una a otra; `js/motor.js` tiene las voces, los globos, la luz y los sonidos; `js/kana.js`, el japonés; `js/musica.js`, la música, que se inventa con código.
 - `js/dibujos.js` se genera con `python3 herramientas/lista.py`: qué caras y gestos tiene cada dibujo.
 - El avance se guarda solo en el teléfono (`vendu-2`).
-- `#en3` al final de la dirección abre esa clase si ya diste tu nombre. `?c=es` prepara un idioma; `espanol/` lleva al de español.
+- `#idiomas`, `#en` y `#en3` al final de la dirección abren los boletos, los temas y una clase, si ya diste tu nombre. `?c=es` prepara un idioma; `espanol/` lleva al de español.
 
 ## Cambiar algo
 
-1. Edita `cursos/<curso>/clases.js` y revisa con `node herramientas/revisa.mjs`: avisa de dibujos que no existen, gente que habla sin estar, errores sin pista y frases demasiado largas.
+1. Edita `cursos/<curso>/clases.js` y revisa con `node herramientas/revisa.mjs`: avisa de palabras usadas sin presentar, dibujos que no existen, gente que habla sin estar, errores sin pista y frases demasiado largas.
 2. Voces: `node revisa.mjs lineas lineas.json && python3 voces.py lineas.json CARPETA_KOKORO 0/1 nombres`. Graba solo lo que falta. Las frases con tu nombre se graban para los nombres de `voz/nombres.js`; con otros, las dice la voz del teléfono.
 3. Dibujos (`pip install bpy`), desde `herramientas/`: `dibujos.py ../img nombre` (personajes y cosas), `fondos.py ../img nombre` (decorados y puertas), `anima.py ../img 0/1` (gestos). Después, `lista.py`.
 4. Prueba: `node herramientas/prueba.mjs CARPETA en 1,2 bien|mal tel|chico|pc` juega sola y toma fotos.

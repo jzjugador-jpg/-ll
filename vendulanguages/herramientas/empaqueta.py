@@ -8,15 +8,15 @@ def icono(quien, col, sale):
 icono('dot', '#E8492F', 'icono')
 lee = lambda f: (R / f).read_text(); pal = lambda s: set(re.findall(r'[A-Za-z0-9_]+', s)); MOTOR = [f.name for f in sorted((R / 'js').iterdir())]
 SOLO = {'portada.jpg', 'portada_es.jpg', 'icono_es.png'}                                                        # solo las usan las redes al compartir el enlace
-comun = pal(''.join(lee(f'js/{m}') for m in MOTOR if m != 'dibujos.js') + lee('css/estilo.css') + lee('cursos/inicio.js') + lee('index.html')); suyo = {k: pal(lee(f'cursos/{k}/clases.js') + (lee('cursos/pasos.js') if k == 'en' else '')) for k in CUR}
+comun = pal(''.join(lee(f'js/{m}') for m in MOTOR if m != 'dibujos.js') + lee('css/estilo.css') + lee('index.html')); vista = pal(lee('cursos/inicio.js') + lee('cursos/temas.js')); suyo = {k: pal(lee(f'cursos/{k}/clases.js') + (lee('cursos/pasos.js') if k == 'en' else '')) for k in CUR}
 def nombres(f):
     s = re.sub(r'-[bwp]$', '', f.rsplit('.', 1)[0]); m = re.match(r'^a_(.+)_[hjsn]$', s)
     if m: return {m[1]}
     return {s, s[2:]} if s.startswith('f_') else {s}
 IMG = [f for f in sorted(os.listdir(R / 'img')) if f not in SOLO]
-base = [f for f in IMG if nombres(f) & comun]; de = {k: [f for f in IMG if nombres(f) & suyo[k]] for k in CUR}
+base = [f for f in IMG if nombres(f) & comun or f.rsplit('.', 1)[0] in vista or f.startswith('f_') and f[2:-5] in vista]; de = {k: [f for f in IMG if nombres(f) & suyo[k]] for k in CUR}
 VOZ = [f'voz/{f.name}' for f in sorted((R / 'voz').iterdir())]
-NUC = ['./', 'index.html', 'manifest.webmanifest'] + [f'css/{f.name}' for f in sorted((R / 'css').iterdir())] + [f'fuentes/{f.name}' for f in sorted((R / 'fuentes').iterdir()) if f.suffix == '.woff2'] + [f'js/{m}' for m in MOTOR] + ['cursos/pasos.js', 'cursos/inicio.js'] + VOZ + ['img/' + f for f in base]
+NUC = ['./', 'index.html', 'manifest.webmanifest'] + [f'css/{f.name}' for f in sorted((R / 'css').iterdir())] + [f'fuentes/{f.name}' for f in sorted((R / 'fuentes').iterdir()) if f.suffix == '.woff2'] + [f'js/{m}' for m in MOTOR] + ['cursos/temas.js', 'cursos/pasos.js', 'cursos/inicio.js'] + VOZ + ['img/' + f for f in base]
 F = {k: [f'cursos/{k}/{f.relative_to(R / "cursos" / k).as_posix()}' for f in sorted((R / f'cursos/{k}').rglob('*')) if f.is_file() and not re.search(r'_[a-z]+\.mp3$', f.name)] + ['img/' + f for f in de[k] if f not in base] for k in CUR}
 def suma(L): return hashlib.md5(b''.join((R / f).read_bytes() for f in L if f != './')).hexdigest()[:10]
 j = lambda x: json.dumps(x, separators=(',', ':'), ensure_ascii=False)

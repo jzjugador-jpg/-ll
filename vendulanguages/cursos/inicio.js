@@ -1,19 +1,15 @@
-/* ── LA PELÍCULA DEL COMIENZO ── quién eres y por qué mentiste. La cuenta una voz; escrito no sale nada, salvo con subtítulos. */
+/* ── LA PELÍCULA DEL COMIENZO ── sale después de elegir el boleto: llegas, no entiendes nada y dices que sí hablas. La cuenta una voz; escrito solo sale con subtítulos. */
 const PELI = (() => {
-  const { e, d, pon, va, sale, anima, f, fx, ms, a, clima, cara, cl } = PASOS;
-  const cine = T => [
-    ['f', 's_postal'], ['mus', 'dia'], pon('yo', 34, 48, { de: 'izq' }), pon('suitcase', 60, 24, { y: 0, de: 'cae' }), e(T[0]),
-    pon('pin', 74, 26, { y: 44, de: 'cae' }), anima('yo', 'j'), ms(500),
-    a([sale('yo', 'der')], [sale('suitcase', 'der')], [sale('pin', 'sube')]), f('rue'), ['mus', 'noche'], pon('yo', 50, 44, { de: 'izq' }), pon('marcel', 16, 44, { de: 'izq' }), d('marcel', 'Bonjour !', ''), pon('haruko', 85, 46, { de: 'der' }), d('haruko', 'こんにちは！', ''), pon('dot', 50, 40, { y: 34, de: 'cae', z: -1 }), d('dot', 'Hello?', ''), anima('yo', 's', 'queda'), e(T[1]),
-    a([sale('marcel', 'izq')], [sale('haruko', 'der')], [sale('dot', 'sube')]), clima('noche'), anima('yo', 'n'), e(T[2])
-  ];
-  return {
-    es: cine(['Un día decidiste conocer el mundo.', 'El problema: no entendías ni el saludo.', 'Se te acabó la plata. Necesitabas un trabajo.']),
-    en: cine(['One day you decided to see the world.', 'One problem: you couldn’t even understand hello.', 'Then the money ran out. You needed a job.'])
+  const { e, d, pon, sale, anima, ms, a, clima } = PASOS;
+  const T = {
+    en: ['Te fuiste a vivir a Nueva York.', 'Pero no entendías nada.', 'Se te acabó la plata. Necesitabas un trabajo.', 'En tu currículum pusiste: hablo inglés.', 'Era mentira. Pero te contrataron.'],
+    fr: ['Te fuiste a vivir a París.', 'Pero no entendías nada.', 'Se te acabó la plata. Necesitabas un trabajo.', 'En tu currículum pusiste: hablo francés.', 'Era mentira. Pero te contrataron.'],
+    ja: ['Te fuiste a vivir a Tokio.', 'Pero no entendías nada.', 'Se te acabó la plata. Necesitabas un trabajo.', 'En tu currículum pusiste: hablo japonés.', 'Era mentira. Pero te contrataron.'],
+    es: ['You moved to Caracas.', 'But you couldn’t understand a thing.', 'The money ran out. You needed a job.', 'So your résumé said: I speak Spanish.', 'It was a lie. But they hired you.']
   };
+  const G = { en: ['p_newyork', 'walt', 'dot', "I'm Walt!", "What's your name?"], fr: ['f_rue', 'marcel', 'colette', 'Je suis Marcel !', 'Tu t’appelles comment ?'], ja: ['p_tokyo', 'kiku', 'tanuki', 'きく です！', 'おなまえ は？'], es: ['s_postal', 'chela', 'wilmer', '¡Soy Chela!', '¿Cómo te llamas?'] };
+  return Object.fromEntries(Object.keys(T).map(c => { const [f, x, z, u, v] = G[c], t = T[c]; return [c, { fin: t.slice(3), pasos: [
+    ['f', f], ['mus', 'dia'], pon('yo', 38, 46, { de: 'izq' }), pon('suitcase', 64, 24, { y: 0, de: 'cae' }), anima('yo', 'j'), e(t[0]), sale('suitcase', 'cae'), a([['va', 'yo', { x: 50, h: 42 }, 400]], [pon(x, 16, 44, { de: 'izq' })], [pon(z, 85, 44, { de: 'der' })]),
+    d(x, u, ''), d(z, v, ''), anima('yo', 's', 'queda'), e(t[1]), a([sale(x, 'izq')], [sale(z, 'der')]), clima('noche'), anima('yo', 'n'), e(t[2])] }]; }));
 })();
-const TXI = {
-  es: { cv: 'Así que escribiste tu currículum. Y mentiste un poquito.', cual: '¿Qué idioma dices que hablas?', nadie: 'Perfecto. Total, eso nadie lo revisa.' },
-  en: { cv: 'So you wrote your résumé. And you lied a little.', cual: 'Which language do you say you speak?', nadie: 'Perfect. Nobody ever checks that.' }
-};
-if (typeof module !== 'undefined') module.exports = { PELI, TXI };
+if (typeof module !== 'undefined') module.exports = { PELI };

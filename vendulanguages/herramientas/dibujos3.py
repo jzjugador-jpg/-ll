@@ -330,3 +330,37 @@ def kippu(k):
 def dango(k): tubo([(0, 0, -1.9), (.1, 0, 1.75)], .06, '#D9B277', tx='madera'); [bola(.02 + i * .03, 0, -.35 + i * .78, .5, c, (1.05, 1, .95), brillo=.18) for i, c in enumerate(('#A9C98A', '#FBF6E6', '#F2B5C4'))]
 @dib(420, 400, 3.8)
 def ocha(k): cil(0, 0, -.2, .78, 1.7, '#4F7F78', .14, r2=.98, brillo=.18); cil(0, 0, .62, .86, .06, '#9DBB5A', .02); aro(0, 0, .65, .95, .06, '#6FA39A'); aro(0, 0, -.1, .9, .035, '#F2D9A0'); q = texto('茶', 0, -.93, .15, .62, '#F2D9A0', .006); q.data.font = bpy.data.fonts.load('/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf', check_existing=True)
+
+# ── iconos con cara para las palabras que no son cosas: gracias, sí, no, frío, hola, encima, debajo, ¿dónde? ──
+def carita(y, z, e=1, triste=0, c='#3A2A20'):
+    for s in (-1, 1): bola(s * .34 * e, y, z, .1 * e, c, (.85, .5, 1.25), brillo=.1); bola(s * .34 * e + .03 * e, y - .05 * e, z + .05 * e, .032 * e, W, brillo=.1)
+    s = -1 if triste else 1; tubo([(-.2 * e, y, (z - .3 * e) + .06 * e * s), (0, y - .02, z - .3 * e - .07 * e * s), (.2 * e, y, z - .3 * e + .06 * e * s)], .04 * e, c)
+@dib(420, 400, 3.7)
+def w_gracias(k):
+    for s in (-1, 1): bola(s * .52, 0, .38, .8, '#E2433A', (1, .72, 1), brillo=.16); tubo([(s * 1.2, 0, 0), (s * 1.55, -.25, .15), (s * 1.0, -.72, -.25)], .1, '#B52E28')
+    cil(0, 0, -.55, .02, 1.45, '#E2433A', .1, (0, 0, 0), 1.19, brillo=.16).scale = (1, .6, 1); carita(-.62, .32, 1.05); [bola(s * .72, -.55, .12, .13, '#F79A86', (1.2, .3, .7)) for s in (-1, 1)]
+def ficha_(c, borde): cil(0, 0, 0, 1.25, .5, c, .2, (90, 0, 0), brillo=.2); aro(0, -.2, 0, 1.12, .1, borde, (90, 0, 0), brillo=.2)
+@dib(400, 400, 3.2)
+def w_si(k): ficha_('#3FA564', '#2C7D49'); tubo([(-.58, -.36, .02), (-.18, -.4, -.42)], .16, W); tubo([(-.18, -.4, -.42), (.62, -.36, .5)], .16, W)
+@dib(400, 400, 3.2)
+def w_no(k): ficha_('#D8402F', '#9E2A1F'); tubo([(-.46, -.38, -.46), (.46, -.38, .46)], .16, W); tubo([(-.46, -.38, .46), (.46, -.38, -.46)], .16, W)
+@dib(420, 420, 3.6)
+def w_frio(k):
+    caja(0, 0, -.1, 1.9, 1.5, 1.8, '#8FD3EE', .3, (0, 0, 12), brillo=.08); carita(-.93, .05, 1.1, 1); bola(-.2, -.1, .86, .72, W, (1.35, 1, .34)); bola(.55, .05, .84, .5, W, (1.2, 1, .4))
+    for x, h in ((-.7, .42), (-.35, .26), (.62, .36)): cil(x, -.78, .66 - h / 2, .02, h, W, .005, r2=.1)
+    aro(0, 0, -.82, 1.12, .16, '#D8402F', tx='tela').scale = (1, .86, 1); caja(.55, -.98, -1.12, .32, .14, .62, '#D8402F', .06, (0, 8, 0), tx='tela')
+@dib(400, 440, 3.6)
+def w_hola(k):
+    bola(0, 0, -.35, .72, MOST, (1, .5, 1.05)); cil(0, 0, -1.2, .4, .5, ROJO, .12, brillo=.3)
+    for x, z, g, l in ((-.52, .22, -14, .85), (-.18, .4, -4, 1.0), (.18, .38, 5, .98), (.52, .16, 15, .8)): G = math.radians(g); tubo([(x, 0, z - .2), (x + math.sin(G) * l, 0, z + math.cos(G) * l)], .185, MOST)
+    tubo([(.5, 0, -.5), (1.05, -.08, -.02)], .2, MOST)
+    for s in (-1, 1): tubo([(s * 1.3, 0, .55), (s * 1.45, 0, .85), (s * 1.38, 0, 1.15)], .05, W)
+def caja_(z): caja(0, 0, z, 1.7, 1.3, 1.15, '#C98B4E', .07, tx='madera'); caja(0, -.67, z, .3, .04, 1.16, '#E9C98F', .01)
+@dib(400, 440, 3.7)
+def w_sobre(k): caja_(-.85); bola(0, 0, .42, .68, ROJO, brillo=.18); carita(-.6, .48, .85)
+@dib(400, 440, 3.7)
+def w_bajo(k): caja_(.72); bola(0, -.1, -.72, .68, ROJO, (1.18, 1, .8), brillo=.18); carita(-.76, -.66, .85, 1); [tubo([(s * .75, 0, .1), (s * .8, 0, -1.3)], .08, '#8A5A2E', tx='madera') for s in (-1, 1)]
+@dib(400, 460, 3.9)
+def w_donde(k):
+    cil(0, 0, -.35, .12, 2.9, '#8A5A2E', .03, tx='madera'); bola(0, 0, -1.72, .75, '#5E9E6E', (1.1, .9, .22))
+    caja(.2, -.16, .9, 1.7, .16, .58, MOST, .1, (0, -5, 0)); caja(-.2, -.16, .18, 1.7, .16, .58, ROJO, .1, (0, 6, 0)); texto('?', .2, -.27, .9, .6, '#3A2A20', .02); texto('?', -.2, -.27, .18, .6, W, .02)
