@@ -119,6 +119,7 @@ E = {'mesa': (interior, (0, -3.2, 2.7), (0, 4, 2.35), 34, (.28, .5, .6), .35), '
 for _l in LUGAR: E['p_' + _l] = ((lambda l=_l: puerta(l)), (0, -4.6, 2.7), (0, 4, 2.75), 32, (.3, .5, .6), .4)
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fondos2.py')).read(), 'fondos2.py', 'exec'))
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fondos3.py')).read(), 'fondos3.py', 'exec'))
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fondos4.py')).read(), 'fondos4.py', 'exec'))
 def prepara(n, f, loc, tgt, lente, col, fz, res=1200, spp=40, foco=None, fstop=.9):
     limpia(); f(); sc = bpy.context.scene
     cd = bpy.data.cameras.new('c'); cd.lens = lente; c = bpy.data.objects.new('c', cd); bpy.context.collection.objects.link(c); c.location = loc; c.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); sc.camera = c

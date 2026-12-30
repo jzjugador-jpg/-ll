@@ -9,7 +9,11 @@ const VIAJES = {
     ['Números y la hora', 'Un fantasma con miedo a la oscuridad', 'kevin', 'f_pasillo', "It's nine o'clock"],
     ['Decir qué hay y dónde está', 'La habitación que se inunda', 'fish', 'f_cuarto', "There's a…"],
     ['Decir de quién es algo', 'Se abrieron todas las maletas', 'vera', 'f_recepcion', 'my, his, her'],
-    ['Usarlo todo junto', 'Llegó alguien igualito a ti', 'yo', 'l_diner', 'Room twelve']] },
+    ['Usarlo todo junto', 'Llegó alguien igualito a ti', 'yo', 'l_diner', 'Room twelve'],
+    ['Decir qué te gusta', 'Un sándwich que teme por su vida', 'sandwich', 'f_barra', 'I like…'],
+    ['Contar tu día', 'La luna no se quiere levantar', 'moon', 's_motel', 'I wake up at eight'],
+    ['Pasar el aeropuerto', 'Un pez que tiene que volar', 'fish', 'f_aeropuerto', 'Can I…?'],
+    ['Ir al médico', 'El doctor es un cactus', 'cactus', 'f_consultorio', 'My head hurts']] },
   fr: { len: 'Francés', lu: 'París', con: 'Paloma', cara: 'pigeon', fo: 'f_rue', temas: [
     ['Decir quién eres', 'Un pan encerrado y un queso con monóculo', 'fromage', 'f_boulangerie', 'Je suis…'],
     ['Decir de dónde vienes', 'Un caracol congelado en el metro', 'escargot', 'p_chamonix', 'Je viens de…'],
@@ -28,13 +32,28 @@ const VIAJES = {
     ['Numbers and time', 'The sea left. It’s back at five', 'pancho', 'f_marea', 'Son las cinco'],
     ['Say where things are', 'A captain with no boat', 'tito', 'f_playa', '¿Dónde está?'],
     ['Say how you feel', 'A mood that turns the lights off', 'marisol', 'f_posada', 'Estoy…'],
-    ['Put it all together', 'The sea won’t leave the bathtub', 'mar', 'f_bano', '¿Cómo estás?']] }
+    ['Put it all together', 'The sea won’t leave the bathtub', 'mar', 'f_bano', '¿Cómo estás?'],
+    ['Introduce your family', 'An arepa with a coffee pot for a grandma', 'arepa', 'f_arepera', 'Esta es mi mamá'],
+    ['Say what you like', 'A birthday capybara who hates presents', 'chiguire', 'f_playa', 'Me gusta…'],
+    ['Go shopping', 'A macaw who raises the price', 'guacamaya', 'f_mercado', '¿Cuánto cuesta?'],
+    ['Ask for directions', 'A donkey lost since Tuesday', 'burro', 'f_calle', 'A la izquierda']] }
+};
+/* los mismos temas, explicados en el otro idioma */
+const TEMAS_O = {
+  en: [["Say who you are", "Dot thinks you’re a coat rack"], ["Say where you’re from", "Walt is melting"], ["Order food", "A hungry horse"], ["Meet someone", "The lady with the cobweb"], ["Numbers and time", "A ghost who’s afraid of the dark"], ["Say what there is and where", "The room that floods"], ["Say whose it is", "All the suitcases opened"], ["Put it all together", "Somebody just like you showed up"], ["Say what you like", "A sandwich who fears for his life"], ["Talk about your day", "The moon won’t get up"], ["Get through the airport", "A fish who has to fly"], ["See the doctor", "The doctor is a cactus"]],
+  es: [["Decir quién eres", "Un autobús que necesita que seas llave"], ["Decir de dónde eres", "Un chigüire lejos de casa"], ["Pedir comida", "La arepa que nadie quiere servir"], ["Conocer a alguien", "Una montaña dentro de tu mochila"], ["Números y la hora", "El mar se fue. Vuelve a las cinco"], ["Decir dónde están las cosas", "Un capitán sin barco"], ["Decir cómo estás", "Un ánimo que apaga las luces"], ["Usarlo todo junto", "El mar no se quiere ir de la bañera"], ["Presentar a tu familia", "Una arepa con abuela cafetera"], ["Decir qué te gusta", "Un chigüire que odia sus regalos"], ["Ir de compras", "Una guacamaya que sube los precios"], ["Pedir direcciones", "Un burro perdido desde el martes"]],
+  fr: [["Say who you are", "A locked-up loaf and a cheese with a monocle"], ["Say where you’re from", "A snail freezing in the metro"], ["Order food", "A mime who’s starving"], ["Say what it is", "Somebody bit the moon"]],
+  ja: [["Say who you are", "A machine with your ticket stuck in it"], ["Say where you’re from", "An octopus with eight cold legs"], ["Order food", "A belly that talks on its own"], ["Say what there is", "The station master is a frog"]]
 };
 /* qué significa cada pieza de los letreros del teatro */
 const GLOSA = {
-  en: { "I'm": 'soy', from: 'de', 'What\'s your': 'cuál es tu', 'name?': 'nombre', Where: 'dónde', 'are you': 'eres', 'from?': 'de', 'are you from?': 'eres de', 'I want': 'quiero', pancakes: 'panquecas', 'pancakes,': 'panquecas', please: 'por favor', 'You want': 'tú quieres', 'you want': 'quieres', coffee: 'café', 'coffee?': 'café', Do: '(abre pregunta)', What: 'qué', 'do you want?': 'quieres', "It's": 'es', "o'clock": 'en punto', three: 'tres', five: 'cinco', eight: 'ocho', eleven: 'once', one: 'uno', two: 'dos', four: 'cuatro', six: 'seis', "There's a": 'hay un', "There's": 'hay', no: 'nada de', chicken: 'gallina', suitcase: 'maleta', 'a hat': 'un sombrero', 'a chicken': 'una gallina', hat: 'sombrero', in: 'dentro', under: 'debajo', on: 'encima', 'the box': 'la caja', his: 'de él', her: 'de ella', my: 'mi' },
-  es: { soy: 'I am', Soy: 'I am', de: 'from / of', '¿Cómo': 'how', 'te llamas?': 'do you call yourself', Eres: 'you are', '¿Eres': 'are you', 'de Caracas': 'from Caracas', 'de Caracas?': 'from Caracas', quier: 'want', o: 'I', es: 'you', Es: 'it is', 'Es la': 'it’s', 'Son las': 'it’s', una: 'one', tres: 'three', cinco: 'five', 'Hay un': 'there’s a', coco: 'coconut', 'El coco': 'the coconut', está: 'is', aquí: 'here', Estoy: 'I am (now)', Tengo: 'I have', frío: 'cold', 'estás?': 'are you', 'encima de': 'on top of', 'debajo de': 'under', en: 'in', 'la cava': 'the cooler' },
+  en: { "I'm": 'soy', from: 'de', 'What\'s your': 'cuál es tu', 'name?': 'nombre', Where: 'dónde', 'are you': 'eres', 'from?': 'de', 'are you from?': 'eres de', 'I want': 'quiero', pancakes: 'panquecas', 'pancakes,': 'panquecas', please: 'por favor', 'You want': 'tú quieres', 'you want': 'quieres', coffee: 'café', 'coffee?': 'café', Do: '(abre pregunta)', What: 'qué', 'do you want?': 'quieres', "It's": 'es', "o'clock": 'en punto', three: 'tres', five: 'cinco', eight: 'ocho', eleven: 'once', one: 'uno', two: 'dos', four: 'cuatro', six: 'seis', "There's a": 'hay un', "There's": 'hay', no: 'nada de', chicken: 'gallina', suitcase: 'maleta', 'a hat': 'un sombrero', 'a chicken': 'una gallina', hat: 'sombrero', in: 'dentro', under: 'debajo', on: 'encima', 'the box': 'la caja', his: 'de él', her: 'de ella', my: 'mi', 'I like': 'me gusta', apples: 'manzanas', I: 'yo', "don't": 'no', like: 'gusta', 'I wake up': 'me despierto', at: 'a las', ten: 'diez', 'I sleep': 'duermo', 'Can I': 'puedo', 'see your passport?': 'ver su pasaporte', "Here's": 'aquí está', 'my passport': 'mi pasaporte', 'My head': 'mi cabeza', 'My foot': 'mi pie', hurts: 'duele' },
+  es: { soy: 'I am', Soy: 'I am', de: 'from / of', '¿Cómo': 'how', 'te llamas?': 'do you call yourself', Eres: 'you are', '¿Eres': 'are you', 'de Caracas': 'from Caracas', 'de Caracas?': 'from Caracas', quier: 'want', o: 'I', es: 'you', Es: 'it is', 'Es la': 'it’s', 'Son las': 'it’s', una: 'one', tres: 'three', cinco: 'five', 'Hay un': 'there’s a', coco: 'coconut', 'El coco': 'the coconut', está: 'is', aquí: 'here', Estoy: 'I am (now)', Tengo: 'I have', frío: 'cold', 'estás?': 'are you', 'encima de': 'on top of', 'debajo de': 'under', en: 'in', 'la cava': 'the cooler', Este: 'this (he)', Esta: 'this (she)', 'Este es': 'this is', 'Esta es': 'this is', 'Me gusta': 'it pleases me', 'el helado': 'ice cream', 'Me gustan': 'they please me', 'los cocos': 'coconuts', '¿Cuánto': 'how much', 'cuesta?': 'does it cost', Cuesta: 'it costs', diez: 'ten', 'a la': 'to the', izquierda: 'left', derecha: 'right' },
   fr: { Je: 'yo', suis: 'soy', un: 'un', une: 'una', 'Tu t’appelles': 'te llamas', 'comment ?': 'cómo', 'Je viens': 'vengo', de: 'de', viens: 'vengo', ne: 'no', pas: 'no', tu: 'tú', vous: 'usted', 'Je voudrais': 'yo quisiera', 'un croissant': 'un cruasán', 'C’est': 'es', 'un fromage': 'un queso' },
   ja: { 'ねこ': 'gato', 'かさ': 'paraguas', 'たこ': 'pulpo', 'です': 'soy, es', 'か': '¿?', 'おなまえ': 'nombre', 'は？': '¿y…?', 'きょうと': 'Kioto', 'おきなわ': 'Okinawa', 'から': 'desde', 'きました': 'vine', 'どこ': 'dónde', 'おちゃ': 'té', 'を': '(lo que pides)', 'ください': 'deme', 'います': 'hay (vivo)', 'あります': 'hay (cosa)' }
 };
-if (typeof module !== 'undefined') module.exports = { VIAJES, GLOSA };
+const GLOSA_EN = {
+  fr: { Je: 'I', suis: 'am', un: 'a (he)', une: 'a (she)', 'Tu t’appelles': 'you call yourself', 'comment ?': 'how', 'Je viens': 'I come', de: 'from', viens: 'come', ne: 'not', pas: 'not', tu: 'you', vous: 'you, sir', 'Je voudrais': 'I would like', 'un croissant': 'a croissant', 'C’est': 'it is', 'un fromage': 'a cheese' },
+  ja: { 'ねこ': 'cat', 'かさ': 'umbrella', 'たこ': 'octopus', 'です': 'am, is', 'か': '?', 'おなまえ': 'name', 'は？': 'and…?', 'きょうと': 'Kyoto', 'おきなわ': 'Okinawa', 'から': 'from', 'きました': 'came', 'どこ': 'where', 'おちゃ': 'tea', 'を': '(what you want)', 'ください': 'give me', 'います': 'there is (alive)', 'あります': 'there is (thing)' }
+};
+if (typeof module !== 'undefined') module.exports = { VIAJES, GLOSA, TEMAS_O, GLOSA_EN };

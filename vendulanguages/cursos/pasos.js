@@ -10,4 +10,14 @@ const PASOS = (() => {
   L.puerta = (f, cl = '') => [L.fx('viento'), L.f(f), L.clima(cl)];
   return L;
 })();
+/* El mismo curso, explicado en el otro idioma. Las frases traducidas están en cursos/<curso>/otro.js.
+   Si se explica en el mismo idioma que se aprende (solo), no hay traducción: lo que significa se ve en el dibujo y en la escena */
+const TRADUCE = (C, T, solo) => {
+  const g = t => t && (T.g[t] || t), s = t => t && (solo ? '' : T.s[t] || t), n = t => t && (T.n?.[t] || t);
+  const op = o => ({ ...o, ...(o.es !== undefined && { es: s(o.es) }), ...(o.e && { e: g(o.e) }), ...(o.n && { n: n(o.n) }), ...(o.s && { s: L(o.s) }) });
+  const L = P => P && P.map(p => { const [k, a, b, c] = p; if (k === '||') return [k, ...p.slice(1).map(L)]; if (k === 'e') return [k, g(a)]; if (k === 'd') return [k, a, b, s(c)]; if (k === 'y') return [k, a, s(b)]; if (k === 'let' && a) return [k, a.map(([x, y]) => [n(x), y])];
+    if (k === 'tea') return [k, a, b?.map(([i, t, w]) => [i, t, s(w)])]; if (k === 'c' || k === 'p' || k === 't') return [k, g(a), b.map(op), c && { ...c, antes: L(c.antes) }]; return p; });
+  const K = c => ({ ...c, ini: L(c.ini), e: g(c.e), ...(c.s && { s: L(c.s) }), ...(c.f && { f: g(c.f) }) });
+  return { ...C, solo, actos: Object.fromEntries(Object.entries(C.actos).map(([k, v]) => [k, L(v)])), tx: Object.fromEntries(Object.entries(C.tx).map(([k, v]) => [k, g(v)])), llama: L(C.llama), clases: C.clases.map(K), fin: K(C.fin) };
+};
 if (typeof module !== 'undefined') module.exports = PASOS;

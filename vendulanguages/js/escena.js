@@ -37,7 +37,7 @@ let GUIAQ = 'earl';
 /* ── elegir ── tarjetas, frases o cosas de la escena: siempre lo mismo por dentro */
 async function pregunta(tipo, t, L, o = {}) {
   const cx = CX, ok = L.findIndex(x => x.ok), ya = new Set(); let mal = 0; if (tipo !== 't') L.forEach((x, i) => x.i && (new Image().src = `img/${x.i}.webp`));
-  const A_ = $('#app'), tapa = !!(o.antes || tipo === 'p'), ayuda = `<div class="ayd">${t ? `<button class="rep" aria-label="${_('Repetir')}">${ALT}${tapa ? '' : _('Repetir')}</button>` : ''}${tapa ? `<button class="trad">${_('¿Qué significa?')}</button>` : ''}</div>`;
+  const A_ = $('#app'), tapa = !CUR.solo && !!(o.antes || tipo === 'p'), ayuda = `<div class="ayd">${t ? `<button class="rep" aria-label="${_('Repetir')}">${ALT}${tapa ? '' : _('Repetir')}</button>` : ''}${tapa ? `<button class="trad">${_('¿Qué significa?')}</button>` : ''}</div>`;
   await guia(t, cx);
   for (;;) {
     if (tapa) A_.setAttribute('data-oculta', o.antes ? 'g' : ''); if (o.antes) await corre(o.antes); let caja, bien;
@@ -111,7 +111,7 @@ async function paso(p) {
   }
 }
 /* ── EL TEATRO ── cuando algo te funcionó, se abre un telón y se actúa. Son los mismos pasos, en otro escenario */
-const letrero = L => { const t = $('.let span', CX.raiz); $('.let', CX.raiz).classList.toggle('hay', !!L); if (!L) return; const G = GLOSA[S.c] || {}; t.innerHTML = '<b>' + L.map(([x, c]) => `<em class="k${c || 'a'}">${esc(llena(x))}${S.c === 'ja' && !/^[·…]$/.test(x) ? `<i class="lee">${esc(romaji(llena(x)))}</i>` : ''}${G[x] ? `<small>${esc(G[x])}</small>` : ''}</em>`).join(' ') + '</b>';
+const letrero = L => { const t = $('.let span', CX.raiz); $('.let', CX.raiz).classList.toggle('hay', !!L); if (!L) return; const G = CUR.solo ? {} : (UIA === 'en' && GLOSA_EN[S.c] || GLOSA[S.c]); t.innerHTML = '<b>' + L.map(([x, c]) => `<em class="k${c || 'a'}">${esc(llena(x))}${S.c === 'ja' && !/^[·…]$/.test(x) ? `<i class="lee">${esc(romaji(llena(x)))}</i>` : ''}${G[x] ? `<small>${esc(G[x])}</small>` : ''}</em>`).join(' ') + '</b>';
   let z = 34; do t.style.fontSize = z + 'px'; while ((t.scrollWidth > t.clientWidth + 1 || t.offsetHeight > (S.c === 'ja' ? 150 : 128)) && (z -= 2) > 18); mueve(t, [{ transform: 'rotateX(80deg)' }, { transform: 'none' }], { duration: 300 }); };
 async function teatro(n, W) {
   const era = CX, v = VIDA; quitaG(); calla(); apaga(); limpia(); const T = document.createElement('section'); T.className = 'tea'; T.setAttribute('aria-label', _('Explicación'));

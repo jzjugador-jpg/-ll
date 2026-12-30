@@ -2,16 +2,18 @@
 
 Una sola aplicación con cuatro idiomas, para personas de 16 años en adelante. Se usa sin profesor, sobre todo en el teléfono. No hay que instalar nada, no hay servidor y no hay cuentas.
 
-| Curso | Se explica en | Te acompaña | Dónde pasa | Clases |
-|---|---|---|---|---|
-| Inglés (`cursos/en`) | español | Earl, el cocinero | un diner y un motel | 8 |
-| Español (`cursos/es`) | inglés | Mango | una arepera de Caracas y una posada sin mar | 8 |
-| Francés (`cursos/fr`) | español | Paloma | una panadería de París | 4 |
-| Japonés (`cursos/ja`) | español | Neko, el gato de la suerte | una estación de tren | 4 |
+| Curso | Te acompaña | Dónde pasa | Temas |
+|---|---|---|---|
+| Inglés (`cursos/en`) | Earl, el cocinero | un diner, un motel, un aeropuerto y un consultorio | 12 |
+| Español (`cursos/es`) | Mango | una arepera de Caracas, una posada sin mar y un mercado | 12 |
+| Francés (`cursos/fr`) | Paloma | una panadería de París | 4 |
+| Japonés (`cursos/ja`) | Neko, el gato de la suerte | una estación de tren | 4 |
+
+Los cuatro se pueden hacer explicados en español o en inglés. Si el idioma que se aprende es el mismo del pasaporte, todo va en ese idioma y sin traducción: el significado se ve en el dibujo.
 
 ## Cómo empieza
 
-1. **La cartelera**: lo primero es tu nombre.
+1. **El pasaporte**: rojo si hablas español, azul si hablas inglés. Se abre, pones tu nombre y se sella. Decide en qué idioma se explica todo.
 2. **Los boletos**: cada idioma es un viaje. Se ven los cuatro.
 3. **La película** (30 segundos, se puede saltar, solo la primera vez en cada lugar): llegas, no entiendes nada, pones en tu currículum que sí hablas y te contratan. Llama quien te va a enseñar.
 4. **Los temas**: una lista donde cada tema es una ventana a su clase. Se ven todos y se abre cualquiera, en el orden que sea. Los terminados llevan un sello.
@@ -32,6 +34,7 @@ Una sola aplicación con cuatro idiomas, para personas de 16 años en adelante. 
 ## Los archivos
 
 - `cursos/<curso>/clases.js`: todo lo que pasa, como listas de pasos. Los pasos están explicados arriba de `js/escena.js`, y los atajos en `cursos/pasos.js`.
+- `cursos/<curso>/otro.js`: el mismo curso explicado en el otro idioma, frase por frase. Inglés, francés y japonés están escritos en español y se traducen al inglés; el español, al revés. Si cambias una frase en `clases.js`, cámbiala aquí también (`revisa.mjs` avisa).
 - `cursos/temas.js`: los boletos, la lista de temas y qué significa cada pieza de los letreros del teatro.
 - `cursos/inicio.js`: la película de cada lugar.
 - `js/escena.js` representa los pasos; `js/juego.js` lleva las cuatro pantallas y el paso de una a otra; `js/motor.js` tiene las voces, los globos, la luz y los sonidos; `js/kana.js`, el japonés; `js/musica.js`, la música, que se inventa con código.
