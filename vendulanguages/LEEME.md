@@ -64,7 +64,7 @@ Arrastrar, la mano que enseña, lo que tiembla o resbala y el momento «Me gusta
 
 Para grabar videos hay una broma escondida: `#broma` (inglés) y `#broma-es` (español), en `js/broma.js`. No sale en ningún menú.
 
-## Momentos exagerados (js/epico.js y js/locura.js)
+## Momentos exagerados (js/epico.js, js/locura.js y js/caos.js)
 
 La misma frase, la misma acción y tres niveles cada vez peores, iguales en los cuatro idiomas:
 
@@ -74,3 +74,5 @@ La misma frase, la misma acción y tres niveles cada vez peores, iguales en los 
 - `cuen` · pedir una cantidad: arrastras el número y cae esa cantidad, contada en voz alta; la segunda vez la torre aplasta, y con cien se rompe el piso. Inglés 5, español 5, francés 6 y japonés 6. Cada curso declara sus números en `cuenta`.
 - `duele` · me duele: arrastras la curita a la parte; se infla, se los lleva volando y a la tercera llena la pantalla. Inglés 12, español 7, francés 7 y japonés 7. Los puntos de cada personaje están en `PUNTO`.
 - `hiela` · tengo frío: se congela todo, hasta el guía. En los mismos temas que `duele`.
+- `halla` · dónde está: metes al que busca encima, dentro o debajo; sale de todo, hay un universo adentro y a la tercera la casa se pone al revés. Inglés 6, español 6, francés 8 y japonés 8.
+- `tira` · de quién es: le llevas la cosa a su dueño; se estira como chicle, todas las del mundo se le pegan y a la tercera un sello lo marca todo. Inglés 7, español 13, francés 9 y japonés 9.
