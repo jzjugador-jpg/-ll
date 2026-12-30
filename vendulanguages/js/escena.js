@@ -6,7 +6,8 @@
    ['f', fondo] ['cam', x, y, z, ms] ['clima', 'nieve|calor|noche|agua|'] ['mus', ambiente] ['fx', sonido] ['ms', 400] ['conf'] ['vista', claro] ['hora', 3] ['liga', a, b] ['let', [[palabra, color]…]]
    ['c', pregunta, [opciones], {antes}] eliges un dibujo · ['p', …] eliges una frase escrita · ['t', …] tocas algo de la escena
       opción: {i: dibujo, n: letrero, en: id, t: 'lo que dices', es, ok, s: [pasos que provoca], e: 'pista si no era'}
-   ['tea', nombre, [[dibujo, palabra, significado]…]] se abre el teatro: se actúa la idea y luego salen las palabras. Va siempre ANTES de la actividad que las usa    ['mic', 'frase'] tu voz, si quieres   ['||', [pasos], [pasos]] a la vez */
+   ['tea', nombre, [[dibujo, palabra, significado]…]] se abre el teatro: se actúa la idea y luego salen las palabras. Va siempre ANTES de la actividad que las usa    ['mic', 'frase'] tu voz, si quieres   ['||', [pasos], [pasos]] a la vez
+   arrastrar, ['gus', …], ['sacude', ms], ['patina'] y ['grita', …] están en js/gestos.js */
 const ANCHO = 28.1 / 8.05, E = $('#esc'); let CX, EA;                            // CX: la escena que se está viendo · EA: tu compañero
 const MESAS = { dot: [29.1, 73, 31], walt: [52.6, 78.5, 30], gary: [67.4, 79, 31], june: [82.1, 78.5, 30] };
 /* ── el sitio: un dibujo grande, una cámara y, delante, la gente ── */
@@ -23,7 +24,7 @@ function encuadra(ms = 0) {
 addEventListener('resize', () => CX?.mun && encuadra());
 /* ── una cosa o una persona ── */
 const DE = { izq: 'translate(-170%,0)', der: 'translate(170%,0)', cae: 'translate(0,-240%)', aba: 'translate(0,115%)', sube: 'translate(0,-260%)', puf: 'scale(0)' };
-function coloca(e, o) { if (o.x !== undefined) e.style.left = o.x + '%'; if (o.y !== undefined) e.style.bottom = o.y + '%'; if (o.h !== undefined) e.style.height = o.h + '%'; if (o.r !== undefined) { e.style.rotate = o.r + 'deg'; if (Math.abs(o.r) > 80) e.style.transformOrigin = '50% 50%'; } if (o.o !== undefined) e.style.opacity = o.o; if (o.z !== undefined) e.style.zIndex = o.z; }
+function coloca(e, o) { if (o.x !== undefined) e.style.left = o.x + '%'; if (o.y !== undefined) e.style.bottom = o.y + '%'; if (o.h !== undefined) e.style.height = o.h + '%'; if (o.r !== undefined) { e.style.rotate = o.r + 'deg'; if (Math.abs(o.r) > 80) e.style.transformOrigin = '50% 50%'; } if (o.gi) e.style.transformOrigin = '0% 50%'; if (o.o !== undefined) e.style.opacity = o.o; if (o.z !== undefined) e.style.zIndex = o.z; }
 async function pon(id, x, h, o = {}) {
   CX.O[id]?.remove(); const e = act(o.q || id, 'ob ' + (o.cl || '')); e.dataset.id = id; if (o.voz) e.dataset.voz = o.voz; e._pers = !!(GEST[o.q || id] || CARAS[o.q || id]); if (o.en) { const [mx, my, mh] = MESAS[o.en]; coloca(e, { x: mx, y: 100 - my, h: mh }); $('.gen', CX.mun).append(e); } else { coloca(e, { x, y: o.y ?? (e._pers ? -2 : 8), h, r: o.r, z: o.z }); (o.mun ? $('.gen', CX.mun) : CX.fre).append(e); }
   if (!e._pers) e.classList.add('cosa'); CX.O[id] = e; [...(GEST[e.dataset.q] || '')].forEach(g => hoja(e.dataset.q, g)); if (o.rot) rotula(e, o.rot); if (o.quieto) return; const de = o.de || (e._pers ? 'aba' : 'puf'); if (de === 'cae') fx('blando'); await mueve(e, [{ transform: 'translateX(-50%) ' + DE[de] }, { transform: 'translateX(-50%)' }], { duration: 460 });
@@ -41,7 +42,7 @@ async function pregunta(tipo, t, L, o = {}) {
   await guia(t, cx);
   for (;;) {
     if (tapa) A_.setAttribute('data-oculta', o.antes ? 'g' : ''); if (o.antes) await corre(o.antes); let caja, bien;
-    if (tipo === 't') { L.forEach((x, i) => { const e = cx.O[x.en]; if (e && !ya.has(i)) { e.classList.add('tocable'); e.dataset.i = i; e.tabIndex = 0; e.setAttribute('role', 'button'); } }); bien = cx.O[L[ok].en]; cx.b.innerHTML = ayuda; }
+    if (tipo === 't') { L.forEach((x, i) => { const e = cx.O[x.en]; if (e && !ya.has(i)) { e.classList.add('tocable'); e._a = Array.isArray(x.a) ? x.a : x.a && cx.O[x.a]; e.toggleAttribute('data-arr', !!e._a); e.dataset.i = i; e.tabIndex = 0; e.setAttribute('role', 'button'); } }); bien = cx.O[L[ok].en]; cx.b.innerHTML = ayuda; }
     else {
       cx.b.innerHTML = ayuda + (tipo === 'c' ? `<div class="car${L.length > 3 ? ' m' : ''}">${L.map((x, i) => `<button class="ca${x.i ? '' : ' nu'}" data-i="${i}" aria-label="${esc(llena(x.n || x.t || ''))}"${ya.has(i) ? ' disabled' : ''}>${x.i ? im(x.i, /^[pf]_/.test(x.i) ? 'lu' : '') : ''}${x.n ? `<b${llena(x.n).length > (x.i ? 7 : 3) ? ' class="la"' : ''}>${esc(sig(x.n))}</b>` : ''}</button>`).join('')}</div>`
         : `<div class="coms">${L.map((x, i) => `<button class="com" data-i="${i}"${ya.has(i) ? ' disabled' : ''}>${esc(llena(x.t))}${lee(x.t)}<small>${esc(sig(x.es || ''))}</small></button>`).join('')}</div>`); caja = cx.b.lastChild; bien = $(`[data-i="${ok}"]`, caja);
@@ -50,15 +51,15 @@ async function pregunta(tipo, t, L, o = {}) {
     if (tipo === 't') { const R = cx.glo.querySelector('.globo')?.getBoundingClientRect(); if (R && $$('.tocable', cx.raiz).some(e => { const r = e.getBoundingClientRect(); return r.left < R.right && r.right > R.left && r.top < R.bottom - 14 && r.bottom > R.top; })) quitaG(); }
     /* si tocas a tu compañero, lo repite */
     let rep = 0; const otra = async v => { if (v.target.closest('.trad')) { fx('toque'); A_.hasAttribute('data-oculta') ? A_.removeAttribute('data-oculta') : A_.setAttribute('data-oculta', o.antes ? 'g' : ''); return; } if (rep || v.target.closest('button:not(.rep)')) return; rep = 1; fx('toque'); await habla(GUIAQ, t, cx.N, DIR, UIA === 'en' ? 'en-US' : 'es-419'); for (const p of o.antes || []) if (rep && p[0] === 'd') await habla(cx.O[p[1]]?.dataset.voz || p[1], p[2], cx.O[p[1]]); rep = 0; }; if (t) cx.pan.addEventListener('click', otra);
-    const zona = tipo === 't' ? cx.raiz : cx.b, sel = tipo === 't' ? '.tocable' : '.ca,.com', una = L.length === 1; if (mal > 1 || una) luz(bien, 1, cx.capa); else if (caja && tipo === 'c') luz(caja, 0, cx.capa);
-    const lento = setTimeout(() => { if (!$('.luz img')) luz(bien, 1, cx.capa); }, 14000 / RAP), b = await toca(zona, sel, bien, ya.size < L.length - 1 ? $$(sel, zona).find(e => e !== bien && !e.disabled) : null); clearTimeout(lento); if (rep) { rep = 0; calla(); } cx.pan.removeEventListener('click', otra); const i = +b.dataset.i, x = L[i];
-    $$('.tocable', cx.raiz).forEach(e => { e.classList.remove('tocable'); e.removeAttribute('role'); e.removeAttribute('tabindex'); }); limpia(cx.pan); A_.removeAttribute('data-oculta');
+    const zona = tipo === 't' ? cx.raiz : cx.b, sel = tipo === 't' ? '.tocable' : '.ca,.com', una = L.length === 1; const MU = v => ensena(bien, bien._a ? [bien._a] : [], v, cx.capa); if (mal > 1 || una || tipo === 't') MU(una ? Infinity : 2); else if (caja && !(cx.rep_ > 1)) { cx.rep_ = (cx.rep_ || 0) + 1; repasa($$(sel, caja).filter(e => !e.disabled), cx.capa); }
+    const lento = setInterval(() => { if (!$('.ense') && !$('.lleva')) MU(2); }, (tipo === 't' ? 6000 : 14000) / RAP), b = await toca(zona, sel, bien, ya.size < L.length - 1 ? $$(sel, zona).find(e => e !== bien && !e.disabled) : null); clearInterval(lento); if (rep) { rep = 0; calla(); } cx.pan.removeEventListener('click', otra); const i = +b.dataset.i, x = L[i];
+    $$('.tocable', cx.raiz).forEach(e => { e.classList.remove('tocable'); e._a = 0; e.removeAttribute('data-arr'); e.removeAttribute('role'); e.removeAttribute('tabindex'); }); limpia(cx.pan); A_.removeAttribute('data-oculta');
     if (x.t && !x.mudo) await dice('yo', x.t, x.es); quitaG(); if (x.ok) { if (!x.callado) { fx('bien'); cx.O.yo && anima(cx.O.yo, 'j'); } await corre(x.s); return; }
     mal++; ya.add(i); if (x.s) await corre(x.s); else fx('blando'); quitaG(); await guia(x.e || _('Prueba otra vez.'), cx);
   }
 }
 /* esperar un toque. Para las pruebas se dice cuál es el bueno (RESP) y uno malo (MAL) */
-const toca = (zona, sel, bien, mal) => new Promise(r => { window.RESP = bien; window.MAL = mal; const f = v => { const b = v.target.closest?.(sel); if (!b || !zona.contains(b) || b.disabled) return; if (v.type === 'keydown' && !['Enter', ' '].includes(v.key)) return; if (v.type === 'keydown' && b.tagName === 'BUTTON') return; zona.removeEventListener('click', f); zona.removeEventListener('keydown', f); window.RESP = window.MAL = null; apaga(); fx('toque'); r(b); }; zona.addEventListener('click', f); zona.addEventListener('keydown', f); });
+const toca = (zona, sel, bien, mal) => new Promise(r => { window.RESP = bien; window.MAL = mal; const f = v => { const b = v.target.closest?.(sel); if (!b || !zona.contains(b) || b.disabled) return; if (v.type === 'keydown' && !['Enter', ' '].includes(v.key)) return; if (v.type === 'keydown' && b.tagName === 'BUTTON') return; zona.removeEventListener('click', f); zona.removeEventListener('keydown', f); window.RESP = window.MAL = null; quita(); apaga(); fx('toque'); r(b); }; const quita = arrastra(zona, sel, (b, dx, dy) => { const a = b._a, si = b.matches('.ca,.com') ? dy < -70 : Array.isArray(a) ? (dx * a[0] + dy * a[1]) / Math.hypot(...a) > 45 : a && encima(b, a); if (!si) return false; queda(b, dx, dy); f({ target: b, type: 'suelta' }); return true; }, b => b._a || b.matches('.ca,.com')); zona.addEventListener('click', f); zona.addEventListener('keydown', f); });
 const ALT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L13 5v14l-5.4-4.5H4z" fill="currentColor"/><path d="M16 9a4.5 4.5 0 0 1 0 6M18.6 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const sigue = async (cx = CX, L) => { cx.b.innerHTML = L ? FLECHA().replace('<svg', `<span>${L}</span><svg`) : FLECHA(); await toca(cx.b, '.fle', $('.fle', cx.b)); limpia(cx.pan); };
 /* ── hablar ── */
@@ -106,6 +107,10 @@ async function paso(p) {
     case 'sigue': return sigue();
     case 'tea': return teatro(a, b);
     case 'mic': return voz(a);
+    case 'gus': return gusto(a, b, c, d);
+    case 'sacude': return sacude(a, b);
+    case 'patina': return patina();
+    case 'grita': return grita(a, b, c);
     case '||': return Promise.all(p.slice(1).map(corre));
     default: throw Error('paso desconocido: ' + k);
   }

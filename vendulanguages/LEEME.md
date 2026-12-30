@@ -57,3 +57,9 @@ Es una carpeta de archivos estáticos. El micrófono solo funciona con direcció
 ## Licencias
 
 Voces hechas con Kokoro (Apache-2.0). Letras Shrikhand, Atkinson Hyperlegible Next y Courier Prime (OFL).
+
+## Gestos (js/gestos.js)
+
+Arrastrar, la mano que enseña, lo que tiembla o resbala y el momento «Me gusta / No me gusta» (`gus`). Arriba del archivo está cómo se escribe cada uno en una clase. Estrenados en español 1 y 10 e inglés 9 (ahí también se dice lo que le gusta a otra persona); los otros temas ya usan la mano y las tarjetas que se arrastran.
+
+Para grabar videos hay una broma escondida: `#broma` (inglés) y `#broma-es` (español), en `js/broma.js`. No sale en ningún menú.
