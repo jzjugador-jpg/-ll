@@ -1,11 +1,14 @@
 /* ── JAPONÉS ── te acompaña Neko, el gato de la suerte. Una estación donde siempre son las 5:55. Debajo de cada frase, cómo suena. */
 (window.CUR_ ||= {}).ja = (() => {
-  const { e, d, y, pon, va, sale, viste, puf, anima, cara, rot, piensa, f, cam, clima, fx, ms, conf, vista, hora, liga, let_, cl, c, p, t, tea, a, o, n, en, fr, yo, ll, come, puerta, gus, vuela, quie, traga, sacude } = PASOS;
+  const { e, d, y, pon, va, sale, viste, puf, anima, cara, rot, piensa, f, cam, clima, fx, ms, conf, vista, hora, liga, let_, cl, c, p, t, tea, a, o, n, en, fr, yo, ll, come, puerta, gus, vuela, quie, traga, sacude, cuen, duele, hiela } = PASOS;
   /* me gusta / no me gusta. Para otra persona se dice su nombre */
   const G = (q, x, es, o) => gus(q, [`${x} が すき です。`, `Me ${es}.`, 'すき です'], [`${x} が すき じゃない です。`, `No me ${es}.`, 'すき じゃない'], o);
   const GL = ([k, K], q, x, es, o) => gus(q, [`${k} さん は ${x} が すき です。`, `A ${K} le ${es}.`, 'すき です'], [`${k} さん は ${x} が すき じゃない です。`, `A ${K} no le ${es}.`, 'すき じゃない'], { habla: 'yo', ...o }), KI = ['きく', 'Kiku'], PO = ['ポン', 'Pon'];
   /* lo quiero / no, gracias */
   const W = (q, x, es, o) => quie(q, [`${x} を ください。`, `${es}, por favor.`, 'ください'], ['いいえ、 けっこう です。', 'No, gracias.', 'けっこう です'], o);
+  /* pedir una cantidad · decir qué te duele. El bueno va marcado; sin bueno, vale cualquiera */
+  const NU = { 1: ['ひとつ', 'Uno'], 2: ['ふたつ', 'Dos'], 3: ['みっつ', 'Tres'], 4: ['よっつ', 'Cuatro'], 5: ['いつつ', 'Cinco'], 6: ['むっつ', 'Seis'], 100: ['ひゃっこ', 'Cien'] }, CU = (X, ok) => X.map(x => [x, NU[x][0] + ' ください。', NU[x][1] + ', por favor.', !ok || x === ok]);
+  const DU = { cabeza: ['あたま が いたい です。', 'Me duele la cabeza.'], barriga: ['おなか が いたい です。', 'Me duele la barriga.'], pie: ['あし が いたい です。', 'Me duele el pie.'] }, PA = (X, ok) => X.map(x => [x, ...DU[x], !ok || x === ok]);
   const actos = {
     /* «desu» es el sello que cierra la frase */
     desu: [let_([['ねこ', 'b'], ['です', 'r']]), pon('x', 30, 32, { q: 'neko', y: 10, de: 'izq', voz: 'neko' }), pon('ti', 72, 24, { q: 'kippu', y: 14, de: 'cae' }), e('En japonés va primero la cosa, y al final un sello.'), t('Séllalo.', [en('ti', 'です。', 'soy, es', { ok: 1, s: [fx('sello'), rot('ti', 'です')] })]), d('x', 'ねこ です。', 'Soy un gato.'), e('[です] es: soy, es. Sin sello, la frase no vale.'), c('Cambia la cosa. El sello se queda.', [o('kasa', 'かさ です。', 'Soy un paraguas.', { ok: 1, s: [puf('x', 'kasa'), let_([['かさ', 'b'], ['です', 'r']])] }), o('tako', 'たこ です。', 'Soy un pulpo.', { ok: 1, s: [puf('x', 'tako'), let_([['たこ', 'b'], ['です', 'r']])] })])],
@@ -23,7 +26,11 @@
     /* el japonés es puro suspenso: el sentimiento va al final */
     suki: [let_([['コーヒー', 'b'], ['が', 'm'], ['…', 'a']]), pon('yo', 22, 40, { y: 8, de: 'izq' }), pon('ca', 78, 24, { q: 'coffee', y: 10, de: 'cae', cl: 'tiembla' }), e('El japonés es suspenso. Primero dices la cosa…'), fx('redoble'), ms(700), e('…y nadie sabe si la amas o la odias hasta el final.'), t('Ámalo.', [en('ca', 'コーヒー が すき です。', 'Me gusta el café.', { a: 'yo', ok: 1, callado: 1, s: [cl('ca', 'tiembla', 0), let_([['コーヒー', 'b'], ['が', 'm'], ['すき', 'r'], ['です', 'a']]), fx('campanas'), va('ca', { x: 46, y: 10 }, 260), anima('yo', 'j')] })]), e('[すき] es el amor. Y [じゃない] lo arruina todo.'), let_([['コーヒー', 'b'], ['が', 'm'], ['すき', 'r'], ['じゃない', 'v'], ['です', 'a']]), t('Sácalo volando.', [en('ca', 'コーヒー が すき じゃない です。', 'No me gusta el café.', { a: [1, -.4], ok: 1, callado: 1, s: [fx('viento'), va('ca', { x: 130, y: 70, r: 400 }, 320), fx('rompe')] })])],
     /* no se dice él ni ella: se dice el nombre */
-    san: [let_([['きく', 'b'], ['さん', 'm'], ['は', 'a']]), pon('ki', 74, 42, { q: 'kiku', y: 8, de: 'der', voz: 'kiku' }), pon('et', 24, 24, { q: 'kippu', y: 16, de: 'cae', rot: 'さん' }), e('Aquí no se dice él ni ella. Se dice el nombre.'), t('Y se le pone una corbata: [さん].', [en('et', 'きく さん', 'la señora Kiku', { a: 'ki', ok: 1, callado: 1, s: [va('et', { x: 74, y: 14, h: 15 }, 260), fx('sello'), anima('ki', 'j')] })]), let_([['きく', 'b'], ['さん', 'm'], ['は', 'a'], ['だんご', 'b'], ['が', 'm'], ['すき', 'r'], ['です', 'a']]), y('きく さん は だんご が すき です。', 'A Kiku le gusta el dango.')]
+    san: [let_([['きく', 'b'], ['さん', 'm'], ['は', 'a']]), pon('ki', 74, 42, { q: 'kiku', y: 8, de: 'der', voz: 'kiku' }), pon('et', 24, 24, { q: 'kippu', y: 16, de: 'cae', rot: 'さん' }), e('Aquí no se dice él ni ella. Se dice el nombre.'), t('Y se le pone una corbata: [さん].', [en('et', 'きく さん', 'la señora Kiku', { a: 'ki', ok: 1, callado: 1, s: [va('et', { x: 74, y: 14, h: 15 }, 260), fx('sello'), anima('ki', 'j')] })]), let_([['きく', 'b'], ['さん', 'm'], ['は', 'a'], ['だんご', 'b'], ['が', 'm'], ['すき', 'r'], ['です', 'a']]), y('きく さん は だんご が すき です。', 'A Kiku le gusta el dango.')],
+    /* «tsu» es el palito que ensarta los números */
+    tsu: [let_([['みっつ', 'b'], ['ください', 'r']]), pon('da', 50, 46, { q: 'dango', y: 8, de: 'cae' }), e('Para contar cosas, el japonés usa un palito: [つ].'), t('Cuéntalos.', [en('da', 'ひとつ、 ふたつ、 みっつ。', 'Uno, dos, tres.', { ok: 1, callado: 1, s: [fx('ding'), va('da', { h: 54 }, 200), va('da', { h: 46 }, 200)] })]), e('Uno, dos, tres. Todos ensartados en su [つ].'), y('みっつ ください。', 'Tres, por favor.')],
+    /* «itai» es el ¡ay! */
+    itai: [let_([['あたま', 'b'], ['が', 'm'], ['いたい', 'r'], ['です', 'a']]), pon('mu', 54, 46, { q: 'w_cabeza', y: 10, de: 'cae' }), pon('al', 14, 22, { q: 'bell', y: 10, de: 'izq' }), e('[いたい] es el ¡ay! japonés.'), t('Hazlo gritar.', [en('al', 'いたい！', '¡Ay!', { ok: 1, callado: 1, s: [fx('ring'), cl('mu', 'tiembla'), ms(500), cl('mu', 'tiembla', 0)] })]), e('Primero la parte, después el ¡ay!, y al final su sello.'), y('あたま が いたい です。', 'Me duele la cabeza.'), let_([['おなか', 'b'], ['が', 'm'], ['いたい', 'r'], ['です', 'a']]), viste('mu', 'w_barriga'), y('おなか が いたい です。', 'Me duele la barriga.')]
   };
   const L = { 'とうきょう': ['p_tokyo', '', 'Tokio'], 'きょうと': ['p_kyoto', '', 'Kioto'], 'おきなわ': ['p_okinawa', 'calor', 'Okinawa'], 'ほっかいどう': ['p_hokkaido', 'nieve', 'Hokkaido'] };
   const abre = (id, X, bien) => X.map(x => o(L[x][0], x + '！', L[x][2] + '.', { n: L[x][2], ...(x === bien ? { ok: 1, s: puerta(L[x][0], L[x][1]) } : { s: [...puerta(L[x][0], L[x][1]), anima(id, 'n'), d(id, 'いいえ。', 'No.')], e: 'Ahí no es. Escucha otra vez.' }) }));
@@ -31,7 +38,7 @@
   const Q = { n: ['おなまえ は？', '¿Cómo te llamas?'], f: ['どこ から きました か。', '¿De dónde vienes?'], w: ['なに が いい？', '¿Qué quieres?'] }, q = (k, x) => fr(Q[k][0], Q[k][1], x);
 
   return {
-    guia: 'guia', guiaImg: 'neko', actos,
+    guia: 'guia', guiaImg: 'neko', actos, cuenta: ['ひとつ。', 'ふたつ。', 'みっつ。', 'よっつ。', 'いつつ。', 'むっつ。', 'ななつ。'],
     tx: { voc: 'Primero mira y escucha. Después te toca a ti.', temas: 'Estos son los temas. Abre el que quieras.', mic: '¿Quieres decirlo con tu voz? Si no, seguimos.', micSi: '¡Se oyó perfecto!', micNo: 'No pasa nada. Hay tiempo.' },
     llama: [e('Soy Neko, el gato de una estación de tren.'), e('Sé que no hablas japonés. Yo te enseño, y nadie se entera.')],
     clases: [
@@ -78,7 +85,23 @@
           tea('san', [['kiku', 'きく さん は だんご が すき です。', 'A Kiku le gusta el dango.'], ['w_no', 'きく さん は さかな が すき じゃない です。', 'A Kiku no le gusta el pescado.'], ['tanuki', 'ポン さん は さかな が すき です。', 'A Pon le gusta el pescado.']]), ll('kiku'), d('kiku', 'だんご が すき です。 さかな が すき じゃない です。', 'Me gusta el dango. No me gusta el pescado.'), GL(KI, 'fish', 'さかな', 'gusta el pescado', { guia: 'Explícaselo a la máquina. Ahora de Kiku.', quien: 'kiku', ok: 'no', antes: ['kiku', 'だんご が すき です。 さかな が すき じゃない です。'], e: '¿Oíste [じゃない]? Eso no le gusta.' }), GL(KI, 'dango', 'だんご', 'gusta el dango', { quien: 'kiku', ok: 'si', antes: ['kiku', 'だんご が すき です。 さかな が すき じゃない です。'], e: 'De eso no dijo [じゃない]. Escucha otra vez.' }), sale('kiku', 'der'),
           ll('tanuki'), d('tanuki', 'さかな が すき です。 アイス が すき じゃない です。', 'Me gusta el pescado. No me gusta el helado.'), GL(PO, 'icecream', 'アイス', 'gusta el helado', { guia: 'Y ahora de Pon.', quien: 'tanuki', ok: 'no', antes: ['tanuki', 'さかな が すき です。 アイス が すき じゃない です。'], e: '¿Oíste [じゃない]? Eso no le gusta.' }), GL(PO, 'fish', 'さかな', 'gusta el pescado', { quien: 'tanuki', ok: 'si', antes: ['tanuki', 'さかな が すき です。 アイス が すき じゃない です。'], e: 'De eso no dijo [じゃない]. Escucha otra vez.' }), sale('tanuki', 'der'),
           ll('haruko'), G('dango', 'だんご', 'gusta el dango', { guia: 'Queda un regalo, y es para ti.' }), conf(), d('haruko', 'ありがとう！', '¡Gracias!')],
-        f: 'Ya nadie recibe pescado sin querer. Casi nadie.' }
+        f: 'Ya nadie recibe pescado sin querer. Casi nadie.' },
+
+      { n: 'ひとつ、 ふたつ', cara: 'kiku', mus: 'cocina', toca: 'tanuki', mic: 'みっつ ください。',
+        ini: [['f', 'baiten'], ll('tanuki'), piensa('tanuki', 'dango')], e: 'Pon tiene hambre otra vez. Tócalo.',
+        s: [yo, d('tanuki', 'だんご！ だんご！', '¡Dango! ¡Dango!'), tea('tsu', [['#1', 'ひとつ。', 'Uno.'], ['#2', 'ふたつ。', 'Dos.'], ['#3', 'みっつ。', 'Tres.'], ['coin', 'みっつ ください。', 'Tres, por favor.']]), cuen('tanuki', 'dango', CU([1, 2, 3], 3), { guia: 'Escucha, y lánzale ese número.', antes: ['tanuki', 'みっつ ください。'], e: 'No pidió eso. Escucha el número otra vez.' }), d('tanuki', 'ありがとう！', '¡Gracias!'), sale('tanuki', 'der'),
+          tea('', [['#4', 'よっつ。', 'Cuatro.'], ['#5', 'いつつ。', 'Cinco.'], ['#6', 'むっつ。', 'Seis.'], ['w_no', 'いいえ！', '¡No!']]), ll('onigiri'), cuen('onigiri', 'ocha', CU([4, 5, 6], 6), { guia: 'Ojo, que este cambia de idea.', antes: ['onigiri', 'よっつ… いいえ！ むっつ ください。'], e: 'Después del [いいえ], lo de antes ya no vale.' }), d('onigiri', 'ありがとう！', '¡Gracias!'), sale('onigiri', 'der'),
+          tea('', [['charola', 'いくつ？', '¿Cuántos?'], ['w_donde', 'どこ から きました か。', '¿De dónde vienes?'], ['#100', 'ひゃっこ。', 'Cien.']]), ll('daruma'), p('Te mira fijo. Pregúntale cuántos quiere.', [q('f', { s: [anima('daruma', 'n')], e: 'No vino a hablar de su pueblo. ¿Cuántos?' }), fr('いくつ？', '¿Cuántos?', { ok: 1 })]), cuen('daruma', 'dango', CU([5, 6, 100], 100), { antes: ['daruma', 'ひゃっこ ください。'], e: 'Quiere más. Muchos más.' }), sale('daruma', 'der'),
+          ll('kiku'), d('kiku', 'いくつ？', '¿Cuántos?'), cuen('yo', 'dango', CU([2, 3, 5]), { guia: 'Ahora tú. ¿Cuántos quieres?' }), d('kiku', 'ありがとう！', '¡Gracias!'), conf()],
+        f: 'Ya cuentas en japonés. El piso lo arreglan mañana.' },
+
+      { n: '…が いたい', cara: 'tako', mus: 'misterio', toca: 'onigiri', mic: 'あたま が いたい です。',
+        ini: [['f', 'consultorio'], ll('onigiri', { cl: 'tiembla' })], e: 'El onigiri se tomó seis tés seguidos. Tócalo.',
+        s: [cl('onigiri', 'tiembla', 0), yo, d('onigiri', 'いたい！ いたい！', '¡Ay! ¡Ay!'), tea('itai', [['w_cabeza', 'あたま が いたい です。', 'Me duele la cabeza.'], ['w_barriga', 'おなか が いたい です。', 'Me duele la barriga.'], ['w_pie', 'あし が いたい です。', 'Me duele el pie.']]), duele('onigiri', PA(['cabeza', 'barriga', 'pie'], 'barriga'), { guia: 'Escucha, y ponle la curita donde le duele.', antes: ['onigiri', 'おなか が いたい です。'], e: 'Eso lo tenía sano. Escucha la parte.' }), sale('onigiri', 'der'),
+          ll('tako'), duele('tako', PA(['cabeza', 'barriga', 'pie'], 'pie'), { guia: 'Tiene ocho para escoger. Escucha.', antes: ['tako', 'あし が いたい です。'], e: 'Eso lo tenía sano. Escucha la parte.' }), sale('tako', 'der'),
+          ll('daruma'), duele('daruma', PA(['cabeza', 'barriga'], 'cabeza'), { guia: 'Este es casi todo cabeza. Cuidado.', antes: ['daruma', 'あたま が いたい です。'], e: 'Eso lo tenía sano. Escucha la parte.' }), sale('daruma', 'der'),
+          tea('', [['w_donde', 'だいじょうぶ です か。', '¿Estás bien?'], ['w_si', 'だいじょうぶ です。', 'Estoy bien.'], ['w_frio', 'さむい です。', 'Tengo frío.']]), ll('cactus'), e('Llegó el doctor. Cura a todos con un abrazo.'), d('cactus', 'だいじょうぶ です か。', '¿Estás bien?'), p('Elige bien.', [fr('さむい です。', 'Tengo frío.', { mudo: 1, s: [hiela('yo', 'さむい です。', 'Tengo frío.')], e: 'Se congeló hasta el doctor. Dile que estás bien.' }), fr('あたま が いたい です。', 'Me duele la cabeza.', { s: [va('cactus', { x: 34 }, 300), fx('rompe'), anima('yo', 's'), ms(500), va('cactus', { x: 77 }, 400)], e: 'Te abrazó. Dile que estás bien.' }), fr('だいじょうぶ です。', 'Estoy bien.', { ok: 1, s: [anima('cactus', 'j')] })]), conf()],
+        f: 'Todos sanos. Y tú, doctor sin título, en Japón.' }
     ],
     fin: { mus: 'dia', ini: [['f', 'eki'], ll('rana'), pon('yo', 24, 42), conf()], e: 'Terminaste. El jefe es una rana, y tú tienes trabajo. Elige otro tema, o vete de viaje.' }
   };

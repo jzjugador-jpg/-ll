@@ -64,10 +64,13 @@ Arrastrar, la mano que enseña, lo que tiembla o resbala y el momento «Me gusta
 
 Para grabar videos hay una broma escondida: `#broma` (inglés) y `#broma-es` (español), en `js/broma.js`. No sale en ningún menú.
 
-## Momentos exagerados (js/epico.js)
+## Momentos exagerados (js/epico.js y js/locura.js)
 
 La misma frase, la misma acción y tres niveles cada vez peores, iguales en los cuatro idiomas:
 
 - `gus` · me gusta / no me gusta: telenovela o lanzamiento. Inglés 9, español 10, francés 5 y japonés 5.
 - `vuela` · de dónde eres: arrastras a alguien a su lugar y sale disparado; al tercero, el lugar cae del cielo. Tema 2 de los cuatro.
 - `quie` y `traga` · pedir comida: se la traga y se infla, o la comida se ofende. Tema 3 de los cuatro. `come(...)` ya usa `traga` en todos los temas.
+- `cuen` · pedir una cantidad: arrastras el número y cae esa cantidad, contada en voz alta; la segunda vez la torre aplasta, y con cien se rompe el piso. Inglés 5, español 5, francés 6 y japonés 6. Cada curso declara sus números en `cuenta`.
+- `duele` · me duele: arrastras la curita a la parte; se infla, se los lleva volando y a la tercera llena la pantalla. Inglés 12, español 7, francés 7 y japonés 7. Los puntos de cada personaje están en `PUNTO`.
+- `hiela` · tengo frío: se congela todo, hasta el guía. En los mismos temas que `duele`.

@@ -1,5 +1,17 @@
 /* El español, explicado en español sencillo. A la izquierda, la frase como está en clases.js; a la derecha, la traducida. g: lo que dice tu compañero · s: lo que significa cada frase */
 (window.OTRO ||= {}).es = { g: {
+  "In Spanish you don’t own the pain. Your head attacks you.": "En español el dolor no es tuyo. Tu cabeza te ataca.",
+  "Let it attack.": "Deja que ataque.",
+  "Now the foot kicks.": "Ahora patea el pie.",
+  "[Me duele] first. Then who did it.": "Primero [me duele]. Después, quién fue.",
+  "Wrong amount. Listen to the number again.": "No pidió eso. Escucha el número otra vez.",
+  "Listen, and throw that number over.": "Escucha, y lánzale ese número.",
+  "The capybara is back. Hungrier.": "El chigüire volvió. Tiene más hambre.",
+  "More than that. A lot more.": "Quiere más. Muchas más.",
+  "Oh no. Look at those eyes.": "Ay, no. Míralo a los ojos.",
+  "That part was fine. Listen again.": "Eso lo tenía sano. Escucha otra vez.",
+  "Listen, and stick the bandage where it hurts.": "Escucha, y ponle la curita donde le duele.",
+  "Careful. This one is a whole mountain.": "Cuidado. Este es una montaña entera.",
   "Drag him home.": "Arrástralo hasta su casa.",
   "Listen, and drag the bird home.": "Escucha y lleva al pájaro a su casa.",
   "Want it? Into your mouth. If not, back on the tray.": "¿Quieres? A la boca. ¿No quieres? A la bandeja.",
