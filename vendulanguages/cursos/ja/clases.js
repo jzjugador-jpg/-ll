@@ -1,6 +1,6 @@
 /* ── JAPONÉS ── te acompaña Neko, el gato de la suerte. Una estación donde siempre son las 5:55. Debajo de cada frase, cómo suena. */
 (window.CUR_ ||= {}).ja = (() => {
-  const { e, d, y, pon, va, sale, viste, puf, anima, cara, rot, piensa, f, cam, clima, fx, ms, conf, vista, hora, liga, let_, cl, c, p, t, tea, a, o, n, en, fr, yo, ll, come, puerta, gus, vuela, quie, traga, sacude, cuen, duele, hiela } = PASOS;
+  const { e, d, y, pon, va, sale, viste, puf, anima, cara, rot, piensa, f, cam, clima, fx, ms, conf, vista, hora, liga, let_, cl, c, p, t, tea, a, o, n, en, fr, yo, ll, come, puerta, gus, vuela, quie, traga, sacude, cuen, duele, hiela, halla, tira } = PASOS;
   /* me gusta / no me gusta. Para otra persona se dice su nombre */
   const G = (q, x, es, o) => gus(q, [`${x} が すき です。`, `Me ${es}.`, 'すき です'], [`${x} が すき じゃない です。`, `No me ${es}.`, 'すき じゃない'], o);
   const GL = ([k, K], q, x, es, o) => gus(q, [`${k} さん は ${x} が すき です。`, `A ${K} le ${es}.`, 'すき です'], [`${k} さん は ${x} が すき じゃない です。`, `A ${K} no le ${es}.`, 'すき じゃない'], { habla: 'yo', ...o }), KI = ['きく', 'Kiku'], PO = ['ポン', 'Pon'];
@@ -9,7 +9,14 @@
   /* pedir una cantidad · decir qué te duele. El bueno va marcado; sin bueno, vale cualquiera */
   const NU = { 1: ['ひとつ', 'Uno'], 2: ['ふたつ', 'Dos'], 3: ['みっつ', 'Tres'], 4: ['よっつ', 'Cuatro'], 5: ['いつつ', 'Cinco'], 6: ['むっつ', 'Seis'], 100: ['ひゃっこ', 'Cien'] }, CU = (X, ok) => X.map(x => [x, NU[x][0] + ' ください。', NU[x][1] + ', por favor.', !ok || x === ok]);
   const DU = { cabeza: ['あたま が いたい です。', 'Me duele la cabeza.'], barriga: ['おなか が いたい です。', 'Me duele la barriga.'], pie: ['あし が いたい です。', 'Me duele el pie.'] }, PA = (X, ok) => X.map(x => [x, ...DU[x], !ok || x === ok]);
+  /* dónde está · de quién es. El bueno va marcado; sin bueno, vale cualquiera */
+  const LU = { sobre: ['かばん の うえ です。', 'Está encima de la maleta.'], en: ['かばん の なか です。', 'Está dentro de la maleta.'], bajo: ['かばん の した です。', 'Está debajo de la maleta.'] }, EN_ = ok => ['sobre', 'en', 'bajo'].map(x => [x, ...LU[x], x === ok]);
+  const SU = ok => [['yo', 'わたし の です。', 'Es mío.'], ['kiku', 'きくさん の です。', 'Es de Kiku.'], ['tanuki', 'あなた の です。', 'Es tuyo.']].map(l => [...l, l[0] === ok]);
   const actos = {
+    /* la maleta es dueña de sus rincones: su arriba, su adentro, su abajo */
+    rincon: [pon('va', 50, 26, { q: 'suitcase', y: 7, z: 2, de: 'cae' }), pon('da', 14, 17, { q: 'dango', y: 10, z: 3, de: 'izq' }), e('En japonés la maleta es dueña de sus rincones.'), let_([['かばん', 'b'], ['の', 'm'], ['うえ', 'r']]), t('Su arriba. Ponlo ahí.', [en('da', 'かばん の うえ。', 'Encima de la maleta.', { ok: 1, callado: 1, s: [va('da', { x: 50, y: 29 }, 400), fx('blando')] })]), let_([['かばん', 'b'], ['の', 'm'], ['なか', 'r']]), t('Su adentro.', [en('da', 'かばん の なか。', 'Dentro de la maleta.', { ok: 1, callado: 1, s: [va('da', { y: 13, h: 12 }, 400), fx('mastica')] })]), let_([['かばん', 'b'], ['の', 'm'], ['した', 'r']]), t('Su abajo.', [en('da', 'かばん の した。', 'Debajo de la maleta.', { ok: 1, callado: 1, s: [a([va('va', { y: 17 }, 400)], [va('da', { y: 2, h: 16 }, 400)]), fx('blando')] })]), e('Primero la dueña, [の], y después el rincón.')],
+    /* «no» es el pegamento: lo de antes es el dueño */
+    watashi: [let_([['わたし', 'b'], ['の', 'm'], ['です', 'a']]), pon('yo', 18, 40, { y: 10, de: 'izq' }), pon('ta', 82, 40, { q: 'tanuki', y: 10, de: 'der', voz: 'tanuki' }), pon('va', 50, 22, { q: 'suitcase', y: 36, de: 'cae' }), e('[の] es pegamento. Lo que va antes es el dueño.'), t('Pégatela.', [en('yo', 'わたし の です。', 'Es mío.', { ok: 1, callado: 1, s: [liga('va', 'yo'), va('va', { x: 30 }, 260), fx('blando'), va('va', { x: 50 }, 400)] })]), let_([['あなた', 'b'], ['の', 'm'], ['です', 'a']]), t('Ahora pégasela a él.', [en('ta', 'あなた の です。', 'Es tuyo.', { ok: 1, callado: 1, s: [liga('va', 'ta'), va('va', { x: 70 }, 260), fx('blando')] })]), e('Cambia el de adelante, y cambia el dueño.')],
     /* «desu» es el sello que cierra la frase */
     desu: [let_([['ねこ', 'b'], ['です', 'r']]), pon('x', 30, 32, { q: 'neko', y: 10, de: 'izq', voz: 'neko' }), pon('ti', 72, 24, { q: 'kippu', y: 14, de: 'cae' }), e('En japonés va primero la cosa, y al final un sello.'), t('Séllalo.', [en('ti', 'です。', 'soy, es', { ok: 1, s: [fx('sello'), rot('ti', 'です')] })]), d('x', 'ねこ です。', 'Soy un gato.'), e('[です] es: soy, es. Sin sello, la frase no vale.'), c('Cambia la cosa. El sello se queda.', [o('kasa', 'かさ です。', 'Soy un paraguas.', { ok: 1, s: [puf('x', 'kasa'), let_([['かさ', 'b'], ['です', 'r']])] }), o('tako', 'たこ です。', 'Soy un pulpo.', { ok: 1, s: [puf('x', 'tako'), let_([['たこ', 'b'], ['です', 'r']])] })])],
     /* «ka» es un signo de pregunta que se oye */
@@ -101,7 +108,24 @@
           ll('tako'), duele('tako', PA(['cabeza', 'barriga', 'pie'], 'pie'), { guia: 'Tiene ocho para escoger. Escucha.', antes: ['tako', 'あし が いたい です。'], e: 'Eso lo tenía sano. Escucha la parte.' }), sale('tako', 'der'),
           ll('daruma'), duele('daruma', PA(['cabeza', 'barriga'], 'cabeza'), { guia: 'Este es casi todo cabeza. Cuidado.', antes: ['daruma', 'あたま が いたい です。'], e: 'Eso lo tenía sano. Escucha la parte.' }), sale('daruma', 'der'),
           tea('', [['w_donde', 'だいじょうぶ です か。', '¿Estás bien?'], ['w_si', 'だいじょうぶ です。', 'Estoy bien.'], ['w_frio', 'さむい です。', 'Tengo frío.']]), ll('cactus'), e('Llegó el doctor. Cura a todos con un abrazo.'), d('cactus', 'だいじょうぶ です か。', '¿Estás bien?'), p('Elige bien.', [fr('さむい です。', 'Tengo frío.', { mudo: 1, s: [hiela('yo', 'さむい です。', 'Tengo frío.')], e: 'Se congeló hasta el doctor. Dile que estás bien.' }), fr('あたま が いたい です。', 'Me duele la cabeza.', { s: [va('cactus', { x: 34 }, 300), fx('rompe'), anima('yo', 's'), ms(500), va('cactus', { x: 77 }, 400)], e: 'Te abrazó. Dile que estás bien.' }), fr('だいじょうぶ です。', 'Estoy bien.', { ok: 1, s: [anima('cactus', 'j')] })]), conf()],
-        f: 'Todos sanos. Y tú, doctor sin título, en Japón.' }
+        f: 'Todos sanos. Y tú, doctor sin título, en Japón.' },
+
+      { n: '…は どこ？', cara: 'haruko', mus: 'misterio', toca: 'haruko', mic: 'かばん の した です。',
+        ini: [['f', 'densha'], ll('haruko')], e: 'Haruko perdió un boleto, y sin él no sale el tren. Tócala.',
+        s: [yo, d('haruko', 'きっぷ！ きっぷ！', '¡El boleto! ¡El boleto!'), tea('rincon', [['kippu', 'きっぷ は どこ？', '¿Dónde está el boleto?'], ['w_sobre', 'かばん の うえ です。', 'Está encima de la maleta.'], ['suitcase', 'かばん の なか です。', 'Está dentro de la maleta.'], ['w_bajo', 'かばん の した です。', 'Está debajo de la maleta.']]),
+          halla('haruko', ['suitcase', 'kippu'], EN_('bajo'), { guia: 'Kiku lo vio. Mete a Haruko donde ella diga.', antes: ['kiku', 'かばん の した です。'], e: 'Ahí vive un pez. Escucha otra vez.' }), d('haruko', 'ありがとう！', '¡Gracias!'), sale('haruko', 'der'),
+          tea('', [['telefono', 'でんわ は どこ？', '¿Dónde está el teléfono?'], ['ocha', 'おちゃ は どこ？', '¿Dónde está el té?']]), ll('onigiri'), d('onigiri', 'でんわ は どこ？', '¿Dónde está el teléfono?'), halla('onigiri', ['suitcase', 'telefono'], EN_('en'), { guia: 'La misma maleta. Escucha.', antes: ['kiku', 'かばん の なか です。'], e: 'Ahí vive un pez. Escucha otra vez.' }), sale('onigiri', 'der'),
+          ll('tanuki'), d('tanuki', 'おちゃ は どこ？', '¿Dónde está el té?'), halla('tanuki', ['suitcase', 'ocha'], EN_('sobre'), { guia: 'Última vez. Agárrate de algo.', antes: ['kiku', 'かばん の うえ です。'], e: 'Ahí vive un pez. Escucha otra vez.' }), d('tanuki', 'ありがとう！', '¡Gracias!'), conf()],
+        f: 'Apareció todo. El tren sale… de cabeza.' },
+
+      { n: 'わたし の です', cara: 'tanuki', mus: 'dia', toca: 'tanuki', mic: 'わたし の です。',
+        ini: [['f', 'michi'], pon('m1', 22, 24, { q: 'suitcase', y: 2, r: -14, de: 'cae' }), pon('m2', 44, 24, { q: 'dango', y: 0, r: 9, de: 'cae' }), ll('tanuki')], e: 'Se cayó un camión, y Pon dice que todo es suyo. Tócalo.',
+        s: [a([sale('m1', 'cae')], [sale('m2', 'cae')]), yo, d('tanuki', 'わたし の！ わたし の！', '¡Mío! ¡Mío!'), tea('watashi', [['w_donde', 'だれ の です か。', '¿De quién es?'], ['yo', 'わたし の です。', 'Es mío.'], ['tanuki', 'あなた の です。', 'Es tuyo.'], ['kiku', 'きくさん の です。', 'Es de Kiku.']]), a([va('yo', { x: 16, h: 38 }, 400)], [va('tanuki', { x: 84, h: 38 }, 400)], [pon('kiku', 50, 38)]),
+          tira('dango', SU('tanuki'), { guia: '¿De quién es? Escucha, y llévaselo.', antes: ['tanuki', 'わたし の です。'], e: 'Ojo: si [わたし] lo dice él, habla de él.' }), d('tanuki', 'ありがとう！', '¡Gracias!'),
+          tira('telefono', SU('kiku'), { guia: 'Está sonando. Escucha de quién es.', antes: ['tanuki', 'きくさん の です。'], e: 'Dijo un nombre. Escucha otra vez.' }), d('kiku', 'ありがとう！', '¡Gracias!'),
+          tea('', [['suitcase', 'かばん です。', 'Es una maleta.'], ['w_donde', 'どこ から きました か。', '¿De dónde vienes?']]), pon('x', 50, 22, { q: 'suitcase', y: 56, de: 'cae' }), p('Esta no la reclama nadie. Pregunta.', [q('f', { s: [d('kiku', 'きょうと から きました。', 'Vengo de Kioto.')], e: 'Ella sí, ¿y la maleta? Pregunta de quién es.' }), fr('だれ の です か。', '¿De quién es?', { ok: 1 })]), sale('x', 'puf'),
+          tira('suitcase', SU('yo'), { antes: ['tanuki', 'あなた の です。'], e: 'Si [あなた] te lo dicen a ti, eres tú.', sello: 'わたしの' }), anima('tanuki', 's'), conf()],
+        f: 'Ya es tuyo. Todo. Hasta el monte Fuji.' }
     ],
     fin: { mus: 'dia', ini: [['f', 'eki'], ll('rana'), pon('yo', 24, 42), conf()], e: 'Terminaste. El jefe es una rana, y tú tienes trabajo. Elige otro tema, o vete de viaje.' }
   };
