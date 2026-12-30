@@ -3,30 +3,25 @@
 <head>
 <meta charset="utf-8">
 <title>VenduLanguages</title>
-<meta name="claude:search" content="App para aprender idiomas desde cero dentro de películas de misterio absurdo, pensada para el teléfono. Inglés en un diner de carretera, francés en una panadería de París, japonés en una estación donde siempre atardece y español en Venezuela. Cartas de palabras, metáforas que se tocan, práctica hablada y personajes 3D.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#12302E">
-<meta name="description" content="Aprende inglés, francés, japonés o español desde cero dentro de una historia de misterio absurdo.">
-<meta property="og:type" content="website"><meta property="og:title" content="VenduLanguages: lo que dices, se cumple"><meta property="og:description" content="Inglés, francés, japonés y español desde cero, dentro de una película absurda. Clases cortas, en el teléfono."><meta property="og:image" content="https://jzjugador-jpg.github.io/-ll/vendulanguages/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B2B33">
+<meta name="description" content="Mentiste en tu currículum y te dieron el trabajo. Aprende inglés, francés, japonés o español desde cero, tocando, dentro de una historia absurda.">
+<meta property="og:type" content="website"><meta property="og:title" content="VenduLanguages: lo que dices, se cumple"><meta property="og:description" content="Mentiste en tu currículum. Ahora hay gente que necesita que hables. Inglés, francés, japonés y español desde cero, en el teléfono."><meta property="og:image" content="https://jzjugador-jpg.github.io/-ll/vendulanguages/img/portada.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/icono.png"><link rel="apple-touch-icon" href="img/icono.png">
-<link rel="stylesheet" href="css/app.css">
-<link rel="stylesheet" href="css/leccion.css">
-<link rel="stylesheet" href="css/menu.css">
-<link rel="stylesheet" href="css/teatro.css">
-<link rel="stylesheet" href="css/cuerdas.css">
-<link rel="stylesheet" href="css/entrada.css">
+<link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-<div id="dedo" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11V4.6a1.6 1.6 0 0 1 3.2 0V10l5.2 1.1c1.3.3 2.1 1.4 1.9 2.7l-.8 5.2c-.2 1.2-1.2 2-2.4 2h-4.7c-.8 0-1.5-.4-2-1L5.3 14.8c-.6-.8-.5-1.9.3-2.5.7-.5 1.6-.5 2.2.1L9 13.5z"/></svg></div>
-<div id="app">
-  <div id="juego" hidden>
-    <header id="barra"><button id="sal" aria-label="Salir a la portada"></button><div class="pro" aria-hidden="true"><i id="avz"></i></div><button id="cua" aria-label="Tu cuaderno">?</button><button id="mus" data-mus></button></header>
-    <section id="esc"><div id="tramos" aria-hidden="true"></div><div id="fon"></div><div id="luz"></div><div id="acts"></div><div id="nieve"></div><div id="hora" hidden></div><div id="tic" hidden></div><div id="nar" hidden aria-live="polite"></div><div id="globo" hidden aria-live="polite"></div></section>
-    <section id="pan"></section>
-  </div>
-</div>
-<script src="js/entrada.js"></script>
-<script src="js/cursos.js"></script>
+<main id="app"><div id="esc"></div><div id="pan"></div><button id="cas" aria-label="Volver al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5L12 4.5l8 7M6.5 10v9h11v-9" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="sub" aria-pressed="false">Subtítulos</button><button id="son" data-mus aria-label="Quitar la música" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L13 5v14l-5.4-4.5H4z" fill="currentColor"/><path class="on" d="M16 9a4.5 4.5 0 0 1 0 6M18.6 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="of" d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></main>
+<noscript>VenduLanguages necesita JavaScript.</noscript>
+<script src="voz/nombres.js"></script>
+<script src="js/dibujos.js"></script>
+<script src="js/kana.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/musica.js"></script>
+<script src="js/escena.js"></script>
+<script src="cursos/pasos.js"></script>
+<script src="cursos/inicio.js"></script>
+<script src="js/juego.js"></script>
 </body>
 </html>
