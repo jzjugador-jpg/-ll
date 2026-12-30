@@ -1,5 +1,7 @@
 /* El inglés, explicado en inglés sencillo. A la izquierda, la frase como está en clases.js; a la derecha, la traducida. g: lo que dice tu compañero · s: lo que significa cada frase */
 (window.OTRO ||= {}).en = { g: {
+  "Escucha y arrástralo hasta su casa.": "Listen, and drag this one home.",
+  "¿Quieres? A la boca. ¿No quieres? A la bandeja.": "Want it? Into your mouth. If not, back on the tray.",
   "Eso es de ti. Ahora habla de ella.": "That's you. Now talk about her.",
   "Llévale el café a ella.": "Take the coffee to her.",
   "Apareció una S. Es chismosa: solo sale si hablas de otro.": "An S showed up. It's a gossip: it only comes for other people.",
@@ -104,7 +106,6 @@
   "Lo dijiste y se cumplió.": "You said it, and it came true.",
   "Se coló alguien, y se congela. ¿De dónde será?": "Somebody slipped in, and he's freezing. Where's he from?",
   "Y nevó más. Pregúntale a él.": "And it snowed more. Ask him.",
-  "Escucha y ábrele su puerta.": "Listen, and open the right door.",
   "Ahí no es. Escucha otra vez.": "Not there. Listen again.",
   "Otro que se coló. Averigua de dónde es.": "Another one slipped in. Find out where he's from.",
   "Se llama Bob. ¿Y de dónde es?": "His name is Bob. And where's he from?",

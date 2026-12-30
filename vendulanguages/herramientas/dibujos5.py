@@ -40,3 +40,6 @@ def rosa(k):
     bola(.1, 0, .75, .55, '#C8283E'); [aro(.1 + .1 * math.sin(i), -.1 * math.cos(i), .75 + i * .1, .5 - i * .09, .13, ('#E0405A', '#C8283E')[i % 2], (12 * math.sin(i * 2), 14 * math.cos(i * 2), 0), brillo=.3) for i in range(5)]; [bola(.1 + .5 * math.sin(a), -.35 * math.cos(a), .5, .38, '#D6334C', (1, .7, 1)) for a in (0, 1.3, 2.6, 3.9, 5.2)]
 _am('apple', apple, -.98, .1, 1.15, 1.15, -.2)
 _am('pancakes', pancakes, -1.34, -.3, 1.0, 1.4, -.1, al=5.0, cz=-.2)
+_am('croissant', lambda: D['croissant'][0](''), -.9, .15, 1.05, 1.45, -.3)
+_am('dango', lambda: D['dango'][0](''), -.72, .45, .82, .72, -.3, al=5.0, cz=.0)
+_am('ocha', lambda: D['ocha'][0](''), -1.06, -.15, 1.0, 1.0, -.2, al=4.4, cz=.0)
