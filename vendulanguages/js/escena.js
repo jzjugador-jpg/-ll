@@ -7,7 +7,7 @@
    ['c', pregunta, [opciones], {antes}] eliges un dibujo · ['p', …] eliges una frase escrita · ['t', …] tocas algo de la escena
       opción: {i: dibujo, n: letrero, en: id, t: 'lo que dices', es, ok, s: [pasos que provoca], e: 'pista si no era'}
    ['tea', nombre, [[dibujo, palabra, significado]…]] se abre el teatro: se actúa la idea y luego salen las palabras. Va siempre ANTES de la actividad que las usa    ['mic', 'frase'] tu voz, si quieres   ['||', [pasos], [pasos]] a la vez
-   arrastrar, ['gus', …], ['sacude', ms], ['patina'] y ['grita', …] están en js/gestos.js · ['vuela', …], ['quie', …] y ['traga', …], en js/epico.js */
+   arrastrar, ['gus', …], ['sacude', ms], ['patina'] y ['grita', …] están en js/gestos.js · ['vuela', …], ['quie', …] y ['traga', …], en js/epico.js · ['cuen', …], ['duele', …] y ['hiela', …], en js/locura.js */
 const ANCHO = 28.1 / 8.05, E = $('#esc'); let CX, EA;                            // CX: la escena que se está viendo · EA: tu compañero
 const MESAS = { dot: [29.1, 73, 31], walt: [52.6, 78.5, 30], gary: [67.4, 79, 31], june: [82.1, 78.5, 30] };
 /* ── el sitio: un dibujo grande, una cámara y, delante, la gente ── */
@@ -111,6 +111,9 @@ async function paso(p) {
     case 'quie': return gusto(a, b, c, d, 'charola');
     case 'vuela': return vuela(a, b, c);
     case 'traga': return traga(a, b);
+    case 'cuen': return cuen(a, b, c, d);
+    case 'duele': return duele(a, b, c);
+    case 'hiela': return hiela(a, b, c);
     case 'sacude': return sacude(a, b);
     case 'patina': return patina();
     case 'grita': return grita(a, b, c);
