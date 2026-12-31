@@ -4,20 +4,22 @@ Una sola aplicación con cuatro idiomas, para personas de 16 años en adelante. 
 
 | Curso | Te acompaña | Dónde pasa | Temas |
 |---|---|---|---|
-| Inglés (`cursos/en`) | Earl, el cocinero | un diner, un motel, un aeropuerto y un consultorio | 12 |
-| Español (`cursos/es`) | Mango | una arepera de Caracas, una posada sin mar y un mercado | 12 |
-| Francés (`cursos/fr`) | Paloma | una panadería de París | 4 |
-| Japonés (`cursos/ja`) | Neko, el gato de la suerte | una estación de tren | 4 |
+| Inglés (`cursos/en`) | Earl, el cocinero | un diner, un motel, un aeropuerto y un consultorio | 13 |
+| Español (`cursos/es`) | Mango | una arepera de Caracas, una posada sin mar y un mercado | 13 |
+| Francés (`cursos/fr`) | Paloma | una panadería de París | 10 |
+| Japonés (`cursos/ja`) | Neko, el gato de la suerte | una estación de tren | 10 |
 
-Los cuatro se pueden hacer explicados en español o en inglés. Si el idioma que se aprende es el mismo del pasaporte, todo va en ese idioma y sin traducción: el significado se ve en el dibujo.
+Los cuatro se pueden hacer explicados en español o en inglés. Si el idioma que se aprende es el mismo que ya hablas, todo va en ese idioma y sin traducción: el significado se ve en el dibujo.
 
 ## Cómo empieza
 
-1. **El pasaporte**: rojo si hablas español, azul si hablas inglés. Se abre, pones tu nombre y se sella. Decide en qué idioma se explica todo.
-2. **Los boletos**: cada idioma es un viaje. Se ven los cuatro.
+1. **Qué hablas**: dos bloques, «Hablo español» y «I speak English». Decide en qué idioma se explica todo. Después, tu nombre.
+2. **Las materias**: una por pantalla, se pasan con el dedo (en computadora se ven juntas). Cada una dice en qué nivel vas, qué temas llevas y cuál sigue; el botón blanco te lleva ahí.
 3. **La película** (30 segundos, se puede saltar, solo la primera vez en cada lugar): llegas, no entiendes nada, pones en tu currículum que sí hablas y te contratan. Llama quien te va a enseñar.
-4. **Los temas**: una lista donde cada tema es una ventana a su clase. Se ven todos y se abre cualquiera, en el orden que sea. Los terminados llevan un sello.
-5. **La clase**. Arriba a la izquierda siempre hay un botón que dice a dónde vuelve («Temas», «Idiomas»); el botón de atrás del teléfono hace lo mismo.
+4. **Los temas**: numerados y agrupados por nivel. Pintado con ✓, hecho; el más grande, con «Vas por aquí», el que toca; en blanco, los que faltan. Se abre cualquiera, en el orden que sea.
+5. **La ficha del tema**: su número, qué vas a practicar y los tres pasos (miras, juegas, lo usas).
+6. **La clase**. Arriba a la izquierda siempre hay un botón que dice a dónde vuelve; el botón de atrás del teléfono hace lo mismo.
+7. **Al terminar**: «Listo el 3», cuántos faltan para el nivel siguiente y cuál sigue. Con el nivel completo, la lista de lo que ya sabes.
 
 ## Las reglas de una clase
 
@@ -29,18 +31,19 @@ Los cuatro se pueden hacer explicados en español o en inglés. Si el idioma que
 - Lo que hay que tocar se ilumina. Con dos errores, o 14 segundos sin tocar, una mano señala la respuesta.
 - En japonés, debajo de cada frase está cómo suena.
 - El micrófono sale solo al final de la clase, es opcional y no pone nota.
-- Cada lugar tiene sus colores (`data-c` en `css/estilo.css`), y el piso de quien te acompaña es la misma escena que sigue hacia abajo.
+- Cada materia y cada tema tienen su color (`PINTA` y `COLOR` en `cursos/temas.js`); el del tema sigue contigo toda la clase.
 
 ## Los archivos
 
 - `cursos/<curso>/clases.js`: todo lo que pasa, como listas de pasos. Los pasos están explicados arriba de `js/escena.js`, y los atajos en `cursos/pasos.js`.
 - `cursos/<curso>/otro.js`: el mismo curso explicado en el otro idioma, frase por frase. Inglés, francés y japonés están escritos en español y se traducen al inglés; el español, al revés. Si cambias una frase en `clases.js`, cámbiala aquí también (`revisa.mjs` avisa).
-- `cursos/temas.js`: los boletos, la lista de temas y qué significa cada pieza de los letreros del teatro.
+- `cursos/temas.js`: las materias, la lista de temas, en qué tema acaba cada nivel (`NIVELES`), los colores, la frase que enseña cada ficha con su significado (`MUESTRA`) y qué significa cada pieza de los letreros del teatro.
 - `cursos/inicio.js`: la película de cada lugar.
-- `js/escena.js` representa los pasos; `js/juego.js` lleva las cuatro pantallas y el paso de una a otra; `js/motor.js` tiene las voces, los globos, la luz y los sonidos; `js/kana.js`, el japonés; `js/musica.js`, la música, que se inventa con código.
+- `js/escena.js` representa los pasos; `js/juego.js` lleva los menús y el paso de uno a otro, y ahí está el nombre de la aplicación (`MARCA`); `js/motor.js` tiene las voces, los globos, la luz y los sonidos; `js/kana.js`, el japonés; `js/musica.js`, la música, que se inventa con código.
+- `css/menus.css` son los menús; `css/estilo.css`, la clase.
 - `js/dibujos.js` se genera con `python3 herramientas/lista.py`: qué caras y gestos tiene cada dibujo.
 - El avance se guarda solo en el teléfono (`vendu-2`).
-- `#idiomas`, `#en` y `#en3` al final de la dirección abren los boletos, los temas y una clase, si ya diste tu nombre. `?c=es` prepara un idioma; `espanol/` lleva al de español.
+- `#idiomas`, `#en` y `#en3` al final de la dirección abren las materias, los temas y la ficha de una clase, si ya diste tu nombre. `?c=es` prepara un idioma; `espanol/` lleva al de español.
 
 ## Cambiar algo
 
@@ -56,7 +59,7 @@ Es una carpeta de archivos estáticos. El micrófono solo funciona con direcció
 
 ## Licencias
 
-Voces hechas con Kokoro (Apache-2.0). Letras Shrikhand, Atkinson Hyperlegible Next y Courier Prime (OFL).
+Voces hechas con Kokoro (Apache-2.0). Letra Bricolage Grotesque (OFL). Shrikhand (OFL) queda solo para los videos y las imágenes de `redes/`.
 
 ## Gestos (js/gestos.js)
 
@@ -64,7 +67,7 @@ Arrastrar, la mano que enseña, lo que tiembla o resbala y el momento «Me gusta
 
 Para grabar videos hay una broma escondida: `#broma` (inglés) y `#broma-es` (español), en `js/broma.js`. No sale en ningún menú.
 
-## Momentos exagerados (js/epico.js, js/locura.js y js/caos.js)
+## Momentos exagerados (js/epico.js, js/locura.js, js/caos.js y js/colmo.js)
 
 La misma frase, la misma acción y tres niveles cada vez peores, iguales en los cuatro idiomas:
 
@@ -76,3 +79,5 @@ La misma frase, la misma acción y tres niveles cada vez peores, iguales en los 
 - `hiela` · tengo frío: se congela todo, hasta el guía. En los mismos temas que `duele`.
 - `halla` · dónde está: metes al que busca encima, dentro o debajo; sale de todo, hay un universo adentro y a la tercera la casa se pone al revés. Inglés 6, español 6, francés 8 y japonés 8.
 - `tira` · de quién es: le llevas la cosa a su dueño; se estira como chicle, todas las del mundo se le pegan y a la tercera un sello lo marca todo. Inglés 7, español 13, francés 9 y japonés 9.
+- `compra` · me lo llevo / es muy caro: oyes el precio, miras tu plata (`hay`) y agarras la cosa o la devuelves; el precio se infla hasta explotar, quien vende se encoge con cada rebaja y al comprar te llevas todo, hasta la calle. Inglés 13, español 11, francés 10 y japonés 10. `revisa` comprueba que la cuenta dé.
+- `soy` · quién eres: te pones tu credencial; tu nombre cae en letras gigantes, todos se vuelven tú y a la tercera hay un planeta con tu nombre. Tema 1 de los cuatro.

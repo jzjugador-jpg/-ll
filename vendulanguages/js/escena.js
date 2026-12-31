@@ -7,7 +7,7 @@
    ['c', pregunta, [opciones], {antes}] eliges un dibujo · ['p', …] eliges una frase escrita · ['t', …] tocas algo de la escena
       opción: {i: dibujo, n: letrero, en: id, t: 'lo que dices', es, ok, s: [pasos que provoca], e: 'pista si no era'}
    ['tea', nombre, [[dibujo, palabra, significado]…]] se abre el teatro: se actúa la idea y luego salen las palabras. Va siempre ANTES de la actividad que las usa    ['mic', 'frase'] tu voz, si quieres   ['||', [pasos], [pasos]] a la vez
-   arrastrar, ['gus', …], ['sacude', ms], ['patina'] y ['grita', …] están en js/gestos.js · ['vuela', …], ['quie', …] y ['traga', …], en js/epico.js · ['cuen', …], ['duele', …] y ['hiela', …], en js/locura.js · ['halla', …] y ['tira', …], en js/caos.js */
+   arrastrar, ['gus', …], ['sacude', ms], ['patina'] y ['grita', …] están en js/gestos.js · ['vuela', …], ['quie', …] y ['traga', …], en js/epico.js · ['cuen', …], ['duele', …] y ['hiela', …], en js/locura.js · ['halla', …] y ['tira', …], en js/caos.js · ['compra', …] y ['soy', …], en js/colmo.js */
 const ANCHO = 28.1 / 8.05, E = $('#esc'); let CX, EA;                            // CX: la escena que se está viendo · EA: tu compañero
 const MESAS = { dot: [29.1, 73, 31], walt: [52.6, 78.5, 30], gary: [67.4, 79, 31], june: [82.1, 78.5, 30] };
 /* ── el sitio: un dibujo grande, una cámara y, delante, la gente ── */
@@ -30,7 +30,7 @@ async function pon(id, x, h, o = {}) {
   if (!e._pers) e.classList.add('cosa'); CX.O[id] = e; [...(GEST[e.dataset.q] || '')].forEach(g => hoja(e.dataset.q, g)); if (o.rot) rotula(e, o.rot); if (o.quieto) return; const de = o.de || (e._pers ? 'aba' : 'puf'); if (de === 'cae') fx('blando'); await mueve(e, [{ transform: 'translateX(-50%) ' + DE[de] }, { transform: 'translateX(-50%)' }], { duration: 460 });
 }
 async function saca(id, a = 'puf') { const e = CX.O[id]; if (!e) return; delete CX.O[id]; if (e._pers) quitaG(); if (a !== 'puf') fx('viento'); await mueve(e, [{ transform: 'translateX(-50%)' }, { transform: 'translateX(-50%) ' + (a === 'cae' ? DE.aba : DE[a]) }], { duration: 420, fill: 'forwards', easing: 'ease-in' }); e.remove(); }
-const rotula = (e, t) => { $('.rot', e)?.remove(); if (t) e.insertAdjacentHTML('beforeend', `<span class="rot pu${String(t).length > (/[ぁ-ヶ]/.test(t) ? 3 : 7) ? ' l' : ''}">${im('etiqueta')}<b>${esc(llena(t))}</b></span>`); };
+const rotula = (e, t) => { $('.rot', e)?.remove(); if (!t) return; const x = String(llena(t)), k = /[ぁ-ヶ一-龯]/.test(x), g = x.length > (k ? 3 : 7), z = Math.min(g ? 15 : 24, 84 / (x.length * (k ? 1 : .6))); e.insertAdjacentHTML('beforeend', `<span class="rot pu${g ? ' l' : ''}">${im('etiqueta')}<b style="font-size:${z.toFixed(1)}cqw">${esc(x)}</b></span>`); };
 /* ── tu compañero habla ── */
 const guiaT = t => esc(t).replace(/\[(.+?)\]/g, (m, x) => `<b>${x}</b>`);
 async function guia(t, cx = CX) { if (!t) return; $('.sub_', cx.pan).innerHTML = guiaT(t); const v = VIDA; cx.N.classList.add('dice_'); await habla(GUIAQ, t, cx.N, DIR, UIA === 'en' ? 'en-US' : 'es-419'); cx.N.classList.remove('dice_'); await espera(200); if (cx.muerto) await NUNCA; await sigo(v); }
@@ -115,6 +115,8 @@ async function paso(p) {
     case 'duele': return duele(a, b, c);
     case 'halla': return halla(a, b, c, d);
     case 'tira': return tira(a, b, c);
+    case 'compra': return compra(a, b, c);
+    case 'soy': return soy(a, b, c);
     case 'hiela': return hiela(a, b, c);
     case 'sacude': return sacude(a, b);
     case 'patina': return patina();
