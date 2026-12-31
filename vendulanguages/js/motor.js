@@ -62,10 +62,28 @@ function habla(q, t, e, dir = DIR, leng = LENG) {
   });
 }
 const rect = (e, b = $('#esc')) => { const a = e.getBoundingClientRect(), o = b.getBoundingClientRect(); return { x: a.left - o.left, y: a.top - o.top, w: a.width, h: a.height }; };
+/* ── los sitios, de un solo color ── cada dibujo de fondo se repinta una vez con el color del tema (claros y oscuros del mismo color) y se guarda; así no cuesta nada moverlo */
+const TINTES = new Map(), rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), CLIMAS = { calor: '#FF7A1C', noche: '#2C2A86' };
+const tono = () => CLIMAS[$('#esc').dataset.clima] || $('#app').style.getPropertyValue('--pc').trim() || '#2F5BFF';
+const tinta = (src, col = tono()) => {
+  const k = src + '|' + col; if (TINTES.has(k)) return TINTES.get(k);
+  const p = (async () => {
+    const I = new Image(); I.src = src; await I.decode(); const z = Math.min(1, 2600 / I.naturalWidth), c = document.createElement('canvas'); c.width = I.naturalWidth * z; c.height = I.naturalHeight * z; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(I, 0, 0, c.width, c.height);
+    const D = g.getImageData(0, 0, c.width, c.height), d = D.data, T = rgb(col).map(x => { const q = [x * .42, x * .86, x + (255 - x) * .22, x + (255 - x) * .62]; return Uint8ClampedArray.from({ length: 256 }, (_x, i) => { const u = i / 85, n = Math.min(2, Math.floor(u)); return q[n] + (q[n + 1] - q[n]) * (u - n); }); });
+    for (let i = 0; i < d.length; i += 4) { const l = (d[i] * 77 + d[i + 1] * 151 + d[i + 2] * 28) >> 8; d[i] = T[0][l]; d[i + 1] = T[1][l]; d[i + 2] = T[2][l]; }
+    g.putImageData(D, 0, 0); return URL.createObjectURL(await new Promise(r => c.toBlob(r, src.includes('_diner_f') ? 'image/png' : 'image/jpeg', .88)));
+  })().catch(() => src);
+  TINTES.set(k, p); return p;
+};
+/* pinta un <img> del fondo. Mientras tanto se ve el color liso */
+const tine = async (e, col = tono()) => { const o = e.dataset.o ||= e.getAttribute('src'); e._col = col; if (!e.src.startsWith('blob:')) e.style.visibility = 'hidden'; const u = await tinta(o, col); if (e._col !== col) return; e.src = u; try { await e.decode(); } catch { } e.style.visibility = ''; return u; };
+
 /* ── globos ── en el idioma que aprendes y, debajo, lo que significa. Cuando toca escuchar, el significado se esconde y se pide con un botón */
 const quitaG = () => $$('.glo').forEach(g => g.replaceChildren());
 function globo(cx, e, t, es, cl = '') {
   quitaG(); const G = cx.glo, r = e ? rect(e, G) : { x: G.clientWidth / 2, y: G.clientHeight * .3, w: 0, h: 0 }, b = document.createElement('button'), tr = es && es !== t ? sig(es) : ''; b.className = 'globo ' + cl; b.innerHTML = cl.includes('piensa') ? t : `<b>${esc(llena(t))}</b>${lee(t)}<small>${esc(tr)}</small>`; b.disabled = true; G.append(b);
+  /* la letra, lo más grande que quepa entre el letrero y la cabeza de quien habla */
+  if (!cl.includes('piensa')) { const L_ = cx.raiz && $('.let.hay', cx.raiz), hueco = Math.min(210, (e ? r.y + r.h * .06 - 12 : G.clientHeight * .6) - (L_ ? rect(L_, G).y + rect(L_, G).h + 4 : cx.alto || 58)); let z = Math.min(72, G.clientWidth * .19); do b.style.setProperty('--gz', z + 'px'); while ((b.offsetHeight > hueco || b.scrollWidth > b.clientWidth + 1) && (z -= 3) > (S.c === 'ja' ? 19 : 25)); }
   const w = b.offsetWidth, h = b.offsetHeight, W = G.clientWidth, c = r.x + r.w / 2, x = Math.max(8, Math.min(W - w - 8, c - w / 2)), arr = r.y + r.h * .06 - h - 12, le = cx.raiz && $('.let.hay', cx.raiz), y = Math.max(cx.alto || 58, arr, le ? rect(le, G).y + rect(le, G).h + 4 : 0); b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.setProperty('--c', Math.max(24, Math.min(w - 24, c - x)) + 'px');
   return b;
 }

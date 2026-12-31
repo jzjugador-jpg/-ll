@@ -1,0 +1,99 @@
+/* ── LA CLASE, COMO LOS MENÚS ── todo del color del tema (--pc), letras gigantes y nada de cajas con sombra. Va después de estilo.css.
+   El sitio se pinta de ese color en js/motor.js (tinta). data-claro: el tema es amarillo, celeste o rosado, así que la letra va oscura */
+#esc{background:var(--pc)}
+.lado{filter:blur(16px)}
+.act>img:not(.pu),.act .an,.rot img,.quien img{filter:none}
+#esc[data-clima=calor]::after,#esc[data-clima=noche]::after{opacity:0}
+.luz{box-shadow:0 0 0 200vmax color-mix(in srgb,color-mix(in srgb,var(--pc) 35%,#17151f) 52%,transparent),0 0 0 6px #fff}
+
+/* lo que dicen */
+.globo{border-radius:28px;box-shadow:none}
+.globo:not(.piensa){max-width:min(93%,600px);padding:12px 20px 14px}
+.globo:not(.piensa) b{display:block;font:800 condensed var(--gz,44px)/.92 Bri,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.globo small{font-size:18px;margin-top:6px}
+.globo.piensa{width:128px;height:128px}.globo.piensa img{max-height:100px}
+[data-c=ja] .globo:not(.piensa) b{font-weight:900;line-height:1.08;word-break:keep-all}
+
+/* el teatro */
+.tab,.cue{background:var(--pc)}
+.tl{background:color-mix(in srgb,var(--pc) 72%,#17151f)}
+.let{left:18px;right:18px;width:auto;translate:0;max-width:760px;margin:auto}
+.let>span{background:none;box-shadow:none;border-radius:0;color:var(--pf);text-align:left;padding:0;font-stretch:75%;letter-spacing:-.025em}
+.let b{justify-content:flex-start;gap:4px .24em;line-height:.9}.let em{justify-items:start}
+.let small{font-size:18px;letter-spacing:0;color:inherit;margin-top:5px}.let em .lee{color:inherit;letter-spacing:0;font-size:16px}
+.let .kr{color:var(--pf)}.let .kb{color:#FFD938}.let .kv{color:#BDEBFF}.let .km{color:#FFC4E1}.let .kg{color:inherit;opacity:.35}
+[data-claro] .let .kb{color:#1F35C8}[data-claro] .let .kv{color:#B01F0C}[data-claro] .let .km{color:#5B1FB8}
+
+/* las palabras nuevas */
+.pal{border-radius:28px;align-items:flex-start;text-align:left;padding:10px 16px 14px;overflow:hidden}
+.voc.n3 .pal,.voc.n2 .pal{padding:12px 18px 15px}
+.pal>img{align-self:center;min-height:46px}.pal>img.lu{max-width:100%}
+.pal b,.voc.n4 .pal b,.voc.n3 .pal b,.voc.n2 .pal b,.voc.n1 .pal b{font:800 condensed var(--pz,30px)/.94 Bri,sans-serif;letter-spacing:-.02em;max-width:100%;margin-top:4px}
+[data-c=ja] .pal b{font-weight:900;line-height:1.08;overflow-wrap:normal}[data-c=ja] .pal.ap b{overflow-wrap:anywhere}
+.pal small{color:inherit;font-size:clamp(15px,4.2vw,18px);margin-top:3px}.pal .lee{color:inherit;opacity:.82}
+.pal.oye{outline:5px solid #fff}[data-claro] .pal.oye{outline-color:var(--tinta)}
+.cif{color:inherit;font-size:64px;place-content:center start}.n4 .cif,.n3 .cif{font-size:96px}
+@media(max-height:700px){.cif{font-size:52px}.n4 .cif,.n3 .cif{font-size:70px}.pal small{font-size:15px}.pal{padding:8px 13px 10px}}
+
+/* lo que eliges */
+.ca,.com,.gr{border-radius:24px}
+.ca{aspect-ratio:auto;max-width:none;height:min(150px,calc(var(--pan) - 112px));padding:9px 7px}
+.ca b{font:800 condensed 25px/1 Bri,sans-serif;max-width:100%}.ca b.la{font-size:19px;letter-spacing:-.01em}.ca.nu b{font-size:58px}.ca.nu b.la{font-size:32px}.ca img.lu{border-radius:16px}
+.car.m .ca{aspect-ratio:auto;height:min(92px,calc(var(--pan)/2 - 64px))}
+.com{font:800 condensed var(--cz,30px)/.98 Bri,sans-serif;letter-spacing:-.01em;padding:.42em .65em .48em}
+.com small{font-size:16px;letter-spacing:0}.coms:has(:nth-child(3)) .com{padding:.3em .6em .36em}.coms:has(:nth-child(3)){gap:7px}
+[data-sub] .ca{height:min(110px,calc(var(--pan) - 172px))}[data-sub] .car.m .ca{height:62px}
+.mic{font:800 condensed 27px/1.05 Bri,sans-serif}.mic svg{background:#fff;color:var(--tinta)}
+/* mientras eliges, quien te enseña se aparta y su cara queda en «Repetir» */
+.cr{display:none}
+@media(max-width:759px){
+  .nar{transition:scale .45s cubic-bezier(.3,1.4,.5,1),opacity .2s,translate .3s}
+  .nar:has(+.lad .com),.nar:has(+.lad .ca){position:absolute;left:0;width:0;opacity:0;translate:-120px 0}
+  .lad:has(.com),.lad:has(.ca){width:100%}
+  #pan:has(.com),#pan:has(.ca),.cue:has(.com),.cue:has(.ca){padding-left:14px}
+  .lad:has(.com) .rep,.lad:has(.ca) .rep{position:relative;padding-left:54px}
+  .lad:has(.com) .cr,.lad:has(.ca) .cr{display:block;position:absolute;left:-2px;bottom:-2px;width:52px;height:60px;border-radius:0 0 24px 24px;overflow:hidden}
+  .cr img{width:100%;height:auto}
+}
+@media(min-width:760px){.car.m{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}.car.m .ca{height:min(130px,calc(var(--pan) - 112px))}.lad{width:min(65%,560px)}}
+
+/* los momentos exagerados: planos, con borde de tinta */
+.grita{rotate:-4deg}.grita b{font-size:clamp(48px,16vw,92px);line-height:.92;letter-spacing:-.02em;-webkit-text-stroke:12px #17151f;filter:none}.grita.no b{color:#FFCE1F;-webkit-text-stroke-color:#17151f}.grita.fri b{color:#BDEBFF;-webkit-text-stroke-color:#17151f}.grita.lar b{font-size:clamp(34px,11.4vw,66px)}
+.grita small{border-radius:14px;font-size:19px}.grita .lee{text-shadow:none;background:var(--tinta);width:max-content;margin:6px auto 0;padding:2px 12px;border-radius:10px}
+.gu{background:#fff;color:var(--tinta);border:0;border-radius:20px;box-shadow:none;font-size:clamp(21px,6.2vw,32px);padding:10px 16px 12px}.gu.no{background:var(--tinta);color:#fff}.gu .lee{color:inherit}
+.num{background:#fff;border:0;box-shadow:none}.num b{font-size:clamp(54px,17vw,86px);color:var(--tinta);-webkit-text-stroke:0;letter-spacing:-.04em}.num img{filter:none}
+.nro{font-size:112px;-webkit-text-stroke:12px #17151f;filter:none}
+.lug,.gaf{border-radius:22px;border:0;box-shadow:none;background:#fff}.lug{padding:6px 6px 9px}.lug i{border-radius:17px}.lug b{font-size:clamp(19px,5.6vw,28px)}
+.gaf{padding:24px 6px 9px}.gaf::before{top:9px;background:var(--pc)}.gaf b{font:800 condensed clamp(18px,5.6vw,27px)/1 Bri,sans-serif;color:var(--tinta)}.hot .gaf b{color:var(--tinta)}
+.plata{background:var(--tinta);border:0;padding:4px 16px 4px 6px}
+.infla img{filter:none}.infla b,.vue.cero{-webkit-text-stroke-color:#17151f}.infla.eti b{color:var(--tinta)}
+.pto{border:5px solid #fff;background:#fff3;box-shadow:none;animation:latep_ .7s infinite alternate}.pto.ya{background:#fffc}@keyframes latep_{to{background:#fff8}}
+.letras b,.orb{-webkit-text-stroke-color:#17151f;filter:none}
+.recibo{box-shadow:none}.recibo .to b{color:var(--tinta)}
+.mio{border-radius:.3em;box-shadow:none}
+.sellote img,.cien i img,.pega_ i img,.cur_ img{filter:none}
+
+/* en los cuadros anchos, el dibujo va al lado y la palabra gana sitio */
+@media(max-width:759px){
+  .voc.n3 .pal,.voc.n2 .pal,.voc.n5 .pal:last-child{display:grid;grid-template-columns:minmax(0,1fr) 38%;align-content:center;column-gap:10px}
+  .voc.n3 .pal>:first-child,.voc.n2 .pal>:first-child,.voc.n5 .pal:last-child>:first-child{grid-column:2;grid-row:1/6;width:100%;height:100%;max-width:none;max-height:100%;min-height:0;place-content:center}
+  .voc.n3 .pal>:not(:first-child),.voc.n2 .pal>:not(:first-child),.voc.n5 .pal:last-child>:not(:first-child){grid-column:1}
+}
+/* si aun así no cabe */
+.pal.ap{padding:6px 10px 8px}.pal.ap>img{min-height:30px}.pal.ap small{font-size:13px;line-height:1.05}.pal.ap .lee{font-size:12px;line-height:1.05}
+@media(max-height:700px){.let small{font-size:14px;margin-top:2px}.let em .lee{font-size:13px;margin:0}}
+@media(min-width:760px){#esc:not(.ancho) .cua{box-shadow:none}}
+/* al temblar no se asoma nada negro por los bordes */
+#app[data-v=clase],#app[data-v=peli]{background:var(--pc)}
+.vista_{background:var(--pc)}.vista_>i{background:radial-gradient(ellipse 78% 62% at 50% 50%,transparent 62%,color-mix(in srgb,var(--pc) 35%,#17151f) 92%)}
+.letras b{-webkit-text-stroke:.12em #17151f}.letras.neon b{text-shadow:none}
+/* si el sitio cambia de color (calor, noche), cambia todo, también el panel */
+#app[data-v=clase]:has(>#esc[data-clima=calor]),#app[data-v=clase]:has(>#esc[data-clima=calor])>#pan{--pc:#FF7A1C!important;--pf:#17151F!important}
+#app[data-v=clase]:has(>#esc[data-clima=noche]),#app[data-v=clase]:has(>#esc[data-clima=noche])>#pan{--pc:#2C2A86!important;--pf:#fff!important}
+/* japonés: sitio para la lectura, y frases lado a lado en la computadora */
+[data-c=ja] .let b{line-height:1.04}
+.grita .lee{max-width:92vw;width:fit-content;white-space:normal;line-height:1.15}
+@media(min-width:760px){[data-c=ja] .lad:has(.com){width:min(74%,900px)}[data-c=ja] .coms{grid-auto-flow:column;grid-auto-columns:1fr;align-items:stretch}}
+.tierra{background:radial-gradient(circle at 20% 30%,#fff8 0 16px,#0000 17px) 0 0/260px 420px,radial-gradient(circle at 76% 70%,#17151f40 0 26px,#0000 27px) 0 0/310px 380px,repeating-linear-gradient(var(--pc) 0 260px,color-mix(in srgb,var(--pc) 82%,#17151f) 260px 520px,color-mix(in srgb,var(--pc) 78%,#fff) 520px 780px,color-mix(in srgb,var(--pc) 66%,#17151f) 780px 1040px)}
+#app:has(>#esc[data-clima=noche]) .let .kb{color:#FFD938}#app:has(>#esc[data-clima=noche]) .let .kv{color:#BDEBFF}#app:has(>#esc[data-clima=noche]) .let .km{color:#FFC4E1}
+#app:has(>#esc[data-clima=calor]) .let .kb{color:#1B2AA8}#app:has(>#esc[data-clima=calor]) .let .kv{color:#7A1408}#app:has(>#esc[data-clima=calor]) .let .km{color:#4A1599}

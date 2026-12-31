@@ -14,9 +14,12 @@ const MESAS = { dot: [29.1, 73, 31], walt: [52.6, 78.5, 30], gary: [67.4, 79, 31
 const nueva = (raiz, o = {}) => ({ O: {}, cam: [50, 58, 1], ...o, raiz });
 function monta() { E.innerHTML = '<div class="lado"></div><div class="cua"><div class="mun"></div><div class="cl_"></div></div><div class="fre"></div><div class="glo"></div>'; CX = nueva(E, { mun: $('.mun', E), fre: $('.fre', E), cua: $('.cua', E), glo: $('.glo', E), b: $('.que', P), pan: P, N: EA }); }
 function fondo(f) {
-  const ancho = f === 'diner'; CX.ancho = ancho; CX.f = f; CX.mun.innerHTML = ancho ? `${im('l_diner', 'fo')}<div class="gen"></div>${im('l_diner_f', 'fo')}` : `${im('f_' + f, 'fo').replace('f_p_', 'p_').replace('f_s_', 's_')}<div class="gen"></div>`; $('.lado', E).style.backgroundImage = ancho ? '' : `url(${$('.fo', CX.mun).src})`; $('#sue').style.backgroundImage = `url(${$('.fo', CX.mun).src})`; E.classList.toggle('ancho', ancho);
+  const ancho = f === 'diner'; CX.ancho = ancho; CX.f = f; CX.mun.innerHTML = ancho ? `${im('l_diner', 'fo')}<div class="gen"></div>${im('l_diner_f', 'fo')}` : `${im('f_' + f, 'fo').replace('f_p_', 'p_').replace('f_s_', 's_')}<div class="gen"></div>`; repinta(); E.classList.toggle('ancho', ancho);
   for (const k in CX.O) if (!CX.O[k].isConnected) delete CX.O[k]; if (!ancho) CX.cam = [50, 60, 1]; encuadra();
 }
+/* cuando cambia el clima, el sitio entero cambia de color */
+const repinta = () => { const L = $$('.mun .fo', E); L.forEach((e, i) => tine(e).then(u => { const F = $('.lado', E); if (u && F && !i && e.isConnected) F.style.backgroundImage = E.classList.contains('ancho') ? '' : `url(${u})`; })); };
+new MutationObserver(M => { if (M.some(m => (m.oldValue || '') !== (E.dataset.clima || ''))) repinta(); }).observe(E, { attributes: true, attributeFilter: ['data-clima'], attributeOldValue: true });
 function encuadra(ms = 0) {
   const M = CX.mun; if (!M) return; const h = CX.cua.clientHeight, w = CX.cua.clientWidth, [cx, cy, z] = CX.cam, H = CX.ancho ? h / z : Math.max(w, h) * z, W = CX.ancho ? H * ANCHO : H, x = Math.min(0, Math.max(w - W, w / 2 - W * cx / 100)), y = Math.min(0, Math.max(h - H, h / 2 - H * cy / 100)), h0 = h * 1.4;
   M.style.height = h0 + 'px'; M.style.width = h0 * (CX.ancho ? ANCHO : 1) + 'px'; M.style.transition = CALMA || !ms ? 'none' : `transform ${ms / RAP}ms cubic-bezier(.5,0,.2,1)`; M.style.transform = `translate(${x}px,${y}px) scale(${H / h0})`; if (CX.cua.parentElement === E) { const u = $('#sue').style; u.backgroundSize = `${W}px ${H * 3.4}px`; u.backgroundPosition = `${x + CX.cua.offsetLeft - CX.cua.offsetWidth / 2 + 30}px 100%`; }
@@ -35,17 +38,19 @@ const rotula = (e, t) => { $('.rot', e)?.remove(); if (!t) return; const x = Str
 const guiaT = t => esc(t).replace(/\[(.+?)\]/g, (m, x) => `<b>${x}</b>`);
 async function guia(t, cx = CX) { if (!t) return; $('.sub_', cx.pan).innerHTML = guiaT(t); const v = VIDA; cx.N.classList.add('dice_'); await habla(GUIAQ, t, cx.N, DIR, UIA === 'en' ? 'en-US' : 'es-419'); cx.N.classList.remove('dice_'); await espera(200); if (cx.muerto) await NUNCA; await sigo(v); }
 let GUIAQ = 'earl';
+/* las frases, en la letra más grande con la que caben todas, también con su significado */
+const cabeP = (cx, C) => { const A_ = $('#app'), v = A_.getAttribute('data-oculta'), H = cx.pan.clientHeight - 20; if (v !== null) A_.removeAttribute('data-oculta'); let z = innerWidth < 760 ? 33 : 30; do C.style.setProperty('--cz', z + 'px'); while ($('.sub_', cx.pan).offsetHeight + cx.b.offsetHeight > H && (z -= 1) > 16); if (v !== null) A_.setAttribute('data-oculta', v); };
 /* ── elegir ── tarjetas, frases o cosas de la escena: siempre lo mismo por dentro */
 async function pregunta(tipo, t, L, o = {}) {
   const cx = CX, ok = L.findIndex(x => x.ok), ya = new Set(); let mal = 0; if (tipo !== 't') L.forEach((x, i) => x.i && (new Image().src = `img/${x.i}.webp`));
-  const A_ = $('#app'), tapa = !CUR.solo && !!(o.antes || tipo === 'p'), ayuda = `<div class="ayd">${t ? `<button class="rep" aria-label="${_('Repetir')}">${ALT}${tapa ? '' : _('Repetir')}</button>` : ''}${tapa ? `<button class="trad">${_('¿Qué significa?')}</button>` : ''}</div>`;
+  const A_ = $('#app'), tapa = !CUR.solo && !!(o.antes || tipo === 'p'), ayuda = `<div class="ayd">${t ? `<button class="rep" aria-label="${_('Repetir')}"><i class="cr">${im(EA.dataset.q)}</i>${ALT}${tapa ? '' : _('Repetir')}</button>` : ''}${tapa ? `<button class="trad">${_('¿Qué significa?')}</button>` : ''}</div>`;
   await guia(t, cx);
   for (;;) {
     if (tapa) A_.setAttribute('data-oculta', o.antes ? 'g' : ''); if (o.antes) await corre(o.antes); let caja, bien;
     if (tipo === 't') { L.forEach((x, i) => { const e = cx.O[x.en]; if (e && !ya.has(i)) { e.classList.add('tocable'); e._a = Array.isArray(x.a) ? x.a : x.a && cx.O[x.a]; e.toggleAttribute('data-arr', !!e._a); e.dataset.i = i; e.tabIndex = 0; e.setAttribute('role', 'button'); } }); bien = cx.O[L[ok].en]; cx.b.innerHTML = ayuda; }
     else {
       cx.b.innerHTML = ayuda + (tipo === 'c' ? `<div class="car${L.length > 3 ? ' m' : ''}">${L.map((x, i) => `<button class="ca${x.i ? '' : ' nu'}" data-i="${i}" aria-label="${esc(llena(x.n || x.t || ''))}"${ya.has(i) ? ' disabled' : ''}>${x.i ? im(x.i, /^[pf]_/.test(x.i) ? 'lu' : '') : ''}${x.n ? `<b${llena(x.n).length > (x.i ? 7 : 3) ? ' class="la"' : ''}>${esc(sig(x.n))}</b>` : ''}</button>`).join('')}</div>`
-        : `<div class="coms">${L.map((x, i) => `<button class="com" data-i="${i}"${ya.has(i) ? ' disabled' : ''}>${esc(llena(x.t))}${lee(x.t)}<small>${esc(sig(x.es || ''))}</small></button>`).join('')}</div>`); caja = cx.b.lastChild; bien = $(`[data-i="${ok}"]`, caja);
+        : `<div class="coms">${L.map((x, i) => `<button class="com" data-i="${i}"${ya.has(i) ? ' disabled' : ''}>${esc(llena(x.t))}${lee(x.t)}<small>${esc(sig(x.es || ''))}</small></button>`).join('')}</div>`); caja = cx.b.lastChild; if (tipo === 'p') cabeP(cx, caja); bien = $(`[data-i="${ok}"]`, caja);
     }
     /* un globo nunca tapa lo que hay que tocar */
     if (tipo === 't') { const R = cx.glo.querySelector('.globo')?.getBoundingClientRect(); if (R && $$('.tocable', cx.raiz).some(e => { const r = e.getBoundingClientRect(); return r.left < R.right && r.right > R.left && r.top < R.bottom - 14 && r.bottom > R.top; })) quitaG(); }
@@ -66,7 +71,7 @@ const sigue = async (cx = CX, L) => { cx.b.innerHTML = L ? FLECHA().replace('<sv
 async function dice(id, t, es) { const v = VIDA, cx = CX, e = cx.O[id], q = e?.dataset.voz || (id === 'yo' ? 'yo' : id); globo(cx, e, t, es); await habla(q, t, e); await espera(280); if (cx.muerto) await NUNCA; await sigo(v); }
 /* lo que ve quien perdió los lentes: un borrón que podría ser cualquier cosa */
 async function vista(claro) {
-  const V = document.createElement('div'); V.className = 'vista_'; V.innerHTML = `${im('f_barra', 'vf')}<div class="v1">${im('yo')}${claro ? `<span class="rot pu">${im('etiqueta')}<b>${esc(S.n)}</b></span>` : ''}</div>${claro ? '' : `<div class="v2">${im('perchero')}</div>`}<i></i>`; CX.raiz.append(V); quitaG(); V.offsetWidth; V.classList.add('ve'); await espera(900); V.classList.add(claro ? 'cl' : 'pe'); if (claro) fx('ding'); await espera(1700); V.classList.remove('ve'); await espera(350); V.remove();
+  const V = document.createElement('div'); V.className = 'vista_'; V.innerHTML = `${im('f_barra', 'vf fo')}<div class="v1">${im('yo')}${claro ? `<span class="rot pu">${im('etiqueta')}<b>${esc(S.n)}</b></span>` : ''}</div>${claro ? '' : `<div class="v2">${im('perchero')}</div>`}<i></i>`; CX.raiz.append(V); quitaG(); await tine($('.vf', V)); V.offsetWidth; V.classList.add('ve'); await espera(900); V.classList.add(claro ? 'cl' : 'pe'); if (claro) fx('ding'); await espera(1700); V.classList.remove('ve'); await espera(350); V.remove();
 }
 /* un reloj de verdad: las agujas corren hasta la hora que dijiste */
 async function hora(h, ms = 1100) { let r = $('.rel', CX.fre); if (!r) { r = document.createElement('div'); r.className = 'rel'; r.innerHTML = `${im('s_reloj')}<i class="ho"></i><i class="mi"></i>`; r._h = 0; CX.fre.append(r); CX.O.reloj = r; r.dataset.id = 'reloj'; } if (h < 0) { r.remove(); delete CX.O.reloj; return; } let d = h - r._h % 12; if (d <= 0) d += 12; r._h += d; r.style.setProperty('--t', ms / RAP + 'ms'); r.offsetWidth; r.style.setProperty('--h', r._h * 30 + 'deg'); r.style.setProperty('--m', r._h * 360 + 'deg'); fx('tictac'); await espera(ms + 200); }
@@ -127,7 +132,7 @@ async function paso(p) {
 }
 /* ── EL TEATRO ── cuando algo te funcionó, se abre un telón y se actúa. Son los mismos pasos, en otro escenario */
 const letrero = L => { const t = $('.let span', CX.raiz); $('.let', CX.raiz).classList.toggle('hay', !!L); if (!L) return; const G = CUR.solo ? {} : (UIA === 'en' && GLOSA_EN[S.c] || GLOSA[S.c]); t.innerHTML = '<b>' + L.map(([x, c]) => `<em class="k${c || 'a'}">${esc(llena(x))}${S.c === 'ja' && !/^[·…]$/.test(x) ? `<i class="lee">${esc(romaji(llena(x)))}</i>` : ''}${G[x] ? `<small>${esc(G[x])}</small>` : ''}</em>`).join(' ') + '</b>';
-  let z = 34; do t.style.fontSize = z + 'px'; while ((t.scrollWidth > t.clientWidth + 1 || t.offsetHeight > (S.c === 'ja' ? 150 : 128)) && (z -= 2) > 18); mueve(t, [{ transform: 'rotateX(80deg)' }, { transform: 'none' }], { duration: 300 }); };
+  let z = innerWidth < 760 ? 84 : 76; const tope = (S.c === 'ja' ? 140 : 122) - (innerHeight < 700 ? 22 : 0); do t.style.fontSize = z + 'px'; while ((t.scrollWidth > t.clientWidth + 1 || t.offsetHeight > tope) && (z -= 2) > 20); mueve(t, [{ transform: 'rotateX(80deg)' }, { transform: 'none' }], { duration: 300 }); };
 async function teatro(n, W) {
   const era = CX, v = VIDA; quitaG(); calla(); apaga(); limpia(); const T = document.createElement('section'); T.className = 'tea'; T.setAttribute('aria-label', _('Explicación'));
   T.innerHTML = `<div class="tab"><div class="let"><span></span></div><div class="fre"></div><div class="glo"></div></div><div class="cue"><div class="nar"></div><div class="lad"><p class="sub_"></p><div class="que"></div></div></div><i class="tl"></i><i class="tl d"></i><button class="salta">${_('Saltar')}</button>`; $('#app').append(T);
@@ -142,6 +147,9 @@ const cuadro = q => q[0] === '#' ? `<span class="cif">${q.slice(1)}</span>` : im
 async function palabras(W, T) {
   const cx = CX, v = VIDA; quitaG(); limpia(cx.pan); for (const k in cx.O) delete cx.O[k]; await mueve(cx.fre, [{ opacity: 1 }, { opacity: 0 }], { duration: 260 }); cx.fre.replaceChildren(); $('.let', cx.raiz).classList.remove('hay'); T.classList.add('dic');
   const D = document.createElement('div'); D.className = 'voc n' + W.length; D.innerHTML = W.map(([q, t, es]) => `<button class="pal" disabled>${cuadro(q)}<b>${esc(llena(t))}</b>${lee(t)}<small>${esc(sig(es))}</small></button>`).join(''); cx.raiz.append(D); const B = $$('.pal', D);
+  /* cada palabra en su color, como los temas, menos el que ya tiene el fondo */
+  const pc = $('#app').style.getPropertyValue('--pc').trim(), Q = [['#FFCE1F', '#17151F'], COLOR[1], COLOR[5], ['#FFFFFF', '#17151F'], COLOR[4], COLOR[3], COLOR[6], COLOR[2], COLOR[0]].filter(x => x[0] !== pc);
+  B.forEach((b, i) => { b.style.background = Q[i][0]; b.style.color = Q[i][1]; const t = $('b', b); let z = S.c === 'ja' ? (W.length < 4 ? 36 : 28) : W.length < 4 ? 46 : 38; do b.style.setProperty('--pz', z + 'px'); while ((b.scrollHeight > b.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1) && (z -= 2) > 17); b.classList.toggle('ap', b.scrollHeight > b.clientHeight + 1); });
   await espera(CALMA ? 0 : 320);
   for (let i = 0; i < W.length; i++) { if (cx.muerto || v !== VIDA) return NUNCA; const b = B[i], r = rect(b, D), z = Math.min(1.7, D.clientWidth * .92 / r.w, D.clientHeight * .92 / r.h), de = `translate(${D.clientWidth / 2 - r.x - r.w / 2}px,${D.clientHeight / 2 - r.y - r.h / 2}px) scale(${z})`; fx('toque'); b.classList.add('ve', 'yo_'); await mueve(b, [{ transform: de + ' scale(.3)', opacity: 0 }, { transform: de, opacity: 1 }], { duration: 260, fill: 'forwards', easing: 'cubic-bezier(.2,1.5,.4,1)' }); await habla('yo', W[i][1]); await espera(420); if (cx.muerto || v !== VIDA) return NUNCA; await mueve(b, [{ transform: de }, { transform: 'none' }], { duration: 300, fill: 'forwards', easing: 'ease-in-out' }); b.classList.remove('yo_'); }
   B.forEach((b, i) => { b.disabled = false; b.onclick = () => { $$('.oye', D).forEach(x => x.classList.remove('oye')); b.classList.add('oye'); habla('yo', W[i][1]).then(() => b.classList.remove('oye')); }; });

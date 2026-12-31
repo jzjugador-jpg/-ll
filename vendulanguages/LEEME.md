@@ -40,7 +40,8 @@ Los cuatro se pueden hacer explicados en español o en inglés. Si el idioma que
 - `cursos/temas.js`: las materias, la lista de temas, en qué tema acaba cada nivel (`NIVELES`), los colores, la frase que enseña cada ficha con su significado (`MUESTRA`) y qué significa cada pieza de los letreros del teatro.
 - `cursos/inicio.js`: la película de cada lugar.
 - `js/escena.js` representa los pasos; `js/juego.js` lleva los menús y el paso de uno a otro, y ahí está el nombre de la aplicación (`MARCA`); `js/motor.js` tiene las voces, los globos, la luz y los sonidos; `js/kana.js`, el japonés; `js/musica.js`, la música, que se inventa con código.
-- `css/menus.css` son los menús; `css/estilo.css`, la clase.
+- `css/menus.css` son los menús; `css/estilo.css`, la clase, y `css/clase.css`, su estilo plano (va después de `estilo.css` y manda sobre él).
+- El lugar se pinta de un solo color al abrir la clase: `tinta` y `tine` en `js/motor.js` repintan el dibujo original con el color del tema, así que los fondos nuevos se dibujan normales, a todo color. Calor y noche cambian el color de toda la pantalla (`CLIMAS`).
 - `js/dibujos.js` se genera con `python3 herramientas/lista.py`: qué caras y gestos tiene cada dibujo.
 - El avance se guarda solo en el teléfono (`vendu-2`).
 - `#idiomas`, `#en` y `#en3` al final de la dirección abren las materias, los temas y la ficha de una clase, si ya diste tu nombre. `?c=es` prepara un idioma; `espanol/` lleva al de español.
