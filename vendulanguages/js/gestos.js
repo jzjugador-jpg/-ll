@@ -61,9 +61,10 @@ async function lanza(e, bin, n, di) {
   await Promise.all([di(), (async () => { const V = [{ translate: '0px 0px', rotate: '0deg' }, { translate: `${-N.F.clientWidth * .28}px ${(ly - oy) * .55}px`, rotate: '500deg', offset: .7, scale: .8 }, { translate: `${lx - ox}px ${ly - oy}px`, rotate: '900deg', scale: .5 }]; await mueve(o, V, { duration: 1500, fill: 'forwards', easing: 'cubic-bezier(.3,.2,.6,1)' }); o.remove(); fx('campana'); fx('retumba'); sacude(700, 14); cara(L, 'p'); vuelan(N.F, '★', 16, { x: lx, y: ly, d: 210, cl: 'chis', cae: 40 }); await mueve(L, [{ scale: '1 1' }, { scale: '.7 1.2' }, { scale: '1.12 .9' }, { scale: '1 1' }], { duration: 420 }); fx('silba'); await mueve(L, [{ translate: '0px 0px', rotate: '0deg' }, { translate: '0px -30px', rotate: '20deg', offset: .3 }, { translate: `40px ${H}px`, rotate: '240deg' }], { duration: 1000, fill: 'forwards', easing: 'ease-in' }); })()]);
   await N.quita(); fx('retumba'); await sacude(600, 16);
 }
+const CIELO = { ocaso: '#FF8CC3', playa: '#2F5BFF', espacio: '#4A35D6' };
 /* ── ME GUSTA: una telenovela, cada vez más ridícula ── */
 async function tablado(f, cl = '') {
-  const D = document.createElement('div'), cx = CX; D.className = 'nov ' + cl; D.innerHTML = `${im(SITIO[f], 'fo')}<div class="nf"></div>`; quitaG(); $('#app').append(D); const F = $('.nf', D); await mueve(D, [{ opacity: 0 }, { opacity: 1 }], { duration: 260 });
+  const D = document.createElement('div'), cx = CX; D.className = 'nov ' + cl; D.innerHTML = `${im(SITIO[f], 'fo')}<div class="nf"></div>`; quitaG(); tine($('.fo', D), CIELO[f]); $('#app').append(D); const F = $('.nf', D); await mueve(D, [{ opacity: 0 }, { opacity: 1 }], { duration: 260 });
   return { D, F, pon(q, x, y, h) { const e = act(q, 'ob'); if (!(GEST[q] || CARAS[q])) e.classList.add('cosa'); coloca(e, { x, y, h }); F.append(e); return e; }, async quita() { await mueve(D, [{ opacity: 1 }, { opacity: 0 }], { duration: 320, fill: 'forwards' }); D.remove(); } };
 }
 const CORA = '♥', brincos = (dx, n, sub) => Array.from({ length: n * 2 + 1 }, (_, i) => ({ translate: `${dx * i / n / 2}px ${i % 2 ? -sub : 0}px`, rotate: (i % 2 ? (i % 4 === 1 ? 7 : -7) : 0) + 'deg' }));
@@ -74,7 +75,7 @@ async function ama(e, quien, n, di) {
   Musica.pon('novela'); fx('drama'); const N = await tablado(['ocaso', 'playa', 'espacio'][n - 1], ['', 'lluvia', ''][n - 1]), W = N.F.clientWidth, H = N.F.clientHeight; e.style.visibility = 'hidden';
   if (n === 1) {
     /* se miran */
-    for (const [z, k] of [[quien, 'iz'], [q, 'dr']]) { const c = document.createElement('div'); c.className = 'mira ' + k; const g = act(z); c.innerHTML = im(SITIO.ocaso, 'fo'); c.append(g); N.D.append(c); fx('drama'); mueve(g, [{ scale: 1 }, { scale: 1.12 }], { duration: 1900, fill: 'forwards', easing: 'linear' }); await mueve(c, [{ translate: (k === 'iz' ? '-' : '') + '100% 0' }, { translate: '0 0' }], { duration: 360 }); if (z !== q) setTimeout(() => cara(g, 'p'), 380 / RAP); await espera(620); }
+    for (const [z, k] of [[quien, 'iz'], [q, 'dr']]) { const c = document.createElement('div'); c.className = 'mira ' + k; const g = act(z); c.innerHTML = im(SITIO.ocaso, 'fo'); tine(c.firstChild, k === 'iz' ? '#FFCE1F' : '#FF8CC3'); c.append(g); N.D.append(c); fx('drama'); mueve(g, [{ scale: 1 }, { scale: 1.12 }], { duration: 1900, fill: 'forwards', easing: 'linear' }); await mueve(c, [{ translate: (k === 'iz' ? '-' : '') + '100% 0' }, { translate: '0 0' }], { duration: 360 }); if (z !== q) setTimeout(() => cara(g, 'p'), 380 / RAP); await espera(620); }
     await Promise.all($$('.mira', N.D).map(c => mueve(c, [{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: 'forwards' }).then(() => c.remove())));
     /* y corren */
     const a = N.pon(quien, 4, 6, 54), b = N.pon(q, 96, 7, 48), dx = W * .335; vuelan(N.F, im('rosa'), 9, { x: W / 2, y: -40, ang: [.2, 2.9], d: W * .6, cl: 'ros', cae: H, ms: 3600, cada: 240 }); [0, 480, 960, 1440].forEach(t => setTimeout(() => fx('blando'), t / RAP));

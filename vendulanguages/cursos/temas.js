@@ -66,7 +66,7 @@ const NIVELES = (() => {
 })();
 /* el color de cada materia y el de cada tema: [fondo, letra, el número cuando el cuadro está en blanco] */
 const PINTA = { en: ['#EB3A1B', '#FFF4EC'], fr: ['#2F5BFF', '#FFFFFF'], ja: ['#FF8CC3', '#17151F'], es: ['#00B5A6', '#17151F'] };
-const COLOR = [['#FFCE1F', '#17151F', '#E39A00'], ['#8ED8FF', '#17151F', '#2193DB'], ['#EB3A1B', '#FFF4EC'], ['#7F4DFF', '#FFFFFF'], ['#0E8F62', '#FFFFFF'], ['#FF8CC3', '#17151F', '#E84C93'], ['#2F5BFF', '#FFFFFF']];
+const COLOR = [['#1CC8AE', '#17151F', '#0E9C87'], ['#8ED8FF', '#17151F', '#2193DB'], ['#EB3A1B', '#FFF4EC'], ['#7F4DFF', '#FFFFFF'], ['#0E8F62', '#FFFFFF'], ['#FF8CC3', '#17151F', '#E84C93'], ['#2F5BFF', '#FFFFFF']];
 /* lo que vas a practicar en cada tema, en tu idioma. Quien aprende el mismo idioma que habla no lo necesita */
 const MUESTRA = {
   en: { es: ['soy…', 'soy de…', 'quiero…', 'hola, June', 'son las nueve', 'hay un…', 'mi, su (de él), su (de ella)', 'habitación doce', 'me gusta…', 'me despierto a las ocho', '¿puedo…?', 'me duele la cabeza', '¿cuánto cuesta?'] },
