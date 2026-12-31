@@ -16,7 +16,7 @@ def nombres(f):
 IMG = [f for f in sorted(os.listdir(R / 'img')) if f not in SOLO]
 base = [f for f in IMG if nombres(f) & comun or f.rsplit('.', 1)[0] in vista or f.startswith('f_') and f[2:-5] in vista]; de = {k: [f for f in IMG if nombres(f) & suyo[k]] for k in CUR}
 VOZ = [f'voz/{f.name}' for f in sorted((R / 'voz').iterdir())]
-NUC = ['./', 'index.html', 'manifest.webmanifest'] + [f'css/{f.name}' for f in sorted((R / 'css').iterdir())] + [f'fuentes/{f.name}' for f in sorted((R / 'fuentes').iterdir()) if f.suffix == '.woff2'] + [f'js/{m}' for m in MOTOR] + ['cursos/temas.js', 'cursos/pasos.js', 'cursos/inicio.js'] + VOZ + ['img/' + f for f in base]
+NUC = ['./', 'index.html', 'manifest.webmanifest'] + [f'css/{f.name}' for f in sorted((R / 'css').iterdir())] + [f'fuentes/{f.name}' for f in sorted((R / 'fuentes').iterdir()) if f.suffix == '.woff2' and f.name in lee('css/estilo.css')] + [f'js/{m}' for m in MOTOR] + ['cursos/temas.js', 'cursos/pasos.js', 'cursos/inicio.js'] + VOZ + ['img/' + f for f in base]
 import subprocess, tempfile; from voces import clave
 with tempfile.TemporaryDirectory() as t_: subprocess.run(['node', str(R / 'herramientas/revisa.mjs'), 'lineas', t_ + '/l.json'], check=True, stdout=subprocess.DEVNULL); GUIA = {l['dir'] + clave(l['q'], l['t']) + '.mp3': l['leng'] for l in json.load(open(t_ + '/l.json')) if l.get('g') or l['q'] == 'narra'}
 F = {k: [f'cursos/{k}/{f.relative_to(R / "cursos" / k).as_posix()}' for f in sorted((R / f'cursos/{k}').rglob('*')) if f.is_file() and f.name != 'otro.js' and not re.search(r'_[a-z]+\.mp3$', f.name)] + ['img/' + f for f in de[k] if f not in base] for k in CUR}
