@@ -21,17 +21,54 @@ import subprocess, tempfile; from voces import clave
 with tempfile.TemporaryDirectory() as t_: subprocess.run(['node', str(R / 'herramientas/revisa.mjs'), 'lineas', t_ + '/l.json'], check=True, stdout=subprocess.DEVNULL); GUIA = {l['dir'] + clave(l['q'], l['t']) + '.mp3': l['leng'] for l in json.load(open(t_ + '/l.json')) if l.get('g') or l['q'] == 'narra'}
 F = {k: [f'cursos/{k}/{f.relative_to(R / "cursos" / k).as_posix()}' for f in sorted((R / f'cursos/{k}').rglob('*')) if f.is_file() and f.name != 'otro.js' and not re.search(r'_[a-z]+\.mp3$', f.name)] + ['img/' + f for f in de[k] if f not in base] for k in CUR}
 F = {**{k: [f for f in F[k] if f not in GUIA] for k in CUR}, **{f'{k}-{u}': [f for f in F[k] if GUIA.get(f) == u] + ([f'cursos/{k}/otro.js'] if u != ('en' if k == 'es' else 'es') else []) for k in CUR for u in ('es', 'en')}}; PARTES = list(F)
-def suma(L): return hashlib.md5(b''.join((R / f).read_bytes() for f in L if f != './')).hexdigest()[:10]
+CODIGO = [f for f in NUC if f.endswith(('.js', '.css', '.webmanifest', '.woff2'))]; NUC = [f for f in NUC if f not in CODIGO and f not in ('./', 'index.html')]
+# cada archivo de código lleva su huella en la dirección (?v=…): si cambia, cambia la dirección y el navegador no puede sacar uno viejo
+huella = lambda f: hashlib.sha1((R / f).read_bytes()).hexdigest()[:10]; con = lambda f: f'{f}?v={huella(f)}' if f.endswith(('.js', '.css', '.html', '.webmanifest', '.woff2')) else f
+def suma(L): return hashlib.md5(b''.join((R / f).read_bytes() for f in L)).hexdigest()[:10]
 j = lambda x: json.dumps(x, separators=(',', ':'), ensure_ascii=False)
-(R / 'sw.js').write_text(f"""/* Generado por herramientas/empaqueta.py. Guarda lo común al instalarse y cada curso cuando se elige. */
-const V = {j({'nucleo': 'vendu-' + suma(NUC), **{k: f'vendu-{k}-{suma(F[k])}' for k in PARTES}})}, F = {j({'nucleo': NUC, **F})};
-const VIVAS = Object.values(V), baja = async k => {{ const c = await caches.open(V[k]), hay = new Set((await c.keys()).map(r => r.url)), L = F[k].filter(f => !hay.has(new URL(f, location).href)); for (let i = 0; i < L.length; i += 12) await Promise.all(L.slice(i, i + 12).map(async f => {{ const r = await fetch(f, {{ cache: 'no-cache' }}); if (r.ok) await c.put(f, r); }}).map(p => p.catch(() => {{ }}))); }};
-self.addEventListener('install', e => e.waitUntil(baja('nucleo').then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil((async () => {{ for (const k of await caches.keys()) if (/^vendu(ES)?-/.test(k) && !VIVAS.includes(k)) await caches.delete(k); await self.clients.claim(); }})()));
-self.addEventListener('message', e => {{ for (const k of [].concat(e.data?.curso || [])) if (F[k] && k !== 'nucleo') e.waitUntil(baja(k)); }});
+DE_CURSO = [f'cursos/{k}/{n}.js' for k in CUR for n in ('clases', 'otro')]; VER = suma(CODIGO + DE_CURSO)
+h = re.sub(r'(src|href)="((?:js|css|cursos|voz)/[^"?]+\.(?:js|css))(?:\?v=\w*)?"', lambda m: f'{m[1]}="{con(m[2])}"', lee('index.html'))
+h = re.sub(r'(?:<script>window\.VERSION=.*?</script>\n)?(<script src="voz/nombres)', lambda m: f'<script>window.VERSION="{VER}";window.FRESCO={j({f: huella(f) for f in DE_CURSO})}</script>\n' + m[1], h, count=1); (R / 'index.html').write_text(h)
+F = {'codigo': ['index.html'] + CODIGO, 'nucleo': NUC, **F}; PARTES = ['codigo'] + PARTES
+V = {k: f"vendu-{'' if k == 'nucleo' else k + '-'}{suma(F[k])}" for k in F}; FV = {k: [con(f) for f in F[k]] for k in F}
+(R / 'sw.js').write_text("""/* Generado por herramientas/empaqueta.py. Con internet, la página siempre es la última publicada; lo guardado es para jugar sin internet.
+   Al instalarse guarda solo el código (poco peso, para cambiar de versión enseguida); los dibujos, las voces y el curso abierto se guardan después. */
+""" + f"const VER = {j(VER)}, V = {j(V)}, F = {j(FV)};" + r"""
+const VIVAS = Object.values(V), SUMA = async r => [...new Uint8Array(await crypto.subtle.digest('SHA-1', await r.arrayBuffer()))].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 10);
+const parte = n => /^vendu-(?:(.+)-)?[0-9a-f]{10}$/.exec(n)?.[1] || 'nucleo', viejas = async () => (await caches.keys()).filter(n => /^vendu(ES)?-/.test(n) && !VIVAS.includes(n));
+/* el código se compara con su huella antes de guardarlo: si llega uno viejo, no se guarda */
+const baja1 = async k => {
+  const c = await caches.open(V[k]), hay = new Set((await c.keys()).map(r => r.url)), L = F[k].filter(f => !hay.has(new URL(f, location).href)); let mal = 0;
+  for (let i = 0; i < L.length; i += 12) await Promise.all(L.slice(i, i + 12).map(async f => { const v = f.split('?v=')[1], r = await fetch(f, { cache: 'no-cache' }); if (!r.ok || v && await SUMA(r.clone()) !== v) throw 0; await c.put(f, r); }).map(p => p.catch(() => { mal++; })));
+  if (!mal && k !== 'codigo') for (const n of await viejas()) if (parte(n) === k) await caches.delete(n); return mal;
+}, YA = {}, baja = k => YA[k] ||= baja1(k).finally(() => { delete YA[k]; });
+self.addEventListener('install', e => e.waitUntil(baja('codigo').then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  const N = await caches.keys(), antes = (await viejas()).length && !N.some(n => n.startsWith('vendu-codigo-') && n !== V.codigo); await self.clients.claim();
+  for (const n of N) if (n.startsWith('vendu-codigo-') && n !== V.codigo) await caches.delete(n);
+  const P = await self.clients.matchAll({ type: 'window' });
+  /* quien viene de la app anterior tiene delante una página que no sabe cambiarse sola: se le abre la nueva una vez */
+  if (antes) for (const p of P) p.navigate(p.url).catch(() => { }); else for (const p of P) p.postMessage({ ver: VER });
+})()));
+self.addEventListener('message', e => { for (const k of [].concat(e.data?.curso || [])) if (F[k]) e.waitUntil(baja(k)); });
+const guardado = async (u, o) => { for (const n of VIVAS) { const r = await (await caches.open(n)).match(u, o); if (r) return r; } }, SIN = { ignoreSearch: true };
+/* la página: la de internet; sin internet o si tarda más de 4 segundos, la guardada */
+const pagina = async q => { const red = fetch(q.url, { cache: 'no-cache', credentials: 'same-origin' }), r = await Promise.race([red, new Promise(s => setTimeout(s, 4000))]).catch(() => 0); if (r?.ok) return r; return await guardado(new URL('index.html', location).href, SIN) || red; };
+const pide = async (q, e) => {
+  const u = q.url.split('#')[0], v = /\?v=/.test(u); let r = await guardado(u, v ? {} : SIN); if (r) return r;
+  try { r = await fetch(q); } catch (x) { r = await caches.match(u, SIN); if (!r) throw x; return r; }
+  if (r.status === 200 && /voz.*_[a-z]+\.mp3$/.test(u)) { const c = r.clone(); e.waitUntil(caches.open(V.nucleo).then(x => x.put(u, c))); } return r;
+};
 /* Safari pide los sonidos por trozos: se corta el trozo del archivo guardado */
-self.addEventListener('fetch', e => {{ if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return; e.respondWith((async () => {{ let r; for (const n of VIVAS) if (r = await (await caches.open(n)).match(e.request.url.split('#')[0], {{ ignoreSearch: true }})) break; if (!r && /voz.*_[a-z]+\\.mp3$/.test(e.request.url)) {{ r = await fetch(e.request.url); if (!r.ok) return r; const c = r.clone(); e.waitUntil(caches.open(V.nucleo).then(x => x.put(e.request.url, c))); }} if (!r) return fetch(e.request); const g = /bytes=(\\d+)-(\\d*)/.exec(e.request.headers.get('range') || ''); if (!g) return r; const b = await r.arrayBuffer(), a = +g[1], z = Math.min(g[2] ? +g[2] : b.byteLength - 1, b.byteLength - 1); return new Response(b.slice(a, z + 1), {{ status: 206, headers: {{ 'Content-Type': r.headers.get('Content-Type') || 'audio/mpeg', 'Content-Range': `bytes ${{a}}-${{z}}/${{b.byteLength}}`, 'Content-Length': z - a + 1, 'Accept-Ranges': 'bytes' }} }}); }})()); }});
+self.addEventListener('fetch', e => {
+  const q = e.request; if (q.method !== 'GET' || new URL(q.url).origin !== location.origin) return;
+  if (q.mode === 'navigate') { const d = new URL('./', location).pathname, p = new URL(q.url).pathname; if (p === d || p === d + 'index.html') e.respondWith(pagina(q)); return; }
+  e.respondWith((async () => {
+    const g = /bytes=(\d+)-(\d*)/.exec(q.headers.get('range') || ''), r = await pide(g && /voz.*_[a-z]+\.mp3$/.test(q.url) ? new Request(q.url) : q, e); if (!g || r.status !== 200) return r;
+    const b = await r.arrayBuffer(), a = +g[1], z = Math.min(g[2] ? +g[2] : b.byteLength - 1, b.byteLength - 1); return new Response(b.slice(a, z + 1), { status: 206, headers: { 'Content-Type': r.headers.get('Content-Type') || 'audio/mpeg', 'Content-Range': `bytes ${a}-${z}/${b.byteLength}`, 'Content-Length': z - a + 1, 'Accept-Ranges': 'bytes' } });
+  })());
+});
 """)
 kb = lambda L: sum((R / f).stat().st_size for f in L if f != './') // 1024
-print('común', len(NUC), kb(NUC), 'KB', *[f'· {k} {len(F[k])} {kb(F[k])} KB' for k in PARTES])
+print('código', len(F['codigo']), kb(F['codigo']), 'KB · común', len(NUC), kb(NUC), 'KB', *[f'· {k} {len(F[k])} {kb(F[k])} KB' for k in PARTES if k != 'codigo'])
 if '--lista' in sys.argv: print('nadie usa:', ' '.join(f for f in IMG if f not in base and not any(f in de[k] for k in CUR)))
