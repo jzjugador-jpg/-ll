@@ -1,7 +1,8 @@
 /* ── EL MOTOR DE MATEMÁTICAS ── voces, sonidos, arrastrar y las piezas sueltas. Las escenas compartidas están en piezas.js, y cada clase en clases/ */
-const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], CURSO = { llave: 'vendu-mate' }, APP = $('#app'), VUELO = $('#vuelo');
+const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], MUNDO = window.MUNDO_ || {}, CURSO = { llave: MUNDO.llave || 'vendu-mate' }, APP = $('#app'), VUELO = $('#vuelo');
 const CALMA = matchMedia('(prefers-reduced-motion: reduce)').matches, RAP = window.RAPIDO || 1, espera = ms => new Promise(r => setTimeout(r, ms / RAP)), azar = L => L[Math.random() * L.length | 0], _ = t => t;
-const im = (n, c = '') => `<img class="${c}" src="img/${n}.webp" alt="" draggable="false">`, nodo = (h, c = '') => { const d = document.createElement('div'); d.className = c; d.innerHTML = h; return d; };
+/* otra materia puede usar este motor y pedir prestados dibujos: MUNDO_ = { llave, presta: [nombres] } */
+const ruta_ = n => `${window.IMGS?.[n] || ((MUNDO.presta || []).includes(n.replace(/-[bnw]$|-ll$/, '')) ? '../mate/' : '') + `img/${n}.webp`}`, im = (n, c = '') => `<img class="${c}" src="${ruta_(n)}" alt="" draggable="false">`, nodo = (h, c = '') => { const d = document.createElement('div'); d.className = c; d.innerHTML = h; return d; };
 let S = { h: [], sub: 0 }; try { S = { ...S, ...JSON.parse(localStorage.getItem(CURSO.llave) || '{}') }; } catch { } const guarda = () => { try { localStorage.setItem(CURSO.llave, JSON.stringify(S)); } catch { } };
 /* al salir de una pantalla, lo que estaba a medias se queda ahí y no vuelve */
 let VIDA = 0; const NUNCA = new Promise(() => { }), sigo = v => v === VIDA ? undefined : NUNCA;
@@ -62,7 +63,7 @@ function arrastra(e, { metas, suelta, puede = () => true }) {
 let MAN = 0, MANO = null; const quitaMano = () => { clearTimeout(MAN); MANO?.remove(); MANO = null; };
 function ayuda(de, a, ms = 7000) {
   quitaMano(); const v = VIDA; MAN = setTimeout(async () => {
-    if (v !== VIDA) return; const d = de(); if (!d) return; const h = MANO = nodo(`<img src="../img/mano.webp" alt="">`, 'mano'); document.body.append(h); const q = e => { if (e.px) return `translate(${e.px}px,${e.py}px)`; const r = caja_(e); return `translate(${r.x + r.w * .5}px,${r.y + r.h * .55}px)`; }, x = a?.();
+    if (v !== VIDA) return; const d = de(); if (!d) return; const h = MANO = nodo(`<img src="${window.IMGS?.mano || '../img/mano.webp'}" alt="">`, 'mano'); document.body.append(h); const q = e => { if (e.px) return `translate(${e.px}px,${e.py}px)`; const r = caja_(e); return `translate(${r.x + r.w * .5}px,${r.y + r.h * .55}px)`; }, x = a?.();
     for (let i = 0; i < 3 && h.isConnected; i++) { const D = de(); if (!D) break; await mueve(h, x ? [{ transform: q(D), opacity: 0 }, { transform: q(D), opacity: 1, offset: .2 }, { transform: q(x), opacity: 1, offset: .8 }, { transform: q(x), opacity: 0 }] : [{ transform: q(D), opacity: 0 }, { transform: q(D) + ' scale(1.15)', opacity: 1, offset: .3 }, { transform: q(D) + ' scale(.9)', opacity: 1, offset: .55 }, { transform: q(D) + ' scale(1.1)', opacity: 0 }], { duration: 1700, easing: 'ease-in-out' }); }
     h.remove(); if (MANO === h) ayuda(de, a, 6000);
   }, ms / RAP);

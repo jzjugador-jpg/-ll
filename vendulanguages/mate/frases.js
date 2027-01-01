@@ -53,12 +53,14 @@ const NOMB = { 2: ['medio', 'medios'], 3: ['tercio', 'tercios'], 4: ['cuarto', '
 /* la lista completa, para grabarla */
 const TODAS = () => {
   const L = [], f = (k, o = {}) => { const [q, t] = FRASES[k]; L.push([q, mayus(t.replace(/\{(\w)\}/g, (_, x) => o[x]))]); };
+  if (!globalThis.OTRA_MATERIA) {
   for (let i = 0; i <= 100; i++) L.push(['yuli', NUMERO(i)]); L.push(['yuli', 'Y una.']);
   Object.keys(FRASES).filter(k => !/\{/.test(FRASES[k][1])).forEach(k => f(k));
   NUMEROS.junta.forEach(([a, b]) => { f('junta', { a: LETRAS(a), b: LETRAS(b) }); }); for (let n = 2; n < 10; n++) f('sobran', { n: LETRAS(n) });
   NUMEROS.falta.forEach(([a, b]) => { f('falta', { a: LETRAS(a) }); });
   NUMEROS.pide.forEach(([q, N]) => N.forEach(n => L.push([q, PIDE(n)], [q, PEDI(n)])));
   NUMEROS.lleva.forEach(([a, b]) => f('grande', { a: LETRAS(a), b: LETRAS(b) })); NUMEROS.solo.forEach(([a, b]) => { f('solo', { a: LETRAS(a), b: LETRAS(b) }); f('misma', { n: mayus(LETRAS(a + b)) }); });
+  }
   /* lo de cada clase: sus frases, las que llevan números («usa») y lo suelto («voces»: [quien, texto] o un número que se cuenta) */
   Object.values(typeof CLASES === 'undefined' ? {} : CLASES).forEach(C => {
     for (const k in C.frases || {}) { const [q, t] = C.frases[k]; if (!/\{/.test(t)) L.push([q, t]); else if (!C.usa?.[k]) throw Error(`${C.id}: falta «usa» de ${k}`); }
@@ -67,7 +69,8 @@ const TODAS = () => {
   });
   return [...new Map(L.map(x => [x.join('|'), x])).values()];
 };
+/* node frases.js lista [carpeta de otra materia] */
 if (typeof process !== 'undefined' && process.argv?.[2] === 'lista') {
-  const fs = require('fs'), d = __dirname + '/clases/'; globalThis.CLASES = {}; globalThis.clase_ = (id, c) => { CLASES[id] = { id, ...c }; }; globalThis.NUMEROS = NUMEROS; globalThis.PIDE = PIDE; globalThis.PEDI = PEDI; globalThis.FR = globalThis.im = globalThis.mango = globalThis.cajon = () => ''; globalThis.ICO = {}; globalThis.FRN = FRN; globalThis.LETRAS = LETRAS; globalThis.mayus = mayus;
+  const fs = require('fs'), d = (process.argv[3] || __dirname) + '/clases/'; globalThis.OTRA_MATERIA = !!process.argv[3]; globalThis.CLASES = {}; globalThis.clase_ = (id, c) => { CLASES[id] = { id, ...c }; }; globalThis.NUMEROS = NUMEROS; globalThis.PIDE = PIDE; globalThis.PEDI = PEDI; globalThis.FR = globalThis.im = globalThis.mango = globalThis.cajon = () => ''; globalThis.ICO = {}; globalThis.FONDO = {}; globalThis.FRN = FRN; globalThis.LETRAS = LETRAS; globalThis.mayus = mayus;
   fs.readdirSync(d).sort().forEach(f => (0, eval)(`(() => {${fs.readFileSync(d + f, 'utf8')}})()`)); console.log(JSON.stringify(TODAS()));
 }
