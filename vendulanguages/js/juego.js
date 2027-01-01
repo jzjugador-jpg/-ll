@@ -1,14 +1,18 @@
 /* ── EL JUEGO ── siempre el mismo camino: qué hablas y tu nombre → el inicio (una materia por pantalla) → los temas por niveles → la ficha del tema → la clase → «Listo».
    Cada pantalla tiene su dirección (#idiomas, #ja, #ja2), así que el botón de atrás del teléfono también sirve. */
 const APP = $('#app'), CAS = $('#cas'); let CUR = null, ACTOS = {}, TX = {};
-const carga = c => new Promise((r, x) => { if (window.CUR_?.[c]) return r(); const s = document.createElement('script'); s.src = `cursos/${c}/clases.js`; s.onload = r; s.onerror = x; document.head.append(s); });
+/* FRESCO (en index.html) trae la huella de cada curso: si el archivo cambia, cambia su dirección y nunca sale uno viejo guardado */
+const fresco = f => window.FRESCO?.[f] ? `${f}?v=${FRESCO[f]}` : f;
+const carga = c => new Promise((r, x) => { if (window.CUR_?.[c]) return r(); const s = document.createElement('script'); s.src = fresco(`cursos/${c}/clases.js`); s.onload = r; s.onerror = x; document.head.append(s); });
 const VOCES = { en: 'en-US', fr: 'fr-FR', ja: 'ja-JP', es: 'es-VE' };
 /* cada curso está escrito en un idioma (PROPIO) y se traduce al del pasaporte si hace falta */
-const PROPIO = c => c === 'es' ? 'en' : 'es', TRAD = {}, trae = f => new Promise((r, x) => { const s = document.createElement('script'); s.src = f; s.onload = r; s.onerror = x; document.head.append(s); });
+const PROPIO = c => c === 'es' ? 'en' : 'es', TRAD = {}, trae = f => new Promise((r, x) => { const s = document.createElement('script'); s.src = fresco(f); s.onload = r; s.onerror = x; document.head.append(s); });
 const temasDe = c => VIAJES[c].temas.map((t, i) => PROPIO(c) === S.ui ? t : [...TEMAS_O[c][i], ...t.slice(2)]);
+/* lo que se guarda para jugar sin internet: lo común y el curso abierto */
+let guardaEsto = []; const guardaYa = () => navigator.serviceWorker?.controller?.postMessage({ curso: ['nucleo', ...guardaEsto] });
 async function abreCurso(c) {
   await carga(c); UIA = S.ui; const otro = PROPIO(c) !== UIA; if (otro && !window.OTRO?.[c]) await trae(`cursos/${c}/otro.js`);
-  CUR = otro ? TRAD[c] ||= TRADUCE(CUR_[c], OTRO[c], c === UIA) : CUR_[c]; ACTOS = CUR.actos; TX = CUR.tx; S.c = c; guarda(); idioma(); DIR = `cursos/${c}/voz/`; LENG = VOCES[c]; GUIAQ = CUR.guia; EA = act(CUR.guiaImg); $('.nar', P).replaceChildren(EA); APP.dataset.c = c; navigator.serviceWorker?.controller?.postMessage({ curso: [c, `${c}-${UIA}`] });
+  CUR = otro ? TRAD[c] ||= TRADUCE(CUR_[c], OTRO[c], c === UIA) : CUR_[c]; ACTOS = CUR.actos; TX = CUR.tx; S.c = c; guarda(); idioma(); DIR = `cursos/${c}/voz/`; LENG = VOCES[c]; GUIAQ = CUR.guia; EA = act(CUR.guiaImg); $('.nar', P).replaceChildren(EA); APP.dataset.c = c; guardaEsto = [c, `${c}-${UIA}`]; guardaYa();
 }
 const idioma = () => { document.documentElement.lang = UIA; $('#sub').textContent = _('Subtítulos'); botonMus($('#son')); };
 const dibuja = L => { const v = new Set(); JSON.stringify(L, (k, x) => { if (Array.isArray(x)) { if (x[0] === 'pon') v.add(x[4]?.q || x[1]); if (['viste', 'puf'].includes(x[0])) v.add(x[2]); if (x[0] === 'fun' || x[0] === 'f') v.add((/^[ps]_/.test(x[1]) ? '' : 'f_') + x[1]); if (x[0] === 'traga') v.add(x[2]); if (x[0] === 'vuela') { x[2].forEach(z => v.add(z[0])); v.add('moon'); v.add('f_espacio'); } if (x[0] === 'cuen') v.add(x[2]); if (x[0] === 'duele') v.add('curita'); if (x[0] === 'halla') { [...x[2], ...TRASTOS, 'f_espacio', 'moon'].forEach(z => v.add(z)); } if (x[0] === 'compra') ['inflado', 'bolsa', 'coin', 'etiqueta', 'key', ...TRASTOS].forEach(z => v.add(z)); if (x[0] === 'soy') { x[2].forEach(z => v.add(z[0])); ['planeta', 'moon', 'f_espacio'].forEach(z => v.add(z)); } if (x[0] === 'tira') { v.add(x[1]); v.add('sellote'); } if (x[0] === 'hiela') v.add('vidrio'); if (x[0] === 'quie') { v.add(x[1]); v.add(AMA[x[1]]); v.add('charola'); v.add('rosa'); } if (x[0] === 'gus') { v.add(x[1]); v.add(AMA[x[1]]); ['basura', 'window', 'ventrota', 'vidrio', 'moon', 'rosa', 'f_ocaso', 'f_espacio', 'f_playa'].forEach(z => v.add(z)); } if (x[0] === 'tea') x[2]?.forEach(w => w[0][0] !== '#' && v.add(w[0])); } return x; }); v.delete(undefined); v.delete('f_diner'); v.forEach(q => { new Image().src = `img/${q}.webp`; [...(GEST[q] || '')].slice(0, 2).forEach(g => hoja(q, g)); [...(CARAS[q] || '')].forEach(k => new Image().src = `img/${q}-${k}.webp`); }); };
@@ -110,4 +114,9 @@ async function clase(k) {
 
 /* ── empezar ── ?c=es: enlace directo a un idioma */
 (() => { const q = new URLSearchParams(location.search).get('c'); if (VIAJES[q]) { if (!S.n) S.ui = PROPIO(q); history.replaceState(0, '', location.pathname + (S.n ? S.h[q] ? '#' + q : '#idiomas' : '')); } ruta(); })();
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  const SW = navigator.serviceWorker; SW.register('sw.js', { updateViaCache: 'none' }).then(r => document.addEventListener('visibilitychange', () => document.hidden || r.update().catch(() => { }))).catch(() => { });
+  SW.addEventListener('controllerchange', guardaYa); addEventListener('load', guardaYa);
+  /* salió una versión nueva con la página abierta: se cambia sola, menos en mitad de una clase */
+  SW.addEventListener('message', e => { if (e.data?.ver && e.data.ver !== window.VERSION && !/\d$/.test(location.hash)) location.reload(); });
+}

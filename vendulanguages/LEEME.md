@@ -52,7 +52,7 @@ Los cuatro se pueden hacer explicados en español o en inglés. Si el idioma que
 2. Voces: `node revisa.mjs lineas lineas.json && python3 voces.py lineas.json CARPETA_KOKORO 0/1 nombres`. Graba solo lo que falta. Las frases con tu nombre se graban para los nombres de `voz/nombres.js`; con otros, las dice la voz del teléfono.
 3. Dibujos (`pip install bpy`), desde `herramientas/`: `dibujos.py ../img nombre` (personajes y cosas), `fondos.py ../img nombre` (decorados y puertas), `anima.py ../img 0/1` (gestos). Después, `lista.py`.
 4. Prueba: `node herramientas/prueba.mjs CARPETA en 1,2 bien|mal tel|chico|pc` juega sola y toma fotos.
-5. Al final, siempre: `python3 empaqueta.py`. Sin este paso, quien ya la abrió seguiría viendo la versión anterior.
+5. Al final, siempre: `python3 empaqueta.py`. Pone en `index.html` la huella de cada archivo (`?v=…`) y rehace `sw.js`. Con internet se abre siempre la última versión publicada; lo guardado es solo para jugar sin internet. Sin este paso, quien ya la abrió seguiría viendo la versión anterior.
 
 ## Publicarla
 
