@@ -1,4 +1,4 @@
-/* ── EL MOTOR DE MATEMÁTICAS ── voces, sonidos, arrastrar y las piezas sueltas. Lo que pasa en la clase está en clase.js */
+/* ── EL MOTOR DE MATEMÁTICAS ── voces, sonidos, arrastrar y las piezas sueltas. Las escenas compartidas están en piezas.js, y cada clase en clases/ */
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], CURSO = { llave: 'vendu-mate' }, APP = $('#app'), VUELO = $('#vuelo');
 const CALMA = matchMedia('(prefers-reduced-motion: reduce)').matches, RAP = window.RAPIDO || 1, espera = ms => new Promise(r => setTimeout(r, ms / RAP)), azar = L => L[Math.random() * L.length | 0], _ = t => t;
 const im = (n, c = '') => `<img class="${c}" src="img/${n}.webp" alt="" draggable="false">`, nodo = (h, c = '') => { const d = document.createElement('div'); d.className = c; d.innerHTML = h; return d; };
@@ -30,16 +30,18 @@ function voz(q, t) {
     if (window.MUDO) return; A.onended = fin; A.onerror = () => setTimeout(fin, 500 + t.length * 60); A.src = window.VOCES ? 'data:audio/mpeg;base64,' + VOCES[clave(q, t)] : `voz/${clave(q, t)}.mp3`; A.play().catch(() => yo === HAB && setTimeout(fin, 500 + t.length * 60));
   });
 }
-const frase = (k, o = {}) => { const [q, t] = FRASES[k]; return [q, t.replace(/\{(\w)\}/g, (_x, x) => o[x])]; };
+const frase = (k, o = {}) => { const [q, t] = CL?.frases?.[k] || FRASES[k]; return [q, mayus(t.replace(/\{(\w)\}/g, (_x, x) => typeof o[x] === 'number' ? LETRAS(o[x]) : o[x]))]; };
 /* «di» explica (se puede repetir); «cuenta» solo nombra un número */
 const di = async (k, o) => { const f = frase(k, o); if (f[0] === 'yuli') ULT = f; await voz(...f); }, cuenta = n => voz('yuli', NUMERO(n));
 
+/* la copia que vuela conserva lo que dibuja su pedazo */
+const vars_ = e => ['--n', '--i', '--w'].map(k => [k, k === '--w' ? getComputedStyle(e).getPropertyValue(k) : e.style.getPropertyValue(k)]).filter(x => x[1]).map(x => `;${x[0]}:${x[1]}`).join('');
 /* ── mover cosas ── el dibujo vuela por encima de todo y el de verdad ya está en su sitio */
 const caja_ = e => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
 const mueve = (e, K, o) => { if (!e?.animate) return Promise.resolve(); const a = e.animate(K, { ...o, duration: CALMA ? 1 : (o.duration || 300) / RAP, delay: (o.delay || 0) / RAP }); return a.finished.catch(() => { }); };
 const salta = (e, k = 1.12) => mueve(e, [{ scale: 1 }, { scale: k }, { scale: 1 }], { duration: 300, easing: 'ease-out' });
 async function vuela(e, r0, ms = 420, arco = 60) {
-  const r1 = caja_(e); if (!r1.w) return; const c = e.cloneNode(true); c.removeAttribute('style'); c.classList.add('vu'); c.style.cssText = `left:${r1.x}px;top:${r1.y}px;width:${r1.w}px;height:${r1.h}px`; VUELO.append(c); e.style.visibility = 'hidden';
+  const r1 = caja_(e); if (!r1.w) return; const c = e.cloneNode(true); c.removeAttribute('style'); c.classList.add('vu'); c.style.cssText = `left:${r1.x}px;top:${r1.y}px;width:${r1.w}px;height:${r1.h}px${vars_(e)}`; VUELO.append(c); e.style.visibility = 'hidden';
   const k = r0.w / r1.w, x = r0.x - r1.x, y = r0.y - r1.y; await mueve(c, [{ transform: `translate(${x}px,${y}px) scale(${k})` }, { transform: `translate(${x / 2}px,${y / 2 - arco}px) scale(${(k + 1) / 2})` }, { transform: 'none' }], { duration: ms, easing: 'cubic-bezier(.35,0,.25,1)' });
   c.remove(); e.style.visibility = '';
 }
@@ -49,7 +51,7 @@ const lleva = (e, a, ms, arco) => { const r = caja_(e); a.append(e); return vuel
 function arrastra(e, { metas, suelta, puede = () => true }) {
   e.classList.add('asa'); e.onpointerdown = w => {
     if (!puede() || e.dataset.va) return; w.preventDefault(); quitaMano(); ac(); fx('agarra'); const r = caja_(e), c = e.cloneNode(true), dx = w.clientX - r.x, dy = w.clientY - r.y; let mov = 0; e.dataset.va = 1;
-    c.className = e.className + ' vu en'; c.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`; VUELO.append(c); e.style.visibility = 'hidden'; const M = metas(); M.forEach(m => m.classList.add('meta'));
+    c.className = e.className + ' vu en'; c.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px${vars_(e)}`; VUELO.append(c); e.style.visibility = 'hidden'; const M = metas(); M.forEach(m => m.classList.add('meta'));
     const ve = q => M.find(m => { const b = caja_(m), g = 24; return q.clientX > b.x - g && q.clientX < b.x + b.w + g && q.clientY > b.y - g && q.clientY < b.y + b.h + g; });
     const sigue = q => { if (q.pointerId !== w.pointerId) return; mov = Math.max(mov, Math.hypot(q.clientX - w.clientX, q.clientY - w.clientY)); c.style.transform = `translate(${q.clientX - w.clientX}px,${q.clientY - w.clientY}px) scale(1.12)`; const a = ve(q); M.forEach(m => m.classList.toggle('sobre', m === a)); };
     const fin = q => { if (q.pointerId !== w.pointerId) return; removeEventListener('pointermove', sigue); removeEventListener('pointerup', fin); removeEventListener('pointercancel', fin); const d = caja_(c), a = mov < 9 ? M[0] : ve(q); c.remove(); M.forEach(m => m.classList.remove('meta', 'sobre')); delete e.dataset.va; e.style.visibility = ''; if (a && q.type !== 'pointercancel' && puede()) suelta(a, d, mov < 9); else { fx('suelta'); vuela(e, d, 240, 0); } };
@@ -60,7 +62,7 @@ function arrastra(e, { metas, suelta, puede = () => true }) {
 let MAN = 0, MANO = null; const quitaMano = () => { clearTimeout(MAN); MANO?.remove(); MANO = null; };
 function ayuda(de, a, ms = 7000) {
   quitaMano(); const v = VIDA; MAN = setTimeout(async () => {
-    if (v !== VIDA) return; const d = de(); if (!d) return; const h = MANO = nodo(`<img src="../img/mano.webp" alt="">`, 'mano'); document.body.append(h); const q = e => { const r = caja_(e); return `translate(${r.x + r.w * .5}px,${r.y + r.h * .55}px)`; }, x = a?.();
+    if (v !== VIDA) return; const d = de(); if (!d) return; const h = MANO = nodo(`<img src="../img/mano.webp" alt="">`, 'mano'); document.body.append(h); const q = e => { if (e.px) return `translate(${e.px}px,${e.py}px)`; const r = caja_(e); return `translate(${r.x + r.w * .5}px,${r.y + r.h * .55}px)`; }, x = a?.();
     for (let i = 0; i < 3 && h.isConnected; i++) { const D = de(); if (!D) break; await mueve(h, x ? [{ transform: q(D), opacity: 0 }, { transform: q(D), opacity: 1, offset: .2 }, { transform: q(x), opacity: 1, offset: .8 }, { transform: q(x), opacity: 0 }] : [{ transform: q(D), opacity: 0 }, { transform: q(D) + ' scale(1.15)', opacity: 1, offset: .3 }, { transform: q(D) + ' scale(.9)', opacity: 1, offset: .55 }, { transform: q(D) + ' scale(1.1)', opacity: 0 }], { duration: 1700, easing: 'ease-in-out' }); }
     h.remove(); if (MANO === h) ayuda(de, a, 6000);
   }, ms / RAP);

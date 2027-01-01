@@ -1,6 +1,6 @@
 # VenduLanguages
 
-Una sola aplicación con cuatro idiomas, para personas de 16 años en adelante. Se usa sin profesor, sobre todo en el teléfono. No hay que instalar nada, no hay servidor y no hay cuentas.
+Una sola aplicación con dos lados: **Idiomas** (cuatro, para personas de 16 años en adelante) y **Matemáticas** (doce clases para niños de primaria, en `mate/`). Se usa sin profesor, sobre todo en el teléfono. No hay que instalar nada, no hay servidor y no hay cuentas.
 
 | Curso | Te acompaña | Dónde pasa | Temas |
 |---|---|---|---|
@@ -13,13 +13,14 @@ Los cuatro se pueden hacer explicados en español o en inglés. Si el idioma que
 
 ## Cómo empieza
 
-1. **Qué hablas**: dos bloques, «Hablo español» y «I speak English». Decide en qué idioma se explica todo. Después, tu nombre.
-2. **Las materias**: una por pantalla, se pasan con el dedo (en computadora se ven juntas). Cada una dice en qué nivel vas, qué temas llevas y cuál sigue; el botón blanco te lleva ahí.
-3. **La película** (30 segundos, se puede saltar, solo la primera vez en cada lugar): llegas, no entiendes nada, pones en tu currículum que sí hablas y te contratan. Llama quien te va a enseñar.
-4. **Los temas**: numerados y agrupados por nivel. Pintado con ✓, hecho; el más grande, con «Vas por aquí», el que toca; en blanco, los que faltan. Se abre cualquiera, en el orden que sea.
-5. **La ficha del tema**: su número, qué vas a practicar y los tres pasos (miras, juegas, lo usas).
-6. **La clase**. Arriba a la izquierda siempre hay un botón que dice a dónde vuelve; el botón de atrás del teléfono hace lo mismo.
-7. **Al terminar**: «Listo el 3», cuántos faltan para el nivel siguiente y cuál sigue. Con el nivel completo, la lista de lo que ya sabes.
+1. **La puerta**: dos mitades, Idiomas y Matemáticas. Si ya empezaste, el botón blanco dice por dónde vas y te lleva ahí. Dentro, arriba, «Idiomas | Matemáticas» pasa de un lado al otro. Lo que sigue es el lado de Idiomas.
+2. **Qué hablas** (solo la primera vez): dos bloques, «Hablo español» y «I speak English». Decide en qué idioma se explica todo. Después, tu nombre.
+3. **Las materias**: una por pantalla, se pasan con el dedo (en computadora se ven juntas). Cada una dice en qué nivel vas, qué temas llevas y cuál sigue; el botón blanco te lleva ahí.
+4. **La película** (30 segundos, se puede saltar, solo la primera vez en cada lugar): llegas, no entiendes nada, pones en tu currículum que sí hablas y te contratan. Llama quien te va a enseñar.
+5. **Los temas**: numerados y agrupados por nivel. Pintado con ✓, hecho; el más grande, con «Vas por aquí», el que toca; en blanco, los que faltan. Se abre cualquiera, en el orden que sea.
+6. **La ficha del tema**: su número, qué vas a practicar y los tres pasos (miras, juegas, lo usas).
+7. **La clase**. Arriba a la izquierda siempre hay un botón que dice a dónde vuelve; el botón de atrás del teléfono hace lo mismo.
+8. **Al terminar**: «Listo el 3», cuántos faltan para el nivel siguiente y cuál sigue. Con el nivel completo, la lista de lo que ya sabes.
 
 ## Las reglas de una clase
 
@@ -44,7 +45,7 @@ Los cuatro se pueden hacer explicados en español o en inglés. Si el idioma que
 - El lugar se pinta de un solo color al abrir la clase: `tinta` y `tine` en `js/motor.js` repintan el dibujo original con el color del tema, así que los fondos nuevos se dibujan normales, a todo color. Calor y noche cambian el color de toda la pantalla (`CLIMAS`).
 - `js/dibujos.js` se genera con `python3 herramientas/lista.py`: qué caras y gestos tiene cada dibujo.
 - El avance se guarda solo en el teléfono (`vendu-2`).
-- `#idiomas`, `#en` y `#en3` al final de la dirección abren las materias, los temas y la ficha de una clase, si ya diste tu nombre. `?c=es` prepara un idioma; `espanol/` lleva al de español.
+- `#idiomas`, `#en` y `#en3` al final de la dirección abren las materias, los temas y la ficha de una clase, si ya diste tu nombre; sin nada, la puerta. `?c=es` prepara un idioma; `espanol/` lleva al de español.
 
 ## Cambiar algo
 
@@ -53,6 +54,24 @@ Los cuatro se pueden hacer explicados en español o en inglés. Si el idioma que
 3. Dibujos (`pip install bpy`), desde `herramientas/`: `dibujos.py ../img nombre` (personajes y cosas), `fondos.py ../img nombre` (decorados y puertas), `anima.py ../img 0/1` (gestos). Después, `lista.py`.
 4. Prueba: `node herramientas/prueba.mjs CARPETA en 1,2 bien|mal tel|chico|pc` juega sola y toma fotos.
 5. Al final, siempre: `python3 empaqueta.py`. Pone en `index.html` la huella de cada archivo (`?v=…`) y rehace `sw.js`. Con internet se abre siempre la última versión publicada; lo guardado es solo para jugar sin internet. Sin este paso, quien ya la abrió seguiría viendo la versión anterior.
+
+## Matemáticas (`mate/`)
+
+Para primaria, solo en español. No pide nombre y se puede abrir directo (`…/vendulanguages/mate/`). Es un espacio aparte: sin el humor de adultos de los idiomas, y nada se cae, se rompe ni tiembla.
+
+| Tema | Clases |
+|---|---|
+| Sumar y restar (1.º y 2.º, y grandes para 3.º) | Sumar llevando · Restar abriendo una caja · Sumas grandes · Problemas del puesto |
+| Multiplicar y dividir (3.º y 4.º) | Veces · Las tablas · Repartir · Lo que sobra |
+| Fracciones (4.º a 6.º) | Partes iguales · Medios y cuartos · Cuál es más · Juntar partes |
+
+- Las cosas significan siempre lo mismo: un mango suelto es uno (blanco), una caja es diez (amarillo) y una lancha llena es cien (celeste). A Buche, el pelícano, le caben diez en el pico.
+- Primero se mueve con el dedo, después se ve el número y al final la cuenta escrita. Un error no se castiga: se ve qué pasó y se vuelve a probar.
+- La voz lo explica todo, con frases cortas; con «Aa» también salen escritas. Al repetir una clase cambian los números.
+- «Para la maestra» trae cómo usarla en el salón y, de cada clase, qué se aprende, qué preguntar antes y qué conversar después.
+- `frases.js`: todo lo que se dice (los números se escriben `{a}`; `node frases.js lista` da las frases que hay que grabar). `motor.js`: voces, sonidos y arrastrar. `piezas.js`: lo que usan todas las clases. `clases/`: una por archivo. `inicio.js`: la entrada, el orden y la hoja de la maestra.
+- Voces: `python3 herramientas/mate_voces.py CARPETA_KOKORO 0/1` (graba lo que falta). Dibujos: `herramientas/mate_dibujos.py`.
+- El avance se guarda en el teléfono (`vendu-mate`).
 
 ## Publicarla
 

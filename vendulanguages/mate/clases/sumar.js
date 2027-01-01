@@ -1,51 +1,4 @@
-/* ── CLASE 1 · SUMAR LLEVANDO ── en el pico de Buche caben diez mangos; al llenarse, sale una caja.
-   Siempre igual: caja = diez (amarillo), sueltos = unos (blanco). Un error no se castiga: se ve qué pasó. */
-const FONDO = { mar: ['#1CC8AE', '#17151F'], azul: ['#2F5BFF', '#fff'], lila: ['#8A4DFF', '#fff'], rosa: ['#FF6FAE', '#17151F'], verde: ['#0E9F6E', '#fff'], rojo: ['#F0452B', '#fff'], noche: ['#2C2A86', '#fff'] };
-const pinta = k => { const [a, b] = FONDO[k]; APP.style.setProperty('--pc', a); APP.style.setProperty('--pf', b); $('meta[name=theme-color]').content = a; };
-const ICO = { vol: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>', son: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L13 5v14l-5.4-4.5H4z" fill="currentColor"/><path class="on" d="M16 9a4.5 4.5 0 0 1 0 6M18.6 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="of" d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>', play: '<svg class="ply" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#17151F"/><path d="M13.5 10.5v13l11-6.5z" fill="#fff"/></svg>' };
-const PARTES = 7; let E, G;                                                    // E: el escenario · G: números de esta vuelta
-/* monta una pantalla de la clase: arriba la barra, y el escenario con las zonas que pida el modo */
-function escena(modo, color, h) {
-  quitaMano(); VUELO.replaceChildren(); pinta(color); $('#clase').dataset.m = modo; const viejo = E; E = nodo(h, 'esc ' + modo); $('#clase').insertBefore(E, $('#sub')); if (viejo) { viejo.inert = true; viejo.classList.add('sale'); mueve(viejo, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.96)' }], { duration: 220, fill: 'forwards' }).then(() => viejo.remove()); }
-  mueve(E, [{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,1,.3,1)' }); return E;
-}
-const parte = n => $$('#clase .pas i').forEach((e, i) => e.className = i < n ? 'ok' : i === n ? 'aq' : '');
-const mango = () => nodo(im('mango'), 'mg'), cajon = () => nodo(im('caja-d'), 'cj');
-
-/* ── Buche ── diez huecos, cinco arriba y cinco abajo */
-const HUECO = Array.from({ length: 10 }, (_x, i) => [26.4 + (i % 5) * 11.8, i < 5 ? 52.5 : 64]), BUCHE = (cl = '') => `<div class="bz ${cl}"><div class="bu" data-q="buche" data-e="a">${im('buche', 'a')}${im('buche-ll', 'll')}${im('buche-n', 'n')}<div class="hue">${HUECO.map(([x, y]) => `<i style="left:${x}%;top:${y}%"></i>`).join('')}</div></div></div>`;
-const bu = () => $('.bu', E), huecos = () => $$('.hue i', E), libre = () => huecos().find(h => !h.firstChild), dentro = () => $$('.hue .mg,.hue .cj', E).length, pone = k => { bu().dataset.e = k; };
-/* se llena: cierra el pico, traga y sale la caja. Devuelve la caja, todavía sin colocar */
-async function cierra(v, frase_ = 'otra') {
-  const B = bu(); await espera(260); await sigo(v); $$('.hue>i>*', B).forEach((m, i) => mueve(m, [{ transform: 'none' }, { transform: 'scale(.4)', opacity: 0 }], { duration: 200, delay: i * 12, fill: 'forwards' })); await espera(230); await sigo(v); pone('ll'); fx('traga');
-  await mueve(B, [{ scale: '1 1' }, { scale: '1.1 .94' }, { scale: '.97 1.04' }, { scale: '1 1' }], { duration: 620, easing: 'ease-in-out' }); await sigo(v); $$('.hue>i>*', B).forEach(m => m.remove()); const c = cajon(); c.classList.add('nace'); B.append(c); pone('n'); fx('caja'); await mueve(c, [{ transform: 'translateX(-50%) scale(.2)', opacity: 0 }, { transform: 'translateX(-50%) scale(1.12)', opacity: 1 }, { transform: 'translateX(-50%)' }], { duration: 480, easing: 'cubic-bezier(.3,1.2,.4,1)' }); if (frase_) await di(frase_); await sigo(v); return c;
-}
-/* los mangos de la mesa van al pico, uno a uno, contados en voz alta. Acaba al llenarse o al no quedar ninguno */
-function alPico(v, { base = 0, num } = {}) {
-  return new Promise(ok => {
-    const M = $$('.mesa .mg', E); let n = dentro(), fin = 0;
-    M.forEach(m => arrastra(m, { metas: () => [$('.bu', E)], puede: () => !fin && n < 10 && v === VIDA, suelta: async (_m, d) => {
-      const h = libre(); if (!h) return; n++; const yo = n; m.onpointerdown = null; m.classList.remove('asa'); h.append(m); if (num) { num.textContent = base + n; salta(num, 1.08); } sube(n); const c = cuenta(base + n); salta(bu(), 1.03);
-      await Promise.all([vuela(m, d, 260, 20), yo === 10 || !$('.mesa .mg', E) ? c : 0]); if (fin || v !== VIDA) return; if (yo === 10 || !$('.mesa .mg', E)) { fin = 1; quitaMano(); ok(n); } else ayuda(() => $('.mesa .mg', E), bu);
-    } })); ayuda(() => $('.mesa .mg', E), bu, 1500); window.RESP = () => $('.mesa .mg.asa', E);
-  }).then(async x => { window.RESP = null; await sigo(v); return x; });
-}
-/* ── el tablero ── a la izquierda las cajas, a la derecha los sueltos; cada lado con su cifra */
-const TABLA = (c = '', s = '') => `<div class="tabla"><div class="lad c"><b>${c}</b><div class="obs"></div></div><div class="lad s"><b>${s}</b><div class="obs"></div></div></div>`;
-const lado = k => $(`.lad.${k} .obs`, E), cifra = (k, n) => { const b = $(`.lad.${k} b`, E); b.textContent = n; salta(b, 1.25); };
-/* elegir un número entre tres */
-function elige(v, L, bien, mal, zona = '.mesa') {
-  return new Promise(ok => {
-    const Z = $(zona, E), O = nodo(L.map(n => `<button data-n="${n}">${n}</button>`).join(''), 'opc'); Z.replaceChildren(O); let oc = 0; mueve(O, [{ transform: 'translateY(60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,1.2,.4,1)' });
-    const pista = () => ayuda(() => $(`[data-n="${bien}"]`, O), null, 12000); pista(); window.RESP = window.FALLA && mal ? $(`[data-n="${L.find(n => n !== bien)}"]`, O) : $(`[data-n="${bien}"]`, O);
-    $$('button', O).forEach(b => b.onclick = async () => { if (oc || v !== VIDA) return; oc = 1; quitaMano(); const n = +b.dataset.n; if (n === bien) { b.classList.add('si'); fx('bien'); await salta(b, 1.1); window.RESP = null; return ok(n); } fx('casi'); b.classList.add('no'); window.RESP = null; await mal?.(n); await sigo(v); b.disabled = true; oc = 0; pista(); window.RESP = $(`[data-n="${bien}"]`, O); });
-  }).then(async x => { await sigo(v); return x; });
-}
-const mezcla = L => L.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
-/* contar otra vez, señalando: la caja vale diez y los sueltos siguen */
-async function recuenta(v) { await di('cuenta'); await sigo(v); let n = 0; for (const c of $$('.lad.c .cj', E)) { n += 10; salta(c, 1.2); await cuenta(n); await sigo(v); } for (const m of $$('.lad.s .mg', E)) { n++; salta(m, 1.35); await cuenta(n); await sigo(v); } }
-const reparte = (de, a, v) => Promise.all($$(de, E).map((m, i) => espera(i * 90).then(() => v === VIDA && lleva(m, a, 380, 40))));
-
+/* ── SUMAR 1 · SUMAR LLEVANDO ── en el pico de Buche caben diez; al llenarse sale una caja */
 /* ── 1 · llenar el pico ── */
 async function llenar(v) {
   escena('pico', 'mar', `<div class="num">0</div>${BUCHE()}<div class="mesa"></div>`); $('.mesa', E).append(...Array.from({ length: 10 }, mango)); await di('hambre'); await sigo(v); di('dale'); await alPico(v, { num: $('.num', E) });
@@ -111,18 +64,10 @@ async function cien(v) {
   const B = bu(); $$('.hue>i>*', B).forEach(m => mueve(m, [{ opacity: 1 }, { opacity: 0, transform: 'scale(.4)' }], { duration: 240, fill: 'forwards' })); await espera(250); await sigo(v); pone('ll'); $('.hue', B).replaceChildren(); fx('infla'); E.classList.add('globo'); num.textContent = 100; const K = innerWidth > innerHeight ? 'translateY(13%) scale(1.22)' : 'scale(1.3)';
   await mueve(B, [{ transform: 'none' }, { transform: K }], { duration: 1600, easing: 'cubic-bezier(.3,0,.2,1)', fill: 'forwards' }); await sigo(v); fx('fiesta'); lluvia(); mueve(B, [{ transform: `${K} rotate(-3deg)` }, { transform: `${K} translateY(-5%) rotate(3deg)` }, { transform: `${K} rotate(-3deg)` }], { duration: 2600, iterations: Infinity, easing: 'ease-in-out' }); await di('cien'); await espera(1100); await sigo(v);
 }
-/* papelitos que suben (nada que caiga) */
-const lluvia = () => { const C = nodo('', 'conf'); APP.append(C); for (let i = 0; i < 46; i++) { const p = document.createElement('i'); p.style.cssText = `left:${Math.random() * 100}%;background:${azar(['#FFCE1F', '#fff', '#FF6FAE', '#1CC8AE', '#F0452B'])};width:${10 + Math.random() * 14}px`; C.append(p); mueve(p, [{ transform: 'translateY(0) rotate(0)', opacity: 1 }, { transform: `translateY(-${70 + Math.random() * 50}vh) rotate(${Math.random() * 500 - 250}deg)`, opacity: 0 }], { duration: 2200 + Math.random() * 1600, delay: Math.random() * 500, easing: 'ease-out', fill: 'both' }); } setTimeout(() => C.remove(), 4800 / RAP); };
-
-/* ── la clase entera ── */
-async function clase(otra) {
-  const v = ++VIDA; calla(); quitaMano(); VUELO.replaceChildren(); window.RESP = null; E = null; ULT = null; const u = L => otra ? azar(L) : L[0]; G = { junta: u(NUMEROS.junta), falta: u(NUMEROS.falta), lleva: u(NUMEROS.lleva), solo: u(NUMEROS.solo), pide: NUMEROS.pide.map(([q, N]) => [q, [u(N)]]) };
-  APP.replaceChildren(nodo(`<header class="bar"><button class="ic" id="vol" aria-label="Salir">${ICO.vol}</button><div class="pas" aria-hidden="true">${'<i></i>'.repeat(PARTES)}</div><button class="ic" id="bsub" aria-pressed="${!!S.sub}" aria-label="Subtítulos">Aa</button><button class="ic" data-mus>${ICO.son}</button></header><p id="sub" aria-live="polite"></p><button id="rep" data-q="yuli" aria-label="Repetir">${im('yuli', 'k')}${im('yuli-b', 'b')}<span>Repetir</span></button>`, 'cla')); APP.firstChild.id = 'clase'; const C = $('#clase'); C.classList.toggle('subt', !!S.sub); botonMus($('[data-mus]', C));
-  $('#vol').onclick = () => sal(); $('#bsub').onclick = () => { S.sub = +!S.sub; guarda(); C.classList.toggle('subt', !!S.sub); $('#bsub').setAttribute('aria-pressed', !!S.sub); }; $('#rep').onclick = () => ULT && voz(...ULT); Musica.pon('playa'); Musica.empieza();
-  const P = [llenar, w => juntar(w, G.junta), w => juntar(w, G.falta, true), async w => { for (const [i, p] of G.pide.entries()) await pedido(w, p, !i); }, w => escrita(w, G.lleva), w => escrita(w, G.solo, true), cien];
-  for (let i = window.DESDE || 0; i < P.length; i++) { parte(i); window.PARTE = i; await P[i](v); await sigo(v); } parte(PARTES); S.h = [...new Set([...S.h, 1])]; guarda(); listo(v);
-}
-async function listo(v) {
-  quitaMano(); VUELO.replaceChildren(); pinta('mar'); const D = nodo(`<h1>Ya sabes<br>llevar</h1><div class="reg"><p><span>10</span>${im('mango')}<em>=</em><span class="c">1</span>${im('caja-d')}</p></div><div class="gen">${im('tortuga')}${im('buche-n')}${im('iguana')}</div><div class="bts"><button class="sig" id="otra"><span>Otra vez<b>Con otros números</b></span>${ICO.play}</button><button class="tod" id="sal">Volver a los temas</button></div>`, 'listo'); APP.replaceChildren(D); window.FIN = 1; fx('fiesta'); lluvia();
-  $('#otra').onclick = () => { fx('toque'); window.FIN = 0; clase(true); }; $('#sal').onclick = () => sal(); await di('fin');
-}
+clase_('sumar', {
+  nombre: 'Sumar llevando', dib: ['buche-ll', 'buche-n', 'caja-d', 'iguana', 'tortuga', 'cangreja'], numeros: NUMEROS,
+  sortea: (u, N) => ({ junta: u(N.junta), falta: u(N.falta), lleva: u(N.lleva), solo: u(N.solo), pide: N.pide.map(([q, L]) => [q, [u(L)]]) }),
+  partes: [v => llenar(v), v => juntar(v, G.junta), v => juntar(v, G.falta, true), async v => { for (const [i, p] of G.pide.entries()) await pedido(v, p, !i); }, v => escrita(v, G.lleva), v => escrita(v, G.solo, true), v => cien(v)],
+  fin: { h: 'Ya sabes<br>llevar', r: `<span>10</span>${im('mango')}<em>=</em><span>1</span>${im('caja-d')}`, g: ['tortuga', 'buche-n', 'iguana'], k: 'fin' },
+  profe: ['Por qué se «lleva una»: diez sueltos se vuelven una caja.', 'Ya cuentan hasta veinte.', '¿Qué pasa si hay 9 sueltos y llega uno más?']
+});

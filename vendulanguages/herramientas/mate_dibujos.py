@@ -89,13 +89,66 @@ def cangreja(k):
         tubo([(s * 1.45, -.3, -.3), (s * 1.95, -.5, .1), (s * 1.75, -.6, .6)], .18, R); bola(s * 1.72, -.65, 1.0, .5, R, (1.0, .6, 1.05), brillo=.22); [cil(s * 1.72 + j * .24, -.65, 1.48, .2, .62, R, .05, (0, j * 16, 0), .05) for j in (-1, 1)]
     bola(-.0, .05, .72, .4, '#FFCE1F', (1.5, .8, .5), tx='tela')
 
+# ── más gente para los repartos ──
+@dib(600, 640, 5.1, (0, 0, -.1), ('', '-b'))
+def pereza(k):
+    P, C, O = '#A98562', '#F3E3C4', '#5B4130'; kit.TX[P] = 'tela'; kit.TX[C] = 'tela'
+    bola(0, .3, -1.3, 1.35, P, (1, .8, 1.05)); bola(0, -.55, -1.4, .9, C, (.95, .5, 1.0)); bola(0, 0, .6, 1.25, P, (1.12, .9, .95)); bola(0, -.55, .55, .98, C, (1.08, .72, .84)); [bola(s * .48, -1.12, .68, .4, O, (1.15, .4, .78), (0, s * 28, 0), tx='tela') for s in (-1, 1)]
+    ojos(-1.34, .68, .46, .2, k, '#3A2A20', O, .5); bola(0, -1.38, .3, .2, '#3A2A20', (1.25, .7, .8), brillo=.2)
+    boca(-1.24, .06, .3, k); [bola(s * .8, -1.0, .18, .17, '#E9A48A', (1, .4, .7)) for s in (-1, 1)]; [tubo([(j * .12, -.1, 1.7), (j * .3, -.15, 1.98), (j * .62, -.15, 2.0)], .09, P) for j in (-1, 0, 1)]
+    for s in (-1, 1): tubo([(s * 1.0, .1, -.75), (s * 1.6, -.3, -1.2), (s * 1.3, -.85, -1.5)], .27, P); [tubo([(s * 1.3 + j * .15, -.95, -1.5), (s * 1.24 + j * .15, -1.15, -1.78)], .07, '#F7EBD0') for j in (-1, 0, 1)]
+@dib(600, 660, 5.3, (0, 0, .0), ('', '-b'))
+def guaca(k):
+    A, Y, V = '#2F7BFF', '#FFC21F', '#39B36B'; kit.TX[A] = 'tela'; kit.TX[Y] = 'tela'
+    bola(0, .3, -1.05, 1.35, A, (.95, .8, 1.2)); bola(0, -.5, -1.1, 1.0, Y, (.9, .5, 1.1)); bola(0, 0, .85, 1.15, A, (1.05, .92, .95)); [bola(s * .48, -.62, .95, .52, '#FFFFFF', (1, .5, 1.1), tx='tela') for s in (-1, 1)]; bola(0, -.2, 1.55, .6, V, (1.15, .9, .5), tx='tela'); [tubo([(j * .12, -.1, 1.75), (j * .3, 0, 2.2), (j * .55, .1, 2.35)], .11, (V, Y, V)[j + 1]) for j in (-1, 0, 1)]
+    ojos(-1.0, 1.0, .45, .3, k, '#3A2A20', A, -1.75)
+    bola(0, -1.25, .62, .42, '#2B2A33', (.9, .85, .95), brillo=.2); bola(0, -1.5, .34, .26, '#2B2A33', (.7, .6, 1.1), brillo=.2)
+    if k == '-b': bola(0, -1.1, .02, .26, '#2B2A33', (.9, .8, .5), brillo=.2); bola(0, -1.15, .18, .17, '#E8706B', (1, .6, .6))
+    for s in (-1, 1): [bola(s * (1.3 + i * .06), .2, -.7 - i * .36, .48 - i * .05, (A, Y, V)[i], (.45, .8, 1.2), (0, s * (-16 + i * 4), 0), tx='tela') for i in range(3)]; tubo([(s * .45, .2, -2.2), (s * .45, .0, -2.5)], .1, '#4B4A55'); [bola(s * .45 + j * .17, -.15, -2.55, .15, '#4B4A55', (.7, 1.5, .5)) for j in (-1, 0, 1)]
+
+# ── cosas ──
+def casco():
+    for i in range(3): bola(0, 0, -.5 - i * .02, 1, ('#FFFFFF', '#2F7BFF', '#EB3A1B')[i], (3.15 - i * .12, 1.15 - i * .05, (.95, .9, .74)[i]), brillo=.25)
+    tapa = caja(0, 0, .62, 8, 4, 1.9, '#000000', .01); bpy.context.view_layer.update()
+    for o in [o for o in bpy.context.scene.objects if o.name.startswith('Sphere')]: m = o.modifiers.new('c', 'BOOLEAN'); m.object = tapa; m.operation = 'DIFFERENCE'
+    tapa.hide_render = True; caja(0, 0, -.42, 5.4, 1.5, .12, M3, .05); tubo([(-2.95, -.35, -.32), (0, -1.14, -.3), (2.95, -.35, -.32)], .1, '#FFCE1F'); [bola(s * 1.9, -.98, -.66, .13, '#FFCE1F', (1, .5, 1)) for s in (-1, 1)]; caja(2.75, .2, .1, .34, .5, .9, '#4B4A55', .1); caja(2.95, .2, -.55, .2, .25, 1.0, '#4B4A55', .06)
+@dib(760, 340, 6.7, (0, 0, -.45), incl=20)
+def lancha(k): casco()
+@dib(760, 500, 6.7, (0, 0, .2), incl=20)
+def lancha_ll(k):
+    casco()
+    for i in range(10):
+        x = -1.9 + (i % 5) * .95 if i < 5 else -1.45 + (i - 5) * .72; y, z = (.1, .0) if i < 5 else (.12, .82)
+        caja(x, y, z, .8, .8, .62, M2, .05); [caja(x, y - .42, z - .2 + j * .28, .82, .06, .2, M1, .04) for j in range(2)]; [mango_(x + (j - 1) * .23, y - .1, z + .34, .2, (-8, 5, 9)[j]) for j in range(3)]
+@dib(560, 430, 4.75, (0, 0, -.3), incl=22)
+def cesta(k):
+    cil(0, 0, -.7, 1.55, 1.5, '#D9A05B', .2, r2=1.95); [aro(0, 0, -1.25 + i * .36, 1.64 + i * .11, .1, (M2, M1)[i % 2]) for i in range(4)]; [tubo([(1.66 * math.cos(a), 1.66 * math.sin(a), -1.4), (1.98 * math.cos(a), 1.98 * math.sin(a), .02)], .06, M3) for a in (i * math.tau / 20 for i in range(20))]; aro(0, 0, .08, 1.95, .17, M1)
+    bola(0, 0, .1, 1.82, '#FF6FAE', (1, 1, .5), tx='tela'); [bola(1.75 * math.cos(a), 1.75 * math.sin(a), .1, .42, '#FF6FAE', (1, 1, .55), tx='tela') for a in (i * math.tau / 14 for i in range(14))]; [bola(1.1 * math.cos(a), 1.1 * math.sin(a), .8, .15, '#FFFFFF', (1, 1, .35), tx='tela') for a in (i * math.tau / 7 for i in range(7))]
+@dib(640, 640, 4.3, (0, 0, 0), incl=89)
+def cachapa(k):
+    cil(0, 0, 0, 2.02, .34, '#E9A12C', .16); cil(0, 0, .1, 1.92, .26, '#FFCB45', .12)
+    import random; z = random.Random(4)
+    for i in range(46): a, r = z.random() * math.tau, 1.72 * math.sqrt(z.random()); bola(r * math.cos(a), r * math.sin(a), .22, .08 + z.random() * .15, ('#E08A1E', '#C96F18', '#FFE08A')[i % 3], (1, 1, .12))
+@dib(900, 300, 6.16, (0, 0, 0), incl=89)
+def choco(k):
+    caja(0, 0, 0, 6.06, 1.96, .4, '#4E2614', .12, brillo=.3); caja(0, 0, .16, 5.84, 1.74, .24, '#74391D', .1, brillo=.24); tubo([(-2.8, .78, .3), (2.8, .78, .3)], .035, '#A05C36')
+@dib(560, 300, 4.2, (0, 0, 0), incl=26)
+def plato(k): cil(0, 0, -.12, 1.3, .2, '#DDE6F2', .08); cil(0, 0, 0, 1.75, .16, '#FFFFFF', .08, r2=2.0, brillo=.2); aro(0, 0, .08, 1.72, .07, '#2F7BFF', brillo=.2); cil(0, 0, .06, 1.4, .06, '#F1F5FB', .03, brillo=.2)
+@dib(560, 680, 5.5, (.42, 0, 0))
+def jarra(k): cil(0, 0, 0, 1.55, 4.7, '#CFEAF7', .3, brillo=.08); cil(0, 0, -2.3, 1.68, .36, '#FFFFFF', .15, brillo=.1); aro(0, 0, 2.3, 1.55, .13, '#FFFFFF', brillo=.1); tubo([(1.5, 0, 1.5), (2.35, 0, 1.4), (2.4, 0, -.9), (1.5, 0, -1.1)], .2, '#FFFFFF', brillo=.1)
+@dib(360, 400, 3.9, (0, 0, 0))
+def vaso(k): cil(0, 0, 0, 1.1, 3.0, '#CFEAF7', .2, r2=1.35, brillo=.08); cil(0, 0, -1.5, 1.16, .26, '#FFFFFF', .1, brillo=.1); aro(0, 0, 1.5, 1.35, .09, '#FFFFFF', brillo=.1)
+
+def vidrio(im, n):
+    """deja ver a través del cuerpo de la jarra y del vaso: el líquido va detrás, en la página"""
+    import numpy as np; a = np.asarray(im.convert('RGBA')).astype(float); r, g, b = a[..., 0], a[..., 1], a[..., 2]; azul = np.clip((b - r - 6) / 22, 0, 1); a[..., 3] *= 1 - azul * .74; from PIL import Image as I; return I.fromarray(a.astype('uint8'), 'RGBA')
 def saca(n, out, rapido):
     g, k, w, h, alto, c, kw = D[n]; limpia(); g(k); viejo = kit._luz; kit._luz = lambda *a, **q: None; d.luz_noche(c); n2 = n.replace('_', '-'); f = os.path.join(out, n2 + '.webp'); q = 2 if rapido else 1
     p = {str(i): (hueco(i)[0], -1.8, hueco(i)[1]) for i in range(10)} if n == 'buche' else None
     try: r = render(f, w // q, h // q, alto / max(1, w / h) if w > h else alto, c, kw.get('incl', 7), 0, 16 if rapido else 56, p)
     finally: kit._luz = viejo
     if p: print('HUECOS', r)
-    if not rapido: from color import revela; from PIL import Image; im = Image.open(f).convert('RGBA'); revela(im, 'suave').save(f, quality=86, method=6)
+    if not rapido: from color import revela; from PIL import Image; im = Image.open(f).convert('RGBA'); im = revela(im, 'suave'); im = vidrio(im, n) if n in ('jarra', 'vaso') else im; im.save(f, quality=86, method=6)
 if __name__ == '__main__':
     a = sys.argv[1:]; out = os.path.abspath(a.pop(0)); rap = '--rapido' in a; a = [x for x in a if x != '--rapido']; i, m = 0, 1
     if '--parte' in a: j = a.index('--parte'); i, m = map(int, a[j + 1].split('/')); del a[j:j + 2]

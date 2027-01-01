@@ -2,7 +2,7 @@
 Ojo: varios números están elegidos entre varias tomas porque sueltos se entendían mal. Si los regrabas, escúchalos."""
 import json, subprocess, sys; from pathlib import Path; from voces import clave, limpia_
 R = Path(__file__).resolve().parent.parent / 'mate'; i, n = map(int, (sys.argv[2] if len(sys.argv) > 2 else '0/1').split('/'))
-REPARTO = {'yuli': ('ef_dora', .9, 1.12, ''), 'buche': ('em_santa', .92, 1.03, ''), 'iguana': ('em_alex', .84, 1.08, ''), 'tortuga': ('ef_dora', .8, .93, ''), 'cangreja': ('if_sara', .9, 1.14, '')}
+REPARTO = {'yuli': ('ef_dora', .9, 1.12, ''), 'buche': ('em_santa', .92, 1.03, ''), 'iguana': ('em_alex', .84, 1.08, ''), 'tortuga': ('ef_dora', .8, .93, ''), 'cangreja': ('if_sara', .9, 1.14, ''), 'guaca': ('ef_dora', .92, 1.28, ''), 'pereza': ('em_santa', .8, .9, '')}
 L = json.loads(subprocess.run(['node', str(R / 'frases.js'), 'lista'], capture_output=True, text=True, check=True).stdout); T = [(R / 'voz' / (clave(q, t) + '.mp3'), q, t) for q, t in L]
 if i == 0: bien = {f for f, *_ in T}; [f.unlink() for f in (R / 'voz').glob('*.mp3') if f not in bien]
 T = [t for t in T if not t[0].exists()][i::n]

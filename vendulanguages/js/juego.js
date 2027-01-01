@@ -1,4 +1,4 @@
-/* ── EL JUEGO ── siempre el mismo camino: qué hablas y tu nombre → el inicio (una materia por pantalla) → los temas por niveles → la ficha del tema → la clase → «Listo».
+/* ── EL JUEGO ── siempre el mismo camino: la puerta (Idiomas o Matemáticas, que vive en mate/) → la primera vez, qué hablas y tu nombre → el inicio (una materia por pantalla) → los temas por niveles → la ficha del tema → la clase → «Listo».
    Cada pantalla tiene su dirección (#idiomas, #ja, #ja2), así que el botón de atrás del teléfono también sirve. */
 const APP = $('#app'), CAS = $('#cas'); let CUR = null, ACTOS = {}, TX = {};
 /* FRESCO (en index.html) trae la huella de cada curso: si el archivo cambia, cambia su dirección y nunca sale uno viejo guardado */
@@ -24,8 +24,8 @@ const ir = d => { if (location.hash !== d) history.pushState(0, '', location.pat
 function pantalla(v, atras, t) { VIDA++; calla(); quitaG(); apaga(); limpia(); window.RESP = window.MAL = null; $$('.tea,.confeti,.salta,.scr,.nov', APP).forEach(e => e.remove()); APP.classList.remove('conguia'); APP.removeAttribute('data-oculta'); monta(); E.dataset.clima = ''; APP.dataset.v = v; ATRAS = atras; if (t) { $('span', CAS).textContent = _(t); CAS.setAttribute('aria-label', _(t)); } scrollTo(0, 0); }
 async function ruta() {
   if (/^#broma/.test(location.hash)) return broma(location.hash === '#broma-es' ? 'es' : 'en');
-  const m = /^#(en|es|fr|ja)(\d+)?$/.exec(location.hash); if (!S.n) return cartelera(); if (m) { await abreCurso(m[1]); return m[2] && CUR.clases[m[2] - 1] ? ficha(+m[2] - 1) : temas(); }
-  if (location.hash === '#idiomas') return boletos(); if (location.hash === '#nombre' || !S.c) return S.c || location.hash === '#nombre' ? cartelera() : boletos(); history.replaceState(0, '', location.pathname + '#' + S.c); await abreCurso(S.c); return temas();
+  const m = /^#(en|es|fr|ja)(\d+)?$/.exec(location.hash); if (!m && !['#idiomas', '#nombre'].includes(location.hash)) return puerta(); if (!S.n || location.hash === '#nombre') return cartelera(); if (m) { await abreCurso(m[1]); return m[2] && CUR.clases[m[2] - 1] ? ficha(+m[2] - 1) : temas(); }
+  return boletos();
 }
 addEventListener('popstate', () => ruta());
 const seccion = (cl, h) => { const D = document.createElement('section'); D.className = 'scr ' + cl; D.innerHTML = h; APP.append(D); return D; };
@@ -40,10 +40,23 @@ const marco = b => { const r = b.getBoundingClientRect(), o = APP.getBoundingCli
 const crece = (D, r) => D ? mueve(D, [{ clipPath: r }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: 380, easing: 'cubic-bezier(.3,0,.1,1)' }) : Promise.resolve();
 const despide = D => { D.classList.replace('scr', 'vase'); D.inert = true; return async K => { if (K) await mueve(D, K, { duration: 420, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' }); D.remove(); }; };
 
+/* ── 0 · la puerta: Idiomas o Matemáticas. Cada mitad es un botón entero y, si ya empezaste, dice por dónde vas ── */
+const HOLA = ['Hello!', 'Bonjour !', 'こんにちは', '¡Hola!'];
+function puerta() {
+  UIA = S.ui; idioma(); delete APP.dataset.c; pantalla('puerta'); techo(['#2F5BFF', '#FFFFFF']); const v = VIDA, k = S.n && S.h[S.c] ? toca_(S.c) : -1; let M = {}; try { M = JSON.parse(localStorage['vendu-mate'] || '{}'); } catch { } const mh = Array.isArray(M.h) ? M.h.length : 0;
+  const D = seccion('dor', `<p class="mar">${MARCA}</p><section class="pu" data-p="i" style="--pc:#2F5BFF;--pf:#FFFFFF;--l:${dl(8.4, 10)}"><button class="tap"><h2>${dl('Idiomas', 'Languages')}</h2><span>${dl('Para jóvenes y adultos', 'For teens and adults')}</span></button><div class="ge">${['pigeon', 'neko', 'mango'].map(q => im(q)).join('')}<b class="glb" aria-hidden="true">${HOLA[0]}</b></div><button class="sig"><span>${k < 0 ? dl('Inglés, francés, japonés y español', 'English, French, Japanese, Spanish') : `${_(VIAJES[S.c].len)}, ${dl('vas por el', 'you’re on')} ${k + 1}`}<b>${k < 0 ? S.n ? dl('Elige uno', 'Pick one') : dl('Empezar', 'Start') : esc(temasDe(S.c)[k][0])}</b></span>${PLAY}</button></section><section class="pu" data-p="m" style="--pc:#FFCE1F;--pf:#17151F;--l:12.3"><button class="tap"><h2 lang="es">Matemáticas</h2><span>${dl('Para niños de primaria', 'For primary school, in Spanish')}</span></button><div class="ge bu"><img src="mate/img/mango.webp" alt=""><img src="mate/img/buche-n.webp" alt=""><img src="mate/img/mango.webp" alt=""><b class="glb" aria-hidden="true">7 + 5</b></div><button class="sig"><span>${mh ? `${dl('Llevas', 'You’ve done')} ${mh} ${dl('de', 'of')} 12` : dl('Sumar, multiplicar y fracciones', 'Adding, multiplying and fractions')}<b>${mh ? esc(String(M.sig || dl('Repasar', 'Review')).slice(0, 30)) : dl('Empezar', 'Start')}</b></span>${PLAY}</button></section>`);
+  const [I, N] = $$('.pu', D), va = (b, f) => b.onclick = async w => { if (D.dataset.ya) return; D.dataset.ya = 1; window.RESP = null; fx('toque'); f(b, !!w.target.closest('.sig')); }; window.RESP = $('.tap', I);
+  va(I, async (b, s) => { const r = marco(b), d = despide(D); await ir(s && k >= 0 ? `#${S.c}${k + 1}` : '#idiomas'); crece($('.scr', APP), r).then(() => d()); });
+  va(N, async b => { const B = $$('.bu img', b); B[1].src = 'mate/img/buche.webp'; b.style.zIndex = 2; mueve(B[0], [{ transform: 'none' }, { transform: 'translate(90%,-60%)', offset: .5 }, { transform: 'translate(170%,-10%) scale(.2)' }], { duration: 420, fill: 'forwards' }); await espera(380); location.href = 'mate/'; });
+  (async () => { for (let i = 1; ; i++) { await espera(2600); await sigo(v); const g = $('.glb', I); g.textContent = HOLA[i % 4]; if (!CALMA) { mueve(g, [{ scale: .6 }, { scale: 1 }], { duration: 260, easing: 'cubic-bezier(.2,1.7,.4,1)' }); $$('.ge img', I).forEach((e, j) => (i % 4 ? i % 4 - 1 === j : 1) && mueve(e, [{ transform: 'none' }, { transform: 'translateY(-7%)' }, { transform: 'none' }], { duration: 340 })); } } })();
+}
+/* al volver de Matemáticas con el botón de atrás, el navegador trae la pantalla como quedó: se hace de nuevo */
+addEventListener('pageshow', e => e.persisted && ruta());
+
 /* ── 1 · la entrada: qué idioma hablas y cómo te llamas ── */
 const ENT = { es: ['mango', '#EB3A1B', '#FFF4EC', 'Hablo español'], en: ['earls', '#2F5BFF', '#FFFFFF', 'I speak English'] };
 function cartelera() {
-  UIA = S.ui; idioma(); delete APP.dataset.c; pantalla('inicio'); techo(ENT.es.slice(1)); const D = seccion('ent', `<p class="mar">${MARCA}</p>${Object.entries(ENT).map(([u, [q, a, b, t]]) => `<button class="pa" data-ui="${u}" lang="${u}" style="--pc:${a};--pf:${b}"><b>${t.replace(' ', '<br>').replace('I<br>speak ', 'I speak<br>')}</b>${im(q)}</button>`).join('')}`); window.RESP = $(`.pa[data-ui="${window.IDIOMA_UI || S.ui}"]`, D);
+  UIA = S.ui; idioma(); delete APP.dataset.c; pantalla('inicio', S.n ? '#idiomas' : '#', dl('Volver', 'Back')); techo(ENT.es.slice(1)); const D = seccion('ent', `${Object.entries(ENT).map(([u, [q, a, b, t]]) => `<button class="pa" data-ui="${u}" lang="${u}" style="--pc:${a};--pf:${b}"><b>${t.replace(' ', '<br>').replace('I<br>speak ', 'I speak<br>')}</b>${im(q)}</button>`).join('')}`); window.RESP = $(`.pa[data-ui="${window.IDIOMA_UI || S.ui}"]`, D);
   $$('.pa', D).forEach(b => b.onclick = () => tuNombre(D, b));
 }
 async function tuNombre(D, b) {
@@ -59,7 +72,7 @@ const viejo = () => { for (const k of ['vendulanguages-1', 'vendulanguages-fr-1'
 /* ── 2 · el inicio: una materia por pantalla. Se pasa con el dedo y cada una dice en qué nivel y en qué número vas ── */
 function boletos() {
   UIA = S.ui; idioma(); delete APP.dataset.c; pantalla('boletos', '#nombre'); Musica.pon('dia'); const mio = c => c === S.ui, L = Object.keys(VIAJES).sort((a, b) => mio(a) - mio(b) || (S.ui === 'en') * ((b === 'es') - (a === 'es')));
-  const D = seccion('mats', `<header><p class="mar">${MARCA}</p><button class="yo_" aria-label="${_('Cambiar tu nombre')}: ${esc(S.n)}">${im('yo')}</button></header><div class="tira">${L.map(c => { const V = VIAJES[c], H = S.h[c], k = toca_(c), n = k < 0 ? NIVELES[c].length - 1 : nivel(c, k), T = temasDe(c), nom = _(V.len); return `<section class="mat" data-c="${c}" style="${pinta(PINTA[c])};--l:${Math.max(5, nom.length)}"><h2>${nom}</h2><p class="niv"><b>${k < 0 ? dl('Completo', 'Complete') : `${dl('Nivel', 'Level')} ${n + 1}`}</b> ${k < 0 ? '' : `${dl('de', 'of')} ${NIVELES[c].length}`}${mio(c) ? `<i>${_('Sin traducción')}</i>` : ''}</p>${fila(c, n)}<div class="pj">${im(H?.length && k >= 0 ? T[k][2] : V.cara)}</div><button class="sig"><span>${k < 0 ? dl('Ya los hiciste todos', 'You did them all') : H?.length ? `${dl('Vas por el', 'You’re on')} ${k + 1}` : `${dl('Empieza por el', 'Start with')} 1`}<b>${esc(k < 0 ? dl('Repasar', 'Review') : T[k][0])}</b></span>${PLAY}</button><button class="tod">${dl(`Ver los ${T.length} temas`, `See all ${T.length} topics`)}</button></section>`; }).join('')}</div>`);
+  const D = seccion('mats', `<header><nav class="dosp" aria-label="${dl('Qué quieres aprender', 'What you want to learn')}"><span aria-current="page">${dl('Idiomas', 'Languages')}</span><a href="mate/" lang="es">Matemáticas</a></nav><button class="yo_" aria-label="${_('Cambiar tu nombre')}: ${esc(S.n)}">${im('yo')}</button></header><div class="tira">${L.map(c => { const V = VIAJES[c], H = S.h[c], k = toca_(c), n = k < 0 ? NIVELES[c].length - 1 : nivel(c, k), T = temasDe(c), nom = _(V.len); return `<section class="mat" data-c="${c}" style="${pinta(PINTA[c])};--l:${Math.max(5, nom.length)}"><h2>${nom}</h2><p class="niv"><b>${k < 0 ? dl('Completo', 'Complete') : `${dl('Nivel', 'Level')} ${n + 1}`}</b> ${k < 0 ? '' : `${dl('de', 'of')} ${NIVELES[c].length}`}${mio(c) ? `<i>${_('Sin traducción')}</i>` : ''}</p>${fila(c, n)}<div class="pj">${im(H?.length && k >= 0 ? T[k][2] : V.cara)}</div><button class="sig"><span>${k < 0 ? dl('Ya los hiciste todos', 'You did them all') : H?.length ? `${dl('Vas por el', 'You’re on')} ${k + 1}` : `${dl('Empieza por el', 'Start with')} 1`}<b>${esc(k < 0 ? dl('Repasar', 'Review') : T[k][0])}</b></span>${PLAY}</button><button class="tod">${dl(`Ver los ${T.length} temas`, `See all ${T.length} topics`)}</button></section>`; }).join('')}</div>`);
   const M = $$('.mat', D), Z = $('.tira', D), elige = window.IDIOMA || S.c, cual = M.find(m => m.dataset.c === elige) || M[0]; if (S.h[elige]) Z.scrollLeft = cual.offsetLeft; $('.yo_', D).onclick = () => { fx('toque'); ir('#nombre'); };
   const mira = () => { const m = M.reduce((a, b) => Math.abs(b.offsetLeft - Z.scrollLeft) < Math.abs(a.offsetLeft - Z.scrollLeft) ? b : a), P_ = PINTA[(Z.scrollLeft && Z.scrollLeft + Z.clientWidth > Z.scrollWidth - 4 ? M[M.length - 1] : m).dataset.c]; D.style.cssText = pinta(P_); techo(P_); }; Z.onscroll = mira; mira(); if (window.IDIOMA) cual.scrollIntoView({ inline: 'start' }); window.RESP = $(window.IDIOMA && !S.h[elige] ? '.sig' : '.tod', cual);
   M.forEach(m => m.onclick = async w => {
@@ -113,7 +126,7 @@ async function clase(k) {
 }
 
 /* ── empezar ── ?c=es: enlace directo a un idioma */
-(() => { const q = new URLSearchParams(location.search).get('c'); if (VIAJES[q]) { if (!S.n) S.ui = PROPIO(q); history.replaceState(0, '', location.pathname + (S.n ? S.h[q] ? '#' + q : '#idiomas' : '')); } ruta(); })();
+(() => { const q = new URLSearchParams(location.search).get('c'); if (VIAJES[q]) { if (!S.n) S.ui = PROPIO(q); history.replaceState(0, '', location.pathname + (S.n && S.h[q] ? '#' + q : '#idiomas')); } ruta(); })();
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const SW = navigator.serviceWorker; SW.register('sw.js', { updateViaCache: 'none' }).then(r => document.addEventListener('visibilitychange', () => document.hidden || r.update().catch(() => { }))).catch(() => { });
   SW.addEventListener('controllerchange', guardaYa); addEventListener('load', guardaYa);
