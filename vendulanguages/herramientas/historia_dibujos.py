@@ -153,7 +153,8 @@ def canoa(k):
     a, b = [o for o in bpy.context.scene.objects if o.name.startswith('Sphere')][:2]; [(lambda q, x: (setattr(q, 'object', x), setattr(q, 'operation', 'DIFFERENCE')))(a.modifiers.new('c', 'BOOLEAN'), x) for x in (t, b)]; t.hide_render = True; b.hide_render = True
     [caja(x, 0, .02, .28, 1.2, .1, M1, .04) for x in (-.9, .8)]; tubo([(-1.4, -.75, -.1), (1.0, -.55, .42)], .06, M1); bola(-1.7, -.8, -.16, .3, M1, (1.3, .3, .8), (0, 12, 0))
 
-if __name__ == '__main__':
+def principal():
     a = sys.argv[1:]; out = os.path.abspath(a.pop(0)); rap = '--rapido' in a; a = [x for x in a if x != '--rapido']; i, n_ = 0, 1
     if '--parte' in a: j = a.index('--parte'); i, n_ = map(int, a[j + 1].split('/')); del a[j:j + 2]
     for n in [n for n in D if not a or n in a or n.split('-')[0] in a][i::n_]: t = time.time(); m.saca(n, out, rap); print(n, round(time.time() - t, 1), flush=True)
+if __name__ == '__main__': principal()

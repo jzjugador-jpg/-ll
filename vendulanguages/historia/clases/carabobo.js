@@ -1,0 +1,48 @@
+/* ── HISTORIA 8 · CARABOBO ── 24 de junio de 1821.
+   Los datos: Bolívar repartió el ejército en tres divisiones (Páez, Cedeño y Plaza). La primera rodeó por la Pica de la Mona, tan estrecha que se pasaba de uno en uno. Pelearon llaneros, gente que había sido esclavizada y la Legión Británica. La batalla no se muestra: solo se dice que fue dura. */
+(() => {
+Object.assign(FONDO, { loma8: ['#8ED1F0', '#17151F'], pica8: ['#257A43', '#fff'], campo8: ['#F4B942', '#17151F'], linea8: ['#5B3DF5', '#fff'] });
+
+/* 1 · mirar alrededor con el catalejo: se mueve el paisaje, no el ojo */
+async function catalejo(v) {
+  lienzo('h-cat', 'loma8', `<div class="h-len"><div class="h-pan">${[[8, 'arbol'], [20, 'cerro'], [33, 'carpa'], [41, 'carpa'], [37, 'realista'], [45, 'realista'], [54, 'arbol'], [64, 'cerro'], [84, 'cerro'], [74, 'selva'], [95, 'arbol']].map(([x, n]) => `<i class="h-v_${n}" style="left:${x}%">${im(n)}</i>`).join('')}</div></div>` + gente_('bolivar', [26, 101, 52, 32], [12, 103, 26, 46], 'h-pie') + '<div class="h-enc2"></div>'); const L = $('.h-len', E), P = $('.h-pan', E); let p = .06, oc = 1; const OB = [[.39, 'ejercito'], [.74, 'hueco']], pon = () => P.style.setProperty('--p', p); pon(); await di('ano'); await sigo(v); di('mira'); oc = 0;
+  for (const [o, k] of OB) { await new Promise(ok => { let x0 = null, fin = 0; const W = () => caja_(P).w, s = ms => { window.RESP = () => { const d = Math.max(-.16, Math.min(.16, o - p)); return { ruta: [punto(L, d > 0 ? .8 : .2, .5), { px: punto(L, d > 0 ? .8 : .2, .5).px - d * W(), py: punto(L, .5, .5).py }] }; }; ayuda(() => punto(L, .8, .5), () => punto(L, .2, .5), ms); }; s(k === 'hueco' ? 3000 : 1300);
+    tira(E, { puede: () => { x0 = null; return !fin && v === VIDA; }, va: x => { if (fin) return; if (x0 !== null) p = Math.max(.04, Math.min(.96, p - (x - x0) / W())); x0 = x; pon(); if (Math.abs(p - o) < .035) { fin = 1; window.RESP = null; quitaMano(); ok(); } }, fin: async tq => { if (tq && !fin) for (let i = 0; i < 14 && !fin; i++) { p += Math.sign(o - p) * .01; pon(); await espera(16); if (Math.abs(p - o) < .035) { fin = 1; window.RESP = null; quitaMano(); ok(); } } } }); }); await sigo(v); p = o; pon(); fx('bien'); L.classList.add('h-alla'); await di(k); await sigo(v); L.classList.remove('h-alla'); if (k === 'ejercito') di('sigue'); }
+  await di('porahi'); await espera(300); await sigo(v);
+}
+
+/* 2 · abrir la pica: la mata se aparta con el dedo y pasan de uno en uno */
+async function pica(v) {
+  const A = ancho_(), N = A ? 14 : 12, X = i => A ? 14 + i * 76 / (N - 1) : 50 + Math.sin(i * .95) * 27, Y = i => A ? 48 + Math.sin(i * .85) * 20 : 82 - i * 68 / (N - 1); lienzo('h-pic', 'pica8', `<svg class="h-via h-tie_" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${Array.from({ length: N }, (_x, i) => X(i) + ',' + Y(i)).join(' ')}" class="t"/></svg>` + Array.from({ length: A ? 60 : 62 }, (_x, k) => { const c = A ? 10 : 6, x = (k % c + .5) * 100 / c + (k * 37 % 11 - 5), y = ((k / c | 0) + .5) * 100 / Math.ceil((A ? 60 : 62) / c) + (k * 53 % 9 - 4); let d = 99; for (let i = 0; i < N; i++) d = Math.min(d, Math.hypot((x - X(i)) * (A ? 1.8 : 1), (y - Y(i)) * (A ? 1 : 1.9))); return d < (A ? 15 : 17) ? '' : `<i class="h-ma fija" style="left:${x}%;top:${y}%;--r:${k * 29 % 40 - 20}deg;--e:${.9 + k * 17 % 5 / 10}">${im('arbusto')}</i>`; }).join('') + Array.from({ length: N }, (_x, i) => `<i class="h-ma h-qt" style="left:${X(i)}%;top:${Y(i)}%;--r:${i * 47 % 50 - 25}deg;--e:1.15">${im('arbusto')}</i>`).join('')); const Q = $$('.h-qt', E); await di('tapada'); await sigo(v); di('aparta');
+  await new Promise(ok => { let n = 0; const s = ms => { const f = () => Q.filter(q => !q.classList.contains('ya')); window.RESP = () => ({ ruta: f().slice(0, 8).map(q => punto(q, .5, .5)).concat(f().slice(0, 1).map(q => punto(q, .6, .6))) }); ayuda(() => f()[0], () => f()[Math.min(3, f().length - 1)], ms); }; s(1300); tira(E, { puede: () => n < N && v === VIDA, va: (x, y) => { for (const q of Q) { if (q.classList.contains('ya')) continue; const r = caja_(q); if (Math.hypot(r.x + r.w / 2 - x, r.y + r.h / 2 - y) < Math.max(34, r.w * .5)) { q.classList.add('ya'); quitaMano(); n++; nota(260 + n * 30, 200 + n * 30, .07, 0, 'triangle', .16); if (n === N) { window.RESP = null; ok(); } } } }, fin: tq => { if (tq && n < N) { const q = Q.find(z => !z.classList.contains('ya')); q.classList.add('ya'); if (++n === N) { window.RESP = null; ok(); } } } }); });
+  await sigo(v); fx('bien'); const Z = ['llanero', 'lancero', 'rojo-', 'llanero'].map(n => { const d = nodo(im(n), 'h-jin'); E.append(d); return d; }); di('deuno'); const K = Array.from({ length: N + 2 }, (_x, k) => { const i = k - 1, x = i < 0 ? (A ? -12 : X(0)) : i >= N ? (A ? 112 : X(N - 1)) : X(i), y = i < 0 ? (A ? Y(0) : 112) : i >= N ? (A ? Y(N - 1) : -12) : Y(i); return { left: x + '%', top: y + '%' }; }); await Promise.all(Z.map((z, i) => mueve(z, K, { duration: 3600, delay: i * 750, fill: 'both' }))); await sigo(v); await di('ocurrio'); await espera(200); await sigo(v);
+}
+
+/* 3 · las tres divisiones: se reparten y rodean */
+async function tres(v) {
+  lienzo('h-tre', 'campo8', `<div class="h-cam">${[[50, 50], [38, 46], [62, 46], [44, 58], [56, 58]].map(([x, y]) => `<i class="h-so_" style="left:${x}%;top:${y}%">${im('realista')}</i>`).join('')}${[[14, 50], [50, 88], [86, 50]].map(([x, y], i) => `<div class="h-pue" data-i="${i}" style="left:${x}%;top:${y}%"></div>`).join('')}<div class="h-blan"></div></div>` + gente_('bolivar', [18, 101, 40, 24], [90, 103, 22, 40], 'h-pie') + '<div class="h-sue h-su2"></div>'); const F = $('.h-sue', E), P = $$('.h-pue', E); ['llanero', 'lancero', 'rojo-'].forEach(n => F.append(plato_(n))); await di('entres'); await sigo(v); di('reparte');
+  for (let i = 0; i < 3; i++) { const [e] = await ponle(v, $$('.cz', F), { ms: i ? 4000 : 1500, metas: () => P.filter(p => !p.firstChild) }); await di('q_' + e.dataset.n); await sigo(v); }
+  E.classList.add('h-cerco'); fx('fiesta'); await espera(700); await sigo(v); $('.h-blan', E).classList.add('ver'); await di('rodeados'); await sigo(v); await di('dura'); await sigo(v); lluvia(); await di('ganada'); await espera(300); await sigo(v);
+}
+
+/* 4 · todo lo que pasó, en orden, y un sitio vacío para ti */
+const TODO = [['palafito', 'Antes'], ['barco', '1498'], ['bus', 'Siglo XVI'], ['mazorca', 'Siglo XVIII'], ['vela', '1797'], ['bandera', '1811'], ['llanero', '1821']];
+async function orden(v) {
+  lienzo('h-ord', 'linea8', `<div class="h-lin">${TODO.map(t => `<div class="h-pa"><b>${t[1]}</b></div>`).join('')}<div class="h-pa h-tuyo"><b>Tú</b></div></div><div class="h-bar9"></div>`); const H = $$('.h-pa', E), F = $('.h-bar9', E); mezcla(TODO.map(t => t[0])).forEach((n, i) => { const c = plato_(n); F.append(c); entra_(c, { delay: i * 70 }); }); await di('primero'); await sigo(v); di('tocaorden');
+  for (let i = 0; i < TODO.length; i++) { const C = $$('.cz', F), e = await toca(v, C, { ms: i ? 4500 : 2200, si: x => x.dataset.n === TODO[i][0], mal: async () => { await di('antes_'); } }); await lleva(e, H[i], 380, 40); H[i].classList.add('ya'); sube(i); await sigo(v); if (window.FALLA && i > 1) window.FALLA = 0; }
+  fx('fiesta'); H[7].classList.add('h-late'); $('.h-lin', E).classList.add('h-gde'); await di('todos'); await sigo(v); await di('escribes'); await espera(700); await sigo(v);
+}
+
+clase_('carabobo', {
+  nombre: 'Carabobo', musica: 'calor', dib: ['bolivar', 'bolivar-b', 'carpa', 'realista', 'cerro', 'arbol', 'selva', 'arbusto', 'llanero', 'lancero', 'rojo-', 'palafito', 'barco', 'bus', 'mazorca', 'vela', 'bandera'],
+  frases: {
+    ano: ['yuli', 'Junio de 1821. Sabana de Carabobo.'], mira: ['bolivar', 'Mira por el catalejo. Mueve el paisaje.'], ejercito: ['bolivar', 'Ahí está el ejército del rey. Tapa todo el camino.'], sigue: ['yuli', 'Sigue mirando. Busca por dónde pasar.'], hueco: ['bolivar', '¿Y eso, entre las montañas?'], porahi: ['bolivar', 'Nadie cuida ese lado. ¡Por ahí!'],
+    tapada: ['yuli', 'Pero está tapado de monte.'], aparta: ['yuli', 'Ábrele camino con el dedo.'], deuno: ['yuli', 'Era tan estrecho que pasaban de uno en uno.'], ocurrio: ['yuli', 'Así llegaron por donde nadie los esperaba.'],
+    entres: ['bolivar', 'Nos repartimos en tres.'], reparte: ['yuli', 'Pon a cada grupo en un lado.'], 'q_llanero': ['yuli', 'Los llaneros, que montaban a caballo como nadie.'], 'q_lancero': ['yuli', 'Hombres que habían sido esclavos, y peleaban por ser libres.'], 'q_rojo-': ['yuli', 'Y soldados británicos, que vinieron a ayudar.'], rodeados: ['yuli', 'Rodeados, los soldados del rey se retiraron.'], dura: ['yuli', 'Fue una batalla dura. Muchos no volvieron a su casa.'], ganada: ['bolivar', 'Venezuela es libre.'],
+    primero: ['yuli', 'Hemos viajado muchísimo. ¿Te acuerdas?'], tocaorden: ['yuli', 'Toca lo que pasó primero, y luego lo que sigue.'], antes_: ['yuli', 'Algo pasó antes de eso.'], todos: ['yuli', 'Todo esto lo hizo gente con miedo, con hambre y con ganas.'], escribes: ['yuli', '¿Y lo que sigue? Eso lo escribes tú.'], fin_: ['yuli', 'Llegaste al final. Gracias por el viaje.']
+  },
+  partes: [catalejo, pica, tres, orden],
+  fin: { h: 'Carabobo', r: '1821', g: ['bolivar', 'llanero', 'buche-n'], k: 'fin_', color: 'campo8', otra: 'Otra vez' },
+  profe: ['Cómo se ganó la batalla que aseguró la independencia, y el orden de todo lo visto: pueblos originarios, 1498, los caciques, el cacao, 1797, 1811 y 1821.', 'Nada.', '¿Qué te gustaría que se cuente de tu barrio dentro de cien años? La guerra siguió un tiempo más (Puerto Cabello se tomó en 1823) y la esclavitud no terminó hasta 1854: vale la pena decirlo.']
+});
+})();

@@ -73,6 +73,17 @@ Para primaria, solo en español. No pide nombre y se puede abrir directo (`…/v
 - Voces: `python3 herramientas/mate_voces.py CARPETA_KOKORO 0/1` (graba lo que falta). Dibujos: `herramientas/mate_dibujos.py`.
 - El avance se guarda en el teléfono (`vendu-mate`).
 
+## Historia de Venezuela (`historia/`)
+
+Ocho clases en una línea del tiempo, para cuarto a sexto grado. Usa el motor de `mate/`. **Todavía no está enlazada desde la entrada ni en `empaqueta.py`**: falta que la revise una maestra.
+
+- `historia/inicio.js`: la línea del tiempo (`LINEA`: cuándo, clase, dibujo, color) y la hoja para la maestra.
+- `historia/comun.js`: lo que comparten las clases. `lienzo` y `q_` ponen cada cosa en su sitio (en por ciento, una medida para pantalla parada y otra para acostada); `toca`, `ponle`, `camino` y `aguanta` son los gestos.
+- `historia/clases/`: una por archivo. Arriba de cada una están los datos en que se apoya; en `profe`, lo que la maestra debe saber, incluido lo que es inventado o no está confirmado.
+- Dibujos: `python3 herramientas/historia_dibujos.py` y `historia_dibujos2.py` (`../historia/img [nombres]`). Voces: `python3 herramientas/mate_voces.py CARPETA_KOKORO 0/1 historia`.
+- Reglas: nada de política actual; la violencia no se muestra, se dice con cuidado; nada que se caiga, tiemble o inunde.
+- Por confirmar: el orden de las franjas de la bandera de 1797.
+
 ## Publicarla
 
 Es una carpeta de archivos estáticos. El micrófono solo funciona con dirección `https`.
